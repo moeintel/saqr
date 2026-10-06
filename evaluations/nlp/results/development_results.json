@@ -1,0 +1,288 @@
+{
+  "evaluated_at": "2026-10-06T00:04:29+00:00",
+  "data_label": "development_fixture",
+  "review_status": "author_created_not_independently_reviewed",
+  "claim_limit": "Engineering check only. Authentic grouped data and independent review are still required.",
+  "retrieval": {
+    "lexical": {
+      "recall_at_3": 0.9167,
+      "mean_reciprocal_rank": 1.0,
+      "cases": [
+        {
+          "query_id": "q1",
+          "top_3": [
+            "d3",
+            "d2",
+            "d1"
+          ]
+        },
+        {
+          "query_id": "q2",
+          "top_3": [
+            "d2",
+            "d1",
+            "d3"
+          ]
+        },
+        {
+          "query_id": "q3",
+          "top_3": [
+            "d3",
+            "d6",
+            "d1"
+          ]
+        },
+        {
+          "query_id": "q4",
+          "top_3": [
+            "d4",
+            "d1",
+            "d2"
+          ]
+        }
+      ]
+    },
+    "concept": {
+      "recall_at_3": 0.7917,
+      "mean_reciprocal_rank": 0.75,
+      "cases": [
+        {
+          "query_id": "q1",
+          "top_3": [
+            "d2",
+            "d3",
+            "d5"
+          ]
+        },
+        {
+          "query_id": "q2",
+          "top_3": [
+            "d2",
+            "d1",
+            "d3"
+          ]
+        },
+        {
+          "query_id": "q3",
+          "top_3": [
+            "d6",
+            "d3",
+            "d5"
+          ]
+        },
+        {
+          "query_id": "q4",
+          "top_3": [
+            "d4",
+            "d1",
+            "d2"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_3": 0.7917,
+      "mean_reciprocal_rank": 0.875,
+      "cases": [
+        {
+          "query_id": "q1",
+          "top_3": [
+            "d3",
+            "d2",
+            "d5"
+          ]
+        },
+        {
+          "query_id": "q2",
+          "top_3": [
+            "d2",
+            "d1",
+            "d3"
+          ]
+        },
+        {
+          "query_id": "q3",
+          "top_3": [
+            "d6",
+            "d3",
+            "d5"
+          ]
+        },
+        {
+          "query_id": "q4",
+          "top_3": [
+            "d4",
+            "d1",
+            "d2"
+          ]
+        }
+      ]
+    }
+  },
+  "extraction": {
+    "direct": {
+      "field_accuracy": 0.8,
+      "unsupported_conclusions": 4,
+      "source_support_rate": 0.0,
+      "cases": [
+        {
+          "id": "e1",
+          "expected": {
+            "unit_price": "410",
+            "delivery_charge": "1200",
+            "lead_time_days": 8,
+            "minimum_order_quantity": 100
+          },
+          "predicted": {
+            "unit_price": "410",
+            "delivery_charge": "1200",
+            "lead_time_days": 8,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e2",
+          "expected": {
+            "unit_price": "360",
+            "delivery_charge": null,
+            "lead_time_days": 9,
+            "minimum_order_quantity": 100
+          },
+          "predicted": {
+            "unit_price": "360",
+            "delivery_charge": "0",
+            "lead_time_days": 9,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e3",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": null
+          },
+          "predicted": {
+            "unit_price": "390",
+            "delivery_charge": "0",
+            "lead_time_days": null,
+            "minimum_order_quantity": null
+          }
+        },
+        {
+          "id": "e4",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": 500
+          },
+          "predicted": {
+            "unit_price": null,
+            "delivery_charge": "0",
+            "lead_time_days": null,
+            "minimum_order_quantity": 500
+          }
+        },
+        {
+          "id": "e5",
+          "expected": {
+            "unit_price": "425",
+            "delivery_charge": "950",
+            "lead_time_days": 7,
+            "minimum_order_quantity": 150
+          },
+          "predicted": {
+            "unit_price": "425",
+            "delivery_charge": "950",
+            "lead_time_days": 7,
+            "minimum_order_quantity": 150
+          }
+        }
+      ]
+    },
+    "evidence_constrained": {
+      "field_accuracy": 0.95,
+      "unsupported_conclusions": 0,
+      "source_support_rate": 1.0,
+      "cases": [
+        {
+          "id": "e1",
+          "expected": {
+            "unit_price": "410",
+            "delivery_charge": "1200",
+            "lead_time_days": 8,
+            "minimum_order_quantity": 100
+          },
+          "predicted": {
+            "unit_price": "410",
+            "delivery_charge": "1200",
+            "lead_time_days": 8,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e2",
+          "expected": {
+            "unit_price": "360",
+            "delivery_charge": null,
+            "lead_time_days": 9,
+            "minimum_order_quantity": 100
+          },
+          "predicted": {
+            "unit_price": "360",
+            "delivery_charge": null,
+            "lead_time_days": 9,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e3",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": null
+          },
+          "predicted": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": null
+          }
+        },
+        {
+          "id": "e4",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": 500
+          },
+          "predicted": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": 500
+          }
+        },
+        {
+          "id": "e5",
+          "expected": {
+            "unit_price": "425",
+            "delivery_charge": "950",
+            "lead_time_days": 7,
+            "minimum_order_quantity": 150
+          },
+          "predicted": {
+            "unit_price": "425",
+            "delivery_charge": null,
+            "lead_time_days": 7,
+            "minimum_order_quantity": 150
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+"""API contracts kept separate from persisted records."""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+class MandateInput(BaseModel):
+    allowed_actions: list[str] = Field(
+        default_factory=lambda: [
+            "draft_rfq",
+            "sandbox_send",
+            "clarify_terms",
+            "follow_up",
+            "request_revision",
+            "compare_offers",
+        ]
+    )
+    allowed_recipients: list[str] = Field(default_factory=list)
+    max_follow_ups: int = Field(default=2, ge=0, le=5)
+    max_negotiation_rounds: int = Field(default=2, ge=0, le=5)
+    operating_budget: str = "0"
+    purchase_authority: bool = False
+
+
+class CompletionInput(BaseModel):
+    minimum_qualified_suppliers: int = Field(default=2, ge=1, le=20)
+    minimum_comparable_quotes: int = Field(default=2, ge=1, le=20)
+    require_all_mandatory_supported: bool = True
+
+
+class RequirementInput(BaseModel):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=160)
+    value: Any
+    mandatory: bool
+    operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
+    unit: str | None = None
+
+
+class CaseCreate(BaseModel):
+    title: str = Field(min_length=3, max_length=180)
+    description: str = Field(min_length=10, max_length=10_000)
+    category: str = "repeat-purchase-goods"
+    jurisdiction: str = "UAE"
+    language: str = "en"
+    mandate: MandateInput = Field(default_factory=MandateInput)
+    completion: CompletionInput = Field(default_factory=CompletionInput)
+    requirements: list[RequirementInput] | None = None
+
+
+class RequirementRevision(BaseModel):
+    requirements: list[RequirementInput]
+    unresolved_questions: list[str] = Field(default_factory=list)
+    correction_note: str = Field(min_length=3, max_length=500)
+
+
+class SupplierInput(BaseModel):
+    name: str = Field(min_length=2, max_length=180)
+    website: str | None = None
+    identity_key: str | None = None
+    data_label: Literal["user_supplied", "development_fixture", "permitted_public"] = "user_supplied"
+
+
+class EvidenceInput(BaseModel):
+    supplier_id: str | None = None
+    document_id: str | None = None
+    claim_key: str = Field(min_length=1, max_length=100)
+    claim_type: str = Field(min_length=1, max_length=80)
+    value: Any
+    evidence_status: Literal[
+        "supplier_stated", "supported", "contradicted", "superseded", "unresolved"
+    ]
+    source_uri: str | None = None
+    source_label: str = Field(min_length=1, max_length=200)
+    passage: str = Field(min_length=1, max_length=10_000)
+    page: str | None = None
+    scope: str = "case"
+    observed_at: str | None = None
+    valid_until: str | None = None
+    version: int = Field(default=1, ge=1)
+    supersedes_id: str | None = None
+    confidentiality: Literal["case", "supplier", "reusable"] = "case"
+
+
+class QuotationInput(BaseModel):
+    supplier_id: str
+    currency: str = Field(default="AED", min_length=3, max_length=3)
+    unit_price: str | None = None
+    quantity: int | None = Field(default=None, ge=1)
+    delivery_charge: str | None = None
+    lead_time_days: int | None = Field(default=None, ge=0)
+    minimum_order_quantity: int | None = Field(default=None, ge=1)
+    valid_until: str | None = None
+    terms: dict[str, Any] = Field(default_factory=dict)
+    source_evidence_id: str | None = None
+
+
+class MessageInput(BaseModel):
+    supplier_id: str
+    subject: str = Field(min_length=1, max_length=300)
+    body: str = Field(min_length=1, max_length=20_000)
+    action_type: Literal["sandbox_send", "clarify_terms", "follow_up", "request_revision"] = "sandbox_send"
+
+
+class EventInput(BaseModel):
+    event_id: str = Field(min_length=3, max_length=160)
+    event_type: str = Field(min_length=2, max_length=100)
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class StopInput(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)

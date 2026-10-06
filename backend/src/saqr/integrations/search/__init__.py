@@ -1,0 +1,1 @@
+"""Permitted source/search adapters."""

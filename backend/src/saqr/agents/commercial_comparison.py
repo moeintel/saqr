@@ -1,0 +1,113 @@
+"""Commercial Comparison Agent: deterministic gates and comparable totals."""
+
+from __future__ import annotations
+
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+from saqr.domain.models import GateStatus, QuoteValue, SupplierComparison
+from saqr.language.matching.gates import evaluate_gate
+
+
+ROLE = "Commercial Comparison Agent"
+AUTHORITY = "Recommend supported options; the buyer retains commercial decisions."
+
+
+def _decimal(value: Any) -> Decimal | None:
+    if value in (None, ""):
+        return None
+    try:
+        return Decimal(str(value))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def compare(
+    *,
+    requirements: list[dict[str, Any]],
+    suppliers: list[dict[str, Any]],
+    quotations: list[dict[str, Any]],
+    evidence: list[dict[str, Any]],
+    minimum_comparable_quotes: int,
+) -> dict[str, Any]:
+    evidence_by_supplier: dict[str, dict[str, dict[str, Any]]] = {}
+    for item in reversed(evidence):
+        if not item.get("supplier_id") or item["evidence_status"] in {"superseded", "contradicted"}:
+            continue
+        evidence_by_supplier.setdefault(item["supplier_id"], {})[item["claim_key"]] = item
+
+    rows: list[SupplierComparison] = []
+    for supplier in suppliers:
+        quote = next((item for item in quotations if item["supplier_id"] == supplier["id"]), None)
+        values = evidence_by_supplier.get(supplier["id"], {})
+        supported: dict[str, Any] = {key: item["value"] for key, item in values.items()}
+        if quote:
+            supported.update(
+                {
+                    "quantity": quote.get("quantity"),
+                    "lead_time_days": quote.get("lead_time_days"),
+                    "minimum_order_quantity": quote.get("minimum_order_quantity"),
+                }
+            )
+        gates = []
+        for requirement in requirements:
+            if not requirement.get("mandatory"):
+                continue
+            actual = supported.get(requirement["key"])
+            evidence_id = values.get(requirement["key"], {}).get("id")
+            gate = evaluate_gate(requirement, actual, evidence_id)
+            gates.append(gate)
+
+        unknowns: list[str] = []
+        quote_value: QuoteValue | None = None
+        if quote:
+            quote_value = QuoteValue(
+                quote["currency"], _decimal(quote.get("unit_price")), quote.get("quantity"), _decimal(quote.get("delivery_charge"))
+            )
+            if quote_value.delivery_charge is None:
+                unknowns.append("Delivery charge is unknown")
+            if quote.get("lead_time_days") is None:
+                unknowns.append("Lead time is unknown")
+        else:
+            unknowns.append("No quotation is recorded")
+        unknowns.extend(gate.label for gate in gates if gate.status is GateStatus.UNKNOWN)
+        eligible = bool(quote) and all(gate.status is GateStatus.PASS for gate in gates) and not unknowns and quote_value.total is not None
+        rows.append(
+            SupplierComparison(
+                supplier["id"],
+                supplier["name"],
+                quote.get("revision") if quote else None,
+                quote_value.total if quote_value else None,
+                quote_value.currency if quote_value else None,
+                gates,
+                list(dict.fromkeys(unknowns)),
+                eligible,
+            )
+        )
+
+    eligible_rows = [row for row in rows if row.eligible and row.total is not None]
+    eligible_rows.sort(key=lambda row: row.total or Decimal("Infinity"))
+    if len(eligible_rows) >= minimum_comparable_quotes:
+        selected = eligible_rows[0]
+        status = "decision_ready"
+        recommendation = {
+            "supplier_id": selected.supplier_id,
+            "supplier_name": selected.supplier_name,
+            "reason": "Lowest supported comparable total among suppliers that pass every mandatory gate.",
+            "buyer_authority": "Buyer approval is still required. This is not an award or purchase.",
+        }
+    else:
+        status = "incomplete"
+        recommendation = {
+            "supplier_id": None,
+            "supplier_name": None,
+            "reason": f"Only {len(eligible_rows)} fully comparable eligible offer(s); {minimum_comparable_quotes} required.",
+            "buyer_authority": "Resolve the listed unknowns or change completion criteria explicitly.",
+        }
+    return {
+        "role": ROLE,
+        "status": status,
+        "comparison": [row.to_dict() for row in rows],
+        "recommendation": recommendation,
+        "authority": AUTHORITY,
+    }
