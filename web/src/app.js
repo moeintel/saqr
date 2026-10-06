@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261006-14";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261007-1";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261006-7";
 import {
   decisionState,
@@ -16,6 +16,9 @@ import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 const $ = (id) => document.getElementById(id);
 const TABS = ["desk", "suppliers", "evidence", "decision"];
 const aliases = { overview: "desk", requirements: "desk", activity: "desk", conversations: "suppliers", comparison: "decision", knowledge: "evidence" };
+const VISUAL_PROFILE_KEY = "saqr.visualProfile";
+const VISUAL_STYLES = new Set(["precision", "editorial", "command"]);
+const APPEARANCES = new Set(["light", "dark"]);
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "scenario", workflowExpanded: false, health: {},
@@ -27,6 +30,20 @@ const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "fal
 let toastTimer;
 let sourceReturnFocus;
 let journeyReplayTimer;
+
+function applyVisualProfile({ style, appearance } = {}) {
+  const root = document.documentElement;
+  const nextStyle = VISUAL_STYLES.has(style) ? style : root.dataset.visualStyle || "precision";
+  const nextAppearance = APPEARANCES.has(appearance) ? appearance : root.dataset.appearance || "light";
+  root.dataset.visualStyle = nextStyle;
+  root.dataset.appearance = nextAppearance;
+  localStorage.setItem(VISUAL_PROFILE_KEY, JSON.stringify({ style: nextStyle, appearance: nextAppearance }));
+  const capitalize = (value) => `${value[0].toUpperCase()}${value.slice(1)}`;
+  $("appearance-summary").textContent = `${capitalize(nextStyle)} · ${capitalize(nextAppearance)}`;
+  document.querySelector('meta[name="theme-color"]').content = nextAppearance === "dark" ? "#07141b" : "#f4f1e9";
+  document.querySelectorAll("button[data-visual-style]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.visualStyle === nextStyle)));
+  document.querySelectorAll("button[data-appearance]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.appearance === nextAppearance)));
+}
 
 function toast(message) {
   $("toast").textContent = message;
@@ -335,6 +352,14 @@ function bindEvents() {
   $("back-to-desk").addEventListener("click", () => openDesk());
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
+  $("appearance-settings").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    applyVisualProfile({
+      style: button.dataset.visualStyle || document.documentElement.dataset.visualStyle,
+      appearance: button.dataset.appearance || document.documentElement.dataset.appearance,
+    });
+  });
   $("desk-workspace").addEventListener("click", (event) => {
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
     if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
@@ -348,6 +373,13 @@ function bindEvents() {
     else if (control.dataset.deskAgent) { state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
+    else if (control.dataset.action === "replay-falcon") {
+      const flight = $("desk-workspace").querySelector(".falcon-flight");
+      if (!flight || state.reducedMotion) return;
+      flight.classList.remove("is-replaying");
+      void flight.offsetWidth;
+      flight.classList.add("is-replaying");
+    }
     else if (control.dataset.action === "load-demo") loadDemo(control);
     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
   });
@@ -431,7 +463,7 @@ async function poll() {
   } catch { $("runtime-status").textContent = "Server unavailable · saved data is retained"; }
 }
 async function boot() {
-  bindEvents(); applyMotionPreference();
+  bindEvents(); applyVisualProfile(); applyMotionPreference();
   try { state.health = await api.health(); } catch { state.health = {}; }
   $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
   await refreshCases();

@@ -1,26 +1,29 @@
 {
-  "version": "9.0",
-  "lockedAt": "2026-10-06",
+  "version": "10.0",
+  "lockedAt": "2026-10-07",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The approved white Al-Hurr character sheet remains the sole authority for literal falcon imagery. The official Saqr product signature now uses Source Serif 4 Semibold, navy/ivory/slate colors and a white abstract falcon with larger swept wings. The university-to-market scene, proposal, project source, application behavior and PDF exports are unchanged.",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application now uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, a restrained flying Al-Hurr map animation, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
   "approval": {
-    "source": "On 6 October 2026 the user replied “approved” to the review-only Source Serif 4 Semibold, Inter, navy/ivory/slate direction after requesting and reviewing bigger wings.",
+    "source": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
     "approvedChanges": [
-      "Replace the active navy-and-gold Goldmark signature with the exact-font Saqr wordmark and simplified large-wing white falcon mark.",
-      "Provide navy-on-warm-paper and ivory-on-navy transparent logo variants.",
-      "Synchronize the Saqr app logo, cache version, descriptor styling, brand review, build and audit records; archive the previous signature and records."
+      "Replace the wide raster application header with an exact live Saqr wordmark and compact pale falcon emblem while retaining the formal Version 9 signature as a controlled asset.",
+      "Represent the five existing specialist agents with distinct non-human procurement role medallions in the map and agent rail.",
+      "Keep the UAE field deep navy in every appearance and add restrained luminous assignment routes, the existing horizontal scan, and a one-time or replayed falcon flight.",
+      "Add saved Precision, Editorial and Command visual grammars with Light and Dark appearance choices; default to Precision and Light.",
+      "Apply the approved desktop-only command experience without changing sourcing data, controls, agent names or commercial authority."
     ],
     "exclusions": [
-      "Keep the product name Saqr and approved project/research titles.",
-      "Keep the approved Al-Hurr character sheet and university-to-market scene unchanged.",
-      "No proposal wording, research scope, application behavior, PDF content or broader UI palette change."
+      "No mobile or tablet redesign; responsive expansion remains deferred.",
+      "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
+      "No people portraits or agent avatars in the regional command experience.",
+      "No invented geographies, supplier activity, savings or confidence."
     ]
   },
   "previousVersion": {
-    "version": "8.0",
-    "archive": "Historical archive retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/ARCHIVE/BEFORE_SAQR_TYPE_COLOR_2026-10-06"
+    "version": "9.0",
+    "archive": "brand/history/BRAND_LOCK.v9.json"
   },
   "character": {
     "name": "Al-Hurr",
@@ -48,7 +51,7 @@
       "sha256": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a",
       "dimensions": "2172x724",
       "mode": "RGBA",
-      "use": "Official navy-on-warm-paper Saqr product signature and compact application header.",
+      "use": "Official formal navy-on-warm-paper Saqr product signature for controlled documents and spacious brand applications.",
       "provenance": "Approved white Al-Hurr-derived large-wing emblem refined with built-in image generation; Saqr typeset with the bundled Source Serif 4 Semibold font at exact spelling and size."
     },
     "reverseSignature": {
@@ -64,6 +67,27 @@
       "dimensions": "2172x724",
       "mode": "RGB",
       "use": "Large title artwork and the university-to-market sourcing story."
+    },
+    "applicationEmblem": {
+      "file": "../web/src/assets/saqr-emblem.png",
+      "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
+      "dimensions": "1312x1199",
+      "mode": "RGBA",
+      "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
+    },
+    "regionalFlight": {
+      "file": "../web/src/assets/al-hurr-flight.png",
+      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
+      "dimensions": "1536x1024",
+      "mode": "RGBA",
+      "use": "Restrained one-time and user-replayable flight over the regional command map; hidden when reduced motion is active."
+    },
+    "agentRoleMedallions": {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
     }
   },
   "poseLibrary": {
@@ -127,7 +151,9 @@
       "diagram icons and connector lines",
       "floating or misaligned buildings",
       "generic warehouse clip art"
-    ]
+    ],
+    "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
+    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one controlled falcon flight."
   },
   "wordmark": {
     "text": "Saqr",
@@ -138,16 +164,19 @@
     ]
   },
   "workspacePolicy": {
-    "activeFalconImageCount": 4,
+    "activeFalconImageCount": 6,
     "activeFalconImages": [
       "reference/al-hurr-master-benchmark.png",
       "saqr-signature-al-hurr.png",
       "saqr-signature-ivory-reverse.png",
-      "saqr-university-to-market-al-hurr.png"
+      "saqr-university-to-market-al-hurr.png",
+      "../web/src/assets/saqr-emblem.png",
+      "../web/src/assets/al-hurr-flight.png"
     ],
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "reference/BUILD_RECORD.json",
-    "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html"
+    "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+    "currentInterfaceReview": "Verified in the live desktop application at 1477×1483; the historical Version 9 brand review remains preserved."
   },
   "researchSources": [
     {
@@ -166,5 +195,30 @@
     "path": "brand/BRAND_LOCK.json",
     "migrated": "2026-10-06",
     "note": "Location-only synchronization for the approved standalone private repository."
+  },
+  "interfaceSystem": {
+    "reference": {
+      "file": "reference/command-dashboard-reference.png",
+      "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+      "dimensions": "1672x941",
+      "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+    },
+    "defaultProfile": "Precision · Light",
+    "visualGrammars": [
+      "Precision",
+      "Editorial",
+      "Command"
+    ],
+    "appearances": [
+      "Light",
+      "Dark"
+    ],
+    "invariants": [
+      "The regional map remains deep navy under every profile.",
+      "Agent symbols represent business roles and never use people portraits.",
+      "Saved appearance choices persist across refresh.",
+      "Reduced motion removes the falcon flight and route/icon animation.",
+      "Presentation choices do not alter data, permissions or sourcing behavior."
+    ]
   }
 }

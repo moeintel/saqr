@@ -1,0 +1,95 @@
+{
+  "version": "9.0",
+  "date": "2026-10-06",
+  "method": "Generate and simplify the large-wing ivory Al-Hurr-derived abstract emblem, then typeset Saqr with the bundled Source Serif 4 Semibold font into transparent 3:1 navy and ivory signature variants.",
+  "authorization": "The user replied approved on 6 October 2026 after reviewing the Source Serif 4, navy/ivory/slate direction and the larger-wing revision.",
+  "previousVersion": "PROJECTS/ARCHIVE/BEFORE_SAQR_TYPE_COLOR_2026-10-06",
+  "tool": "Built-in image generation for the falcon emblem; deterministic browser canvas rendering with the bundled Source Serif 4 Semibold font for exact Saqr lettering.",
+  "falcon": {
+    "master": "al-hurr-master-benchmark.png",
+    "masterSha256": "b7958472cd973a38912a8a37ff1ebe506d368bc095bb31d1522d4e50193a07a6",
+    "masterRole": "Sole visual authority for literal Al-Hurr anatomy, pale-white plumage, gray speckling and poses.",
+    "goldmarkSource": {
+      "file": "saqr-goldmark-signature-v7.png",
+      "originalName": "Saqr Falcon Goldmark Logo.png",
+      "sha256": "7518ab7f9dd567f3598aa6b75619fe50c653c155a0adc3933a7531d53fc8cdc3",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    "adoptionSummary": "The approved white Al-Hurr master remains the sole literal anatomy authority. The abstract signature was replaced with a simplified large-wing white-and-slate emblem; the exact previous Goldmark is archived.",
+    "sceneEditPromptSummary": "Replace the brown flying falcon only with the approved white master appearance while retaining its pose and the continuous university-to-market environment.",
+    "priorBrownMasterArchive": "PROJECTS/ARCHIVE/BEFORE_WHITE_AL_HURR_2026-10-06/PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png"
+  },
+  "environment": {
+    "officialKcFront": "kc-official-front.webp",
+    "officialKcSide": "kc-official-side-night.jpg",
+    "officialCampus": "mbzuai-campus-buildings.png",
+    "moodReference": "kc-shell-style-reference.webp",
+    "backgroundSource": {
+      "file": "university-to-market-background-v4.png",
+      "sha256": "8ce59955e4df99d301204613f987cdb988740bb771fd50ef2562b506c584bdbb",
+      "dimensions": "2172x724",
+      "mode": "RGB"
+    },
+    "promptSummary": "Create one continuous 3:1 landscape from the accurately referenced MBZUAI Knowledge Center and campus to a coherent supplier market, using one ground plane and perspective with no panels, fades, icons or floating architecture."
+  },
+  "outputs": {
+    "signature": {
+      "file": "../../../STUDYBOOK/APP/assets/saqr-brand/saqr-signature-al-hurr.png",
+      "sha256": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "composition": "Exact Source Serif 4 Semibold Saqr wordmark in navy #142A3B with simplified ivory-and-slate large-wing falcon on transparent background."
+    },
+    "applicationLogo": {
+      "file": "../../../SAQR/web/src/assets/saqr-signature.png",
+      "sha256": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "assetUrl": "/src/assets/saqr-signature.png?v=9-ivory-falcon"
+    },
+    "universityToMarket": {
+      "file": "../../../STUDYBOOK/APP/assets/saqr-brand/saqr-university-to-market-al-hurr.png",
+      "sha256": "53997b6d2bd7ed669ad5ca847087f003c99df603194cf50385ddf0aea602c1a9",
+      "dimensions": "2172x724",
+      "mode": "RGB",
+      "composition": "Existing continuous university-to-market environment with white Al-Hurr flying left to right in the open-wing catch pose."
+    },
+    "reverseSignature": {
+      "file": "../../../STUDYBOOK/APP/assets/saqr-brand/saqr-signature-ivory-reverse.png",
+      "sha256": "199e1219885ee1e4acf384ab61b9db4245e68ae7f83787eb1747f9783f9a4081",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "composition": "Ivory #F3F0E8 Saqr wordmark with matching large-wing falcon for navy surfaces."
+    },
+    "builtApplicationLogo": {
+      "file": "../../../SAQR/web/dist/assets/saqr-signature.png",
+      "sha256": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a",
+      "dimensions": "2172x724",
+      "mode": "RGBA"
+    }
+  },
+  "poseAuthority": {
+    "file": "al-hurr-master-benchmark.png",
+    "availableVariants": [
+      "side profile",
+      "front view",
+      "wings spread",
+      "gliding",
+      "banking turn",
+      "catch / landing",
+      "stooping dive",
+      "head detail"
+    ],
+    "policy": "Only the approved white Al-Hurr master sheet governs literal falcon imagery. The current Source Serif 4 signature is an abstract product mark."
+  },
+  "exclusions": [
+    "No proposal text, research scope, application behavior or PDF export was changed.",
+    "No wider app UI palette change was made.",
+    "The approved white Al-Hurr master and university-to-market scene are unchanged."
+  ]
+}

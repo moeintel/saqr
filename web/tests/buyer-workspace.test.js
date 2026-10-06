@@ -205,6 +205,9 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Scenario/);
   assert.match(html, /Recorded/);
   assert.match(html, /class="regional-map-scan"/);
+  assert.match(html, /class="falcon-flight is-replaying"/);
+  assert.match(html, /class="regional-agent-route"/);
+  assert.match(html, /class="agent-role-icon"/);
   assert.match(html, /data-agent-stage="brief"/);
   assert.match(html, /data-agent-stage="research"/);
   assert.match(html, /data-agent-stage="qualification"/);

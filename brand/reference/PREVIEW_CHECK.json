@@ -1,35 +1,31 @@
 {
-  "version": "9.0",
-  "checkedAt": "2026-10-06",
-  "url": "http://127.0.0.1:4188/PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-  "desktopViewport": "1707x960",
-  "phoneVerification": "App logo inspected in a 390px iframe viewport: Saqr and the larger-wing falcon remain visible in the compact header; no visual collision with the desk control. The static preview reports a 404 for unavailable backend requests, unrelated to the logo.",
+  "version": "10.0",
+  "checkedAt": "2026-10-07",
+  "url": "http://127.0.0.1:4310/?view=desk",
+  "desktopViewport": "1477x1483",
+  "phoneVerification": "Deferred by explicit user instruction; this controlled change is desktop-only.",
   "results": {
-    "imageCount": 6,
     "brokenImages": 0,
-    "a4WidthPixels": 793.7,
-    "a4HeightPixels": 1122.51,
-    "cornerOverlapsTitle": false,
-    "desktopPageScrollWidth": 1687,
-    "desktopViewportWidth": 1707,
-    "documentOverflow": false,
-    "falconMasterNaturalPixels": "1448x1086",
-    "sceneNaturalPixels": "2172x724",
-    "signatureNaturalPixels": "2172x724"
+    "horizontalOverflowPixels": 0,
+    "scenarioCases": 10,
+    "agentRoleMedallions": 5,
+    "visibleAssignmentRoutes": 5,
+    "defaultProfile": "Precision · Light",
+    "verifiedAlternateProfile": "Editorial · Dark",
+    "mapRemainsDark": true
   },
-  "screenshots": [
-    "brand-signature-v9.png",
-    "app-logo-desktop-v9.png",
-    "app-logo-phone-v9.png"
+  "interactiveReview": [
+    "Appearance changed through keyboard-operable controls and persisted after reload.",
+    "Market Research Agent focus changed the field title, retained the selected route at opacity 1 and dimmed the other four routes to 0.18.",
+    "Replay flight restarted the named falcon-command-flight animation.",
+    "Reduce motion hid the flight and removed the new route and icon animations.",
+    "Scenario and recorded states retained their existing labels and sourcing truth boundary."
   ],
-  "interactiveReview": "The Version 9 brand review loaded all six images, including the ivory reverse, without horizontal overflow. The Saqr app loaded the new transparent logo at desktop and 390px phone widths; the separate descriptor rendered in Inter Semibold uppercase.",
   "visualInspection": [
-    "The official signature uses exact Source Serif 4 Semibold Saqr lettering in navy, with an ivory-and-slate abstract falcon and the approved larger swept wings.",
-    "The matching ivory reverse remains legible on deep navy.",
-    "The approved white Al-Hurr master remains the sole literal falcon authority and is unchanged.",
-    "The university-to-market scene remains unchanged and shows the white Al-Hurr.",
-    "All six brand review images loaded; no desktop overflow was observed.",
-    "The app logo is visible at desktop and 390px phone widths. Static-server backend 404s are outside this logo change.",
-    "The A4 placement preview uses the new logo without changing proposal text or exported PDFs."
+    "The application frame is substantially lighter in the default profile while the UAE command field stays deep navy.",
+    "The exact text wordmark prevents Saqr letter drift; the compact emblem no longer forces a wide raster lockup into the rail.",
+    "Five specialist roles use distinct procurement medallions with no human portraits.",
+    "The horizontal scan, luminous routes and restrained flight create movement without obscuring the map or case truth.",
+    "The light field stream remains readable beneath the command map; the alternate dark profile remains coherent."
   ]
 }

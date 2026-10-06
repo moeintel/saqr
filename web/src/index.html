@@ -1,22 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-visual-style="precision" data-appearance="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf9f5" />
+    <meta name="theme-color" content="#f4f1e9" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
-    <link rel="icon" type="image/png" href="/src/assets/saqr-signature.png?v=9-ivory-falcon" />
-    <link rel="stylesheet" href="/src/styles.css?v=20261006-14" />
+    <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem("saqr.visualProfile") || "{}");
+        const styles = new Set(["precision", "editorial", "command"]);
+        const appearances = new Set(["light", "dark"]);
+        if (styles.has(saved.style)) document.documentElement.dataset.visualStyle = saved.style;
+        if (appearances.has(saved.appearance)) document.documentElement.dataset.appearance = saved.appearance;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/styles.css?v=20261007-1" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
     <div id="app" class="app-shell" aria-busy="true">
       <aside class="navigation" aria-label="Sourcing cases">
         <div class="identity">
-          <img
-            src="/src/assets/saqr-signature.png?v=9-ivory-falcon"
-            alt="Saqr logo with a white falcon and large swept wings"
-          /><span>Autonomous Sourcing Intelligence</span>
+          <div class="identity-lockup">
+            <strong>Saqr</strong>
+            <img src="/src/assets/saqr-emblem.png?v=10-command" alt="" />
+          </div>
+          <span>Autonomous Sourcing Intelligence</span>
         </div>
         <button id="sourcing-desk" class="desk-nav" type="button">
           <span aria-hidden="true">⌂</span><span><strong>Sourcing desk</strong><small>Cases needing your attention</small></span>
@@ -39,6 +49,22 @@
           class="case-list"
           aria-label="Saved sourcing cases"
         ></nav>
+        <details id="appearance-settings" class="appearance-settings">
+          <summary><span>Appearance</span><small id="appearance-summary">Precision · Light</small></summary>
+          <div class="appearance-settings-panel">
+            <span>Visual grammar</span>
+            <div class="appearance-options" aria-label="Visual grammar">
+              <button type="button" data-visual-style="precision">Precision</button>
+              <button type="button" data-visual-style="editorial">Editorial</button>
+              <button type="button" data-visual-style="command">Command</button>
+            </div>
+            <span>Canvas</span>
+            <div class="appearance-options" aria-label="Canvas appearance">
+              <button type="button" data-appearance="light">Light</button>
+              <button type="button" data-appearance="dark">Dark</button>
+            </div>
+          </div>
+        </details>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
           <p>
@@ -263,6 +289,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261006-14"></script>
+    <script type="module" src="/src/app.js?v=20261007-1"></script>
   </body>
 </html>

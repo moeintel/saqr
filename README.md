@@ -33,6 +33,8 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
 3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load labelled development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data.
 
+   The desktop appearance control saves **Precision**, **Editorial** or **Command** with a **Light** or **Dark** canvas. The regional sourcing map remains deep navy in every profile so routes, specialist roles and buyer gates keep one stable operating language.
+
 4. In a second terminal, keep the worker running for deadlines and restart recovery:
 
    ```bash
@@ -44,7 +46,7 @@ Runtime state is stored under `var/`. Use `saqr-worker --once` for one recovery 
 
 ## Buyer journey
 
-1. **Sourcing desk:** start from an attention-ordered list of saved cases. Work state and decision readiness stay separate; modest filters use recorded state rather than invented scores.
+1. **Sourcing desk:** supervise recorded cases or the labelled ten-case scenario from the regional command field. Select a region, specialist or case state to see its exact operating context; no missing location or progress is inferred.
 2. **Case desk:** inspect the current request, one next action, the five-role run and current supplier position. Expand the brief, history and activity only when needed.
 3. **Suppliers:** inspect latest terms first, see recorded changes from the preceding quotation, keep missing conditions explicit and retain the correspondence thread. Supplier replies resume an existing run.
 4. **Evidence and Decision:** inspect source passage, scope, date and version beside the work. Mandatory gates precede deterministic totals; changed inputs make prior comparisons historical until refreshed. The buyer makes the commercial decision.

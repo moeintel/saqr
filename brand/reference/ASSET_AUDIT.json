@@ -1,5 +1,5 @@
 {
-  "version": "9.0",
+  "version": "10.0",
   "masterReferences": [
     {
       "file": "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png",
@@ -71,6 +71,24 @@
       "sha256": "53997b6d2bd7ed669ad5ca847087f003c99df603194cf50385ddf0aea602c1a9",
       "dimensions": "2172x724",
       "mode": "RGB"
+    },
+    {
+      "file": "../web/src/assets/saqr-emblem.png",
+      "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
+      "dimensions": "1312x1199",
+      "mode": "RGBA"
+    },
+    {
+      "file": "../web/src/assets/al-hurr-flight.png",
+      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
+      "dimensions": "1536x1024",
+      "mode": "RGBA"
+    },
+    {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA"
     }
   ],
   "protectedProjectSource": {
@@ -116,5 +134,18 @@
       "Proposal wording and PDFs",
       "Broader app UI palette and behavior"
     ]
+  },
+  "interfaceReference": {
+    "file": "reference/command-dashboard-reference.png",
+    "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+    "dimensions": "1672x941",
+    "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+  },
+  "approvedInterfaceChange": {
+    "approval": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
+    "defaultProfile": "Precision · Light",
+    "darkMapInvariant": true,
+    "peoplePortraitsUsed": false,
+    "historicalBrandVersion": "brand/history/BRAND_LOCK.v9.json"
   }
 }

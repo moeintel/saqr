@@ -334,7 +334,16 @@ function regionCounts(cases) {
   return counts;
 }
 
-function renderMap(selectedRegion, counts, mode) {
+const MAP_COMMAND_HUB = { x: 430, y: 684 };
+const MAP_AGENT_OFFSETS = [
+  { x: -34, y: -42 },
+  { x: 18, y: -46 },
+  { x: 34, y: 8 },
+  { x: -48, y: 12 },
+  { x: 4, y: 36 },
+];
+
+function renderMap(selectedRegion, counts, mode, agents) {
   const stateLabel = mode === "scenario" ? "illustrative" : "recorded";
   const regions = REGIONS.map(({ name, id, x, y }, index) => {
     const selected = selectedRegion === name;
@@ -344,7 +353,22 @@ function renderMap(selectedRegion, counts, mode) {
       : `<circle class="regional-map-core" cx="${x}" cy="${y}" r="4"></circle>`;
     return `<g class="regional-map-region" role="button" tabindex="0" style="--scan-delay:${(y / 788 * 4.8).toFixed(2)}s" data-desk-region="${escape(name)}" data-selected="${String(selected)}" data-has-cases="${String(count > 0)}" aria-label="${escape(name)} · ${count} ${stateLabel} ${count === 1 ? "case" : "cases"}"><use href="/src/assets/uae-emirates.svg#${id}"></use>${beacon}<text x="${x}" y="${y - 18}">${escape(name)}</text></g>`;
   }).join("");
-  return `<svg class="regional-map" viewBox="0 0 1000 788" role="group" aria-labelledby="regional-map-title regional-map-description"><title id="regional-map-title">United Arab Emirates sourcing field</title><desc id="regional-map-description">Choose an emirate to inspect ${stateLabel} case assignments. UAE-wide recorded cases are not assigned to a region.</desc>${regions}</svg>`;
+  const assignedAgents = agents.flatMap((agent, index) => {
+    const regionName = agent.current ? recordedEmirate(agent.current.item) : null;
+    const region = REGIONS.find((item) => item.name === regionName);
+    if (!region) return [];
+    return [{ agent, index, region, offset: MAP_AGENT_OFFSETS[index] }];
+  });
+  const routes = assignedAgents.map(({ agent, index, region }) => {
+    const bendX = (MAP_COMMAND_HUB.x + region.x) / 2 + (index - 2) * 22;
+    const bendY = Math.min(MAP_COMMAND_HUB.y, region.y) - 105 - index * 8;
+    return `<path class="regional-agent-route" data-agent-stage="${agent.stage}" style="--route-delay:${index * 180}ms" d="M ${MAP_COMMAND_HUB.x} ${MAP_COMMAND_HUB.y} Q ${bendX.toFixed(1)} ${bendY.toFixed(1)} ${region.x} ${region.y}"></path>`;
+  }).join("");
+  const agentMarkers = assignedAgents.map(({ agent, region, offset }) => {
+    const state = agentState(agent);
+    return `<foreignObject class="regional-map-agent-object" x="${region.x + offset.x - 24}" y="${region.y + offset.y - 24}" width="48" height="48"><button xmlns="http://www.w3.org/1999/xhtml" class="regional-map-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" data-tone="${state.tone}" aria-label="Follow ${escape(agent.name)} · ${escape(state.title)}"><span class="agent-role-icon" aria-hidden="true"></span></button></foreignObject>`;
+  }).join("");
+  return `<svg class="regional-map" viewBox="0 0 1000 788" role="group" aria-labelledby="regional-map-title regional-map-description"><title id="regional-map-title">United Arab Emirates sourcing field</title><desc id="regional-map-description">Choose an emirate or specialist to inspect ${stateLabel} case assignments. UAE-wide recorded cases are not assigned to a region.</desc><g class="regional-route-layer" aria-hidden="true"><circle class="regional-command-hub" cx="${MAP_COMMAND_HUB.x}" cy="${MAP_COMMAND_HUB.y}" r="7"></circle></g>${regions}<g class="regional-route-layer" aria-hidden="true">${routes}</g><g class="regional-map-agent-layer">${agentMarkers}</g></svg>`;
 }
 
 function agentState(agent) {
@@ -366,9 +390,8 @@ function agentState(agent) {
 function renderAgent(agent, selected) {
   const state = agentState(agent);
   const assignment = agent.current?.item;
-  const index = SOURCING_AGENTS.findIndex((item) => item.stage === agent.stage) + 1;
   const count = `${agent.assignments.length} ${agent.assignments.length === 1 ? "assignment" : "assignments"}`;
-  return `<button class="regional-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" aria-pressed="${String(selected)}" data-tone="${state.tone}"><span class="regional-agent-index">${String(index).padStart(2, "0")}</span><span class="regional-agent-copy"><strong>${escape(agent.name)}</strong><small>${escape(state.title)} · ${count}${assignment ? ` · ${escape(currentTitle(assignment))}` : ""}</small><span class="regional-agent-detail">${escape(state.detail)}</span></span><span class="regional-agent-mark" aria-hidden="true"></span></button>`;
+  return `<button class="regional-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" aria-pressed="${String(selected)}" data-tone="${state.tone}"><span class="agent-role-icon" aria-hidden="true"></span><span class="regional-agent-copy"><strong>${escape(agent.name)}</strong><small>${escape(state.title)} · ${count}${assignment ? ` · ${escape(currentTitle(assignment))}` : ""}</small><span class="regional-agent-detail">${escape(state.detail)}</span></span><span class="regional-agent-state" aria-hidden="true"></span></button>`;
 }
 
 function renderFieldCase(item, index, options) {
@@ -494,9 +517,10 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
       ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Cases could not be refreshed.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
       <div class="regional-operating-field">
         <section class="regional-map-panel" aria-label="Emirate coverage">
-          <header><div><span class="eyebrow">EMIRATE COVERAGE</span><h3>${options.region === "all" ? "Select a region to inspect activity" : escape(options.region)}</h3></div><button type="button" data-desk-region="all" aria-pressed="${String(options.region === "all")}">All regions</button></header>
+          <header><div><span class="eyebrow">EMIRATE COVERAGE</span><h3>${options.region === "all" ? "Select a region to inspect activity" : escape(options.region)}</h3></div><div class="regional-map-actions"><button type="button" data-action="replay-falcon">Replay flight</button><button type="button" data-desk-region="all" aria-pressed="${String(options.region === "all")}">All regions</button></div></header>
           <div class="regional-map-scan" aria-hidden="true"></div>
-          ${renderMap(options.region, regions, options.mode)}
+          <div class="falcon-flight is-replaying" aria-hidden="true"><img src="/src/assets/al-hurr-flight.png?v=10-command" alt=""></div>
+          ${renderMap(options.region, regions, options.mode, agents)}
           <div class="regional-map-status"><span>${explicitRegions ? `${explicitRegions} region-specific ${explicitRegions === 1 ? "case" : "cases"}` : "No emirate-specific case location recorded"}</span><small>${options.mode === "scenario" ? "Activity beacons belong to the labelled scenario." : "UAE-wide cases remain visible in the field stream."}</small></div>
         </section>
         <aside class="regional-agent-panel" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents">
