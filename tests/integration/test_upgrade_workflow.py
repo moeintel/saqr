@@ -70,6 +70,93 @@ def use_model(client, sources=None):
     )
 
 
+def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
+    client.app.state.flow.model = ReplayModelService(
+        {
+            "intake": {
+                "title": "Leadership event photography",
+                "category": "professional-services",
+                "jurisdiction": "UAE",
+                "requirements": [
+                    {
+                        "key": "photographer_count",
+                        "label": "Professional photographers",
+                        "value": 2,
+                        "mandatory": True,
+                        "operator": "gte",
+                        "unit": "people",
+                    },
+                    {
+                        "key": "usage_rights",
+                        "label": "Event image usage rights",
+                        "value": True,
+                        "mandatory": True,
+                        "operator": "true",
+                        "unit": None,
+                    },
+                ],
+                "unresolved_questions": [
+                    {
+                        "key": "maximum_budget",
+                        "label": "Maximum budget",
+                        "question": "What is the maximum budget, if fixed?",
+                        "mandatory": True,
+                        "operator": "lte",
+                        "unit": "AED",
+                    }
+                ],
+            }
+        }
+    )
+    interpretation = client.post(
+        "/api/intake/interpret",
+        json={
+            "description": "We need two professional photographers for a leadership event in Abu Dhabi with image usage rights."
+        },
+    )
+    assert interpretation.status_code == 200
+    proposal = interpretation.json()
+    assert proposal["interpretation_mode"] == "model"
+    assert proposal["attribution"]["label"] == "Development replay"
+    assert proposal["requirements"][0]["value"] == 2
+    assert client.get("/api/cases").json() == []
+
+    created = client.post(
+        "/api/cases",
+        json={
+            "title": proposal["title"],
+            "description": proposal["description"],
+            "category": proposal["category"],
+            "jurisdiction": proposal["jurisdiction"],
+            "requirements": proposal["requirements"],
+            "unresolved_questions": [
+                proposal["unresolved_questions"][0]["question"]
+            ],
+        },
+    )
+    assert created.status_code == 201
+    case = created.json()
+    assert case["active_requirement_version"] == 1
+    assert [q["question"] for q in case["questions"] if q["status"] == "open"] == [
+        "What is the maximum budget, if fixed?"
+    ]
+    assert not case["suppliers"] and not case["messages"]
+
+
+def test_intake_labels_deterministic_fallback_when_model_is_unavailable(client):
+    response = client.post(
+        "/api/intake/interpret",
+        json={"description": "Please find suitable chairs for our team."},
+    )
+    assert response.status_code == 200
+    proposal = response.json()
+    assert proposal["interpretation_mode"] == "deterministic_fallback"
+    assert proposal["attribution"]["label"] == "Deterministic extraction"
+    assert "K2 was unavailable" in proposal["notice"]
+    assert proposal["unresolved_questions"]
+    assert client.get("/api/cases").json() == []
+
+
 def test_draft_persistence_idempotency_and_fact_preservation(client, app_paths):
     case, url = setup_case(client)
     use_model(client)

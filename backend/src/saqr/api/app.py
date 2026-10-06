@@ -16,6 +16,7 @@ from saqr.contracts.schemas import (
     CaseCreate,
     DraftInput,
     DraftUpdate,
+    IntakeInterpretationInput,
     QuestionResolution,
     EvidenceInput,
     EventInput,
@@ -117,6 +118,12 @@ def create_app(
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
         return repository.list_cases()
+
+    @app.post("/api/intake/interpret")
+    def interpret_intake(
+        payload: IntakeInterpretationInput, workflow: Flow
+    ) -> dict[str, Any]:
+        return workflow.interpret_request(payload.model_dump())
 
     @app.post("/api/cases", status_code=201)
     def create_case(

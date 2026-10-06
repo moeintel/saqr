@@ -1747,14 +1747,319 @@ form .checkbox-label {
   margin-top: 12px;
 }
 .request-dialog {
-  max-width: 680px;
+  width: min(1220px, calc(100vw - 54px));
+  max-width: 1220px;
+  max-height: calc(100vh - 44px);
+  padding: 0;
+  overflow: auto;
+  background: #f8f7f2;
 }
-.request-dialog .section-heading {
+.request-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(250 249 245 / 96%);
+  backdrop-filter: blur(12px);
 }
-.request-dialog .section-heading h2 {
-  margin-top: 7px;
+.request-dialog-head h2 {
+  margin-top: 5px;
+  font-size: 30px;
 }
+.request-dialog-head p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.request-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 690px;
+  margin: 0 auto;
+  padding: 18px 24px;
+}
+.request-progress > span {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  color: #89908b;
+}
+.request-progress > span:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  right: 9px;
+  width: calc(100% - 100px);
+  height: 1px;
+  background: #d9ddd7;
+  content: "";
+}
+.request-progress b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #d5d9d3;
+  border-radius: 50%;
+  font-size: 9px;
+}
+.request-progress strong,
+.request-progress small {
+  display: block;
+}
+.request-progress strong { color: inherit; font-size: 11px; }
+.request-progress small { font-size: 9px; }
+.request-progress .current { color: var(--ink); }
+.request-progress .current b {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: white;
+}
+.request-error {
+  margin: 0 28px 18px;
+  padding: 11px 13px;
+  border-left: 3px solid var(--red);
+  background: #fff1ed;
+}
+.request-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 0;
+  min-height: 530px;
+  border-top: 1px solid var(--line);
+}
+.request-composer {
+  padding: 42px 48px;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+.request-composer > label {
+  margin: 0;
+  color: var(--ink);
+  font: 32px/1.18 SourceSerif, Georgia, serif;
+}
+.request-composer > p {
+  max-width: 620px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.request-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 265px;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #bfcac3;
+  border-radius: 7px 7px 0 0;
+  background: #fff;
+  color: var(--ink);
+  font: 20px/1.55 SourceSerif, Georgia, serif;
+  resize: vertical;
+}
+.request-composer textarea:focus {
+  outline: 3px solid rgb(24 91 82 / 13%);
+  outline-offset: 0;
+  border-color: var(--teal);
+}
+.request-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px;
+  border: 1px solid #bfcac3;
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+  background: #fbfcf9;
+}
+.request-attachment {
+  margin: 0;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 600;
+}
+.request-attachment input {
+  max-width: 225px;
+  padding: 4px 0 0;
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+}
+.request-guidance {
+  padding: 42px 27px;
+  background: #f2efe6;
+}
+.request-guidance > p {
+  margin-top: 12px;
+  color: var(--body);
+  font: 20px/1.45 SourceSerif, Georgia, serif;
+}
+.request-trust {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 11px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #d9d2c3;
+}
+.request-trust > b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: #233e38;
+  color: #edc26d;
+  font-size: 10px;
+}
+.request-trust strong,
+.request-trust small { display: block; }
+.request-trust strong { color: var(--ink); font-size: 11px; }
+.request-trust small { margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+.request-review {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.request-source {
+  padding: 32px 26px;
+  border-right: 1px solid var(--line);
+  background: #f2efe6;
+}
+.request-source > p {
+  margin: 13px 0 20px;
+  color: var(--body);
+  font: 17px/1.6 SourceSerif, Georgia, serif;
+  white-space: pre-wrap;
+}
+.request-brief { min-width: 0; padding: 32px 36px; }
+.request-brief-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+.request-brief-head h3 {
+  margin-top: 4px;
+  font: 28px/1.2 SourceSerif, Georgia, serif;
+}
+.request-brief-head p {
+  max-width: 570px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.request-assistant {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #faf8f1;
+}
+.request-assistant img { width: 34px; height: 42px; object-fit: contain; }
+.request-assistant strong,
+.request-assistant small { display: block; }
+.request-assistant strong { color: var(--ink); font-size: 10px; }
+.request-assistant small { margin-top: 2px; color: var(--muted); font-size: 8px; }
+.request-identity-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(170px, .8fr) minmax(150px, .65fr);
+  gap: 16px;
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.request-identity-fields label,
+.intake-requirement label,
+.intake-question { margin-bottom: 0; color: var(--muted); font-size: 9px; letter-spacing: .35px; text-transform: uppercase; }
+.request-identity-fields input,
+.intake-requirement input,
+.intake-requirement select,
+.intake-question input { color: var(--ink); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.request-document-section { padding-top: 18px; }
+.request-document-section > span,
+.request-authority > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+.intake-requirement {
+  display: grid;
+  grid-template-columns: 20px minmax(180px, 1.45fr) minmax(130px, 1fr) 94px 82px;
+  gap: 9px;
+  align-items: end;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.intake-check {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #edf4f0;
+  color: var(--teal);
+  font-size: 9px;
+}
+.intake-mandatory {
+  grid-column: 2 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+}
+.intake-mandatory input { width: auto; }
+.request-questions {
+  margin-top: 22px;
+  padding: 19px;
+  border-left: 3px solid var(--gold);
+  background: #faf5e9;
+}
+.request-questions > h3 { font: 22px/1.2 SourceSerif, Georgia, serif; }
+.request-questions > p { margin: 4px 0 10px; color: var(--muted); font-size: 10px; }
+.intake-question {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(220px, .8fr);
+  gap: 7px 16px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid #dfd5c0;
+  text-transform: none;
+}
+.intake-question > span { color: var(--ink); font-size: 11px; font-weight: 600; }
+.intake-question > small { grid-column: 1; color: var(--muted); font-size: 8px; font-weight: 400; }
+.intake-question > input { grid-column: 2; grid-row: 1 / span 2; }
+.request-authority {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.request-authority strong { color: var(--ink); font-size: 12px; }
+.request-authority p { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.request-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-top: 20px;
+}
+.request-confirmation > p { max-width: 390px; color: var(--muted); font-size: 10px; }
+.request-confirmation > div { display: flex; gap: 9px; }
 .work-content {
   min-width: 0;
 }

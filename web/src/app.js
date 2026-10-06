@@ -316,7 +316,12 @@ async function contentSubmit(event) {
   });
 }
 function bindEvents() {
-  bindRequestForm({ dialog: $("request-dialog"), form: $("request-form"), onCreate: createCase });
+  bindRequestForm({
+    dialog: $("request-dialog"),
+    form: $("request-form"),
+    onInterpret: api.interpretIntake,
+    onCreate: createCase,
+  });
   $("sourcing-desk").addEventListener("click", () => openDesk());
   $("back-to-desk").addEventListener("click", () => openDesk());
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });

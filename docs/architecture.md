@@ -78,3 +78,11 @@ The case workspace now keeps one visible sourcing journey: Define, Explore, Qual
 The Case desk presents one connected case-in-motion surface. It links the buyer outcome, the supplier field and the commercial outcome while preserving the existing supplier, evidence and decision views. The buyer station holds one next commercial action, separate work and decision states, comparable-offer and unresolved-condition counts, and the existing Mira/Rami companion. It does not add a score, hidden workflow state or commercial authority.
 
 Recorded-journey replay animates only stages backed by the case record. Live polling still highlights a newly observed saved change once. Reduced-motion preference disables the replay. The same deterministic gates, Model Service boundary, ACC boundary, supplier permissions and buyer authority remain unchanged.
+
+## AI-guided request intake — 6 October 2026
+
+The buyer now starts with the desired outcome in natural language and may attach an existing brief. `POST /api/intake/interpret` sends that text through the shared Model Service and asks for an editable title, category, jurisdiction, structured requirements and only questions that can change supplier qualification or commercial comparison. The request is treated as untrusted data, and the prompt forbids invented budgets, dates, evidence, suppliers, permissions and completed actions.
+
+Model output is validated against the intake contract before it reaches the review screen. Duplicate keys and empty known requirements are rejected. The intake call has a 15-second request limit; an unavailable, slow or malformed model produces a clearly labelled deterministic baseline with general sourcing questions. No case exists at this stage.
+
+The buyer edits the proposed brief and chooses which questions to answer. An answer becomes a structured requirement using the question's saved key, label, operator and unit. An unanswered question stays explicit. Only **Confirm brief & create case** writes requirement version 1 and opens the existing case desk. The intake never adds a supplier, sends a message, creates an outbox intent or grants commercial authority.

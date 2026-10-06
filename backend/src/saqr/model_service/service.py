@@ -16,6 +16,7 @@ class ModelRequest:
     response_schema: dict[str, Any]
     case_id: str | None = None
     prompt_version: str = "v1"
+    timeout_seconds: int | None = None
 
 
 @dataclass(frozen=True)

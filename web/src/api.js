@@ -26,6 +26,7 @@ const send = (path, body, method = "POST") =>
 const casePath = (id) => `/api/cases/${encodeURIComponent(id)}`;
 export const api = {
   health: () => request("/api/health"),
+  interpretIntake: (body) => send("/api/intake/interpret", body),
   listCases: () => request("/api/cases"),
   getCase: (id) => request(casePath(id)),
   getKnowledge: (id) => request(`${casePath(id)}/knowledge`),

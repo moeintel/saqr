@@ -19,6 +19,7 @@ import {
   renderCaseJourney,
   renderWorkflow,
 } from "../src/components/workflow-view.js";
+import { buildCasePayload } from "../src/requests/form.js";
 
 function caseRecord(overrides = {}) {
   return {
@@ -58,6 +59,32 @@ function caseRecord(overrides = {}) {
     ...overrides,
   };
 }
+
+test("intake confirmation turns answers into requirements and preserves unknowns", () => {
+  const interpretation = {
+    title: "Event photography",
+    description: "We need two event photographers.",
+    category: "professional-services",
+    jurisdiction: "UAE",
+    language: "en",
+    requirements: [{ key: "photographer_count", label: "Photographers", value: 2, mandatory: true, operator: "gte", unit: "people" }],
+    unresolved_questions: [
+      { key: "maximum_budget", label: "Maximum budget", question: "What is the maximum budget?", mandatory: true, operator: "lte", unit: "AED" },
+      { key: "raw_files", label: "Raw files", question: "Should raw files be included?", mandatory: true, operator: "equals", unit: null },
+    ],
+  };
+  const payload = buildCasePayload(interpretation, {
+    title: "Leadership event photography",
+    category: interpretation.category,
+    jurisdiction: interpretation.jurisdiction,
+    requirements: interpretation.requirements,
+    answers: ["9000", ""],
+  });
+  assert.equal(payload.requirements.at(-1).value, 9000);
+  assert.equal(payload.requirements.at(-1).operator, "lte");
+  assert.deepEqual(payload.unresolved_questions, ["Should raw files be included?"]);
+  assert.equal(payload.title, "Leadership event photography");
+});
 
 test("buyer queue gives unresolved questions priority", () => {
   const item = caseRecord({ open_question_count: 2 });

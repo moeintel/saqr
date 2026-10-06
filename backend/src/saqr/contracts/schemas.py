@@ -41,6 +41,30 @@ class RequirementInput(BaseModel):
     unit: str | None = None
 
 
+class IntakeInterpretationInput(BaseModel):
+    description: str = Field(min_length=10, max_length=10_000)
+    language: str = Field(default="en", min_length=2, max_length=12)
+
+
+class IntakeQuestion(BaseModel):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=160)
+    question: str = Field(min_length=3, max_length=500)
+    mandatory: bool = True
+    operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
+    unit: str | None = None
+
+
+class IntakeProposal(BaseModel):
+    title: str = Field(min_length=3, max_length=180)
+    category: str = Field(min_length=2, max_length=120)
+    jurisdiction: str = Field(min_length=2, max_length=120)
+    requirements: list[RequirementInput] = Field(default_factory=list, max_length=40)
+    unresolved_questions: list[IntakeQuestion] = Field(
+        default_factory=list, max_length=20
+    )
+
+
 class CaseCreate(BaseModel):
     title: str = Field(min_length=3, max_length=180)
     description: str = Field(min_length=10, max_length=10_000)
@@ -50,6 +74,7 @@ class CaseCreate(BaseModel):
     mandate: MandateInput = Field(default_factory=MandateInput)
     completion: CompletionInput = Field(default_factory=CompletionInput)
     requirements: list[RequirementInput] | None = None
+    unresolved_questions: list[str] = Field(default_factory=list, max_length=20)
 
 
 class RequirementRevision(BaseModel):

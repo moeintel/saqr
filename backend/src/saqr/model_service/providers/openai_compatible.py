@@ -43,7 +43,8 @@ class OpenAICompatibleProvider:
             method="POST",
         )
         try:
-            with urlopen(http_request, timeout=self.timeout_seconds) as response:
+            timeout_seconds = request.timeout_seconds or self.timeout_seconds
+            with urlopen(http_request, timeout=timeout_seconds) as response:
                 payload = json.loads(response.read().decode("utf-8"))
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
             raise ModelUnavailable(f"Configured model request failed: {exc}") from exc
