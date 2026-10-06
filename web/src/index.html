@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#faf9f5" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
-    <link rel="icon" type="image/png" href="/src/assets/saqr-signature.png?v=7-goldmark" />
-    <link rel="stylesheet" href="/src/styles.css?v=20261006-9" />
+    <link rel="icon" type="image/png" href="/src/assets/saqr-signature.png?v=9-ivory-falcon" />
+    <link rel="stylesheet" href="/src/styles.css?v=20261006-10" />
   </head>
-  <body>
+  <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
     <div id="app" class="app-shell" aria-busy="true">
       <aside class="navigation" aria-label="Sourcing cases">
         <div class="identity">
           <img
-            src="/src/assets/saqr-signature.png?v=7-goldmark"
-            alt="Saqr Goldmark logo with an integrated falcon head and wing emblem"
+            src="/src/assets/saqr-signature.png?v=9-ivory-falcon"
+            alt="Saqr logo with a white falcon and large swept wings"
           /><span>Autonomous Sourcing Intelligence</span>
         </div>
         <button id="sourcing-desk" class="desk-nav" type="button">
@@ -155,9 +155,9 @@
       <form id="request-form" method="dialog">
         <header class="request-dialog-head">
           <div>
-            <span class="eyebrow">NEW SOURCING CASE</span>
-            <h2>Tell Saqr the outcome you need</h2>
-            <p>Saqr will propose the brief. You review every commercial fact before a case is created.</p>
+            <span class="eyebrow">NEW SOURCING CASE / INTENT TO BRIEF</span>
+            <h2>From intent to brief.</h2>
+            <p>Tell Saqr what the market must deliver. Review every commercial fact before a case is created.</p>
           </div>
           <button
             class="icon-button"
@@ -170,14 +170,14 @@
           </button>
         </header>
         <nav class="request-progress" aria-label="Request creation steps">
-          <span class="current" data-intake-progress="request"><b>1</b><strong>Tell Saqr</strong><small>Your outcome</small></span>
-          <span data-intake-progress="review"><b>2</b><strong>Review brief</strong><small>Facts and gaps</small></span>
-          <span data-intake-progress="confirm"><b>3</b><strong>Launch case</strong><small>You confirm</small></span>
+          <span class="current" data-intake-progress="request"><b>01</b><strong>Tell Saqr</strong><small>Your outcome</small></span>
+          <span data-intake-progress="review"><b>02</b><strong>Review brief</strong><small>Facts and gaps</small></span>
+          <span data-intake-progress="confirm"><b>03</b><strong>Launch case</strong><small>You confirm</small></span>
         </nav>
         <p id="request-error" class="form-error request-error" role="alert" hidden></p>
         <section class="request-entry" data-intake-stage="request">
           <div class="request-composer">
-            <label for="request-description">Describe the result you need</label>
+            <label for="request-description">Tell Saqr what the market must deliver</label>
             <p>Write naturally. Include the outcome, timing, location, constraints and anything that must not change.</p>
             <textarea
             id="request-description"
@@ -261,6 +261,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261006-9"></script>
+    <script type="module" src="/src/app.js?v=20261006-10"></script>
   </body>
 </html>

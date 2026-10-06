@@ -171,8 +171,12 @@ test("buyer queue presents recorded requirements and the next real action", () =
   });
   const html = renderSourcingDesk([item]);
   assert.match(html, /1 case needs your judgment/);
+  assert.match(html, /Sourcing portfolio\./);
+  assert.match(html, /class="portfolio-sheet"/);
+  assert.match(html, /id="portfolio-register"/);
   assert.match(html, /Requested quantity: 250 units/);
   assert.match(html, /Review the brief/);
+  assert.match(html, /Commercial authority remains with the buyer/);
   assert.match(html, /does not invent a savings score, confidence score or unread count/i);
   assert.doesNotMatch(html, /data-(?:confidence|savings)-score/i);
 });
@@ -309,7 +313,9 @@ test("case desk presents one persistent buyer station beside the case motion", (
     person: "mira",
     health: {},
   });
-  assert.match(html, /class="case-command-grid"/);
+  assert.match(html, /class="case-command-grid case-editorial-layout"/);
+  assert.match(html, /class="case-operating-sheet"/);
+  assert.match(html, /What the market must satisfy/);
   assert.match(html, /BUYER STATION/);
   assert.match(html, /Your next commercial move/);
   assert.equal((html.match(/BUYER STATION/g) || []).length, 1);
