@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { orderedCases, renderSourcingDesk } from "../src/cases/desk.js";
+import {
+  SCENARIO_CASES,
+  agentPortfolio,
+  orderedCases,
+  recordedEmirate,
+  renderSourcingDesk,
+} from "../src/cases/desk.js";
 import {
   caseBucket,
   decisionState,
@@ -160,7 +166,7 @@ test("queue ordering is deterministic by buyer need then recency", () => {
   ]);
 });
 
-test("buyer queue presents recorded requirements and the next real action", () => {
+test("regional command presents recorded cases and the next real action", () => {
   const item = caseRecord({
     category: "repeat-purchase-goods",
     open_question_count: 1,
@@ -170,15 +176,70 @@ test("buyer queue presents recorded requirements and the next real action", () =
     },
   });
   const html = renderSourcingDesk([item]);
-  assert.match(html, /1 case needs your judgment/);
-  assert.match(html, /Sourcing portfolio\./);
-  assert.match(html, /class="portfolio-sheet"/);
-  assert.match(html, /id="portfolio-register"/);
-  assert.match(html, /Requested quantity: 250 units/);
-  assert.match(html, /Review the brief/);
+  assert.match(html, /See the sourcing field before opening a case\./);
+  assert.match(html, /Where Saqr is working now\./);
+  assert.match(html, /Five specialists\./);
+  assert.match(html, /Sourcing Brief Agent/);
+  assert.match(html, /Market Research Agent/);
+  assert.match(html, /Qualification Agent/);
+  assert.match(html, /Outreach &amp; Negotiation Agent/);
+  assert.match(html, /Commercial Comparison Agent/);
+  assert.match(html, /UAE-wide · emirate not specified/);
+  assert.match(html, /brief needs your judgment/i);
   assert.match(html, /Commercial authority remains with the buyer/);
-  assert.match(html, /does not invent a savings score, confidence score or unread count/i);
+  assert.match(html, /does not invent location, progress, savings or confidence/i);
   assert.doesNotMatch(html, /data-(?:confidence|savings)-score/i);
+});
+
+test("regional command scenario exposes ten labelled illustrative cases", () => {
+  const html = renderSourcingDesk([], { mode: "scenario" });
+  assert.equal(SCENARIO_CASES.length, 10);
+  const caseIds = new Set([...html.matchAll(/data-desk-case="(scenario-[^"]+)"/g)].map((match) => match[1]));
+  assert.equal(caseIds.size, 10);
+  assert.match(html, /INTERACTIVE SCENARIO/);
+  assert.match(html, /10 illustrative cases/);
+  assert.match(html, /not live procurement data/i);
+  assert.match(html, /Two professional event photographers/);
+  assert.match(html, /Fleet EV charging installation/);
+  assert.match(html, /Temperature-controlled courier contract/);
+  assert.match(html, /Scenario/);
+  assert.match(html, /Recorded/);
+  assert.match(html, /class="regional-map-scan"/);
+  assert.match(html, /data-agent-stage="brief"/);
+  assert.match(html, /data-agent-stage="research"/);
+  assert.match(html, /data-agent-stage="qualification"/);
+  assert.match(html, /data-agent-stage="outreach"/);
+  assert.match(html, /data-agent-stage="comparison"/);
+  assert.match(html, /data-focus-agent="all"/);
+});
+
+test("regional command does not infer an emirate from a UAE-wide case", () => {
+  assert.equal(recordedEmirate(caseRecord({ jurisdiction: "UAE" })), null);
+  assert.equal(recordedEmirate(caseRecord({ jurisdiction: "Not specified" })), null);
+  assert.equal(recordedEmirate(caseRecord({ jurisdiction: "Abu Dhabi, UAE" })), "Abu Dhabi");
+  assert.equal(recordedEmirate(caseRecord({ jurisdiction: "Ras Al Khaimah" })), "Ras Al Khaimah");
+});
+
+test("agent field derives engagement from saved workflow steps", () => {
+  const item = caseRecord({
+    title: "Leadership event photography",
+    run: {
+      stage: "outreach",
+      status: "needs_buyer",
+      reason: "Approve revised overtime terms.",
+      steps: {
+        brief: { status: "complete", detail: "Brief recorded." },
+        research: { status: "complete", detail: "Three candidates recorded." },
+        outreach: { status: "needs_buyer", detail: "Approve revised overtime terms." },
+      },
+    },
+  });
+  const agents = Object.fromEntries(agentPortfolio([item]).map((agent) => [agent.stage, agent]));
+  assert.equal(agents.brief.assignments.length, 1);
+  assert.equal(agents.research.assignments.length, 1);
+  assert.equal(agents.outreach.active.length, 1);
+  assert.equal(agents.outreach.buyer.length, 1);
+  assert.equal(agents.qualification.assignments.length, 0);
 });
 
 test("requirement presentation prioritizes commercial facts without changing them", () => {

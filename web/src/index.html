@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#faf9f5" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
     <link rel="icon" type="image/png" href="/src/assets/saqr-signature.png?v=9-ivory-falcon" />
-    <link rel="stylesheet" href="/src/styles.css?v=20261006-10" />
+    <link rel="stylesheet" href="/src/styles.css?v=20261006-14" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
@@ -195,7 +195,7 @@
           <div class="request-guidance">
             <span class="eyebrow">USEFUL DETAIL</span>
             <p>Outcome · timing · location · mandatory conditions · budget, if fixed · authority limits.</p>
-            <div class="request-trust"><b>K2</b><span><strong>Shared Model Service</strong><small>If K2 is unavailable, Saqr labels the deterministic fallback. No supplier work starts here.</small></span></div>
+            <div class="request-trust"><b>K2</b><span><strong>Mira structures with K2</strong><small>If K2 is unavailable, Saqr labels the deterministic fallback. No supplier work starts here.</small></span></div>
           </div>
         </section>
         <section class="request-review" data-intake-stage="review" hidden>
@@ -205,18 +205,20 @@
             <button id="edit-request" class="text-button" type="button">← Edit the request</button>
           </aside>
           <div class="request-brief">
-            <header class="request-brief-head">
-              <div><span class="eyebrow">SAQR UNDERSTOOD</span><h3>Review the proposed sourcing brief</h3><p id="intake-notice"></p></div>
-              <div class="request-assistant"><img src="/src/assets/mira-idle.png" alt="Mira"><span><strong>Mira structured the brief</strong><small id="intake-model-label">Model attribution</small></span></div>
-            </header>
-            <div class="request-identity-fields">
-              <label>Request title<input name="title" required minlength="3" maxlength="180"></label>
-              <label>Category<input name="category" required maxlength="120"></label>
-              <label>Jurisdiction<input name="jurisdiction" required maxlength="120"></label>
+            <div class="request-brief-scroll">
+              <header class="request-brief-head">
+                <div><span class="eyebrow">SAQR UNDERSTOOD</span><h3>Review the proposed sourcing brief</h3><p id="intake-notice"></p></div>
+                <div class="request-assistant"><img src="/src/assets/mira-idle.png" alt="Mira"><span><strong>Mira structured the brief</strong><small id="intake-model-label">Model attribution</small></span></div>
+              </header>
+              <div class="request-identity-fields">
+                <label>Request title<input name="title" required minlength="3" maxlength="180"></label>
+                <label>Category<input name="category" required maxlength="120"></label>
+                <label>Jurisdiction<input name="jurisdiction" required maxlength="120"></label>
+              </div>
+              <section class="request-document-section"><span>Known requirements</span><div id="intake-requirements" class="intake-requirements"></div></section>
+              <section class="request-questions"><h3 id="intake-question-heading">Questions needing your judgment</h3><p>Answer what you know. Unanswered questions stay explicit in requirement version 1.</p><div id="intake-questions"></div></section>
+              <section class="request-authority"><span>Commercial authority</span><div><strong>Research and prepare controlled sourcing work</strong><p>No supplier message, commitment, award or purchase occurs from creating this case. The buyer retains commercial authority.</p></div></section>
             </div>
-            <section class="request-document-section"><span>Known requirements</span><div id="intake-requirements" class="intake-requirements"></div></section>
-            <section class="request-questions"><h3 id="intake-question-heading">Questions needing your judgment</h3><p>Answer what you know. Unanswered questions stay explicit in requirement version 1.</p><div id="intake-questions"></div></section>
-            <section class="request-authority"><span>Commercial authority</span><div><strong>Research and prepare controlled sourcing work</strong><p>No supplier message, commitment, award or purchase occurs from creating this case. The buyer retains commercial authority.</p></div></section>
             <footer class="request-confirmation"><p>Confirmation creates requirement version 1 and opens the existing case desk.</p><div><button id="return-to-request" class="button button-secondary" type="button">Edit request</button><button class="button button-primary" type="submit" value="create">Confirm brief &amp; create case</button></div></footer>
           </div>
         </section>
@@ -261,6 +263,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261006-10"></script>
+    <script type="module" src="/src/app.js?v=20261006-14"></script>
   </body>
 </html>

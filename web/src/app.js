@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { renderSourcingDesk } from "./cases/desk.js";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261006-14";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261006-7";
 import {
   decisionState,
@@ -18,7 +18,7 @@ const TABS = ["desk", "suppliers", "evidence", "decision"];
 const aliases = { overview: "desk", requirements: "desk", activity: "desk", conversations: "suppliers", comparison: "decision", knowledge: "evidence" };
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
-  filter: "All", workflowExpanded: false, health: {},
+  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "scenario", workflowExpanded: false, health: {},
   person: localStorage.getItem("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
   reducedMotion: localStorage.getItem("saqr.reducedMotion") === "true",
   motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0,
@@ -60,7 +60,14 @@ function renderNavigation() {
   }).join("");
 }
 function renderDesk() {
-  $("desk-workspace").innerHTML = renderSourcingDesk(state.cases, state.filter, state.loadError);
+  $("desk-workspace").innerHTML = renderSourcingDesk(state.cases, {
+    filter: state.filter,
+    region: state.deskRegion,
+    agent: state.deskAgent,
+    caseId: state.deskCase,
+    mode: state.deskMode,
+    loadError: state.loadError,
+  });
 }
 async function refreshCases({ silent = false } = {}) {
   try {
@@ -124,6 +131,7 @@ function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   state.current = null; state.supplier = null; state.workflowExpanded = false;
   showPage("desk"); renderDesk(); updateUrl(navigate ? "push" : "replace");
+  window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
 }
 async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
@@ -138,6 +146,7 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   state.supplier = supplierId || (sameCase ? state.supplier : null);
   state.workflowExpanded = sameCase ? state.workflowExpanded : false;
   showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
+  window.scrollTo(0, 0);
   await refreshCases({ silent: true });
   const target = { requirements: "requirements-editor", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
   if (target && $(target)) { $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
@@ -327,12 +336,25 @@ function bindEvents() {
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
   $("desk-workspace").addEventListener("click", (event) => {
-    const button = event.target.closest("button"); if (!button) return;
-    if (button.dataset.case) openCase(button.dataset.case, button.dataset.view || "desk").catch(showError);
-    else if (button.dataset.filter) { state.filter = button.dataset.filter; renderDesk(); }
-    else if (button.dataset.action === "new-request") $("request-dialog").showModal();
-    else if (button.dataset.action === "load-demo") loadDemo(button);
-    else if (button.dataset.action === "retry-cases") refreshCases().catch(showError);
+    const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
+    if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
+    else if (control.dataset.deskMode) {
+      state.deskMode = control.dataset.deskMode;
+      state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all"; state.deskCase = "all";
+      renderDesk();
+    }
+    else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; state.deskAgent = "all"; renderDesk(); }
+    else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskAgent = "all"; state.deskCase = "all"; renderDesk(); }
+    else if (control.dataset.deskAgent) { state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); }
+    else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); }
+    else if (control.dataset.action === "new-request") $("request-dialog").showModal();
+    else if (control.dataset.action === "load-demo") loadDemo(control);
+    else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
+  });
+  $("desk-workspace").addEventListener("keydown", (event) => {
+    const region = event.target.closest('[role="button"][data-desk-region]');
+    if (!region || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault(); region.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
   $("mobile-case-select").addEventListener("change", (event) => event.target.value ? openCase(event.target.value, "desk").catch(showError) : openDesk());
   $("case-list").addEventListener("click", (event) => { const button = event.target.closest("[data-case]"); if (button) openCase(button.dataset.case, "desk").catch(showError); });
