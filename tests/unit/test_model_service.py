@@ -1,4 +1,4 @@
-import io
+import json
 
 import pytest
 
@@ -41,8 +41,9 @@ def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
         def read(self) -> bytes:
             return b'{"choices":[{"message":{"content":"{}"}}]}'
 
-    def fake_urlopen(_request, *, timeout):
+    def fake_urlopen(request, *, timeout):
         seen["timeout"] = timeout
+        seen["body"] = json.loads(request.data.decode("utf-8"))
         return Response()
 
     monkeypatch.setattr(
@@ -56,7 +57,16 @@ def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
     )
 
     provider.complete(
-        ModelRequest("intake", "text", {"type": "object"}, timeout_seconds=15)
+        ModelRequest(
+            "intake",
+            "text",
+            {"type": "object"},
+            timeout_seconds=30,
+            reasoning_effort="low",
+        )
     )
 
-    assert seen["timeout"] == 15
+    assert seen["timeout"] == 30
+    assert seen["body"]["response_format"] == {"type": "json_object"}
+    assert seen["body"]["max_tokens"] == 2048
+    assert seen["body"]["chat_template_kwargs"] == {"reasoning_effort": "low"}

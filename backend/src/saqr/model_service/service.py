@@ -17,6 +17,7 @@ class ModelRequest:
     case_id: str | None = None
     prompt_version: str = "v1"
     timeout_seconds: int | None = None
+    reasoning_effort: str | None = None
 
 
 @dataclass(frozen=True)

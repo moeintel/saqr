@@ -71,7 +71,14 @@ def use_model(client, sources=None):
 
 
 def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
-    client.app.state.flow.model = ReplayModelService(
+    requests = []
+
+    class RecordingReplayModelService(ReplayModelService):
+        def complete(self, request):
+            requests.append(request)
+            return super().complete(request)
+
+    client.app.state.flow.model = RecordingReplayModelService(
         {
             "intake": {
                 "title": "Leadership event photography",
@@ -119,6 +126,11 @@ def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
     assert proposal["interpretation_mode"] == "model"
     assert proposal["attribution"]["label"] == "Development replay"
     assert proposal["requirements"][0]["value"] == 2
+    assert requests[0].timeout_seconds == 30
+    assert requests[0].reasoning_effort == "low"
+    assert requests[0].response_schema["properties"]["requirements"] == {
+        "type": "array"
+    }
     assert client.get("/api/cases").json() == []
 
     created = client.post(

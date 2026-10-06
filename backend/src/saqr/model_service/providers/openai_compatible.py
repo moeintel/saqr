@@ -32,7 +32,13 @@ class OpenAICompatibleProvider:
                 {"role": "user", "content": request.prompt},
             ],
             "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "max_tokens": 2048,
         }
+        if request.reasoning_effort:
+            body["chat_template_kwargs"] = {
+                "reasoning_effort": request.reasoning_effort
+            }
         http_request = Request(
             f"{self.base_url}/v1/chat/completions",
             data=json.dumps(body).encode("utf-8"),
