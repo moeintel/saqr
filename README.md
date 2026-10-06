@@ -29,24 +29,26 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
    uv run saqr-api
    ```
 
-3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data.
+3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load labelled development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data.
 
-4. In a second terminal, run one recovery pass when required:
+4. In a second terminal, keep the worker running for deadlines and restart recovery:
 
    ```bash
    cd SAQR/backend
-   uv run saqr-worker --once
+   uv run saqr-worker
    ```
 
-Runtime state is stored under `SAQR/var/`. Copy `.env.example` to `.env` only when configuring a permitted model endpoint or changing local paths.
+Runtime state is stored under `SAQR/var/`. Use `saqr-worker --once` for one recovery cycle. Environment files are not loaded automatically; see the runbook for permitted model configuration.
 
 ## Buyer journey
 
-1. Create a request or load the labelled replay.
-2. Inspect and correct the sourcing brief; each correction creates a new version.
-3. Review suppliers, quotation revisions, source passages, unknowns and conversations.
-4. Run the context check when the next action may be stale, incomplete or outside authority.
-5. Open **Comparison** to see mandatory gates first, supported totals, unresolved terms and the recommendation or explicit incomplete result.
+1. **Sourcing desk:** start from an attention-ordered list of saved cases. Work state and decision readiness stay separate; modest filters use recorded state rather than invented scores.
+2. **Case desk:** inspect the current request, one next action, the five-role run and current supplier position. Expand the brief, history and activity only when needed.
+3. **Suppliers:** inspect latest terms first, see recorded changes from the preceding quotation, keep missing conditions explicit and retain the correspondence thread. Supplier replies resume an existing run.
+4. **Evidence and Decision:** inspect source passage, scope, date and version beside the work. Mandatory gates precede deterministic totals; changed inputs make prior comparisons historical until refreshed. The buyer makes the commercial decision.
+5. **Writing in context:** brief, RFQ, assessment, clarification and decision text share Generate/Regenerate → edit → save/apply/discard. Apply changes wording only. Mira/Rami is a compact appearance choice with the same case and permissions.
+
+The worker coordinates permitted sandbox messages, waits durably and limits follow-ups. Missing permitted search results block honestly. K2 stays behind the shared Model Service; unconfigured generation preserves saved text and reports the missing connection. Replay verification does not establish live K2 quality or production readiness.
 
 ## Code map
 
@@ -68,8 +70,8 @@ Runtime state is stored under `SAQR/var/`. Copy `.env.example` to `.env` only wh
 
 ```bash
 cd SAQR/backend && uv run pytest
-cd ../web && npm run check && npm run build
-cd ../.. && PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
+cd ../web && npm run check && npm test && npm run build
+cd .. && PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py
 ```
 

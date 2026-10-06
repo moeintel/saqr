@@ -1,43 +1,100 @@
-const money = (value, currency) => value == null ? "Unknown" : new Intl.NumberFormat("en-AE", { style: "currency", currency: currency || "AED", maximumFractionDigits: 2 }).format(Number(value));
+const money = (value, currency) =>
+  value == null
+    ? "Unknown"
+    : new Intl.NumberFormat("en-AE", {
+        style: "currency",
+        currency: currency || "AED",
+        maximumFractionDigits: 2,
+      }).format(Number(value));
 
-export function renderComparison(caseData) {
+export function renderComparison(caseData, options = {}) {
   const decision = caseData.latest_decision_package;
   if (!decision) {
     return `<div class="error-state"><h2>No comparison yet</h2><p>Record supplier evidence and quotations, then refresh the comparison.</p></div>`;
   }
   const stale = decisionIsStale(caseData, decision);
   const recommendation = decision.recommendation;
-  const rows = decision.comparison.map(row => `
+  const buyerControlLabel =
+    decision.status === "decision_ready" && !stale
+      ? "Buyer authority"
+      : "Buyer next action";
+  const latestQuotes = new Map();
+  for (const quote of caseData.quotations || []) {
+    const current = latestQuotes.get(quote.supplier_id);
+    if (!current || Number(quote.revision) > Number(current.revision))
+      latestQuotes.set(quote.supplier_id, quote);
+  }
+  const requestedQuantity = caseData.requirements?.requirements?.find(
+    (item) => item.key === "quantity",
+  )?.value;
+  const comparableCount = stale
+    ? 0
+    : decision.comparison.filter((row) => row.eligible).length;
+  const reviewCount = decision.comparison.filter(
+    (row) =>
+      row.unknowns.length || row.gates.some((gate) => gate.status !== "pass"),
+  ).length;
+  const rows = decision.comparison
+    .map(
+      (row) => {
+        const quote = latestQuotes.get(row.supplier_id);
+        const comparable = row.eligible && !stale;
+        return `
     <tr>
-      <td><strong>${escapeHtml(row.supplier_name)}</strong><br><span class="quiet">Revision ${row.quote_revision ?? "—"}</span></td>
-      <td>${row.gates.map(gate => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}">${escapeHtml(gate.label)} · ${gate.status}</span>`).join("")}</td>
-      <td>${row.unknowns.length ? row.unknowns.map(escapeHtml).join("<br>") : "None"}</td>
-      <td class="number"><strong>${money(row.total, row.currency)}</strong></td>
-      <td>${row.eligible ? '<span class="gate pass">Eligible</span>' : '<span class="gate unknown">Not comparable</span>'}</td>
-    </tr>`).join("");
+      <td><button type="button" class="supplier-link" data-open-supplier="${row.supplier_id}">${escapeHtml(row.supplier_name)} ↗</button><span class="offer-inline">${quote?.unit_price == null ? "Unit price unknown" : `${escapeHtml(quote.currency)} ${escapeHtml(quote.unit_price)} / unit`}</span><small>Quotation v${row.quote_revision ?? "—"}${quote?.quantity ? ` · ${escapeHtml(quote.quantity)} units` : ""}</small></td>
+      <td><div class="decision-gates">${row.gates.map((gate) => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}"><i aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</i><b>${escapeHtml(gate.label)}</b><small>${escapeHtml(gate.status)}</small>${gate.evidence_id ? `<button type="button" data-evidence="${gate.evidence_id}" aria-label="Inspect source for ${escapeHtml(gate.label)}">↗</button>` : ""}</span>`).join("")}</div></td>
+      <td>${row.unknowns.length ? `<ul class="unknown-list">${row.unknowns.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : '<span class="resolved-state">No unresolved commercial field</span>'}</td>
+      <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>For ${escapeHtml(quote?.quantity ?? requestedQuantity ?? "recorded")} units</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)} for ${escapeHtml(quote?.quantity ?? "recorded")} units`}</small>`}</td>
+      <td>${comparable ? '<span class="decision-outcome eligible">Comparable</span>' : `<span class="decision-outcome ${stale ? "historical" : "blocked"}">${stale ? "Historical" : "Not comparable"}</span>`}</td>
+    </tr>`;
+      },
+    )
+    .join("");
   return `
-    <div class="content-limit">
-      <div class="section-heading"><div><h2>Commercial comparison</h2><p>Mandatory gates are applied before price or preference.</p></div><span class="small-badge">Requirement v${decision.requirement_version}</span></div>
+    <div class="content-limit decision-workspace ${options.motion?.comparison ? "observed-panel" : ""}">
+      <div class="section-heading"><div><span class="eyebrow">COMMERCIAL DECISION</span><h2>Commercial comparison</h2><p>Mandatory gates are applied before price or preference.</p></div><div class="comparison-actions"><span class="small-badge">Requirement v${decision.requirement_version}</span><button class="button button-secondary" type="button" data-action="compare" ${caseData.status === "stopped" ? "disabled" : ""}>Refresh comparison</button></div></div>
       ${stale ? `<div class="stale-warning"><strong>Refresh required.</strong> This package predates the current requirements or quotation revisions. Keep it for history, but do not rely on it for a commercial decision.</div>` : ""}
-      <div class="recommendation ${decision.status === "incomplete" ? "incomplete" : ""}">
-        <h3>${decision.status === "decision_ready" ? "Decision-ready recommendation" : "Explicitly incomplete outcome"}</h3>
-        <p><strong>${recommendation.supplier_name ? escapeHtml(recommendation.supplier_name) : "No supplier recommended"}</strong></p>
-        <p>${escapeHtml(recommendation.reason)}</p><p class="quiet">${escapeHtml(recommendation.buyer_authority)}</p>
-      </div>
-      <table class="record-table"><thead><tr><th>Supplier</th><th>Mandatory gates</th><th>Unknowns</th><th class="number">Supported total</th><th>Outcome</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="decision-summary" aria-label="Commercial decision summary"><span><strong>${decision.comparison.length}</strong> suppliers assessed</span><span><strong>${comparableCount}</strong> currently comparable</span><span><strong>${reviewCount}</strong> requiring review</span><span><strong>v${decision.requirement_version}</strong> requirement basis</span></div>
+      <section class="recommendation ${decision.status === "incomplete" || stale ? "incomplete" : ""}" aria-label="Saqr recommendation"><div><span class="eyebrow">${stale ? "HISTORICAL SAQR ASSESSMENT" : "SAQR ASSESSMENT"}</span><h3>${stale ? "Refresh before deciding" : decision.status === "decision_ready" ? "Decision-ready recommendation" : "Commercial position remains incomplete"}</h3></div><div class="recommendation-supplier"><span>Current recommendation</span><strong>${recommendation.supplier_name ? escapeHtml(recommendation.supplier_name) : "No supplier recommended"}</strong></div><p>${escapeHtml(recommendation.reason)}</p><div class="buyer-authority"><span>${buyerControlLabel}</span><strong>${escapeHtml(recommendation.buyer_authority)}</strong></div></section>
+      <div class="table-wrap comparison-wrap" tabindex="0" role="region" aria-label="Commercial comparison; scroll horizontally on small screens"><table class="record-table comparison-table"><colgroup><col class="comparison-supplier"><col class="comparison-gates"><col class="comparison-issues"><col class="comparison-total"><col class="comparison-state"></colgroup><thead><tr><th>Supplier and offer</th><th>Mandatory conditions</th><th>Open issues</th><th class="number">Commercial total</th><th>Decision state</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="comparison-truth">Only current, supported and comparable amounts can lead the decision. Historical or conditional amounts remain visible as context.</p>
     </div>`;
 }
 
-export function decisionIsStale(caseData, decision = caseData.latest_decision_package) {
+export function decisionIsStale(
+  caseData,
+  decision = caseData.latest_decision_package,
+) {
   if (!decision) return false;
-  if (Number(decision.requirement_version) !== Number(caseData.active_requirement_version)) return true;
+  if (typeof decision.is_stale === "boolean") return decision.is_stale;
+  if (
+    Number(decision.requirement_version) !==
+    Number(caseData.active_requirement_version)
+  )
+    return true;
   const currentRevision = new Map();
   for (const quote of caseData.quotations || []) {
-    currentRevision.set(quote.supplier_id, Math.max(currentRevision.get(quote.supplier_id) || 0, Number(quote.revision)));
+    currentRevision.set(
+      quote.supplier_id,
+      Math.max(
+        currentRevision.get(quote.supplier_id) || 0,
+        Number(quote.revision),
+      ),
+    );
   }
-  return (decision.comparison || []).some(row => Number(row.quote_revision || 0) !== Number(currentRevision.get(row.supplier_id) || 0));
+  return (decision.comparison || []).some(
+    (row) =>
+      Number(row.quote_revision || 0) !==
+      Number(currentRevision.get(row.supplier_id) || 0),
+  );
 }
 
 export function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>'"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+  return String(value ?? "").replace(
+    /[&<>'"]/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[
+        char
+      ],
+  );
 }

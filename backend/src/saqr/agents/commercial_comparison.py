@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
+from datetime import UTC, datetime
 from typing import Any
 
 from saqr.domain.models import GateStatus, QuoteValue, SupplierComparison
@@ -17,7 +18,8 @@ def _decimal(value: Any) -> Decimal | None:
     if value in (None, ""):
         return None
     try:
-        return Decimal(str(value))
+        parsed = Decimal(str(value))
+        return parsed if parsed.is_finite() and parsed >= 0 else None
     except (InvalidOperation, ValueError):
         return None
 
@@ -32,15 +34,25 @@ def compare(
 ) -> dict[str, Any]:
     evidence_by_supplier: dict[str, dict[str, dict[str, Any]]] = {}
     for item in reversed(evidence):
-        if not item.get("supplier_id") or item["evidence_status"] in {"superseded", "contradicted"}:
+        if not item.get("supplier_id") or item["evidence_status"] == "superseded":
             continue
-        evidence_by_supplier.setdefault(item["supplier_id"], {})[item["claim_key"]] = item
+        evidence_by_supplier.setdefault(item["supplier_id"], {})[item["claim_key"]] = (
+            item
+        )
 
     rows: list[SupplierComparison] = []
     for supplier in suppliers:
-        quote = next((item for item in quotations if item["supplier_id"] == supplier["id"]), None)
+        quote = next(
+            (item for item in quotations if item["supplier_id"] == supplier["id"]), None
+        )
         values = evidence_by_supplier.get(supplier["id"], {})
-        supported: dict[str, Any] = {key: item["value"] for key, item in values.items()}
+        supported: dict[str, Any] = {
+            key: item["value"]
+            if item["evidence_status"] in {"supported", "supplier_stated"}
+            and not expired(item.get("valid_until"))
+            else None
+            for key, item in values.items()
+        }
         if quote:
             supported.update(
                 {
@@ -62,16 +74,48 @@ def compare(
         quote_value: QuoteValue | None = None
         if quote:
             quote_value = QuoteValue(
-                quote["currency"], _decimal(quote.get("unit_price")), quote.get("quantity"), _decimal(quote.get("delivery_charge"))
+                quote["currency"],
+                _decimal(quote.get("unit_price")),
+                quote.get("quantity"),
+                _decimal(quote.get("delivery_charge")),
             )
             if quote_value.delivery_charge is None:
                 unknowns.append("Delivery charge is unknown")
             if quote.get("lead_time_days") is None:
                 unknowns.append("Lead time is unknown")
+            requested = next(
+                (item["value"] for item in requirements if item["key"] == "quantity"),
+                None,
+            )
+            if requested is not None and str(quote.get("quantity")) != str(requested):
+                unknowns.append(
+                    "Quotation quantity does not match the current requested quantity"
+                )
+            if requested is not None:
+                minimum = quote.get("minimum_order_quantity")
+                if minimum is None:
+                    unknowns.append("Minimum order quantity is unknown")
+                elif _decimal(requested) is None or Decimal(str(minimum)) > Decimal(
+                    str(requested)
+                ):
+                    unknowns.append(
+                        f"Minimum order of {minimum} exceeds requested quantity {requested}"
+                    )
+            if expired(quote.get("valid_until")):
+                unknowns.append("Quotation validity has expired; request current terms")
+            if quote_value.unit_price is None:
+                unknowns.append("A valid non-negative unit price is required")
         else:
             unknowns.append("No quotation is recorded")
-        unknowns.extend(gate.label for gate in gates if gate.status is GateStatus.UNKNOWN)
-        eligible = bool(quote) and all(gate.status is GateStatus.PASS for gate in gates) and not unknowns and quote_value.total is not None
+        unknowns.extend(
+            gate.label for gate in gates if gate.status is GateStatus.UNKNOWN
+        )
+        eligible = (
+            bool(quote)
+            and all(gate.status is GateStatus.PASS for gate in gates)
+            and not unknowns
+            and quote_value.total is not None
+        )
         rows.append(
             SupplierComparison(
                 supplier["id"],
@@ -86,8 +130,9 @@ def compare(
         )
 
     eligible_rows = [row for row in rows if row.eligible and row.total is not None]
+    mixed_currencies = len({row.currency for row in eligible_rows}) > 1
     eligible_rows.sort(key=lambda row: row.total or Decimal("Infinity"))
-    if len(eligible_rows) >= minimum_comparable_quotes:
+    if len(eligible_rows) >= minimum_comparable_quotes and not mixed_currencies:
         selected = eligible_rows[0]
         status = "decision_ready"
         recommendation = {
@@ -101,7 +146,9 @@ def compare(
         recommendation = {
             "supplier_id": None,
             "supplier_name": None,
-            "reason": f"Only {len(eligible_rows)} fully comparable eligible offer(s); {minimum_comparable_quotes} required.",
+            "reason": "Eligible offers use different currencies. Obtain comparable terms before ranking their totals."
+            if mixed_currencies
+            else f"Only {len(eligible_rows)} fully comparable eligible offer(s); {minimum_comparable_quotes} required.",
             "buyer_authority": "Resolve the listed unknowns or change completion criteria explicitly.",
         }
     return {
@@ -111,3 +158,13 @@ def compare(
         "recommendation": recommendation,
         "authority": AUTHORITY,
     }
+
+
+def expired(value: str | None) -> bool:
+    if not value:
+        return False
+    try:
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC) < datetime.now(UTC)
+    except ValueError:
+        return True

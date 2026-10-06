@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class MandateInput(BaseModel):
@@ -53,15 +54,19 @@ class CaseCreate(BaseModel):
 
 class RequirementRevision(BaseModel):
     requirements: list[RequirementInput]
-    unresolved_questions: list[str] = Field(default_factory=list)
+    # Omitting questions preserves them. Sending an explicit list is a buyer correction.
+    unresolved_questions: list[str] | None = None
     correction_note: str = Field(min_length=3, max_length=500)
+    expected_version: int | None = None
 
 
 class SupplierInput(BaseModel):
     name: str = Field(min_length=2, max_length=180)
     website: str | None = None
     identity_key: str | None = None
-    data_label: Literal["user_supplied", "development_fixture", "permitted_public"] = "user_supplied"
+    data_label: Literal["user_supplied", "development_fixture", "permitted_public"] = (
+        "user_supplied"
+    )
 
 
 class EvidenceInput(BaseModel):
@@ -84,6 +89,14 @@ class EvidenceInput(BaseModel):
     supersedes_id: str | None = None
     confidentiality: Literal["case", "supplier", "reusable"] = "case"
 
+    @field_validator("observed_at", "valid_until")
+    @classmethod
+    def normalize_evidence_date(cls, value: str | None) -> str | None:
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC).isoformat()
+
 
 class QuotationInput(BaseModel):
     supplier_id: str
@@ -97,12 +110,23 @@ class QuotationInput(BaseModel):
     terms: dict[str, Any] = Field(default_factory=dict)
     source_evidence_id: str | None = None
 
+    @field_validator("valid_until")
+    @classmethod
+    def normalize_quote_date(cls, value: str | None) -> str | None:
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC).isoformat()
+
 
 class MessageInput(BaseModel):
     supplier_id: str
     subject: str = Field(min_length=1, max_length=300)
     body: str = Field(min_length=1, max_length=20_000)
-    action_type: Literal["sandbox_send", "clarify_terms", "follow_up", "request_revision"] = "sandbox_send"
+    action_type: Literal[
+        "sandbox_send", "clarify_terms", "follow_up", "request_revision"
+    ] = "sandbox_send"
+    context_fingerprint: str | None = None
 
 
 class EventInput(BaseModel):
@@ -113,3 +137,19 @@ class EventInput(BaseModel):
 
 class StopInput(BaseModel):
     reason: str = Field(min_length=3, max_length=500)
+
+
+class DraftInput(BaseModel):
+    surface: Literal["brief", "rfq", "assessment", "clarification", "decision"]
+    supplier_id: str | None = None
+    request_key: str = Field(min_length=8, max_length=100)
+    input_text: str = Field(default="", max_length=20000)
+
+
+class DraftUpdate(BaseModel):
+    action: Literal["save", "apply", "discard"]
+    body: str | None = Field(default=None, max_length=20000)
+
+
+class QuestionResolution(BaseModel):
+    answer: str = Field(min_length=3, max_length=1000)

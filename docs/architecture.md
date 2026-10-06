@@ -50,3 +50,31 @@ Agents call one replaceable interface when language reasoning is needed. Provide
 | Qualification Agent | Requirements and evidence | Gate results and qualified/unknown state | Cannot turn unknown into pass. |
 | Outreach & Negotiation Agent | Authorized mandate and supplier thread | RFQs, clarifications and bounded revisions | Cannot commit, purchase or exceed limits. |
 | Commercial Comparison Agent | Current requirements, quotes and evidence | Comparable table and recommendation/incomplete package | Cannot let price override a mandatory gate or make the award. |
+
+## Approved experience upgrade — 6 October 2026
+
+Four views share the same case: Case desk, Suppliers, Evidence and Decision. Two shared components provide narrative generation and canonical Mira/Rami presence. Assistant appearance does not change business roles, memory or permissions.
+
+Migration `002_drafts_and_runs.sql` adds durable narrative drafts and run state to the existing database. Each draft records input versions, sources, parent accepted wording and actual provider identity. Apply rejects changed context and never edits requirements, quotations or passages. Decision packages also record a material-input fingerprint so changed evidence invalidates them.
+
+`CaseFlow.advance` connects the existing roles, performs deterministic gates, stages permitted routine correspondence and records waiting or buyer-intervention states. The existing worker resumes queued, interrupted and due work. Supplier callbacks and reviewed revisions are saved together. A lease prevents concurrent workers advancing the same run; stable outbound intents prevent duplicate dispatch. Stop cancels pending outbox, message and action records.
+
+One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. These local controls do not establish production authentication, live supplier operation or research results.
+
+## Buyer workspace projection — 6 October 2026
+
+The default browser route is a sourcing desk derived from the existing durable records. `GET /api/cases` now returns current requirement facts, the nullable run summary, the latest decision summary with exact staleness, the latest audit event and inbound replies needing review. This is a read-only projection: it introduces no priority table, score, workflow state or migration.
+
+Inside a case, work state and commercial decision readiness are displayed separately. The next-action label is derived from open buyer questions, reviewed replies, run state and the current decision package. Commercial eligibility and totals still come only from the backend comparison. If the package is stale or a supplier is ineligible, the primary cell says **Not comparable**; an older quoted amount can appear only as subordinate historical context with its recorded quantity.
+
+The five roles use the saved `case_runs` snapshot. Polling highlights a newly observed stage, inbound reply or quotation once, preserves open sections and scroll position, and pauses visual replacement while the buyer has unsaved text. The workflow never supplies unrecorded progress, concurrency, ETA or hidden reasoning. Reduced motion affects presentation only.
+
+Mira and Rami are compact contextual companions embedded beside work. All generation controls still use the shared Model Service and retain per-draft provider identity. The visible K2 label says the IFM K2 Horizon family is a candidate and remains unconnected unless runtime health or a recorded draft proves otherwise.
+
+## Integrated case experience — 6 October 2026
+
+The case workspace now keeps one visible sourcing journey: Define, Explore, Qualify, Engage and Decide. A stage appears complete or current only when saved requirements, suppliers, qualification results, communications, quotations, run steps or a current decision package support it. Opening a view does not advance the journey.
+
+The Case desk presents one connected case-in-motion surface. It links the buyer outcome, the supplier field and the commercial outcome while preserving the existing supplier, evidence and decision views. The buyer station holds one next commercial action, separate work and decision states, comparable-offer and unresolved-condition counts, and the existing Mira/Rami companion. It does not add a score, hidden workflow state or commercial authority.
+
+Recorded-journey replay animates only stages backed by the case record. Live polling still highlights a newly observed saved change once. Reduced-motion preference disables the replay. The same deterministic gates, Model Service boundary, ACC boundary, supplier permissions and buyer authority remain unchanged.

@@ -18,7 +18,7 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 | §2 | One initial category, jurisdiction, language and mailbox | `config/current-scope.json`, request form, sandbox mailbox | UAE/en defaults; category configurable; local mailbox writes files. | Real category/corpus and mailbox credential pending. |
 | §§3,5 | Five approved specialist roles | `agents/*.py` | Inputs/outputs/authority expressed in role modules and integrated workflow. | Runtime model not configured. |
 | §4 | Versioned evidence and source traceability | migration, `repository.py`, evidence drawer | Source passage, scope, dates, version and status are visible. | Authentic records/permissions pending. |
-| §4 | Supplier/pricing knowledge reuse with access/freshness checks | `evidence/reuse.py`, Knowledge tab | Security test excludes case-confidential evidence; stale reusable record is flagged and request-condition recheck required. | Authentic chronological corpus pending. |
+| §4 | Supplier/pricing knowledge reuse with access/freshness checks | `evidence/reuse.py`, Evidence view | Security test excludes case-confidential evidence; stale reusable record is flagged and request-condition recheck required. | Authentic chronological corpus pending. |
 | §§3–5 | Requirement and quotation versions | repository, requirement editor, supplier workbench | API tests preserve requirement v1/v2 and five quote revisions; a new version returns the case to active work and marks the prior decision package stale. | None for local operation. |
 | §§3–5 | Mandatory gates before price; missing remains unknown | comparison agent, gate matcher | Unit/security tests; Supplier C delivery is unknown, cheap failing supplier is not recommended. | Currency/tax conversion beyond explicitly supplied same-currency terms is not configured. |
 | §§3,5,8 | Buyer mandate and hard authority boundary | `controls/mandate.py`, message API | Purchase/award/payment/signing/change requirement blocked; stop tested. | Production identity/authentication not implemented. |
@@ -27,7 +27,7 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 | §5 | Replaceable Model Service | `model_service/` | Missing provider and malformed output fail honestly in tests. | Model endpoint/key/validated model ID absent; K2 is not claimed active. |
 | §§4–5 | Search, mailbox and document adapters | `integrations/` | Replay search, sandbox mailbox, TXT/MD/JSON/CSV/PDF/DOCX parsers; unsupported files are retained with recoverable status. | Permitted web search, live mailbox and OCR unavailable. |
 | §§5,8 | Operational records and health | audit log, action/intervention/model-call tables, `/api/health` | Local audit/activity view and structured replay result. | Central metrics/tracing/alerts and production uptime not deployed. |
-| §§1–5,10 | Premium buyer workspace | `web/src/` | Request, correction, suppliers, evidence drawer, conversations, comparison, knowledge and activity; desktop/mobile browser verification recorded below. | No external user/beta feedback. |
+| §§1–5,10 | Premium buyer workspace | `web/src/` | Attention-ordered sourcing desk; persistent five-stage journey; connected buyer-outcome, supplier-field and commercial-outcome flow; one buyer station; four case views; latest-first supplier terms and deltas; shared source inspector; recorded-state replay; version-bound prose drafts; contextual Mira/Rami presence. | No external user/beta feedback. |
 | §6 | NLP retrieval/extraction comparisons | `evaluations/nlp/` | Runner produced actual fixture metrics and negative retrieval finding. | Authentic data, embedding model and independent ground truth missing. |
 | §6 | Four controller variants | `evaluations/acc/variants.json` | Protocol/configuration prepared only. | Authentic cases, frozen protocol, model access and budget missing. |
 | §§6,8 | Production replay and recovery evidence | `evaluations/system/` | 25 local cases, queue 25→0, restart/backup/rollback success; processing metrics recorded. | Supplier wait, external load, provider cost and availability unmeasured. |
@@ -41,11 +41,11 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 | Check | Command | Result |
 |---|---|---|
 | Python syntax/package | `cd SAQR/backend && uv sync --all-extras && uv run python -m compileall -q src` | Passed after fixing package README and one syntax defect. |
-| Backend behavior | `cd SAQR/backend && .venv/bin/pytest -q` | Passed: 26 tests. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
-| Web syntax/build | `cd SAQR/web && npm run check && npm run build` | Passed. |
+| Backend behavior | `cd SAQR && backend/.venv/bin/python -m pytest -q` | Passed: 41 tests, including the read-only buyer-desk projection, exact stale decision flag, generation persistence, stale rejection, completed reply workflow, bounded follow-ups, stop and concurrent dispatch. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
+| Web behavior/syntax/build | `cd SAQR/web && npm run check && npm test && npm run build` | Passed: syntax, 13 focused Node tests and static build. Tests reject stale totals as comparable, reject unsupported journey stages, verify the connected case motion and single buyer station, verify buyer-attention ordering, derive supplier focus from recorded gates, group evidence by state and reject invented market, savings or confidence claims. |
 | NLP development run | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py` | Completed; output in `evaluations/nlp/results/`. |
 | Production local replay | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py` | Completed; output in `evaluations/system/results/`. |
-| Browser journey | Local API plus real desktop/phone browser inspection | Passed: request creation, requirement correction, quotation history, evidence drawer, incomplete comparison, ACC clarification, keyboard tab movement and 390×844 phone layout. Phone document width stayed inside the viewport; horizontal tab scrolling is intentional. |
+| Browser journey | Isolated local API/database/mailbox plus real browser inspection | Passed at 1440×900, 1280×800, 1024×768 and 390×844: sourcing queue, case hierarchy, workflow expansion, supplier selection, quotation deltas, non-comparable treatment, side source inspector, responsive navigation and browser Back. No console warning/error appeared. Wide commercial matrices use intentional local horizontal scrolling on a phone. |
 | Parent project preservation | `cd STUDYBOOK/APP && npm run check:projects && npm run check` | Passed, including the locked Saqr v1.1 diff, project exports and 5,238 release assertions. |
 | Source lock | SHA-256 against `SOURCE_LOCK.json` | Passed after implementation: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`. |
 
@@ -56,3 +56,29 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 3. Runtime model endpoint, API key, model identifier and experiment budget; K2 checkpoint/access if it is the evaluated family.
 4. External deployment environment, authentication/secret-management choice and beta/pilot authorization.
 5. Confirmed collaborators, AI-assistance disclosure format, cross-course reuse rules and detailed instructions for later Production milestones.
+
+## Approved upgrade verification — 6 October 2026
+
+The three-pass upgrade applies the separate approved experience proposal. The Master Proposal, source locks, assessment packages, StudyBook representation and existing brand assets remain unchanged. Evidence is recorded in `PROJECTS/REVIEWS/SAQR_UX_UPGRADE_2026-10-06/APPLICATION.json` and its implementation screenshots.
+
+Browser verification uses isolated SQLite and mailbox paths. It covers continued sourcing, durable waiting, a reviewed reply/quotation revision, source inspection, unavailable generation, and successful draft edit/save/reopen/apply using an explicitly labelled development replay. Quantity correction changes current facts and blocks stale Apply while retaining accepted prose. Replay is not configured in the user's normal runtime.
+
+The five role modules now participate in the case run. Narrative generation uses Model Service; live source collection needs a permitted adapter, and extracted requirements/quotation fields need user review. Provider quality, authentic supplier operation, production authentication/deployment and academic results remain unverified. Earlier fixture evaluation outputs are preserved; they are not presented as a fresh evaluation of this upgrade.
+
+## Buyer workspace v2 verification — 6 October 2026
+
+The approved five-pass buyer-workspace plan is applied without a migration, orchestration change or new business module. The case-list endpoint gained an additive read summary; the browser derives queue order and labels without persisting scores. The implementation record is `PROJECTS/REVIEWS/SAQR_BUYER_WORKSPACE_V2_2026-10-06/APPLICATION.json`.
+
+Browser writes used an isolated temporary SQLite database, document path and sandbox mailbox on port 4312. The existing user case was not changed. Source locks, the Master Proposal and locked Saqr/Mira/Rami brand bytes are checked separately from implementation files. Passing UI checks does not establish live provider readiness, authentic sourcing quality, external user acceptance or academic evidence.
+
+## Buyer workspace completion pass — 6 October 2026
+
+The approved presentation-only completion pass is applied to the supplier, evidence, decision, workflow and controlled-writing surfaces. It does not change an API, database, specialist-agent responsibility, workflow rule, deterministic commercial gate, ACC behavior or buyer authority. The source views now keep recorded quotations, mandatory conditions, unresolved terms, evidence state and the next permitted buyer action in the primary reading path.
+
+Browser verification passed at 1440×900, 1024×768 and 390×844 without page-wide overflow. The phone decision matrix uses intentional local horizontal scrolling. Keyboard tab navigation, supplier selection, K2 writing disclosures, reduced-motion control, browser Back, evidence source open/close and return focus all passed. No application runtime error remained. The source build completed with 24 files; the pre-existing generated `web/dist` directory was restored afterward so generated output did not enter this bounded source change.
+
+## Integrated case experience verification — 6 October 2026
+
+The approved integrated-experience change adds the persistent Define → Explore → Qualify → Engage → Decide journey, the case-in-motion surface and one buyer station. These are read-only projections of existing case artifacts and existing actions. No database migration, backend service, agent name, business rule, supplier permission, ACC behavior, Model Service boundary or buyer-authority rule changed.
+
+The prior live source is preserved in `PROJECTS/ARCHIVE/BEFORE_SAQR_INTEGRATED_EXPERIENCE_2026-10-06/`; the bounded approval and result are recorded in `PROJECTS/REVIEWS/SAQR_INTEGRATED_CASE_EXPERIENCE_2026-10-06/APPLICATION.json`. Browser checks cover the journey rail, journey-to-view navigation, truthful recorded-stage replay, current-title consistency, buyer-station hierarchy, desktop/tablet composition and the phone flow. The phone journey and commercial tables use intentional local horizontal scrolling. No browser warning or error was recorded.

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import hashlib
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
@@ -71,7 +73,15 @@ class CaseRepository:
                     id,case_id,version,requirements_json,unresolved_json,created_by,created_at
                 ) VALUES (?,?,?,?,?,?,?)
                 """,
-                (requirement_id, case_id, 1, json_text(requirements), json_text(unresolved), "buyer", now),
+                (
+                    requirement_id,
+                    case_id,
+                    1,
+                    json_text(requirements),
+                    json_text(unresolved),
+                    "buyer",
+                    now,
+                ),
             )
             for question in unresolved:
                 connection.execute(
@@ -80,7 +90,9 @@ class CaseRepository:
                     ) VALUES (?,?,?,?,?,?)""",
                     (new_id("question"), case_id, question, "material", "open", now),
                 )
-            self._audit(connection, case_id, "buyer", "case_created", {"data_label": data_label})
+            self._audit(
+                connection, case_id, "buyer", "case_created", {"data_label": data_label}
+            )
         return case_id
 
     def list_cases(self) -> list[dict[str, Any]]:
@@ -88,11 +100,116 @@ class CaseRepository:
             """
             SELECT c.*,
                    (SELECT COUNT(*) FROM suppliers s WHERE s.case_id=c.id) AS supplier_count,
-                   (SELECT COUNT(*) FROM unresolved_questions q WHERE q.case_id=c.id AND q.status='open') AS open_question_count
+                   (SELECT COUNT(*) FROM unresolved_questions q
+                    WHERE q.case_id=c.id AND q.status='open' AND q.supplier_id IS NULL) AS open_question_count,
+                   (SELECT requirements_json FROM requirement_versions r
+                    WHERE r.case_id=c.id ORDER BY version DESC LIMIT 1) AS current_requirements_json,
+                   (SELECT requirements_json FROM requirement_versions r
+                    WHERE r.case_id=c.id ORDER BY version ASC LIMIT 1) AS original_requirements_json,
+                   (SELECT status FROM case_runs r WHERE r.case_id=c.id) AS run_status,
+                   (SELECT stage FROM case_runs r WHERE r.case_id=c.id) AS run_stage,
+                   (SELECT reason FROM case_runs r WHERE r.case_id=c.id) AS run_reason,
+                   (SELECT state_json FROM case_runs r WHERE r.case_id=c.id) AS run_state_json,
+                   (SELECT steps_json FROM case_runs r WHERE r.case_id=c.id) AS run_steps_json,
+                   (SELECT next_due_at FROM case_runs r WHERE r.case_id=c.id) AS run_next_due_at,
+                   (SELECT lease_until FROM case_runs r WHERE r.case_id=c.id) AS run_lease_until,
+                   (SELECT updated_at FROM case_runs r WHERE r.case_id=c.id) AS run_updated_at,
+                   (SELECT id FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_id,
+                   (SELECT status FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_status,
+                   (SELECT requirement_version FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_requirement_version,
+                   (SELECT context_fingerprint FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_context_fingerprint,
+                   (SELECT recommendation_json FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_recommendation_json,
+                   (SELECT comparison_json FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_comparison_json,
+                   (SELECT created_at FROM decision_packages p WHERE p.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS decision_created_at,
+                   (SELECT event_type FROM audit_log a WHERE a.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS latest_activity_type,
+                   (SELECT detail_json FROM audit_log a WHERE a.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS latest_activity_detail_json,
+                   (SELECT created_at FROM audit_log a WHERE a.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS latest_activity_at,
+                   (SELECT COUNT(*) FROM messages m
+                    WHERE m.case_id=c.id AND m.direction='inbound' AND m.status='needs_review') AS replies_needing_review
             FROM cases c ORDER BY c.updated_at DESC
             """
         )
-        return [self._decode_case(row) for row in rows]
+        cases: list[dict[str, Any]] = []
+        for row in rows:
+            case = self._decode_case(row)
+            case["current_requirements"] = read_json(
+                case.pop("current_requirements_json"), []
+            )
+            case["original_requirements"] = read_json(
+                case.pop("original_requirements_json"), []
+            )
+            run_status = case.pop("run_status")
+            case["run"] = (
+                {
+                    "status": run_status,
+                    "stage": case.pop("run_stage"),
+                    "reason": case.pop("run_reason"),
+                    "state": read_json(case.pop("run_state_json"), {}),
+                    "steps": read_json(case.pop("run_steps_json"), {}),
+                    "next_due_at": case.pop("run_next_due_at"),
+                    "lease_until": case.pop("run_lease_until"),
+                    "updated_at": case.pop("run_updated_at"),
+                }
+                if run_status
+                else None
+            )
+            if not run_status:
+                for field in (
+                    "run_stage",
+                    "run_reason",
+                    "run_state_json",
+                    "run_steps_json",
+                    "run_next_due_at",
+                    "run_lease_until",
+                    "run_updated_at",
+                ):
+                    case.pop(field, None)
+            decision_id = case.pop("decision_id")
+            decision = (
+                {
+                    "id": decision_id,
+                    "status": case.pop("decision_status"),
+                    "requirement_version": case.pop("decision_requirement_version"),
+                    "context_fingerprint": case.pop("decision_context_fingerprint"),
+                    "recommendation": read_json(
+                        case.pop("decision_recommendation_json"), {}
+                    ),
+                    "comparison": read_json(case.pop("decision_comparison_json"), []),
+                    "created_at": case.pop("decision_created_at"),
+                }
+                if decision_id
+                else None
+            )
+            if not decision_id:
+                for field in (
+                    "decision_status",
+                    "decision_requirement_version",
+                    "decision_context_fingerprint",
+                    "decision_recommendation_json",
+                    "decision_comparison_json",
+                    "decision_created_at",
+                ):
+                    case.pop(field, None)
+            if decision:
+                decision["is_stale"] = (
+                    decision.get("context_fingerprint") != self.context_fingerprint(case["id"])
+                )
+            case["latest_decision_package"] = decision
+            activity_type = case.pop("latest_activity_type")
+            case["latest_activity"] = (
+                {
+                    "event_type": activity_type,
+                    "detail": read_json(case.pop("latest_activity_detail_json"), {}),
+                    "created_at": case.pop("latest_activity_at"),
+                }
+                if activity_type
+                else None
+            )
+            if not activity_type:
+                case.pop("latest_activity_detail_json", None)
+                case.pop("latest_activity_at", None)
+            cases.append(case)
+        return cases
 
     def get_case(self, case_id: str) -> dict[str, Any] | None:
         row = self.database.fetch_one("SELECT * FROM cases WHERE id=?", (case_id,))
@@ -107,52 +224,141 @@ class CaseRepository:
     def get_case_view(self, case_id: str) -> dict[str, Any]:
         case = self.require_case(case_id)
         case["requirement_versions"] = self.requirement_versions(case_id)
-        case["requirements"] = case["requirement_versions"][-1] if case["requirement_versions"] else None
+        case["requirements"] = (
+            case["requirement_versions"][-1] if case["requirement_versions"] else None
+        )
         case["suppliers"] = self.suppliers(case_id)
+        for supplier in case["suppliers"]:
+            supplier["context_fingerprint"] = self.context_fingerprint(
+                case_id, supplier["id"]
+            )
         case["evidence"] = self.evidence(case_id)
         case["quotations"] = self.quotations(case_id)
         case["conditions"] = self.database.fetch_all(
-            "SELECT * FROM commercial_conditions WHERE case_id=? ORDER BY created_at", (case_id,)
+            "SELECT * FROM commercial_conditions WHERE case_id=? ORDER BY created_at",
+            (case_id,),
         )
         case["messages"] = self.database.fetch_all(
             "SELECT * FROM messages WHERE case_id=? ORDER BY created_at", (case_id,)
         )
         case["questions"] = self.database.fetch_all(
-            "SELECT * FROM unresolved_questions WHERE case_id=? ORDER BY created_at", (case_id,)
+            "SELECT * FROM unresolved_questions WHERE case_id=? ORDER BY created_at",
+            (case_id,),
         )
-        case["actions"] = [self._decode_json_fields(row, "input_json", "output_json") for row in self.database.fetch_all(
-            "SELECT * FROM actions WHERE case_id=? ORDER BY created_at DESC", (case_id,)
-        )]
-        case["interventions"] = [self._decode_json_fields(row, "assessment_json", "result_json") for row in self.database.fetch_all(
-            "SELECT * FROM interventions WHERE case_id=? ORDER BY created_at DESC", (case_id,)
-        )]
+        case["actions"] = [
+            self._decode_json_fields(row, "input_json", "output_json")
+            for row in self.database.fetch_all(
+                "SELECT * FROM actions WHERE case_id=? ORDER BY created_at DESC",
+                (case_id,),
+            )
+        ]
+        case["interventions"] = [
+            self._decode_json_fields(row, "assessment_json", "result_json")
+            for row in self.database.fetch_all(
+                "SELECT * FROM interventions WHERE case_id=? ORDER BY created_at DESC",
+                (case_id,),
+            )
+        ]
         packages = self.database.fetch_all(
-            "SELECT * FROM decision_packages WHERE case_id=? ORDER BY created_at DESC", (case_id,)
+            "SELECT * FROM decision_packages WHERE case_id=? ORDER BY rowid DESC",
+            (case_id,),
         )
-        case["decision_packages"] = [self._decode_json_fields(row, "recommendation_json", "comparison_json") for row in packages]
-        case["latest_decision_package"] = case["decision_packages"][0] if case["decision_packages"] else None
-        case["activity"] = [self._decode_json_fields(row, "detail_json") for row in self.database.fetch_all(
-            "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC LIMIT 100", (case_id,)
-        )]
+        case["decision_packages"] = [
+            self._decode_json_fields(row, "recommendation_json", "comparison_json")
+            for row in packages
+        ]
+        case["latest_decision_package"] = (
+            case["decision_packages"][0] if case["decision_packages"] else None
+        )
+        case["context_fingerprint"] = self.context_fingerprint(case_id)
+        for package in case["decision_packages"]:
+            package["is_stale"] = (
+                package.get("context_fingerprint") != case["context_fingerprint"]
+            )
+        case["documents"] = self.database.fetch_all(
+            "SELECT id,filename,media_type,sha256,extraction_status,created_at FROM documents WHERE case_id=? ORDER BY rowid DESC",
+            (case_id,),
+        )
+        case["drafts"] = [
+            self._decode_json_fields(row, "source_ids_json", "model_json")
+            for row in self.database.fetch_all(
+                "SELECT * FROM generation_drafts WHERE case_id=? ORDER BY rowid DESC",
+                (case_id,),
+            )
+        ]
+        run = self.database.fetch_one(
+            "SELECT * FROM case_runs WHERE case_id=?", (case_id,)
+        )
+        case["run"] = (
+            self._decode_json_fields(run, "state_json", "steps_json") if run else None
+        )
+        case["activity"] = [
+            self._decode_json_fields(row, "detail_json")
+            for row in self.database.fetch_all(
+                "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC LIMIT 100",
+                (case_id,),
+            )
+        ]
         return case
 
     def requirement_versions(self, case_id: str) -> list[dict[str, Any]]:
         rows = self.database.fetch_all(
-            "SELECT * FROM requirement_versions WHERE case_id=? ORDER BY version", (case_id,)
+            "SELECT * FROM requirement_versions WHERE case_id=? ORDER BY version",
+            (case_id,),
         )
-        return [self._decode_json_fields(row, "requirements_json", "unresolved_json") for row in rows]
+        return [
+            self._decode_json_fields(row, "requirements_json", "unresolved_json")
+            for row in rows
+        ]
 
     def revise_requirements(
         self,
         case_id: str,
         requirements: list[dict[str, Any]],
-        unresolved: list[str],
+        unresolved: list[str] | None,
         note: str,
+        expected_version: int | None = None,
     ) -> int:
         case = self.require_case(case_id)
-        next_version = int(case["active_requirement_version"]) + 1
         now = utc_now()
         with self.database.transaction() as connection:
+            case = dict(
+                connection.execute(
+                    "SELECT * FROM cases WHERE id=?", (case_id,)
+                ).fetchone()
+            )
+            if case["status"] == "stopped":
+                raise ValueError("Stopped cases cannot be changed")
+            if (
+                expected_version is not None
+                and expected_version != case["active_requirement_version"]
+            ):
+                raise ValueError(
+                    "The brief changed in another session. Reload before saving."
+                )
+            next_version = int(case["active_requirement_version"]) + 1
+            current_questions = [
+                row[0]
+                for row in connection.execute(
+                    "SELECT question FROM unresolved_questions WHERE case_id=? AND supplier_id IS NULL AND status='open'",
+                    (case_id,),
+                )
+            ]
+            if unresolved is None:
+                unresolved = current_questions
+            else:
+                for question in current_questions:
+                    if question not in unresolved:
+                        connection.execute(
+                            "UPDATE unresolved_questions SET status='resolved',resolved_at=? WHERE case_id=? AND supplier_id IS NULL AND question=? AND status='open'",
+                            (now, case_id, question),
+                        )
+                for question in unresolved:
+                    if question not in current_questions:
+                        connection.execute(
+                            "INSERT INTO unresolved_questions(id,case_id,question,materiality,status,created_at) VALUES (?,?,?,'material','open',?)",
+                            (new_id("question"), case_id, question, now),
+                        )
             previous = connection.execute(
                 "SELECT requirements_json FROM requirement_versions WHERE case_id=? AND version=?",
                 (case_id, case["active_requirement_version"]),
@@ -161,7 +367,16 @@ class CaseRepository:
                 """INSERT INTO requirement_versions(
                     id,case_id,version,requirements_json,unresolved_json,created_by,correction_note,created_at
                 ) VALUES (?,?,?,?,?,?,?,?)""",
-                (new_id("req"), case_id, next_version, json_text(requirements), json_text(unresolved), "buyer", note, now),
+                (
+                    new_id("req"),
+                    case_id,
+                    next_version,
+                    json_text(requirements),
+                    json_text(unresolved),
+                    "buyer",
+                    note,
+                    now,
+                ),
             )
             connection.execute(
                 """UPDATE cases
@@ -183,7 +398,14 @@ class CaseRepository:
                     now,
                 ),
             )
-            self._audit(connection, case_id, "buyer", "requirements_revised", {"version": next_version, "note": note})
+            self._audit(
+                connection,
+                case_id,
+                "buyer",
+                "requirements_revised",
+                {"version": next_version, "note": note},
+            )
+        self.wake_run(case_id)
         return next_version
 
     def add_supplier(
@@ -195,13 +417,22 @@ class CaseRepository:
         identity_key: str | None = None,
         data_label: str = "user_supplied",
     ) -> str:
-        self.require_case(case_id)
+        if self.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot add suppliers")
         supplier_id = new_id("supplier")
         now = utc_now()
         identity = identity_key or normalize_identity(name)
         with self.database.transaction() as connection:
+            if (
+                connection.execute(
+                    "SELECT status FROM cases WHERE id=?", (case_id,)
+                ).fetchone()[0]
+                == "stopped"
+            ):
+                raise ValueError("The buyer stopped this case")
             existing = connection.execute(
-                "SELECT id FROM suppliers WHERE case_id=? AND identity_key=?", (case_id, identity)
+                "SELECT id FROM suppliers WHERE case_id=? AND identity_key=?",
+                (case_id, identity),
             ).fetchone()
             if existing:
                 return str(existing[0])
@@ -223,11 +454,20 @@ class CaseRepository:
                     now,
                 ),
             )
-            self._audit(connection, case_id, "Market Research Agent", "supplier_added", {"supplier_id": supplier_id})
+            self._audit(
+                connection,
+                case_id,
+                "Market Research Agent",
+                "supplier_added",
+                {"supplier_id": supplier_id},
+            )
+        self.wake_run(case_id)
         return supplier_id
 
     def suppliers(self, case_id: str) -> list[dict[str, Any]]:
-        return self.database.fetch_all("SELECT * FROM suppliers WHERE case_id=? ORDER BY name", (case_id,))
+        return self.database.fetch_all(
+            "SELECT * FROM suppliers WHERE case_id=? ORDER BY name", (case_id,)
+        )
 
     def require_supplier(self, case_id: str, supplier_id: str) -> dict[str, Any]:
         row = self.database.fetch_one(
@@ -238,21 +478,46 @@ class CaseRepository:
         return row
 
     def add_evidence(self, case_id: str, record: dict[str, Any]) -> str:
-        self.require_case(case_id)
+        if self.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot add evidence")
         supplier_id = record.get("supplier_id")
         if supplier_id:
             self.require_supplier(case_id, supplier_id)
         evidence_id = new_id("evidence")
         now = utc_now()
         with self.database.transaction() as connection:
+            if (
+                connection.execute(
+                    "SELECT status FROM cases WHERE id=?", (case_id,)
+                ).fetchone()[0]
+                == "stopped"
+            ):
+                raise ValueError("The buyer stopped this case")
+            if (
+                record.get("document_id")
+                and not connection.execute(
+                    "SELECT id FROM documents WHERE id=? AND case_id=?",
+                    (record["document_id"], case_id),
+                ).fetchone()
+            ):
+                raise PermissionError("Document is outside this case")
             if record.get("supersedes_id"):
                 old = connection.execute(
-                    "SELECT id FROM evidence WHERE id=? AND case_id=?", (record["supersedes_id"], case_id)
+                    "SELECT id,supplier_id,claim_key FROM evidence WHERE id=? AND case_id=?",
+                    (record["supersedes_id"], case_id),
                 ).fetchone()
                 if not old:
                     raise PermissionError("Superseded evidence is outside this case")
+                if (
+                    old["supplier_id"] != supplier_id
+                    or old["claim_key"] != record["claim_key"]
+                ):
+                    raise PermissionError(
+                        "Superseded evidence must describe the same supplier and claim"
+                    )
                 connection.execute(
-                    "UPDATE evidence SET evidence_status='superseded' WHERE id=?", (record["supersedes_id"],)
+                    "UPDATE evidence SET evidence_status='superseded' WHERE id=?",
+                    (record["supersedes_id"],),
                 )
             connection.execute(
                 """INSERT INTO evidence(
@@ -282,10 +547,19 @@ class CaseRepository:
                     now,
                 ),
             )
-            self._audit(connection, case_id, "evidence", "evidence_recorded", {"evidence_id": evidence_id})
+            self._audit(
+                connection,
+                case_id,
+                "evidence",
+                "evidence_recorded",
+                {"evidence_id": evidence_id},
+            )
+        self.wake_run(case_id)
         return evidence_id
 
-    def evidence(self, case_id: str, supplier_id: str | None = None) -> list[dict[str, Any]]:
+    def evidence(
+        self, case_id: str, supplier_id: str | None = None
+    ) -> list[dict[str, Any]]:
         if supplier_id:
             self.require_supplier(case_id, supplier_id)
             rows = self.database.fetch_all(
@@ -294,20 +568,40 @@ class CaseRepository:
             )
         else:
             rows = self.database.fetch_all(
-                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC", (case_id,)
+                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC",
+                (case_id,),
             )
         return [self._decode_json_fields(row, "value_json") for row in rows]
 
     def add_quotation(self, case_id: str, record: dict[str, Any]) -> tuple[str, int]:
+        if self.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot add quotations")
         supplier = self.require_supplier(case_id, record["supplier_id"])
-        latest = self.database.fetch_one(
-            "SELECT * FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1",
-            (case_id, supplier["id"]),
-        )
-        revision = int(latest["revision"]) + 1 if latest else 1
         quotation_id = new_id("quote")
         now = utc_now()
         with self.database.transaction() as connection:
+            if (
+                connection.execute(
+                    "SELECT status FROM cases WHERE id=?", (case_id,)
+                ).fetchone()[0]
+                == "stopped"
+            ):
+                raise ValueError("The buyer stopped this case")
+            latest = connection.execute(
+                "SELECT * FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1",
+                (case_id, supplier["id"]),
+            ).fetchone()
+            revision = int(latest["revision"]) + 1 if latest else 1
+            if (
+                record.get("source_evidence_id")
+                and not connection.execute(
+                    "SELECT id FROM evidence WHERE id=? AND case_id=? AND (supplier_id IS NULL OR supplier_id=?)",
+                    (record["source_evidence_id"], case_id, supplier["id"]),
+                ).fetchone()
+            ):
+                raise PermissionError(
+                    "Quotation evidence is outside this supplier/case"
+                )
             connection.execute(
                 """INSERT INTO quotations(
                     id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
@@ -333,7 +627,8 @@ class CaseRepository:
                 ),
             )
             connection.execute(
-                "UPDATE suppliers SET status='quoted', updated_at=? WHERE id=?", (now, supplier["id"])
+                "UPDATE suppliers SET status='quoted', updated_at=? WHERE id=?",
+                (now, supplier["id"]),
             )
             connection.execute(
                 "UPDATE cases SET status='active', phase='clarification', updated_at=? WHERE id=?",
@@ -344,8 +639,17 @@ class CaseRepository:
                 case_id,
                 "Outreach & Negotiation Agent",
                 "quotation_recorded",
-                {"quotation_id": quotation_id, "supplier_id": supplier["id"], "revision": revision},
+                {
+                    "quotation_id": quotation_id,
+                    "supplier_id": supplier["id"],
+                    "revision": revision,
+                },
             )
+            connection.execute(
+                "UPDATE messages SET status='reviewed' WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review'",
+                (case_id, supplier["id"]),
+            )
+        self.wake_run(case_id)
         return quotation_id, revision
 
     def quotations(self, case_id: str) -> list[dict[str, Any]]:
@@ -373,7 +677,9 @@ class CaseRepository:
         )
         return [self._decode_json_fields(row, "terms_json") for row in rows]
 
-    def update_case_state(self, case_id: str, *, status: str | None = None, phase: str | None = None) -> None:
+    def update_case_state(
+        self, case_id: str, *, status: str | None = None, phase: str | None = None
+    ) -> None:
         self.require_case(case_id)
         fields = ["updated_at=?"]
         values: list[Any] = [utc_now()]
@@ -384,7 +690,9 @@ class CaseRepository:
             fields.append("phase=?")
             values.append(phase)
         values.append(case_id)
-        self.database.execute(f"UPDATE cases SET {', '.join(fields)} WHERE id=?", values)
+        self.database.execute(
+            f"UPDATE cases SET {', '.join(fields)} WHERE id=?", values
+        )
 
     def stop_case(self, case_id: str, reason: str) -> None:
         self.require_case(case_id)
@@ -394,7 +702,26 @@ class CaseRepository:
                 "UPDATE cases SET status='stopped', phase='complete', stopped_at=?, updated_at=? WHERE id=?",
                 (now, now, case_id),
             )
-            self._audit(connection, case_id, "buyer", "case_stopped", {"reason": reason})
+            self._audit(
+                connection, case_id, "buyer", "case_stopped", {"reason": reason}
+            )
+            connection.execute(
+                "UPDATE case_runs SET status='stopped',reason=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?",
+                (reason, now, case_id),
+            )
+            # Correspondence and its durable intent must show the same stopped outcome.
+            connection.execute(
+                "UPDATE messages SET status='cancelled' WHERE case_id=? AND dedupe_key IN (SELECT intent_key FROM outbox WHERE case_id=? AND status='pending')",
+                (case_id, case_id),
+            )
+            connection.execute(
+                "UPDATE actions SET status='cancelled',completed_at=? WHERE case_id=? AND idempotency_key IN (SELECT intent_key FROM outbox WHERE case_id=? AND status='pending')",
+                (now, case_id, case_id),
+            )
+            connection.execute(
+                "UPDATE outbox SET status='cancelled',last_error='Buyer stopped case',updated_at=? WHERE case_id=? AND status='pending'",
+                (now, case_id),
+            )
 
     def record_decision_package(
         self,
@@ -404,15 +731,31 @@ class CaseRepository:
         recommendation: dict[str, Any],
         comparison: list[dict[str, Any]],
         evidence_version: int,
+        expected_fingerprint: str | None = None,
     ) -> str:
         case = self.require_case(case_id)
         package_id = new_id("decision")
         now = utc_now()
+        fingerprint = self.context_fingerprint(case_id)
         with self.database.transaction() as connection:
+            if (
+                connection.execute(
+                    "SELECT status FROM cases WHERE id=?", (case_id,)
+                ).fetchone()[0]
+                == "stopped"
+            ):
+                raise ValueError("The buyer stopped this case")
+            if (
+                expected_fingerprint
+                and self.context_fingerprint(case_id) != expected_fingerprint
+            ):
+                raise ValueError(
+                    "Case inputs changed during comparison. Refresh it again."
+                )
             connection.execute(
                 """INSERT INTO decision_packages(
-                    id,case_id,status,recommendation_json,comparison_json,requirement_version,evidence_version,created_at
-                ) VALUES (?,?,?,?,?,?,?,?)""",
+                    id,case_id,status,recommendation_json,comparison_json,requirement_version,evidence_version,created_at,context_fingerprint
+                ) VALUES (?,?,?,?,?,?,?,?,?)""",
                 (
                     package_id,
                     case_id,
@@ -422,21 +765,132 @@ class CaseRepository:
                     case["active_requirement_version"],
                     evidence_version,
                     now,
+                    fingerprint,
                 ),
             )
             connection.execute(
-                "UPDATE cases SET status=?, phase='complete', updated_at=? WHERE id=?",
-                (status, now, case_id),
+                "UPDATE cases SET status=?, phase=?, updated_at=? WHERE id=?",
+                (
+                    status,
+                    "complete" if status == "decision_ready" else "clarification",
+                    now,
+                    case_id,
+                ),
             )
-            self._audit(connection, case_id, "Commercial Comparison Agent", "decision_package_created", {"package_id": package_id, "status": status})
+            self._audit(
+                connection,
+                case_id,
+                "Commercial Comparison Agent",
+                "decision_package_created",
+                {"package_id": package_id, "status": status},
+            )
         return package_id
 
-    def audit(self, case_id: str, actor: str, event_type: str, detail: dict[str, Any]) -> None:
+    def context_fingerprint(self, case_id: str, supplier_id: str | None = None) -> str:
+        """Compare material inputs, not progress timestamps or model prose."""
+        case = self.require_case(case_id)
+        evidence = [
+            record
+            for record in self.evidence(case_id)
+            if not supplier_id or record["supplier_id"] in (None, supplier_id)
+        ]
+        now = datetime.now(UTC)
+
+        def expired(value):
+            if not value:
+                return False
+            try:
+                date = datetime.fromisoformat(value)
+                return date.replace(tzinfo=date.tzinfo or UTC) < now
+            except ValueError:
+                return True
+
+        quotes = [
+            row
+            for row in self.latest_quotations(case_id)
+            if not supplier_id or row["supplier_id"] == supplier_id
+        ]
+        inputs = {
+            "version": case["active_requirement_version"],
+            "stopped": case["stopped_at"],
+            "mandate": case["mandate"],
+            "completion": case["completion"],
+            "suppliers": [
+                (s["id"], s["name"])
+                for s in self.suppliers(case_id)
+                if not supplier_id or s["id"] == supplier_id
+            ],
+            "evidence": sorted(
+                (e["id"], e["evidence_status"], expired(e["valid_until"]))
+                for e in evidence
+            ),
+            "quotes": sorted((q["id"], expired(q["valid_until"])) for q in quotes),
+            "questions": self.database.fetch_all(
+                "SELECT id,status FROM unresolved_questions WHERE case_id=? ORDER BY id",
+                (case_id,),
+            ),
+            "documents": self.database.fetch_all(
+                "SELECT id,sha256 FROM documents WHERE case_id=? ORDER BY id",
+                (case_id,),
+            ),
+            "replies": self.database.fetch_all(
+                "SELECT id FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
+                (case_id, supplier_id, supplier_id),
+            ),
+        }
+        return hashlib.sha256(json_text(inputs).encode()).hexdigest()
+
+    def wake_run(self, case_id: str) -> None:
+        self.database.execute(
+            """UPDATE case_runs SET status='queued',reason='Case inputs changed. A current-state check is queued.',next_due_at=NULL,updated_at=?
+            WHERE case_id=? AND status NOT IN ('running','stopped')
+            AND EXISTS(SELECT 1 FROM cases WHERE id=? AND status!='stopped')""",
+            (utc_now(), case_id, case_id),
+        )
+
+    def resolve_question(self, case_id: str, question_id: str, answer: str) -> None:
+        if self.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot resolve questions")
+        with self.database.transaction() as connection:
+            if (
+                connection.execute(
+                    "SELECT status FROM cases WHERE id=?", (case_id,)
+                ).fetchone()[0]
+                == "stopped"
+            ):
+                raise ValueError("The buyer stopped this case")
+            if not connection.execute(
+                "SELECT id FROM unresolved_questions WHERE id=? AND case_id=?",
+                (question_id, case_id),
+            ).fetchone():
+                raise KeyError("Question not found in this case")
+            connection.execute(
+                "UPDATE unresolved_questions SET status='resolved',resolved_at=? WHERE id=? AND case_id=?",
+                (utc_now(), question_id, case_id),
+            )
+            self._audit(
+                connection,
+                case_id,
+                "buyer",
+                "question_resolved",
+                {"question_id": question_id, "answer": answer},
+            )
+        self.wake_run(case_id)
+
+    def audit(
+        self, case_id: str, actor: str, event_type: str, detail: dict[str, Any]
+    ) -> None:
         with self.database.transaction() as connection:
             self._audit(connection, case_id, actor, event_type, detail)
 
     @staticmethod
-    def _audit(connection: Any, case_id: str, actor: str, event_type: str, detail: dict[str, Any]) -> None:
+    def _audit(
+        connection: Any,
+        case_id: str,
+        actor: str,
+        event_type: str,
+        detail: dict[str, Any],
+    ) -> None:
         connection.execute(
             "INSERT INTO audit_log(id,case_id,actor,event_type,detail_json,created_at) VALUES (?,?,?,?,?,?)",
             (new_id("audit"), case_id, actor, event_type, json_text(detail), utc_now()),
@@ -455,3 +909,72 @@ class CaseRepository:
         for field in fields:
             decoded[field.removesuffix("_json")] = read_json(decoded.pop(field), {})
         return decoded
+
+    def require_draft(self, case_id: str, draft_id: str) -> dict[str, Any]:
+        row = self.database.fetch_one(
+            "SELECT * FROM generation_drafts WHERE id=? AND case_id=?",
+            (draft_id, case_id),
+        )
+        if not row:
+            raise KeyError("Draft not found in this case")
+        return self._decode_json_fields(row, "source_ids_json", "model_json")
+
+    def accepted_draft(
+        self, case_id: str, surface: str, supplier_id: str | None
+    ) -> dict[str, Any] | None:
+        return self.database.fetch_one(
+            "SELECT * FROM generation_drafts WHERE case_id=? AND surface=? AND supplier_id IS ? AND status='applied' ORDER BY applied_at DESC,rowid DESC LIMIT 1",
+            (case_id, surface, supplier_id),
+        )
+
+    def update_draft(
+        self, case_id: str, draft_id: str, action: str, body: str | None
+    ) -> dict[str, Any]:
+        # The write lock makes version validation and application one operation.
+        with self.database.transaction() as connection:
+            draft = self.require_draft(case_id, draft_id)
+            case = self.require_case(case_id)
+            if case["status"] == "stopped":
+                raise ValueError("This case is stopped")
+            if draft["status"] != "proposed":
+                raise ValueError(
+                    "Only a proposed draft can be edited, applied or discarded"
+                )
+            text = body if body is not None else draft["body"]
+            if action != "discard" and not text.strip():
+                raise ValueError("Draft wording cannot be empty")
+            if action == "apply":
+                if (
+                    self.context_fingerprint(case_id, draft["supplier_id"])
+                    != draft["context_fingerprint"]
+                ):
+                    raise ValueError(
+                        "Requirements, evidence or supplier terms changed. Regenerate before applying."
+                    )
+                accepted = self.accepted_draft(
+                    case_id, draft["surface"], draft["supplier_id"]
+                )
+                if (accepted["id"] if accepted else None) != draft["parent_id"]:
+                    raise ValueError(
+                        "Another wording version was applied. Regenerate from that version."
+                    )
+            status = {"save": "proposed", "apply": "applied", "discard": "discarded"}[
+                action
+            ]
+            now = utc_now()
+            connection.execute(
+                "UPDATE generation_drafts SET body=?,status=?,updated_at=?,applied_at=? WHERE id=?",
+                (text, status, now, now if action == "apply" else None, draft_id),
+            )
+            self._audit(
+                connection,
+                case_id,
+                "buyer",
+                f"draft_{action}",
+                {
+                    "draft_id": draft_id,
+                    "surface": draft["surface"],
+                    "commercial_fields_changed": False,
+                },
+            )
+        return self.require_draft(case_id, draft_id)

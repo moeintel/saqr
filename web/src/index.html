@@ -1,108 +1,263 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
-  <title>Saqr · Autonomous Sourcing Intelligence</title>
-  <link rel="stylesheet" href="/src/styles.css?v=20261006-2">
-</head>
-<body>
-  <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
-  <div id="app" class="app-shell" aria-busy="true">
-    <aside class="sidebar" aria-label="Sourcing cases">
-      <div class="brand-block">
-        <img src="/src/assets/saqr-signature.png" alt="Saqr" class="brand-mark">
-        <p>Autonomous Sourcing Intelligence</p>
-      </div>
-      <div class="sidebar-actions">
-        <button class="button button-primary" id="new-request" type="button">New sourcing request</button>
-        <button class="button button-quiet" id="load-demo" type="button">Load development replay</button>
-      </div>
-      <div class="sidebar-heading">
-        <span>Cases</span>
-        <span id="case-count" class="count">0</span>
-      </div>
-      <nav id="case-list" class="case-list" aria-label="Saved sourcing cases"></nav>
-      <div class="environment-note">
-        <span class="status-dot"></span>
-        <div><strong>Local controlled environment</strong><span>Sandbox mailbox · no external sends</span></div>
-      </div>
-    </aside>
-
-    <main id="workspace" class="workspace" tabindex="-1">
-      <div id="empty-state" class="empty-state">
-        <div class="empty-eyebrow">Buyer workspace</div>
-        <h1>Start with the purchasing need.</h1>
-        <p>Create a request or open the labelled replay to inspect the complete evidence-to-decision flow.</p>
-        <div class="empty-actions">
-          <button class="button button-primary" data-action="new-request" type="button">Create request</button>
-          <button class="button button-secondary" data-action="load-demo" type="button">Open replay case</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>Saqr · Autonomous Sourcing Intelligence</title>
+    <link rel="icon" type="image/png" href="/src/assets/saqr-signature.png?v=7-goldmark" />
+    <link rel="stylesheet" href="/src/styles.css?v=20261006-9" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+    <div id="app" class="app-shell" aria-busy="true">
+      <aside class="navigation" aria-label="Sourcing cases">
+        <div class="identity">
+          <img
+            src="/src/assets/saqr-signature.png?v=7-goldmark"
+            alt="Saqr Goldmark logo with an integrated falcon head and wing emblem"
+          /><span>Autonomous Sourcing Intelligence</span>
         </div>
-      </div>
-
-      <section id="case-workspace" class="case-workspace" hidden>
-        <header class="case-header">
-          <div class="case-heading">
-            <div class="breadcrumb"><span>Requests</span><span aria-hidden="true">/</span><span id="case-reference"></span></div>
-            <div class="case-title-row">
-              <h1 id="case-title"></h1>
-              <span id="case-status" class="status-badge"></span>
-              <span id="data-label" class="data-label"></span>
-            </div>
-            <p id="case-description" class="case-description"></p>
-          </div>
-          <div class="header-actions">
-            <button id="run-controller" class="button button-secondary" type="button">Check next action</button>
-            <button id="recompute" class="button button-primary" type="button">Refresh comparison</button>
-            <button id="more-actions" class="icon-button" type="button" aria-label="More case actions" aria-expanded="false">•••</button>
-            <div id="action-menu" class="action-menu" hidden>
-              <button type="button" data-case-action="stop">Stop case</button>
-            </div>
-          </div>
-        </header>
-
-        <nav id="case-tabs" class="case-tabs" aria-label="Case sections" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
-          <button role="tab" aria-selected="false" data-tab="requirements">Requirements</button>
-          <button role="tab" aria-selected="false" data-tab="suppliers">Suppliers</button>
-          <button role="tab" aria-selected="false" data-tab="evidence">Evidence</button>
-          <button role="tab" aria-selected="false" data-tab="conversations">Conversations</button>
-          <button role="tab" aria-selected="false" data-tab="comparison">Comparison</button>
-          <button role="tab" aria-selected="false" data-tab="knowledge">Knowledge</button>
-          <button role="tab" aria-selected="false" data-tab="activity">Activity</button>
-        </nav>
-
-        <div class="case-body">
-          <section id="tab-content" class="tab-content" aria-live="polite"></section>
-          <aside id="evidence-drawer" class="evidence-drawer" aria-label="Evidence detail" hidden>
-            <button id="close-drawer" class="drawer-close" type="button" aria-label="Close evidence detail">×</button>
-            <div id="evidence-detail"></div>
-          </aside>
+        <button id="sourcing-desk" class="desk-nav" type="button">
+          <span aria-hidden="true">⌂</span><span><strong>Sourcing desk</strong><small>Cases needing your attention</small></span>
+        </button>
+        <button id="new-request" class="button button-primary" type="button">
+          New sourcing request
+        </button>
+        <div class="nav-label">
+          SOURCING CASES <span id="case-count" class="count">0</span>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <dialog id="request-dialog" class="request-dialog">
-    <form id="request-form" method="dialog">
-      <div class="dialog-heading">
-        <div><span class="eyebrow">New request</span><h2>What do you need to source?</h2></div>
-        <button class="dialog-close" value="cancel" type="submit" aria-label="Close">×</button>
+        <select
+          id="mobile-case-select"
+          class="mobile-case-select"
+          aria-label="Saved sourcing case"
+        >
+          <option value="">Choose a case</option>
+        </select>
+        <nav
+          id="case-list"
+          class="case-list"
+          aria-label="Saved sourcing cases"
+        ></nav>
+        <div class="nav-foot">
+          <strong>Commercial authority stays with you.</strong>
+          <p>
+            Local workspace · sandbox mailbox<br />No external supplier sends
+          </p>
+          <span id="runtime-status" class="connection"
+            >Checking model connection…</span
+          ><button id="load-demo" class="text-button" type="button">
+            Load labelled development replay
+          </button>
+        </div>
+      </aside>
+      <main id="workspace" tabindex="-1">
+        <div id="global-error" class="global-error" role="alert" hidden>
+          <span></span
+          ><button class="text-button" id="dismiss-error" type="button">
+            Dismiss
+          </button>
+        </div>
+        <div id="refresh-notice" class="refresh-notice" hidden>
+          <span>The saved case changed. Your edits are still here.</span
+          ><button class="text-button" id="refresh-state" type="button">
+            Refresh saved state
+          </button>
+        </div>
+        <section id="desk-workspace" class="desk-workspace">
+          <div class="desk-loading" role="status">Loading sourcing cases…</div>
+        </section>
+        <section id="case-workspace" hidden>
+          <header class="case-header">
+            <div class="breadcrumb">
+              <button id="back-to-desk" class="text-button" type="button">Sourcing desk</button><span>/</span> <span id="case-reference"></span>
+            </div>
+            <div class="heading-row">
+              <div>
+                <div id="data-label" class="eyebrow"></div>
+                <h1 id="case-title"></h1>
+              </div>
+              <div class="case-controls">
+                <button id="reduce-motion" class="text-button motion-control" type="button" aria-pressed="false">Reduce motion</button
+                ><button
+                  id="more-actions"
+                  class="icon-button"
+                  type="button"
+                  aria-label="More case actions"
+                  aria-expanded="false"
+                >
+                  •••
+                </button>
+                <div id="action-menu" class="action-menu" hidden>
+                  <button id="stop-case" type="button">Stop this case</button>
+                </div>
+              </div>
+            </div>
+            <div class="case-states"><span id="case-work-status" class="state-badge"></span><span id="case-decision-status" class="state-badge"></span></div>
+            <div id="case-facts" class="case-facts"></div>
+          </header>
+          <div id="case-journey" class="case-journey"></div>
+          <nav
+            id="case-tabs"
+            class="case-tabs"
+            aria-label="Case views"
+            role="tablist"
+          >
+            <button
+              id="tab-desk"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="true"
+              data-tab="desk"
+            >
+              Case desk</button
+            ><button
+              id="tab-suppliers"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="suppliers"
+              tabindex="-1"
+            >
+              Suppliers</button
+            ><button
+              id="tab-evidence"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="evidence"
+              tabindex="-1"
+            >
+              Evidence</button
+            ><button
+              id="tab-decision"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="decision"
+              tabindex="-1"
+            >
+              Decision
+            </button>
+          </nav>
+          <div class="case-layout">
+            <section
+              id="tab-content"
+              class="work-content"
+              role="tabpanel"
+              aria-labelledby="tab-desk"
+            ></section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="request-dialog" class="request-dialog">
+      <form id="request-form" method="dialog">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">NEW CASE</span>
+            <h2>What do you need to source?</h2>
+          </div>
+          <button
+            class="icon-button"
+            value="cancel"
+            type="submit"
+            formnovalidate
+            aria-label="Close new request"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Short title<input
+            name="title"
+            required
+            minlength="3"
+            placeholder="Ergonomic task chairs" /></label
+        ><label
+          >Purchasing need<textarea
+            name="description"
+            required
+            minlength="10"
+            rows="6"
+            placeholder="Describe quantity, specification, destination and deadline. Review the extracted brief before continuing."
+          ></textarea>
+        </label>
+        <div class="form-grid">
+          <label
+            >Category<input
+              name="category"
+              value="repeat-purchase-goods"
+              required /></label
+          ><label
+            >Jurisdiction<input name="jurisdiction" value="UAE" required
+          /></label>
+        </div>
+        <label
+          >Source document, if available<input
+            name="file"
+            type="file"
+            accept=".txt,.md,.pdf"
+        /></label>
+        <p class="small-note">
+          The initial extraction is a transparent baseline and can miss details.
+          Review the structured record. Supplier work begins when you continue
+          the case within the recorded mandate.
+        </p>
+        <p id="request-error" class="form-error" role="alert" hidden></p>
+        <div class="action-row">
+          <button class="button button-primary" type="submit" value="create">
+            Create sourcing brief</button
+          ><button
+            class="button button-secondary"
+            type="submit"
+            value="cancel"
+            formnovalidate
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="evidence-drawer" class="source-drawer" aria-label="Source detail">
+      <div class="source-toolbar">
+        <button id="close-drawer" class="button button-secondary" type="button">
+          Close source
+        </button>
       </div>
-      <label>Short title<input name="title" required minlength="3" placeholder="200 ergonomic task chairs"></label>
-      <label>Purchasing need<textarea name="description" required minlength="10" rows="7" placeholder="Describe the item, quantity, required standard, destination and deadline. Saqr will propose a structured brief for review."></textarea></label>
-      <div class="form-grid">
-        <label>Category<input name="category" value="repeat-purchase-goods" required></label>
-        <label>Jurisdiction<input name="jurisdiction" value="UAE" required></label>
-      </div>
-      <p class="form-note">No supplier will be contacted. External communication remains in the sandbox until a separately authorized pilot.</p>
-      <div id="request-error" class="form-error" role="alert" hidden></div>
-      <div class="dialog-actions"><button class="button button-quiet" value="cancel" type="submit">Cancel</button><button class="button button-primary" value="default" type="submit">Create sourcing brief</button></div>
-    </form>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="/src/app.js?v=20261006-2"></script>
-</body>
+      <div id="evidence-detail"></div>
+    </dialog>
+    <dialog id="stop-dialog">
+      <form id="stop-form" method="dialog">
+        <h2>Stop this sourcing case</h2>
+        <p>
+          Stop further case work and cancel pending outbound intents. Evidence
+          and history remain saved.
+        </p>
+        <label
+          >Reason<textarea
+            name="reason"
+            required
+            minlength="3"
+            rows="3"
+          ></textarea>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="action-row">
+          <button type="submit" value="stop" class="button button-primary">
+            Stop case</button
+          ><button
+            type="submit"
+            value="cancel"
+            formnovalidate
+            class="button button-secondary"
+          >
+            Keep working
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="notice" role="status" hidden></div>
+    <script type="module" src="/src/app.js?v=20261006-9"></script>
+  </body>
 </html>

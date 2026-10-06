@@ -30,4 +30,39 @@ Code rollback uses the prior tested Git revision. Data migrations are forward-on
 
 ## External action boundary
 
-This repository is configured for a filesystem sandbox mailbox and replay search. Do not add real mailbox/search credentials or contact suppliers without explicit authorization and a destination/mandate review.
+This repository is configured for a filesystem sandbox mailbox, with live search disabled and replay search available for tests. Do not add real mailbox/search credentials or contact suppliers without explicit authorization and a destination/mandate review.
+
+## Upgraded workflow and drafting
+
+Use **Continue sourcing** after reviewing the brief and mandate. Keep `saqr-worker` running for queued changes, expired leases and follow-up deadlines. API restart preserves records but does not replace the polling worker. Supplier replies resume an existing run; raw replies without reviewed commercial fields require buyer review. Routine follow-ups are checked after 24 hours and bounded by the mandate.
+
+Generation records its request before calling the model. Failure retains accepted wording. Save preserves edits; Apply accepts prose only; Discard preserves history. Changed requirements, terms, evidence or accepted wording require regeneration. Recovery marks interrupted generation failed after five minutes and never automatically charges for a retry.
+
+## Buyer workspace operation
+
+The root route opens **Sourcing desk**. Case links preserve `case`, `view` and selected `supplier` in the URL, so browser Back/Forward returns to the previous workspace. The queue uses saved work, decision and buyer-question state; it is not an analytics or priority score.
+
+Use **Reduce motion** when required. This browser-local preference changes only finite UI transitions. It does not pause or alter a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
+
+Use the source arrow beside a gate, quotation or evidence item to open the shared inspector. On a large screen it appears at the right; on a narrow screen it is a dialog. Closing it returns keyboard focus to the source control. An ineligible or stale offer must read **Not comparable** in the main amount cell; inspect any subordinate quoted amount only as historical or conditional context.
+
+Polling runs every three seconds. If a form contains unsaved edits, the page retains them and offers an explicit refresh. A failed case-list refresh keeps the last loaded cases and displays the error; it must not be interpreted as an empty queue.
+
+## Optional model configuration
+
+The normal runtime has no model connection by default. Set the permitted endpoint's `SAQR_MODEL_BASE_URL`, `SAQR_MODEL_API_KEY` and `SAQR_MODEL_ID`; the base URL follows the existing OpenAI-compatible adapter. Verify a sourced output and inspect **Generation details** before claiming validated K2 operation. Provider attribution is recorded per result; tests show **Development replay**.
+
+`.env` is not loaded automatically. To use a locally maintained trusted `.env`, start from `SAQR` so its relative paths resolve correctly:
+
+```bash
+set -a
+source .env
+set +a
+backend/.venv/bin/saqr-api
+```
+
+Use the same environment and working directory for `backend/.venv/bin/saqr-worker`. Keep keys outside version control. This upgrade adds no live search or mailbox adapter.
+
+## Upgrade records
+
+Migration 002 is additive. Back up SQLite with its backup API, or stop both processes before copying database, documents and mailbox together. Validation may import the API and apply migration 002 before activation; label such a backup pre-activation, not pre-migration. The approval, baseline commit, source hashes and verification are recorded under `PROJECTS/REVIEWS/SAQR_UX_UPGRADE_2026-10-06/`.

@@ -1,0 +1,289 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { orderedCases, renderSourcingDesk } from "../src/cases/desk.js";
+import {
+  caseBucket,
+  decisionState,
+  evidenceGroups,
+  importantRequirements,
+  nextAction,
+  requirementText,
+  supplierFocus,
+  workState,
+} from "../src/cases/presentation.js";
+import { renderComparison } from "../src/comparisons/table.js";
+import { renderTab } from "../src/cases/workspace.js";
+import {
+  recordedJourney,
+  renderCaseJourney,
+  renderWorkflow,
+} from "../src/components/workflow-view.js";
+
+function caseRecord(overrides = {}) {
+  return {
+    id: "case-1",
+    title: "Task chairs",
+    description: "Source task chairs for the current office requirement.",
+    category: "repeat-purchase-goods",
+    status: "active",
+    jurisdiction: "UAE",
+    updated_at: "2026-10-06T12:00:00Z",
+    active_requirement_version: 2,
+    current_requirements: [
+      { key: "quantity", label: "Requested quantity", value: 250, unit: "units", operator: "equals", mandatory: true },
+    ],
+    original_requirements: [
+      { key: "quantity", label: "Requested quantity", value: 200, unit: "units", operator: "equals", mandatory: true },
+    ],
+    requirements: {
+      requirements: [
+        { key: "quantity", label: "Requested quantity", value: 250, unit: "units", operator: "equals", mandatory: true },
+      ],
+    },
+    suppliers: [{ id: "supplier-1", name: "Northstar" }],
+    quotations: [{ id: "quote-1", supplier_id: "supplier-1", revision: 1, quantity: 200 }],
+    messages: [],
+    evidence: [],
+    questions: [],
+    drafts: [],
+    activity: [],
+    requirement_versions: [{ version: 2, requirements: [], created_at: "2026-10-06T12:00:00Z" }],
+    mandate: { allowed_actions: ["supplier_search"], max_follow_ups: 2, max_negotiation_rounds: 1 },
+    completion: { minimum_comparable_quotes: 2 },
+    run: null,
+    open_question_count: 0,
+    replies_needing_review: 0,
+    latest_decision_package: null,
+    ...overrides,
+  };
+}
+
+test("buyer queue gives unresolved questions priority", () => {
+  const item = caseRecord({ open_question_count: 2 });
+  assert.equal(caseBucket(item), "Needs you");
+  assert.match(nextAction(item).reason, /2 unresolved buyer questions/);
+});
+
+test("work and decision state stay separate", () => {
+  const item = caseRecord({
+    run: { status: "waiting", reason: "Awaiting validity" },
+    latest_decision_package: {
+      is_stale: false,
+      status: "decision_ready",
+      comparison: [{ eligible: true }],
+    },
+  });
+  assert.equal(workState(item).label, "Waiting on suppliers");
+  assert.equal(decisionState(item).label, "Decision ready · 1 comparable");
+  assert.equal(caseBucket(item), "Ready");
+});
+
+test("stale decision is historical and never presented as comparable", () => {
+  const item = caseRecord({
+    latest_decision_package: {
+      is_stale: true,
+      status: "decision_ready",
+      requirement_version: 1,
+      recommendation: {
+        supplier_name: "Northstar",
+        reason: "Earlier result",
+        buyer_authority: "Buyer decides",
+      },
+      comparison: [{
+        supplier_id: "supplier-1",
+        supplier_name: "Northstar",
+        quote_revision: 1,
+        eligible: true,
+        gates: [],
+        unknowns: [],
+        total: 25000,
+        currency: "AED",
+      }],
+    },
+  });
+  assert.equal(decisionState(item).label, "Historical comparison");
+  const html = renderComparison(item);
+  assert.match(html, /Not comparable/);
+  assert.match(html, /Quoted amount/);
+  assert.match(html, /Buyer next action/);
+  assert.doesNotMatch(html, /Supported comparable total/);
+  assert.equal(
+    supplierFocus(item, "supplier-1").reason,
+    "The saved comparison does not reflect quotation revision 1 and the current request.",
+  );
+});
+
+test("queue ordering is deterministic by buyer need then recency", () => {
+  const waiting = caseRecord({ id: "waiting", run: { status: "waiting" } });
+  const ready = caseRecord({
+    id: "ready",
+    updated_at: "2026-10-05T12:00:00Z",
+    latest_decision_package: {
+      is_stale: false,
+      status: "decision_ready",
+      comparison: [{ eligible: true }],
+    },
+  });
+  const needs = caseRecord({ id: "needs", open_question_count: 1 });
+  assert.deepEqual(orderedCases([waiting, ready, needs]).map((item) => item.id), [
+    "needs",
+    "ready",
+    "waiting",
+  ]);
+});
+
+test("buyer queue presents recorded requirements and the next real action", () => {
+  const item = caseRecord({
+    category: "repeat-purchase-goods",
+    open_question_count: 1,
+    latest_activity: {
+      event_type: "case_created",
+      created_at: "2026-10-06T12:00:00Z",
+    },
+  });
+  const html = renderSourcingDesk([item]);
+  assert.match(html, /1 case needs your judgment/);
+  assert.match(html, /Requested quantity: 250 units/);
+  assert.match(html, /Review the brief/);
+  assert.match(html, /does not invent a savings score, confidence score or unread count/i);
+  assert.doesNotMatch(html, /data-(?:confidence|savings)-score/i);
+});
+
+test("requirement presentation prioritizes commercial facts without changing them", () => {
+  const item = caseRecord({
+    current_requirements: [
+      { key: "jurisdiction", label: "Jurisdiction", value: "UAE", operator: "equals" },
+      { key: "lead_time_days", label: "Lead time", value: 10, unit: "days", operator: "lte" },
+      { key: "quantity", label: "Quantity", value: 250, unit: "units", operator: "gte" },
+    ],
+    requirements: undefined,
+  });
+  assert.deepEqual(importantRequirements(item).map((record) => record.key), [
+    "quantity",
+    "lead_time_days",
+    "jurisdiction",
+  ]);
+  assert.equal(requirementText(importantRequirements(item)[1]), "Lead time: ≤ 10 days");
+});
+
+test("supplier focus uses current gates and does not invent an assessment", () => {
+  const item = caseRecord({
+    latest_decision_package: {
+      is_stale: false,
+      status: "incomplete",
+      comparison: [{
+        supplier_id: "supplier-1",
+        eligible: false,
+        unknowns: [],
+        gates: [{
+          label: "Requested quantity",
+          status: "fail",
+          explanation: "Actual value 200 does not meet gte 250",
+        }],
+      }],
+    },
+  });
+  assert.deepEqual(supplierFocus(item, "supplier-1"), {
+    key: "failed",
+    label: "Condition failed",
+    title: "Requested quantity does not meet the current request",
+    reason: "Actual value 200 does not meet gte 250",
+    tone: "danger",
+  });
+});
+
+test("evidence register separates attention, current and historical records", () => {
+  const grouped = evidenceGroups([
+    { id: "a", evidence_status: "unresolved" },
+    { id: "b", evidence_status: "supplier_stated" },
+    { id: "c", evidence_status: "superseded" },
+    { id: "d", evidence_status: "contradicted" },
+  ]);
+  assert.deepEqual(grouped.attention.map((item) => item.id), ["a", "d"]);
+  assert.deepEqual(grouped.current.map((item) => item.id), ["b"]);
+  assert.deepEqual(grouped.historical.map((item) => item.id), ["c"]);
+});
+
+test("comparison presents recorded offer economics without market claims", () => {
+  const item = caseRecord({
+    latest_decision_package: {
+      is_stale: false,
+      status: "decision_ready",
+      requirement_version: 2,
+      recommendation: {
+        supplier_name: "Northstar",
+        reason: "Current mandatory conditions are supported.",
+        buyer_authority: "Buyer decides",
+      },
+      comparison: [{
+        supplier_id: "supplier-1",
+        supplier_name: "Northstar",
+        quote_revision: 1,
+        eligible: true,
+        gates: [],
+        unknowns: [],
+        total: 25000,
+        currency: "AED",
+      }],
+    },
+    quotations: [{
+      id: "quote-1",
+      supplier_id: "supplier-1",
+      revision: 1,
+      currency: "AED",
+      unit_price: 100,
+      quantity: 250,
+    }],
+  });
+  const html = renderComparison(item);
+  assert.match(html, /AED 100 \/ unit/);
+  assert.match(html, /currently comparable/);
+  assert.match(html, /Buyer authority/);
+  assert.match(html, /Buyer decides/);
+  assert.doesNotMatch(html, /market benchmark|savings score|confidence score/i);
+});
+
+test("journey records only stages supported by saved case artifacts", () => {
+  const item = caseRecord({ quotations: [], messages: [], latest_decision_package: null });
+  assert.deepEqual(recordedJourney(item).recorded, [true, true, false, false, false]);
+  const html = renderCaseJourney(item);
+  assert.match(html, /Define/);
+  assert.match(html, /Explore/);
+  assert.equal((html.match(/class="journey-stage complete/g) || []).length, 1);
+  assert.equal((html.match(/class="journey-stage current/g) || []).length, 1);
+});
+
+test("a current decision package activates the recorded Decide stage", () => {
+  const item = caseRecord({
+    latest_decision_package: {
+      is_stale: false,
+      status: "decision_ready",
+      comparison: [{ supplier_id: "supplier-1", eligible: true, gates: [], unknowns: [] }],
+    },
+  });
+  assert.deepEqual(recordedJourney(item).recorded, [true, true, true, true, true]);
+  assert.match(renderCaseJourney(item), /aria-current="step"[^>]*><span class="journey-index">05/);
+});
+
+test("case motion connects buyer outcome, supplier field and commercial outcome", () => {
+  const html = renderWorkflow(caseRecord());
+  assert.match(html, /BUYER OUTCOME/);
+  assert.match(html, /SUPPLIER FIELD/);
+  assert.match(html, /COMMERCIAL OUTCOME/);
+  assert.match(html, /Replay recorded journey/);
+  assert.match(html, /does not expose hidden reasoning/);
+});
+
+test("case desk presents one persistent buyer station beside the case motion", () => {
+  const html = renderTab(caseRecord(), "desk", null, {
+    workflowExpanded: false,
+    motion: {},
+    person: "mira",
+    health: {},
+  });
+  assert.match(html, /class="case-command-grid"/);
+  assert.match(html, /BUYER STATION/);
+  assert.match(html, /Your next commercial move/);
+  assert.equal((html.match(/BUYER STATION/g) || []).length, 1);
+});

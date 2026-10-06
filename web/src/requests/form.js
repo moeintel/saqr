@@ -1,5 +1,5 @@
 export function bindRequestForm({ dialog, form, onCreate }) {
-  form.addEventListener("submit", async event => {
+  form.addEventListener("submit", async (event) => {
     const submitter = event.submitter;
     if (submitter?.value === "cancel") return;
     event.preventDefault();
@@ -16,7 +16,7 @@ export function bindRequestForm({ dialog, form, onCreate }) {
     submitter.disabled = true;
     submitter.textContent = "Creating brief…";
     try {
-      await onCreate(payload);
+      await onCreate(payload, data.get("file"));
       form.reset();
       form.elements.category.value = "repeat-purchase-goods";
       form.elements.jurisdiction.value = "UAE";
