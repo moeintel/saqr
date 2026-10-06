@@ -1,0 +1,99 @@
+{
+  "project": "Saqr",
+  "change": "AI-guided sourcing request intake",
+  "date": "2026-10-06",
+  "status": "applied_and_verified",
+  "approval": {
+    "user_wording": "approved for the previous promtp forget phone layouts as fixed rule deferred until futtehr note.",
+    "interpretation": "Apply the previously previewed intake change. Defer phone-specific layout work and verification until a later instruction."
+  },
+  "baseline": "PROJECTS/ARCHIVE/BEFORE_SAQR_AI_INTAKE_2026-10-06/",
+  "implemented_flow": [
+    "Buyer describes the desired sourcing outcome in natural language or attaches a brief.",
+    "K2 is called only through the shared Model Service to propose an editable structured brief.",
+    "Validated model output or a labelled deterministic fallback displays known requirements and decision-changing questions.",
+    "Buyer edits commercial facts and chooses which questions to answer.",
+    "Only explicit confirmation creates requirement version 1 and opens the existing case desk."
+  ],
+  "runtime_behavior": {
+    "model_timeout_seconds": 15,
+    "observed_model_result": "The configured IFM/K2 endpoint timed out during desktop QA; Saqr used and labelled the deterministic fallback.",
+    "case_before_confirmation": 0,
+    "confirmed_case_requirement_version": 1,
+    "confirmed_case_requirement_count": 3,
+    "confirmed_case_open_question_count": 1,
+    "supplier_count_after_confirmation": 0,
+    "message_count_after_confirmation": 0,
+    "outbox_count_after_confirmation": 0
+  },
+  "verification": [
+    {
+      "check": "Backend suite",
+      "result": "44 passed; one dependency deprecation warning."
+    },
+    {
+      "check": "Web syntax and focused behavior",
+      "result": "14 passed."
+    },
+    {
+      "check": "Static web build",
+      "result": "Passed."
+    },
+    {
+      "check": "Python compilation",
+      "result": "Passed."
+    },
+    {
+      "check": "Diff hygiene",
+      "result": "Passed."
+    },
+    {
+      "check": "Desktop browser flow",
+      "result": "Composer, required-field guard, loading, fallback review, field editing, question answers, return-to-edit, confirmation, dialog reset and created case desk passed."
+    },
+    {
+      "check": "Desktop visual review",
+      "result": "Composer, dense review state and confirmation footer were inspected without page-wide horizontal overflow."
+    }
+  ],
+  "preserved": [
+    "five specialist agent names and responsibilities",
+    "one durable sourcing case",
+    "deterministic business rules and authority gates",
+    "K2 behind the replaceable Model Service",
+    "supplier communication permissions",
+    "buyer commercial authority",
+    "Master Proposal, research questions and academic boundaries"
+  ],
+  "excluded": [
+    "voice input",
+    "automatic supplier contact",
+    "new agent roles",
+    "category-specific workflow logic",
+    "chatbot-first layout",
+    "new orchestration layer or framework",
+    "phone-specific layout work and verification until the user resumes it"
+  ],
+  "limitations": [
+    "The live K2 endpoint did not complete within the bounded intake timeout, so this run proves fallback behavior rather than K2 output quality.",
+    "No supplier contact or external action was performed.",
+    "Phone-specific work was intentionally not performed."
+  ],
+  "changed_files": [
+    "SAQR/web/src/index.html",
+    "SAQR/web/src/requests/form.js",
+    "SAQR/web/src/api.js",
+    "SAQR/web/src/app.js",
+    "SAQR/web/src/styles.css",
+    "SAQR/web/tests/buyer-workspace.test.js",
+    "SAQR/backend/src/saqr/api/app.py",
+    "SAQR/backend/src/saqr/contracts/schemas.py",
+    "SAQR/backend/src/saqr/workflows/case_flow.py",
+    "SAQR/backend/src/saqr/model_service/service.py",
+    "SAQR/backend/src/saqr/model_service/providers/openai_compatible.py",
+    "SAQR/tests/integration/test_upgrade_workflow.py",
+    "SAQR/tests/unit/test_model_service.py",
+    "SAQR/docs/architecture.md",
+    "SAQR/docs/implementation-status.md"
+  ]
+}

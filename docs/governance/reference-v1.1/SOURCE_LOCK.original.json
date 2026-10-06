@@ -1,0 +1,362 @@
+{
+  "status": "locked reference v1.1 applied and verified within the approved 24-row scope",
+  "recorded": "2026-10-06",
+  "referenceVersion": "1.1",
+  "canonicalPath": "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+  "canonicalSha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+  "authorization": "approevd",
+  "approvalRecord": "PROJECTS/REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/APPROVAL.json",
+  "approvedRows": [
+    "P01",
+    "P02",
+    "P03",
+    "T01",
+    "T02",
+    "T03",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14"
+  ],
+  "predecessor": {
+    "version": "1.0",
+    "path": "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md",
+    "sha256": "af74c5730244174763e6c8fe00f4ffce0f598dbb3917cb050b10b5d5fa388d2d",
+    "lock": "PROJECTS/REVIEWS/SOURCING_REFERENCE_LOCK_2026-10-06/SOURCE_LOCK.json"
+  },
+  "predecessorArchive": "PROJECTS/ARCHIVE/BEFORE_SAQR_REFERENCE_V1_1_2026-10-06",
+  "scope": "Apply exactly the 24 reviewed source edits, listed structured fields and required synchronization; preserve every exclusion in CHANGES.json.",
+  "excluded": [
+    "Formal research title; the five specialist names and responsibilities; all eleven main sections and eight architecture layers.",
+    "C04 Working research question label and full question; capstone question and hypothesis; both business and research motive quotations.",
+    "All four ACC baselines, same-model/budget controls, 40-case split, 240-run plan, separate ablation allowance and conditional live pilot.",
+    "All four K2 model arms and their branch structure, fixed ACC in the model study, grouped splits, independent review and fresh capstone tests.",
+    "Authority, autonomy, evidence, security, release, recovery and confidentiality controls; research/commercial limitations and every source reference.",
+    "Concurrent Fall contributions, later capstone boundaries, scores/status, official faculty sources and existing protected NLP/Production assessment texts and PDFs.",
+    "Supporting Appendix text, figures and PDFs; historical exports and archives; version 1.0 source and source-lock record.",
+    "Existing infrastructure references, including vLLM, Dynamo, KV-cache, BPMN, DMN and W3C PROV. They already have supporting roles and are not promoted or expanded.",
+    "No Saqr app implementation, new architecture, new methods, new routing, redesign or optional cleanup is included."
+  ],
+  "protectedFiles": [
+    {
+      "path": "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md",
+      "sha256": "af74c5730244174763e6c8fe00f4ffce0f598dbb3917cb050b10b5d5fa388d2d"
+    },
+    {
+      "path": "PROJECTS/REVIEWS/SOURCING_REFERENCE_LOCK_2026-10-06/SOURCE_LOCK.json",
+      "sha256": "07162f6dec28ca130b34ee5a80366f1d4816eb590d9f1a5468cd98048957554a"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-acc-technical-reference.pdf",
+      "sha256": "7dcae59c5edd8e604f21d98277ad11856493bc374e921ad4bd6c25fdd5e3c210"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf",
+      "sha256": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf",
+      "sha256": "c8e498fa8e39dba07699ecf4c6c081a6ca6b861b002a33478ba0dbba2fa5592e"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf",
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_proposal_mohammad_abujafar.pdf",
+      "sha256": "c8e498fa8e39dba07699ecf4c6c081a6ca6b861b002a33478ba0dbba2fa5592e"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf",
+      "sha256": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_supporting_appendix_mohammad_abujafar.pdf",
+      "sha256": "9a1919c052f795b1b89a967232a3ca1888285c3b80be0caeafc234a8c813d37a"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-nlp.pdf",
+      "sha256": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-production.pdf",
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-production-data.js",
+      "sha256": "61e3f21b103192ad2fed976bbbeba38482e5e9ffe10e335be695503db0eb82f9"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-reference-appendix.js",
+      "sha256": "2d9a64384f44c9bb908677f03d486c5ae24e4b609d935da8aae6d943aef662ad"
+    },
+    {
+      "path": "STUDYBOOK/APP/supporting-appendix-business-methods-and-nlp-foundations.pdf",
+      "sha256": "9a1919c052f795b1b89a967232a3ca1888285c3b80be0caeafc234a8c813d37a"
+    },
+    {
+      "path": "STUDYBOOK/APP/supporting-appendix-manifest.json",
+      "sha256": "ca71bf39d40e8bd70e4047b19f2e14f203a856dc6f271d0f34ca6d185b1b9b89"
+    }
+  ],
+  "synchronizedFiles": [
+    {
+      "path": "PROJECTS/COURSES/FINAL_CAPSTONE.md",
+      "sha256": "8c53afce1a5589008c50b1d9271692358cc44312ab0abc50ef40fd0ced9d3859"
+    },
+    {
+      "path": "PROJECTS/IDEAS/RANKING.md",
+      "sha256": "337e5d5e443a876df466117294d2c7f977e935b31a4e3eef0c000bf585ea72f5"
+    },
+    {
+      "path": "PROJECTS/IDEAS/README.md",
+      "sha256": "cc7e2edb591b7cc2ccd2fd029c14f9f74b34b5a65bd0df05999a894a3dc16c03"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control.md",
+      "sha256": "a92836879452dcb5996894c0d9038e0e622a00d7ee9d24a3eb4ca878310a1c0a"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+      "sha256": "6d671567a3624aef6f34be5eaf4bdd56689666d82b86ce9f3553fde053dca426"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "sha256": "7681bb65e54c5c8b35ceff84eef415dcbff5cb357fde5fcbfea04c692c80a703"
+    },
+    {
+      "path": "PROJECTS/IDEAS/ranking.html",
+      "sha256": "f7c826bd092827c5382eb7a3d57a2855e985afc22bcb7e781fd081053af271bf"
+    },
+    {
+      "path": "PROJECTS/MANAGEMENT.md",
+      "sha256": "59ad05d6dbdd1b6f55b4d0e0442eb7bf67e762da5bbabe96cf7211aa061a769c"
+    },
+    {
+      "path": "PROJECTS/PROJECTS_PAGE_PLAN.md",
+      "sha256": "f2a7e6d9fac2feb7a258e237ed55b9b96209df0222e2a64218b7add8ab9b0a17"
+    },
+    {
+      "path": "PROJECTS/PROJECT_AUDIT.md",
+      "sha256": "5594611105690289e49df12324008a007fd45767cbbd788f831ce56019056047"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md",
+      "sha256": "795a0821648b48327289aa6ebb1e76337d85381dfaac31417d9e62febfa0f771"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/DECISION_STATUS.md",
+      "sha256": "a442a8d2e404b4c20899adf26a087ce05fe00775faf94aec005a6da3e10b6699"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/project-context.json",
+      "sha256": "26a1518c42c0eae7aff2e914fc017a3c48777178277957ad6cbfe47eb1d4b16a"
+    },
+    {
+      "path": "STUDYBOOK/APP/applied-learning-data.js",
+      "sha256": "81a2a8f51dbbb492ef271c96c52e1bfdad42d3e01ff4aa91c51781eaad6d16e7"
+    },
+    {
+      "path": "STUDYBOOK/APP/assets/proposal-artwork/sourcing-cover-editable.svg",
+      "sha256": "987ddef7a78cb6ec8f29e8e205a92fcb49cadbc3e7f4fbc063dab0ef4e62f984"
+    },
+    {
+      "path": "STUDYBOOK/APP/autonomous-sourcing-presentation.pptx",
+      "sha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f"
+    },
+    {
+      "path": "STUDYBOOK/APP/project-data.js",
+      "sha256": "6795c509545fec63cc1ab28e9c18d29a8b1b9ccd4e8bceb3ff1f4264e8f890b6"
+    },
+    {
+      "path": "STUDYBOOK/APP/project-presentation.js",
+      "sha256": "821bcaab5916984ecaee6943b832f6e881e51a7f27680cab95839b6e12f32217"
+    },
+    {
+      "path": "STUDYBOOK/APP/project-workspace.js",
+      "sha256": "b3309ed1baadd71739c936c7b2ebd2126439a17f19d86ff55e7199f7b994ea9e"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/academic-plan-manifest.json",
+      "sha256": "42f86b055e7bc895805291e6608db4c1284cbad6d0f55ae3ff9f604c5515ca33"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-academic-plan.pdf",
+      "sha256": "922c6d9fedcefafd52745c0743ded05de6129d4f2087d1878fa72c51ce02b364"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-it-blueprint.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-implementation-baseline.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-project-and-blueprint.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_academic_plan_mohammad_abujafar.pdf",
+      "sha256": "922c6d9fedcefafd52745c0743ded05de6129d4f2087d1878fa72c51ce02b364"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_it_blueprint_mohammad_abujafar.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_full_business_proposal_mohammad_abujafar.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_implementation_baseline_mohammad_abujafar.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf",
+      "sha256": "58e0e009b32c2db0cc4edd13a63411b4f01b552478159e148509244f61f0fdb1"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_project_and_ai_it_blueprint_mohammad_abujafar.pdf",
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/download-names-manifest.json",
+      "sha256": "0bc3cfb7a3ac82ec4b10ecffd16170247915d72eca5c02697ca0353e7bb27dd5"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-capstone.pdf",
+      "sha256": "58e0e009b32c2db0cc4edd13a63411b4f01b552478159e148509244f61f0fdb1"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/manifest.json",
+      "sha256": "0e676114fa0b4b21c660a45e46c7f772a051bd48a50583285cf151a8e2a71f9e"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/approved-production-visual-rebalance.mjs",
+      "sha256": "398fae2c0dca0ae3d96f6486d7648f3431a2380aae9b44df1d9246aa42e45ef1"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/audit-project-pdf-layout.py",
+      "sha256": "bb216fc1d863cce7d60c53e104916ee83de280a0038e627d2e9747c230715156"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/project-focused-documents.mjs",
+      "sha256": "b7b4fb05c9cfa7bea40b1622cdf82d7db5c6f47c41b27044a3831076e81e165b"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/project-pdf-exports.mjs",
+      "sha256": "fbc9e29ba08db600f19c30915b61a20b3d46da2910034e9825a47ffc724574a7"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/proposal_cover.py",
+      "sha256": "e0d5c9e9bef1fa456adcbd477f0377f0358b0ce498c748023f96e9b4d37e341c"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/qa-master-proposal.mjs",
+      "sha256": "1e032e65479ebcf437cad678f7fe221b02ff13df54a8b60b2da831a874d811f4"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/qa-project-square-parity.mjs",
+      "sha256": "746aa64d70675433792b9c90d8d291e3dc9d8a02bbf757fd26dc7e4ab1571919"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/qa-sourcing-slides.mjs",
+      "sha256": "36aa55031763cf0075e951db24856c700365fef9d311a6b83cec01532128b1f6"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/render-project-proposals.py",
+      "sha256": "5afc2b0fda464540bb10fd61e26d99acfc73afb931839fd32fe777f4dc373c9b"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/supporting-appendix-visuals.mjs",
+      "sha256": "b4022c83a42e7248dc84a24049c011512c68b0933a08fde8bd1774f0ba3fdb7b"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/sync-project-comparison.mjs",
+      "sha256": "9bba5a0b100a0942c40e43c5643e91050672fcb8b1bc9850928f49c9c81a8c9e"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/validate-academic-plan-semantics.mjs",
+      "sha256": "904dc5310b63e39b6fbcea982c90fa1e161583e6411fb1c5928e4df82f733a69"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/validate-master-proposal-merge.mjs",
+      "sha256": "a7dd46b0bdf5f9f0492a0e0f3bcc3afc620d9fccb7eae5c2bed58c8ec800bf34"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/validate-project-decisions.mjs",
+      "sha256": "aa6055713fbe2c60b6368720efa7e3458c7548603f31ef2020407cb0cc43b27e"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-slides.js",
+      "sha256": "460276fe067d21e53e2f17bea123031452b34cc95915dc250ae8889924227d37"
+    }
+  ],
+  "outputs": {
+    "masterPdfSha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+    "academicPlanPdfSha256": "922c6d9fedcefafd52745c0743ded05de6129d4f2087d1878fa72c51ce02b364",
+    "capstonePdfSha256": "58e0e009b32c2db0cc4edd13a63411b4f01b552478159e148509244f61f0fdb1",
+    "presentationPptxSha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f"
+  },
+  "checks": {
+    "live_v1_0_matches_historical_lock": true,
+    "all_eleven_main_headings_exact": true,
+    "all_eight_layer_headings_exact": true,
+    "c04_label_and_complete_question_exact": true,
+    "capstone_question_exact_at_both_occurrences": true,
+    "all_source_link_targets_and_counts_preserved": true,
+    "both_motive_quotations_exact": true,
+    "five_specialist_names_preserved": true,
+    "sft_dpo_four_arm_table_exact": true,
+    "security_and_reproducibility_requirements_exact": true,
+    "research_status_and_limitations_exact": true,
+    "no_unlisted_changes": true
+  },
+  "completionReport": "PROJECTS/REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/APPLICATION.md",
+  "verification": {
+    "projectChecks": "passed",
+    "completeStudyBookChecks": "passed",
+    "masterBrowserChecks": 80,
+    "fiveViewA4Checks": 125,
+    "desktopPdfDownloadChecks": 108,
+    "verifiedPdfDownloads": 10,
+    "pdfLayoutPages": 76,
+    "pdfBookmarkTargets": 44,
+    "masterPdfPages": 58,
+    "masterDesktopSheets": 55,
+    "academicPlanPages": 12,
+    "capstonePdfPages": 9,
+    "presentationSlides": 6,
+    "exactAffectedPdfQuestionAndHypothesisChecks": "passed",
+    "protectedFilesUnchanged": true,
+    "priorArchivesAndReviewsUnchanged": true
+  },
+  "remainingLimits": [
+    "Presentation substantive study prose and speaker notes retain earlier capstone wording, outside the approved identity/title-only synchronization.",
+    "Mobile-specific Projects work remains deferred.",
+    "No application implementation, training, experiment, data access, compute or faculty approval is implied."
+  ]
+}

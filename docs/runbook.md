@@ -2,7 +2,7 @@
 
 ## Normal start
 
-1. `cd SAQR/backend && uv sync --all-extras`
+1. From the repository root, run `cd backend && uv sync --all-extras`.
 2. `uv run saqr-api`
 3. In a second terminal, use `uv run saqr-worker --once` for one recovery cycle, or `uv run saqr-worker` for local polling.
 4. Check `GET /api/health`; expected external-action status is `disabled` and mailbox is `sandbox`.
@@ -10,7 +10,7 @@
 ## Backup and restore
 
 1. Stop the API and worker so the backup is easy to reason about.
-2. Copy `SAQR/var/saqr.db`, `SAQR/var/documents/` and `SAQR/var/mailbox/` together into a timestamped restricted backup directory.
+2. Copy `var/saqr.db`, `var/documents/` and `var/mailbox/` together into a timestamped restricted backup directory.
 3. Restore those three paths together. Start the API, call `/api/health`, open several cases, and run `uv run pytest ../tests/recovery`.
 4. Keep the failed database until the cause and affected actions are understood.
 
@@ -65,4 +65,4 @@ Use the same environment and working directory for `backend/.venv/bin/saqr-worke
 
 ## Upgrade records
 
-Migration 002 is additive. Back up SQLite with its backup API, or stop both processes before copying database, documents and mailbox together. Validation may import the API and apply migration 002 before activation; label such a backup pre-activation, not pre-migration. The approval, baseline commit, source hashes and verification are recorded under `PROJECTS/REVIEWS/SAQR_UX_UPGRADE_2026-10-06/`.
+Migration 002 is additive. Back up SQLite with its backup API, or stop both processes before copying database, documents and mailbox together. Validation may import the API and apply migration 002 before activation; label such a backup pre-activation, not pre-migration. The approval, baseline commit, source hashes and verification are retained in `governance/implementation/SAQR_UX_UPGRADE_2026-10-06.json`.

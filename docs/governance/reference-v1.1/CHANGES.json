@@ -1,0 +1,383 @@
+{
+  "status": "proposed_exact_diff_awaiting_user_confirmation",
+  "source": "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md",
+  "proposed_target": "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+  "current_reference_version": "1.0",
+  "proposed_reference_version": "1.1",
+  "baseline_sha256": "af74c5730244174763e6c8fe00f4ffce0f598dbb3917cb050b10b5d5fa388d2d",
+  "proposed_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+  "changes": [
+    {
+      "id": "P01",
+      "group": "Identity and reference",
+      "location": "Title block",
+      "source_line": 1,
+      "old": "# Autonomous Supply Market Research and Commercial Sourcing",
+      "new": "# Saqr\n\n**Autonomous Sourcing Intelligence**\n\n**Formal research title:** Autonomous Supply Market Research and Commercial Sourcing",
+      "reason": "Add the requested whole-product identity; retain the formal research title verbatim."
+    },
+    {
+      "id": "P02",
+      "group": "Identity and reference",
+      "location": "Title block — reference version",
+      "source_line": 6,
+      "old": "**Reference version:** 1.0 · 6 October 2026",
+      "new": "**Reference version:** 1.1 · 6 October 2026",
+      "reason": "Publish a separate controlled successor after confirmation; retain version 1.0 and its lock byte-for-byte."
+    },
+    {
+      "id": "P03",
+      "group": "Identity and reference",
+      "location": "The proposal in plain language — before the implementation boundary",
+      "source_line": 17,
+      "old": "The complete workflow is the project. The first implementation is limited to one purchasing category, one jurisdiction, one primary document language and one configured mailbox. Savings, decision quality and technical advantage are measured questions, not achieved results.",
+      "new": "**Core model:** Saqr → five specialist sourcing agents → one durable sourcing case → evidence and current state → NLP/model capabilities → ACC when context needs intervention → deterministic business controls → controlled sourcing actions → decision-ready package → buyer retains commercial authority. A durable case saves progress across delays and restarts. This is a summary of responsibilities; the detailed action cycle in Section 5 retains assessment, workflow validation and rechecking.\n\nThe complete workflow is the project. The first implementation is limited to one purchasing category, one jurisdiction, one primary document language and one configured mailbox. Savings, decision quality and technical advantage are measured questions, not achieved results.",
+      "reason": "Add the requested reading aid without replacing the detailed loop, eight layers or per-case execution controls."
+    },
+    {
+      "id": "T01",
+      "group": "Separate study titles",
+      "location": "Section 1 — Research motive",
+      "source_line": 95,
+      "old": "The working technical-study title is **Adaptive Executive Control for LLM Agents Under Context Interference**.",
+      "new": "The working ACC/controller study title is **Adaptive Executive Control for LLM Agents Under Context Interference**.",
+      "reason": "Identify the existing title specifically with the controller study."
+    },
+    {
+      "id": "T02",
+      "group": "Separate study titles",
+      "location": "Section 1 — before Proposed capstone research question",
+      "source_line": 97,
+      "old": "The final phase extends the research from context control to learned decision behavior.",
+      "new": "The later capstone model-specialization study has the working title **Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing**. It extends the research from context control to learned decision behavior.",
+      "reason": "Name the model study while preserving its following research question exactly."
+    },
+    {
+      "id": "T03",
+      "group": "Separate study titles",
+      "location": "Section 7 — Later individual capstone — complete sourcing system with model specialization",
+      "source_line": 664,
+      "old": "**Working technical-study title:** Adaptive Executive Control for LLM Agents Under Context Interference.",
+      "new": "**Working model-specialization study title:** Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing.",
+      "reason": "Correct the capstone subsection’s title attribution; the complete integrated capstone scope and model study remain unchanged."
+    },
+    {
+      "id": "M01",
+      "group": "Simple model access",
+      "location": "Section 5 — Layer 6 — Result and boundary",
+      "source_line": 309,
+      "old": "The five specialist roles do not require five separate models, and model routing is added only when measured need justifies it.",
+      "new": "The five specialist roles share one validated runtime model where practical. Model routing is a future option only if measured need justifies it.",
+      "reason": "Make the requested initial model arrangement and future-only routing explicit."
+    },
+    {
+      "id": "M02",
+      "group": "Simple model access",
+      "location": "Section 5 — Model access and K2 feasibility — first sentence",
+      "source_line": 335,
+      "old": "The five specialist roles share a **Model Service**; they do not require five separately trained models.",
+      "new": "The intended initial path is **five specialist agents → shared Model Service → one validated runtime model where practical**.",
+      "reason": "State the approved implementation model directly, retaining the following API explanation."
+    },
+    {
+      "id": "M03",
+      "group": "Simple model access",
+      "location": "Section 5 — Model access and K2 feasibility — routing sentence",
+      "source_line": 339,
+      "old": "The Model Service can choose among models by task if measured quality or cost justifies that complexity.",
+      "new": "Routing among models, including K2 variants, is a future option only if measured quality or cost justifies it; it is not part of the intended initial implementation.",
+      "reason": "Prevent the existing conditional routing sentence from being read as current build scope."
+    },
+    {
+      "id": "M04",
+      "group": "Simple model access",
+      "location": "Section 5 — Components and responsibilities — Model Service row",
+      "source_line": 383,
+      "old": "Add model routing only when measured need justifies it.",
+      "new": "Keep model routing as a future option only if measured need justifies it.",
+      "reason": "Keep the component summary consistent with the model-access subsection."
+    },
+    {
+      "id": "R01",
+      "group": "Conservative readability",
+      "location": "Section 2 — Additional objective: model specialization",
+      "source_line": 135,
+      "old": "Fresh-category transfer and gains from more training data are separate, resource-dependent experiments; competence cannot be assumed across categories, jurisdictions or languages.",
+      "new": "Testing on a new category and measuring gains from more training data are separate experiments that depend on available resources; competence cannot be assumed across categories, jurisdictions or languages.",
+      "reason": "Explain the existing experiments in plain English without changing their conditions."
+    },
+    {
+      "id": "R02",
+      "group": "Conservative readability",
+      "location": "Section 5 — paragraph after the specialist-agent table",
+      "source_line": 406,
+      "old": "Total Cost of Ownership (TCO) uses a declared evidence-backed scope, and Multi-Criteria Decision Analysis (MCDA) uses buyer-defined criteria after mandatory gates.",
+      "new": "TCO uses a declared evidence-backed scope, and MCDA uses buyer-defined criteria after mandatory gates.",
+      "reason": "Use the abbreviations already defined in the immediately preceding table; retain both commercial controls."
+    },
+    {
+      "id": "R03",
+      "group": "Conservative readability",
+      "location": "Section 5 — Choosing the next sourcing action",
+      "source_line": 422,
+      "old": "The priority policy starts as transparent development-set heuristics, not calibrated probabilities.",
+      "new": "The initial priority policy uses explicit rules of thumb (heuristics) developed on development cases; its scores are not calibrated probabilities.",
+      "reason": "Explain heuristics while retaining the development-only policy setting and calibration caveat."
+    },
+    {
+      "id": "R04",
+      "group": "Conservative readability",
+      "location": "Section 5 — Later post-training model specialization — opening paragraph",
+      "source_line": 440,
+      "old": "The later capstone tests SFT and DPO on one selected K2 starting model. SFT learns from reviewed sourcing demonstrations; DPO tests the additional value of preferred and rejected answers. The ACC, its assessment settings and any model used for assessment remain unchanged during this comparison.",
+      "new": "The later capstone tests SFT and DPO on one selected K2 starting model. The ACC, its assessment settings and any model used for assessment remain unchanged during this comparison.",
+      "reason": "Remove the short method summary immediately repeated in the two following paragraphs; retain all fixed-control conditions."
+    },
+    {
+      "id": "R05",
+      "group": "Conservative readability",
+      "location": "Section 5 — SFT explanation",
+      "source_line": 442,
+      "old": "**Supervised fine-tuning (SFT)** adapts a model from correct input-output demonstrations, such as current request and quotation evidence followed by a supported structured interpretation or action.",
+      "new": "**SFT** uses reviewed demonstrations, such as current request and quotation evidence paired with a correct, supported structured interpretation or action.",
+      "reason": "The glossary already defines the method; keep its sourcing example and the following source citation."
+    },
+    {
+      "id": "R06",
+      "group": "Conservative readability",
+      "location": "Section 5 — DPO explanation",
+      "source_line": 444,
+      "old": "**Direct Preference Optimization (DPO)** learns from preferred and rejected responses to the same input without a separate reward model in its standard form.",
+      "new": "**DPO** uses preferred and rejected responses to the same input; its standard form does not require a separate reward model.",
+      "reason": "Use the name already defined in the glossary while retaining the method detail, limitations and source citation."
+    },
+    {
+      "id": "R07",
+      "group": "Conservative readability",
+      "location": "Section 5 — paragraph after Model training, evaluation and release",
+      "source_line": 456,
+      "old": "Parameter-efficient **LoRA** may improve feasibility by learning added parameters while base weights remain frozen.",
+      "new": "**Low-rank adaptation (LoRA)** learns added parameters while the base model’s weights remain frozen, which may make training more feasible.",
+      "reason": "Define the existing acronym once and explain the same mechanism. Keep compatibility, memory and cost limits and the source citation."
+    },
+    {
+      "id": "R08",
+      "group": "Conservative readability",
+      "location": "Section 5 — Architecture records and interfaces",
+      "source_line": 482,
+      "old": "An agreed **schema** specifies the fields that each record must contain.",
+      "new": "The shared record schema requires the following fields.",
+      "reason": "Avoid repeating the glossary definition; preserve every input, output and failure field."
+    },
+    {
+      "id": "R09",
+      "group": "Conservative readability",
+      "location": "Section 6 — Metrics and decision rules — market coverage",
+      "source_line": 542,
+      "old": "Open-market recall has no complete denominator.",
+      "new": "There is no complete list of all relevant suppliers against which to measure open-market recall.",
+      "reason": "Explain the existing measurement limitation; preserve the pooled-reference and discovery-yield alternative."
+    },
+    {
+      "id": "R10",
+      "group": "Conservative readability",
+      "location": "Section 6 — Metrics and decision rules — fixed-policy ablation",
+      "source_line": 548,
+      "old": "The fixed-policy ablation requires a separate run count and resource allowance; it is an extra comparison that fixes one part to test its value.",
+      "new": "The fixed-policy ablation requires a separate run count and resource allowance.",
+      "reason": "Remove the repeated generic definition of ablation. Preserve the comparison, its purpose in the preceding sentences and its separate budget."
+    },
+    {
+      "id": "R11",
+      "group": "Conservative readability",
+      "location": "Section 6 — Domain supervision and independent evaluation",
+      "source_line": 566,
+      "old": "a second experienced procurement reviewer should assess a predeclared held-out subset blind to variant where feasible.",
+      "new": "a second experienced procurement reviewer should assess a predeclared held-out subset without knowing which variant produced each result, where feasible.",
+      "reason": "Explain blinding without changing the reviewer, held-out subset or feasibility condition."
+    },
+    {
+      "id": "R12",
+      "group": "Conservative readability",
+      "location": "Section 6 — operating-reliability latency definitions",
+      "source_line": 626,
+      "old": "Here **p95 processing latency** is the time within which 95% of processing observations finish. **Time to first token** is the delay before streamed model output begins. Supplier waiting is separate.",
+      "new": "Here **p95 processing latency** is the time within which 95% of processing observations finish. **Time to first token** is the delay before streamed model output begins.",
+      "reason": "Remove only the supplier-waiting sentence repeated from the immediately preceding paragraph."
+    },
+    {
+      "id": "R13",
+      "group": "Conservative readability",
+      "location": "Section 8 — event and message recovery paragraph",
+      "source_line": 708,
+      "old": "A **checkpoint** is saved execution state; it cannot by itself guarantee exactly-once external email.",
+      "new": "A workflow checkpoint cannot by itself guarantee exactly-once external email.",
+      "reason": "The glossary already defines a workflow checkpoint. Preserve the full external-delivery caveat."
+    },
+    {
+      "id": "R14",
+      "group": "Conservative readability",
+      "location": "Section 9 — Initial resources and cost",
+      "source_line": 764,
+      "old": "It is a ceiling, not a fit prediction; reduce evaluation transparently if necessary.",
+      "new": "This spending ceiling does not establish that the planned work will fit within it; reduce evaluation transparently if necessary.",
+      "reason": "Explain the existing budget limitation without changing the amount, allocation, approval status or evaluation-change condition."
+    }
+  ],
+  "structured_record_changes": [
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "appliedFraming.productName",
+      "old": null,
+      "new": "Saqr"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "appliedFraming.productDescriptor",
+      "old": null,
+      "new": "Autonomous Sourcing Intelligence"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "completeProposal.source",
+      "old": "/PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md",
+      "new": "/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "completeProposal.referenceVersion",
+      "old": null,
+      "new": "1.1"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "completeProposal.technicalRole",
+      "old": "Adaptive Executive Control for LLM Agents Under Context Interference is the working technical-study title. The proposed Adaptive Context Controller remains a supporting component of the complete autonomous sourcing application.",
+      "new": "Adaptive Executive Control for LLM Agents Under Context Interference is the working ACC/controller study title. Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing is the working title of the later capstone model-specialization study. The proposed Adaptive Context Controller remains a supporting component of the complete autonomous sourcing application."
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "field": "courses.capstone.workingStudyTitle",
+      "old": null,
+      "new": "Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/project-context.json",
+      "field": "links[0].href",
+      "old": "/PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md",
+      "new": "/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md"
+    }
+  ],
+  "synchronization_plan": [
+    {
+      "area": "Controlled reference",
+      "action": "After confirmation, create the version 1.1 source at the proposed new path. Preserve the version 1.0 source and its existing lock unchanged. Create a new SOURCE_LOCK.json with both hashes, predecessor link, confirmed row IDs and verification results. Archive current affected output bytes before regeneration.",
+      "paths": [
+        "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+        "PROJECTS/REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json",
+        "PROJECTS/ARCHIVE/BEFORE_SAQR_REFERENCE_V1_1_2026-10-06/"
+      ]
+    },
+    {
+      "area": "Maintained records",
+      "action": "Apply the exact structured-field additions/replacements listed below; append the approved change to the dated decision registry. Update current-authority pointers in MANAGEMENT and append a successor entry to DECISION_CONTEXT. Historical references and decision entries keep their original targets.",
+      "paths": [
+        "PROJECTS/IDEAS/harness-executive-control/project.json",
+        "PROJECTS/REQUIREMENTS/project-context.json",
+        "PROJECTS/MANAGEMENT.md",
+        "PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md"
+      ]
+    },
+    {
+      "area": "Active identity and study labels",
+      "action": "Use the proposed Saqr / Autonomous Sourcing Intelligence / Formal research title relationship in the shared header and active Master cover. Label the Academic Plan’s controller title as ACC/controller; add the new model-specialization title to its capstone subsection and the current related capstone export. Keep course proposal bodies, navigation, artwork, layout and formal course/project titles intact. Make only local text-fitting changes needed for these exact labels.",
+      "paths": [
+        "STUDYBOOK/APP/project-workspace.js",
+        "STUDYBOOK/APP/project-presentation.js",
+        "STUDYBOOK/APP/assets/proposal-artwork/sourcing-cover-editable.svg",
+        "STUDYBOOK/APP/scripts/proposal_cover.py",
+        "STUDYBOOK/APP/scripts/render-project-proposals.py",
+        "STUDYBOOK/APP/scripts/project-focused-documents.mjs"
+      ]
+    },
+    {
+      "area": "Generated mirrors",
+      "action": "Regenerate through the maintained pipeline; do not independently edit generated content. Limit changed bytes to the active Master source/identity/title synchronization and new decision entry. Reuse the existing export aliases; preserve their predecessor bytes in the new archive.",
+      "paths": [
+        "STUDYBOOK/APP/project-data.js",
+        "PROJECTS/IDEAS/harness-executive-control.md",
+        "PROJECTS/IDEAS/harness-executive-control/README.md",
+        "PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+        "PROJECTS/IDEAS/README.md",
+        "PROJECTS/IDEAS/RANKING.md",
+        "PROJECTS/IDEAS/ranking.html",
+        "PROJECTS/REQUIREMENTS/DECISION_STATUS.md",
+        "PROJECTS/COURSES/FINAL_CAPSTONE.md",
+        "STUDYBOOK/APP/proposal-pdfs/manifest.json",
+        "STUDYBOOK/APP/proposal-pdfs/academic-plan-manifest.json",
+        "STUDYBOOK/APP/proposal-pdfs/download-names-manifest.json"
+      ]
+    },
+    {
+      "area": "Current exports and presentation",
+      "action": "Regenerate the active Master PDF and its aliases, Academic Plan PDF and its alias, and the related capstone PDF and alias for the approved identity/study-label changes. Mirror only those identity/title labels in the current full-project presentation and its PPTX; preserve historical exports. Do not regenerate unrelated course or appendix PDFs.",
+      "paths": [
+        "STUDYBOOK/APP/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-academic-plan.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-capstone.pdf",
+        "STUDYBOOK/APP/sourcing-slides.js",
+        "STUDYBOOK/APP/autonomous-sourcing-presentation.pptx",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_academic_plan_mohammad_abujafar.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-implementation-baseline.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_implementation_baseline_mohammad_abujafar.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-it-blueprint.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_it_blueprint_mohammad_abujafar.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-project-and-blueprint.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_project_and_ai_it_blueprint_mohammad_abujafar.pdf",
+        "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf"
+      ]
+    },
+    {
+      "area": "Source pointers and verification",
+      "action": "Update only active current-reference paths and exact approved title/version anchors. Preserve assertions for historical hashes and add checks for the new successor and excluded files. Do not weaken semantic checks. Record verification in PROJECT_AUDIT after application; no tests or live synchronization run during this preview.",
+      "paths": [
+        "STUDYBOOK/APP/applied-learning-data.js",
+        "STUDYBOOK/APP/scripts/validate-master-proposal-merge.mjs",
+        "STUDYBOOK/APP/scripts/validate-academic-plan-semantics.mjs",
+        "STUDYBOOK/APP/scripts/validate-project-decisions.mjs",
+        "STUDYBOOK/APP/scripts/qa-master-proposal.mjs",
+        "STUDYBOOK/APP/scripts/qa-sourcing-slides.mjs",
+        "STUDYBOOK/APP/scripts/audit-project-pdf-layout.py",
+        "STUDYBOOK/APP/scripts/approved-production-visual-rebalance.mjs",
+        "PROJECTS/PROJECT_AUDIT.md",
+        "PROJECTS/PROJECTS_PAGE_PLAN.md"
+      ]
+    }
+  ],
+  "recommend_untouched": [
+    "Formal research title; the five specialist names and responsibilities; all eleven main sections and eight architecture layers.",
+    "C04 Working research question label and full question; capstone question and hypothesis; both business and research motive quotations.",
+    "All four ACC baselines, same-model/budget controls, 40-case split, 240-run plan, separate ablation allowance and conditional live pilot.",
+    "All four K2 model arms and their branch structure, fixed ACC in the model study, grouped splits, independent review and fresh capstone tests.",
+    "Authority, autonomy, evidence, security, release, recovery and confidentiality controls; research/commercial limitations and every source reference.",
+    "Concurrent Fall contributions, later capstone boundaries, scores/status, official faculty sources and existing protected NLP/Production assessment texts and PDFs.",
+    "Supporting Appendix text, figures and PDFs; historical exports and archives; version 1.0 source and source-lock record.",
+    "Existing infrastructure references, including vLLM, Dynamo, KV-cache, BPMN, DMN and W3C PROV. They already have supporting roles and are not promoted or expanded.",
+    "No Saqr app implementation, new architecture, new methods, new routing, redesign or optional cleanup is included."
+  ],
+  "checks": {
+    "live_v1_0_matches_historical_lock": true,
+    "all_eleven_main_headings_exact": true,
+    "all_eight_layer_headings_exact": true,
+    "c04_label_and_complete_question_exact": true,
+    "capstone_question_exact_at_both_occurrences": true,
+    "all_source_link_targets_and_counts_preserved": true,
+    "both_motive_quotations_exact": true,
+    "five_specialist_names_preserved": true,
+    "sft_dpo_four_arm_table_exact": true,
+    "security_and_reproducibility_requirements_exact": true,
+    "research_status_and_limitations_exact": true,
+    "no_unlisted_changes": true
+  }
+}

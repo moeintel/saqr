@@ -1,0 +1,38 @@
+{
+  "version": "8.0",
+  "date": "2026-10-06",
+  "authorization": "Direct user request: lock the approved regenerated white Al-Hurr sheet as the only source of truth for falcon imagery and fix existing representations.",
+  "before": {
+    "literalFalconMaster": "Brown Al-Hurr sheet, sha256 b5abc814bb64ba8bd2adbbc2b0673b401c414e895457775f2fca9a20e57c80ad",
+    "sceneFalcon": "Brown Al-Hurr in university-to-market artwork, sha256 3558d89475e78131dffe20e6957b06e40d2e6919159a104828ed6e786a1e281c"
+  },
+  "after": {
+    "literalFalconMaster": "Approved white/ivory Al-Hurr sheet with sparse gray speckles; sole authority for future literal falcon imagery.",
+    "masterSha256": "b7958472cd973a38912a8a37ff1ebe506d368bc095bb31d1522d4e50193a07a6",
+    "sceneFalcon": "White Al-Hurr in the existing open-wing university-to-market composition.",
+    "sceneSha256": "53997b6d2bd7ed669ad5ca847087f003c99df603194cf50385ddf0aea602c1a9"
+  },
+  "changedRepresentations": [
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png",
+    "STUDYBOOK/APP/assets/saqr-brand/saqr-university-to-market-al-hurr.png",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/university-to-market-final-v5.png",
+    "STUDYBOOK/APP/assets/saqr-brand/BRAND_LOCK.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BUILD_RECORD.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/ASSET_AUDIT.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/PREVIEW_CHECK.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-reference-preview-v8.jpg",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/university-to-market-preview-v8.jpg"
+  ],
+  "preservedUnchanged": [
+    "STUDYBOOK/APP/assets/saqr-brand/saqr-signature-al-hurr.png",
+    "SAQR/web/src/assets/saqr-signature.png",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/saqr-goldmark-signature-v7.png",
+    "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+    "All proposal PDF exports and Saqr application behavior"
+  ],
+  "logoBoundary": "The Goldmark is a symbolic logo, not a second anatomy or plumage source.",
+  "previousVersionArchive": "PROJECTS/ARCHIVE/BEFORE_WHITE_AL_HURR_2026-10-06",
+  "previewVerification": "Desktop and narrow responsive view inspected; five images loaded; no observed horizontal overflow.",
+  "generationLimit": "The university-to-market scene is a full-image generative edit. Its composition and principal objects were visually retained, but some non-falcon pixels and small environmental details differ from the prior scene."
+}

@@ -3,7 +3,7 @@
 ## Reproduce
 
 ```bash
-cd SAQR/backend
+cd backend
 uv run pytest
 cd ../..
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py

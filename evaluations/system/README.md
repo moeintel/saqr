@@ -2,7 +2,7 @@
 
 This runner exercises the real repository, workflow, event, outbox, restart, backup and transaction paths using labelled development fixtures.
 
-Run from `SAQR/`:
+Run from the repository root:
 
 ```bash
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py

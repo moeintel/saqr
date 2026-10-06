@@ -2,7 +2,7 @@
 
 This runner compares a lexical baseline with a transparent concept-normalized semantic proxy and their hybrid. It also compares direct field extraction with extraction that retains an exact supporting passage.
 
-Run from `SAQR/`:
+Run from the repository root:
 
 ```bash
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py

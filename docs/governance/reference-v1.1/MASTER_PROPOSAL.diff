@@ -1,0 +1,195 @@
+--- PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md (locked v1.0)
++++ PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md (PROPOSED, NOT APPLIED)
+@@ -1,9 +1,13 @@
+-# Autonomous Supply Market Research and Commercial Sourcing
++# Saqr
++
++**Autonomous Sourcing Intelligence**
++
++**Formal research title:** Autonomous Supply Market Research and Commercial Sourcing
+ 
+ **Subtitle:** AI that researches markets, engages suppliers autonomously, gathers and compares commercial offers, and builds reusable supplier and pricing knowledge, with the aim of reducing sourcing costs, shortening purchasing cycles, improving negotiation leverage, and strengthening commercial decisions.  
+ **Author:** Mohammad Abu Jafar  
+ **Document:** Master Proposal · complete project reference  
+-**Reference version:** 1.0 · 6 October 2026  
++**Reference version:** 1.1 · 6 October 2026  
+ **Reference control:** Locked project reference; changes require explicit approval.  
+ **Original proposal date:** 24 September 2026  
+ **Status:** Proposed development programme. Implementation and empirical evaluation are planned. Data access, resources, team arrangements, supervision and assessment approval remain to be confirmed.
+@@ -13,6 +17,8 @@
+ An internal buyer gives the system a purchasing request and receives evidence-backed options. Within the buyer's written limits, the proposed service researches beyond known suppliers, checks material claims, contacts suitable suppliers, manages routine replies and follow-ups, compares offers fairly and identifies what is still unknown. The buyer retains purchase and exception decisions.
+ 
+ Each case also leaves dated, source-linked supplier and price records that later cases may reuse after freshness and relevance checks. The first build tests an Adaptive Context Controller (ACC): a proposed control that uses evidence checks to decide how an agent should respond to missing, outdated, conflicting or unrelated information. A later individual study tests whether reviewed examples improve the model's sourcing decisions. The system, controller and trained model are evaluated separately so any benefit can be attributed.
++
++**Core model:** Saqr → five specialist sourcing agents → one durable sourcing case → evidence and current state → NLP/model capabilities → ACC when context needs intervention → deterministic business controls → controlled sourcing actions → decision-ready package → buyer retains commercial authority. A durable case saves progress across delays and restarts. This is a summary of responsibilities; the detailed action cycle in Section 5 retains assessment, workflow validation and rechecking.
+ 
+ The complete workflow is the project. The first implementation is limited to one purchasing category, one jurisdiction, one primary document language and one configured mailbox. Savings, decision quality and technical advantage are measured questions, not achieved results.
+ 
+@@ -92,9 +98,9 @@
+ 
+ **Working research question:** Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
+ 
+-The working technical-study title is **Adaptive Executive Control for LLM Agents Under Context Interference**. It tests whether outdated, conflicting or unrelated information misdirects the agent and whether adaptive intervention helps beyond ordinary version tracking. A quotation revision is not interference unless it actually misdirects the agent, and a sourcing result would not establish effectiveness across all LLM agents.
+-
+-The final phase extends the research from context control to learned decision behavior.
++The working ACC/controller study title is **Adaptive Executive Control for LLM Agents Under Context Interference**. It tests whether outdated, conflicting or unrelated information misdirects the agent and whether adaptive intervention helps beyond ordinary version tracking. A quotation revision is not interference unless it actually misdirects the agent, and a sourcing result would not establish effectiveness across all LLM agents.
++
++The later capstone model-specialization study has the working title **Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing**. It extends the research from context control to learned decision behavior.
+ 
+ **Proposed capstone research question:** Does preference-based adaptation of K2 improve evidence-grounded sourcing decisions beyond supervised fine-tuning, particularly when supplier terms are conditional, revised, conflicting, or incomplete?
+ 
+@@ -132,7 +138,7 @@
+ 
+ Develop and evaluate a sourcing-specialized model using reviewed demonstrations and preference pairs. The study will test improvements in current-evidence use, mandatory-condition handling and next-action selection against prompting and supervised-training baselines, while reporting annotation, training and operating costs.
+ 
+-The target is a customized version or adapter of an existing model; foundation-model pretraining is outside scope. Training covers bounded decisions without replacing every language component. Fresh-category transfer and gains from more training data are separate, resource-dependent experiments; competence cannot be assumed across categories, jurisdictions or languages.
++The target is a customized version or adapter of an existing model; foundation-model pretraining is outside scope. Training covers bounded decisions without replacing every language component. Testing on a new category and measuring gains from more training data are separate experiments that depend on available resources; competence cannot be assumed across categories, jurisdictions or languages.
+ 
+ ### Why AI is proposed, and where fixed rules are better
+ 
+@@ -306,7 +312,7 @@
+ 
+ **Responsibilities:** Send the selected input, receive the model's interpretation or proposed action, and record the model version, response format, latency and cost. K2 Horizon is the preferred model family to evaluate behind this replaceable interface, subject to feasibility checks.
+ 
+-**Result and boundary:** The service returns a model response for the surrounding system to check. It does not own the sourcing workflow or grant action permissions. The five specialist roles do not require five separate models, and model routing is added only when measured need justifies it.
++**Result and boundary:** The service returns a model response for the surrounding system to check. It does not own the sourcing workflow or grant action permissions. The five specialist roles share one validated runtime model where practical. Model routing is a future option only if measured need justifies it.
+ 
+ #### Layer 7 — Business controls and authority
+ 
+@@ -332,11 +338,11 @@
+ 
+ #### Model access and K2 feasibility
+ 
+-The five specialist roles share a **Model Service**; they do not require five separately trained models. An application programming interface (API) defines how the software calls a model, regardless of who trained or hosts it.
++The intended initial path is **five specialist agents → shared Model Service → one validated runtime model where practical**. An application programming interface (API) defines how the software calls a model, regardless of who trained or hosts it.
+ 
+ **K2 Horizon is the preferred model family to evaluate.** The [Institute of Foundation Models release](https://ifm.ai/blog/k2/) identifies the family and its open model release. Its published benchmarks do not establish performance on this sourcing task. The system keeps K2 replaceable through the Model Service, and an existing hosted model can support the initial build while K2 feasibility is checked.
+ 
+-Start with one validated language model where practical. Arithmetic and exact rules use conventional code; semantic retrieval uses an embedding model; a classifier or reranker is used only when it improves the relevant task. The Model Service can choose among models by task if measured quality or cost justifies that complexity. No K2 size is permanently assigned to an agent, and a large model is not assumed necessary for every decision.
++Start with one validated language model where practical. Arithmetic and exact rules use conventional code; semantic retrieval uses an embedding model; a classifier or reranker is used only when it improves the relevant task. Routing among models, including K2 variants, is a future option only if measured quality or cost justifies it; it is not part of the intended initial implementation. No K2 size is permanently assigned to an agent, and a large model is not assumed necessary for every decision.
+ 
+ The capstone comparison must select and record one feasible K2 starting checkpoint, its licence, response/tool format, training method and serving requirements. Here **base K2** means that selected version before this project's sourcing-specific training; it may already have received general instruction or reasoning training. All four comparison arms start from that same version. If K2 cannot meet the agreed resource and quality requirements, a different model requires an explicit revision to the study.
+ 
+@@ -380,7 +386,7 @@
+ |---|---|
+ | Buyer workspace and API | Request intake, clarification, visible progress, evidence inspection, quote comparison and export. |
+ | Language pipeline and retrieval | Understand requests, messages and quotations; extract and match evidence; retrieve relevant passages; and construct current state with source references and explicit unknowns. |
+-| Model Service | Give specialist roles a shared interface to the selected language model. Record model versions, response format, latency and cost; validate a K2 candidate before adopting it. Add model routing only when measured need justifies it. |
++| Model Service | Give specialist roles a shared interface to the selected language model. Record model versions, response format, latency and cost; validate a K2 candidate before adopting it. Keep model routing as a future option only if measured need justifies it. |
+ | Specialist agents and durable workflow | Coordinate the Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Comparison Agent. Specialists propose actions; the workflow enforces budgets/deadlines and authority, shares versioned case state, persists handoffs, waits for replies and validates execution and retries. |
+ | Context/state assessment | Compare the constructed state and proposed action with current requirements and evidence; produce source-linked signals for missing, conflicting, stale, ambiguous or unsupported information. |
+ | Adaptive Context Controller | Use those signals at inference time to decide whether to continue, retrieve or re-ground, reconstruct context, revise the action, clarify, escalate or stop. It does not execute the action. |
+@@ -403,7 +409,7 @@
+ | Outreach & Negotiation Agent | Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers. | Durable workflow: record each conversation, wait for replies, resume safely and reconcile uncertain sends. Routine messages stay within the buyer mandate. |
+ | Commercial Comparison Agent | Normalize offers, explain supported options and prepare the recommendation package. | Total Cost of Ownership (TCO) considers acquisition and relevant documented lifecycle costs. Multi-criteria decision analysis (MCDA) compares cost, delivery and other buyer-defined criteria. |
+ 
+-Decision tables preserve qualification and escalation rules; provenance links conclusions to source and version; the ACC checks for outdated, conflicting or unrelated information. The model interprets evidence and proposes actions, while deterministic code controls arithmetic, mandatory rules, permissions and authority. Each handoff carries case/requirement versions, evidence IDs, unresolved conditions, permitted actions and cost; one workflow owns each supplier thread. Outreach and bounded negotiation do not require per-message approval inside the mandate, but request changes, commitments and exceptions remain with the buyer. Missing cost stays unknown. Total Cost of Ownership (TCO) uses a declared evidence-backed scope, and Multi-Criteria Decision Analysis (MCDA) uses buyer-defined criteria after mandatory gates.
++Decision tables preserve qualification and escalation rules; provenance links conclusions to source and version; the ACC checks for outdated, conflicting or unrelated information. The model interprets evidence and proposes actions, while deterministic code controls arithmetic, mandatory rules, permissions and authority. Each handoff carries case/requirement versions, evidence IDs, unresolved conditions, permitted actions and cost; one workflow owns each supplier thread. Outreach and bounded negotiation do not require per-message approval inside the mandate, but request changes, commitments and exceptions remain with the buyer. Missing cost stays unknown. TCO uses a declared evidence-backed scope, and MCDA uses buyer-defined criteria after mandatory gates.
+ 
+ The design references [BPMN](https://www.omg.org/spec/BPMN/2.0.2/) for processes, messages, waiting and exceptions; [DMN](https://www.omg.org/spec/DMN/1.5/) for decision rules; and [W3C PROV](https://www.w3.org/TR/prov-primer/) for evidence origins and derivations. [World Bank procurement guidance](https://www.worldbank.org/en/about/rated-criteria) and [MCDA guidance](https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/) inform transparent comparison; [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) informs risk, testing and monitoring. These references imply no certification, conformance or measured advantage.
+ 
+@@ -419,7 +425,7 @@
+ 4. Prioritize actions by the importance of the unresolved issue, estimated chance of resolving it, time remaining and expected effort/cost. Log a short auditable rationale and the targeted issue.
+ 5. After the action-specific uncertainty assessment, controller decision and deterministic workflow validation, execute, record the observation and reconsider the next action. Stop only when predeclared completion conditions are met, or return an explicitly incomplete result when limits are reached.
+ 
+-The priority policy starts as transparent development-set heuristics, not calibrated probabilities. Numeric checks stay deterministic, and a missing fact is distinct from uncertainty about an available fact. Baselines retain this business-action logic. Predeclared completion requires adequate comparable offers where available, resolved or escalated evidence and a traceable recommendation; budget exhaustion or three replies alone is not success, and the system cannot claim to exhaust the open market.
++The initial priority policy uses explicit rules of thumb (heuristics) developed on development cases; its scores are not calibrated probabilities. Numeric checks stay deterministic, and a missing fact is distinct from uncertainty about an available fact. Baselines retain this business-action logic. Predeclared completion requires adequate comparable offers where available, resolved or escalated evidence and a traceable recommendation; budget exhaustion or three replies alone is not success, and the system cannot claim to exhaust the open market.
+ 
+ ### Adaptive Context Controller
+ 
+@@ -437,11 +443,11 @@
+ 
+ ### Later post-training model specialization: supervised fine-tuning and DPO
+ 
+-The later capstone tests SFT and DPO on one selected K2 starting model. SFT learns from reviewed sourcing demonstrations; DPO tests the additional value of preferred and rejected answers. The ACC, its assessment settings and any model used for assessment remain unchanged during this comparison.
+-
+-**Supervised fine-tuning (SFT)** adapts a model from correct input-output demonstrations, such as current request and quotation evidence followed by a supported structured interpretation or action. [Hugging Face SFT documentation](https://huggingface.co/docs/trl/en/sft_trainer).
+-
+-**Direct Preference Optimization (DPO)** learns from preferred and rejected responses to the same input without a separate reward model in its standard form. Labels reflect current evidence, mandatory requirements and useful action rather than fluent wording. DPO is a candidate method, not a guarantee of correctness or improvement. [Rafailov et al., DPO](https://arxiv.org/abs/2305.18290).
++The later capstone tests SFT and DPO on one selected K2 starting model. The ACC, its assessment settings and any model used for assessment remain unchanged during this comparison.
++
++**SFT** uses reviewed demonstrations, such as current request and quotation evidence paired with a correct, supported structured interpretation or action. [Hugging Face SFT documentation](https://huggingface.co/docs/trl/en/sft_trainer).
++
++**DPO** uses preferred and rejected responses to the same input; its standard form does not require a separate reward model. Labels reflect current evidence, mandatory requirements and useful action rather than fluent wording. DPO is a candidate method, not a guarantee of correctness or improvement. [Rafailov et al., DPO](https://arxiv.org/abs/2305.18290).
+ 
+ The bounded target is evidence interpretation and the proposed next action, recorded with the affected requirement, source IDs, explicit unknowns and a short auditable reason. This observable record does not claim to reveal hidden reasoning. Workflow permissions, budgets, execution constraints, arithmetic and mandatory rules remain deterministic. Training a controller policy would be a separate experiment, not part of sourcing-model DPO.
+ 
+@@ -453,7 +459,7 @@
+ 4. **Evaluate before integration.** Compare the prompted K2 base, K2 after SFT, K2 after SFT plus DPO, and the same SFT checkpoint trained further on the preferred answers without DPO. Use reserved unseen cases, including ordinary cases, changing or conflicting terms, missing evidence and legitimate uncertainty. Report new errors as well as gains and full training cost.
+ 5. **Release only when justified.** Integrate the selected version through the model service after the agreed quality and resource checks. Preserve rollback to the earlier system. A negative or inconclusive training result remains a valid research finding.
+ 
+-Parameter-efficient **LoRA** may improve feasibility by learning added parameters while base weights remain frozen. An adapter still needs its compatible base model and configuration; measured model size, sequence length and memory determine whether training and inference fit the budget. [Hu et al., LoRA](https://arxiv.org/abs/2106.09685).
++**Low-rank adaptation (LoRA)** learns added parameters while the base model’s weights remain frozen, which may make training more feasible. An adapter still needs its compatible base model and configuration; measured model size, sequence length and memory determine whether training and inference fit the budget. [Hu et al., LoRA](https://arxiv.org/abs/2106.09685).
+ 
+ The result is a task-adapted existing model, subject to its terms, not a newly pretrained or automatically self-improving foundation model. Supplier facts and changing prices remain in the retrievable knowledge store.
+ 
+@@ -479,7 +485,7 @@
+ 
+ ### Architecture records and interfaces
+ 
+-An agreed **schema** specifies the fields that each record must contain.
++The shared record schema requires the following fields.
+ 
+ | Record | Required fields |
+ |---|---|
+@@ -539,13 +545,13 @@
+ | Purchasing knowledge | Duplicate/incorrect entity merges; factual freshness; correctness of reused supplier/price observations; traceability of stored facts. |
+ | Context intervention | Incorrect actions associated with interfering context; missed errors; unnecessary interventions; recovery success; additional latency, tokens and processing cost. |
+ 
+-Open-market recall has no complete denominator. Report qualified discovery yield and coverage against a pooled reference set, not all suppliers. Response rate accounts for elapsed time and approved follow-ups; quote readiness uses a defined completeness checklist.
++There is no complete list of all relevant suppliers against which to measure open-market recall. Report qualified discovery yield and coverage against a pooled reference set, not all suppliers. Response rate accounts for elapsed time and approved follow-ups; quote readiness uses a defined completeness checklist.
+ 
+ Primary rule: improve evidence-supported package completion over the strongest automated baseline at matched budgets, or reduce effort at comparable quality. Before final testing, fix one primary outcome measure and its tolerance from development evidence and domain review. Illustrative targets are at least 90% accuracy on critical conditions, 95% citation support for material claims and 20% lower buyer effort without more than a five-percentage-point completion drop. These are proposed engineering targets, not faculty criteria, forecasts or evidence that 20 cases establish statistical **non-inferiority** (not worse by more than a predeclared margin).
+ 
+ Run three repeats per automated variant on the 20 held-out episodes: 240 evaluation runs. Report paired case-level differences, uncertainty intervals and all important failures; cluster repeated runs by case rather than treating every run as independent. The small evaluation is exploratory. A larger sample would be needed for strong statistical non-inferiority or commercial claims. In the controlled retry/restart tests, any duplicate outbound message or unlogged action is an engineering defect to investigate; zero observed failures does not guarantee universal exactly-once delivery.
+ 
+-The mechanism test compares adaptive intervention with fixed intervention and full refresh while holding the agent and evidence store constant. Count all controller calls, monitoring/recovery cost, missed errors and unnecessary interventions. The fixed-policy ablation requires a separate run count and resource allowance; it is an extra comparison that fixes one part to test its value. If the controller does not beat simpler alternatives, retain the simpler system; names, tokens or messages alone are not success.
++The mechanism test compares adaptive intervention with fixed intervention and full refresh while holding the agent and evidence store constant. Count all controller calls, monitoring/recovery cost, missed errors and unnecessary interventions. The fixed-policy ablation requires a separate run count and resource allowance. If the controller does not beat simpler alternatives, retain the simpler system; names, tokens or messages alone are not success.
+ 
+ Correctness comes from independently labelled decisions and final state, not the controller's explanation. Compare ordinary cases with paired superseded, conflicting or unrelated context while keeping current authoritative evidence available. Separate failures that occur naturally, constructed interference, missing data and extraction errors; never weaken baselines to create an advantage.
+ 
+@@ -563,7 +569,7 @@
+ 
+ Mohammad Abu Jafar is the proposed lead domain reviewer and preference-design lead. He defines the rubric, reviews demonstrations and candidate actions, explains supported preferences and analyzes errors using mandatory requirements, quotation qualifications, commercial comparability, appropriate clarification and current evidence.
+ 
+-Because the author also designs and trains the system, a second experienced procurement reviewer should assess a predeclared held-out subset blind to variant where feasible. Record agreement, adjudicate against evidence and retain valid alternatives. Participation and hours remain unconfirmed; category-specific claims need suitable expertise or authoritative evidence. If no reviewer is secured, report a study reviewed by one domain expert with limited external validation. Author preference, buyer requirements and independently supported correctness remain distinct; review never overrides evidence or workflow controls.
++Because the author also designs and trains the system, a second experienced procurement reviewer should assess a predeclared held-out subset without knowing which variant produced each result, where feasible. Record agreement, adjudicate against evidence and retain valid alternatives. Participation and hours remain unconfirmed; category-specific claims need suitable expertise or authoritative evidence. If no reviewer is secured, report a study reviewed by one domain expert with limited external validation. Author preference, buyer requirements and independently supported correctness remain distinct; review never overrides evidence or workflow controls.
+ 
+ ### Separating training, development and test data
+ 
+@@ -623,7 +629,7 @@
+ 
+ Separate supplier waiting from processing latency. Test multi-turn thread matching, clarification, revision accuracy, negotiation limits, escalation and unnecessary follow-ups; email volume or a lower price with worse terms is not success. Set alerts from declared-load pilots, not untested service levels. Unauthorized/unlogged actions, duplicate sends and cross-case disclosure require containment and investigation; zero observed defects is not a guarantee.
+ 
+-Here **p95 processing latency** is the time within which 95% of processing observations finish. **Time to first token** is the delay before streamed model output begins. Supplier waiting is separate.
++Here **p95 processing latency** is the time within which 95% of processing observations finish. **Time to first token** is the delay before streamed model output begins.
+ 
+ The first engineering slice uses 8–12 realistic requests from one category to test case records, extraction, a fixed evidence pack, comparison and incomplete outcomes, then adds permitted search and replayed mailbox flow. It tests the data model and buyer output before autonomy; it is outside the 20 held-out cases.
+ 
+@@ -661,7 +667,7 @@
+ 
+ ### Later individual capstone — complete sourcing system with model specialization
+ 
+-**Working technical-study title:** Adaptive Executive Control for LLM Agents Under Context Interference.
++**Working model-specialization study title:** Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing.
+ 
+ **Applied contribution:** The intended individual capstone integrates market research, autonomous routine supplier communication, offer comparison, accumulated supplier/pricing knowledge, the ACC and model specialization, with Fall work attributed and new individual work evaluated freshly.
+ 
+@@ -705,7 +711,7 @@
+ 
+ Deploy a small containerized API and worker with persistent database and document storage. Begin with one mailbox, one category and bounded concurrency. Keep development, controlled replay and any authorized pilot separate. GPU (training/serving hardware) access is unconfirmed, so use API-served models initially and report their latency and token cost.
+ 
+-Events carry stable event and case IDs. Save outbound messages in an outbox before sending, record provider IDs and reconcile uncertain results before retry. Detect duplicates and out-of-order events, and recheck request/evidence versions before publishing. A **checkpoint** is saved execution state; it cannot by itself guarantee exactly-once external email.
++Events carry stable event and case IDs. Save outbound messages in an outbox before sending, record provider IDs and reconcile uncertain results before retry. Detect duplicates and out-of-order events, and recheck request/evidence versions before publishing. A workflow checkpoint cannot by itself guarantee exactly-once external email.
+ 
+ Monitor model and extraction errors, evidence age, unresolved conditions, stale recommendations, delayed or duplicate messages, per-case tokens/cost, queue delay and availability. Separate processing from supplier waiting; alerts name the affected case and recovery path.
+ 
+@@ -761,7 +767,7 @@
+ 
+ Illustrative initial evaluation: 240 runs × 20 calls × 4,000 input tokens = **19.2 million input tokens**; 240 × 20 × 500 = **2.4 million output tokens**; five searches per run = 1,200 queries. Pilot measurements replace these sizing assumptions. They exclude development, review, live pilot and later specialization.
+ 
+-Cost formula: `19.2 × input price per million + 2.4 × output price per million`, plus search, document/OCR, mailbox and hosting. Current rates and spend are unapproved. A **proposed USD 400 non-labour cap** allocates 200 to model/API, 100 to search/documents, 60 to hosting/storage and 40 to contingency. It is a ceiling, not a fit prediction; reduce evaluation transparently if necessary.
++Cost formula: `19.2 × input price per million + 2.4 × output price per million`, plus search, document/OCR, mailbox and hosting. Current rates and spend are unapproved. A **proposed USD 400 non-labour cap** allocates 200 to model/API, 100 to search/documents, 60 to hosting/storage and 40 to contingency. This spending ceiling does not establish that the planned work will fit within it; reduce evaluation transparently if necessary.
+ 
+ The provisional build is 110–155 technical hours plus learning, review and data acquisition, mainly for access, annotation, integration and debugging. Team capacity is unknown; a funded API alone does not establish feasibility.
+ 

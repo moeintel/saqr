@@ -1,0 +1,90 @@
+{
+  "status": "implemented_and_verified_local",
+  "approval": "User replied approve to the three-pass bounded proposal",
+  "date": "2026-10-06",
+  "baseline_commit": "22a70bec3d94d46674d2d4cf5130228c74ca984f",
+  "proposal_sha256": "3172713ea153da5137974f72cf34e48fd64b70f5f52a239a7b188f956789984b",
+  "scope": [
+    "Four case views and accurate current state",
+    "Durable K2 narrative drafts with canonical Mira/Rami presence",
+    "Connect existing five sourcing roles, worker, controls and recovery"
+  ],
+  "excluded": "Master Proposal, source locks, project record, StudyBook, assessment packages, PDFs, new architecture, new external adapters and model training",
+  "pre_activation_backup": "SAQR/var/saqr-pre-activation-20261006T070050Z.db",
+  "backup_note": "Contains additive migration 002, already applied during API validation. Original case data retained.",
+  "protected_reference_hashes": "All seven match approved review",
+  "verification": {
+    "backend": "39 passed; one existing Starlette/httpx deprecation warning",
+    "frontend": "Syntax checks for seven modules and static build passed",
+    "parent_project": "check:projects and check passed; source, historical lock and PDF checks unchanged",
+    "browser": [
+      "Continue records five-role progress and waits durably",
+      "Supplier reply retains its passage and creates quotation revision 3",
+      "Unavailable model preserves wording",
+      "Explicit development replay: generate, edit, save, reopen, apply and discard",
+      "Requirement v2 updates current quantity and rejects stale Apply",
+      "Mira/Rami switching persists; canonical assets load",
+      "All four views fit 390-pixel viewport without page overflow",
+      "Keyboard arrow focus and Enter tab activation work",
+      "Phone new-request creation and empty-form cancel work",
+      "Activated existing case shows 250-unit current brief and historical prior decision"
+    ],
+    "screenshots": [
+      "implementation-desktop.jpg",
+      "implementation-phone.jpg"
+    ]
+  },
+  "runtime": {
+    "url": "http://127.0.0.1:4310/?case=case_10e04383c1ed4e42",
+    "api_pid": 25419,
+    "worker_pid": 25429,
+    "model": "not_configured",
+    "mailbox": "filesystem sandbox",
+    "external_actions": "disabled"
+  },
+  "limitations": [
+    "No live K2 output or quality validation",
+    "No live supplier or source adapter verification",
+    "No production authentication/deployment or new research results",
+    "Earlier fixture evaluation artifacts were not rerun or changed"
+  ],
+  "temporary_browser_replay": "Stopped; normal runtime has no replay provider. Test helper/mailbox preserved outside the repository at /var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/saqr-ux-verification-zwhx5mak",
+  "changed_tracked_files": [
+    "SAQR/README.md",
+    "SAQR/backend/src/saqr/agents/commercial_comparison.py",
+    "SAQR/backend/src/saqr/api/app.py",
+    "SAQR/backend/src/saqr/contracts/schemas.py",
+    "SAQR/backend/src/saqr/model_service/providers/openai_compatible.py",
+    "SAQR/backend/src/saqr/model_service/service.py",
+    "SAQR/backend/src/saqr/storage/repository.py",
+    "SAQR/backend/src/saqr/workflows/case_flow.py",
+    "SAQR/backend/src/saqr/workflows/outbox.py",
+    "SAQR/backend/src/saqr/workflows/recovery.py",
+    "SAQR/docs/architecture.md",
+    "SAQR/docs/implementation-status.md",
+    "SAQR/docs/runbook.md",
+    "SAQR/web/package.json",
+    "SAQR/web/src/api.js",
+    "SAQR/web/src/app.js",
+    "SAQR/web/src/cases/workspace.js",
+    "SAQR/web/src/comparisons/table.js",
+    "SAQR/web/src/index.html",
+    "SAQR/web/src/requests/form.js",
+    "SAQR/web/src/styles.css"
+  ],
+  "new_implementation_files": [
+    "SAQR/backend/migrations/002_drafts_and_runs.sql",
+    "SAQR/tests/integration/test_upgrade_workflow.py",
+    "SAQR/web/src/components/k2-action.js",
+    "SAQR/web/src/components/assistant-presence.js",
+    "SAQR/web/src/assets/assistant-provenance.json",
+    "SAQR/web/src/assets/mira-idle.png",
+    "SAQR/web/src/assets/rami-idle.png",
+    "SAQR/web/src/assets/fonts/"
+  ],
+  "git": "Local changes on codex/saqr-experience-upgrade; not committed or pushed in this approval turn",
+  "screenshot_sha256": {
+    "implementation-desktop.jpg": "d6f96635502a3d8bf839a1e6c4b7ba1494166d7e0c871cd38b3b7a5879960717",
+    "implementation-phone.jpg": "50814e5d9e1a8035ec4665c76c75727ae130907dcfd51f79e4dcbd63855d0f7d"
+  }
+}

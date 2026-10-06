@@ -1,7 +1,7 @@
 # Saqr implementation status
 
 Updated: 6 October 2026<br>
-Controlled source: `PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
+Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
 Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`
 
 ## Three states that must remain separate
@@ -40,13 +40,13 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 
 | Check | Command | Result |
 |---|---|---|
-| Python syntax/package | `cd SAQR/backend && uv sync --all-extras && uv run python -m compileall -q src` | Passed after fixing package README and one syntax defect. |
+| Python syntax/package | `cd backend && uv sync --all-extras && uv run python -m compileall -q src` | Passed after fixing package README and one syntax defect. |
 | Backend behavior | `cd SAQR && backend/.venv/bin/python -m pytest -q` | Passed: 44 tests, including intake proposal validation, no case before confirmation, deterministic fallback, per-request timeout, the read-only buyer-desk projection, exact stale decision flag, generation persistence, stale rejection, completed reply workflow, bounded follow-ups, stop and concurrent dispatch. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
-| Web behavior/syntax/build | `cd SAQR/web && npm run check && npm test && npm run build` | Passed: syntax, 14 focused Node tests and static build. Intake answers become typed requirements while unanswered questions remain explicit. Existing tests still reject stale totals as comparable and unsupported journey stages, and verify the connected case motion, buyer station, supplier focus and evidence grouping. |
+| Web behavior/syntax/build | `cd web && npm run check && npm test && npm run build` | Passed: syntax, 14 focused Node tests and static build. Intake answers become typed requirements while unanswered questions remain explicit. Existing tests still reject stale totals as comparable and unsupported journey stages, and verify the connected case motion, buyer station, supplier focus and evidence grouping. |
 | NLP development run | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py` | Completed; output in `evaluations/nlp/results/`. |
 | Production local replay | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py` | Completed; output in `evaluations/system/results/`. |
 | Browser journey | Isolated local API/database/mailbox plus real browser inspection | Passed at 1440×900, 1280×800, 1024×768 and 390×844: sourcing queue, case hierarchy, workflow expansion, supplier selection, quotation deltas, non-comparable treatment, side source inspector, responsive navigation and browser Back. No console warning/error appeared. Wide commercial matrices use intentional local horizontal scrolling on a phone. |
-| Parent project preservation | `cd STUDYBOOK/APP && npm run check:projects && npm run check` | Passed, including the locked Saqr v1.1 diff, project exports and 5,238 release assertions. |
+| Historical parent preservation | Pre-migration StudyBook checks | Passed before separation, including the locked Saqr v1.1 diff, project exports and 5,238 release assertions. |
 | Source lock | SHA-256 against `SOURCE_LOCK.json` | Passed after implementation: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`. |
 
 ## Exact external inputs still needed
@@ -59,7 +59,7 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 
 ## Approved upgrade verification — 6 October 2026
 
-The three-pass upgrade applies the separate approved experience proposal. The Master Proposal, source locks, assessment packages, StudyBook representation and existing brand assets remain unchanged. Evidence is recorded in `PROJECTS/REVIEWS/SAQR_UX_UPGRADE_2026-10-06/APPLICATION.json` and its implementation screenshots.
+The three-pass upgrade applies the separate approved experience proposal. The Master Proposal, source locks, assessment packages, StudyBook representation and existing brand assets remain unchanged. Its implementation record is retained in `docs/governance/implementation/SAQR_UX_UPGRADE_2026-10-06.json`; the historical screenshots remain frozen in the academic repository.
 
 Browser verification uses isolated SQLite and mailbox paths. It covers continued sourcing, durable waiting, a reviewed reply/quotation revision, source inspection, unavailable generation, and successful draft edit/save/reopen/apply using an explicitly labelled development replay. Quantity correction changes current facts and blocks stale Apply while retaining accepted prose. Replay is not configured in the user's normal runtime.
 
@@ -67,7 +67,7 @@ The five role modules now participate in the case run. Narrative generation uses
 
 ## Buyer workspace v2 verification — 6 October 2026
 
-The approved five-pass buyer-workspace plan is applied without a migration, orchestration change or new business module. The case-list endpoint gained an additive read summary; the browser derives queue order and labels without persisting scores. The implementation record is `PROJECTS/REVIEWS/SAQR_BUYER_WORKSPACE_V2_2026-10-06/APPLICATION.json`.
+The approved five-pass buyer-workspace plan is applied without a migration, orchestration change or new business module. The case-list endpoint gained an additive read summary; the browser derives queue order and labels without persisting scores. The implementation record is retained in `docs/governance/implementation/SAQR_BUYER_WORKSPACE_V2_2026-10-06.json`.
 
 Browser writes used an isolated temporary SQLite database, document path and sandbox mailbox on port 4312. The existing user case was not changed. Source locks, the Master Proposal and locked Saqr/Mira/Rami brand bytes are checked separately from implementation files. Passing UI checks does not establish live provider readiness, authentic sourcing quality, external user acceptance or academic evidence.
 
@@ -81,7 +81,7 @@ Browser verification passed at 1440×900, 1024×768 and 390×844 without page-wi
 
 The approved integrated-experience change adds the persistent Define → Explore → Qualify → Engage → Decide journey, the case-in-motion surface and one buyer station. These are read-only projections of existing case artifacts and existing actions. No database migration, backend service, agent name, business rule, supplier permission, ACC behavior, Model Service boundary or buyer-authority rule changed.
 
-The prior live source is preserved in `PROJECTS/ARCHIVE/BEFORE_SAQR_INTEGRATED_EXPERIENCE_2026-10-06/`; the bounded approval and result are recorded in `PROJECTS/REVIEWS/SAQR_INTEGRATED_CASE_EXPERIENCE_2026-10-06/APPLICATION.json`. Browser checks cover the journey rail, journey-to-view navigation, truthful recorded-stage replay, current-title consistency, buyer-station hierarchy, desktop/tablet composition and the phone flow. The phone journey and commercial tables use intentional local horizontal scrolling. No browser warning or error was recorded.
+The pre-change archive remains frozen in the academic repository; the bounded approval and result are retained in `docs/governance/implementation/SAQR_INTEGRATED_CASE_EXPERIENCE_2026-10-06.json`. Browser checks cover the journey rail, journey-to-view navigation, truthful recorded-stage replay, current-title consistency, buyer-station hierarchy, desktop/tablet composition and the phone flow. The phone journey and commercial tables use intentional local horizontal scrolling. No browser warning or error was recorded.
 
 ## AI-guided request intake verification — 6 October 2026
 
@@ -91,4 +91,10 @@ Browser QA used an isolated SQLite database, document directory and sandbox mail
 
 The first IFM/K2 intake QA call exceeded the original 15-second limit, so Saqr displayed the transparent deterministic fallback and recorded the failed call without exposing the credential. A later direct endpoint check succeeded, but the first approved JSON repair still exhausted its output budget on the detailed nested transport schema. The approved compatibility amendment now uses the provider's explicit JSON mode, a 2,048-token cap, intake-only low reasoning, a shallow transport shape, exact `IntakeProposal` validation and a 30-second intake timeout. The deterministic baseline remains local and available only as the labelled fallback.
 
-Two isolated end-to-end calls through `/api/intake/interpret` then returned `Powered by K2` in 6.586 and 6.874 seconds. Both passed Saqr's exact proposal validation and created zero cases before buyer confirmation. The outputs varied between nine and ten extracted requirements and between zero and five unresolved questions, so this verifies the repaired integration path rather than sourcing quality, stability or academic results. The intake approval, exclusions, preserved baseline and checks are recorded in `PROJECTS/REVIEWS/SAQR_AI_INTAKE_2026-10-06/APPLICATION.json`.
+Two isolated end-to-end calls through `/api/intake/interpret` then returned `Powered by K2` in 6.586 and 6.874 seconds. Both passed Saqr's exact proposal validation and created zero cases before buyer confirmation. The outputs varied between nine and ten extracted requirements and between zero and five unresolved questions, so this verifies the repaired integration path rather than sourcing quality, stability or academic results. The intake approval, exclusions, preserved baseline and checks are retained in `docs/governance/implementation/SAQR_AI_INTAKE_2026-10-06.json`.
+
+## Standalone repository verification — 6 October 2026
+
+The active product moved from the `AIBrain_2026_Fall/SAQR` subtree to the private `MoeIntel/saqr` repository. The tracked subtree history, local `.env`, runtime case state, controlled proposal copies, governance records, official exports and locked brand assets were preserved. Secrets and runtime data remain ignored.
+
+The standalone checkout passed 44 backend tests, 17 web tests, the static web build, API health and a live K2 intake call that created no case before confirmation. The NLP development-fixture runner completed. The system evaluation runner currently stops because its fixture passes no `subject` to the newer staged-message contract; this is an existing evaluation-fixture defect and was not changed during the repository-only migration.

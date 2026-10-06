@@ -1,0 +1,151 @@
+{
+  "status": "implemented_and_verified_locally",
+  "date": "2026-10-06",
+  "approval": {
+    "user_wording": "approved for all proceed",
+    "contract": "PLAN.html and IMPLEMENTATION_PROMPT.txt",
+    "scope": [
+      "attention-ordered sourcing desk",
+      "compact case hierarchy and separate work/decision state",
+      "supplier, evidence and decision commercial workbench",
+      "finite motion bound to recorded changes",
+      "contextual Mira/Rami and truthful K2 provenance"
+    ]
+  },
+  "baseline": {
+    "branch": "codex/saqr-experience-upgrade",
+    "commit": "22a70bec3d94d46674d2d4cf5130228c74ca984f",
+    "note": "The earlier approved Saqr upgrade was already uncommitted. Its working tree was preserved; this record covers only the approved Buyer Workspace v2 delta."
+  },
+  "implemented": [
+    "GET /api/cases returns additive current-requirement, nullable run, latest-decision, latest-activity and reply-review summaries without a migration.",
+    "The root route opens an attention-ordered sourcing desk derived from recorded state; no priority score or analytics state is persisted.",
+    "Case work separates work status from decision readiness and presents one deterministic next action.",
+    "The collapsed first desktop screen contains the current request, next action, saved workflow summary and all three development-fixture supplier rows at 1280x800.",
+    "Supplier detail presents the latest quotation first, exact recorded old-to-new changes, current conditions, source links, prior revisions and correspondence.",
+    "Stale or ineligible offers say Not comparable in the primary amount cell; older amounts are subordinate historical or conditional context with recorded quantity.",
+    "One accessible source inspector is used for evidence, quotation and gate links; it is a right-side panel on large screens and a dialog on narrow screens.",
+    "Five exact specialist roles render only saved run state and supplier waits. Finite motion occurs only after newly observed durable stage, inbound-message or quotation changes.",
+    "Mira and Rami are compact contextual companions. Existing five K2 field surfaces and draft/provenance behavior remain intact; unconfigured runtime reads IFM K2 Horizon candidate · not connected.",
+    "Polling retains unsaved edits, open disclosures, scroll and focus; an epoch guard discards out-of-order case responses. Browser Back/Forward preserves case view and selected supplier."
+  ],
+  "changed_files_for_this_upgrade": [
+    "SAQR/backend/src/saqr/storage/repository.py",
+    "SAQR/tests/integration/test_upgrade_workflow.py",
+    "SAQR/web/package.json",
+    "SAQR/web/src/app.js",
+    "SAQR/web/src/index.html",
+    "SAQR/web/src/styles.css",
+    "SAQR/web/src/cases/desk.js",
+    "SAQR/web/src/cases/presentation.js",
+    "SAQR/web/src/cases/workspace.js",
+    "SAQR/web/src/comparisons/table.js",
+    "SAQR/web/src/components/assistant-presence.js",
+    "SAQR/web/src/components/source-inspector.js",
+    "SAQR/web/src/components/workflow-view.js",
+    "SAQR/web/tests/buyer-workspace.test.js",
+    "SAQR/README.md",
+    "SAQR/docs/architecture.md",
+    "SAQR/docs/implementation-status.md",
+    "SAQR/docs/runbook.md"
+  ],
+  "explicit_exclusions_preserved": [
+    "No Master Proposal, research question, method, assessment package, StudyBook project representation or historical export change.",
+    "No role rename, new business agent, model router, framework, service, migration, event bus, authentication project, training pipeline, chatbot or procurement module.",
+    "No live search, live mailbox, supplier send, purchase action, deployment, commit, push or merge.",
+    "No image generation or modification of locked Saqr, Al-Hurr, KC, Mira or Rami assets."
+  ],
+  "verification": {
+    "backend": {
+      "command": "cd SAQR && backend/.venv/bin/python -m pytest -q",
+      "result": "41 passed; one existing FastAPI/Starlette TestClient deprecation warning"
+    },
+    "frontend": [
+      {
+        "command": "cd SAQR/web && npm run check",
+        "result": "passed"
+      },
+      {
+        "command": "cd SAQR/web && npm test",
+        "result": "4 passed"
+      },
+      {
+        "command": "cd SAQR/web && npm run build",
+        "result": "passed"
+      }
+    ],
+    "parent_project": {
+      "command": "cd STUDYBOOK/APP && npm run check",
+      "result": "passed, including check:projects, Saqr v1.1 lock verification and 5238 release assertions"
+    },
+    "browser": {
+      "environment": "isolated temporary SQLite database, document directory and sandbox mailbox on localhost port 4312",
+      "viewports": [
+        [1440, 900],
+        [1280, 800],
+        [1024, 768],
+        [390, 844]
+      ],
+      "verified": [
+        "sourcing queue and filters",
+        "case hierarchy and next action",
+        "workflow expansion and five exact role names",
+        "supplier selection and URL state",
+        "quotation deltas and current condition display",
+        "stale/ineligible non-comparable treatment",
+        "source inspector and focus return",
+        "responsive desktop, tablet and phone layouts",
+        "browser Back returns to previous case view",
+        "no browser console warnings or errors"
+      ],
+      "first_screen_measurements": {
+        "desktop_1280x800": {
+          "document_width_px": 1265,
+          "case_tabs_bottom_px": 206.28,
+          "next_action_bottom_px": 321.63,
+          "workflow_summary_bottom_px": 428.41,
+          "all_three_supplier_rows_bottom_px": 710.45
+        },
+        "phone_390x844": {
+          "document_width_px": 375,
+          "next_action_bottom_px": 670.25,
+          "workflow_summary_bottom_px": 816.02,
+          "supplier_position_top_px": 827.02
+        }
+      },
+      "screenshots": [
+        "captured interactively: 1440x900 sourcing desk",
+        "captured interactively: 1280x800 case desk with all supplier rows",
+        "captured interactively: 1024x768 expanded workflow",
+        "captured interactively: 390x844 case desk",
+        "captured interactively: supplier workbench and right-side source inspector"
+      ]
+    }
+  },
+  "preservation": {
+    "result": "passed",
+    "verified_sha256": {
+      "AGENTS.md": "8c9e8d68270f75ff38ba89305dff268d351d0684feac59ce3c6df3e74af24700",
+      "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+      "PROJECTS/REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json": "1eddb2693bfecc5b0ed76d16ef9da086d3c1ac5bdf232ccaab362d3b2cd64572",
+      "STUDYBOOK/APP/assets/saqr-brand/BRAND_LOCK.json": "708ade61f684370f982bba6476c25194dbe40803865a713f79388d10bdd81a97",
+      "STUDYBOOK/APP/assets/saqr-brand/saqr-signature-al-hurr.png": "fd8e1300d0dbd07fe25247f58f5c815918e3be7536e1f640355c7270ea46c1d7",
+      "STUDYBOOK/APP/assets/saqr-brand/saqr-university-to-market-al-hurr.png": "3558d89475e78131dffe20e6957b06e40d2e6919159a104828ed6e786a1e281c",
+      "SAQR/web/src/assets/saqr-signature.png": "fd8e1300d0dbd07fe25247f58f5c815918e3be7536e1f640355c7270ea46c1d7",
+      "SAQR/web/src/assets/mira-idle.png": "90bd3f57a87b903edb04543a9a75b48d77c35fe851ef7389bddb440fd34d7c47",
+      "SAQR/web/src/assets/rami-idle.png": "9403df2b9b4136155245aee323445da3a12ffec85482fcfda8a6adbbc41845a7"
+    }
+  },
+  "remaining_limits": [
+    "K2 is not connected in the normal runtime; the Model Service boundary and actual per-draft provenance remain the source of truth.",
+    "Search and mailbox remain replay/local sandbox adapters; no external supplier action was tested.",
+    "This local browser verification is not external buyer research or proof of world-class usability.",
+    "Production authentication, deployment, monitoring and live-provider reconciliation remain outside this approved change.",
+    "The list projection favors exact decision staleness for a small initial local case set; production-scale query performance is unmeasured."
+  ],
+  "git": {
+    "committed": false,
+    "pushed": false,
+    "reason": "The approved contract explicitly excluded commit, push and merge without separate authorization."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "project": "Saqr",
+  "change": "Integrated case experience transformation",
+  "approved_on": "2026-10-06",
+  "approval_text": "approve",
+  "reference_preview": "EXPERIENCE.html",
+  "status": "complete",
+  "completed_on": "2026-10-06",
+  "approved_scope": [
+    "persistent Define, Explore, Qualify, Engage, Decide journey",
+    "one case-in-motion work surface",
+    "persistent buyer station with one next commercial action",
+    "connected supplier, evidence and decision context",
+    "animation limited to recorded stages and recorded changes",
+    "contextual Mira or Rami presentation and field-level K2 writing assistance",
+    "responsive and accessibility verification",
+    "synchronized architecture and implementation-status documentation"
+  ],
+  "excluded": [
+    "project scope or research-question changes",
+    "new or renamed specialist agents",
+    "business-rule or commercial-calculation changes",
+    "ACC or Model Service changes",
+    "supplier communication permission changes",
+    "category expansion",
+    "buyer-authority changes",
+    "new backend services, routing layers or frameworks"
+  ],
+  "preserved_predecessor": "../../ARCHIVE/BEFORE_SAQR_INTEGRATED_EXPERIENCE_2026-10-06/",
+  "changed_representations": [
+    "SAQR/web/src/index.html",
+    "SAQR/web/src/app.js",
+    "SAQR/web/src/cases/workspace.js",
+    "SAQR/web/src/components/workflow-view.js",
+    "SAQR/web/src/styles.css",
+    "SAQR/web/tests/buyer-workspace.test.js",
+    "SAQR/docs/architecture.md",
+    "SAQR/docs/implementation-status.md"
+  ],
+  "verification": {
+    "web": "syntax, 13 focused tests and static build passed",
+    "backend": "41 tests passed; one existing FastAPI/Starlette deprecation warning",
+    "project": "project checks and full StudyBook checks passed, including 5238 release assertions",
+    "browser": "desktop, tablet and phone composition inspected; journey navigation and recorded replay exercised; no warning or error logged; no page-wide phone overflow"
+  }
+}

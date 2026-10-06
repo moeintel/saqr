@@ -4,6 +4,8 @@
 
 Formal research title: **Autonomous Supply Market Research and Commercial Sourcing**
 
+Private product repository: **MoeIntel/saqr**
+
 Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request into a versioned brief, supplier evidence, quotations, mandatory-gate comparison and a decision-ready package. The buyer retains commercial authority.
 
 ## Current truth
@@ -18,7 +20,7 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 1. Install and test the backend:
 
    ```bash
-   cd SAQR/backend
+   cd backend
    uv sync --all-extras
    uv run pytest
    ```
@@ -34,11 +36,11 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 4. In a second terminal, keep the worker running for deadlines and restart recovery:
 
    ```bash
-   cd SAQR/backend
+   cd backend
    uv run saqr-worker
    ```
 
-Runtime state is stored under `SAQR/var/`. Use `saqr-worker --once` for one recovery cycle. Environment files are not loaded automatically; see the runbook for permitted model configuration.
+Runtime state is stored under `var/`. Use `saqr-worker --once` for one recovery cycle. Environment files are not loaded automatically; see the runbook for permitted model configuration.
 
 ## Buyer journey
 
@@ -69,10 +71,10 @@ The worker coordinates permitted sandbox messages, waits durably and limits foll
 ## Verification and evaluation
 
 ```bash
-cd SAQR/backend && uv run pytest
+cd backend && uv run pytest
 cd ../web && npm run check && npm test && npm run build
 cd .. && PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py
 ```
 
-See [implementation-status.md](docs/implementation-status.md), [architecture.md](docs/architecture.md), and [runbook.md](docs/runbook.md) for the requirement map, mental model and recovery steps.
+See [implementation-status.md](docs/implementation-status.md), [architecture.md](docs/architecture.md), [runbook.md](docs/runbook.md), and [repository authority](docs/REPOSITORY_AUTHORITY.md) for the requirement map, mental model, recovery steps and controlled sources.

@@ -1,0 +1,64 @@
+{
+  "change": "Adopt user-supplied Saqr Goldmark signature",
+  "version": "7.0",
+  "date": "2026-10-06",
+  "authorization": "Direct user instruction: \u201cuse this,\u201d referring to Saqr Falcon Goldmark Logo.png.",
+  "boundedScope": [
+    "Use the supplied RGBA Goldmark file pixel-for-pixel as the official Saqr signature.",
+    "Synchronize the canonical signature, application mirror, versioned asset URL and controlled brand records.",
+    "Keep the Al-Hurr master sheet and university-to-market artwork unchanged.",
+    "Preserve Version 6 before replacement."
+  ],
+  "before": {
+    "version": "6.0",
+    "sha256": "3d7b43a9a979e4d9be2de8e1197e6303ee770ef3d55fd4d093a9e12b5a5a91c9",
+    "dimensions": "2172x724",
+    "archive": "PROJECTS/ARCHIVE/BEFORE_SAQR_GOLDMARK_SIGNATURE_2026-10-06"
+  },
+  "after": {
+    "version": "7.0",
+    "source": "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/saqr-goldmark-signature-v7.png",
+    "originalName": "Saqr Falcon Goldmark Logo.png",
+    "sha256": "7518ab7f9dd567f3598aa6b75619fe50c653c155a0adc3933a7531d53fc8cdc3",
+    "dimensions": "2172x724",
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "applicationAssetUrl": "/src/assets/saqr-signature.png?v=7-goldmark",
+    "transformation": "None; exact byte-for-byte copy."
+  },
+  "synchronizedFiles": [
+    "STUDYBOOK/APP/assets/saqr-brand/saqr-signature-al-hurr.png",
+    "STUDYBOOK/APP/assets/saqr-brand/BRAND_LOCK.json",
+    "SAQR/web/src/assets/saqr-signature.png",
+    "SAQR/web/src/index.html",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BUILD_RECORD.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/ASSET_AUDIT.json",
+    "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/PREVIEW_CHECK.json"
+  ],
+  "preserved": {
+    "masterProposalSha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "universityToMarketArtworkSha256": "3558d89475e78131dffe20e6957b06e40d2e6919159a104828ed6e786a1e281c",
+    "alHurrMasterSha256": "b5abc814bb64ba8bd2adbbc2b0673b401c414e895457775f2fca9a20e57c80ad"
+  },
+  "verification": [
+    "The supplied source, canonical asset, application mirror and production build asset have identical SHA-256 hashes.",
+    "RGBA transparency is present with alpha extrema 0 and 255.",
+    "Saqr web syntax check passed.",
+    "Saqr web test suite passed: 4 of 4.",
+    "Saqr web production build passed.",
+    "StudyBook project validation passed.",
+    "The running app loaded the 2172x724 Goldmark asset at 162.67x54.21 pixels through the versioned URL.",
+    "The controlled review loaded 5 of 5 images with no broken image and no A4 signature overlap.",
+    "Master Proposal, university-to-market artwork and Al-Hurr master hashes remain unchanged."
+  ],
+  "excluded": [
+    "No generative image edit was performed.",
+    "No proposal wording or research scope changed.",
+    "No application workflow, behavior or layout changed.",
+    "No university-to-market artwork or PDF export changed."
+  ]
+}

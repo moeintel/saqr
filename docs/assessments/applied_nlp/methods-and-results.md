@@ -2,7 +2,7 @@
 
 ## Reproduce
 
-From `SAQR/`:
+From the repository root:
 
 ```bash
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
