@@ -1,6 +1,6 @@
 # Saqr implementation status
 
-Updated: 7 October 2026<br>
+Updated: 8 October 2026<br>
 Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
 Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`
 
@@ -19,6 +19,14 @@ Roles and case grants are separate. A role grants a responsibility, while `case_
 The browser checks the session before loading sourcing records. Local use is labelled **Development identity · loopback only**. Production shows a sign-in gate or an identity-configuration gate before requesting case data. The public health route now exposes readiness only; runtime model, mailbox and scope details moved to an authenticated route.
 
 Verification passed 64 backend tests and the unchanged 24 web behavior tests plus syntax and static build. Focused security coverage proves fail-closed production, cross-case row and count isolation, CSRF enforcement, administrator separation, case-scoped recovery, logout revocation, hashed OIDC state with nonce/PKCE and denial auditing. This does not configure an external identity provider, deploy Saqr, grant live supplier contact or satisfy P4–P6.
+
+## Settings Center and versioned configuration P2 — 8 October 2026
+
+The approved P2 uses one desktop Settings Center with **My workspace**, **Administration** and **Academic** workspaces. Personal appearance, reading scale, motion, Mira/Rami choice and start destination are saved per authenticated principal. Existing browser keys are imported once; a signed-out browser retains only a local fallback. Reset restores personal defaults and cannot remove cases, evidence, authority or research records.
+
+Administration is permission aware. Workspace Administrator manages roles and can draft configuration without inheriting case visibility, recovery access or commercial authority. Case grants can be changed only for cases the administrator is separately permitted to see. Operator validates a draft; Release Owner activates it. Every configuration version preserves its reason, actor, timestamps and validation result. Browser-visible configuration excludes unknown fields and secret values. Enabled search or mailbox settings remain invalid until the P4 external gates are satisfied.
+
+The Administration view reports integration state without credential contents, durable operations and recovery status, release gates and recent access decisions. The Academic workspace preserves the current evidence and Fall/capstone boundaries while P3 controls remain pending. Legacy `?view=system` and `?view=research` links map to the matching Settings workspace. Isolated desktop browser acceptance covered saved personal preferences, all three workspaces, draft → validate → activate, legacy direct links, zero horizontal overflow and zero console warnings/errors. Phone and tablet remain deferred.
 
 ## Regional Command and portfolio Unit A — 7 October 2026
 
@@ -40,9 +48,7 @@ The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORIT
 
 The pre-merge audit added the authority version to the context check after version 1: restoring earlier rule values cannot revive older work, including after restart. Its regression test failed before the fix and passed afterward. The final gates passed 52 backend tests and 21 web tests, plus syntax/build, the proposal lock and all 20 brand hashes.
 
-**System Record** is a read-only local operating trace of recorded runs, role actions, ACC interventions, outbox state, model calls and audit events. **Research Evidence** separates the two Fall assessments from the later individual capstone. It links allowlisted source artifacts and their hashes, including the negative NLP development result, the 25-case local Production replay with zero model calls, and the unrun ACC protocol. **Settings** holds existing browser-only appearance, motion and assistant preferences. Browser routes and Back work for the three destinations.
-
-That delivery originally remained a local single-user authority experience. P1 now protects those routes with authenticated roles and case grants. A full Administration/Academic configuration center, an external identity-provider configuration, live supplier contact, a final award record and capstone experiments remain separate work. The dated record for the original delivery is `docs/governance/implementation/SAQR_AUTHORITY_EVIDENCE_2026-10-07.json`.
+**System Record** is a read-only operating trace of recorded runs, role actions, ACC interventions, outbox state, model calls and audit events. **Research Evidence** separates the two Fall assessments from the later individual capstone. It links allowlisted source artifacts and their hashes, including the negative NLP development result, the 25-case local Production replay with zero model calls, and the unrun ACC protocol. P1 protects both with authenticated roles and case grants; P2 presents them inside the permission-aware Settings Center. External identity-provider configuration, live supplier contact, a final award record and capstone experiments remain separate work. The dated record for the original delivery is `docs/governance/implementation/SAQR_AUTHORITY_EVIDENCE_2026-10-07.json`.
 
 ## Approved capability surfacing and review correction — 7 October 2026
 
@@ -85,8 +91,8 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 | Check | Command | Result |
 |---|---|---|
 | Python syntax/package | `cd backend && uv sync --all-extras && uv run python -m compileall -q src` | Passed after fixing package README and one syntax defect. |
-| Backend behavior | `uv run --project backend pytest -q` | Passed: 64 tests, including prior workflow/authority/recovery coverage and focused identity, role, case-isolation, CSRF, OIDC-transaction, logout and access-audit checks. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
-| Web behavior/syntax/build | `cd web && npm run check && npm test && npm run build` | Passed: syntax, 24 focused Node tests and static build. The added checks cover truthful Regional Command state, five-role summaries without inferred execution, portfolio source context, controlled empty/failure states, the ten labelled fixture cases and stable timestamp-only polling. Existing intake, authority, commercial, journey and evidence tests continue to pass. |
+| Backend behavior | `uv run --project backend pytest -q` | Passed: 68 tests, including prior workflow/authority/recovery coverage plus identity, case isolation, CSRF, OIDC, per-person preferences, membership separation, versioned configuration and P4 adapter-gate checks. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
+| Web behavior/syntax/build | `cd web && npm run check && npm test && npm run build` | Passed: syntax, 25 focused Node tests and static build. Settings coverage distinguishes personal, Administration and Academic responsibilities; existing intake, authority, commercial, journey, portfolio and evidence tests continue to pass. |
 | NLP development run | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py` | Completed; output in `evaluations/nlp/results/`. |
 | Production local replay | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py` | Completed; output in `evaluations/system/results/`. |
 | Browser journey | Isolated local API/database plus Codex in-app browser inspection | Unit A passed at 1280×800, 1440×900 and 1920×1080: exact Command geometry, all five roles, map keyboard selection, saved search/filter state, supplier and quotation drill-down, Back/Forward, six appearance pairs, reduced motion, polling recovery and honest recorded/fixture empty states. Phone and tablet verification is deferred by instruction. |

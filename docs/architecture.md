@@ -67,6 +67,14 @@ Saqr uses OIDC authorization code with PKCE, state and nonce for shared identity
 
 Workspace roles grant responsibilities; a separate case grant limits records. The repository is scoped before portfolio counts, suppliers, quotations, evidence, activity and case documents are assembled. The unrestricted repository remains an internal worker/workflow boundary, while API calls pass both the role check and case grant. Workspace administration alone grants neither case visibility nor commercial authority.
 
+## Settings and operating configuration boundary
+
+Migration `005_settings.sql` separates personal display preferences from shared operating configuration. Personal preferences belong to one authenticated principal. The browser imports legacy local preferences once, then uses the server record; signed-out local state remains only a fallback. Resetting preferences never deletes a sourcing case, evidence, authority or research record.
+
+Operating configuration is a versioned server record. Workspace Administrator may create a draft, Operator may run deterministic validation, and Release Owner may activate a validated version. These roles remain separate from case grants and buyer commercial authority. Browser-visible configuration accepts only typed, secret-free fields. Live search and mailbox activation fail validation until the P4 provider, permission, recipient and contact-budget gates are satisfied.
+
+The desktop Settings Center combines **My workspace**, **Administration** and **Academic** under one route. Legacy System Record and Research Evidence links redirect to the corresponding workspace. Administration reports identity readiness, people and roles, case grants within the caller's own case scope, integration status without credentials, recovery state, release gates and access decisions. Academic keeps the locked research wording read only until P3 adds controlled dataset, reviewer and run records.
+
 ## Buyer workspace projection — 6 October 2026
 
 The default browser route is a sourcing desk derived from the existing durable records. `GET /api/cases` now returns current requirement facts, the nullable run summary, the latest decision summary with exact staleness, the latest audit event and inbound replies needing review. This is a read-only projection: it introduces no priority table, score, workflow state or migration.

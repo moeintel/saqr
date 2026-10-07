@@ -18,9 +18,17 @@
 
 1. In **New sourcing request**, review the proposed brief, then set the six routine-action permissions, sandbox recipient rule, per-supplier limits and completion thresholds. **Confirm brief and authority** saves version 1; it does not send a message. Use **Continue sourcing** when ready for bounded local work.
 2. In Case desk, open **Case Authority** to inspect the effective rule. **Amend authority for future work** requires a reason and current version. If another edit won the race, reload the case before trying again. An amendment returns the case to active work, makes old comparisons and drafts stale, and causes queued sends with an old context to be cancelled at dispatch. Restoring earlier rule values does not revive those records; prepare current work under the new authority version.
-3. Use **System Record** for recorded case, run, agent-action, ACC, outbox, model-call and audit status. It is read-only and local. “Not measured” is not zero; no action listed means none is saved. Recovery and reconciliation still follow the controlled server-side workflow.
-4. Use **Research Evidence** for source-linked development results and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
-5. **Settings** stores only display, motion and assistant choices in this browser. It does not change a case mandate, operator authority, a provider or an experiment protocol.
+3. Open **Settings Center → Administration** for the scoped System Record, roles, visible case grants, operating configuration, integration status, recovery state and access decisions. No secret value is shown or accepted there. “Not measured” is not zero; no action listed means none is saved.
+4. Open **Settings Center → Academic** for source-linked development results and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
+5. Use **Settings Center → My workspace** for personal display, reading, motion, assistant and start choices. They belong to the authenticated person and do not change a case mandate, operator authority, provider or experiment protocol.
+
+## Settings Center operation
+
+1. **Personal:** choose the visual profile, canvas, reading scale, motion, Mira/Rami appearance and start destination. Reset affects those preferences only.
+2. **People and access:** Workspace Administrator assigns roles. A separate case grant is required for each case and may be assigned only when the administrator can already see that case.
+3. **Operating configuration:** Workspace Administrator creates a reasoned draft, Operator validates it, and Release Owner activates it. Failed validation leaves the version in draft with exact errors.
+4. **External adapters:** keep search and mailbox disabled. P4 requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
+5. **Recovery and audit:** Operator runs recovery only within granted cases. Review the access log after role, grant, configuration or recovery changes.
 
 Migration 003 adds `authority_versions` and backfills version 1 from each existing case's effective mandate and completion rule. Its history explicitly marks those rows as migrated, because prior buyer confirmation was not recorded. Before starting upgraded API and worker processes, make the coordinated database/documents/mailbox backup described below. This migration has no down migration; use that backup for a coordinated data rollback.
 
@@ -67,7 +75,7 @@ The Case desk record links open saved agent stages, ACC interventions, case acti
 
 Direct API quotation entry requires a retained `source_evidence_id` from the same case and supplier. It does not mark any inbound reply reviewed. The visible supplier reply form captures the original passage and an optional source-linked quote together; the later review form can capture a quote from an already saved raw reply in one recorded action. A separate quote button was not added. Review a raw message with its own note only after handling its claims and terms.
 
-Settings provides three browser-local styles — **Precision**, **Editorial** and **Command** — with **Light** or **Dark** chrome. The regional map remains dark in every combination so its operational encoding stays consistent. **Reduce motion** follows both the saved browser preference and the operating-system preference; it removes the scan and decorative transitions without pausing or altering a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
+Settings provides three per-person styles — **Precision**, **Editorial** and **Command** — with **Light** or **Dark** chrome. The regional map remains dark in every combination so its operational encoding stays consistent. **Reduce motion** follows both the saved preference and the operating-system preference; it removes the scan and decorative transitions without pausing or altering a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
 
 Use the source arrow beside a gate, quotation or evidence item to open the shared inspector. On a large screen it appears at the right; on a narrow screen it is a dialog. Closing it returns keyboard focus to the source control. An ineligible or stale offer must read **Not comparable** in the main amount cell; inspect any subordinate quoted amount only as historical or conditional context.
 

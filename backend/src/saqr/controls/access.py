@@ -31,17 +31,22 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
     }),
     "operator": frozenset({
         "cases:list", "case:view", "case:operate", "system:read",
-        "recovery:run",
+        "recovery:run", "administration:read", "config:validate",
     }),
     "data_owner": frozenset({
         "cases:list", "case:view", "research:read", "data:approve",
+        "administration:read",
     }),
     "release_owner": frozenset({
         "cases:list", "case:view", "system:read", "release:activate",
+        "administration:read",
     }),
     "researcher": frozenset({"cases:list", "case:view", "research:read"}),
     "reviewer": frozenset({"cases:list", "case:view", "research:read"}),
-    "workspace_admin": frozenset({"admin:read", "admin:manage"}),
+    "workspace_admin": frozenset({
+        "admin:read", "admin:manage", "administration:read",
+        "membership:manage", "config:draft",
+    }),
 }
 
 CASE_LEVEL_PERMISSIONS: dict[str, frozenset[str]] = {
@@ -175,6 +180,14 @@ class AccessService:
             (principal_id, role, assigned_by, utc_now()),
         )
 
+    def remove_role(self, principal_id: str, role: str) -> None:
+        if role not in ROLES:
+            raise ValueError("Unknown Saqr role")
+        self.database.execute(
+            "DELETE FROM workspace_roles WHERE principal_id=? AND role=?",
+            (principal_id, role),
+        )
+
     def grant_case(
         self,
         principal_id: str,
@@ -194,6 +207,12 @@ class AccessService:
                 granted_by=excluded.granted_by,
                 granted_at=excluded.granted_at""",
             (principal_id, case_id, access_level, granted_by, utc_now()),
+        )
+
+    def revoke_case(self, principal_id: str, case_id: str) -> None:
+        self.database.execute(
+            "DELETE FROM case_access WHERE principal_id=? AND case_id=?",
+            (principal_id, case_id),
         )
 
     def allowed_case_ids(

@@ -27,7 +27,8 @@ import {
 } from "../src/components/workflow-view.js";
 import { buildCasePayload } from "../src/requests/form.js";
 import { renderAuthority } from "../src/cases/authority.js";
-import { renderResearchEvidence, renderSettings, renderSystemRecord } from "../src/secondary-views.js";
+import { renderResearchEvidence, renderSystemRecord } from "../src/secondary-views.js";
+import { renderSettingsCenter } from "../src/settings-center.js";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "../src/portfolio.js";
 
 function caseRecord(overrides = {}) {
@@ -127,9 +128,44 @@ test("technical and academic pages distinguish recorded data from unrun studies"
   assert.match(research, /Lexical beat concept proxy/);
   assert.match(research, /Four-arm study has not run/);
   assert.match(research, /Load labelled development replay/);
-  const settings = renderSettings({ style: "precision", appearance: "light", reducedMotion: true, person: "mira", health: { external_actions: "disabled" } });
-  assert.match(settings, /data-motion-choice="reduced" aria-pressed="true"/);
-  assert.match(settings, /Case authority is set in each sourcing case/);
+});
+
+test("settings center separates personal admin and academic authority", () => {
+  const personal = {
+    values: {
+      visual_style: "precision", appearance: "light", reduced_motion: false,
+      assistant: "mira", text_scale: "large", start_destination: "command",
+      last_workspace: "desk",
+    },
+    legacy_imported: true,
+    updated_at: "2026-10-08T00:00:00Z",
+  };
+  const personalHtml = renderSettingsCenter({ active: "personal", personal, roles: ["buyer"] });
+  assert.match(personalHtml, /Make the workspace yours|Appearance/);
+  assert.match(personalHtml, /data-setting-key="text_scale" data-setting-value="large" aria-pressed="true"/);
+  assert.match(personalHtml, /Cases, evidence, authority and research records are never removed/);
+
+  const administration = {
+    permissions: ["administration:read", "membership:manage", "config:draft", "config:validate", "release:activate", "recovery:run"],
+    identity: { session_minutes: 480 },
+    people: [{ id: "principal-1", display_name: "Owner", email: "owner@example.test", subject: "owner", status: "active", roles: ["workspace_admin"], case_access: [] }],
+    cases: [],
+    configurations: [{ id: "config-1", version: 1, status: "active", reason: "Initial", created_at: "2026-10-08", config: { operating_scope: { category: "one category", jurisdiction: "UAE", primary_language: "en" }, session_minutes: 480, retention: { case_days: 365, access_audit_days: 365, research_days: 730 }, integrations: { search: { provider: "replay", enabled: false }, mailbox: { provider: "sandbox", enabled: false } }, release: { external_actions: "disabled", note: "Gate" } }, validation: { valid: true, errors: [], warnings: [] } }],
+    integrations: { model: { configured: true, credential_configured: true, active: true }, search: { provider: "replay", credential_configured: false, active: false }, mailbox: { provider: "sandbox", credential_configured: false, active: false } },
+    operations: { active_sessions: 1, mailbox: "sandbox", external_actions: "disabled", recovery_permission: "operator_only" },
+    release_gates: [{ phase: "P4", status: "blocked_external_input", label: "Provider permission" }],
+    access_audit: [],
+    system_record: { scope: "local", cases: [] },
+  };
+  const adminHtml = renderSettingsCenter({ active: "administration", personal, administration, roles: ["workspace_admin", "operator", "release_owner"] });
+  assert.match(adminHtml, /People &amp; access/);
+  assert.match(adminHtml, /Draft →|Create configuration draft/);
+  assert.match(adminHtml, /Secret values never enter or return from this screen/);
+  assert.doesNotMatch(adminHtml, /must-not-be-stored/);
+
+  const academicHtml = renderSettingsCenter({ active: "academic", personal, academic: { sharing: "Local owner view", artifacts: {}, tracks: [{ title: "Applied NLP · Fall", contribution: "Evidence grounding", status: "measured_development_fixture", finding: "Negative result retained", limit: "Fixture only" }] }, roles: ["researcher"] });
+  assert.match(academicHtml, /Negative result retained/);
+  assert.match(academicHtml, /Capstone training remains disabled/);
 });
 
 test("buyer queue gives unresolved questions priority", () => {

@@ -12,7 +12,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderResearchEvidence, renderSettings, renderSystemRecord } from "./secondary-views.js?v=20261007-2";
+import { renderSettingsCenter } from "./settings-center.js?v=20261008-1";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261007-3";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
@@ -35,6 +35,8 @@ const savePreference = (key, value) => {
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
+  preferences: null, settingsTab: "personal", administration: null,
+  administrationError: null, academicSettings: null, academicError: null,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   portfolioSummary: null, portfolioData: null, portfolioSearch: null,
   portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
@@ -95,15 +97,60 @@ function applyMotionPreference() {
     : systemMotionPreference?.matches ? "System is reducing motion" : "Reduce motion";
 }
 function settingsMarkup() {
-  return renderSettings({
-    style: document.documentElement.dataset.visualStyle,
-    appearance: document.documentElement.dataset.appearance,
-    reducedMotion: state.reducedMotion,
+  return renderSettingsCenter({
+    active: state.settingsTab,
+    personal: state.preferences,
+    administration: state.administration,
+    administrationError: state.administrationError,
+    academic: state.academicSettings,
+    academicError: state.academicError,
+    roles: state.session?.principal?.roles || [],
     systemReducedMotion: systemMotionPreference?.matches || false,
-    person: state.person,
-    health: state.health,
-    preferenceWarning,
+    warning: preferenceWarning,
   });
+}
+
+function applyPersonalSettings() {
+  const values = state.preferences?.values;
+  if (!values) return;
+  state.person = values.assistant;
+  state.reducedMotion = Boolean(values.reduced_motion);
+  document.documentElement.dataset.textScale = values.text_scale;
+  applyVisualProfile({ style: values.visual_style, appearance: values.appearance });
+  savePreference("saqr.assistantAppearance", state.person);
+  savePreference("saqr.reducedMotion", String(state.reducedMotion));
+  savePreference("saqr.textScale", values.text_scale);
+  savePreference("saqr.startDestination", values.start_destination);
+  applyMotionPreference();
+}
+
+function legacyPreferences() {
+  let profile = {};
+  try { profile = JSON.parse(readPreference(VISUAL_PROFILE_KEY) || "{}"); } catch { profile = {}; }
+  return {
+    visual_style: VISUAL_STYLES.has(profile.style) ? profile.style : "precision",
+    appearance: APPEARANCES.has(profile.appearance) ? profile.appearance : "light",
+    reduced_motion: readPreference("saqr.reducedMotion") === "true",
+    assistant: readPreference("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
+    text_scale: ["standard", "large", "larger"].includes(readPreference("saqr.textScale")) ? readPreference("saqr.textScale") : "standard",
+    start_destination: readPreference("saqr.startDestination") === "last_workspace" ? "last_workspace" : "command",
+    legacy_import: true,
+  };
+}
+
+async function hydratePreferences() {
+  state.preferences = await api.preferences();
+  if (!state.preferences.legacy_imported) {
+    state.preferences = await api.updatePreferences(legacyPreferences());
+  }
+  applyPersonalSettings();
+}
+
+async function savePersonalSetting(key, rawValue) {
+  const value = key === "reduced_motion" ? rawValue === "true" : rawValue;
+  state.preferences = await api.updatePreferences({ [key]: value });
+  applyPersonalSettings();
+  $("secondary-workspace").innerHTML = settingsMarkup();
 }
 function renderNavigation() {
   $("case-count").textContent = state.cases.length;
@@ -111,9 +158,7 @@ function renderNavigation() {
   for (const page of PORTFOLIO_PAGES) {
     $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
   }
-  for (const [page, id] of [["system", "system-record-nav"], ["research", "research-evidence-nav"], ["settings", "settings-nav"]]) {
-    $(id).setAttribute("aria-current", state.page === page ? "page" : "false");
-  }
+  $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
   $("new-request").hidden = state.page === "desk";
   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
   $("case-list").innerHTML = state.cases.map((item) => {
@@ -212,8 +257,13 @@ function showPage(page) {
   state.page = page;
   $("desk-workspace").hidden = page !== "desk";
   $("case-workspace").hidden = page !== "case";
-  $("secondary-workspace").hidden = !["system", "research", "settings", ...PORTFOLIO_PAGES].includes(page);
+  $("secondary-workspace").hidden = !["settings", ...PORTFOLIO_PAGES].includes(page);
   renderNavigation();
+  const destination = page === "case" ? "desk" : page;
+  if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+    state.preferences.values.last_workspace = destination;
+    api.updatePreferences({ last_workspace: destination }).then((saved) => { state.preferences = saved; }).catch(() => {});
+  }
 }
 function updateUrl(mode = "replace") {
   const params = new URLSearchParams();
@@ -222,7 +272,10 @@ function updateUrl(mode = "replace") {
     if (state.tab === "suppliers" && state.supplier) params.set("supplier", state.supplier);
   } else {
     params.set("view", state.page);
-    if (state.page === "system" && state.systemCaseId) params.set("case_id", state.systemCaseId);
+    if (state.page === "settings") {
+      params.set("workspace", state.settingsTab);
+      if (state.systemCaseId) params.set("case_id", state.systemCaseId);
+    }
     if (PORTFOLIO_PAGES.has(state.page)) {
       if (state.portfolioQuery) params.set("q", state.portfolioQuery);
       if (state.portfolioDataClass !== "recorded") params.set("data_class", state.portfolioDataClass);
@@ -361,23 +414,36 @@ async function openPortfolio(page, navigate = true, options = {}) {
   window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
 }
-async function openSecondary(page, navigate = true, caseId = null) {
+async function openSettings(tab = "personal", navigate = true, caseId = null) {
   if (navigate && !canNavigate()) return;
   const epoch = ++state.openEpoch;
   state.current = null; state.supplier = null;
-  state.systemCaseId = page === "system" ? caseId : null;
-  showPage(page); updateUrl(navigate ? "push" : "replace");
-  $("secondary-workspace").innerHTML = '<div class="desk-loading" role="status">Loading saved evidence…</div>';
+  state.settingsTab = ["personal", "administration", "academic"].includes(tab) ? tab : "personal";
+  state.systemCaseId = state.settingsTab === "administration" ? caseId : null;
+  showPage("settings"); updateUrl(navigate ? "push" : "replace");
+  $("secondary-workspace").innerHTML = settingsMarkup();
   try {
-    let markup;
-    if (page === "system") markup = renderSystemRecord(await api.systemRecord(caseId), state.health);
-    else if (page === "research") markup = renderResearchEvidence(await api.researchEvidence(), state.cases);
-    else markup = settingsMarkup();
-    if (epoch !== state.openEpoch || state.page !== page) return;
-    $("secondary-workspace").innerHTML = markup;
+    if (state.settingsTab === "administration") {
+      state.administrationError = null;
+      try {
+        state.administration = await api.administration();
+        if ((state.session?.principal?.roles || []).some((role) => ["buyer", "operator", "release_owner"].includes(role))) {
+          try { state.administration.system_record = await api.systemRecord(caseId); }
+          catch { state.administration.system_record = null; }
+        }
+      } catch (error) {
+        state.administration = null; state.administrationError = error.message;
+      }
+    } else if (state.settingsTab === "academic") {
+      state.academicError = null;
+      try { state.academicSettings = await api.researchEvidence(); }
+      catch (error) { state.academicSettings = null; state.academicError = error.message; }
+    }
+    if (epoch !== state.openEpoch || state.page !== "settings") return;
+    $("secondary-workspace").innerHTML = settingsMarkup();
   } catch (error) {
-    if (epoch !== state.openEpoch || state.page !== page) return;
-    $("secondary-workspace").innerHTML = `<div class="record-panel"><h1>Record unavailable</h1><p>${escape(error.message)}</p><button type="button" data-action="refresh-system">Retry →</button></div>`;
+    if (epoch !== state.openEpoch || state.page !== "settings") return;
+    $("secondary-workspace").innerHTML = `<div class="record-panel"><h1>Settings unavailable</h1><p>${escape(error.message)}</p><button type="button" data-action="refresh-settings">Retry →</button></div>`;
   }
   window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
@@ -511,7 +577,7 @@ async function contentClick(event) {
   }
   if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
   if (action === "open-authority") { $("case-authority").scrollIntoView({ block: "start" }); return; }
-  if (action === "open-system-record") { await openSecondary("system", true, state.current.id); return; }
+  if (action === "open-system-record") { await openSettings("administration", true, state.current.id); return; }
   if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
@@ -607,33 +673,79 @@ function bindEvents() {
   for (const page of PORTFOLIO_PAGES) {
     $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
   }
-  $("system-record-nav").addEventListener("click", () => openSecondary("system"));
-  $("research-evidence-nav").addEventListener("click", () => openSecondary("research"));
-  $("settings-nav").addEventListener("click", () => openSecondary("settings"));
+  $("settings-nav").addEventListener("click", () => openSettings("personal"));
   $("back-to-desk").addEventListener("click", () => openDesk());
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
-  $("secondary-workspace").addEventListener("click", (event) => {
+  $("secondary-workspace").addEventListener("click", async (event) => {
     const button = event.target.closest("button");
     if (!button) return;
+    if (button.dataset.settingsTab) { await openSettings(button.dataset.settingsTab); return; }
     if (button.dataset.action === "portfolio-retry") { refreshPortfolio({ preserve: false }).catch(() => {}); return; }
     if (button.dataset.action === "portfolio-more") { refreshPortfolio({ append: true }).catch(() => {}); return; }
     if (button.dataset.case) { openCase(button.dataset.case, button.dataset.view || "desk", true, button.dataset.supplier || null).catch(showError); return; }
-    if (button.dataset.systemCase) { openSecondary("system", true, button.dataset.systemCase); return; }
-    if (button.dataset.page) { openSecondary(button.dataset.page); return; }
-    if (button.dataset.action === "refresh-system") { openSecondary(state.page, false, state.systemCaseId); return; }
+    if (button.dataset.systemCase) { await openSettings("administration", true, button.dataset.systemCase); return; }
+    if (button.dataset.page) {
+      const workspace = button.dataset.page === "research" ? "academic" : button.dataset.page === "system" ? "administration" : "personal";
+      await openSettings(workspace, true, button.dataset.systemCase || null); return;
+    }
+    if (button.dataset.action === "refresh-settings") { await openSettings(state.settingsTab, false, state.systemCaseId); return; }
     if (button.dataset.action === "load-demo") { loadDemo(button); return; }
-    if (button.dataset.visualStyle || button.dataset.appearance) {
-      applyVisualProfile({ style: button.dataset.visualStyle || document.documentElement.dataset.visualStyle, appearance: button.dataset.appearance || document.documentElement.dataset.appearance });
-    } else if (button.dataset.motionChoice) {
-      state.reducedMotion = button.dataset.motionChoice === "reduced";
-      savePreference("saqr.reducedMotion", String(state.reducedMotion)); applyMotionPreference();
-    } else if (button.dataset.person) {
-      state.person = button.dataset.person; savePreference("saqr.assistantAppearance", state.person);
-    } else return;
-    $("secondary-workspace").innerHTML = settingsMarkup();
+    try {
+      if (button.dataset.settingKey) {
+        await savePersonalSetting(button.dataset.settingKey, button.dataset.settingValue); return;
+      }
+      if (button.dataset.action === "reset-preferences") {
+        state.preferences = await api.resetPreferences(); applyPersonalSettings();
+        $("secondary-workspace").innerHTML = settingsMarkup(); toast("Your workspace preferences were reset. Cases and evidence were retained."); return;
+      }
+      if (button.dataset.rolePrincipal) {
+        state.administration = await api.setMembershipRole(button.dataset.rolePrincipal, {
+          role: button.dataset.role, enabled: button.getAttribute("aria-pressed") !== "true",
+        });
+        $("secondary-workspace").innerHTML = settingsMarkup(); return;
+      }
+      if (button.dataset.configValidate) {
+        await api.validateConfiguration(button.dataset.configValidate);
+        await openSettings("administration", false, state.systemCaseId); return;
+      }
+      if (button.dataset.configActivate) {
+        await api.activateConfiguration(button.dataset.configActivate);
+        await openSettings("administration", false, state.systemCaseId); return;
+      }
+      if (button.dataset.action === "run-recovery") {
+        const result = await api.runRecovery();
+        toast(`Recovery checked ${result.resumable_cases?.length || 0} resumable cases.`);
+        await openSettings("administration", false, state.systemCaseId); return;
+      }
+    } catch (error) { showError(error, $("secondary-workspace")); }
   });
   $("secondary-workspace").addEventListener("submit", (event) => {
+    if (event.target.matches("[data-configuration-form]")) {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const active = state.administration?.configurations.find((item) => item.status === "active");
+      const base = active?.config || {};
+      api.createConfiguration({
+        reason: form.get("reason"),
+        config: {
+          ...base,
+          operating_scope: { category: form.get("category"), jurisdiction: form.get("jurisdiction"), primary_language: "en" },
+          session_minutes: Number(form.get("session_minutes")),
+          retention: { case_days: Number(form.get("case_days")), access_audit_days: Number(form.get("access_audit_days")), research_days: Number(form.get("research_days")) },
+        },
+      }).then(() => openSettings("administration", false, state.systemCaseId)).catch((error) => showError(error, event.target));
+      return;
+    }
+    if (event.target.matches("[data-membership-case-form]")) {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      if (!form.get("case_id")) return;
+      api.setCaseAccess(event.target.dataset.principal, {
+        case_id: form.get("case_id"), access_level: form.get("access_level") || null,
+      }).then((snapshot) => { state.administration = snapshot; $("secondary-workspace").innerHTML = settingsMarkup(); }).catch((error) => showError(error, event.target));
+      return;
+    }
     if (!event.target.matches(".portfolio-search")) return;
     event.preventDefault();
     clearTimeout(portfolioSearchTimer);
@@ -732,7 +844,10 @@ function bindEvents() {
       query: params.get("q") || "", dataClass: params.get("data_class"),
       region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
     });
-    else if (["system", "research", "settings"].includes(params.get("view"))) openSecondary(params.get("view"), false, params.get("case_id"));
+    else if (["system", "research", "settings"].includes(params.get("view"))) {
+      const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
+      openSettings(workspace, false, params.get("case_id"));
+    }
     else { applyDeskParams(params); openDesk(false); }
   });
   window.addEventListener("beforeunload", (event) => { if (state.dirty) { event.preventDefault(); event.returnValue = ""; } });
@@ -809,7 +924,8 @@ async function boot() {
     $("app").setAttribute("aria-busy", "false");
     return;
   }
-  bindEvents(); applyVisualProfile(); applyMotionPreference();
+  bindEvents();
+  await hydratePreferences();
   const principal = state.session.principal;
   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
   try { state.health = await api.health(); } catch { state.health = {}; }
@@ -821,8 +937,15 @@ async function boot() {
     query: params.get("q") || "", dataClass: params.get("data_class"),
     region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
   });
-  else if (["system", "research", "settings"].includes(params.get("view"))) await openSecondary(params.get("view"), false, params.get("case_id"));
-  else { applyDeskParams(params); openDesk(false); }
+  else if (["system", "research", "settings"].includes(params.get("view"))) {
+    const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
+    await openSettings(workspace, false, params.get("case_id"));
+  } else if (!params.has("view") && state.preferences.values.start_destination === "last_workspace" && state.preferences.values.last_workspace !== "desk") {
+    const destination = state.preferences.values.last_workspace;
+    if (PORTFOLIO_PAGES.has(destination)) await openPortfolio(destination, false);
+    else if (destination === "settings") await openSettings("personal", false);
+    else { applyDeskParams(params); openDesk(false); }
+  } else { applyDeskParams(params); openDesk(false); }
   state.hydrated = true; $("app").setAttribute("aria-busy", "false"); setInterval(poll, 3000);
 }
 boot().catch((error) => { showError(error); $("app").setAttribute("aria-busy", "false"); });

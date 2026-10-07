@@ -1,10 +1,10 @@
 {
-  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "project": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "date": "2026-10-07",
-  "status": "Approved; P0 and P1 implemented and verified",
+  "status": "Approved; P0, P1 and P2 implemented and verified",
   "approval": {
     "user_response": "approved",
-    "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0–P6, with external gates enforced.",
+    "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0\u2013P6, with external gates enforced.",
     "approved_review": "docs/reviews/2026-10-07-settings-production-completion/PLAN.html",
     "approved_review_sha256": "560435c7fdd7d23ec3f31b6b5f483551fad8a8a5a4ba10a7550c8df6f070fc0b",
     "approved_audit": "docs/reviews/2026-10-07-settings-production-completion/AUDIT.json"
@@ -23,7 +23,7 @@
     },
     "P2": {
       "name": "Settings Center and versioned configuration",
-      "status": "pending",
+      "status": "complete",
       "external_gate": false
     },
     "P3": {
@@ -120,5 +120,19 @@
     ],
     "browser": "Isolated development and production browser acceptance passed: development identity was visibly labelled; Settings, System Record and Research Evidence rendered without horizontal overflow or console errors; incomplete production OIDC failed closed at the access gate without exposing sourcing data.",
     "source_and_brand": "Locked Master Proposal SHA-256 matched 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a; all 20 Version 12 brand-lock asset hashes matched."
+  },
+  "P2_verification": {
+    "backend": "68 tests passed; one existing FastAPI/Starlette test-client deprecation warning",
+    "web": "25 tests passed; syntax checks and static build passed",
+    "settings": [
+      "personal preferences are scoped to the authenticated principal and legacy browser values import once",
+      "personal reset preserves sourcing cases and controlled records",
+      "Workspace Administrator can manage membership but inherits no case visibility, recovery or commercial authority",
+      "operating configuration requires draft, deterministic validation and separate Release Owner activation",
+      "unknown and secret-like fields are rejected and never stored in browser-visible configuration",
+      "live search and mailbox activation fail validation until P4 external gates are satisfied"
+    ],
+    "browser": "Isolated desktop acceptance passed for saved light/dark and text-scale preferences, all three Settings workspaces, configuration draft-validation-activation, legacy System/Research redirects, zero horizontal overflow and zero console warnings/errors.",
+    "source_and_brand": "Locked Master Proposal and all Version 12 brand assets are rechecked in the final P2 gate."
   }
 }

@@ -51,6 +51,18 @@ export const api = {
   authStatus: () => request("/api/auth/status"),
   logout: () => request("/api/auth/logout", { method: "POST" }),
   health: () => request("/api/runtime-status"),
+  preferences: () => request("/api/settings/preferences"),
+  updatePreferences: (body) => send("/api/settings/preferences", body, "PUT"),
+  resetPreferences: () => request("/api/settings/preferences", { method: "DELETE" }),
+  administration: () => request("/api/settings/administration"),
+  setMembershipRole: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/role`, body, "PUT"),
+  setCaseAccess: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/case`, body, "PUT"),
+  createConfiguration: (body) => send("/api/settings/configurations", body),
+  validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
+  activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
+  runRecovery: () => send("/api/recovery/run", {}),
   authorityTemplate: () => request("/api/authority-template"),
   systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
   researchEvidence: () => request("/api/research-evidence"),

@@ -15,6 +15,7 @@ from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
 from saqr.contracts.schemas import (
     AuthorityRevision,
+    CaseAccessInput,
     CaseCreate,
     CompletionInput,
     DraftInput,
@@ -26,6 +27,9 @@ from saqr.contracts.schemas import (
     MessageInput,
     MessageReviewInput,
     MandateInput,
+    MembershipRoleInput,
+    OperatingConfigDraftInput,
+    PersonalPreferencesInput,
     PortfolioResponse,
     PortfolioSearchResponse,
     QuotationInput,
@@ -35,6 +39,7 @@ from saqr.contracts.schemas import (
 )
 from saqr.controls.access import AccessService, Principal
 from saqr.controls.identity import AuthSettings, IdentityService
+from saqr.controls.settings import SettingsService
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.database import Database, utc_now
@@ -86,6 +91,8 @@ def create_app(
     resolved_auth_settings = auth_settings or AuthSettings.from_env()
     access = AccessService(database)
     identity = IdentityService(database, access, resolved_auth_settings)
+    declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+    settings = SettingsService(database, declared_scope)
     documents = Path(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
@@ -114,6 +121,7 @@ def create_app(
     app.state.access = access
     app.state.identity = identity
     app.state.auth_settings = resolved_auth_settings
+    app.state.settings = settings
 
     def repo(request: Request) -> CaseRepository:
         principal: Principal = request.state.principal
@@ -142,6 +150,26 @@ def create_app(
             return "recovery:run", None
         if path == "/api/demo":
             return "fixtures:create", None
+        if path == "/api/settings/preferences":
+            return "authenticated", None
+        if path == "/api/settings/administration":
+            return "administration:read", None
+        if path.startswith("/api/settings/memberships/"):
+            return "membership:manage", None
+        if path == "/api/settings/configurations":
+            return (
+                "config:draft" if method == "POST" else "administration:read",
+                None,
+            )
+        config_match = re.match(
+            r"^/api/settings/configurations/([^/]+)/(validate|activate)$", path
+        )
+        if config_match:
+            action = config_match.group(2)
+            return (
+                "config:validate" if action == "validate" else "release:activate",
+                config_match.group(1),
+            )
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
@@ -329,7 +357,6 @@ def create_app(
 
     @app.get("/api/runtime-status")
     def runtime_status() -> dict[str, Any]:
-        declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
         return {
             "status": "ok",
             "product": "Saqr",
@@ -344,6 +371,173 @@ def create_app(
                 "language": declared_scope["primary_language"],
             },
         }
+
+    @app.get("/api/settings/preferences")
+    def personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.preferences(request.state.principal.id)
+
+    @app.put("/api/settings/preferences")
+    def update_personal_preferences(
+        request: Request, payload: PersonalPreferencesInput
+    ) -> dict[str, Any]:
+        return settings.update_preferences(request.state.principal.id, payload)
+
+    @app.delete("/api/settings/preferences")
+    def reset_personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.reset_preferences(request.state.principal.id)
+
+    def administration_snapshot(principal: Principal) -> dict[str, Any]:
+        configurations = settings.configurations(principal.id)
+        visible_case_ids = access.allowed_case_ids(principal, "case:view")
+        people = []
+        for row in database.fetch_all(
+            """SELECT id,issuer,subject,display_name,email,status,created_at,updated_at
+               FROM principals ORDER BY display_name,id"""
+        ):
+            row["roles"] = [
+                item["role"]
+                for item in database.fetch_all(
+                    "SELECT role FROM workspace_roles WHERE principal_id=? ORDER BY role",
+                    (row["id"],),
+                )
+            ]
+            row["case_access"] = [
+                grant for grant in database.fetch_all(
+                """SELECT ca.case_id,c.title AS case_title,ca.access_level,ca.granted_at
+                   FROM case_access ca JOIN cases c ON c.id=ca.case_id
+                   WHERE ca.principal_id=? ORDER BY c.title,c.id""",
+                (row["id"],),
+                ) if grant["case_id"] in visible_case_ids
+            ]
+            people.append(row)
+        active_sessions = database.fetch_one(
+            """SELECT COUNT(*) AS count FROM auth_sessions
+               WHERE revoked_at IS NULL AND expires_at>?""",
+            (utc_now(),),
+        )["count"]
+        return {
+            "permissions": sorted(access.permissions(principal)),
+            "identity": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+                "issuer_configured": bool(resolved_auth_settings.issuer),
+                "client_configured": bool(resolved_auth_settings.client_id),
+                "client_secret_configured": bool(resolved_auth_settings.client_secret),
+                "redirect_configured": bool(resolved_auth_settings.redirect_uri),
+                "session_minutes": resolved_auth_settings.session_minutes,
+                "secure_cookie": resolved_auth_settings.cookie_secure,
+            },
+            "people": people,
+            "cases": [
+                {"id": item["id"], "title": item["title"]}
+                for item in repository.scoped(visible_case_ids).list_cases()
+            ],
+            "configurations": configurations,
+            "integrations": {
+                "model": {
+                    "configured": not isinstance(flow.model, UnavailableModelService),
+                    "credential_configured": bool(os.getenv("SAQR_MODEL_API_KEY")),
+                    "active": not isinstance(flow.model, UnavailableModelService),
+                },
+                "search": {
+                    "provider": "replay" if search_adapter is not None else "unconfigured",
+                    "credential_configured": False,
+                    "active": False,
+                },
+                "mailbox": {
+                    "provider": "sandbox",
+                    "credential_configured": False,
+                    "active": False,
+                },
+            },
+            "operations": {
+                "active_sessions": int(active_sessions),
+                "mailbox": "sandbox",
+                "external_actions": "disabled",
+                "recovery_permission": "operator_only",
+            },
+            "release_gates": [
+                {"phase": "P4", "status": "blocked_external_input", "label": "Provider, permission, mailbox and recipients"},
+                {"phase": "P5", "status": "blocked_external_input", "label": "Host, domain, IdP, owners and retention"},
+                {"phase": "P6", "status": "blocked_external_input", "label": "Genuine cases and pilot release"},
+            ],
+            "access_audit": database.fetch_all(
+                """SELECT principal_id,method,path,action,resource_id,decision,reason,created_at
+                   FROM access_audit ORDER BY created_at DESC,id DESC LIMIT 50"""
+            ),
+        }
+
+    @app.get("/api/settings/administration")
+    def administration_settings(request: Request) -> dict[str, Any]:
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/role")
+    def set_membership_role(
+        request: Request, principal_id: str, payload: MembershipRoleInput
+    ) -> dict[str, Any]:
+        target = database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,))
+        if not target:
+            raise KeyError("Principal was not found")
+        if not payload.enabled and payload.role == "workspace_admin":
+            count = database.fetch_one(
+                "SELECT COUNT(*) AS count FROM workspace_roles WHERE role='workspace_admin'"
+            )["count"]
+            if int(count) <= 1:
+                raise ValueError("Keep at least one Workspace Administrator")
+        if payload.enabled:
+            access.assign_role(
+                principal_id, payload.role, assigned_by=request.state.principal.id
+            )
+        else:
+            access.remove_role(principal_id, payload.role)
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/case")
+    def set_case_membership(
+        request: Request, principal_id: str, payload: CaseAccessInput
+    ) -> dict[str, Any]:
+        if not database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,)):
+            raise KeyError("Principal was not found")
+        if payload.case_id not in access.allowed_case_ids(
+            request.state.principal, "case:view"
+        ):
+            raise PermissionError("Case access can be managed only for a visible case")
+        if not repository.get_case(payload.case_id):
+            raise KeyError("Case was not found")
+        if payload.access_level is None:
+            access.revoke_case(principal_id, payload.case_id)
+        else:
+            access.grant_case(
+                principal_id,
+                payload.case_id,
+                payload.access_level,
+                granted_by=request.state.principal.id,
+            )
+        return administration_snapshot(request.state.principal)
+
+    @app.get("/api/settings/configurations")
+    def operating_configurations(request: Request) -> dict[str, Any]:
+        return {"items": settings.configurations(request.state.principal.id)}
+
+    @app.post("/api/settings/configurations", status_code=201)
+    def create_operating_configuration(
+        request: Request, payload: OperatingConfigDraftInput
+    ) -> dict[str, Any]:
+        return settings.create_draft(
+            request.state.principal.id, payload.config, payload.reason
+        )
+
+    @app.post("/api/settings/configurations/{config_id}/validate")
+    def validate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        return settings.validate(config_id, request.state.principal.id)
+
+    @app.post("/api/settings/configurations/{config_id}/activate")
+    def activate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        return settings.activate(config_id, request.state.principal.id)
 
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
