@@ -1,9 +1,9 @@
 {
-  "version": "11.0",
+  "version": "11.1",
   "date": "2026-10-07",
   "method": "Replace the travelling regional-map flight with three transparent Al-Hurr frames generated from the locked character master, place the compact wingbeat beneath the regional heading, and use restrained in-place frame and opacity animation through the existing desk renderer and CSS.",
-  "authorization": "Direct user request on 7 October 2026: the travelling falcon looked cliché and naive; replace it with a corner presence beneath the Emirate heading that fades in and out with realistic wing movement.",
-  "previousVersion": "brand/history/BUILD_RECORD.v10.json",
+  "authorization": "Direct user request on 7 October 2026: make the Version 11 fade faster and the wing movement slower.",
+  "previousVersion": "brand/history/BUILD_RECORD.v11.json",
   "reference": {
     "file": "reference/command-dashboard-reference.png",
     "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
@@ -73,17 +73,14 @@
     ],
     "storageKey": "saqr.visualProfile",
     "reducedMotion": "The saqr.reducedMotion preference stops the wing and fade animations and leaves the midstroke frame as a quiet static presence; route and icon animation also stop.",
-    "falconPresence": "Automatic in-place upstroke, midstroke and downstroke cycle beneath the regional heading; the whole presence fades in and out without crossing the map."
+    "falconPresence": "Automatic in-place upstroke, midstroke and downstroke cycle beneath the regional heading; 1.45-second wing cycle, approximately 0.4-second fade in and 0.5-second fade out, with no movement across the map."
   },
   "verification": [
     "Web syntax check passed.",
-    "Web test suite passed: 17 of 17, including the three-frame presence and removal of Replay flight.",
-    "Web production build passed and copied all three frame assets with matching SHA-256 hashes.",
-    "All three active frame URLs returned HTTP 200 from the live Saqr API.",
-    "Live health returned status ok with the API and worker running.",
-    "Source verification found no active falcon-flight, replay-falcon or falcon-command-flight implementation.",
-    "Reduced-motion rules stop the fade and wing animations and retain only the midstroke frame.",
-    "Independent live screenshot capture was unavailable because the browser-control URL policy rejected the local tab."
+    "Web test suite passed: 17 of 17.",
+    "Web production build passed.",
+    "Version 11.1 CSS verification confirmed the 1.45-second wing cycle and compressed fade keyframes.",
+    "Version 11 brand, build and preview records are preserved under brand/history."
   ],
   "exclusions": [
     "No mobile or tablet redesign; responsive expansion remains deferred.",

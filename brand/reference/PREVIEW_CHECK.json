@@ -1,5 +1,5 @@
 {
-  "version": "11.0",
+  "version": "11.1",
   "checkedAt": "2026-10-07",
   "url": "http://127.0.0.1:4310/?view=desk",
   "desktopViewport": "1477x1483",
@@ -16,7 +16,8 @@
     "falconFrames": 3
   },
   "interactiveReview": [
-    "The travelling offset-path falcon and Replay flight control are absent from the Version 11 renderer.",
+    "The regional falcon wing cycle is set to 1.45 seconds.",
+    "The opacity keyframes produce an approximately 0.4-second fade in and 0.5-second fade out within the unchanged 8.5-second presence cycle.",
     "The regional heading includes upstroke, midstroke and downstroke transparent frames.",
     "Reduced-motion CSS stops the frame and fade animations and retains only the midstroke frame.",
     "Scenario and recorded states retain their existing labels and sourcing truth boundary."
