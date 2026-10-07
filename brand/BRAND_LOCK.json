@@ -1,15 +1,16 @@
 {
-  "version": "13.0",
+  "version": "13.1",
   "lockedAt": "2026-10-07",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large nine-frame slow-motion Al-Hurr appearance layered inside the regional operating field behind its text and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large nine-frame slow-motion Al-Hurr appearance integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
   "approval": {
-    "source": "On 7 October 2026 the user directly instructed: make the falcon 300% bigger, display it naturally behind the text and objects rather than as the background, and show it only when the page is entered or refreshed. The user immediately clarified that it must not loop continuously.",
+    "source": "On 7 October 2026 the user directly instructed: make the falcon 300% bigger, display it naturally behind the text and objects rather than as the background, and show it only when the page is entered or refreshed. The user immediately clarified that it must not loop continuously. After reviewing the implemented preview, the user directly instructed that its place should be in the top-left corner behind the text and more integrated.",
     "approvedChanges": [
       "Scale the regional Al-Hurr presence from 118 by 126 pixels to 354 by 378 pixels, exactly 300% in each dimension.",
       "Move the falcon from the heading corner into its own foreground presentation layer above the deep-navy field background and below map text, controls and operating objects.",
+      "Anchor the 354 by 378 pixel layer at the upper-left of the map panel beneath the Emirate coverage heading, with restrained tonal blending and a diagonal field fade.",
       "Fade the presence in when the Command page enters or refreshes, play the nine approved frames once over 8.5 seconds, then remove the presence until the page is entered or refreshed again.",
       "In reduced motion, show one quiet mid-wing frame once for 2.8 seconds, then remove it."
     ],
@@ -21,8 +22,8 @@
     ]
   },
   "previousVersion": {
-    "version": "12.0",
-    "gitCommit": "07dafd9e72128b6cfb5d53cddee36fcfc0dc99c9"
+    "version": "13.0",
+    "gitCommit": "4b1a7052f5bdab1975b7f08040be6a2f9c739089"
   },
   "character": {
     "name": "Al-Hurr",
@@ -147,12 +148,12 @@
           "mode": "RGBA"
         }
       ],
-      "use": "Large crossfaded slow-motion Al-Hurr appearance inside the regional operating field. It plays once on entry or refresh, then disappears and remains behind text, controls and map objects.",
+      "use": "Large crossfaded slow-motion Al-Hurr appearance integrated into the upper-left of the regional operating field beneath the heading. It plays once on entry or refresh, then disappears and remains behind text, controls and map objects.",
       "display": {
         "previousPixels": "118x126",
         "currentPixels": "354x378",
         "scale": "300% in each dimension",
-        "layer": "above the regional field background; below text, controls and operating objects",
+        "layer": "upper-left of the map panel, above the regional field background and below the Emirate coverage text, controls and operating objects; softened with tonal blending and a diagonal fade",
         "timing": "one 8.5-second nine-frame appearance on page entry or refresh; no continuous loop"
       }
     }
@@ -220,7 +221,7 @@
       "generic warehouse clip art"
     ],
     "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
-    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence layered behind the operating content."
+    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence integrated into the upper-left behind the operating content."
   },
   "wordmark": {
     "text": "Saqr",
@@ -251,7 +252,7 @@
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "reference/BUILD_RECORD.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 13 reuses only the nine approved transparent Al-Hurr frames at 300% of the prior displayed dimensions, moves the presence behind operating content and plays the full crossfaded cycle once on entry or refresh. Version 12 remains preserved in Git at commit 07dafd9."
+    "currentInterfaceReview": "Version 13.1 reuses only the nine approved transparent Al-Hurr frames at 300% of the prior displayed dimensions, anchors the presence in the upper-left beneath the map heading with a restrained field fade, and plays the full crossfaded cycle once on entry or refresh. Version 13.0 remains preserved in Git at merge commit 4b1a705."
   },
   "researchSources": [
     {

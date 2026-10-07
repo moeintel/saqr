@@ -1,0 +1,39 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "implemented_and_verified",
+  "approval": "After reviewing the implemented Version 13 preview, the user directly instructed that the Falcon's place should be in the top-left corner behind the text and more integrated.",
+  "baseline_commit": "4b1a7052f5bdab1975b7f08040be6a2f9c739089",
+  "coordination": "Implemented in the isolated codex/falcon-top-left worktree while the Settings conversation continued in the shared checkout.",
+  "bounded_change": [
+    "Keep the Falcon at the approved 354x378 displayed dimensions.",
+    "Move the layer from the map center to the upper-left corner beneath the Emirate coverage heading.",
+    "Integrate it with restrained saturation and contrast, screen blending and a diagonal fade into the deep-navy field.",
+    "Preserve the one-shot entry/refresh trigger and dormant poll/filter renders."
+  ],
+  "affected_representations": [
+    "web/src/styles.css",
+    "brand/BRAND_LOCK.json",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/governance/implementation/SAQR_FALCON_LAYER_V13_1_2026-10-07.json"
+  ],
+  "preserved": [
+    "All nine approved RGBA frame assets and their hashes",
+    "Exact 354x378 displayed dimensions",
+    "One-shot entry and refresh behavior with no continuous loop",
+    "Reduced-motion single-frame alternative",
+    "Sourcing records, five roles, buyer authority, proposal, assessments and PDFs"
+  ],
+  "excluded": [
+    "No new image generation or asset replacement",
+    "No phone or tablet redesign",
+    "No backend, database, API, polling or sourcing behavior change"
+  ],
+  "verification": {
+    "web": "Passed npm run check, 24/24 npm tests and npm run build on 2026-10-07.",
+    "browser": "Passed against the isolated port 4325 preview. The Falcon measured exactly 354x378 CSS pixels at panel offset -18,-62, beneath the heading layer at z-index 2. Computed screen blending and the diagonal mask were active. The sequence completed with presence and all nine frames at opacity 0, a later map filter rendered the layer dormant with no animation, and no browser warnings or errors were recorded.",
+    "source_and_assets": "Passed. All 20 file hashes in brand/BRAND_LOCK.json match, including the nine Al-Hurr frames. The canonical proposal remains SHA-256 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a.",
+    "diff": "Passed git diff --check and JSON validation. Only the approved CSS placement/integration and synchronized brand, runbook, implementation and governance records changed."
+  }
+}
