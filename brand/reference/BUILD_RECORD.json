@@ -1,9 +1,9 @@
 {
-  "version": "11.4",
+  "version": "11.5",
   "date": "2026-10-07",
-  "method": "Keep the compact regional-heading Al-Hurr presence, add upper and lower transitional poses to the three existing frames, play the five poses as an eight-step downstroke and recovery, and limit each appearance to one complete wingbeat.",
-  "authorization": "Direct user approval on 7 October 2026 for the bounded Version 11.4 proposal: reduce the visible hold to one wingbeat and make the cycle more animated with two additional locked transitional poses.",
-  "previousVersion": "brand/history/BUILD_RECORD.v11.3.json",
+  "method": "Keep the Version 11.4 five-pose, eight-step regional wingbeat and redistribute the unchanged appearance window into longer opacity transitions and a shorter full-opacity hold.",
+  "authorization": "Direct user approval on 7 October 2026 for the bounded Version 11.5 proposal: smooth both fades without increasing how long the falcon appears.",
+  "previousVersion": "brand/history/BUILD_RECORD.v11.4.json",
   "reference": {
     "file": "reference/command-dashboard-reference.png",
     "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
@@ -87,15 +87,14 @@
     ],
     "storageKey": "saqr.visualProfile",
     "reducedMotion": "The saqr.reducedMotion preference stops the wing and fade animations and leaves the midstroke frame as a quiet static presence; route and icon animation also stop.",
-    "falconPresence": "Automatic in-place five-pose, eight-step wingbeat beneath the regional heading; one approximately 1.45-second beat per appearance, followed by about 7 seconds hidden in each 8.5-second presence cycle, with quick approximately 0.18-second fades."
+    "falconPresence": "Automatic in-place five-pose, eight-step wingbeat beneath the regional heading; approximately 0.32-second fade in, 1.17 seconds at full opacity and 0.32-second fade out within the unchanged approximately 1.81-second appearance window."
   },
   "verification": [
-    "Both transitional assets passed 1199x1312 RGBA transparency validation and their recorded SHA-256 checksums.",
     "Web syntax check passed.",
-    "Web test suite passed: 17 of 17, including the exact five-frame regional falcon assertion.",
+    "Web test suite passed: 17 of 17.",
     "Web production build passed.",
-    "Fresh live desktop inspection confirmed five loaded frames, no broken images, no horizontal overflow and the approved eight-step motion order.",
-    "Version 11.3 brand, build and preview records and the prior Version 11 asset audit are preserved under brand/history."
+    "Live desktop sampling confirmed a gradual opacity ramp from 0.00 through intermediate values to 0.68, the full-opacity hold, and the matching gradual descent to 0.00.",
+    "Version 11.4 brand, build and preview records are preserved under brand/history."
   ],
   "exclusions": [
     "No mobile or tablet redesign; responsive expansion remains deferred.",
