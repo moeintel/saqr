@@ -1,6 +1,7 @@
 """Reject stale drafts, lost questions, duplicate dispatch and unsafe resume."""
 
 import json
+from saqr.contracts.schemas import CompletionInput, MandateInput
 from saqr.model_service.service import ReplayModelService
 from saqr.storage.database import Database
 from saqr.storage.repository import CaseRepository
@@ -140,6 +141,8 @@ def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
             "description": proposal["description"],
             "category": proposal["category"],
             "jurisdiction": proposal["jurisdiction"],
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
             "requirements": proposal["requirements"],
             "unresolved_questions": [
                 proposal["unresolved_questions"][0]["question"]
@@ -353,6 +356,8 @@ def test_requirement_revision_preserves_questions_unless_explicitly_corrected(cl
         json={
             "title": "Unspecified chairs",
             "description": "Please find suitable chairs for our team.",
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
         },
     ).json()
     url = f"/api/cases/{case['id']}"

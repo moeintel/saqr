@@ -38,7 +38,33 @@ export function buildCasePayload(interpretation, edits) {
     language: interpretation.language || "en",
     requirements,
     unresolved_questions: unresolvedQuestions,
+    mandate: { ...edits.mandate, allowed_actions: [...edits.mandate.allowed_actions], allowed_recipients: [...edits.mandate.allowed_recipients] },
+    completion: { ...edits.completion },
   };
+}
+
+const actionLabels = {
+  draft_rfq: "Draft quotation requests",
+  sandbox_send: "Send quotation requests to the sandbox",
+  clarify_terms: "Clarify supplier terms",
+  follow_up: "Follow up with suppliers",
+  request_revision: "Ask for a revised offer",
+  compare_offers: "Compare current offers",
+};
+
+function authorityMarkup(template) {
+  const mandate = template.mandate;
+  const completion = template.completion;
+  return `<fieldset class="authority-actions"><legend>Routine actions Saqr may take</legend>${mandate.allowed_actions.map((name) => `<label class="checkbox-label"><input name="allowed_action" type="checkbox" value="${escape(name)}" checked> ${escape(actionLabels[name] || name)}</label>`).join("")}</fieldset>
+    <div class="authority-grid">
+      <label>Supplier recipient rule<select name="recipient_mode"><option value="case">Any supplier added to this case · sandbox only</option><option value="named">Only the exact supplier names below</option></select></label>
+      <label>Named supplier recipients · one per line<textarea name="allowed_recipients" rows="2" disabled placeholder="Enter exact supplier names"></textarea></label>
+      <label>Follow-ups per supplier<input name="max_follow_ups" type="number" min="0" max="5" required value="${mandate.max_follow_ups}"></label>
+      <label>Revised-offer rounds per supplier<input name="max_negotiation_rounds" type="number" min="0" max="5" required value="${mandate.max_negotiation_rounds}"></label>
+      <label>Minimum qualified suppliers<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${completion.minimum_qualified_suppliers}"></label>
+      <label>Minimum comparable quotations<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${completion.minimum_comparable_quotes}"></label>
+    </div>
+    <p class="small-note">Every mandatory condition still needs support. No purchase, award, payment or contract authority is delegated. Operating spend control is not active in this local build.</p>`;
 }
 
 function requirementMarkup(item, index) {
@@ -58,27 +84,34 @@ function questionMarkup(question, index) {
   return `<label class="intake-question"><span>${escape(question.question)}</span><input data-question-answer="${index}" placeholder="Answer now or leave unresolved"><small>${escape(question.label)} · ${escape(rule)}${question.unit ? ` · ${escape(question.unit)}` : ""}</small></label>`;
 }
 
-export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
+export function bindRequestForm({ dialog, form, onInterpret, onAuthorityTemplate, onCreate }) {
   const error = form.querySelector("#request-error");
   const interpretButton = form.querySelector("#interpret-request");
   const entry = form.querySelector('[data-intake-stage="request"]');
   const review = form.querySelector('[data-intake-stage="review"]');
+  const authority = form.querySelector('[data-intake-stage="authority"]');
   let interpretation = null;
+  let authorityTemplate = null;
 
   function setStage(stage) {
     entry.hidden = stage !== "request";
     review.hidden = stage !== "review";
+    authority.hidden = stage !== "authority";
     form.querySelectorAll("[data-intake-progress]").forEach((item) => {
-      item.classList.toggle("current", item.dataset.intakeProgress === stage);
+      item.classList.toggle("current", item.dataset.intakeProgress === (stage === "authority" ? "confirm" : stage));
     });
+    dialog.scrollTop = 0;
+    requestAnimationFrame(() => { dialog.scrollTop = 0; });
   }
 
   function reset() {
     interpretation = null;
+    authorityTemplate = null;
     form.reset();
     error.hidden = true;
     form.querySelector("#intake-requirements").replaceChildren();
     form.querySelector("#intake-questions").replaceChildren();
+    form.querySelector("#intake-authority-fields").replaceChildren();
     setStage("request");
     dialog.scrollTop = 0;
   }
@@ -88,8 +121,9 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
     error.hidden = false;
   }
 
-  function renderInterpretation(result) {
+  function renderInterpretation(result, template) {
     interpretation = result;
+    authorityTemplate = template;
     form.elements.title.value = result.title;
     form.elements.category.value = result.category;
     form.elements.jurisdiction.value = result.jurisdiction;
@@ -110,8 +144,43 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
     form.querySelector("#intake-question-heading").textContent = result.unresolved_questions.length
       ? `${result.unresolved_questions.length} ${result.unresolved_questions.length === 1 ? "detail needs" : "details need"} your judgment`
       : "No unresolved detail detected";
+    form.querySelector("#intake-authority-fields").innerHTML = authorityMarkup(template);
+    const scope = template.operating_scope;
+    form.querySelector("#intake-scope").textContent = `Current local scope: ${scope.category}; ${scope.jurisdiction}; ${scope.language.toUpperCase()}; ${scope.mailbox}. External actions disabled.`;
+    updateScopeWarning();
     setStage("review");
-    form.elements.title.focus();
+    form.elements.title.focus({ preventScroll: true });
+  }
+
+  function updateScopeWarning() {
+    if (!authorityTemplate) return;
+    const outside = form.elements.jurisdiction.value.trim().toLowerCase() !== authorityTemplate.operating_scope.jurisdiction.toLowerCase();
+    form.querySelector("#intake-scope").textContent = outside
+      ? `Outside the validated local scope: this build is configured for ${authorityTemplate.operating_scope.jurisdiction}, ${authorityTemplate.operating_scope.language.toUpperCase()}, one category and a filesystem sandbox. This entry does not establish regional coverage.`
+      : `Current local scope: ${authorityTemplate.operating_scope.category}; ${authorityTemplate.operating_scope.jurisdiction}; ${authorityTemplate.operating_scope.language.toUpperCase()}; ${authorityTemplate.operating_scope.mailbox}. External actions disabled.`;
+  }
+
+  function collectAuthority() {
+    const mode = form.elements.recipient_mode.value;
+    const recipients = mode === "named"
+      ? [...new Set(form.elements.allowed_recipients.value.split("\n").map((value) => value.trim()).filter(Boolean))]
+      : [];
+    if (mode === "named" && recipients.length === 0) throw new Error("Enter at least one exact supplier name for the restricted recipient rule.");
+    return {
+      mandate: {
+        allowed_actions: [...form.querySelectorAll('[name="allowed_action"]:checked')].map((item) => item.value),
+        allowed_recipients: recipients,
+        max_follow_ups: Number(form.elements.max_follow_ups.value),
+        max_negotiation_rounds: Number(form.elements.max_negotiation_rounds.value),
+        operating_budget: authorityTemplate.mandate.operating_budget,
+        purchase_authority: false,
+      },
+      completion: {
+        minimum_qualified_suppliers: Number(form.elements.minimum_qualified_suppliers.value),
+        minimum_comparable_quotes: Number(form.elements.minimum_comparable_quotes.value),
+        require_all_mandatory_supported: true,
+      },
+    };
   }
 
   function collectRequirements() {
@@ -135,7 +204,11 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
     interpretButton.disabled = true;
     interpretButton.textContent = "Structuring the brief…";
     try {
-      renderInterpretation(await onInterpret({ description: description.value, language: "en" }));
+      const [proposal, template] = await Promise.all([
+        onInterpret({ description: description.value, language: "en" }),
+        onAuthorityTemplate(),
+      ]);
+      renderInterpretation(proposal, template);
     } catch (cause) {
       showError(cause);
     } finally {
@@ -144,12 +217,32 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
     }
   });
 
+  form.elements.jurisdiction.addEventListener("input", updateScopeWarning);
+  form.querySelector("#intake-authority-fields").addEventListener("change", (event) => {
+    if (event.target.name === "recipient_mode") {
+      form.elements.allowed_recipients.disabled = event.target.value !== "named";
+      if (event.target.value !== "named") form.elements.allowed_recipients.value = "";
+    }
+  });
+
   form.querySelectorAll("#edit-request, #return-to-request").forEach((button) => {
     button.addEventListener("click", () => {
       error.hidden = true;
       setStage("request");
-      form.elements.description.focus();
+      form.elements.description.focus({ preventScroll: true });
     });
+  });
+  form.querySelector("#advance-to-authority").addEventListener("click", () => {
+    for (const field of [form.elements.title, form.elements.category, form.elements.jurisdiction]) {
+      if (!field.reportValidity()) return;
+    }
+    form.querySelector("#intake-authority-brief").textContent = `${form.elements.title.value.trim()} · ${form.elements.category.value.trim()} · ${form.elements.jurisdiction.value.trim()}`;
+    updateScopeWarning();
+    setStage("authority");
+    authority.querySelector("h3").focus({ preventScroll: true });
+  });
+  form.querySelectorAll("#return-to-brief, #return-to-brief-bottom").forEach((button) => {
+    button.addEventListener("click", () => { error.hidden = true; setStage("review"); form.elements.title.focus({ preventScroll: true }); });
   });
 
   form.addEventListener("submit", async (event) => {
@@ -164,13 +257,17 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
     const answers = interpretation.unresolved_questions.map((_, index) =>
       form.querySelector(`[data-question-answer="${index}"]`)?.value || "",
     );
-    const payload = buildCasePayload(interpretation, {
-      title: form.elements.title.value,
-      category: form.elements.category.value,
-      jurisdiction: form.elements.jurisdiction.value,
-      requirements: collectRequirements(),
-      answers,
-    });
+    let payload;
+    try {
+      payload = buildCasePayload(interpretation, {
+        title: form.elements.title.value,
+        category: form.elements.category.value,
+        jurisdiction: form.elements.jurisdiction.value,
+        requirements: collectRequirements(),
+        answers,
+        ...collectAuthority(),
+      });
+    } catch (cause) { showError(cause); return; }
     submitter.disabled = true;
     submitter.textContent = "Creating requirement version 1…";
     form.querySelectorAll("[data-intake-progress]").forEach((item) => {
@@ -181,12 +278,10 @@ export function bindRequestForm({ dialog, form, onInterpret, onCreate }) {
       dialog.close();
     } catch (cause) {
       showError(cause);
-      form.querySelectorAll("[data-intake-progress]").forEach((item) => {
-        item.classList.toggle("current", item.dataset.intakeProgress === "review");
-      });
+      setStage("authority");
     } finally {
       submitter.disabled = false;
-      submitter.textContent = "Confirm brief & create case";
+      submitter.textContent = "Confirm brief and authority";
     }
   });
 

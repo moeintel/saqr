@@ -26,6 +26,9 @@ const send = (path, body, method = "POST") =>
 const casePath = (id) => `/api/cases/${encodeURIComponent(id)}`;
 export const api = {
   health: () => request("/api/health"),
+  authorityTemplate: () => request("/api/authority-template"),
+  systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
+  researchEvidence: () => request("/api/research-evidence"),
   interpretIntake: (body) => send("/api/intake/interpret", body),
   listCases: () => request("/api/cases"),
   getCase: (id) => request(casePath(id)),
@@ -34,6 +37,7 @@ export const api = {
   createDemo: () => send("/api/demo", {}),
   reviseRequirements: (id, body) =>
     send(`${casePath(id)}/requirements`, body, "PUT"),
+  reviseAuthority: (id, body) => send(`${casePath(id)}/authority`, body, "PUT"),
   continue: (id) => send(`${casePath(id)}/continue`, {}),
   compare: (id) => send(`${casePath(id)}/compare`, {}),
   controller: (id) => send(`${casePath(id)}/controller`, {}),

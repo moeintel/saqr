@@ -83,6 +83,15 @@ class CaseRepository:
                     now,
                 ),
             )
+            connection.execute(
+                """INSERT INTO authority_versions(
+                    id,case_id,version,mandate_json,completion_json,created_by,reason,created_at
+                ) VALUES (?,?,?,?,?,?,?,?)""",
+                (
+                    new_id("authority"), case_id, 1, json_text(mandate),
+                    json_text(completion), "buyer", "Original saved case authority", now,
+                ),
+            )
             for question in unresolved:
                 connection.execute(
                     """INSERT INTO unresolved_questions(
@@ -223,6 +232,7 @@ class CaseRepository:
 
     def get_case_view(self, case_id: str) -> dict[str, Any]:
         case = self.require_case(case_id)
+        case["authority_versions"] = self.authority_versions(case_id)
         case["requirement_versions"] = self.requirement_versions(case_id)
         case["requirements"] = (
             case["requirement_versions"][-1] if case["requirement_versions"] else None
@@ -310,6 +320,111 @@ class CaseRepository:
             self._decode_json_fields(row, "requirements_json", "unresolved_json")
             for row in rows
         ]
+
+    def authority_versions(self, case_id: str) -> list[dict[str, Any]]:
+        rows = self.database.fetch_all(
+            "SELECT * FROM authority_versions WHERE case_id=? ORDER BY version",
+            (case_id,),
+        )
+        return [
+            self._decode_json_fields(row, "mandate_json", "completion_json")
+            for row in rows
+        ]
+
+    def revise_authority(
+        self,
+        case_id: str,
+        mandate: dict[str, Any],
+        completion: dict[str, Any],
+        reason: str,
+        expected_version: int,
+    ) -> int:
+        self.require_case(case_id)
+        now = utc_now()
+        with self.database.transaction() as connection:
+            row = connection.execute(
+                "SELECT status,active_authority_version FROM cases WHERE id=?", (case_id,)
+            ).fetchone()
+            if row["status"] == "stopped":
+                raise ValueError("Stopped cases cannot be changed")
+            if int(row["active_authority_version"]) != expected_version:
+                raise ValueError("Case authority changed. Reload before saving.")
+            version = expected_version + 1
+            connection.execute(
+                """INSERT INTO authority_versions(
+                    id,case_id,version,mandate_json,completion_json,created_by,reason,created_at
+                ) VALUES (?,?,?,?,?,?,?,?)""",
+                (
+                    new_id("authority"), case_id, version, json_text(mandate),
+                    json_text(completion), "buyer", reason.strip(), now,
+                ),
+            )
+            connection.execute(
+                """UPDATE cases SET mandate_json=?,completion_json=?,
+                   active_authority_version=?,status='active',phase='brief',updated_at=?
+                   WHERE id=?""",
+                (json_text(mandate), json_text(completion), version, now, case_id),
+            )
+            self._audit(
+                connection, case_id, "buyer", "authority_revised",
+                {"version": version, "previous_version": expected_version, "reason": reason.strip()},
+            )
+        self.wake_run(case_id)
+        return version
+
+    def system_record(self, case_id: str | None = None) -> dict[str, Any]:
+        """Local read-only projection; omit supplier text, evidence and prompts."""
+        if case_id is None:
+            return {
+                "scope": "local",
+                "cases": [
+                    {
+                        "id": case["id"], "title": case["title"],
+                        "status": case["status"], "phase": case["phase"],
+                        "run_status": case["run"]["status"] if case["run"] else "not_started",
+                        "updated_at": case["updated_at"],
+                    }
+                    for case in self.list_cases()
+                ],
+            }
+        case = self.require_case(case_id)
+        run = self.database.fetch_one(
+            "SELECT status,stage,reason,created_at,updated_at FROM case_runs WHERE case_id=?",
+            (case_id,),
+        )
+        return {
+            "scope": "local",
+            "case": {
+                "id": case_id, "title": case["title"], "status": case["status"],
+                "phase": case["phase"],
+                "requirement_version": case["active_requirement_version"],
+                "authority_version": case["active_authority_version"],
+                "run": run,
+            },
+            "actions": self.database.fetch_all(
+                """SELECT id,actor_role,action_type,status,authority_check,
+                   requirement_version,created_at,completed_at FROM actions
+                   WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
+            ),
+            "interventions": self.database.fetch_all(
+                """SELECT id,action_id,response,reason,created_at FROM interventions
+                   WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
+            ),
+            "outbox": self.database.fetch_all(
+                """SELECT id,intent_key,status,attempt_count,last_error,created_at,updated_at
+                   FROM outbox WHERE case_id=? ORDER BY created_at DESC LIMIT 100""",
+                (case_id,),
+            ),
+            "model_calls": self.database.fetch_all(
+                """SELECT id,provider,model_id,model_version,prompt_version,status,
+                   latency_ms,input_units,output_units,cost,created_at FROM model_calls
+                   WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
+            ),
+            "activity": self.database.fetch_all(
+                """SELECT id,actor,event_type,created_at FROM audit_log
+                   WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
+            ),
+        }
 
     def revise_requirements(
         self,
