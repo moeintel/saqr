@@ -6018,14 +6018,18 @@ input:focus-visible {
     opacity: 0;
     animation-duration: 8.5s;
     animation-iteration-count: infinite;
-    animation-timing-function: step-end;
+    animation-timing-function: linear;
     animation-delay: 420ms;
   }
-  .regional-falcon-up { animation-name: falcon-wing-up; }
-  .regional-falcon-upper-mid { animation-name: falcon-wing-upper-mid; }
-  .regional-falcon-mid { animation-name: falcon-wing-mid; }
-  .regional-falcon-lower-mid { animation-name: falcon-wing-lower-mid; }
-  .regional-falcon-down { animation-name: falcon-wing-down; }
+  .regional-falcon-v12-frame-01 { animation-name: falcon-v12-frame-01; }
+  .regional-falcon-v12-frame-02 { animation-name: falcon-v12-frame-02; }
+  .regional-falcon-v12-frame-03 { animation-name: falcon-v12-frame-03; }
+  .regional-falcon-v12-frame-04 { animation-name: falcon-v12-frame-04; }
+  .regional-falcon-v12-frame-05 { animation-name: falcon-v12-frame-05; }
+  .regional-falcon-v12-frame-06 { animation-name: falcon-v12-frame-06; }
+  .regional-falcon-v12-frame-07 { animation-name: falcon-v12-frame-07; }
+  .regional-falcon-v12-frame-08 { animation-name: falcon-v12-frame-08; }
+  .regional-falcon-v12-frame-09 { animation-name: falcon-v12-frame-09; }
 
   html[data-appearance="light"] body.editorial-v2 {
     --paper: #f4f1e9;
@@ -6152,40 +6156,18 @@ input:focus-visible {
 }
 @keyframes falcon-corner-presence {
   0%, 100% { opacity: 0; }
-  3.8%, 17.5% { opacity: .68; }
+  3.8%, 14.8% { opacity: .68; }
   21.3% { opacity: 0; }
 }
-@keyframes falcon-wing-up {
-  0%, 4.2% { opacity: 1; }
-  4.3%, 19.1% { opacity: 0; }
-  19.2%, 100% { opacity: 1; }
-}
-@keyframes falcon-wing-upper-mid {
-  0%, 4.2% { opacity: 0; }
-  4.3%, 6.3% { opacity: 1; }
-  6.4%, 16.9% { opacity: 0; }
-  17%, 19.1% { opacity: 1; }
-  19.2%, 100% { opacity: 0; }
-}
-@keyframes falcon-wing-mid {
-  0%, 6.3% { opacity: 0; }
-  6.4%, 8.4% { opacity: 1; }
-  8.5%, 14.8% { opacity: 0; }
-  14.9%, 16.9% { opacity: 1; }
-  17%, 100% { opacity: 0; }
-}
-@keyframes falcon-wing-lower-mid {
-  0%, 8.4% { opacity: 0; }
-  8.5%, 10.5% { opacity: 1; }
-  10.6%, 12.7% { opacity: 0; }
-  12.8%, 14.8% { opacity: 1; }
-  14.9%, 100% { opacity: 0; }
-}
-@keyframes falcon-wing-down {
-  0%, 10.5% { opacity: 0; }
-  10.6%, 12.7% { opacity: 1; }
-  12.8%, 100% { opacity: 0; }
-}
+@keyframes falcon-v12-frame-01 { 0% { opacity: 1; } 2.66%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-02 { 0% { opacity: 0; } 2.66% { opacity: 1; } 5.33%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-03 { 0%, 2.66% { opacity: 0; } 5.33% { opacity: 1; } 7.99%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-04 { 0%, 5.33% { opacity: 0; } 7.99% { opacity: 1; } 10.65%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-05 { 0%, 7.99% { opacity: 0; } 10.65% { opacity: 1; } 13.31%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-06 { 0%, 10.65% { opacity: 0; } 13.31% { opacity: 1; } 15.98%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-07 { 0%, 13.31% { opacity: 0; } 15.98% { opacity: 1; } 18.64%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-08 { 0%, 15.98% { opacity: 0; } 18.64% { opacity: 1; } 21.3%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-09 { 0%, 18.64% { opacity: 0; } 21.3%, 100% { opacity: 1; } }
 
 .reduced-motion .regional-falcon-presence,
 .reduced-motion .regional-falcon-frame,
@@ -6194,14 +6176,14 @@ input:focus-visible {
 .reduced-motion .agent-role-icon { animation: none !important; }
 .reduced-motion .regional-falcon-presence { opacity: .45; }
 .reduced-motion .regional-falcon-frame { opacity: 0; }
-.reduced-motion .regional-falcon-mid { opacity: 1; }
+.reduced-motion .regional-falcon-v12-frame-05 { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .regional-falcon-presence,
   .regional-falcon-frame { animation: none !important; }
   .regional-falcon-presence { opacity: .45; }
   .regional-falcon-frame { opacity: 0; }
-  .regional-falcon-mid { opacity: 1; }
+  .regional-falcon-v12-frame-05 { opacity: 1; }
   .regional-agent-route,
   .regional-map-agent,
   .agent-role-icon { animation: none !important; }

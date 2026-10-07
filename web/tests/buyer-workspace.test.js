@@ -206,12 +206,11 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Recorded/);
   assert.match(html, /class="regional-map-scan"/);
   assert.match(html, /class="regional-falcon-presence"/);
-  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 5);
-  assert.match(html, /al-hurr-wing-up-v11\.png/);
-  assert.match(html, /al-hurr-wing-upper-mid-v11\.png/);
-  assert.match(html, /al-hurr-wing-mid-v11\.png/);
-  assert.match(html, /al-hurr-wing-lower-mid-v11\.png/);
-  assert.match(html, /al-hurr-wing-down-v11\.png/);
+  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 9);
+  for (let frame = 1; frame <= 9; frame += 1) {
+    assert.match(html, new RegExp(`al-hurr-v12-frame-${String(frame).padStart(2, "0")}\\.png`));
+  }
+  assert.doesNotMatch(html, /al-hurr-wing-(?:up|upper-mid|mid|lower-mid|down)-v11\.png/);
   assert.doesNotMatch(html, /Replay flight/);
   assert.doesNotMatch(html, /falcon-flight|al-hurr-flight\.png|replay-falcon/);
   assert.match(html, /class="regional-agent-route"/);

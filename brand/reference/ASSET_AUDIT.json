@@ -1,6 +1,6 @@
 {
-  "version": "11.4",
-  "previousVersion": "brand/history/ASSET_AUDIT.v11.json",
+  "version": "12.0",
+  "previousVersion": "brand/history/ASSET_AUDIT.v11.4.json",
   "masterReferences": [
     {
       "file": "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png",
@@ -86,37 +86,65 @@
       "mode": "RGBA"
     },
     {
-      "pose": "upstroke",
-      "file": "../web/src/assets/al-hurr-wing-up-v11.png",
-      "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+      "pose": "full rise",
+      "file": "../web/src/assets/al-hurr-v12-frame-01.png",
+      "sha256": "92c04b4e2be1c3f335f93e2b86f88b6ad69f87f20ef26e91653ac8f82625c96a",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "high",
+      "file": "../web/src/assets/al-hurr-v12-frame-02.png",
+      "sha256": "2ea6b0323d17a0f96d5e9209804b752e860f8333c57148e6f4eda16475bb61a5",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     },
     {
       "pose": "upper transition",
-      "file": "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
-      "sha256": "75fb0ce0f29bfaf4f178234ac52e9d7ae78dc0d27c9d084cc8cb94c16af67070",
+      "file": "../web/src/assets/al-hurr-v12-frame-03.png",
+      "sha256": "57bda095ff434b78f29a4ecbf831d14c9b1f842c9c76edb30ed0efa3c89d0cfc",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     },
     {
-      "pose": "midstroke",
-      "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
-      "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+      "pose": "raised level",
+      "file": "../web/src/assets/al-hurr-v12-frame-04.png",
+      "sha256": "196ebcbff9c23d2fa3e692fcf15445c550c2aeda7dc54c535743132308ff3fde",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     },
     {
-      "pose": "lower transition",
-      "file": "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
-      "sha256": "18c47bda87fd7017b9ca662600608f7671be394750852262e2e411b9f83d34f4",
+      "pose": "level",
+      "file": "../web/src/assets/al-hurr-v12-frame-05.png",
+      "sha256": "9a0caa43a75b01c1ad19afa27c502f6c05b28d39a53b4c71ec3c34dec2fb0cb7",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     },
     {
-      "pose": "downstroke",
-      "file": "../web/src/assets/al-hurr-wing-down-v11.png",
-      "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+      "pose": "lower transition one",
+      "file": "../web/src/assets/al-hurr-v12-frame-06.png",
+      "sha256": "44bb1317db1fcea9c94a9c5d518b53f8b50ac59d352441443666413bfd4f7dbf",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "lower transition two",
+      "file": "../web/src/assets/al-hurr-v12-frame-07.png",
+      "sha256": "c5bb5a637eb61e67899fd7008f9e207ecf565cf3a3e9ad4359adcdc8ebde34dc",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "deep low",
+      "file": "../web/src/assets/al-hurr-v12-frame-08.png",
+      "sha256": "cfd6a28348e35f4733040ae9f93f2fa7c17fef14ebf5dff4bb0167e7a32fc50c",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "landing compression",
+      "file": "../web/src/assets/al-hurr-v12-frame-09.png",
+      "sha256": "308f21c5bea53d10ec6d0d8ba8d8984b1f1458ead14a643ee2dd59e06f407afc",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     }
@@ -130,7 +158,7 @@
     "activeFadedVariantCrops": 0,
     "activeDisconnectedPanelCompositions": 0,
     "archive": "PROJECTS/ARCHIVE/BEFORE_SAQR_TYPE_COLOR_2026-10-06",
-    "status": "The Version 11.4 regional command uses five generated Al-Hurr poses for one eight-step corner wingbeat. The Version 10 travelling flight remains inactive and Version 11.3 records are preserved under brand/history."
+    "status": "The Version 12 regional command loads only nine regenerated Al-Hurr frames for one crossfaded landing downstroke. The five Version 11 motion assets remain preserved but inactive; the Version 10 travelling flight remains inactive."
   },
   "userSuppliedSources": [
     {
@@ -172,11 +200,48 @@
     "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
   },
   "approvedInterfaceChange": {
-    "approval": "Direct user approval on 7 October 2026 to shorten the compact regional falcon presence to one wingbeat and make the motion smoother with two transitional poses.",
+    "approval": "Direct user approval on 7 October 2026 to replace the five-pose hard-switch cycle with nine regenerated HD poses and one crossfaded slow-motion landing downstroke.",
     "defaultProfile": "Precision · Light",
     "darkMapInvariant": true,
     "peoplePortraitsUsed": false,
-    "historicalBrandVersion": "brand/history/BRAND_LOCK.v10.json",
-    "regionalFalcon": "Five-pose, eight-step in-place Al-Hurr wingbeat; no path travel and no replay control."
-  }
+    "historicalBrandVersion": "brand/history/BRAND_LOCK.v11.5.json",
+    "regionalFalcon": "Nine-frame crossfaded in-place Al-Hurr landing downstroke; no reverse loop, path travel or replay control."
+  },
+  "inactiveMotionOutputs": [
+    {
+      "pose": "upstroke",
+      "file": "../web/src/assets/al-hurr-wing-up-v11.png",
+      "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "upper transition",
+      "file": "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
+      "sha256": "75fb0ce0f29bfaf4f178234ac52e9d7ae78dc0d27c9d084cc8cb94c16af67070",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "midstroke",
+      "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
+      "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "lower transition",
+      "file": "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
+      "sha256": "18c47bda87fd7017b9ca662600608f7671be394750852262e2e411b9f83d34f4",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "downstroke",
+      "file": "../web/src/assets/al-hurr-wing-down-v11.png",
+      "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    }
+  ]
 }

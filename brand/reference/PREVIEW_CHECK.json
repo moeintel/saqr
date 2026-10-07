@@ -1,5 +1,5 @@
 {
-  "version": "11.5",
+  "version": "12.0",
   "checkedAt": "2026-10-07",
   "url": "http://127.0.0.1:4310/?view=desk",
   "desktopViewport": "1280x720",
@@ -13,20 +13,20 @@
     "defaultProfile": "Precision · Light",
     "verifiedAlternateProfile": "Editorial · Dark",
     "mapRemainsDark": true,
-    "falconFrames": 5
+    "falconFrames": 9
   },
   "interactiveReview": [
-    "The unchanged approximately 1.81-second appearance now uses about 0.32 seconds for each fade and about 1.17 seconds at full opacity.",
-    "The regional falcon uses eight motion steps across five distinct poses.",
-    "The regional heading includes upstroke, upper transition, midstroke, lower transition and downstroke transparent frames.",
-    "Reduced-motion CSS stops the frame and fade animations and retains only the midstroke frame.",
+    "The unchanged approximately 1.81-second appearance crossfades one deliberate full-rise-to-landing downstroke across nine HD poses and closes with an approximately 0.55-second fade-out.",
+    "The 8.5-second presence cycle keeps the falcon hidden for about 6.7 seconds after the downstroke.",
+    "The regional heading loads only the Version 12 frame family; the five Version 11 motion assets remain inactive history.",
+    "Reduced-motion CSS stops the frame and fade animations and retains only the level frame.",
     "Scenario and recorded states retain their existing labels and sourcing truth boundary."
   ],
   "visualInspection": [
-    "The falcon is constrained to a compact corner presence beneath the regional heading and no longer crosses the operating map.",
-    "The five frames follow the locked white Al-Hurr character identity and change wing angle while keeping the bird facing right.",
-    "Live opacity sampling confirmed intermediate fade values in both directions rather than abrupt visibility changes.",
+    "The falcon remains a compact corner presence beneath the regional heading and does not cross the operating map.",
+    "Nine transparent 1199x1312 RGBA frames preserve the mature bright white Al-Hurr character and move from full rise to landing compression.",
+    "Overlapping opacity transitions replace hard frame switching to create a restrained slow-motion movement.",
     "The existing dark field, horizontal scan, routes, agent medallions and light field stream are unchanged.",
-    "Fresh live browser inspection confirmed the five loaded frames, the complete eight-step motion order, no broken images and no horizontal overflow."
+    "Fresh live desktop inspection confirmed all nine Version 12 sources, gradual neighboring-frame overlap, one-way downstroke order, no broken images and no horizontal overflow."
   ]
 }
