@@ -328,7 +328,12 @@ export function caseBucket(caseData) {
   const work = workState(caseData);
   const decision = decisionState(caseData);
   if (caseData.status === "stopped") return "Stopped";
-  if (["needs_buyer", "blocked"].includes(work.key) || Number(caseData.open_question_count || 0))
+  if (
+    caseData.buyer_attention?.needs_buyer
+    || ["needs_buyer", "blocked"].includes(work.key)
+    || Number(caseData.open_question_count || 0)
+    || Number(caseData.replies_needing_review || 0)
+  )
     return "Needs you";
   if (decision.key === "ready") return "Ready";
   if (["queued", "running"].includes(work.key)) return "In progress";

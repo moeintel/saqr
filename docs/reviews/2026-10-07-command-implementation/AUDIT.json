@@ -1,0 +1,136 @@
+{
+  "edition": 2,
+  "review_date": "2026-10-07",
+  "commit": "eed0f5f275a91b3b1b53df3e90357c69932c9728",
+  "status": "review specification only; no live product changes",
+  "previous_edition": "AUDIT.v1.json",
+  "tracked_files_checked": 250,
+  "tracked_files_changed": [],
+  "master_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+  "historical_v1_sha256": "af74c5730244174763e6c8fe00f4ffce0f598dbb3917cb050b10b5d5fa388d2d",
+  "brand_checks": [
+    {
+      "path": "brand/reference/al-hurr-master-benchmark.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-signature-al-hurr.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-signature-ivory-reverse.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-university-to-market-al-hurr.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/saqr-emblem.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/sourcing-agent-icons.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-01.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-02.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-03.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-04.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-05.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-06.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-07.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-08.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-09.png",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-official-front.webp",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-official-side-night.jpg",
+      "match": true
+    },
+    {
+      "path": "brand/reference/mbzuai-campus-buildings.png",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-shell-style-reference.webp",
+      "match": true
+    },
+    {
+      "path": "brand/reference/command-dashboard-reference.png",
+      "match": true
+    }
+  ],
+  "review_checks": {
+    "duplicate_ids": [],
+    "missing_local_links": [],
+    "inline_script_syntax_passed": true,
+    "handoff_matches_embedded_copy": true,
+    "browser": {
+      "six_journey_states": "passed via keyboard activation",
+      "truthful_role_execution_caption": "verified",
+      "pause_motion": "paused state verified",
+      "settings_anchor": "verified via keyboard and reload",
+      "settings_visual": "inspected; saved SETTINGS_SPEC.png",
+      "horizontal_overflow": false,
+      "broken_images": 0,
+      "console_errors_or_warnings": 0,
+      "observed_viewport": {
+        "width": 1281,
+        "height": 1467
+      },
+      "pointer_anchor_note": "Pointer activation did not navigate in the in-app browser; keyboard activation and direct anchored reload worked. No live app code changed to address browser behavior."
+    },
+    "previous_edition_preserved": true
+  },
+  "proposal_sha256": "b4754a5abdb0616a38a586c174ed097e3c8bec2b2d8886ca7373771a2ea340a9",
+  "handoff_sha256": "9856075a22b6d426df967ec177a882162a0756e4c88e84c5ba6aca4e119ca556",
+  "limitations": [
+    "Product regression suite not rerun for a documentation-only update.",
+    "Unit A is specified for bounded implementation after approval, not implemented in this review.",
+    "Units B/C require concrete external provider, identity, hosting and authorization inputs.",
+    "Plan and fixture verification do not establish visual acceptance of a future build, production readiness or research outcomes."
+  ],
+  "brand_version": "12.0",
+  "master_lock_match": true,
+  "historical_v1_lock_match": true,
+  "task_files": [
+    "PROPOSAL.html",
+    "HANDOFF.txt",
+    "AUDIT.json",
+    "SETTINGS_SPEC.png",
+    "PREVIEW.png",
+    "PROPOSAL.v1.html",
+    "AUDIT.v1.json",
+    "PREVIEW.v1.png"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "commit": "b55624202e8c45b63ea700dc3c7c4d540f09cad0",
+  "file_count": 246,
+  "master_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+  "master_lock_match": true,
+  "brand_version": "12.0",
+  "protected_v1_sha256": "af74c5730244174763e6c8fe00f4ffce0f598dbb3917cb050b10b5d5fa388d2d",
+  "brand_asset_checks": [
+    {
+      "path": "brand/reference/al-hurr-master-benchmark.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-signature-al-hurr.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-signature-ivory-reverse.png",
+      "match": true
+    },
+    {
+      "path": "brand/saqr-university-to-market-al-hurr.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/saqr-emblem.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/sourcing-agent-icons.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-01.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-02.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-03.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-04.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-05.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-06.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-07.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-08.png",
+      "match": true
+    },
+    {
+      "path": "web/src/assets/al-hurr-v12-frame-09.png",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-official-front.webp",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-official-side-night.jpg",
+      "match": true
+    },
+    {
+      "path": "brand/reference/mbzuai-campus-buildings.png",
+      "match": true
+    },
+    {
+      "path": "brand/reference/kc-shell-style-reference.webp",
+      "match": true
+    },
+    {
+      "path": "brand/reference/command-dashboard-reference.png",
+      "match": true
+    }
+  ],
+  "review_date": "2026-10-07",
+  "status": "separate proposal; product implementation not authorized by this artifact",
+  "inspected_working_tree": [
+    " M backend/src/saqr/api/app.py",
+    " M backend/src/saqr/contracts/schemas.py",
+    " M backend/src/saqr/storage/repository.py",
+    " M docs/implementation-status.md",
+    " M docs/runbook.md",
+    " M tests/integration/test_upgrade_workflow.py",
+    " M web/package.json",
+    " M web/src/api.js",
+    " M web/src/app.js",
+    " M web/src/cases/workspace.js",
+    " M web/src/index.html",
+    " M web/src/requests/form.js",
+    " M web/src/styles.css",
+    " M web/tests/buyer-workspace.test.js",
+    "?? backend/migrations/003_authority_versions.sql",
+    "?? docs/reviews/2026-10-07-cinematic-command-options/",
+    "?? docs/reviews/2026-10-07-command-implementation/",
+    "?? docs/reviews/2026-10-07-settings-experience/",
+    "?? tests/integration/test_authority_evidence.py",
+    "?? web/src/cases/authority.js",
+    "?? web/src/secondary-views.js"
+  ],
+  "review_checks": {
+    "duplicate_ids": [],
+    "missing_links": [],
+    "inline_script_syntax_passed": true,
+    "preexisting_files_changed_since_snapshot": [
+      "backend/migrations/003_authority_versions.sql",
+      "docs/reviews/2026-10-07-settings-experience/AUTHORITY_SURFACING_AUDIT.md",
+      "docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md",
+      "docs/reviews/2026-10-07-settings-experience/SETTINGS_SCOPE.md",
+      "tests/integration/test_authority_evidence.py",
+      "web/src/cases/authority.js",
+      "docs/implementation-status.md",
+      "docs/runbook.md",
+      "web/src/requests/form.js",
+      "web/src/styles.css"
+    ],
+    "concurrent_change_note": "These files changed during this read-only inspection; this task wrote only the review artifacts listed below. Reconcile the latest working tree before implementation.",
+    "browser": {
+      "six_journey_steps": "passed through UI interactions",
+      "pause_motion": "paused state verified",
+      "horizontal_overflow_at_observed_desktop_width": false,
+      "broken_images": 0,
+      "console_errors_or_warnings": 0,
+      "hover_button_contrast": "visually identified and corrected in review-only CSS"
+    },
+    "source_and_brand_locks_unchanged_at_finish": true
+  },
+  "limitations": [
+    "Read-only source and browser review; complete application regression suite not rerun.",
+    "K2 configuration observed in browser; no provider call or live sourcing validation performed.",
+    "Authority/settings work was uncommitted at inspection; release state not inferred.",
+    "Proposal visual walkthrough uses fictional data and performs no API calls."
+  ],
+  "task_created_files": [
+    "docs/reviews/2026-10-07-command-implementation/PROPOSAL.html",
+    "docs/reviews/2026-10-07-command-implementation/AUDIT.json",
+    "docs/reviews/2026-10-07-command-implementation/PREVIEW.png"
+  ],
+  "proposal_sha256": "afab27b004779391558fab13041f5291ade11f01159d9828ba90332facffefed"
+}

@@ -2,13 +2,41 @@
 
 from __future__ import annotations
 
-import re
+import base64
+import binascii
 import hashlib
+import json
+import re
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
 from saqr.storage.database import Database, json_text, read_json, utc_now
+
+
+PORTFOLIO_STAGES = (
+    "brief", "research", "qualification", "outreach", "comparison"
+)
+PORTFOLIO_ROLES = {
+    "brief": "Sourcing Brief Agent",
+    "research": "Market Research Agent",
+    "qualification": "Qualification Agent",
+    "outreach": "Outreach & Negotiation Agent",
+    "comparison": "Commercial Comparison Agent",
+}
+PORTFOLIO_REGIONS = {
+    "abu dhabi": "abu_dhabi",
+    "abu dhabi, uae": "abu_dhabi",
+    "abu dhabi, united arab emirates": "abu_dhabi",
+    "dubai": "dubai", "dubai, uae": "dubai",
+    "sharjah": "sharjah", "sharjah, uae": "sharjah",
+    "ajman": "ajman", "ajman, uae": "ajman",
+    "umm al quwain": "umm_al_quwain",
+    "umm al quwain, uae": "umm_al_quwain",
+    "ras al khaimah": "ras_al_khaimah",
+    "ras al khaimah, uae": "ras_al_khaimah",
+    "fujairah": "fujairah", "fujairah, uae": "fujairah",
+}
 
 
 def new_id(prefix: str) -> str:
@@ -219,6 +247,486 @@ class CaseRepository:
                 case.pop("latest_activity_at", None)
             cases.append(case)
         return cases
+
+    @staticmethod
+    def _portfolio_location(case: dict[str, Any]) -> dict[str, Any]:
+        jurisdiction = str(case.get("jurisdiction") or "").strip()
+        region = PORTFOLIO_REGIONS.get(jurisdiction.casefold())
+        return {
+            "region": region,
+            "label": jurisdiction or None,
+            "granularity": "emirate" if region else "country_or_unresolved",
+            "source": {
+                "kind": "request_jurisdiction",
+                "requirement_version": case["active_requirement_version"],
+            },
+        }
+
+    @staticmethod
+    def _portfolio_state(case: dict[str, Any], as_of: str) -> dict[str, Any]:
+        run = case.get("run") or {}
+        status = run.get("status")
+        lease = run.get("lease_until")
+        processing = bool(status == "running" and lease and lease > as_of)
+        lease_expired = bool(status == "running" and lease and lease <= as_of)
+        if case.get("status") == "stopped":
+            state = "stopped"
+        elif status in {"needs_buyer", "blocked", "waiting", "queued"}:
+            state = status
+        elif processing:
+            state = "running"
+        elif case.get("latest_decision_package") and not case["latest_decision_package"].get("is_stale"):
+            state = "ready"
+        elif run:
+            state = "recorded"
+        else:
+            state = "not_started"
+        return {
+            "state": state,
+            "case_processing": processing,
+            "lease_expired": lease_expired,
+            "recorded_stage": run.get("stage"),
+            "confirmed_executing_role": None,
+            "lease_until": lease,
+            "updated_at": run.get("updated_at") or case.get("updated_at"),
+            "label": (
+                f"Case processing · last recorded stage: {run.get('stage')}"
+                if processing else (
+                    f"Execution unconfirmed · recovery needed · last recorded stage: {run.get('stage')}"
+                    if lease_expired else state.replace("_", " ").title()
+                )
+            ),
+        }
+
+    @staticmethod
+    def _portfolio_cursor(
+        cursor: str | None, filters: dict[str, Any], as_of: str
+    ) -> tuple[str | None, str | None, str]:
+        fingerprint = hashlib.sha256(json_text(filters).encode()).hexdigest()[:16]
+        if not cursor:
+            return None, None, as_of
+        try:
+            padding = "=" * (-len(cursor) % 4)
+            decoded = json.loads(base64.urlsafe_b64decode(cursor + padding).decode())
+            upper = str(decoded["upper"])
+            after_time = str(decoded["after_time"])
+            after_id = str(decoded["after_id"])
+            if decoded["filters"] != fingerprint or upper > as_of:
+                raise ValueError
+            return after_time, after_id, upper
+        except (
+            binascii.Error, json.JSONDecodeError, KeyError, TypeError,
+            UnicodeDecodeError, ValueError,
+        ) as exc:
+            raise ValueError("The portfolio cursor does not match these filters") from exc
+
+    @staticmethod
+    def _portfolio_page(
+        rows: list[dict[str, Any]], *, filters: dict[str, Any], limit: int,
+        cursor: str | None, as_of: str, time_key: str,
+    ) -> tuple[list[dict[str, Any]], str | None, str]:
+        after_time, after_id, upper = CaseRepository._portfolio_cursor(
+            cursor, filters, as_of
+        )
+        bounded = [row for row in rows if str(row.get(time_key) or "") <= upper]
+        bounded.sort(key=lambda row: (str(row.get(time_key) or ""), str(row["id"])), reverse=True)
+        if after_time is not None and after_id is not None:
+            bounded = [
+                row for row in bounded
+                if (str(row.get(time_key) or ""), str(row["id"]))
+                < (after_time, after_id)
+            ]
+        page = bounded[:limit]
+        next_cursor = None
+        if len(bounded) > limit and page:
+            fingerprint = hashlib.sha256(json_text(filters).encode()).hexdigest()[:16]
+            last = page[-1]
+            payload = json.dumps(
+                {
+                    "after_time": str(last.get(time_key) or ""),
+                    "after_id": str(last["id"]),
+                    "upper": upper,
+                    "filters": fingerprint,
+                },
+                separators=(",", ":"),
+            ).encode()
+            next_cursor = base64.urlsafe_b64encode(payload).decode().rstrip("=")
+        return page, next_cursor, upper
+
+    def _portfolio_cases(
+        self, data_class: str, *, region: str | None = None,
+        stage: str | None = None, state: str | None = None, q: str | None = None,
+        case_id: str | None = None,
+    ) -> tuple[list[dict[str, Any]], str]:
+        as_of = utc_now()
+        cases = [
+            case for case in self.list_cases()
+            if (case["data_label"] == "development_fixture") == (data_class == "fixture")
+        ]
+        output = []
+        query = (q or "").strip().casefold()
+        for case in cases:
+            if case_id and case["id"] != case_id:
+                continue
+            item = dict(case)
+            item["case_id"] = case["id"]
+            item["requirement_version"] = case["active_requirement_version"]
+            item["authority_version"] = case.get("active_authority_version", 1)
+            item["execution"] = self._portfolio_state(case, as_of)
+            item["location"] = self._portfolio_location(case)
+            needs_buyer = bool(
+                item["execution"]["state"] == "needs_buyer"
+                or int(case.get("open_question_count") or 0)
+                or int(case.get("replies_needing_review") or 0)
+            )
+            attention_reason = None
+            if item["execution"]["state"] == "needs_buyer":
+                attention_reason = (case.get("run") or {}).get("reason")
+            elif case.get("replies_needing_review"):
+                attention_reason = (
+                    f"{case['replies_needing_review']} supplier "
+                    f"{'reply needs' if case['replies_needing_review'] == 1 else 'replies need'} review."
+                )
+            elif case.get("open_question_count"):
+                attention_reason = (
+                    f"{case['open_question_count']} sourcing "
+                    f"{'question remains' if case['open_question_count'] == 1 else 'questions remain'} unresolved."
+                )
+            item["buyer_attention"] = {
+                "needs_buyer": needs_buyer,
+                "reason": attention_reason,
+            }
+            item["attention_reason"] = attention_reason
+            item["destination"] = {"case_id": case["id"], "view": "desk"}
+            run = case.get("run") or {}
+            steps = run.get("steps") or {}
+            if region and item["location"]["region"] != region:
+                continue
+            if stage and run.get("stage") != stage and stage not in steps:
+                continue
+            if state and not (
+                (state == "needs_buyer" and item["buyer_attention"]["needs_buyer"])
+                or (state != "needs_buyer" and item["execution"]["state"] == state)
+            ):
+                continue
+            if query and not any(
+                query in str(value or "").casefold()
+                for value in (case["id"], case["title"], case["category"], case["jurisdiction"])
+            ):
+                continue
+            output.append(item)
+        return output, as_of
+
+    def portfolio(
+        self, *, data_class: str = "recorded", region: str | None = None,
+        stage: str | None = None, state: str | None = None, q: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+    ) -> dict[str, Any]:
+        cases, as_of = self._portfolio_cases(
+            data_class, region=region, stage=stage, state=state, q=q,
+            case_id=case_id,
+        )
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "limit": limit,
+        }
+        page, next_cursor, _ = self._portfolio_page(
+            cases, filters=filters, limit=limit, cursor=cursor,
+            as_of=as_of, time_key="updated_at",
+        )
+        roles = []
+        for role_stage in PORTFOLIO_STAGES:
+            states: dict[str, int] = {}
+            assignments = 0
+            for case in cases:
+                run = case.get("run") or {}
+                step = (run.get("steps") or {}).get(role_stage)
+                if run.get("stage") == role_stage:
+                    step = {"status": run.get("status"), **(step or {})}
+                if not step:
+                    continue
+                assignments += 1
+                step_state = str(step.get("status") or "recorded")
+                states[step_state] = states.get(step_state, 0) + 1
+            roles.append({
+                "stage": role_stage, "name": PORTFOLIO_ROLES[role_stage],
+                "assignments": assignments, "states": states,
+                "confirmed_running": 0,
+            })
+        case_ids = [case["id"] for case in cases]
+        quote_revision_count = 0
+        current_quote_count = 0
+        if case_ids:
+            marks = ",".join("?" for _ in case_ids)
+            quote_revision_count = int(self.database.fetch_one(
+                f"SELECT COUNT(*) AS count FROM quotations WHERE case_id IN ({marks})",
+                case_ids,
+            )["count"])
+            current_quote_count = int(self.database.fetch_one(
+                f"""SELECT COUNT(*) AS count FROM quotations q
+                    WHERE q.case_id IN ({marks}) AND q.revision=(
+                      SELECT MAX(q2.revision) FROM quotations q2
+                      WHERE q2.case_id=q.case_id AND q2.supplier_id=q.supplier_id
+                    )""",
+                case_ids,
+            )["count"])
+        counts = {
+            "cases": len(cases),
+            "processing_cases": sum(case["execution"]["case_processing"] for case in cases),
+            "needs_buyer_cases": sum(
+                case["buyer_attention"]["needs_buyer"] for case in cases
+            ),
+            "supplier_records": sum(int(case.get("supplier_count") or 0) for case in cases),
+            "current_quotations": current_quote_count,
+            "quotation_revisions": quote_revision_count,
+            "unmapped_cases": sum(case["location"]["region"] is None for case in cases),
+        }
+        warnings = []
+        if counts["unmapped_cases"]:
+            warnings.append({
+                "code": "unmapped_cases",
+                "message": f"{counts['unmapped_cases']} case locations are UAE-wide or unresolved.",
+            })
+        return {
+            "as_of": as_of, "data_class": data_class, "filters": filters,
+            "counts": counts, "roles": roles, "items": page,
+            "total": len(cases), "next_cursor": next_cursor, "warnings": warnings,
+        }
+
+    def portfolio_suppliers(
+        self, *, data_class: str = "recorded", region: str | None = None,
+        stage: str | None = None, state: str | None = None, q: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+    ) -> dict[str, Any]:
+        cases, as_of = self._portfolio_cases(
+            data_class, region=region, stage=stage, state=state,
+            case_id=case_id,
+        )
+        by_id = {case["id"]: case for case in cases}
+        rows = self.database.fetch_all(
+            """SELECT s.*, c.title AS case_title FROM suppliers s
+               JOIN cases c ON c.id=s.case_id ORDER BY s.updated_at DESC, s.id DESC"""
+        )
+        latest = {
+            row["supplier_id"]: self._decode_json_fields(row, "terms_json")
+            for row in self.database.fetch_all(
+                """SELECT q.* FROM quotations q WHERE q.revision=(
+                   SELECT MAX(q2.revision) FROM quotations q2
+                   WHERE q2.case_id=q.case_id AND q2.supplier_id=q.supplier_id)"""
+            )
+        }
+        pending = {
+            row["supplier_id"]: int(row["count"])
+            for row in self.database.fetch_all(
+                """SELECT supplier_id,COUNT(*) AS count FROM messages
+                   WHERE direction='inbound' AND status='needs_review' GROUP BY supplier_id"""
+            )
+        }
+        query = (q or "").strip().casefold()
+        items = []
+        for row in rows:
+            case = by_id.get(row["case_id"])
+            if not case or (case_id and row["case_id"] != case_id):
+                continue
+            if row["data_label"] == "development_fixture" and data_class != "fixture":
+                continue
+            if query and not any(
+                query in str(value or "").casefold()
+                for value in (row["id"], row["name"], row["website"], row["case_title"])
+            ):
+                continue
+            items.append({
+                **row, "latest_quotation": latest.get(row["id"]),
+                "pending_replies": pending.get(row["id"], 0),
+                "case_state": case["execution"]["state"],
+                "location": case["location"],
+                "identity_status": "case_linked_record",
+                "destination": {"case_id": row["case_id"], "view": "suppliers", "supplier_id": row["id"]},
+            })
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "limit": limit,
+        }
+        page, next_cursor, _ = self._portfolio_page(
+            items, filters=filters, limit=limit, cursor=cursor,
+            as_of=as_of, time_key="updated_at",
+        )
+        return {
+            "as_of": as_of, "data_class": data_class, "filters": filters,
+            "counts": {"supplier_records": len(items)}, "items": page,
+            "total": len(items), "next_cursor": next_cursor, "warnings": [],
+        }
+
+    def portfolio_quotations(
+        self, *, data_class: str = "recorded", region: str | None = None,
+        stage: str | None = None, state: str | None = None, q: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+    ) -> dict[str, Any]:
+        cases, as_of = self._portfolio_cases(
+            data_class, region=region, stage=stage, state=state,
+            case_id=case_id,
+        )
+        by_id = {case["id"]: case for case in cases}
+        suppliers = {
+            row["id"]: row for row in self.database.fetch_all("SELECT id,name FROM suppliers")
+        }
+        quote_rows = self.database.fetch_all(
+            """SELECT q.* FROM quotations q WHERE q.revision=(
+               SELECT MAX(q2.revision) FROM quotations q2
+               WHERE q2.case_id=q.case_id AND q2.supplier_id=q.supplier_id)"""
+        )
+        items = []
+        for row in quote_rows:
+            case = by_id.get(row["case_id"])
+            if not case or (case_id and row["case_id"] != case_id):
+                continue
+            decoded = self._decode_json_fields(row, "terms_json")
+            supplier = suppliers.get(row["supplier_id"], {})
+            items.append({
+                **decoded, "item_type": "quotation", "case_title": case["title"],
+                "supplier_name": supplier.get("name", "Unknown supplier"),
+                "data_label": case["data_label"],
+                "review_state": "captured",
+                "destination": {"case_id": row["case_id"], "view": "decision"},
+            })
+        for row in self.database.fetch_all(
+            """SELECT m.* FROM messages m WHERE m.direction='inbound'
+               AND m.status='needs_review' ORDER BY m.created_at DESC"""
+        ):
+            case = by_id.get(row["case_id"])
+            if not case or (case_id and row["case_id"] != case_id):
+                continue
+            supplier = suppliers.get(row["supplier_id"], {})
+            items.append({
+                **row, "item_type": "raw_reply", "case_title": case["title"],
+                "supplier_name": supplier.get("name", "Unknown supplier"),
+                "data_label": case["data_label"],
+                "review_state": "needs_review", "received_at": row["created_at"],
+                "destination": {"case_id": row["case_id"], "view": "suppliers", "supplier_id": row["supplier_id"]},
+            })
+        query = (q or "").strip().casefold()
+        if query:
+            items = [
+                item for item in items if any(
+                    query in str(item.get(key) or "").casefold()
+                    for key in (
+                        "id", "case_title", "supplier_name", "subject", "body",
+                        "currency", "unit_price", "terms",
+                    )
+                )
+            ]
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "limit": limit,
+        }
+        for item in items:
+            item["sort_time"] = item.get("received_at") or item.get("created_at")
+        page, next_cursor, _ = self._portfolio_page(
+            items, filters=filters, limit=limit, cursor=cursor,
+            as_of=as_of, time_key="sort_time",
+        )
+        return {
+            "as_of": as_of, "data_class": data_class, "filters": filters,
+            "counts": {
+                "quotations": sum(item["item_type"] == "quotation" for item in items),
+                "replies_needing_review": sum(item["item_type"] == "raw_reply" for item in items),
+            },
+            "items": page, "total": len(items), "next_cursor": next_cursor,
+            "warnings": [],
+        }
+
+    def portfolio_activity(
+        self, *, data_class: str = "recorded", case_id: str | None = None,
+        limit: int = 50, cursor: str | None = None,
+    ) -> dict[str, Any]:
+        cases, as_of = self._portfolio_cases(data_class)
+        by_id = {case["id"]: case for case in cases}
+        rows = []
+        for row in self.database.fetch_all(
+            "SELECT * FROM audit_log ORDER BY created_at DESC,id DESC"
+        ):
+            case = by_id.get(row["case_id"])
+            if not case or (case_id and row["case_id"] != case_id):
+                continue
+            rows.append({
+                **self._decode_json_fields(row, "detail_json"),
+                "case_title": case["title"],
+                "data_label": case["data_label"],
+                "destination": {"case_id": row["case_id"], "view": "desk"},
+            })
+        filters = {"data_class": data_class, "case_id": case_id, "limit": limit}
+        page, next_cursor, _ = self._portfolio_page(
+            rows, filters=filters, limit=limit, cursor=cursor,
+            as_of=as_of, time_key="created_at",
+        )
+        return {
+            "as_of": as_of, "data_class": data_class, "filters": filters,
+            "counts": {"events": len(rows)}, "items": page, "total": len(rows),
+            "next_cursor": next_cursor, "warnings": [],
+        }
+
+    def portfolio_knowledge(
+        self, *, data_class: str = "recorded", region: str | None = None,
+        stage: str | None = None, state: str | None = None, q: str | None = None,
+        case_id: str | None = None,
+        limit: int = 50, cursor: str | None = None,
+    ) -> dict[str, Any]:
+        cases, as_of = self._portfolio_cases(
+            data_class, region=region, stage=stage, state=state,
+            case_id=case_id,
+        )
+        by_id = {case["id"]: case for case in cases}
+        suppliers = {
+            row["id"]: row["name"] for row in self.database.fetch_all("SELECT id,name FROM suppliers")
+        }
+        query = (q or "").strip().casefold()
+        items = []
+        for row in self.database.fetch_all(
+            """SELECT * FROM evidence WHERE confidentiality='reusable'
+               AND evidence_status IN ('supported','supplier_stated')
+               ORDER BY created_at DESC,id DESC"""
+        ):
+            case = by_id.get(row["case_id"])
+            if not case or (case_id and row["case_id"] != case_id):
+                continue
+            decoded = self._decode_json_fields(row, "value_json")
+            if query and not any(
+                query in str(decoded.get(key) or "").casefold()
+                for key in ("claim_key", "source_label", "passage", "value")
+            ):
+                continue
+            valid_until = row.get("valid_until")
+            if not valid_until:
+                freshness_warning = "No expiry supplied; recheck required."
+            elif valid_until <= as_of:
+                freshness_warning = "Recorded validity has expired; recheck required."
+            else:
+                freshness_warning = None
+            items.append({
+                **decoded, "case_title": case["title"],
+                "category": case["category"], "jurisdiction": case["jurisdiction"],
+                "data_label": case["data_label"],
+                "supplier_name": suppliers.get(row["supplier_id"]),
+                "freshness_warning": freshness_warning,
+                "destination": {"case_id": row["case_id"], "view": "evidence", "evidence_id": row["id"]},
+            })
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "limit": limit,
+        }
+        page, next_cursor, _ = self._portfolio_page(
+            items, filters=filters, limit=limit, cursor=cursor,
+            as_of=as_of, time_key="created_at",
+        )
+        return {
+            "as_of": as_of, "data_class": data_class, "filters": filters,
+            "counts": {"permitted_observations": len(items)}, "items": page,
+            "total": len(items), "next_cursor": next_cursor, "warnings": [],
+        }
 
     def get_case(self, case_id: str) -> dict[str, Any] | None:
         row = self.database.fetch_one("SELECT * FROM cases WHERE id=?", (case_id,))

@@ -1,0 +1,36 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "Implemented and verified",
+  "approval": "The user directly instructed 'fix' after reviewing the exact timestamp-only refresh cause and bounded correction.",
+  "baseline_commit": "c73e32d274d69d64c3bbbb5f83f0da490c1ecda1",
+  "problem": "The three-second read poll compared volatile as_of timestamps, so unchanged responses rebuilt Command and portfolio DOM. Navigation was also rebuilt after every unchanged case-list poll.",
+  "bounded_change": [
+    "Keep the three-second read poll.",
+    "Exclude only response-level as_of fields from material portfolio comparison.",
+    "Re-render Command, navigation and portfolio workspaces only when sourcing content or an error state changes.",
+    "Retain the exact lease-expiry refresh that changes recorded execution truth.",
+    "Add a focused regression test proving timestamp-only equality and material-change inequality."
+  ],
+  "affected_representations": [
+    "web/src/app.js",
+    "web/src/portfolio.js",
+    "web/src/index.html",
+    "web/tests/buyer-workspace.test.js",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "docs/governance/implementation/SAQR_POLLING_STABILITY_2026-10-07.json"
+  ],
+  "exclusions": [
+    "No polling interval, backend API, database, sourcing state, agent, authority, ACC, model, brand, Master Proposal or assessment change.",
+    "No phone or tablet work.",
+    "No Unit B or Unit C capability."
+  ],
+  "verification": {
+    "web": "Syntax checks, 24 focused Node tests and static build passed",
+    "backend_regression": "56 tests passed; one existing FastAPI/Starlette TestClient deprecation warning",
+    "browser": "Passed in an isolated Codex in-app browser on localhost:4311. The Cases region selector retained focus for 10.5 seconds across more than three poll cycles. The Command scan advanced continuously across repeated polls and reset only at its declared nine-second CSS cycle. No browser warnings or errors were recorded.",
+    "source_and_brand": "Passed: locked proposal SHA-256 matches SOURCE_LOCK, all 20 BRAND_LOCK v12.0 asset hashes match, and protected paths are unchanged",
+    "diff": "git diff --check passed before commit"
+  }
+}

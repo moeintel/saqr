@@ -28,6 +28,7 @@ import {
 import { buildCasePayload } from "../src/requests/form.js";
 import { renderAuthority } from "../src/cases/authority.js";
 import { renderResearchEvidence, renderSettings, renderSystemRecord } from "../src/secondary-views.js";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "../src/portfolio.js";
 
 function caseRecord(overrides = {}) {
   return {
@@ -135,6 +136,8 @@ test("buyer queue gives unresolved questions priority", () => {
   const item = caseRecord({ open_question_count: 2 });
   assert.equal(caseBucket(item), "Needs you");
   assert.match(nextAction(item).reason, /2 unresolved buyer questions/);
+  assert.equal(caseBucket(caseRecord({ buyer_attention: { needs_buyer: true } })), "Needs you");
+  assert.equal(caseBucket(caseRecord({ replies_needing_review: 1 })), "Needs you");
 });
 
 test("work and decision state stay separate", () => {
@@ -213,6 +216,8 @@ test("regional command presents recorded cases and the next real action", () => 
       event_type: "case_created",
       created_at: "2026-10-06T12:00:00Z",
     },
+    location: { region: null, label: "UAE" },
+    execution: { case_processing: false, confirmed_executing_role: null, state: "not_started" },
   });
   const html = renderSourcingDesk([item]);
   assert.match(html, /See the sourcing field before opening a case\./);
@@ -228,6 +233,65 @@ test("regional command presents recorded cases and the next real action", () => 
   assert.match(html, /Commercial authority remains with the buyer/);
   assert.match(html, /does not invent location, progress, savings or confidence/i);
   assert.doesNotMatch(html, /data-(?:confidence|savings)-score/i);
+});
+
+test("recorded command does not turn a processing case into a live specialist claim", () => {
+  const asOf = new Date().toISOString();
+  const leaseUntil = new Date(Date.now() + 60_000).toISOString();
+  const item = caseRecord({
+    jurisdiction: "Abu Dhabi, UAE",
+    location: { region: "abu_dhabi", label: "Abu Dhabi, UAE" },
+    execution: { case_processing: true, confirmed_executing_role: null, state: "running", lease_until: leaseUntil, recorded_stage: "research" },
+    run: { stage: "research", status: "running", reason: "Processing the saved case", steps: {} },
+  });
+  const html = renderSourcingDesk([item], {
+    summary: { as_of: asOf, counts: { cases: 1, processing_cases: 1 }, roles: [{ assignments: 1 }] },
+  });
+  assert.match(html, /Case processing/);
+  assert.match(html, /executing specialist role is not confirmed/i);
+  assert.doesNotMatch(html, /Working now/);
+  assert.match(html, /Processing cases/);
+  assert.match(html, /Roles assigned/);
+});
+
+test("portfolio workspaces preserve source context and controlled empty states", () => {
+  const summary = {
+    as_of: "2026-10-07T10:00:00Z", data_class: "recorded",
+    counts: { cases: 1, processing_cases: 0, needs_buyer_cases: 1, unmapped_cases: 0, supplier_records: 1, quotation_revisions: 1 },
+    items: [], total: 1,
+  };
+  const supplierHtml = renderPortfolioWorkspace("suppliers", {
+    summary,
+    data: {
+      as_of: summary.as_of, total: 1, counts: { supplier_records: 1 },
+      items: [{ id: "supplier-1", case_id: "case-1", case_title: "Task chairs", name: "Northstar", website: null, qualification_status: "candidate", latest_quotation: null, pending_replies: 1 }],
+    },
+  });
+  assert.match(supplierHtml, /Case-linked supplier record/);
+  assert.match(supplierHtml, /data-case="case-1"/);
+  assert.match(supplierHtml, /data-view="suppliers"/);
+  assert.match(supplierHtml, /data-supplier="supplier-1"/);
+  assert.doesNotMatch(supplierHtml, /AI confidence|savings/i);
+
+  const emptyHtml = renderPortfolioWorkspace("knowledge", {
+    summary,
+    data: { as_of: summary.as_of, total: 0, counts: { permitted_observations: 0 }, items: [] },
+  });
+  assert.match(emptyHtml, /Missing data is not replaced with demo content/);
+  assert.match(emptyHtml, /Searches saved records only/);
+});
+
+test("portfolio polling ignores timestamp-only snapshots and detects business changes", () => {
+  const first = {
+    as_of: "2026-10-07T10:00:00Z",
+    counts: { cases: 3, needs_buyer_cases: 1 },
+    items: [{ id: "case-1", title: "Event photography", updated_at: "2026-10-07T09:00:00Z" }],
+  };
+  const nextPoll = { ...first, as_of: "2026-10-07T10:00:03Z" };
+  assert.equal(portfolioContentFingerprint(first), portfolioContentFingerprint(nextPoll));
+
+  const changed = { ...nextPoll, counts: { ...nextPoll.counts, needs_buyer_cases: 2 } };
+  assert.notEqual(portfolioContentFingerprint(first), portfolioContentFingerprint(changed));
 });
 
 test("regional command scenario exposes ten labelled illustrative cases", () => {
@@ -280,7 +344,7 @@ test("regional command does not infer an emirate from a UAE-wide case", () => {
   assert.equal(recordedEmirate(caseRecord({ jurisdiction: "Ras Al Khaimah" })), "Ras Al Khaimah");
 });
 
-test("agent field derives engagement from saved workflow steps", () => {
+test("agent field derives assignments but does not infer live engagement", () => {
   const item = caseRecord({
     title: "Leadership event photography",
     run: {
@@ -297,7 +361,7 @@ test("agent field derives engagement from saved workflow steps", () => {
   const agents = Object.fromEntries(agentPortfolio([item]).map((agent) => [agent.stage, agent]));
   assert.equal(agents.brief.assignments.length, 1);
   assert.equal(agents.research.assignments.length, 1);
-  assert.equal(agents.outreach.active.length, 1);
+  assert.equal(agents.outreach.active.length, 0);
   assert.equal(agents.outreach.buyer.length, 1);
   assert.equal(agents.qualification.assignments.length, 0);
 });

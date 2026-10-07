@@ -15,7 +15,7 @@
         if (appearances.has(saved.appearance)) document.documentElement.dataset.appearance = saved.appearance;
       } catch {}
     </script>
-    <link rel="stylesheet" href="/src/styles.css?v=20261007-1" />
+    <link rel="stylesheet" href="/src/styles.css?v=20261007-2" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
@@ -29,13 +29,19 @@
           <span>Autonomous Sourcing Intelligence</span>
         </div>
         <button id="sourcing-desk" class="desk-nav" type="button">
-          <span aria-hidden="true">⌂</span><span><strong>Sourcing desk</strong><small>Cases needing your attention</small></span>
+          <span aria-hidden="true">⌂</span><span><strong>Command</strong><small>Regional sourcing field</small></span>
         </button>
+        <nav class="portfolio-nav" aria-label="Portfolio workspaces">
+          <button id="cases-nav" type="button" data-portfolio-page="cases"><span aria-hidden="true">□</span><span><strong>Cases</strong><small>Attention and readiness</small></span></button>
+          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers"><span aria-hidden="true">◇</span><span><strong>Suppliers</strong><small>Records in case context</small></span></button>
+          <button id="quotations-nav" type="button" data-portfolio-page="quotations"><span aria-hidden="true">≋</span><span><strong>Quotations</strong><small>Replies and revisions</small></span></button>
+          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge"><span aria-hidden="true">◉</span><span><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
+        </nav>
         <button id="new-request" class="button button-primary" type="button">
           New sourcing request
         </button>
         <div class="nav-label">
-          SOURCING CASES <span id="case-count" class="count">0</span>
+          CURRENT CASES <span id="case-count" class="count">0</span>
         </div>
         <select
           id="mobile-case-select"
@@ -285,6 +291,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261007-1"></script>
+    <script type="module" src="/src/app.js?v=20261007-3"></script>
   </body>
 </html>

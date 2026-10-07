@@ -1,0 +1,35 @@
+SAQR — COMMAND WORKSPACE IMPLEMENTATION
+For Sol 5.6 or Sol 6
+
+Authority and entry point
+Work in /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr.
+Read AGENTS.md and docs/reviews/2026-10-07-command-implementation/PROPOSAL.html, edition 2.
+This prompt is an execution guide, not approval by itself. Follow the delivery units explicitly approved in the user's message. An explicit approval of Unit A includes its composition, Settings and A0–A6 packets; do not ask again for those same changes. Preparation and review remain allowed without changing the live product.
+
+1. Inspect before coding
+Read the locked Master Proposal v1.1, source lock, brand lock, current implementation-status/runbook, current Git diff and latest history. The inspected planning baseline is eed0f5f; inspect newer work rather than resetting to it. Authority versioning, its stale-work protection and the Settings/System Record/Research Evidence screens already exist. Migration 003 is occupied. State what already exists and the smallest approved change for the current packet. Preserve unrelated work and user runtime data.
+
+2. Implement Unit A in verified packets
+Follow A0 → A1 → A2 → A3 → A4 → A5 → A6 in the proposal. Reuse Python/FastAPI/SQLite, vanilla JS, current routes, source inspector, workflow commands, theme tokens and locked assets. Add only the read routes and small modules consumed by each packet. No replacement app, generic dashboard template, new framework, event bus, model router, supplier-master system or training infrastructure. Use deterministic logic for counts, filters, search and controls. K2 stays behind the shared Model Service. Do not change intake extraction, authority rules, comparison logic or ACC research methods to make a screen appear finished.
+
+3. Treat the acceptance contracts as implementation requirements
+V1–V5 specify composition, density, map layering, source/action rail and motion. S1–S5 specify Settings, persistence, all six style/appearance pairs, the permanently dark map, Mira/Rami and effective reduced motion. D1–D5 specify data classes, counts, source IDs, freshness, bounded search and paging. N1–N3 preserve case links, portfolio URLs, Back and unsaved drafts. Read and apply each requirement; do not substitute your interpretation of “premium.”
+
+A leased running case is not proof that its old saved stage is the currently executing role. Use “Case processing · last recorded stage” unless persisted matching action evidence confirms role execution. Waiting/queued/blocked cases must not pulse as working. Every supplier, quotation, condition and decision opens its exact recorded context. Normalized supplier names never prove unique company identity. A raw reply remains pending even after another quote is captured. Authority-version changes, including restoration of older values, must keep earlier work stale.
+
+4. Verify the actual app and preserve the source of truth
+Use an isolated labelled database/mailbox and test ports for mutations. Complete both end-to-end buyer journeys, the scenario matrix, focused behavior tests and repository checks:
+  cd backend
+  uv run pytest
+  cd ../web
+  npm run check
+  npm test
+  npm run build
+Inspect 1440×900, 1920×1080 and 1280×800 desktop states, every theme pair, keyboard/Back, unknown/loading/error states and reduced motion. Verify motion over multiple polling cycles, not just screenshots. Record actual timings against the proposed performance targets. Fix defects introduced by this approved work; report unrelated baseline defects separately. A green build without interaction/visual evidence cannot close a packet.
+
+Preserve Master Proposal v1.1, historical v1.0, all locked brand files, research designs and unrelated assessment exports. Keep the five exact business roles, one durable case, accumulating evidence, ACC responsibilities, autonomous routine actions within mandate and buyer commercial authority. Mobile/tablet, awards/payments, capstone SFT/DPO/LoRA and learned ACC remain outside this upgrade.
+
+5. Continue until the approved unit passes, with an honest release boundary
+Maintain one dated implementation record using the existing governance pattern: approved edition/hash and units, baseline, packet, changed paths, commands/results, visual evidence, remaining dependencies and next step. Resume from that record and the actual diff after context changes. Do not stop after scaffolding, a mockup, an unused endpoint or the first screen. Commit/push only under the applicable user instruction and after inspecting the scoped diff. Never include credentials, .env, runtime databases/mailboxes or unrelated changes.
+
+Units B and C require the exact provider/permissions/identity/hosting/pilot inputs listed in their entry packets. Continue authorized local work while those inputs are pending. Do not select providers, contact suppliers, expose the app, invent readiness or relax controls just to report completion. Update implementation-status/runbook/governance for delivered behavior only. Finish with completed packets, verification evidence and concrete remaining external dependencies. Unit A completion means the local buyer workspace is complete; it does not mean production sourcing or academic evaluations are complete.

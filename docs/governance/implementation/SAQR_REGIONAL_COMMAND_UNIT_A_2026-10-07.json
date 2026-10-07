@@ -1,0 +1,79 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "Unit A implemented and verified; Units B and C remain external work",
+  "approval": {
+    "user_instruction": "Proceed",
+    "approved_scope": "Unit A, packets A0 through A6, including the composition, Settings contract, data contracts, route contract and desktop acceptance plan in the approved proposal",
+    "approved_review": "docs/reviews/2026-10-07-command-implementation/PROPOSAL.html",
+    "approved_review_sha256": "b4754a5abdb0616a38a586c174ed097e3c8bec2b2d8886ca7373771a2ea340a9"
+  },
+  "baseline_commit": "eed0f5f275a91b3b1b53df3e90357c69932c9728",
+  "delivered_packets": [
+    "A0 — baseline, locked-source and runtime isolation recorded",
+    "A1 — read-only portfolio summary and five-role projections",
+    "A2 — desktop Command shell, five destinations and six appearance pairs",
+    "A3 — case-linked supplier and current-quotation/revision reads",
+    "A4 — saved activity, permitted knowledge and deterministic local search",
+    "A5 — distinct role states, scan, reduced motion and unchanged locked falcon sequence",
+    "A6 — automated, browser, failure-state, performance, source-lock and scoped-diff acceptance"
+  ],
+  "implemented_behavior": [
+    "Command, Cases, Suppliers, Quotations and Evidence & knowledge are top-level portfolio destinations.",
+    "Recorded records are the default; the ten-case scenario is explicitly labelled fixture data.",
+    "Buyer attention is independent of execution state and does not rewrite saved run status.",
+    "Current quotation counts remain distinct from retained quotation revision counts.",
+    "All portfolio reads use bounded filters, keyset cursors and one SQLite read snapshot without writing on GET.",
+    "Saved-record search is deterministic and makes no model call or market-discovery claim.",
+    "Supplier, quotation, reply and evidence results retain exact existing case destinations and source context.",
+    "Precision, Editorial and Command styles each support light and dark chrome; the map stays dark and reduced motion is respected."
+  ],
+  "changed_representations": [
+    "backend portfolio read contracts, routes, snapshot support and repository projections",
+    "web portfolio module, navigation, Command workspace, Settings, styles and case-link integration",
+    "focused backend and web tests",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "approved review artifacts under docs/reviews/2026-10-07-*"
+  ],
+  "verification": {
+    "backend": "56 tests passed; one existing FastAPI/Starlette TestClient deprecation warning",
+    "web": "Syntax checks, 23 focused Node tests and static build passed",
+    "performance_fixture": {
+      "data": "100 fixture cases, 1,000 suppliers, 2,000 quotation revisions and 10,000 audit events",
+      "portfolio_summary_ms": {"median": 122.67, "p95": 127.93, "max": 138.80},
+      "local_search_ms": {"median": 483.98, "p95": 495.36, "max": 500.81},
+      "approved_p95_target_ms": 500,
+      "result": "passed"
+    },
+    "browser": {
+      "tool": "isolated Codex in-app browser at localhost:4311; no desktop or user-window capture used for final acceptance",
+      "viewports": ["1280x800", "1440x900", "1920x1080"],
+      "geometry": [
+        "1280x800: navigation 184px, command field right edge 1280px, page 1280x800, all five role rows visible",
+        "1440x900: navigation 208px, command field width 1232px, right edge 1440px, bottom 900px",
+        "1920x1080: navigation 216px, header 72px, operating field 887px, rail 360px and case strip 120px"
+      ],
+      "interaction": "six appearance pairs, map keyboard selection, search and filters, supplier/quotation deep links, Back/Forward restoration, recorded/fixture empty states, reduced motion, scan motion and the complete locked falcon interval passed",
+      "failure_state": "after an API outage, the last three case cards remained visible and the workspace reported the refresh failure instead of showing an empty portfolio",
+      "evidence_note": "Visual acceptance was observed and emitted from the isolated browser session. Images were not persisted as desktop screenshots, following the user's instruction."
+    },
+    "source_lock": "Passed: docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md SHA-256 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "brand": "Passed: all 20 file hashes declared by brand/BRAND_LOCK.json version 12.0 match; no brand asset or lock file is included in the scoped change.",
+    "diff": "git diff --check passed before commit"
+  },
+  "explicit_exclusions": [
+    "No phone or tablet redesign or acceptance work; both remain deferred.",
+    "No live discovery provider, mailbox integration, supplier contact or purchasing action.",
+    "No shared authentication, case access control, hosting or external deployment.",
+    "No new model route, model-routing layer, K2-specific application logic or training work.",
+    "No change to the Master Proposal, assessment packages, research questions, agents, buyer authority, ACC methods or deterministic commercial controls.",
+    "No claim that Unit B, Unit C, a production pilot or academic evaluation is complete."
+  ],
+  "remaining_external_dependencies": [
+    "permitted discovery provider and sources",
+    "authorized mailbox, test recipients and supplier-contact mandate",
+    "shared identity, case access policy, hosting and secret-management decisions",
+    "authentic cases, independent reviewers and controlled pilot authorization"
+  ]
+}

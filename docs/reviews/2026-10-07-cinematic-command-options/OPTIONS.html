@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saqr · Premium Regional Command Options</title>
+  <style>
+    @font-face { font-family: Inter; src: url("../../../web/src/assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Inter; src: url("../../../web/src/assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: SourceSerif; src: url("../../../web/src/assets/fonts/SourceSerif4-Regular.ttf") format("truetype"); font-weight: 400; }
+
+    :root {
+      --paper: #ece9e0;
+      --ink: #101a20;
+      --body: #435057;
+      --night: #061118;
+      --night-2: #0a1b25;
+      --night-3: #102b37;
+      --cream: #f5efe2;
+      --cyan: #77e8e0;
+      --cyan-2: #46bfc2;
+      --gold: #d5a24a;
+      --gold-soft: #f0d08f;
+      --line: rgb(167 205 210 / 20%);
+      --glass: rgb(7 23 32 / 84%);
+      --muted: rgb(226 237 235 / 55%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 76% -10%, rgb(67 123 128 / 13%), transparent 33%),
+        linear-gradient(180deg, #f4f1e9, var(--paper));
+      font: 15px/1.55 Inter, system-ui, sans-serif;
+    }
+    button { font: inherit; }
+    .page { max-width: 1720px; margin: 0 auto; padding: 34px 30px 80px; }
+    .review-head { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: end; margin-bottom: 28px; }
+    .kicker { display: block; color: #8b682e; font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { max-width: 900px; margin-top: 11px; font: 400 clamp(42px, 5vw, 76px)/.98 SourceSerif, Georgia, serif; letter-spacing: -.035em; }
+    .review-head p { color: var(--body); font-size: 14px; }
+    .truth-note { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--gold); }
+
+    .option-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      padding: 8px;
+      border: 1px solid #c7c8c0;
+      background: rgb(244 241 233 / 92%);
+      box-shadow: 0 12px 28px rgb(31 42 46 / 8%);
+      backdrop-filter: blur(16px);
+    }
+    .option-bar button { padding: 13px 18px; border: 0; color: #4d585b; background: transparent; text-align: left; cursor: pointer; }
+    .option-bar button span, .option-bar button strong { display: block; }
+    .option-bar button span { margin-bottom: 4px; color: #89724d; font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .option-bar button strong { color: inherit; font-size: 13px; }
+    .option-bar button[aria-selected="true"] { color: #f8f2e6; background: #0b1a22; }
+    .option-bar button[aria-selected="true"] span { color: #efc679; }
+
+    .mockup-wrap { margin-top: 18px; }
+    .mockup { display: none; position: relative; aspect-ratio: 16 / 9; min-height: 650px; overflow: hidden; color: #e9efeb; background: var(--night); box-shadow: 0 30px 80px rgb(12 25 30 / 24%); container-type: inline-size; }
+    .mockup.is-active { display: block; animation: option-in 520ms cubic-bezier(.2,.75,.2,1) both; }
+    .mockup button { color: inherit; }
+    .preview-flag { position: absolute; z-index: 15; top: 12px; right: 16px; padding: 6px 9px; border: 1px solid rgb(239 198 121 / 32%); color: #efca87; background: rgb(5 16 23 / 82%); font-size: 8px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+
+    /* Shared operating atoms */
+    .glass { border: 1px solid rgb(152 219 221 / 24%); background: linear-gradient(150deg, rgb(12 35 46 / 93%), rgb(4 17 25 / 86%)); box-shadow: inset 0 1px rgb(255 255 255 / 4%), 0 16px 40px rgb(0 0 0 / 17%); backdrop-filter: blur(14px); }
+    .micro { color: #91a5a8; font-size: 8px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .metric { font: 400 24px/1 SourceSerif, Georgia, serif; color: #fff7e7; }
+    .tiny-list { display: grid; gap: 5px; margin-top: 11px; font-size: 9px; }
+    .tiny-list div { display: flex; justify-content: space-between; gap: 12px; color: #c7d2d0; }
+    .tiny-list b { color: #f3ecdc; font-weight: 600; }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { padding: 6px 10px; border: 1px solid rgb(161 205 208 / 20%); border-radius: 999px; color: #b8c7c7; background: rgb(2 14 21 / 38%); font-size: 8px; }
+    .pill.active { border-color: rgb(213 162 74 / 66%); color: #f0d18e; background: rgb(213 162 74 / 10%); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .status-dot.gold { background: #eab65f; box-shadow: 0 0 12px #eab65f; }
+    .status-dot.violet { background: #b29bea; box-shadow: 0 0 12px #b29bea; }
+    .map-grid { position: absolute; inset: 0; opacity: .28; background-image: linear-gradient(rgb(129 191 194 / 12%) 1px, transparent 1px), linear-gradient(90deg, rgb(129 191 194 / 12%) 1px, transparent 1px); background-size: 6.5% 9%; mask-image: linear-gradient(180deg, transparent 0, black 17%, black 86%, transparent); }
+    .uae-map { position: absolute; background: url("../../../web/src/assets/uae-emirates.svg") center / contain no-repeat; filter: grayscale(1) brightness(.72) sepia(.65) hue-rotate(128deg) saturate(1.3); opacity: .7; }
+    .route-layer { position: absolute; overflow: visible; }
+    .route-layer path { fill: none; stroke: var(--cyan); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 5 8; filter: drop-shadow(0 0 4px var(--cyan)); animation: route-flow 6s linear infinite; }
+    .route-layer path.gold { stroke: #e2b35f; filter: drop-shadow(0 0 4px #e2b35f); animation-duration: 8s; }
+    .beacon { position: absolute; width: 10px; height: 10px; border: 2px solid #dbf5ed; border-radius: 50%; background: #4ec5c5; box-shadow: 0 0 0 7px rgb(77 199 199 / 11%), 0 0 18px #65ddd6; animation: beacon 2.8s ease-out infinite; }
+    .beacon.gold { background: #d8a648; box-shadow: 0 0 0 7px rgb(216 166 72 / 11%), 0 0 18px #d8a648; }
+    .scan { position: absolute; z-index: 3; left: 0; right: 0; height: 1px; opacity: .75; background: linear-gradient(90deg, transparent, #65e2df 34%, #fff1c4 51%, #65e2df 68%, transparent); box-shadow: 0 0 16px rgb(92 224 220 / 55%); animation: scan 6.8s cubic-bezier(.36,.04,.42,1) infinite; }
+    .agent-mark { display: grid; grid-template-columns: 24px 1fr; gap: 9px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgb(181 219 218 / 10%); }
+    .agent-mark i { display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid rgb(119 232 224 / 38%); border-radius: 50%; color: #8ef0e6; background: rgb(80 194 193 / 8%); font: normal 600 8px/1 Inter; box-shadow: inset 0 0 12px rgb(91 222 216 / 7%); }
+    .agent-mark strong, .agent-mark small { display: block; }
+    .agent-mark strong { font-size: 9px; font-weight: 600; }
+    .agent-mark small { margin-top: 2px; color: #8fa5a7; font-size: 7px; }
+    .agent-mark[data-state="attention"] i { border-color: rgb(226 179 95 / 56%); color: #edc270; }
+    .agent-mark[data-state="ready"] i { border-color: rgb(178 155 234 / 58%); color: #c7b6ef; }
+
+    /* Option 1 — Cinematic Regional Command */
+    .cinematic { background: #02080d; }
+    .cinematic .room {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgb(2 8 13 / 9%) 0 70%, rgb(1 7 11 / 76%) 89%),
+        url("../../../brand/reference/command-dashboard-reference.png") center / cover no-repeat;
+      transform: scale(1.012);
+      animation: room-breathe 14s ease-in-out infinite alternate;
+    }
+    .cinematic .screen {
+      position: absolute;
+      z-index: 2;
+      inset: 5.5% 8.8% 18.5% 9.6%;
+      display: grid;
+      grid-template-columns: 11.5% minmax(0, 1fr) 18%;
+      overflow: hidden;
+      border: 1px solid rgb(167 222 222 / 20%);
+      border-radius: 3px 3px 28px 28px;
+      background:
+        radial-gradient(circle at 55% 50%, rgb(31 90 103 / 22%), transparent 43%),
+        linear-gradient(145deg, rgb(5 20 29 / 98%), rgb(4 16 24 / 96%));
+      box-shadow: 0 0 70px rgb(55 169 178 / 10%), inset 0 1px rgb(255 255 255 / 4%);
+    }
+    .cinematic .screen::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(112deg, rgb(255 255 255 / 4%), transparent 20% 76%, rgb(255 255 255 / 2%)); }
+    .cinematic-nav { position: relative; z-index: 4; padding: 22px 14px; border-right: 1px solid var(--line); background: rgb(5 18 26 / 80%); }
+    .mini-brand { margin-bottom: 22px; }
+    .mini-brand strong { display: block; font: 400 25px/1 SourceSerif, Georgia, serif; color: var(--cream); }
+    .mini-brand span { display: block; margin-top: 5px; color: #789195; font-size: 6px; letter-spacing: .16em; text-transform: uppercase; }
+    .cinematic-nav nav { display: grid; gap: 4px; }
+    .cinematic-nav button { display: grid; grid-template-columns: 19px 1fr; gap: 7px; align-items: center; padding: 8px; border: 0; border-left: 1px solid transparent; color: #9bb0b2; background: transparent; font-size: 8px; text-align: left; cursor: pointer; }
+    .cinematic-nav button i { color: #8ce0dd; font-style: normal; }
+    .cinematic-nav button.active { border-left-color: #dbab56; color: #fff1d5; background: linear-gradient(90deg, rgb(216 169 85 / 9%), transparent); }
+    .cinematic-nav .motto { position: absolute; left: 20px; right: 12px; bottom: 18px; color: #71878a; font: 400 9px/1.65 SourceSerif, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; }
+    .cinema-core { position: relative; min-width: 0; overflow: hidden; }
+    .cinema-top { position: relative; z-index: 8; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .search { display: flex; align-items: center; gap: 9px; width: 45%; min-width: 250px; height: 32px; padding: 0 12px; border: 1px solid rgb(119 190 198 / 33%); border-radius: 6px; color: #9fb5b7; background: rgb(13 38 51 / 74%); box-shadow: inset 0 0 25px rgb(87 184 194 / 5%); font-size: 8px; }
+    .search b { color: #d8e8e7; font-size: 13px; font-weight: 400; }
+    .cinema-map { position: absolute; inset: 63px 0 83px; overflow: hidden; }
+    .cinema-map .uae-map { inset: 5% 9% 1% 6%; transform: rotate(-2deg) scale(.88); opacity: .54; }
+    .cinema-map .route-layer { inset: 0; width: 100%; height: 100%; }
+    .cinema-map .scan { top: 10%; }
+    .cinema-map .floating-card { position: absolute; z-index: 5; width: 148px; padding: 12px; border-radius: 6px; }
+    .cinema-map .suppliers { top: 13%; left: 7%; }
+    .cinema-map .quotes { top: 10%; right: 9%; }
+    .cinema-map .cases { right: 19%; bottom: 14%; }
+    .floating-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .floating-card header span { color: #b8c8c6; font-size: 8px; }
+    .floating-card footer { margin-top: 9px; color: #77dad5; font-size: 7px; }
+    .city-label { position: absolute; z-index: 4; color: #b7cfce; font-size: 7px; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 8px #061118; }
+    .city-label.abudhabi { left: 36%; top: 64%; }
+    .city-label.dubai { left: 66%; top: 42%; }
+    .city-label.sharjah { left: 73%; top: 31%; }
+    .cinema-map .b1 { left: 42%; top: 63%; }
+    .cinema-map .b2 { left: 67%; top: 42%; animation-delay: .6s; }
+    .cinema-map .b3 { left: 76%; top: 31%; animation-delay: 1.2s; }
+    .cinema-map .b4 { left: 56%; top: 28%; animation-delay: 1.8s; }
+    .case-deck { position: absolute; z-index: 8; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 92px repeat(4, minmax(0, 1fr)); height: 83px; border-top: 1px solid var(--line); background: rgb(4 16 24 / 94%); }
+    .case-deck > * { padding: 12px; border-right: 1px solid rgb(166 212 214 / 10%); }
+    .case-deck .deck-title { color: #b9c8c8; font-size: 8px; }
+    .case-card strong, .case-card small { display: block; }
+    .case-card strong { color: #e9eee8; font-size: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .case-card small { margin-top: 5px; color: #738e91; font-size: 7px; }
+    .case-card i { display: block; width: 42%; height: 2px; margin-top: 10px; background: linear-gradient(90deg, var(--cyan), transparent); box-shadow: 0 0 8px var(--cyan); }
+    .case-card.alert i { background: linear-gradient(90deg, #e2ae54, transparent); box-shadow: 0 0 8px #e2ae54; }
+    .cinema-rail { position: relative; z-index: 6; padding: 17px 14px; border-left: 1px solid var(--line); background: rgb(5 18 26 / 83%); }
+    .rail-block + .rail-block { margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .rail-block h4 { margin: 4px 0 8px; font: 400 14px/1 SourceSerif, Georgia, serif; color: var(--cream); }
+    .live-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 7px; align-items: start; padding: 7px 0; color: #aebdbc; font-size: 7px; }
+    .live-row time { color: #617b7f; }
+    .cinema-foot { position: absolute; z-index: 3; left: 11%; bottom: 4.7%; display: flex; align-items: center; gap: 10px; color: rgb(242 226 194 / 65%); font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .cinema-foot::before { content: ""; width: 28px; height: 1px; background: #d6a750; }
+
+    /* Option 2 — Regional Intelligence Canvas */
+    .atlas { background: radial-gradient(circle at 48% 42%, #133647 0, #081b25 44%, #040d13 88%); }
+    .atlas::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / 2%), transparent 17% 82%, rgb(255 255 255 / 2%)); pointer-events: none; }
+    .atlas-shell { position: absolute; inset: 0; display: grid; grid-template-columns: 15% minmax(0, 1fr) 23%; }
+    .atlas-nav { padding: 27px 20px; border-right: 1px solid var(--line); background: rgb(4 15 22 / 69%); }
+    .atlas-brand { display: flex; align-items: center; gap: 11px; }
+    .atlas-brand img { width: 36px; height: 36px; object-fit: contain; filter: sepia(1) saturate(.7) brightness(1.35); }
+    .atlas-brand strong { display: block; color: var(--cream); font: 400 23px/1 SourceSerif, Georgia, serif; }
+    .atlas-brand small { color: #71888b; font-size: 6px; letter-spacing: .12em; text-transform: uppercase; }
+    .atlas-nav nav { display: grid; gap: 4px; margin-top: 35px; }
+    .atlas-nav button { display: flex; justify-content: space-between; padding: 10px 7px; border: 0; border-bottom: 1px solid rgb(174 215 215 / 8%); color: #879b9e; background: transparent; font-size: 8px; text-align: left; cursor: pointer; }
+    .atlas-nav button.active { color: #f5e9cf; }
+    .atlas-nav button span:last-child { color: #5e777a; }
+    .atlas-nav .authority { position: absolute; left: 20px; bottom: 25px; width: 11%; color: #6f8487; font-size: 7px; }
+    .atlas-main { position: relative; min-width: 0; overflow: hidden; }
+    .atlas-head { position: relative; z-index: 7; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 22px 26px 17px; }
+    .atlas-head h2 { font: 400 28px/1.05 SourceSerif, Georgia, serif; color: var(--cream); }
+    .atlas-head p { margin-top: 5px; color: #819699; font-size: 8px; }
+    .atlas-metrics { display: flex; gap: 20px; }
+    .atlas-metrics div { min-width: 56px; padding-left: 13px; border-left: 1px solid var(--line); }
+    .atlas-metrics strong, .atlas-metrics span { display: block; }
+    .atlas-metrics strong { color: #f7ecd7; font: 400 20px/1 SourceSerif, Georgia, serif; }
+    .atlas-metrics span { margin-top: 4px; color: #70878a; font-size: 6px; letter-spacing: .1em; text-transform: uppercase; }
+    .atlas-map { position: absolute; inset: 91px 0 112px; border-top: 1px solid rgb(169 214 215 / 12%); border-bottom: 1px solid rgb(169 214 215 / 12%); overflow: hidden; }
+    .atlas-map .uae-map { inset: 2% 5% 2% 1%; transform: scale(.94); opacity: .65; }
+    .atlas-map .scan { top: 12%; }
+    .atlas-map .route-layer { inset: 0; width: 100%; height: 100%; }
+    .atlas-map .region-name { position: absolute; color: #d2dfdb; font: 400 10px/1 SourceSerif, Georgia, serif; text-shadow: 0 0 10px #031017; }
+    .atlas-map .region-name small { display: block; margin-top: 3px; color: #799094; font: 6px/1 Inter; letter-spacing: .1em; text-transform: uppercase; }
+    .atlas-map .abu { left: 34%; top: 63%; }
+    .atlas-map .dub { left: 67%; top: 40%; }
+    .atlas-map .sha { left: 75%; top: 27%; }
+    .mission-chip { position: absolute; z-index: 4; min-width: 120px; padding: 9px 10px; border: 1px solid rgb(105 205 203 / 25%); border-radius: 3px; background: rgb(4 19 27 / 87%); box-shadow: 0 12px 28px rgb(0 0 0 / 14%); }
+    .mission-chip span, .mission-chip strong { display: block; }
+    .mission-chip span { color: #65c7c6; font-size: 6px; letter-spacing: .1em; text-transform: uppercase; }
+    .mission-chip strong { margin-top: 4px; color: #ecf1ea; font-size: 8px; }
+    .mission-chip.one { left: 18%; top: 47%; }
+    .mission-chip.two { right: 12%; top: 23%; }
+    .mission-chip.three { left: 53%; bottom: 11%; border-color: rgb(221 171 80 / 29%); }
+    .mission-chip.three span { color: #ddb467; }
+    .atlas-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 130px repeat(5, 1fr); height: 112px; background: rgb(4 15 22 / 82%); }
+    .atlas-bottom > * { padding: 16px 13px; border-right: 1px solid rgb(164 207 208 / 10%); }
+    .atlas-bottom h4 { font: 400 15px/1.15 SourceSerif, Georgia, serif; color: var(--cream); }
+    .atlas-bottom p { margin-top: 6px; color: #70878a; font-size: 7px; }
+    .flow-agent { position: relative; }
+    .flow-agent::before { content: ""; position: absolute; top: 23px; left: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .flow-agent strong, .flow-agent small { display: block; padding-left: 14px; }
+    .flow-agent strong { color: #e4ece7; font-size: 8px; }
+    .flow-agent small { margin-top: 6px; color: #73898c; font-size: 7px; }
+    .atlas-rail { padding: 28px 18px; border-left: 1px solid var(--line); background: rgb(4 15 22 / 78%); }
+    .atlas-rail h3 { margin-top: 7px; font: 400 22px/1.05 SourceSerif, Georgia, serif; color: var(--cream); }
+    .atlas-rail > p { margin-top: 8px; color: #809497; font-size: 8px; }
+    .mission-focus { margin-top: 20px; padding: 14px; border-left: 2px solid #d5a24a; background: rgb(213 162 74 / 6%); }
+    .mission-focus strong, .mission-focus span { display: block; }
+    .mission-focus strong { color: #f5ebd8; font: 400 15px/1.1 SourceSerif, Georgia, serif; }
+    .mission-focus span { margin-top: 6px; color: #8fa2a3; font-size: 7px; }
+
+    /* Option 3 — Buyer Mission Control */
+    .mission { color: #16262d; background: #dedbd2; }
+    .mission-shell { position: absolute; inset: 0; display: grid; grid-template-columns: 13% minmax(0, 1fr); background: linear-gradient(135deg, #f3efe5, #dedbd2); }
+    .mission-nav { position: relative; padding: 25px 18px; color: #dee9e7; background: linear-gradient(180deg, #071923, #0b2029); }
+    .mission-nav h2 { color: #f5ecda; font: 400 26px/1 SourceSerif, Georgia, serif; }
+    .mission-nav p { margin-top: 6px; color: #769094; font-size: 7px; letter-spacing: .11em; text-transform: uppercase; }
+    .mission-nav nav { display: grid; gap: 4px; margin-top: 30px; }
+    .mission-nav button { padding: 9px 8px; border: 0; border-radius: 3px; color: #83999b; background: transparent; font-size: 8px; text-align: left; cursor: pointer; }
+    .mission-nav button.active { color: #f3e9d7; background: rgb(213 162 74 / 10%); box-shadow: inset 2px 0 #d5a24a; }
+    .mission-nav .powered { position: absolute; left: 18px; bottom: 22px; color: #71898c; font-size: 7px; }
+    .mission-nav .powered b { display: block; margin-top: 5px; color: #d8b46f; font-size: 9px; }
+    .mission-main { position: relative; display: grid; grid-template-rows: 92px minmax(0, 1fr); min-width: 0; }
+    .mission-head { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 20px 26px; border-bottom: 1px solid #c4c4bb; }
+    .mission-head h2 { font: 400 27px/1 SourceSerif, Georgia, serif; }
+    .mission-head p { margin-top: 5px; color: #657176; font-size: 8px; }
+    .mission-head button { padding: 10px 14px; border: 0; color: #f6eddb; background: #102b35; font-size: 8px; font-weight: 600; }
+    .mission-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, .75fr); gap: 0; min-height: 0; }
+    .mission-field { position: relative; overflow: hidden; color: #e8efeb; background: radial-gradient(circle at 52% 45%, #143a48, #071923 74%); }
+    .mission-field .uae-map { inset: 8% 7% 8% 4%; opacity: .67; transform: rotate(-1deg) scale(.92); }
+    .mission-field .route-layer { inset: 0; width: 100%; height: 100%; }
+    .mission-field .scan { top: 17%; }
+    .field-label { position: absolute; z-index: 5; top: 20px; left: 23px; }
+    .field-label h3 { margin-top: 6px; color: #f1eadc; font: 400 22px/1 SourceSerif, Georgia, serif; }
+    .mission-tooltip { position: absolute; z-index: 6; left: 44%; top: 34%; width: 180px; padding: 13px; border: 1px solid rgb(127 217 214 / 27%); color: #dce9e5; background: rgb(4 18 26 / 92%); box-shadow: 0 18px 38px rgb(0 0 0 / 24%); }
+    .mission-tooltip span { color: #63d4cf; font-size: 6px; letter-spacing: .12em; text-transform: uppercase; }
+    .mission-tooltip strong { display: block; margin-top: 5px; font: 400 14px/1.15 SourceSerif, Georgia, serif; }
+    .mission-tooltip p { margin-top: 6px; color: #829a9c; font-size: 7px; }
+    .decision-rail { overflow: hidden; color: #18292f; background: #f2efe7; }
+    .decision-head { padding: 21px 22px; border-bottom: 1px solid #d0d0c8; }
+    .decision-head h3 { margin-top: 5px; font: 400 22px/1.05 SourceSerif, Georgia, serif; }
+    .decision-head p { margin-top: 7px; color: #69767a; font-size: 8px; }
+    .next-move { margin: 16px 18px; padding: 14px; color: #efe8d9; background: #102d37; }
+    .next-move span { color: #dfb15a; font-size: 7px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+    .next-move strong { display: block; margin-top: 7px; font: 400 15px/1.15 SourceSerif, Georgia, serif; }
+    .next-move p { margin-top: 7px; color: #9eb0b0; font-size: 7px; }
+    .condition-list { padding: 0 18px; }
+    .condition { display: grid; grid-template-columns: 8px 1fr auto; gap: 9px; align-items: start; padding: 11px 0; border-bottom: 1px solid #d6d5ce; }
+    .condition strong, .condition small { display: block; }
+    .condition strong { font-size: 8px; }
+    .condition small { margin-top: 4px; color: #748084; font-size: 7px; }
+    .condition em { color: #8d6427; font-size: 7px; font-style: normal; }
+    .evidence-footer { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 18px; border: 1px solid #d1d0c8; }
+    .evidence-footer div { padding: 11px; border-right: 1px solid #d1d0c8; }
+    .evidence-footer div:last-child { border: 0; }
+    .evidence-footer strong, .evidence-footer span { display: block; }
+    .evidence-footer strong { font: 400 16px/1 SourceSerif, Georgia, serif; }
+    .evidence-footer span { margin-top: 4px; color: #6f7c80; font-size: 6px; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Explanation below mockup */
+    .option-notes { display: none; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 50px; padding: 34px 3px 54px; border-bottom: 1px solid #c6c7c0; }
+    .option-notes.is-active { display: grid; }
+    .option-notes h2 { font: 400 34px/1.05 SourceSerif, Georgia, serif; }
+    .option-notes > div > p { max-width: 760px; margin-top: 12px; color: var(--body); }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 24px; border: 1px solid #c8c9c1; background: #c8c9c1; }
+    .detail-grid article { padding: 17px; background: #f4f1e9; }
+    .detail-grid span { display: block; color: #8f6a2d; font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-grid strong { display: block; margin-top: 7px; font: 400 18px/1.15 SourceSerif, Georgia, serif; }
+    .detail-grid p { margin-top: 7px; color: #5a6568; font-size: 12px; }
+    .scorecard { padding: 22px; color: #e7ece7; background: #0c1c24; }
+    .scorecard h3 { font: 400 22px/1 SourceSerif, Georgia, serif; color: #f3ead7; }
+    .score { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 13px 0; border-bottom: 1px solid rgb(191 221 219 / 10%); }
+    .score span { color: #a1b0b0; font-size: 11px; }
+    .score b { color: #efc678; font-weight: 600; }
+    .scorecard p { margin-top: 16px; color: #809497; font-size: 11px; }
+
+    .proposal { padding-top: 54px; }
+    .proposal-head { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 55px; align-items: end; }
+    .proposal h2 { margin-top: 8px; font: 400 44px/1 SourceSerif, Georgia, serif; }
+    .proposal-head p { color: var(--body); }
+    .phases { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border: 1px solid #c7c8c0; }
+    .phase { min-height: 230px; padding: 22px; border-right: 1px solid #c7c8c0; }
+    .phase:last-child { border: 0; }
+    .phase > span { color: #976d2c; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .phase h3 { margin-top: 14px; font: 400 23px/1.05 SourceSerif, Georgia, serif; }
+    .phase p { margin-top: 10px; color: #5b6669; font-size: 12px; }
+    .phase ul { margin: 14px 0 0; padding-left: 17px; color: #39464a; font-size: 11px; }
+    .phase li + li { margin-top: 6px; }
+    .recommendation { display: grid; grid-template-columns: 1.25fr .75fr; margin-top: 28px; color: #e4ebe6; background: #0b1b23; }
+    .recommendation > div { padding: 28px; }
+    .recommendation > div + div { border-left: 1px solid rgb(180 218 217 / 13%); }
+    .recommendation h3 { font: 400 28px/1 SourceSerif, Georgia, serif; color: #f4ead7; }
+    .recommendation p { margin-top: 10px; color: #96a8a7; }
+    .recommendation strong { color: #efc778; }
+
+    @keyframes option-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes route-flow { to { stroke-dashoffset: -52; } }
+    @keyframes beacon { 0%, 35% { transform: scale(.82); opacity: .72; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(.82); opacity: .72; } }
+    @keyframes scan { 0%, 10% { top: 8%; opacity: 0; } 16% { opacity: .8; } 76% { top: 88%; opacity: .55; } 83%, 100% { top: 92%; opacity: 0; } }
+    @keyframes room-breathe { from { transform: scale(1.012) translateX(-1px); } to { transform: scale(1.024) translateX(2px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    }
+    @media (max-width: 1050px) {
+      .review-head, .proposal-head, .option-notes { grid-template-columns: 1fr; }
+      .mockup { min-height: 560px; }
+      .phases { grid-template-columns: repeat(2, 1fr); }
+      .phase:nth-child(2) { border-right: 0; }
+      .phase:nth-child(-n+2) { border-bottom: 1px solid #c7c8c0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="review-head">
+      <div>
+        <span class="kicker">Saqr / premium regional command study</span>
+        <h1>Three ways to turn the cinematic vision into a real sourcing workspace.</h1>
+      </div>
+      <div>
+        <p>These are review mockups. Numbers, supplier activity and geographic missions are illustrative. The live Saqr application and sourcing truth remain unchanged.</p>
+        <p class="truth-note">Desktop only. Built around cases, evidence, agent state, unresolved conditions and buyer authority.</p>
+      </div>
+    </header>
+
+    <nav class="option-bar" role="tablist" aria-label="Dashboard directions">
+      <button id="tab-cinematic" role="tab" aria-controls="mockup-cinematic" aria-selected="true" data-option="cinematic"><span>Option 01 · closest to reference</span><strong>Cinematic Regional Command</strong></button>
+      <button id="tab-atlas" role="tab" aria-controls="mockup-atlas" aria-selected="false" data-option="atlas"><span>Option 02 · strongest operations</span><strong>Regional Intelligence Canvas</strong></button>
+      <button id="tab-mission" role="tab" aria-controls="mockup-mission" aria-selected="false" data-option="mission"><span>Option 03 · strongest buyer control</span><strong>Buyer Mission Control</strong></button>
+    </nav>
+
+    <section class="mockup-wrap" aria-live="polite">
+      <article class="mockup cinematic is-active" id="mockup-cinematic" role="tabpanel" aria-labelledby="tab-cinematic" data-panel="cinematic">
+        <div class="room" aria-hidden="true"></div>
+        <div class="preview-flag">Illustrative interface proposal</div>
+        <div class="screen">
+          <aside class="cinematic-nav">
+            <div class="mini-brand"><strong>Saqr</strong><span>Autonomous sourcing intelligence</span></div>
+            <nav aria-label="Cinematic mockup navigation">
+              <button class="active"><i>◉</i><span>Regional field</span></button>
+              <button><i>□</i><span>Cases</span></button>
+              <button><i>◇</i><span>Suppliers</span></button>
+              <button><i>△</i><span>Markets</span></button>
+              <button><i>⌁</i><span>Evidence</span></button>
+              <button><i>○</i><span>Agents</span></button>
+            </nav>
+            <p class="motto">People<br>Markets<br>A brighter region</p>
+          </aside>
+
+          <section class="cinema-core">
+            <header class="cinema-top">
+              <div class="search"><b>⌕</b><span>Search current cases, suppliers and evidence</span></div>
+              <div class="pill-row"><span class="pill active">UAE field</span><span class="pill">All categories</span><span class="pill">Buyer gates</span></div>
+            </header>
+            <div class="cinema-map">
+              <div class="map-grid"></div><div class="uae-map"></div><div class="scan"></div>
+              <svg class="route-layer" viewBox="0 0 800 470" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M118 342 C250 282 310 388 432 302 S650 246 712 126"/>
+                <path class="gold" d="M154 167 C274 110 382 160 470 231 S624 338 726 274"/>
+                <path d="M225 408 C315 330 370 235 525 182 S650 120 742 86"/>
+              </svg>
+              <span class="city-label abudhabi">Abu Dhabi</span><span class="city-label dubai">Dubai</span><span class="city-label sharjah">Sharjah</span>
+              <i class="beacon b1"></i><i class="beacon b2"></i><i class="beacon gold b3"></i><i class="beacon b4"></i>
+              <section class="floating-card glass suppliers"><header><span>Qualified suppliers</span><i class="status-dot"></i></header><strong class="metric">12</strong><div class="tiny-list"><div><span>Current evidence</span><b>9</b></div><div><span>Needs review</span><b>3</b></div></div><footer>Inspect supplier state →</footer></section>
+              <section class="floating-card glass quotes"><header><span>Quotation changes</span><i class="status-dot gold"></i></header><strong class="metric">4</strong><div class="tiny-list"><div><span>Commercial changes</span><b>2</b></div><div><span>Conditions unresolved</span><b>2</b></div></div><footer>Review current terms →</footer></section>
+              <section class="floating-card glass cases"><header><span>Active sourcing cases</span><i class="status-dot violet"></i></header><strong class="metric">4</strong><div class="tiny-list"><div><span>Agents working</span><b>2</b></div><div><span>Needs buyer</span><b>1</b></div></div></section>
+            </div>
+            <div class="case-deck">
+              <div class="deck-title"><span class="micro">Case deck</span><br>Current work</div>
+              <div class="case-card alert"><strong>Event photographers</strong><small>Overtime condition needs review</small><i></i></div>
+              <div class="case-card"><strong>USB-C docking stations</strong><small>Market research active</small><i></i></div>
+              <div class="case-card"><strong>Ergonomic task chairs</strong><small>Evidence qualification</small><i></i></div>
+              <div class="case-card"><strong>Office fitout</strong><small>Brief requires buyer input</small><i></i></div>
+            </div>
+          </section>
+
+          <aside class="cinema-rail">
+            <section class="rail-block"><span class="micro">Saqr agents</span><h4>Five specialists.</h4>
+              <div class="agent-mark"><i>BR</i><span><strong>Sourcing Brief</strong><small>Clarifying one condition</small></span></div>
+              <div class="agent-mark"><i>MR</i><span><strong>Market Research</strong><small>Scanning permitted sources</small></span></div>
+              <div class="agent-mark" data-state="ready"><i>QF</i><span><strong>Qualification</strong><small>Evidence check queued</small></span></div>
+              <div class="agent-mark" data-state="attention"><i>ON</i><span><strong>Outreach & Negotiation</strong><small>Waiting for buyer authority</small></span></div>
+              <div class="agent-mark"><i>CC</i><span><strong>Commercial Comparison</strong><small>Current terms incomplete</small></span></div>
+            </section>
+            <section class="rail-block"><span class="micro">Live activity</span>
+              <div class="live-row"><i class="status-dot"></i><span>Supplier evidence added</span><time>2m</time></div>
+              <div class="live-row"><i class="status-dot gold"></i><span>Quotation revision received</span><time>8m</time></div>
+              <div class="live-row"><i class="status-dot violet"></i><span>Buyer gate opened</span><time>11m</time></div>
+            </section>
+          </aside>
+        </div>
+        <div class="cinema-foot">Cinematic atmosphere outside · sourcing truth inside</div>
+      </article>
+
+      <article class="mockup atlas" id="mockup-atlas" role="tabpanel" aria-labelledby="tab-atlas" data-panel="atlas" hidden>
+        <div class="preview-flag">Illustrative interface proposal</div>
+        <div class="atlas-shell">
+          <aside class="atlas-nav">
+            <div class="atlas-brand"><img src="../../../web/src/assets/saqr-emblem.png" alt=""><span><strong>Saqr</strong><small>Regional command</small></span></div>
+            <nav><button class="active"><span>Regional field</span><span>01</span></button><button><span>Buyer queue</span><span>01</span></button><button><span>Sourcing cases</span><span>04</span></button><button><span>Supplier state</span><span>12</span></button><button><span>Evidence</span><span>27</span></button><button><span>Agents</span><span>05</span></button></nav>
+            <p class="authority">Commercial authority remains with the buyer.</p>
+          </aside>
+          <section class="atlas-main">
+            <header class="atlas-head"><div><span class="micro">Regional intelligence / UAE</span><h2>Where Saqr is working now.</h2><p>Recorded case state, current evidence and the next permitted move.</p></div><div class="atlas-metrics"><div><strong>4</strong><span>open cases</span></div><div><strong>2</strong><span>agents active</span></div><div><strong>1</strong><span>needs buyer</span></div></div></header>
+            <div class="atlas-map"><div class="map-grid"></div><div class="uae-map"></div><div class="scan"></div>
+              <svg class="route-layer" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true"><path d="M120 430 C270 332 351 418 455 292 S626 230 738 118"/><path class="gold" d="M196 174 C320 118 432 187 515 272 S640 378 752 304"/><path d="M282 468 C345 341 430 216 601 157"/></svg>
+              <div class="region-name abu">Abu Dhabi<small>2 current cases</small></div><div class="region-name dub">Dubai<small>1 current case</small></div><div class="region-name sha">Sharjah<small>1 current case</small></div>
+              <div class="mission-chip one"><span>Researching</span><strong>USB-C docking stations</strong></div><div class="mission-chip two"><span>Qualifying</span><strong>250 task chairs</strong></div><div class="mission-chip three"><span>Needs buyer</span><strong>Event photographers</strong></div>
+            </div>
+            <footer class="atlas-bottom"><div><span class="micro">Five-agent relay</span><h4>One durable case.</h4><p>Each specialist advances the same evidence-backed state.</p></div><div class="flow-agent"><strong>Brief</strong><small>1 condition open</small></div><div class="flow-agent"><strong>Research</strong><small>2 missions active</small></div><div class="flow-agent"><strong>Qualification</strong><small>1 evidence check</small></div><div class="flow-agent"><strong>Negotiation</strong><small>Buyer authority required</small></div><div class="flow-agent"><strong>Comparison</strong><small>Waiting for current terms</small></div></footer>
+          </section>
+          <aside class="atlas-rail"><span class="micro">Current priority</span><h3>Event photography services</h3><p>Two professional photographers for an Abu Dhabi leadership event.</p><div class="mission-focus"><strong>Review the overtime condition</strong><span>A supplier revised the overtime rate. Saqr needs buyer authority before responding.</span></div><section class="rail-block"><span class="micro">Agent state</span><div class="agent-mark"><i>BR</i><span><strong>Brief complete</strong><small>Coverage and access confirmed</small></span></div><div class="agent-mark"><i>MR</i><span><strong>Research complete</strong><small>Permitted sources reviewed</small></span></div><div class="agent-mark" data-state="attention"><i>ON</i><span><strong>Negotiation paused</strong><small>Commercial authority required</small></span></div></section></aside>
+        </div>
+      </article>
+
+      <article class="mockup mission" id="mockup-mission" role="tabpanel" aria-labelledby="tab-mission" data-panel="mission" hidden>
+        <div class="preview-flag">Illustrative interface proposal</div>
+        <div class="mission-shell">
+          <aside class="mission-nav"><h2>Saqr</h2><p>Buyer mission control</p><nav><button>Regional field</button><button class="active">Buyer queue</button><button>Sourcing cases</button><button>Suppliers</button><button>Evidence</button><button>Agents</button></nav><span class="powered">Intelligence boundary<b>Powered by K2</b></span></aside>
+          <section class="mission-main">
+            <header class="mission-head"><div><span class="micro">Buyer queue / one decision required</span><h2>Supervise the sourcing team by exception.</h2><p>Open the case only when evidence, authority or a commercial condition needs you.</p></div><button>New sourcing request ↗</button></header>
+            <div class="mission-grid">
+              <section class="mission-field"><div class="map-grid"></div><div class="uae-map"></div><div class="scan"></div><svg class="route-layer" viewBox="0 0 850 650" preserveAspectRatio="none" aria-hidden="true"><path d="M128 480 C281 356 407 432 518 284 S690 205 788 102"/><path class="gold" d="M231 191 C373 124 493 201 570 332 S685 427 792 335"/></svg><div class="field-label"><span class="micro">Sourcing field / recorded state</span><h3>One case needs commercial judgment.</h3></div><div class="mission-tooltip"><span>Abu Dhabi · negotiation</span><strong>Event photographers</strong><p>Overtime pricing changed after the initial quotation.</p></div><i class="beacon gold" style="left:57%;top:46%"></i><i class="beacon" style="left:72%;top:32%"></i><i class="beacon" style="left:42%;top:68%"></i></section>
+              <aside class="decision-rail"><header class="decision-head"><span class="micro">Case SAQ-0041 / professional services</span><h3>Two professional event photographers</h3><p>Current supplier state and the exact decision Saqr needs from the buyer.</p></header><section class="next-move"><span>Next permitted move</span><strong>Approve, edit or hold the proposed overtime counteroffer.</strong><p>No supplier response will be sent without your decision.</p></section><div class="condition-list"><div class="condition"><i class="status-dot gold"></i><span><strong>Overtime rate</strong><small>Revised from AED 450 to AED 525 per hour</small></span><em>Needs you</em></div><div class="condition"><i class="status-dot"></i><span><strong>Event coverage</strong><small>Eight hours and two photographers confirmed</small></span><em>Current</em></div><div class="condition"><i class="status-dot violet"></i><span><strong>Venue access</strong><small>Equipment window remains unconfirmed</small></span><em>Open</em></div></div><footer class="evidence-footer"><div><strong>6</strong><span>current evidence</span></div><div><strong>2</strong><span>supplier offers</span></div><div><strong>1</strong><span>unresolved condition</span></div></footer></aside>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <section class="option-notes is-active" data-notes="cinematic">
+      <div><span class="kicker">Option 01</span><h2>Cinematic Regional Command</h2><p>This is the closest translation of the supplied picture. The architecture, skyline, executive desk and falcon remain atmospheric framing. A real, opaque operating surface replaces the picture’s baked interface so cases, suppliers and evidence can change without visual corruption.</p><div class="detail-grid"><article><span>Reference detail</span><strong>Curved executive command room</strong><p>Retain the ceiling arc, side skyline, desk silhouette, warm edge lighting and deep spatial framing.</p></article><article><span>Operational translation</span><strong>One readable inner screen</strong><p>Navigation, map, search, filters, case deck and agent state sit inside a controlled 16:9 operating surface.</p></article><article><span>Motion language</span><strong>Slow and architectural</strong><p>Two-pixel room parallax, map scan, route flow, restrained beacons and staged panel entrances.</p></article><article><span>Key risk</span><strong>Atmosphere can overpower work</strong><p>The scenic layer must remain outside the information surface and never reduce text contrast or usable area.</p></article></div></div>
+      <aside class="scorecard"><h3>Design judgment</h3><div class="score"><span>Reference fidelity</span><b>10/10</b></div><div class="score"><span>Operational clarity</span><b>7/10</b></div><div class="score"><span>Premium character</span><b>10/10</b></div><div class="score"><span>Implementation risk</span><b>High</b></div><p>Best for the opening regional command experience if the scenery is treated as a shell rather than the interface itself.</p></aside>
+    </section>
+
+    <section class="option-notes" data-notes="atlas" hidden>
+      <div><span class="kicker">Option 02</span><h2>Regional Intelligence Canvas</h2><p>This direction keeps the reference’s luminous geography, layered routes, premium navy palette and agent presence while removing the decorative office. It gives the map enough space to operate as a real control surface and scales cleanly as the case portfolio grows.</p><div class="detail-grid"><article><span>Reference detail</span><strong>Map as the visual centre</strong><p>Luminous connections, region labels, market activity and floating mission summaries dominate the composition.</p></article><article><span>Operational translation</span><strong>Recorded work across cases</strong><p>Every location, route, agent and condition must resolve to an actual saved case or an explicitly labelled scenario.</p></article><article><span>Motion language</span><strong>Ambient field activity</strong><p>Routes move slowly, new evidence ripples at its location and the scan line reveals activity without flashing.</p></article><article><span>Key risk</span><strong>Map can become abstract</strong><p>A persistent priority rail connects every spatial signal to a concrete case, condition and next action.</p></article></div></div>
+      <aside class="scorecard"><h3>Design judgment</h3><div class="score"><span>Reference fidelity</span><b>8/10</b></div><div class="score"><span>Operational clarity</span><b>10/10</b></div><div class="score"><span>Premium character</span><b>9/10</b></div><div class="score"><span>Implementation risk</span><b>Medium</b></div><p>Strongest foundation for production. It feels advanced while preserving the sourcing truth model and readable density.</p></aside>
+    </section>
+
+    <section class="option-notes" data-notes="mission" hidden>
+      <div><span class="kicker">Option 03</span><h2>Buyer Mission Control</h2><p>This option applies the reference’s premium regional field to the moment that matters most: supervision. The map shows where work is happening, while the decision rail explains the evidence, unresolved condition and exact authority Saqr needs from the buyer.</p><div class="detail-grid"><article><span>Reference detail</span><strong>Executive point of view</strong><p>The experience feels like supervising a sourcing team from one controlled station.</p></article><article><span>Operational translation</span><strong>Exception-led workflow</strong><p>The buyer enters when commercial judgment, missing evidence or permission prevents a safe next action.</p></article><article><span>Motion language</span><strong>Attention moves with purpose</strong><p>Motion leads from a regional signal to the selected case, then to the condition requiring judgment.</p></article><article><span>Key risk</span><strong>Less cinematic breadth</strong><p>The stronger case focus reduces the global-command fantasy but produces the clearest professional workflow.</p></article></div></div>
+      <aside class="scorecard"><h3>Design judgment</h3><div class="score"><span>Reference fidelity</span><b>7/10</b></div><div class="score"><span>Operational clarity</span><b>10/10</b></div><div class="score"><span>Premium character</span><b>9/10</b></div><div class="score"><span>Implementation risk</span><b>Low–medium</b></div><p>Best once a buyer selects a case or when Saqr pauses for commercial authority.</p></aside>
+    </section>
+
+    <section class="proposal">
+      <header class="proposal-head"><div><span class="kicker">Implementation plan</span><h2>Build the premium experience without corrupting the sourcing core.</h2></div><p>My recommendation is a hybrid: Option 02 as the production landing structure, Option 01’s architectural atmosphere around it, and Option 03’s decision rail when the buyer selects a case.</p></header>
+      <div class="phases">
+        <article class="phase"><span>Phase 01 · truth contract</span><h3>Define what the field is allowed to show.</h3><p>Map every visual signal to stored case state before adding new presentation.</p><ul><li>Recorded versus illustrative mode</li><li>Case and emirate mapping</li><li>Agent-state vocabulary</li><li>Evidence freshness and buyer gates</li></ul></article>
+        <article class="phase"><span>Phase 02 · command shell</span><h3>Build the spatial desktop surface.</h3><p>Keep the existing service boundaries while replacing the page composition.</p><ul><li>Premium shell and navigation</li><li>Large UAE operating field</li><li>Search and filters</li><li>Cases, agents and activity rails</li></ul></article>
+        <article class="phase"><span>Phase 03 · supervision</span><h3>Connect space to commercial decisions.</h3><p>Every map event opens a precise case context instead of another dashboard tile.</p><ul><li>Supplier and quotation state</li><li>Unresolved conditions</li><li>Next permitted action</li><li>Buyer authority controls</li></ul></article>
+        <article class="phase"><span>Phase 04 · premium motion</span><h3>Add depth after the workflow is clear.</h3><p>Use motion to explain work, recency and transitions rather than decorate the screen.</p><ul><li>Route and beacon motion</li><li>Falcon appearance discipline</li><li>Panel choreography</li><li>Reduced-motion and performance checks</li></ul></article>
+      </div>
+      <aside class="recommendation"><div><span class="kicker">Recommended production direction</span><h3>Regional Intelligence Canvas + cinematic shell + buyer decision rail.</h3><p><strong>This combination is the strongest.</strong> It preserves the picture’s ambition and small visual details while giving professional sourcing specialists a readable, evidence-led operating workspace.</p></div><div><span class="kicker">Protected constraints</span><p>No invented supplier coverage. No generic KPI wall. No chatbot-first layout. No agent avatars. No mobile or tablet work. No change to the five roles, K2 boundary, sourcing workflow, research scope or buyer authority.</p></div></aside>
+    </section>
+  </main>
+
+  <script>
+    const optionButtons = [...document.querySelectorAll('[data-option]')];
+    const panels = [...document.querySelectorAll('[data-panel]')];
+    const notes = [...document.querySelectorAll('[data-notes]')];
+
+    function activateOption(name) {
+      optionButtons.forEach((button) => button.setAttribute('aria-selected', String(button.dataset.option === name)));
+      panels.forEach((panel) => {
+        const active = panel.dataset.panel === name;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      });
+      notes.forEach((section) => {
+        const active = section.dataset.notes === name;
+        section.hidden = !active;
+        section.classList.toggle('is-active', active);
+      });
+    }
+
+    optionButtons.forEach((button) => button.addEventListener('click', () => activateOption(button.dataset.option)));
+  </script>
+</body>
+</html>
