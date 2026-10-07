@@ -21,7 +21,7 @@ const VISUAL_STYLES = new Set(["precision", "editorial", "command"]);
 const APPEARANCES = new Set(["light", "dark"]);
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
-  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "scenario", workflowExpanded: false, health: {},
+  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   person: localStorage.getItem("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
   reducedMotion: localStorage.getItem("saqr.reducedMotion") === "true",
   motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0,
@@ -271,6 +271,14 @@ async function contentClick(event) {
     const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded; renderCase(); window.scrollTo(0, y); return;
   }
   if (action === "replay-journey") { replayJourney(button); return; }
+  if (action === "open-workflow") {
+    if (!canNavigate()) return;
+    state.workflowExpanded = true;
+    renderCase();
+    $("case-workflow").scrollIntoView({ block: "start" });
+    return;
+  }
+  if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
   if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
@@ -330,16 +338,27 @@ async function contentSubmit(event) {
       await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
-      if (data.get("include_quote")) payload.quotation = { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
+      if (data.get("include_quote")) payload.quotation = quotationTerms(data);
       const key = form.dataset.eventKey || `reply-${crypto.randomUUID()}`; form.dataset.eventKey = key;
       await api.recordReply(id, { event_id: key, event_type: "supplier_reply", payload });
     } else if (form.id === "message-form") {
       const supplier = state.current.suppliers.find((item) => item.id === form.dataset.supplier);
       const result = await api.sendMessage(id, { supplier_id: supplier.id, subject: data.get("subject"), body: data.get("body"), action_type: data.get("action_type"), context_fingerprint: supplier.context_fingerprint });
       if (result.delivery.status !== "sent") throw new Error(`Message ${result.delivery.status}: ${result.delivery.last_error || "Check case activity before retrying."}`);
+    } else if (form.classList.contains("message-review-form")) {
+      await api.reviewMessage(id, form.dataset.message, {
+        note: data.get("note").trim(),
+        quotation: data.get("include_quote")
+          ? { ...quotationTerms(data), supplier_id: form.dataset.supplier }
+          : null,
+      });
     }
     state.dirty = false; await refreshCurrent(); toast("Saved to the sourcing case. Versions and history are retained.");
   });
+}
+
+function quotationTerms(data) {
+  return { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
 }
 function bindEvents() {
   bindRequestForm({

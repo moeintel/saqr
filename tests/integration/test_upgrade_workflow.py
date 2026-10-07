@@ -489,6 +489,15 @@ def test_replies_complete_the_run_and_raw_reply_requires_review(client, reposito
             },
         }
         assert client.post(url + "/events", json=reply).status_code == 200
+    pending = next(
+        item for item in client.get(url).json()["messages"]
+        if item["direction"] == "inbound" and item["status"] == "needs_review"
+    )
+    assert client.get(url).json()["run"]["status"] == "needs_buyer"
+    assert client.post(
+        url + f"/messages/{pending['id']}/review",
+        json={"note": "Checked the earlier reply against the later sourced revision."},
+    ).status_code == 200
     final = client.get(url).json()
     assert final["run"]["status"] == "complete", final["run"]
     assert final["latest_decision_package"]["status"] == "decision_ready"

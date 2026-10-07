@@ -202,8 +202,8 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Two professional event photographers/);
   assert.match(html, /Fleet EV charging installation/);
   assert.match(html, /Temperature-controlled courier contract/);
-  assert.match(html, /Scenario/);
-  assert.match(html, /Recorded/);
+  assert.match(html, /Explore illustrative scenario/);
+  assert.match(html, /Recorded cases/);
   assert.match(html, /class="regional-map-scan"/);
   assert.match(html, /class="regional-falcon-presence"/);
   assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 9);
@@ -221,6 +221,17 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /data-agent-stage="outreach"/);
   assert.match(html, /data-agent-stage="comparison"/);
   assert.match(html, /data-focus-agent="all"/);
+});
+
+test("recorded cases remain the truthful default, including a load failure", () => {
+  const html = renderSourcingDesk([], {}, "Service unavailable");
+  assert.match(html, /data-command-mode="recorded"/);
+  assert.match(html, /data-desk-mode="recorded" aria-pressed="true"/);
+  assert.match(html, /Explore illustrative scenario/);
+  assert.match(html, /Saved cases could not be loaded/);
+  assert.match(html, /RECORDED CASES UNAVAILABLE/);
+  assert.match(html, /<dt>Open cases<\/dt><dd>—<\/dd>/);
+  assert.doesNotMatch(html, /10 illustrative cases/);
 });
 
 test("regional command does not infer an emirate from a UAE-wide case", () => {
@@ -390,4 +401,17 @@ test("case desk presents one persistent buyer station beside the case motion", (
   assert.match(html, /BUYER STATION/);
   assert.match(html, /Your next commercial move/);
   assert.equal((html.match(/BUYER STATION/g) || []).length, 1);
+});
+
+test("case records expose direct paths to ACC, activity, agents and permitted knowledge", () => {
+  const html = renderTab(caseRecord({
+    interventions: [{ response: "retrieve", reason: "Missing current terms", created_at: "2026-10-06T12:00:00Z" }],
+    reusable_knowledge: [{ supplier_name: "Northstar", claim_key: "lead_time", value: 9, observed_at: "2026-10-06T11:00:00Z", fresh: true }],
+  }), "desk", null, { workflowExpanded: false, motion: {}, person: "mira", health: {} });
+  assert.match(html, /data-action="open-workflow"/);
+  assert.match(html, /data-action="open-acc"/);
+  assert.match(html, /data-action="open-activity"/);
+  assert.match(html, /data-view="knowledge"/);
+  assert.match(html, /id="acc-interventions"/);
+  assert.match(html, /Missing current terms/);
 });

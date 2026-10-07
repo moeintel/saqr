@@ -503,10 +503,6 @@ class CaseFlow:
                         "UPDATE suppliers SET status='quoted',updated_at=? WHERE id=?",
                         (now, supplier_id),
                     )
-                    connection.execute(
-                        "UPDATE messages SET status='reviewed' WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review'",
-                        (case_id, supplier_id),
-                    )
             outcome = (
                 "recorded_after_stop"
                 if case["status"] == "stopped"
@@ -930,9 +926,6 @@ class CaseFlow:
                     for r in outcome["comparison"]
                     if r["supplier_id"] == supplier["id"]
                 )
-                if row["eligible"]:
-                    waits.pop(supplier["id"], None)
-                    continue
                 unreviewed = self.repository.database.fetch_one(
                     "SELECT id FROM messages WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review' LIMIT 1",
                     (case_id, supplier["id"]),
@@ -941,6 +934,9 @@ class CaseFlow:
                     exceptions.append(
                         f"{supplier['name']}: review the received reply and record its quotation/claims."
                     )
+                    continue
+                if row["eligible"]:
+                    waits.pop(supplier["id"], None)
                     continue
                 fingerprint = self.repository.context_fingerprint(
                     case_id, supplier["id"]

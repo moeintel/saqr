@@ -46,6 +46,8 @@ export const api = {
   addQuotation: (id, body) => send(`${casePath(id)}/quotations`, body),
   recordReply: (id, body) => send(`${casePath(id)}/events`, body),
   sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),
+  reviewMessage: (id, message, body) =>
+    send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
   resolveQuestion: (id, question, answer) =>
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
   uploadDocument: (id, file) => {

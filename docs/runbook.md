@@ -34,13 +34,17 @@ This repository is configured for a filesystem sandbox mailbox, with live search
 
 ## Upgraded workflow and drafting
 
-Use **Continue sourcing** after reviewing the brief and mandate. Keep `saqr-worker` running for queued changes, expired leases and follow-up deadlines. API restart preserves records but does not replace the polling worker. Supplier replies resume an existing run; raw replies without reviewed commercial fields require buyer review. Routine follow-ups are checked after 24 hours and bounded by the mandate.
+Use **Continue sourcing** after reviewing the brief and mandate. Keep `saqr-worker` running for queued changes, expired leases and follow-up deadlines. API restart preserves records but does not replace the polling worker. Supplier replies resume an existing run. A raw reply stays **needs review** until the buyer checks that exact message and records a review note in Suppliers; a later quotation does not clear an earlier reply. If it contains quote terms, select **Capture quotation terms from this reply** while reviewing it. Saqr links the new revision to that retained original passage. Empty fields remain unknown. Routine follow-ups are checked after 24 hours and bounded by the mandate.
 
 Generation records its request before calling the model. Failure retains accepted wording. Save preserves edits; Apply accepts prose only; Discard preserves history. Changed requirements, terms, evidence or accepted wording require regeneration. Recovery marks interrupted generation failed after five minutes and never automatically charges for a retry.
 
 ## Buyer workspace operation
 
-The root route opens **Sourcing desk**. Case links preserve `case`, `view` and selected `supplier` in the URL, so browser Back/Forward returns to the previous workspace. The queue uses saved work, decision and buyer-question state; it is not an analytics or priority score.
+The root route opens **Sourcing desk** in **Recorded cases** mode. **Explore illustrative scenario** switches to ten labelled demonstration cases without writing them to the saved queue. Case links preserve `case`, `view` and selected `supplier` in the URL, so browser Back/Forward returns to the previous workspace. The queue uses saved work, decision and buyer-question state; it is not an analytics or priority score.
+
+The Case desk record links open saved agent stages, ACC interventions, case activity/recovery and permitted reusable knowledge directly. Evidence also links to permitted knowledge. A count of zero means no such record is saved; it does not mean Saqr checked a live market. Request attachments and Evidence uploads accept TXT, MD, JSON, CSV, PDF and DOCX. Image-only documents need a readable text version; unsupported files remain recorded with their recoverable status.
+
+Direct API quotation entry requires a retained `source_evidence_id` from the same case and supplier. It does not mark any inbound reply reviewed. The visible supplier reply form captures the original passage and an optional source-linked quote together; the later review form can capture a quote from an already saved raw reply in one recorded action. A separate quote button was not added. Review a raw message with its own note only after handling its claims and terms.
 
 Use **Reduce motion** when required. This browser-local preference changes only finite UI transitions. It does not pause or alter a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
 

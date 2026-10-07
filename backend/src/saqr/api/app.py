@@ -21,6 +21,7 @@ from saqr.contracts.schemas import (
     EvidenceInput,
     EventInput,
     MessageInput,
+    MessageReviewInput,
     QuotationInput,
     RequirementRevision,
     StopInput,
@@ -246,6 +247,11 @@ def create_app(
     def add_quotation(
         case_id: str, payload: QuotationInput, repository: Repo
     ) -> dict[str, Any]:
+        if not payload.source_evidence_id:
+            raise HTTPException(
+                status_code=422,
+                detail="Link the retained source evidence before recording a quotation.",
+            )
         quote_id, revision = repository.add_quotation(case_id, payload.model_dump())
         return {
             "id": quote_id,
@@ -271,6 +277,24 @@ def create_app(
             (intent_key,),
         )
         return {"intent_key": intent_key, "delivery": result}
+
+    @app.post("/api/cases/{case_id}/messages/{message_id}/review")
+    def review_inbound_message(
+        case_id: str,
+        message_id: str,
+        payload: MessageReviewInput,
+        background: BackgroundTasks,
+        repository: Repo,
+        workflow: Flow,
+    ) -> dict[str, Any]:
+        repository.review_inbound_message(
+            case_id,
+            message_id,
+            payload.note,
+            payload.quotation.model_dump() if payload.quotation else None,
+        )
+        background.add_task(workflow.advance, case_id)
+        return repository.get_case_view(case_id)
 
     @app.post("/api/cases/{case_id}/continue", status_code=202)
     def continue_case(

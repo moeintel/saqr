@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-07",
+  "approval": "User approved the final recommendations in docs/reviews/2026-10-07-capability-and-surfacing-audit.md with 'approved, do it well and make sure all is ok'.",
+  "baseline_commit": "17b33b3f413ca1099eed94cafb2dff4d04143cb3",
+  "bounded_changes": [
+    "Open the saved Recorded cases field first and keep the ten-case scenario explicitly illustrative.",
+    "Expose direct in-case links and counts for recorded agent work, ACC interventions, activity/recovery and permitted knowledge.",
+    "Require retained case/supplier source evidence for direct API quotation entry and make inbound-message review specific and explicit, including later quotation capture from that exact saved reply.",
+    "Advertise the six parser-supported attachment formats in browser controls."
+  ],
+  "affected_representations": [
+    "web/src application, case components, styles and focused tests",
+    "backend quotation/reply API, contract, repository, workflow and focused tests",
+    "docs/runbook.md and docs/implementation-status.md"
+  ],
+  "excluded_or_unfinished": [
+    "No Master Proposal, brand, assessment, PDF/export or academic repository changes were made for this capability pass; separate Version 12 brand work was committed as 33d627f in the shared branch.",
+    "No live search or supplier mail adapter was selected without a permitted provider and destination.",
+    "No authentic case evaluation or regional fleet claim was made without approved data and independent review.",
+    "No operator queue or direct quotation button was added."
+  ],
+  "verification": {
+    "backend": "46 tests passed with one existing Starlette/httpx deprecation warning",
+    "web": "Syntax check, 19 tests and static build passed",
+    "browser": "Isolated desktop session: recorded empty landing, illustrative scenario switch and return, in-case agent/ACC/activity/knowledge links, Evidence knowledge link, raw reply review and later quote capture from the original passage, source inspection, and no page-wide horizontal overflow; no browser errors observed",
+    "source_preservation": "Canonical Saqr proposal and StudyBook copy both SHA-256 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "diff_check": "git diff --check passed"
+  }
+}

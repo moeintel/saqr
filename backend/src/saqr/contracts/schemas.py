@@ -154,6 +154,19 @@ class MessageInput(BaseModel):
     context_fingerprint: str | None = None
 
 
+class MessageReviewInput(BaseModel):
+    note: str = Field(min_length=3, max_length=1000)
+    quotation: QuotationInput | None = None
+
+    @field_validator("note")
+    @classmethod
+    def meaningful_note(cls, value: str) -> str:
+        note = value.strip()
+        if len(note) < 3:
+            raise ValueError("Explain what was checked in this reply")
+        return note
+
+
 class EventInput(BaseModel):
     event_id: str = Field(min_length=3, max_length=160)
     event_type: str = Field(min_length=2, max_length=100)

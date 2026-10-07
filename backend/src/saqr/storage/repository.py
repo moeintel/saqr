@@ -595,7 +595,7 @@ class CaseRepository:
             if (
                 record.get("source_evidence_id")
                 and not connection.execute(
-                    "SELECT id FROM evidence WHERE id=? AND case_id=? AND (supplier_id IS NULL OR supplier_id=?)",
+                    "SELECT id FROM evidence WHERE id=? AND case_id=? AND supplier_id=?",
                     (record["source_evidence_id"], case_id, supplier["id"]),
                 ).fetchone()
             ):
@@ -645,10 +645,6 @@ class CaseRepository:
                     "revision": revision,
                 },
             )
-            connection.execute(
-                "UPDATE messages SET status='reviewed' WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review'",
-                (case_id, supplier["id"]),
-            )
         self.wake_run(case_id)
         return quotation_id, revision
 
@@ -660,6 +656,84 @@ class CaseRepository:
             (case_id,),
         )
         return [self._decode_json_fields(row, "terms_json") for row in rows]
+
+    def review_inbound_message(
+        self, case_id: str, message_id: str, note: str, quotation: dict[str, Any] | None = None
+    ) -> None:
+        if self.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot review replies")
+        now = utc_now()
+        with self.database.transaction() as connection:
+            if connection.execute(
+                "SELECT status FROM cases WHERE id=?", (case_id,)
+            ).fetchone()[0] == "stopped":
+                raise ValueError("The buyer stopped this case")
+            message = connection.execute(
+                "SELECT id,supplier_id,subject,body,status FROM messages WHERE id=? AND case_id=? AND direction='inbound'",
+                (message_id, case_id),
+            ).fetchone()
+            if not message:
+                raise KeyError("Inbound reply not found in this case")
+            if message["status"] != "needs_review":
+                raise ValueError("This reply has already been reviewed")
+            if quotation:
+                if quotation["supplier_id"] != message["supplier_id"] or quotation.get("source_evidence_id"):
+                    raise PermissionError("Quotation must use this reply and its supplier as source")
+                if not any(quotation.get(key) not in (None, "") for key in (
+                    "unit_price", "quantity", "delivery_charge", "lead_time_days",
+                    "minimum_order_quantity", "valid_until"
+                )):
+                    raise ValueError("Record at least one quotation term from the reply")
+                evidence_id = new_id("evidence")
+                connection.execute(
+                    """INSERT INTO evidence(id,case_id,supplier_id,claim_key,claim_type,value_json,evidence_status,
+                    source_label,passage,scope,observed_at,version,confidentiality,created_at)
+                    VALUES (?,?,?,'quotation','commercial_terms',?,'supplier_stated',?,?,'supplier_reply',?,1,'case',?)""",
+                    (evidence_id, case_id, message["supplier_id"], json_text(quotation),
+                     message["subject"], message["body"], now, now),
+                )
+                prior = connection.execute(
+                    "SELECT id,revision FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1",
+                    (case_id, message["supplier_id"]),
+                ).fetchone()
+                quote_id = new_id("quote")
+                revision = int(prior["revision"]) + 1 if prior else 1
+                connection.execute(
+                    """INSERT INTO quotations(
+                    id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
+                    lead_time_days,minimum_order_quantity,valid_until,terms_json,source_evidence_id,
+                    supersedes_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (quote_id, case_id, message["supplier_id"], revision,
+                     quotation["currency"], quotation["unit_price"], quotation["quantity"],
+                     quotation["delivery_charge"], quotation["lead_time_days"],
+                     quotation["minimum_order_quantity"], quotation["valid_until"],
+                     json_text(quotation["terms"]), evidence_id,
+                     prior["id"] if prior else None, now),
+                )
+                connection.execute(
+                    "UPDATE suppliers SET status='quoted',updated_at=? WHERE id=?",
+                    (now, message["supplier_id"]),
+                )
+                connection.execute(
+                    "UPDATE cases SET status='active',phase='clarification',updated_at=? WHERE id=?",
+                    (now, case_id),
+                )
+                self._audit(connection, case_id, "Buyer", "quotation_recorded", {
+                    "quotation_id": quote_id, "supplier_id": message["supplier_id"],
+                    "revision": revision, "source_message_id": message_id,
+                })
+            connection.execute(
+                "UPDATE messages SET status='reviewed' WHERE id=? AND case_id=?",
+                (message_id, case_id),
+            )
+            self._audit(
+                connection,
+                case_id,
+                "Buyer",
+                "inbound_reply_reviewed",
+                {"message_id": message_id, "note": note, "quotation_recorded": bool(quotation)},
+            )
+        self.wake_run(case_id)
 
     def latest_quotations(self, case_id: str) -> list[dict[str, Any]]:
         rows = self.database.fetch_all(
