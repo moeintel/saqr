@@ -6061,13 +6061,13 @@ input:focus-visible {
     opacity: 0;
   }
   .regional-falcon-presence.is-entering {
-    animation: falcon-layer-presence 8.5s ease-in-out 180ms 1 both;
+    animation: falcon-layer-presence 8.5s ease-in-out 420ms 1 both;
   }
   .regional-falcon-presence.is-entering .regional-falcon-frame {
     animation-duration: 8.5s;
     animation-iteration-count: 1;
     animation-timing-function: linear;
-    animation-delay: 180ms;
+    animation-delay: 420ms;
     animation-fill-mode: both;
   }
   .regional-falcon-v12-frame-01 { animation-name: falcon-v12-frame-01; }
@@ -6205,21 +6205,22 @@ input:focus-visible {
 }
 @keyframes falcon-layer-presence {
   0%, 100% { opacity: 0; }
-  6%, 92% { opacity: .34; }
+  3.8%, 14.8% { opacity: .34; }
+  21.3% { opacity: 0; }
 }
 @keyframes falcon-reduced-presence {
   0%, 100% { opacity: 0; }
   18%, 72% { opacity: .32; }
 }
-@keyframes falcon-v12-frame-01 { 0%, 7% { opacity: 1; } 12%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-02 { 0%, 7% { opacity: 0; } 12%, 18% { opacity: 1; } 23%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-03 { 0%, 18% { opacity: 0; } 23%, 29% { opacity: 1; } 34%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-04 { 0%, 29% { opacity: 0; } 34%, 40% { opacity: 1; } 45%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-05 { 0%, 40% { opacity: 0; } 45%, 51% { opacity: 1; } 56%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-06 { 0%, 51% { opacity: 0; } 56%, 62% { opacity: 1; } 67%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-07 { 0%, 62% { opacity: 0; } 67%, 73% { opacity: 1; } 78%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-08 { 0%, 73% { opacity: 0; } 78%, 84% { opacity: 1; } 89%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-09 { 0%, 84% { opacity: 0; } 89%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-01 { 0% { opacity: 1; } 2.66%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-02 { 0% { opacity: 0; } 2.66% { opacity: 1; } 5.33%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-03 { 0%, 2.66% { opacity: 0; } 5.33% { opacity: 1; } 7.99%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-04 { 0%, 5.33% { opacity: 0; } 7.99% { opacity: 1; } 10.65%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-05 { 0%, 7.99% { opacity: 0; } 10.65% { opacity: 1; } 13.31%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-06 { 0%, 10.65% { opacity: 0; } 13.31% { opacity: 1; } 15.98%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-07 { 0%, 13.31% { opacity: 0; } 15.98% { opacity: 1; } 18.64%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-08 { 0%, 15.98% { opacity: 0; } 18.64% { opacity: 1; } 21.3%, 100% { opacity: 0; } }
+@keyframes falcon-v12-frame-09 { 0%, 18.64% { opacity: 0; } 21.3%, 100% { opacity: 1; } }
 
 .reduced-motion .regional-falcon-frame,
 .reduced-motion .regional-agent-route,

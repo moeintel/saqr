@@ -30,6 +30,8 @@ The approved display revision scales the existing Al-Hurr presence from 118×126
 
 The approved Version 13.1 placement follow-up anchors the same 354×378 layer in the map panel's upper-left beneath the Emirate coverage heading. Restrained tonal blending and a diagonal mask soften it into the navy field while preserving the heading and controls above it. Size, frames, one-shot trigger, reduced-motion path and sourcing behavior remain unchanged.
 
+The approved Version 13.2 motion follow-up restores the smaller Version 12 cadence: a 420 ms entrance delay followed by the same compact nine-pose movement window of approximately 1.81 seconds. The animation still runs for one iteration only and remains hidden afterward; its 354×378 size, integrated upper-left placement and reduced-motion path remain unchanged.
+
 ## Local authority and evidence experience — 7 October 2026
 
 The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md` is implemented. Intake now has a separate **Set case authority** step. The browser submits the exact mandate and completion rule the buyer reviews, and the API rejects omitted authority, unknown actions and purchase authority. Case desk shows the saved rule and an amendment form; each amendment has a reason and immutable version history. A changed mandate or completion rule invalidates earlier comparisons and queued sandbox sends through the existing context check. The buyer still controls all awards and commitments.
