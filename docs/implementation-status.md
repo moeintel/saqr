@@ -32,6 +32,8 @@ The approved Version 13.1 placement follow-up anchors the same 354×378 layer in
 
 The approved Version 13.2 motion follow-up restores the smaller Version 12 cadence: a 420 ms entrance delay followed by the same compact nine-pose movement window of approximately 1.81 seconds. The animation still runs for one iteration only and remains hidden afterward; its 354×378 size, integrated upper-left placement and reduced-motion path remain unchanged.
 
+The approved Version 13.3 landing treatment replaces that nine-pose movement with twenty newly generated, transparent Al-Hurr frames derived from the approved master. The frames are normalized to one 1199×1312 canvas and delivered as optimized WebP assets. A 220 ms delay leads into a 3.8-second one-shot approach, bank and climb: the full wing cycle completes during the visible pass, then the Falcon exits toward the upper-right and disappears. It retains the 354×378 presentation layer behind the heading and operating objects, never restarts during polling, and keeps the existing static reduced-motion alternative.
+
 ## Local authority and evidence experience — 7 October 2026
 
 The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md` is implemented. Intake now has a separate **Set case authority** step. The browser submits the exact mandate and completion rule the buyer reviews, and the API rejects omitted authority, unknown actions and purchase authority. Case desk shows the saved rule and an amendment form; each amendment has a reason and immutable version history. A changed mandate or completion rule invalidates earlier comparisons and queued sandbox sends through the existing context check. The buyer still controls all awards and commitments.
