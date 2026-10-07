@@ -17,32 +17,23 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
 ## Run locally
 
-1. Install and test the backend:
+1. Prepare the development environment once:
 
    ```bash
-   cd backend
-   uv sync --all-extras
-   uv run pytest
+   just setup
    ```
 
-2. Start the API and buyer workspace:
+2. Start the API, buyer workspace and durable-workflow worker together:
 
    ```bash
-   uv run saqr-api
+   just dev
    ```
 
-3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load labelled development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data.
+3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load labelled development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data. Press `Ctrl+C` in the development terminal to stop both services, or use `just stop` from another terminal. Use `just status` for a read-only process and health check.
 
    The desktop appearance control saves **Precision**, **Editorial** or **Command** with a **Light** or **Dark** canvas. The regional sourcing map remains deep navy in every profile so routes, specialist roles and buyer gates keep one stable operating language.
 
-4. In a second terminal, keep the worker running for deadlines and restart recovery:
-
-   ```bash
-   cd backend
-   uv run saqr-worker
-   ```
-
-Runtime state is stored under `var/`. Use `saqr-worker --once` for one recovery cycle. Environment files are not loaded automatically; see the runbook for permitted model configuration.
+Runtime state is stored under `var/`. Use `saqr-worker --once` for one recovery cycle. `just dev` loads the ignored root `.env`; direct backend commands do not. See the runbook for permitted model configuration.
 
 ## Buyer journey
 
