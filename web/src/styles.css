@@ -6016,12 +6016,15 @@ input:focus-visible {
     inset: 0;
     object-fit: contain;
     opacity: 0;
-    animation-duration: 1.45s;
+    animation-duration: 8.5s;
     animation-iteration-count: infinite;
     animation-timing-function: step-end;
+    animation-delay: 420ms;
   }
   .regional-falcon-up { animation-name: falcon-wing-up; }
+  .regional-falcon-upper-mid { animation-name: falcon-wing-upper-mid; }
   .regional-falcon-mid { animation-name: falcon-wing-mid; }
+  .regional-falcon-lower-mid { animation-name: falcon-wing-lower-mid; }
   .regional-falcon-down { animation-name: falcon-wing-down; }
 
   html[data-appearance="light"] body.editorial-v2 {
@@ -6149,20 +6152,39 @@ input:focus-visible {
 }
 @keyframes falcon-corner-presence {
   0%, 100% { opacity: 0; }
-  2.5%, 26% { opacity: .68; }
-  29% { opacity: 0; }
+  2.1%, 19.2% { opacity: .68; }
+  21.3% { opacity: 0; }
 }
 @keyframes falcon-wing-up {
-  0%, 18%, 80%, 100% { opacity: 1; }
-  19%, 79% { opacity: 0; }
+  0%, 4.2% { opacity: 1; }
+  4.3%, 19.1% { opacity: 0; }
+  19.2%, 100% { opacity: 1; }
+}
+@keyframes falcon-wing-upper-mid {
+  0%, 4.2% { opacity: 0; }
+  4.3%, 6.3% { opacity: 1; }
+  6.4%, 16.9% { opacity: 0; }
+  17%, 19.1% { opacity: 1; }
+  19.2%, 100% { opacity: 0; }
 }
 @keyframes falcon-wing-mid {
-  0%, 18%, 37%, 62%, 80%, 100% { opacity: 0; }
-  19%, 36%, 63%, 79% { opacity: 1; }
+  0%, 6.3% { opacity: 0; }
+  6.4%, 8.4% { opacity: 1; }
+  8.5%, 14.8% { opacity: 0; }
+  14.9%, 16.9% { opacity: 1; }
+  17%, 100% { opacity: 0; }
+}
+@keyframes falcon-wing-lower-mid {
+  0%, 8.4% { opacity: 0; }
+  8.5%, 10.5% { opacity: 1; }
+  10.6%, 12.7% { opacity: 0; }
+  12.8%, 14.8% { opacity: 1; }
+  14.9%, 100% { opacity: 0; }
 }
 @keyframes falcon-wing-down {
-  0%, 36%, 63%, 100% { opacity: 0; }
-  37%, 62% { opacity: 1; }
+  0%, 10.5% { opacity: 0; }
+  10.6%, 12.7% { opacity: 1; }
+  12.8%, 100% { opacity: 0; }
 }
 
 .reduced-motion .regional-falcon-presence,

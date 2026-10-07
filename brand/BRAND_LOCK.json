@@ -1,14 +1,15 @@
 {
-  "version": "11.3",
+  "version": "11.4",
   "lockedAt": "2026-10-07",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, a quiet three-frame Al-Hurr wingbeat beneath the regional heading, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, a quiet five-pose Al-Hurr wingbeat beneath the regional heading, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
   "approval": {
-    "source": "On 7 October 2026 the user clarified that “faster” referred to shortening how long the regional-heading falcon remains visible, not further shortening the opacity transition.",
+    "source": "On 7 October 2026 the user approved a bounded Version 11.4 change: shorten the regional-heading falcon presence to one complete wingbeat and make the motion more animated with two additional locked transitional poses.",
     "approvedChanges": [
-      "Shorten the regional falcon visible hold from about 5 seconds to about 2 seconds, then leave it hidden for about 6 seconds before repeating; keep the 1.45-second wing cycle and quick fade transitions.",
+      "Show the regional falcon for one complete approximately 1.45-second beat, then keep it hidden for about 7 seconds before repeating; preserve the quick fade transitions.",
+      "Expand the regional wing cycle from three poses to five poses and play them in an eight-step downstroke and recovery sequence.",
       "Replace the wide raster application header with an exact live Saqr wordmark and compact pale falcon emblem while retaining the formal Version 9 signature as a controlled asset.",
       "Represent the five existing specialist agents with distinct non-human procurement role medallions in the map and agent rail.",
       "Add saved Precision, Editorial and Command visual grammars with Light and Dark appearance choices; default to Precision and Light.",
@@ -22,8 +23,8 @@
     ]
   },
   "previousVersion": {
-    "version": "11.2",
-    "archive": "brand/history/BRAND_LOCK.v11.2.json"
+    "version": "11.3",
+    "archive": "brand/history/BRAND_LOCK.v11.3.json"
   },
   "character": {
     "name": "Al-Hurr",
@@ -92,9 +93,23 @@
           "mode": "RGBA"
         },
         {
+          "pose": "upper transition",
+          "file": "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
+          "sha256": "75fb0ce0f29bfaf4f178234ac52e9d7ae78dc0d27c9d084cc8cb94c16af67070",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "midstroke",
           "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
           "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition",
+          "file": "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
+          "sha256": "18c47bda87fd7017b9ca662600608f7671be394750852262e2e411b9f83d34f4",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -183,7 +198,7 @@
     ]
   },
   "workspacePolicy": {
-    "activeFalconImageCount": 8,
+    "activeFalconImageCount": 10,
     "activeFalconImages": [
       "reference/al-hurr-master-benchmark.png",
       "saqr-signature-al-hurr.png",
@@ -191,13 +206,15 @@
       "saqr-university-to-market-al-hurr.png",
       "../web/src/assets/saqr-emblem.png",
       "../web/src/assets/al-hurr-wing-up-v11.png",
+      "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
       "../web/src/assets/al-hurr-wing-mid-v11.png",
+      "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
       "../web/src/assets/al-hurr-wing-down-v11.png"
     ],
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "reference/BUILD_RECORD.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 11 replaces the Version 10 travelling flight with three generated transparent Al-Hurr wing frames beneath the regional heading; Version 10 records are preserved in brand/history."
+    "currentInterfaceReview": "Version 11.4 uses five transparent Al-Hurr poses in one eight-step wingbeat beneath the regional heading; Version 11.3 records are preserved in brand/history."
   },
   "researchSources": [
     {

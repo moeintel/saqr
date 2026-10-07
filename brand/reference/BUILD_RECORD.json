@@ -1,9 +1,9 @@
 {
-  "version": "11.3",
+  "version": "11.4",
   "date": "2026-10-07",
-  "method": "Replace the travelling regional-map flight with three transparent Al-Hurr frames generated from the locked character master, place the compact wingbeat beneath the regional heading, and use restrained in-place frame and opacity animation through the existing desk renderer and CSS.",
-  "authorization": "Direct user clarification on 7 October 2026: shorten how long the Version 11.2 regional falcon stays visible; do not further accelerate its fade transition.",
-  "previousVersion": "brand/history/BUILD_RECORD.v11.2.json",
+  "method": "Keep the compact regional-heading Al-Hurr presence, add upper and lower transitional poses to the three existing frames, play the five poses as an eight-step downstroke and recovery, and limit each appearance to one complete wingbeat.",
+  "authorization": "Direct user approval on 7 October 2026 for the bounded Version 11.4 proposal: reduce the visible hold to one wingbeat and make the cycle more animated with two additional locked transitional poses.",
+  "previousVersion": "brand/history/BUILD_RECORD.v11.3.json",
   "reference": {
     "file": "reference/command-dashboard-reference.png",
     "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
@@ -44,9 +44,23 @@
           "mode": "RGBA"
         },
         {
+          "pose": "upper transition",
+          "file": "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
+          "sha256": "75fb0ce0f29bfaf4f178234ac52e9d7ae78dc0d27c9d084cc8cb94c16af67070",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "midstroke",
           "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
           "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition",
+          "file": "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
+          "sha256": "18c47bda87fd7017b9ca662600608f7671be394750852262e2e411b9f83d34f4",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -73,14 +87,15 @@
     ],
     "storageKey": "saqr.visualProfile",
     "reducedMotion": "The saqr.reducedMotion preference stops the wing and fade animations and leaves the midstroke frame as a quiet static presence; route and icon animation also stop.",
-    "falconPresence": "Automatic in-place upstroke, midstroke and downstroke cycle beneath the regional heading; 1.45-second wing cycle, about 2 seconds visible and 6 seconds hidden in each 8.5-second presence cycle, with quick approximately 0.2-second in / 0.25-second out fades."
+    "falconPresence": "Automatic in-place five-pose, eight-step wingbeat beneath the regional heading; one approximately 1.45-second beat per appearance, followed by about 7 seconds hidden in each 8.5-second presence cycle, with quick approximately 0.18-second fades."
   },
   "verification": [
+    "Both transitional assets passed 1199x1312 RGBA transparency validation and their recorded SHA-256 checksums.",
     "Web syntax check passed.",
-    "Web test suite passed: 17 of 17.",
+    "Web test suite passed: 17 of 17, including the exact five-frame regional falcon assertion.",
     "Web production build passed.",
-    "Version 11.3 CSS verification confirmed the unchanged 1.45-second wing cycle, about 2 seconds visible, about 6 seconds hidden and unchanged quick fade transitions.",
-    "Version 11.2 brand, build and preview records are preserved under brand/history."
+    "Fresh live desktop inspection confirmed five loaded frames, no broken images, no horizontal overflow and the approved eight-step motion order.",
+    "Version 11.3 brand, build and preview records and the prior Version 11 asset audit are preserved under brand/history."
   ],
   "exclusions": [
     "No mobile or tablet redesign; responsive expansion remains deferred.",

@@ -1,5 +1,6 @@
 {
-  "version": "11.0",
+  "version": "11.4",
+  "previousVersion": "brand/history/ASSET_AUDIT.v11.json",
   "masterReferences": [
     {
       "file": "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png",
@@ -92,9 +93,23 @@
       "mode": "RGBA"
     },
     {
+      "pose": "upper transition",
+      "file": "../web/src/assets/al-hurr-wing-upper-mid-v11.png",
+      "sha256": "75fb0ce0f29bfaf4f178234ac52e9d7ae78dc0d27c9d084cc8cb94c16af67070",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
       "pose": "midstroke",
       "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
       "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "lower transition",
+      "file": "../web/src/assets/al-hurr-wing-lower-mid-v11.png",
+      "sha256": "18c47bda87fd7017b9ca662600608f7671be394750852262e2e411b9f83d34f4",
       "dimensions": "1199x1312",
       "mode": "RGBA"
     },
@@ -115,7 +130,7 @@
     "activeFadedVariantCrops": 0,
     "activeDisconnectedPanelCompositions": 0,
     "archive": "PROJECTS/ARCHIVE/BEFORE_SAQR_TYPE_COLOR_2026-10-06",
-    "status": "The Version 11 regional command uses only the three generated Al-Hurr wing frames for the corner presence. The Version 10 travelling flight is inactive and its records are preserved under brand/history."
+    "status": "The Version 11.4 regional command uses five generated Al-Hurr poses for one eight-step corner wingbeat. The Version 10 travelling flight remains inactive and Version 11.3 records are preserved under brand/history."
   },
   "userSuppliedSources": [
     {
@@ -157,11 +172,11 @@
     "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
   },
   "approvedInterfaceChange": {
-    "approval": "Direct user request on 7 October 2026 to replace the cliché travelling flight with a compact fading wingbeat beneath the Emirate heading.",
+    "approval": "Direct user approval on 7 October 2026 to shorten the compact regional falcon presence to one wingbeat and make the motion smoother with two transitional poses.",
     "defaultProfile": "Precision · Light",
     "darkMapInvariant": true,
     "peoplePortraitsUsed": false,
     "historicalBrandVersion": "brand/history/BRAND_LOCK.v10.json",
-    "regionalFalcon": "Three-frame in-place Al-Hurr wingbeat; no path travel and no replay control."
+    "regionalFalcon": "Five-pose, eight-step in-place Al-Hurr wingbeat; no path travel and no replay control."
   }
 }

@@ -1,8 +1,8 @@
 {
-  "version": "11.3",
+  "version": "11.4",
   "checkedAt": "2026-10-07",
   "url": "http://127.0.0.1:4310/?view=desk",
-  "desktopViewport": "1477x1483",
+  "desktopViewport": "1280x720",
   "phoneVerification": "Deferred by explicit user instruction; this controlled change is desktop-only.",
   "results": {
     "brokenImages": 0,
@@ -13,19 +13,19 @@
     "defaultProfile": "Precision · Light",
     "verifiedAlternateProfile": "Editorial · Dark",
     "mapRemainsDark": true,
-    "falconFrames": 3
+    "falconFrames": 5
   },
   "interactiveReview": [
-    "The 8.5-second presence cycle holds the falcon visibly for about 2 seconds, then keeps it hidden for about 6 seconds before repeating.",
-    "The regional falcon wing cycle is set to 1.45 seconds.",
-    "The regional heading includes upstroke, midstroke and downstroke transparent frames.",
+    "The 8.5-second presence cycle shows one approximately 1.45-second wingbeat, then keeps the falcon hidden for about 7 seconds before repeating.",
+    "The regional falcon uses eight motion steps across five distinct poses.",
+    "The regional heading includes upstroke, upper transition, midstroke, lower transition and downstroke transparent frames.",
     "Reduced-motion CSS stops the frame and fade animations and retains only the midstroke frame.",
     "Scenario and recorded states retain their existing labels and sourcing truth boundary."
   ],
   "visualInspection": [
     "The falcon is constrained to a compact corner presence beneath the regional heading and no longer crosses the operating map.",
-    "The three frames follow the locked white Al-Hurr character identity and change wing angle while keeping the bird facing right.",
+    "The five frames follow the locked white Al-Hurr character identity and change wing angle while keeping the bird facing right.",
     "The existing dark field, horizontal scan, routes, agent medallions and light field stream are unchanged.",
-    "Independent live screenshot capture was unavailable because the browser-control URL policy rejected the local tab; implementation is verified through source, image, test and build checks."
+    "Fresh live browser inspection confirmed the five loaded frames, the complete eight-step motion order, no broken images and no horizontal overflow."
   ]
 }
