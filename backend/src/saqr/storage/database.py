@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Iterator, Sequence
@@ -31,6 +32,9 @@ class Database:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.migrations_path = Path(migrations_path) if migrations_path else Path(__file__).parents[3] / "migrations"
+        self._read_connection: ContextVar[sqlite3.Connection | None] = ContextVar(
+            f"saqr_read_connection_{id(self)}", default=None
+        )
 
     def connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.path, timeout=10, check_same_thread=False)
@@ -50,6 +54,23 @@ class Database:
             connection.rollback()
             raise
         finally:
+            connection.close()
+
+    @contextmanager
+    def read_snapshot(self) -> Iterator[sqlite3.Connection]:
+        """Keep one consistent SQLite snapshot across a portfolio response."""
+        existing = self._read_connection.get()
+        if existing is not None:
+            yield existing
+            return
+        connection = self.connect()
+        token = self._read_connection.set(connection)
+        try:
+            connection.execute("BEGIN")
+            yield connection
+        finally:
+            connection.rollback()
+            self._read_connection.reset(token)
             connection.close()
 
     def migrate(self) -> None:
@@ -73,11 +94,19 @@ class Database:
             connection.execute(sql, parameters)
 
     def fetch_one(self, sql: str, parameters: Sequence[Any] = ()) -> dict[str, Any] | None:
+        active = self._read_connection.get()
+        if active is not None:
+            row = active.execute(sql, parameters).fetchone()
+            return dict(row) if row else None
         with self.connect() as connection:
             row = connection.execute(sql, parameters).fetchone()
         return dict(row) if row else None
 
     def fetch_all(self, sql: str, parameters: Sequence[Any] = ()) -> list[dict[str, Any]]:
+        active = self._read_connection.get()
+        if active is not None:
+            rows = active.execute(sql, parameters).fetchall()
+            return [dict(row) for row in rows]
         with self.connect() as connection:
             rows = connection.execute(sql, parameters).fetchall()
         return [dict(row) for row in rows]

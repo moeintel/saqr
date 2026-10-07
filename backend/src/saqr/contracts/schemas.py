@@ -35,6 +35,31 @@ class CompletionInput(BaseModel):
     require_all_mandatory_supported: Literal[True] = True
 
 
+class PortfolioWarning(BaseModel):
+    code: str
+    message: str
+
+
+class PortfolioResponse(BaseModel):
+    as_of: str
+    data_class: Literal["recorded", "fixture"]
+    filters: dict[str, Any]
+    counts: dict[str, int]
+    roles: list[dict[str, Any]] = Field(default_factory=list)
+    items: list[dict[str, Any]]
+    total: int
+    next_cursor: str | None = None
+    warnings: list[PortfolioWarning] = Field(default_factory=list)
+
+
+class PortfolioSearchResponse(BaseModel):
+    as_of: str
+    data_class: Literal["recorded", "fixture"]
+    query: str
+    groups: dict[str, list[dict[str, Any]]]
+    totals: dict[str, int]
+
+
 class RequirementInput(BaseModel):
     key: str = Field(min_length=1, max_length=80)
     label: str = Field(min_length=1, max_length=160)

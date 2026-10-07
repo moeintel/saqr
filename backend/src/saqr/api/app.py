@@ -5,9 +5,9 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -26,6 +26,8 @@ from saqr.contracts.schemas import (
     MessageInput,
     MessageReviewInput,
     MandateInput,
+    PortfolioResponse,
+    PortfolioSearchResponse,
     QuotationInput,
     RequirementRevision,
     StopInput,
@@ -42,6 +44,17 @@ from saqr.workflows.recovery import recover
 
 
 ROOT = Path(__file__).parents[4]
+DataClass = Literal["recorded", "fixture"]
+Region = Literal[
+    "abu_dhabi", "dubai", "sharjah", "ajman", "umm_al_quwain",
+    "ras_al_khaimah", "fujairah",
+]
+Stage = Literal["brief", "research", "qualification", "outreach", "comparison"]
+PortfolioState = Literal[
+    "queued", "running", "waiting", "needs_buyer", "blocked", "ready",
+    "recorded", "not_started", "stopped",
+]
+SearchType = Literal["all", "cases", "suppliers", "quotations", "knowledge"]
 RESEARCH_ARTIFACTS = {
     "nlp-method": ROOT / "docs/assessments/applied_nlp/methods-and-results.md",
     "nlp-result": ROOT / "evaluations/nlp/results/development_results.json",
@@ -138,6 +151,171 @@ def create_app(
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
         return repository.list_cases()
+
+    def checked_portfolio(repository: CaseRepository, call: Any) -> dict[str, Any]:
+        try:
+            with repository.database.read_snapshot():
+                return call()
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/api/portfolio", response_model=PortfolioResponse)
+    def portfolio(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/suppliers", response_model=PortfolioResponse)
+    def portfolio_suppliers(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_suppliers(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/quotations", response_model=PortfolioResponse)
+    def portfolio_quotations(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_quotations(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id,
+            limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/activity", response_model=PortfolioResponse)
+    def portfolio_activity(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_activity(
+            data_class=data_class, case_id=case_id,
+            limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/knowledge", response_model=PortfolioResponse)
+    def portfolio_knowledge(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_knowledge(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/search", response_model=PortfolioSearchResponse)
+    def portfolio_search(
+        repository: Repo,
+        q: str = Query(min_length=2, max_length=200),
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        type: SearchType = "all",
+        case_id: str | None = None,
+        limit: int = Query(default=8, ge=1, le=20),
+    ) -> dict[str, Any]:
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": q, "case_id": case_id, "limit": limit,
+        }
+        try:
+            with repository.database.read_snapshot():
+                results = {
+                    "cases": repository.portfolio(**filters),
+                    "suppliers": repository.portfolio_suppliers(**filters),
+                    "quotations": repository.portfolio_quotations(**filters),
+                    "knowledge": repository.portfolio_knowledge(**filters),
+                }
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        selected = set(results) if type == "all" else {type}
+        def snippet(value: Any) -> str | None:
+            if value in (None, ""):
+                return None
+            text = " ".join(str(value).split())
+            return text[:237] + "…" if len(text) > 240 else text
+
+        projections = {
+            "cases": lambda item: {
+                key: item.get(key) for key in (
+                    "id", "case_id", "title", "category", "jurisdiction",
+                    "data_label", "updated_at", "execution", "location", "destination",
+                )
+            },
+            "suppliers": lambda item: {
+                key: item.get(key) for key in (
+                    "id", "case_id", "name", "case_title", "website", "data_label",
+                    "updated_at", "identity_status", "destination",
+                )
+            },
+            "quotations": lambda item: {
+                **{key: item.get(key) for key in (
+                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
+                    "item_type", "data_label", "created_at", "received_at", "revision",
+                    "currency", "unit_price", "destination",
+                )},
+                "snippet": snippet(
+                    item.get("body") or item.get("subject") or item.get("terms")
+                ),
+            },
+            "knowledge": lambda item: {
+                **{key: item.get(key) for key in (
+                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
+                    "claim_key", "source_label", "data_label", "observed_at",
+                    "valid_until", "freshness_warning", "destination",
+                )},
+                "snippet": snippet(item.get("passage") or item.get("value")),
+            },
+        }
+        groups = {
+            name: [projections[name](item) for item in result["items"]]
+            if name in selected else []
+            for name, result in results.items()
+        }
+        return {
+            "as_of": utc_now(), "data_class": data_class, "query": q.strip(),
+            "groups": groups,
+            "totals": {name: result["total"] if name in selected else 0 for name, result in results.items()},
+        }
 
     @app.get("/api/authority-template")
     def authority_template() -> dict[str, Any]:

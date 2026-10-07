@@ -24,6 +24,13 @@ async function request(path, options = {}) {
 const send = (path, body, method = "POST") =>
   request(path, { method, headers: jsonHeaders, body: JSON.stringify(body) });
 const casePath = (id) => `/api/cases/${encodeURIComponent(id)}`;
+const queryPath = (path, params = {}) => {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null && value !== undefined && value !== "") query.set(key, value);
+  }
+  return `${path}${query.size ? `?${query}` : ""}`;
+};
 export const api = {
   health: () => request("/api/health"),
   authorityTemplate: () => request("/api/authority-template"),
@@ -31,6 +38,12 @@ export const api = {
   researchEvidence: () => request("/api/research-evidence"),
   interpretIntake: (body) => send("/api/intake/interpret", body),
   listCases: () => request("/api/cases"),
+  portfolio: (params = {}) => request(queryPath("/api/portfolio", params)),
+  portfolioSuppliers: (params = {}) => request(queryPath("/api/portfolio/suppliers", params)),
+  portfolioQuotations: (params = {}) => request(queryPath("/api/portfolio/quotations", params)),
+  portfolioActivity: (params = {}) => request(queryPath("/api/portfolio/activity", params)),
+  portfolioKnowledge: (params = {}) => request(queryPath("/api/portfolio/knowledge", params)),
+  search: (q, params = {}) => request(queryPath("/api/search", { ...params, q })),
   getCase: (id) => request(casePath(id)),
   getKnowledge: (id) => request(`${casePath(id)}/knowledge`),
   createCase: (body) => send("/api/cases", body),
