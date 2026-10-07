@@ -149,6 +149,8 @@ def deliver_pending(
     )
     results = []
     for candidate in rows:
+        if not repository.allows_case(candidate["case_id"]):
+            continue
         # The only active mailbox is local. The transaction also excludes concurrent workers.
         with repository.database.transaction() as connection:
             row = connection.execute(
@@ -218,6 +220,8 @@ def reconcile_uncertain(
     for row in repository.database.fetch_all(
         "SELECT * FROM outbox WHERE status='uncertain'"
     ):
+        if not repository.allows_case(row["case_id"]):
+            continue
         result = mailbox.reconcile(intent_key=row["intent_key"])
         if result["status"] == "sent":
             with repository.database.transaction() as connection:

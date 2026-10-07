@@ -7,8 +7,8 @@ import re
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from saqr.agents.outreach_negotiation import draft_clarification
@@ -33,6 +33,8 @@ from saqr.contracts.schemas import (
     StopInput,
     SupplierInput,
 )
+from saqr.controls.access import AccessService, Principal
+from saqr.controls.identity import AuthSettings, IdentityService
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.database import Database, utc_now
@@ -74,12 +76,16 @@ def create_app(
     web_path: str | Path | None = None,
     model_service: Any = None,
     search_adapter: Any = None,
+    auth_settings: AuthSettings | None = None,
 ) -> FastAPI:
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
     )
     database.migrate()
     repository = CaseRepository(database)
+    resolved_auth_settings = auth_settings or AuthSettings.from_env()
+    access = AccessService(database)
+    identity = IdentityService(database, access, resolved_auth_settings)
     documents = Path(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
@@ -96,21 +102,157 @@ def create_app(
         title="Saqr",
         description="Autonomous Sourcing Intelligence — buyer-controlled sourcing workflow",
         version="0.1.0",
+        docs_url=None if resolved_auth_settings.environment == "production" else "/docs",
+        redoc_url=None if resolved_auth_settings.environment == "production" else "/redoc",
+        openapi_url=None if resolved_auth_settings.environment == "production" else "/openapi.json",
     )
     app.state.database = database
     app.state.repository = repository
     app.state.flow = flow
     app.state.documents = documents
     app.state.mailbox = mailbox
+    app.state.access = access
+    app.state.identity = identity
+    app.state.auth_settings = resolved_auth_settings
 
-    def repo() -> CaseRepository:
-        return app.state.repository
+    def repo(request: Request) -> CaseRepository:
+        principal: Principal = request.state.principal
+        return app.state.repository.scoped(
+            app.state.access.allowed_case_ids(principal, "case:view")
+        )
 
     def case_flow() -> CaseFlow:
         return app.state.flow
 
     Repo = Annotated[CaseRepository, Depends(repo)]
     Flow = Annotated[CaseFlow, Depends(case_flow)]
+
+    def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path == "/api/cases":
+            return ("cases:create" if method == "POST" else "cases:list", None)
+        if path.startswith("/api/portfolio") or path == "/api/search":
+            return "cases:list", None
+        if path in {"/api/authority-template", "/api/intake/interpret"}:
+            return "cases:create", None
+        if path == "/api/system-record":
+            return "system:read", None
+        if path.startswith("/api/research-evidence"):
+            return "research:read", None
+        if path == "/api/recovery/run":
+            return "recovery:run", None
+        if path == "/api/demo":
+            return "fixtures:create", None
+        match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
+        if match:
+            case_id, suffix = match.group(1), match.group(2) or ""
+            if method == "GET":
+                return "case:view", case_id
+            if suffix in {"authority", "requirements", "stop"}:
+                return "case:control", case_id
+            return "case:operate", case_id
+        return "authenticated", None
+
+    @app.middleware("http")
+    async def identity_and_access(request: Request, call_next: Any):
+        path = request.url.path
+        public = (
+            path == "/api/health"
+            or path in {
+                "/api/auth/status", "/api/auth/login", "/api/auth/callback"
+            }
+            or not path.startswith("/api/")
+            or request.method == "OPTIONS"
+        )
+        if public:
+            return await call_next(request)
+
+        principal, identity_reason = identity.authenticate(request)
+        permission, case_id = permission_for(request.method, path)
+        if principal is None:
+            status = 503 if not resolved_auth_settings.ready else 401
+            access.audit(
+                principal=None,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=identity_reason,
+            )
+            return JSONResponse(
+                status_code=status,
+                content={"detail": identity_reason, "code": "authentication_required"},
+            )
+
+        if permission == "fixtures:create":
+            allowed = principal.development
+            reason = (
+                "Development fixture is restricted to the loopback identity"
+                if not allowed else "Loopback development identity"
+            )
+        elif permission == "authenticated":
+            allowed, reason = True, "Authenticated session"
+        else:
+            allowed, reason = access.permits(principal, permission, case_id)
+        if not allowed:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=reason,
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "This account is not permitted to perform that action.", "code": "access_denied"},
+            )
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and not identity.csrf_valid(request):
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason="CSRF validation failed",
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "The session safety token is missing or stale.", "code": "csrf_failed"},
+            )
+
+        request.state.principal = principal
+        request.state.permission = permission
+        if request.method not in {"GET", "HEAD", "OPTIONS"} or permission in {
+            "recovery:run", "admin:manage", "release:activate"
+        }:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=True,
+                reason=reason,
+            )
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next: Any):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "same-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
+            "form-action 'self'; object-src 'none'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "font-src 'self'; connect-src 'self'"
+        )
+        return response
 
     @app.exception_handler(KeyError)
     async def missing_record(_request: Any, exc: KeyError):
@@ -132,6 +274,61 @@ def create_app(
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "product": "Saqr",
+            "authentication": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+            },
+        }
+
+    @app.get("/api/auth/status")
+    def auth_status(request: Request) -> dict[str, Any]:
+        principal, reason = identity.authenticate(request)
+        return {
+            "authenticated": principal is not None,
+            "mode": resolved_auth_settings.mode,
+            "ready": resolved_auth_settings.ready,
+            "principal": principal.public() if principal else None,
+            "csrf_required": bool(
+                principal and resolved_auth_settings.mode != "development"
+            ),
+            "login_url": "/api/auth/login" if resolved_auth_settings.oidc_ready else None,
+            "reason": None if principal else reason,
+        }
+
+    @app.get("/api/auth/login")
+    async def auth_login(return_to: str | None = None) -> RedirectResponse:
+        if not resolved_auth_settings.oidc_ready:
+            raise HTTPException(status_code=503, detail="OIDC is not configured")
+        return await identity.start_oidc(return_to)
+
+    @app.get("/api/auth/callback")
+    async def auth_callback(request: Request, code: str, state: str) -> RedirectResponse:
+        _principal, raw_session, raw_csrf, return_to = await identity.finish_oidc(
+            request, code=code, state=state
+        )
+        response = RedirectResponse(return_to, status_code=303)
+        identity.set_session_cookies(response, raw_session, raw_csrf)
+        response.delete_cookie(
+            "saqr_oidc_transaction",
+            path="/api/auth/callback",
+            secure=resolved_auth_settings.cookie_secure,
+            httponly=True,
+            samesite="lax",
+        )
+        return response
+
+    @app.post("/api/auth/logout", status_code=204)
+    def auth_logout(request: Request) -> Response:
+        identity.revoke(request)
+        response = Response(status_code=204)
+        identity.clear_session_cookies(response)
+        return response
+
+    @app.get("/api/runtime-status")
+    def runtime_status() -> dict[str, Any]:
         declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
         return {
             "status": "ok",
@@ -412,10 +609,16 @@ def create_app(
 
     @app.post("/api/cases", status_code=201)
     def create_case(
-        payload: CaseCreate, workflow: Flow, repository: Repo
+        request: Request, payload: CaseCreate, workflow: Flow, repository: Repo
     ) -> dict[str, Any]:
         case_id = workflow.create_from_request(payload.model_dump())
-        return repository.get_case_view(case_id)
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by=request.state.principal.id,
+        )
+        return app.state.repository.get_case_view(case_id)
 
     @app.put("/api/cases/{case_id}/authority")
     def revise_authority(
@@ -431,9 +634,17 @@ def create_app(
         return {"authority_version": version, "case": repository.get_case_view(case_id)}
 
     @app.post("/api/demo", status_code=201)
-    def create_demo(workflow: Flow, repository: Repo) -> dict[str, Any]:
+    def create_demo(
+        request: Request, workflow: Flow, repository: Repo
+    ) -> dict[str, Any]:
         case_id = workflow.create_development_scenario()
-        return repository.get_case_view(case_id)
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by="development_fixture",
+        )
+        return app.state.repository.get_case_view(case_id)
 
     @app.get("/api/cases/{case_id}")
     def get_case(case_id: str, repository: Repo) -> dict[str, Any]:

@@ -26,17 +26,29 @@ def recover(
     )
     advanced = [
         {"case_id": row["case_id"], **workflow.advance(row["case_id"])}
-        for row in pending
+        for row in pending if repository.allows_case(row["case_id"])
     ]
     # A lost model response is not blindly repeated or charged again after restart.
-    repository.database.execute(
-        """UPDATE generation_drafts SET status='failed',error='Generation was interrupted. Accepted text is preserved; retry explicitly.',updated_at=?
-        WHERE status='generating' AND datetime(updated_at)<datetime('now','-5 minutes')""",
-        (now,),
-    )
-    waiting_cases = repository.database.fetch_all(
-        "SELECT id,status,phase FROM cases WHERE status IN ('waiting','active','needs_buyer') ORDER BY updated_at"
-    )
+    if repository.allowed_case_ids is None:
+        repository.database.execute(
+            """UPDATE generation_drafts SET status='failed',error='Generation was interrupted. Accepted text is preserved; retry explicitly.',updated_at=?
+            WHERE status='generating' AND datetime(updated_at)<datetime('now','-5 minutes')""",
+            (now,),
+        )
+    elif repository.allowed_case_ids:
+        case_ids = tuple(sorted(repository.allowed_case_ids))
+        marks = ",".join("?" for _ in case_ids)
+        repository.database.execute(
+            f"""UPDATE generation_drafts SET status='failed',error='Generation was interrupted. Accepted text is preserved; retry explicitly.',updated_at=?
+            WHERE status='generating' AND datetime(updated_at)<datetime('now','-5 minutes')
+            AND case_id IN ({marks})""",
+            (now, *case_ids),
+        )
+    waiting_cases = [
+        row for row in repository.database.fetch_all(
+            "SELECT id,status,phase FROM cases WHERE status IN ('waiting','active','needs_buyer') ORDER BY updated_at"
+        ) if repository.allows_case(row["id"])
+    ]
     return {
         "reconciled": reconciled,
         "delivered": delivered,

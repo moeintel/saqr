@@ -6,16 +6,8 @@
     <meta name="theme-color" content="#f4f1e9" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
-    <script>
-      try {
-        const saved = JSON.parse(localStorage.getItem("saqr.visualProfile") || "{}");
-        const styles = new Set(["precision", "editorial", "command"]);
-        const appearances = new Set(["light", "dark"]);
-        if (styles.has(saved.style)) document.documentElement.dataset.visualStyle = saved.style;
-        if (appearances.has(saved.appearance)) document.documentElement.dataset.appearance = saved.appearance;
-      } catch {}
-    </script>
-    <link rel="stylesheet" href="/src/styles.css?v=20261007-2" />
+    <script src="/src/startup.js?v=20261007-1"></script>
+    <link rel="stylesheet" href="/src/styles.css?v=20261007-4" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
@@ -67,6 +59,7 @@
           </p>
           <span id="runtime-status" class="connection"
             >Checking model connection…</span
+          ><div id="session-status" class="session-status"></div
           ><button id="load-demo" class="text-button" type="button">
             Load labelled development replay
           </button>

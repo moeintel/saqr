@@ -1,8 +1,23 @@
 const jsonHeaders = { "Content-Type": "application/json" };
+const cookie = (name) => document.cookie
+  .split(";")
+  .map((part) => part.trim())
+  .find((part) => part.startsWith(`${name}=`))
+  ?.slice(name.length + 1);
 async function request(path, options = {}) {
   let response;
   try {
-    response = await fetch(path, options);
+    const headers = new Headers(options.headers || {});
+    const method = (options.method || "GET").toUpperCase();
+    if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+      const csrf = cookie("saqr_csrf");
+      if (csrf) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
+    }
+    response = await fetch(path, {
+      ...options,
+      headers,
+      credentials: "same-origin",
+    });
   } catch {
     throw new Error(
       "The Saqr server could not be reached. Your saved case is retained.",
@@ -32,7 +47,10 @@ const queryPath = (path, params = {}) => {
   return `${path}${query.size ? `?${query}` : ""}`;
 };
 export const api = {
-  health: () => request("/api/health"),
+  readiness: () => request("/api/health"),
+  authStatus: () => request("/api/auth/status"),
+  logout: () => request("/api/auth/logout", { method: "POST" }),
+  health: () => request("/api/runtime-status"),
   authorityTemplate: () => request("/api/authority-template"),
   systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
   researchEvidence: () => request("/api/research-evidence"),

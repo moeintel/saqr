@@ -34,7 +34,7 @@ const savePreference = (key, value) => {
 };
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
-  systemCaseId: null,
+  systemCaseId: null, session: null,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   portfolioSummary: null, portfolioData: null, portfolioSearch: null,
   portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
@@ -719,6 +719,10 @@ function bindEvents() {
   $("close-drawer").addEventListener("click", () => $("evidence-drawer").close());
   $("evidence-drawer").addEventListener("close", () => { sourceReturnFocus?.focus({ preventScroll: true }); sourceReturnFocus = null; });
   $("dismiss-error").addEventListener("click", () => ($("global-error").hidden = true));
+  $("session-status").addEventListener("click", async (event) => {
+    if (!event.target.closest("[data-logout]")) return;
+    try { await api.logout(); } finally { location.assign("/?view=desk"); }
+  });
   $("refresh-state").addEventListener("click", () => { if (canNavigate()) refreshCurrent().catch(showError); });
   window.addEventListener("popstate", () => {
     if (!canNavigate()) { history.forward(); return; }
@@ -796,7 +800,18 @@ async function poll() {
   }
 }
 async function boot() {
+  state.session = await api.authStatus();
+  if (!state.session.authenticated) {
+    const login = state.session.login_url
+      ? `<a class="button button-primary" href="${state.session.login_url}?return_to=${encodeURIComponent(location.pathname + location.search)}">Sign in</a>`
+      : "";
+    $("app").innerHTML = `<main class="auth-gate"><section><span class="eyebrow">SAQR ACCESS</span><h1>${state.session.ready ? "Sign in to continue." : "Identity configuration is required."}</h1><p>${escape(state.session.reason || "A verified session is required before sourcing records can be read.")}</p>${login}</section></main>`;
+    $("app").setAttribute("aria-busy", "false");
+    return;
+  }
   bindEvents(); applyVisualProfile(); applyMotionPreference();
+  const principal = state.session.principal;
+  $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
   try { state.health = await api.health(); } catch { state.health = {}; }
   $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
   await refreshCases();

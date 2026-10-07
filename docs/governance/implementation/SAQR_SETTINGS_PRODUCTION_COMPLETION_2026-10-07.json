@@ -1,7 +1,7 @@
 {
   "project": "Saqr — Autonomous Sourcing Intelligence",
   "date": "2026-10-07",
-  "status": "Approved; P0 baseline freeze recorded",
+  "status": "Approved; P0 and P1 implemented and verified",
   "approval": {
     "user_response": "approved",
     "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0–P6, with external gates enforced.",
@@ -18,7 +18,7 @@
     },
     "P1": {
       "name": "Identity, sessions and access control",
-      "status": "pending",
+      "status": "complete",
       "external_gate": false
     },
     "P2": {
@@ -104,5 +104,21 @@
     "web": "24 passed; syntax checks and static build passed",
     "browser": "Current Settings, System Record and Research Evidence loaded without console warning or error in an isolated Codex browser",
     "source_lock_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a"
+  },
+  "P1_verification": {
+    "backend": "64 tests passed; one existing FastAPI/Starlette test-client deprecation warning",
+    "web": "24 tests passed; syntax checks and static build passed",
+    "security": [
+      "production fails closed without complete OIDC configuration",
+      "portfolio rows and totals exclude cases without a grant",
+      "case reads and mutations require both role permission and case access",
+      "Workspace Administrator inherits no case, recovery or commercial authority",
+      "unsafe session requests require a matching session-bound CSRF token",
+      "OIDC login stores hashed state plus server-side nonce and PKCE verifier",
+      "logout revokes the opaque server session",
+      "denied access is recorded without returning case content"
+    ],
+    "browser": "Isolated development and production browser acceptance passed: development identity was visibly labelled; Settings, System Record and Research Evidence rendered without horizontal overflow or console errors; incomplete production OIDC failed closed at the access gate without exposing sourcing data.",
+    "source_and_brand": "Locked Master Proposal SHA-256 matched 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a; all 20 Version 12 brand-lock asset hashes matched."
   }
 }

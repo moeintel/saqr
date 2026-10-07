@@ -10,7 +10,7 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
 ## Current truth
 
-- **Implemented and locally tested:** buyer workspace, SQLite case state, five sourcing roles, evidence and quotation versions, mandatory gates, sandbox correspondence, outbox recovery, seven ACC responses, decision package, Model Service boundary.
+- **Implemented and locally tested:** buyer workspace, SQLite case state, five sourcing roles, evidence and quotation versions, mandatory gates, sandbox correspondence, outbox recovery, seven ACC responses, decision package, Model Service boundary, and server-enforced identity/role/case access.
 - **Evaluated on labelled development fixtures:** software behavior, recovery, queue drain, and small NLP baselines.
 - **Pending external inputs:** authentic permitted sourcing documents, independent label reviewers, live search and mailbox credentials, a runtime model endpoint, deployment access and faculty confirmation of reuse/team details.
 - **Excluded from this Fall build:** K2 SFT, DPO, LoRA, learned ACC, live supplier contact and purchasing actions.
@@ -30,6 +30,8 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
    ```
 
 3. Open [http://127.0.0.1:4310](http://127.0.0.1:4310). Choose **Load labelled development replay** for the worked chair case. Every supplier and quotation in it is visibly labelled fixture data. Press `Ctrl+C` in the development terminal to stop both services, or use `just stop` from another terminal. Use `just status` for a read-only process and health check.
+
+   Local development uses one clearly labelled loopback identity with local responsibilities and case grants. It is unavailable through a non-loopback host. Production mode fails closed until OIDC issuer, client, redirect and secret settings are supplied; Saqr stores only an opaque session cookie and keeps provider tokens out of the browser.
 
    The desktop appearance control saves **Precision**, **Editorial** or **Command** with a **Light** or **Dark** canvas. The regional sourcing map remains deep navy in every profile so routes, specialist roles and buyer gates keep one stable operating language.
 
@@ -57,7 +59,7 @@ The worker coordinates permitted sandbox messages, waits durably and limits foll
 | `backend/src/saqr/language/` | Requirement extraction, retrieval and condition matching. |
 | `backend/src/saqr/context/` | Context builder, assessment, ACC decision and intervention record. |
 | `backend/src/saqr/model_service/` | Replaceable runtime model interface and provider adapter. |
-| `backend/src/saqr/controls/` | Buyer mandate, authority and hard gates. |
+| `backend/src/saqr/controls/` | Identity, roles, case access, buyer mandate, authority and hard gates. |
 | `evaluations/` | Reproducible Fall experiment and replay runners. |
 | `docs/assessments/` | Distinct Applied NLP and AI in Production packages. |
 

@@ -59,7 +59,13 @@ Migration `002_drafts_and_runs.sql` adds durable narrative drafts and run state 
 
 `CaseFlow.advance` connects the existing roles, performs deterministic gates, stages permitted routine correspondence and records waiting or buyer-intervention states. The existing worker resumes queued, interrupted and due work. Supplier callbacks and reviewed revisions are saved together. A lease prevents concurrent workers advancing the same run; stable outbound intents prevent duplicate dispatch. Stop cancels pending outbox, message and action records.
 
-One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. These local controls do not establish production authentication, live supplier operation or research results.
+One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. Identity, roles and case grants are enforced in Business Controls before protected API data is read or changed. This local implementation does not configure an external identity provider, live supplier operation or research results.
+
+## Identity and case-access boundary
+
+Saqr uses OIDC authorization code with PKCE, state and nonce for shared identity. The provider ID/access token is validated during the callback and is not stored in a browser cookie. Saqr issues a new opaque session identifier, stores its hash and session state in SQLite, and binds unsafe requests to a CSRF token. Production serves no protected API data when OIDC configuration is incomplete.
+
+Workspace roles grant responsibilities; a separate case grant limits records. The repository is scoped before portfolio counts, suppliers, quotations, evidence, activity and case documents are assembled. The unrestricted repository remains an internal worker/workflow boundary, while API calls pass both the role check and case grant. Workspace administration alone grants neither case visibility nor commercial authority.
 
 ## Buyer workspace projection — 6 October 2026
 

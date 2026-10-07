@@ -5,7 +5,14 @@
 1. From the repository root, run `cd backend && uv sync --all-extras`.
 2. `uv run saqr-api`
 3. In a second terminal, use `uv run saqr-worker --once` for one recovery cycle, or `uv run saqr-worker` for local polling.
-4. Check `GET /api/health`; expected external-action status is `disabled` and mailbox is `sandbox`.
+4. Check `GET /api/health` for service and identity readiness. After the labelled loopback development identity is active, the protected `/api/runtime-status` reports the expected external-action status `disabled` and mailbox `sandbox`.
+
+## Identity and session operation
+
+- Development defaults to `SAQR_AUTH_MODE=development` and accepts only `127.0.0.1`, `localhost` and the test host. The UI labels this identity. Do not bind this mode to a shared network interface.
+- Production uses `SAQR_ENV=production` and `SAQR_AUTH_MODE=oidc`. Set `SAQR_OIDC_ISSUER`, `SAQR_OIDC_CLIENT_ID`, `SAQR_OIDC_CLIENT_SECRET` and `SAQR_OIDC_REDIRECT_URI` through managed environment injection. Set `SAQR_COOKIE_SECURE=true` behind HTTPS. Do not put these values in Git or browser configuration.
+- `SAQR_BOOTSTRAP_ADMIN_SUBJECT` may assign Workspace Administrator to one exact OIDC subject during initial setup. That role manages membership only and receives no case or commercial authority. Remove the bootstrap setting after controlled membership is established.
+- A logout revokes the server session. Role removal or principal disablement takes effect on the next request. Case access must be granted explicitly. Inspect `access_audit` for denied requests and protected writes; do not copy tokens or secret values into incident notes.
 
 ## Case authority and local evidence
 
