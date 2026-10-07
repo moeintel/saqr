@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saqr · Settings and Production Completion Plan</title>
+  <style>
+    :root{--paper:#f4f0e7;--panel:#fbf8f1;--ink:#15211f;--muted:#59635f;--line:#d7d0c2;--navy:#071923;--navy2:#0c2732;--teal:#2f9c92;--cyan:#87d9d1;--gold:#c99a52;--red:#a1493e;--green:#2f7767;--serif:Georgia,'Times New Roman',serif;--sans:Inter,Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.rail{position:sticky;top:0;height:100vh;background:var(--navy);color:#e9e3d7;padding:30px 24px;border-right:1px solid #1b3943}.brand{font:44px/1 var(--serif);letter-spacing:-2px}.brand small{display:block;margin-top:8px;color:#97b5b3;font:10px/1.5 var(--sans);letter-spacing:2.4px;text-transform:uppercase}.rail .status{margin:30px 0;padding:13px;border:1px solid #36525b;color:#bad0ce;font-size:12px}.rail nav a{display:block;color:#b8c6c4;text-decoration:none;padding:11px 0;border-bottom:1px solid #18333d;font-size:13px}.rail nav a:hover{color:#fff}.rail footer{position:absolute;left:24px;right:24px;bottom:26px;color:#809897;font-size:11px}.main{min-width:0}.hero{background:linear-gradient(135deg,#071923,#0d2a35 70%,#123743);color:#f8f2e7;padding:64px 6vw 56px;border-bottom:4px solid var(--gold)}.eyebrow{color:#d9ad65;font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}.hero h1{font:clamp(42px,5vw,76px)/.98 var(--serif);max-width:980px;margin:18px 0 22px;letter-spacing:-2px}.hero p{max-width:850px;color:#bfd0ce;font-size:17px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:34px;background:#29434b;border:1px solid #29434b}.fact{background:#0a2029;padding:15px}.fact span{display:block;color:#86aaa7;font-size:10px;text-transform:uppercase;letter-spacing:1.3px}.fact b{display:block;color:#fff;margin-top:6px}.content{max-width:1220px;margin:auto;padding:52px 5vw 90px}.section{padding:38px 0;border-bottom:1px solid var(--line)}h2{font:42px/1.08 var(--serif);margin:8px 0 18px;letter-spacing:-1px}h3{font:27px/1.15 var(--serif);margin:24px 0 10px}h4{font-size:14px;margin:0 0 6px}.lead{font-size:18px;max-width:920px;color:#35413d}.callout{padding:18px 20px;border-left:4px solid var(--gold);background:#eee6d8;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);padding:20px}.card strong{display:block;margin-bottom:7px}.state{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.complete{background:#dcebe4;color:#245c4e}.partial{background:#f3e5c9;color:#7e5921}.absent{background:#edd6d2;color:#833b33}.table-wrap{overflow:auto;border:1px solid var(--line);background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:800px}th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e9e2d5;font-size:11px;letter-spacing:1px;text-transform:uppercase}td{font-size:13px}.studio{background:var(--navy);color:#e9efe9;border:1px solid #173946;padding:18px}.tabs{display:flex;gap:8px;border-bottom:1px solid #31515b;margin-bottom:18px}.tabs button{appearance:none;border:0;background:transparent;color:#8da8a7;padding:11px 14px;font-weight:700;cursor:pointer}.tabs button[aria-selected="true"]{color:#fff;border-bottom:2px solid var(--gold)}.preview{display:none}.preview.active{display:grid;grid-template-columns:230px 1fr;gap:18px}.preview-nav{border-right:1px solid #294650;padding-right:14px}.preview-nav span{display:block;padding:8px;color:#94aeac;font-size:12px}.preview-nav span:first-child{color:#fff;background:#102f3a}.preview-body{min-height:300px}.preview-body .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.setting{padding:13px;border:1px solid #2e4b55;background:#0a222c}.setting small{display:block;color:#88aaa7}.setting b{display:block;color:#fff;margin-top:3px}.phase{display:grid;grid-template-columns:90px 1fr 220px;gap:20px;padding:21px 0;border-top:1px solid var(--line)}.phase .number{font:38px/1 var(--serif);color:#95703e}.phase .gate{font-size:12px;background:#ebe3d5;padding:12px}.permission td:first-child{font-weight:700}.yes{color:var(--green);font-weight:700}.no{color:#8b4a42}.footnote{color:var(--muted);font-size:12px}.approval{background:#102934;color:#e8eee8;padding:30px;border-left:5px solid var(--gold)}.approval code{display:block;background:#071923;padding:14px;margin-top:15px;color:#fff;white-space:normal}.pill{display:inline-block;border:1px solid #45626a;color:#b9ccca;border-radius:16px;padding:3px 8px;font-size:10px;margin:3px}.file-list{columns:2;column-gap:30px}.file-list code{display:block;margin:4px 0;font-size:11px}.risk{color:var(--red);font-weight:700}@media(max-width:900px){.shell{display:block}.rail{display:none}.facts,.grid{grid-template-columns:1fr 1fr}.phase{grid-template-columns:58px 1fr}.phase .gate{grid-column:2}.preview.active{grid-template-columns:1fr}.preview-nav{display:none}.file-list{columns:1}}@media(max-width:560px){.facts,.grid{grid-template-columns:1fr}.hero,.content{padding-left:22px;padding-right:22px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">Saqr<small>Settings &amp; production completion</small></div>
+    <div class="status">REVIEW ARTIFACT ONLY<br />Baseline <b>07dafd9</b></div>
+    <nav>
+      <a href="#audit">01 · Ruthless audit</a><a href="#experience">02 · Settings Center</a><a href="#access">03 · Access model</a><a href="#phases">04 · Implementation phases</a><a href="#diff">05 · Exact change set</a><a href="#gates">06 · Audit gates</a><a href="#approval">07 · Approval boundary</a>
+    </nav>
+    <footer>Locked proposal and brand remain unchanged.<br />Desktop scope only.</footer>
+  </aside>
+  <main class="main">
+    <header class="hero">
+      <span class="eyebrow">Controlled proposal · 7 October 2026</span>
+      <h1>Give Saqr a real control center, then earn production readiness.</h1>
+      <p>A combined User, Administration and Academic experience is valid. Shipping an unprotected admin dashboard is not. This plan establishes identity and permissions first, adds configuration that can safely exist in the UI, then completes live sourcing and deployment only through explicit external gates.</p>
+      <div class="facts"><div class="fact"><span>Unit A</span><b>Complete locally</b></div><div class="fact"><span>Backend baseline</span><b>56 tests pass</b></div><div class="fact"><span>Web baseline</span><b>24 tests pass</b></div><div class="fact"><span>Production state</span><b>Not ready</b></div></div>
+    </header>
+    <div class="content">
+      <section class="section" id="audit">
+        <span class="eyebrow">01 / Ruthless audit</span><h2>What is complete, thin, missing or externally blocked.</h2>
+        <p class="lead">The approved local buyer workspace is complete. The broader product is not. The current settings page is a preference panel; System Record and Research Evidence are truthful read-only views. There is no secure administration layer and no UI-configurable academic run registry.</p>
+        <div class="grid">
+          <article class="card"><span class="state complete">Complete</span><h3>Unit A</h3><p>Command, portfolio screens, case journeys, source links, S1–S5 preferences, truthful fixture boundaries and stable polling are present.</p></article>
+          <article class="card"><span class="state partial">Thin</span><h3>User settings</h3><p>Visual profile, canvas, motion and assistant are browser-local. Text scale, start page, reset and signed-in persistence are absent.</p></article>
+          <article class="card"><span class="state absent">Missing</span><h3>Administration</h3><p>No users, sessions, roles, case permissions, protected recovery, release gate, access audit or controlled configuration activation.</p></article>
+          <article class="card"><span class="state partial">Read only</span><h3>Academic</h3><p>Evidence is accurate and source-linked. Dataset permission, reviewer assignment, run freeze, allowlisted execution and export are absent.</p></article>
+          <article class="card"><span class="state absent">Blocked</span><h3>Live sourcing</h3><p>Search is disabled/replay only. Mail is filesystem sandbox only. Provider permission, mailbox and authorized recipients are missing.</p></article>
+          <article class="card"><span class="state absent">Blocked</span><h3>Production</h3><p>The deployment is local containers without OIDC, TLS ingress, managed secrets, production backup evidence or a release-authorized pilot.</p></article>
+        </div>
+        <div class="callout"><strong>Correction to the earlier answer:</strong> the approved Unit A plan did not omit a combined mode; it intentionally separated Settings, System Record and Research Evidence. Your new request now authorizes proposing a richer combined experience, but its exact behavior still needs the project’s required bounded approval before code changes.</div>
+      </section>
+
+      <section class="section" id="experience">
+        <span class="eyebrow">02 / Proposed experience</span><h2>One Settings Center with three permission-aware workspaces.</h2>
+        <p class="lead">The center uses one visual shell and direct links. People see only what their server permissions allow. Every control says whether it applies immediately, creates a draft, requires another owner, or is unavailable.</p>
+        <div class="studio">
+          <div class="tabs" role="tablist"><button data-tab="personal" aria-selected="true">My workspace</button><button data-tab="admin" aria-selected="false">Administration</button><button data-tab="academic" aria-selected="false">Academic</button></div>
+          <div class="preview active" data-panel="personal"><div class="preview-nav"><span>Appearance</span><span>Reading &amp; motion</span><span>Start destination</span><span>Data &amp; privacy</span><span>Reset</span></div><div class="preview-body"><span class="eyebrow">Personal · applies to this user</span><h3>Make the workspace yours.</h3><div class="mini"><div class="setting"><small>Visual profile</small><b>Precision · Light</b></div><div class="setting"><small>Reading scale</small><b>Standard / Large / Larger</b></div><div class="setting"><small>Motion</small><b>Recorded / Reduced</b></div><div class="setting"><small>Assistant</small><b>Mira / Rami</b></div><div class="setting"><small>Start at</small><b>Command / Last workspace</b></div><div class="setting"><small>Validated language</small><b>English · read only</b></div></div></div></div>
+          <div class="preview" data-panel="admin"><div class="preview-nav"><span>People &amp; access</span><span>Operating scope</span><span>Integrations</span><span>Data &amp; retention</span><span>Operations &amp; recovery</span><span>Release &amp; audit</span></div><div class="preview-body"><span class="eyebrow">Administration · server enforced</span><h3>Configure without bypassing authority.</h3><div class="mini"><div class="setting"><small>Identity</small><b>OIDC · status and session policy</b></div><div class="setting"><small>Membership</small><b>Roles and case access</b></div><div class="setting"><small>External actions</small><b>Disabled · release gate required</b></div><div class="setting"><small>Secrets</small><b>Reference and health only</b></div><div class="setting"><small>Recovery</small><b>Operator-only, audited</b></div><div class="setting"><small>Configuration</small><b>Draft → validate → activate</b></div></div></div></div>
+          <div class="preview" data-panel="academic"><div class="preview-nav"><span>Research overview</span><span>Datasets &amp; permission</span><span>Reviewers</span><span>Run configuration</span><span>Results &amp; limits</span><span>Export package</span></div><div class="preview-body"><span class="eyebrow">Academic · controlled research operations</span><h3>Configure runs without rewriting the study.</h3><div class="mini"><div class="setting"><small>Applied NLP</small><b>Corpus snapshot and fixed comparisons</b></div><div class="setting"><small>AI in Production</small><b>Replay manifest and fault schedule</b></div><div class="setting"><small>ACC</small><b>Four locked variants and held constants</b></div><div class="setting"><small>Review</small><b>Annotators, adjudication, permission</b></div><div class="setting"><small>Run lifecycle</small><b>Draft → freeze → queue → result</b></div><div class="setting"><small>Capstone</small><b>Readiness only · training disabled</b></div></div></div></div>
+        </div>
+        <div class="grid" style="margin-top:16px"><article class="card"><strong>Personal settings</strong><p>Persist per authenticated person. Existing browser keys import once and remain the signed-out fallback. Reset removes preferences only, never cases or evidence.</p></article><article class="card"><strong>Admin settings</strong><p>Secret values never return to the browser. Integration and scope changes are versioned drafts. A release owner activates external behavior.</p></article><article class="card"><strong>Academic settings</strong><p>Only registered datasets and allowlisted evaluation jobs can run. Locked questions, methods and held constants remain read only; changing them requires project change control.</p></article></div>
+      </section>
+
+      <section class="section" id="access">
+        <span class="eyebrow">03 / Authority</span><h2>Roles describe responsibility; permissions enforce it.</h2>
+        <p class="lead">Workspace Administrator manages membership and configuration drafts. That role does not inherit purchase authority. Buyer authority remains case specific. The server checks access before rows, totals, snippets, documents and mutations.</p>
+        <div class="table-wrap"><table class="permission"><thead><tr><th>Capability</th><th>Buyer</th><th>Operator</th><th>Data owner</th><th>Release owner</th><th>Researcher / reviewer</th><th>Workspace admin</th></tr></thead><tbody>
+          <tr><td>Own display preferences</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>View assigned case</td><td class="yes">Assigned</td><td class="yes">Support scope</td><td class="yes">Permission scope</td><td>Release evidence</td><td>Permitted projection</td><td>Membership only</td></tr>
+          <tr><td>Change case mandate</td><td class="yes">Assigned buyer</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><td>Approve data retention/training use</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td>Request only</td><td class="no">No</td></tr>
+          <tr><td>Execute protected recovery</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td>Review</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><td>Activate integrations/release</td><td class="no">No</td><td>Validate</td><td>Data approval</td><td class="yes">Yes</td><td class="no">No</td><td>Draft only</td></tr>
+          <tr><td>Freeze/queue academic run</td><td class="no">No</td><td class="no">No</td><td>Permission gate</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+        </tbody></table></div>
+        <p class="footnote">No role can award, purchase, pay or sign through Saqr. The current product does not add a final award action in this proposal.</p>
+      </section>
+
+      <section class="section" id="phases">
+        <span class="eyebrow">04 / Delivery</span><h2>Seven gates, one active path.</h2>
+        <p class="lead">After approval, work proceeds in order. Each phase ends with tests, isolated browser verification, protected hash checks, a scoped diff audit and a dated governance checkpoint. A failure is fixed before the next phase begins.</p>
+        <article class="phase"><div class="number">P0</div><div><h3>Freeze the approved boundary</h3><p>Record this plan, exclusions, baseline commit and exact external gates. Preserve the current commit as the rollback point.</p></div><div class="gate"><b>Exit:</b> approval record and clean baseline.</div></article>
+        <article class="phase"><div class="number">P1</div><div><h3>Identity, sessions and access control</h3><p>Add standards-based OIDC with PKCE/state/nonce, secure server sessions, membership, case access and access audit. Protect every API, including totals, research artifacts and recovery. A loopback-only development identity supports tests; production fails closed without OIDC configuration.</p></div><div class="gate"><b>Exit:</b> role/case denial matrix, CSRF/session tests, no open recovery route.</div></article>
+        <article class="phase"><div class="number">P2</div><div><h3>Settings Center and versioned configuration</h3><p>Build the combined three-mode desktop experience. Persist personal preferences per user. Add versioned operating configuration, memberships, integration status, retention controls, release gates and audit history. Do not store or reveal secret values.</p></div><div class="gate"><b>Exit:</b> personal/admin journeys, legacy preference import, direct-link compatibility.</div></article>
+        <article class="phase"><div class="number">P3</div><div><h3>Academic configuration and run registry</h3><p>Register permitted dataset snapshots, reviewer assignments and frozen run configurations for Applied NLP, Production and ACC. Queue only allowlisted local evaluation jobs. Keep capstone training disabled and locked study text read only.</p></div><div class="gate"><b>Exit:</b> reproducible manifest, permission gate, negative/inconclusive results preserved.</div></article>
+        <article class="phase"><div class="number">P4</div><div><h3>One permitted discovery adapter and one mailbox adapter</h3><p>Implement provider-specific adapters only after provider, permissions, mailbox and recipients are recorded. Preserve source capture, verified webhook/inbound identity, stable provider IDs, idempotency and reconcile-before-retry.</p></div><div class="gate"><b>External gate:</b> provider and data-use inputs required.</div></article>
+        <article class="phase"><div class="number">P5</div><div><h3>Controlled deployment</h3><p>Harden containers, inject secrets, add TLS ingress, health/metrics/logging, protected documents, backup restore and rollback. Keep the small API + worker architecture; choose SQLite or managed relational storage from measured pilot concurrency.</p></div><div class="gate"><b>External gate:</b> host, domain, IdP, owners and retention required.</div></article>
+        <article class="phase"><div class="number">P6</div><div><h3>Authentic pilot and evidence</h3><p>Run 5–10 permitted genuine requests with explicit recipients, budget and incident owner. Measure latency, cost, completion, interventions and failures. Keep commercial validation and academic conclusions separate.</p></div><div class="gate"><b>External gate:</b> genuine cases and explicit pilot release.</div></article>
+      </section>
+
+      <section class="section" id="diff">
+        <span class="eyebrow">05 / Concrete before → after</span><h2>The bounded behavior and code change.</h2>
+        <div class="table-wrap"><table><thead><tr><th>Area</th><th>Before</th><th>Approved target after</th></tr></thead><tbody>
+          <tr><td>Navigation</td><td>Three utility links: Settings, System Record, Research Evidence.</td><td>One Settings Center with My workspace, Administration and Academic tabs. Legacy URLs map to the matching tab and remain bookmarkable.</td></tr>
+          <tr><td>Preferences</td><td>Four browser-local choices.</td><td>Existing choices plus text scale, start destination and scoped reset; persisted per authenticated user with legacy local import/fallback.</td></tr>
+          <tr><td>Identity/access</td><td>No authentication or server case access.</td><td>OIDC identity, secure sessions, membership, case permissions and denied-access audit applied before content and counts.</td></tr>
+          <tr><td>Administration</td><td>Read-only local System Record; recovery API unprotected.</td><td>Permission-aware people/access, configuration drafts, integration health, retention, operations, protected recovery and release/audit views.</td></tr>
+          <tr><td>Academic</td><td>Read-only allowlisted evidence.</td><td>Read evidence plus permitted dataset registry, reviewers, frozen run configs, allowlisted job queue, results/limits and controlled export.</td></tr>
+          <tr><td>Live sourcing</td><td>Disabled search and sandbox mailbox.</td><td>One permitted search provider and one authorized mailbox provider behind existing interfaces, disabled until a release record activates them.</td></tr>
+          <tr><td>Deployment</td><td>Local root-running image that copies <code>var/</code>; no TLS/auth/secrets service.</td><td>Non-root reproducible image without runtime data, separate API/worker, secret injection, TLS, monitoring, protected storage, backup and rollback.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Architecture implication:</strong> the approved eight logical layers remain unchanged. Identity checks belong in Business Controls, versioned configuration and access records in Evidence/State and Operations, provider adapters in Integrations, and the Settings Center in the Product layer. The necessary additive migrations and API contracts are real implementation changes; they are not a new product architecture or a second workflow engine.</div>
+        <h3>Required implementation surfaces</h3>
+        <div class="file-list">
+          <code>backend/migrations/004_identity_access.sql</code><code>backend/migrations/005_settings_research.sql</code><code>backend/src/saqr/controls/identity.py</code><code>backend/src/saqr/controls/access.py</code><code>backend/src/saqr/contracts/schemas.py</code><code>backend/src/saqr/storage/repository.py</code><code>backend/src/saqr/api/app.py</code><code>backend/src/saqr/integrations/search/</code><code>backend/src/saqr/integrations/mailbox/</code><code>backend/src/saqr/worker.py</code><code>web/src/settings-center.js</code><code>web/src/secondary-views.js</code><code>web/src/app.js</code><code>web/src/api.js</code><code>web/src/index.html</code><code>web/src/styles.css</code><code>tests/security/</code><code>tests/integration/</code><code>web/tests/</code><code>deploy/</code><code>.env.example</code><code>README.md</code><code>docs/architecture.md</code><code>docs/runbook.md</code><code>docs/implementation-status.md</code><code>docs/governance/implementation/</code>
+        </div>
+        <h3>Protected and untouched</h3>
+        <p><span class="pill">Master Proposal v1.1</span><span class="pill">C04 question</span><span class="pill">Five agent names</span><span class="pill">K2 Model Service boundary</span><span class="pill">ACC method</span><span class="pill">SFT/DPO capstone design</span><span class="pill">Brand lock/assets</span><span class="pill">Assessment PDFs</span><span class="pill">Historical exports</span><span class="pill">Phone/tablet deferred</span></p>
+      </section>
+
+      <section class="section" id="gates">
+        <span class="eyebrow">06 / Self-audit</span><h2>Every phase must be able to fail.</h2>
+        <div class="grid">
+          <article class="card"><strong>Behavior</strong><p>Focused unit/integration tests plus full backend and web gates. Role/case matrices test both allowed and denied access.</p></article>
+          <article class="card"><strong>Security</strong><p>Session/CSRF/OIDC state, secret redaction, cross-case isolation, protected documents, malicious content and duplicate/uncertain send tests.</p></article>
+          <article class="card"><strong>Buyer truth</strong><p>No setting creates suppliers, alters evidence, grants purchase authority or reports a provider as connected from a stored key alone.</p></article>
+          <article class="card"><strong>Academic truth</strong><p>Fixtures, authentic data, unrun protocols and future capstone remain distinct. Frozen protocol changes require a new version.</p></article>
+          <article class="card"><strong>Visual/interaction</strong><p>1280×800, 1440×900 and 1920×1080; keyboard, Back/Forward, direct links, all six themes, reduced motion, loading/empty/error/denied states.</p></article>
+          <article class="card"><strong>Change control</strong><p>Scoped diff, migrations, source hash, all brand hashes, rollback point, dated record, clean commit and push after each approved phase.</p></article>
+        </div>
+        <div class="callout"><b>Hard blockers are not coding defects.</b> P4 needs a permitted discovery provider/source boundary and an authorized mailbox. P5 needs hosting and identity details. P6 needs real cases, owners, recipients and release authorization. The app must remain disabled at those gates rather than fabricate readiness.</div>
+      </section>
+
+      <section class="section" id="approval">
+        <span class="eyebrow">07 / Change control</span><h2>One approval can authorize the complete sequence.</h2>
+        <div class="approval"><strong>Proposed bounded approval text</strong><p>Approve P0–P6 and the exact before/after, affected representations, controls, exclusions and audit gates in this plan. Authorize autonomous implementation and push of each passing phase. Keep provider activation, supplier contact and pilot release disabled until their listed external inputs are recorded.</p><code>APPROVED: Saqr Settings and Production Completion Plan P0–P6, with external gates enforced.</code></div>
+        <h3>Inputs required before their phase</h3>
+        <ol>
+          <li><b>P1/P5:</b> OIDC provider/tenant, deployment target/domain, initial administrator identity and session policy.</li>
+          <li><b>P4 search:</b> first authentic category, permitted provider/sources, automated-access and snapshot-retention decision.</li>
+          <li><b>P4 mailbox:</b> provider/mailbox, authorized test recipients, webhook or polling permission and contact budget.</li>
+          <li><b>P5/P6:</b> data owner, operator, release owner, retention rule, pilot participants/cases, success criteria and explicit release decision.</li>
+        </ol>
+        <p class="risk">Without those inputs, P0–P3 can be completed and audited, while P4–P6 must stop at their disabled gates.</p>
+      </section>
+      <p class="footnote">Review artifact only. No live Saqr behavior, schema, source lock, brand asset, assessment, runtime data or provider configuration was changed to prepare this plan.</p>
+    </div>
+  </main>
+</div>
+<script>
+  const buttons=[...document.querySelectorAll('[data-tab]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    buttons.forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+    document.querySelectorAll('[data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===button.dataset.tab));
+  }));
+</script>
+</body>
+</html>

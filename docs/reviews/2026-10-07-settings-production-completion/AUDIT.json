@@ -1,0 +1,55 @@
+{
+  "artifact": "Saqr Settings, Governance and Production Completion audit",
+  "date": "2026-10-07",
+  "status": "Approved for controlled implementation",
+  "approval": {
+    "user_response": "approved",
+    "approved_scope": "Saqr Settings and Production Completion Plan P0–P6, with external gates enforced",
+    "approved_on": "2026-10-07",
+    "implementation_rule": "P0–P3 may proceed locally. P4–P6 must remain disabled until their recorded external inputs and release decisions exist."
+  },
+  "baseline_commit": "07dafd9e72128b6cfb5d53cddee36fcfc0dc99c9",
+  "source_lock": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+    "sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "verified": true
+  },
+  "baseline_checks": {
+    "backend": "56 passed; one existing FastAPI/Starlette test-client deprecation warning",
+    "web": "24 passed; syntax and static build passed",
+    "browser": "Settings, System Record and Research Evidence loaded in an isolated Codex browser with no console warning or error"
+  },
+  "audit_findings": [
+    {
+      "area": "Approved Unit A",
+      "state": "complete",
+      "finding": "V1–V5, S1–S5, D1–D5 and N1–N3 are represented by the current local workspace and recorded verification. The recent timestamp-only polling defect is fixed."
+    },
+    {
+      "area": "Personal settings",
+      "state": "partial",
+      "finding": "Visual profile, canvas, motion and Mira/Rami are browser-local. There is no authenticated profile, text scale, start destination, reset flow or cross-device persistence."
+    },
+    {
+      "area": "Administration",
+      "state": "absent",
+      "finding": "There is no identity, session, membership, case access, protected operator action, release control or access audit. Every API is currently a local single-user route; recovery is not role protected."
+    },
+    {
+      "area": "Academic configuration",
+      "state": "read_only",
+      "finding": "Research Evidence reports allowlisted artifacts truthfully. It cannot register permitted datasets, assign reviewers, freeze run configurations, queue allowlisted evaluations or produce a controlled review package."
+    },
+    {
+      "area": "Live sourcing",
+      "state": "blocked",
+      "finding": "Discovery is disabled/replay only and the mailbox is filesystem sandbox only. Provider permission, authentic category material, an authorized mailbox and recipients remain external inputs."
+    },
+    {
+      "area": "Shared deployment",
+      "state": "blocked",
+      "finding": "The container setup is local only: no identity provider, TLS ingress, managed secrets, protected storage, central monitoring, tested production backup or pilot release decision."
+    }
+  ],
+  "review_artifact": "docs/reviews/2026-10-07-settings-production-completion/PLAN.html"
+}

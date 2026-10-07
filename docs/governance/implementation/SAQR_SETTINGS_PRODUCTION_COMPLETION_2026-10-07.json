@@ -1,0 +1,108 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "Approved; P0 baseline freeze recorded",
+  "approval": {
+    "user_response": "approved",
+    "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0–P6, with external gates enforced.",
+    "approved_review": "docs/reviews/2026-10-07-settings-production-completion/PLAN.html",
+    "approved_review_sha256": "560435c7fdd7d23ec3f31b6b5f483551fad8a8a5a4ba10a7550c8df6f070fc0b",
+    "approved_audit": "docs/reviews/2026-10-07-settings-production-completion/AUDIT.json"
+  },
+  "baseline_commit": "07dafd9e72128b6cfb5d53cddee36fcfc0dc99c9",
+  "approved_phases": {
+    "P0": {
+      "name": "Freeze the approved boundary",
+      "status": "complete",
+      "external_gate": false
+    },
+    "P1": {
+      "name": "Identity, sessions and access control",
+      "status": "pending",
+      "external_gate": false
+    },
+    "P2": {
+      "name": "Settings Center and versioned configuration",
+      "status": "pending",
+      "external_gate": false
+    },
+    "P3": {
+      "name": "Academic configuration and run registry",
+      "status": "pending",
+      "external_gate": false
+    },
+    "P4": {
+      "name": "One permitted discovery adapter and one mailbox adapter",
+      "status": "blocked_external_input",
+      "external_gate": true
+    },
+    "P5": {
+      "name": "Controlled deployment",
+      "status": "blocked_external_input",
+      "external_gate": true
+    },
+    "P6": {
+      "name": "Authentic pilot and evidence",
+      "status": "blocked_external_input",
+      "external_gate": true
+    }
+  },
+  "approved_behavior": [
+    "Protect all API data, counts, documents and mutations with server-enforced identity and access checks.",
+    "Use standards-based OIDC and opaque server-side sessions; provide a clearly labelled loopback-only development identity and fail closed in production without OIDC configuration.",
+    "Provide one permission-aware Settings Center with My workspace, Administration and Academic workspaces.",
+    "Persist personal preferences per authenticated person and import the existing browser preferences once as a local fallback.",
+    "Use versioned draft, validation and activation records for operating configuration; never return or store secret values in browser-visible configuration.",
+    "Register permitted academic datasets, reviewers and frozen run configurations while keeping locked research text read only and capstone training disabled.",
+    "Keep live provider activation, supplier contact, shared deployment and an authentic pilot disabled until their listed external gates are satisfied."
+  ],
+  "required_synchronization": [
+    "backend schema, controls, contracts, repository, API and focused tests",
+    "desktop web Settings Center, session handling, direct links and focused tests",
+    "environment example, deployment configuration, architecture, runbook and implementation status",
+    "dated implementation governance record after every completed phase"
+  ],
+  "protected_and_untouched": [
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+    "C04 working research question and complete question",
+    "five specialist agent names",
+    "K2 Model Service boundary",
+    "ACC study methods and evaluation design",
+    "SFT/DPO capstone design",
+    "brand lock and brand assets",
+    "assessment PDFs and historical exports",
+    "phone and tablet layouts, which remain deferred"
+  ],
+  "external_gates": {
+    "P4_search": [
+      "first authentic category",
+      "permitted provider or source set",
+      "automated-access decision",
+      "snapshot-retention decision"
+    ],
+    "P4_mailbox": [
+      "authorized provider and mailbox",
+      "authorized test recipients",
+      "webhook or polling permission",
+      "contact budget"
+    ],
+    "P5": [
+      "deployment host and domain",
+      "OIDC provider and tenant",
+      "data owner, operator and release owner",
+      "retention rule"
+    ],
+    "P6": [
+      "genuine permitted cases",
+      "pilot participants and recipients",
+      "success criteria",
+      "explicit release decision"
+    ]
+  },
+  "baseline_verification": {
+    "backend": "56 passed; one existing FastAPI/Starlette test-client deprecation warning",
+    "web": "24 passed; syntax checks and static build passed",
+    "browser": "Current Settings, System Record and Research Evidence loaded without console warning or error in an isolated Codex browser",
+    "source_lock_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a"
+  }
+}
