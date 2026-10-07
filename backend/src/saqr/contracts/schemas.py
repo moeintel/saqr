@@ -80,6 +80,37 @@ class OperatingConfigDraftInput(StrictInput):
     reason: str = Field(min_length=3, max_length=500)
 
 
+class AcademicDatasetInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    name: str = Field(min_length=3, max_length=180)
+    source_key: str = Field(min_length=3, max_length=80)
+    permission_basis: str = Field(min_length=3, max_length=500)
+    intended_use: str = Field(min_length=3, max_length=500)
+
+
+class AcademicDatasetDecisionInput(StrictInput):
+    decision: Literal["permitted", "restricted", "revoked"]
+    permission_basis: str = Field(min_length=3, max_length=500)
+
+
+class AcademicReviewerInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    principal_id: str = Field(min_length=3, max_length=160)
+    review_role: Literal["annotator", "adjudicator", "independent_reviewer"]
+
+
+class AcademicRunInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    job_key: Literal[
+        "nlp_development_fixture", "production_local_replay", "acc_protocol_check"
+    ]
+    dataset_snapshot_id: str | None = Field(default=None, max_length=160)
+    reviewer_assignment_ids: list[str] = Field(default_factory=list, max_length=20)
+    objective: str = Field(min_length=3, max_length=500)
+    limitations: str = Field(min_length=3, max_length=1000)
+    random_seed: int = Field(default=42, ge=0, le=2_147_483_647)
+
+
 class MandateInput(BaseModel):
     allowed_actions: list[Literal[
         "draft_rfq", "sandbox_send", "clarify_terms", "follow_up",

@@ -19,7 +19,7 @@
 1. In **New sourcing request**, review the proposed brief, then set the six routine-action permissions, sandbox recipient rule, per-supplier limits and completion thresholds. **Confirm brief and authority** saves version 1; it does not send a message. Use **Continue sourcing** when ready for bounded local work.
 2. In Case desk, open **Case Authority** to inspect the effective rule. **Amend authority for future work** requires a reason and current version. If another edit won the race, reload the case before trying again. An amendment returns the case to active work, makes old comparisons and drafts stale, and causes queued sends with an old context to be cancelled at dispatch. Restoring earlier rule values does not revive those records; prepare current work under the new authority version.
 3. Open **Settings Center → Administration** for the scoped System Record, roles, visible case grants, operating configuration, integration status, recovery state and access decisions. No secret value is shown or accepted there. “Not measured” is not zero; no action listed means none is saved.
-4. Open **Settings Center → Academic** for source-linked development results and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
+4. Open **Settings Center → Academic** for source-linked development results, controlled local run records and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
 5. Use **Settings Center → My workspace** for personal display, reading, motion, assistant and start choices. They belong to the authenticated person and do not change a case mandate, operator authority, provider or experiment protocol.
 
 ## Settings Center operation
@@ -29,6 +29,16 @@
 3. **Operating configuration:** Workspace Administrator creates a reasoned draft, Operator validates it, and Release Owner activates it. Failed validation leaves the version in draft with exact errors.
 4. **External adapters:** keep search and mailbox disabled. P4 requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
 5. **Recovery and audit:** Operator runs recovery only within granted cases. Review the access log after role, grant, configuration or recovery changes.
+
+## Academic registry operation
+
+1. **Register a snapshot:** Researcher selects an allowlisted local source and records its name, permission basis and intended use. Saqr stores the exact SHA-256; file presence alone grants no permission.
+2. **Decide permission:** Data Owner permits or restricts that declared use. A changed purpose requires a new recorded decision.
+3. **Assign review:** Researcher assigns an active principal who already holds the Reviewer role. Applied NLP cannot freeze without a permitted snapshot and a matching active reviewer assignment.
+4. **Freeze and queue:** Researcher creates a draft with an allowlisted job, objective, limitations and random seed. Freeze records the held-constant manifest; queue accepts only a valid frozen run.
+5. **Register the result:** Attach only the matching allowlisted local artifact. Saqr records its full SHA-256 and preserves negative, technical-check or inconclusive outcomes. The ACC protocol record explicitly states that the comparison has not run. Capstone K2 SFT/DPO training remains disabled.
+
+Migration `006_academic_registry.sql` is additive and forward-only. Include the database in the coordinated backup before first upgraded start. Do not copy runtime academic records into Git.
 
 Migration 003 adds `authority_versions` and backfills version 1 from each existing case's effective mandate and completion rule. Its history explicitly marks those rows as migrated, because prior buyer confirmation was not recorded. Before starting upgraded API and worker processes, make the coordinated database/documents/mailbox backup described below. This migration has no down migration; use that backup for a coordinated data rollback.
 

@@ -163,9 +163,27 @@ test("settings center separates personal admin and academic authority", () => {
   assert.match(adminHtml, /Secret values never enter or return from this screen/);
   assert.doesNotMatch(adminHtml, /must-not-be-stored/);
 
-  const academicHtml = renderSettingsCenter({ active: "academic", personal, academic: { sharing: "Local owner view", artifacts: {}, tracks: [{ title: "Applied NLP · Fall", contribution: "Evidence grounding", status: "measured_development_fixture", finding: "Negative result retained", limit: "Fixture only" }] }, roles: ["researcher"] });
+  const academicHtml = renderSettingsCenter({ active: "academic", personal, academic: {
+    sharing: "Local owner view", artifacts: {},
+    tracks: [{ title: "Applied NLP · Fall", contribution: "Evidence grounding", status: "measured_development_fixture", finding: "Negative result retained", limit: "Fixture only" }],
+    registry: {
+      dataset_sources: [{ key: "nlp-fixture", filename: "development_fixture.json", sha256: "a".repeat(64) }],
+      datasets: [{ id: "dataset-1", track: "applied_nlp", name: "NLP fixture", sha256: "b".repeat(64), permission_status: "requested", permission_basis: "Development only" }],
+      eligible_reviewers: [{ id: "reviewer-1", display_name: "Reviewer" }],
+      reviewer_assignments: [{ id: "assignment-1", track: "applied_nlp", display_name: "Reviewer", review_role: "independent_reviewer", status: "assigned" }],
+      allowed_jobs: [{ key: "nlp_development_fixture", track: "applied_nlp" }],
+      runs: [{ id: "run-1", track: "applied_nlp", version: 1, job_key: "nlp_development_fixture", status: "completed", manifest: { objective: "Compare baselines" }, validation: { valid: true, errors: [] }, result: { outcome: "negative", summary: "Concept proxy did not beat lexical.", claim_limit: "Fixture only", artifact_sha256: "c".repeat(64) } }],
+      capstone_training: "disabled",
+    },
+  }, roles: ["researcher", "data_owner"] });
   assert.match(academicHtml, /Negative result retained/);
   assert.match(academicHtml, /Capstone training remains disabled/);
+  assert.match(academicHtml, /Register permission request/);
+  assert.match(academicHtml, /Assign reviewer/);
+  assert.match(academicHtml, /Concept proxy did not beat lexical/);
+  assert.match(academicHtml, /SHA-256 c{64}/);
+  assert.match(academicHtml, /Permit declared use/);
+  assert.doesNotMatch(academicHtml, /capstone_training.*option/);
 });
 
 test("buyer queue gives unresolved questions priority", () => {

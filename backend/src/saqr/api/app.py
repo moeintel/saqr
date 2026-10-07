@@ -13,7 +13,12 @@ from fastapi.staticfiles import StaticFiles
 
 from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
+from saqr.evidence.academic import AcademicRegistry
 from saqr.contracts.schemas import (
+    AcademicDatasetDecisionInput,
+    AcademicDatasetInput,
+    AcademicReviewerInput,
+    AcademicRunInput,
     AuthorityRevision,
     CaseAccessInput,
     CaseCreate,
@@ -71,6 +76,9 @@ RESEARCH_ARTIFACTS = {
     "reuse-protocol": ROOT / "evaluations/knowledge_reuse/README.md",
     "assessment-boundaries": ROOT / "docs/assessment-boundaries.md",
 }
+ACADEMIC_DATASET_SOURCES = {
+    "nlp-fixture": ROOT / "evaluations/nlp/data/development_fixture.json",
+}
 
 
 def create_app(
@@ -93,6 +101,11 @@ def create_app(
     identity = IdentityService(database, access, resolved_auth_settings)
     declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
     settings = SettingsService(database, declared_scope)
+    academic = AcademicRegistry(
+        database,
+        dataset_sources=ACADEMIC_DATASET_SOURCES,
+        result_artifacts=RESEARCH_ARTIFACTS,
+    )
     documents = Path(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
@@ -122,6 +135,7 @@ def create_app(
     app.state.identity = identity
     app.state.auth_settings = resolved_auth_settings
     app.state.settings = settings
+    app.state.academic = academic
 
     def repo(request: Request) -> CaseRepository:
         principal: Principal = request.state.principal
@@ -156,6 +170,26 @@ def create_app(
             return "administration:read", None
         if path.startswith("/api/settings/memberships/"):
             return "membership:manage", None
+        if path == "/api/settings/academic":
+            return "research:read", None
+        if path == "/api/settings/academic/datasets" and method == "POST":
+            return "research:configure", None
+        if re.match(r"^/api/settings/academic/datasets/[^/]+/decision$", path):
+            return "data:approve", None
+        if path == "/api/settings/academic/reviewers" and method == "POST":
+            return "research:configure", None
+        if path == "/api/settings/academic/runs" and method == "POST":
+            return "research:configure", None
+        academic_run_match = re.match(
+            r"^/api/settings/academic/runs/([^/]+)/(freeze|queue|attach-result)$",
+            path,
+        )
+        if academic_run_match:
+            action = academic_run_match.group(2)
+            return (
+                "research:configure" if action == "freeze" else "research:queue",
+                academic_run_match.group(1),
+            )
         if path == "/api/settings/configurations":
             return (
                 "config:draft" if method == "POST" else "administration:read",
@@ -538,6 +572,58 @@ def create_app(
         request: Request, config_id: str
     ) -> dict[str, Any]:
         return settings.activate(config_id, request.state.principal.id)
+
+    @app.get("/api/settings/academic")
+    def academic_settings() -> dict[str, Any]:
+        return academic.snapshot()
+
+    @app.post("/api/settings/academic/datasets", status_code=201)
+    def request_academic_dataset(
+        request: Request, payload: AcademicDatasetInput
+    ) -> dict[str, Any]:
+        return academic.request_dataset(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/datasets/{dataset_id}/decision")
+    def decide_academic_dataset(
+        request: Request,
+        dataset_id: str,
+        payload: AcademicDatasetDecisionInput,
+    ) -> dict[str, Any]:
+        return academic.decide_dataset(
+            dataset_id,
+            request.state.principal.id,
+            payload.decision,
+            payload.permission_basis,
+        )
+
+    @app.post("/api/settings/academic/reviewers", status_code=201)
+    def assign_academic_reviewer(
+        request: Request, payload: AcademicReviewerInput
+    ) -> dict[str, Any]:
+        return academic.assign_reviewer(
+            request.state.principal.id,
+            track=payload.track,
+            reviewer_id=payload.principal_id,
+            review_role=payload.review_role,
+        )
+
+    @app.post("/api/settings/academic/runs", status_code=201)
+    def create_academic_run(
+        request: Request, payload: AcademicRunInput
+    ) -> dict[str, Any]:
+        return academic.create_run(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/runs/{run_id}/freeze")
+    def freeze_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.freeze(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/queue")
+    def queue_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.queue(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/attach-result")
+    def attach_academic_result(run_id: str) -> dict[str, Any]:
+        return academic.attach_allowlisted_result(run_id)
 
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:

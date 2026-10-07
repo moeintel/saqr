@@ -10,7 +10,7 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
 ## Current truth
 
-- **Implemented and locally tested:** buyer workspace, SQLite case state, five sourcing roles, evidence and quotation versions, mandatory gates, sandbox correspondence, outbox recovery, seven ACC responses, decision package, Model Service boundary, server-enforced identity/role/case access, per-person preferences, and versioned operating configuration.
+- **Implemented and locally tested:** buyer workspace, SQLite case state, five sourcing roles, evidence and quotation versions, mandatory gates, sandbox correspondence, outbox recovery, seven ACC responses, decision package, Model Service boundary, server-enforced identity/role/case access, per-person preferences, versioned operating configuration, and the permission-gated academic run registry.
 - **Evaluated on labelled development fixtures:** software behavior, recovery, queue drain, and small NLP baselines.
 - **Pending external inputs:** authentic permitted sourcing documents, independent label reviewers, live search and mailbox credentials, a runtime model endpoint, deployment access and faculty confirmation of reuse/team details.
 - **Excluded from this Fall build:** K2 SFT, DPO, LoRA, learned ACC, live supplier contact and purchasing actions.
@@ -33,7 +33,7 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
    Local development uses one clearly labelled loopback identity with local responsibilities and case grants. It is unavailable through a non-loopback host. Production mode fails closed until OIDC issuer, client, redirect and secret settings are supplied; Saqr stores only an opaque session cookie and keeps provider tokens out of the browser.
 
-   **Settings Center** saves per-person **Precision**, **Editorial** or **Command**, **Light** or **Dark**, reading scale, motion, Mira/Rami choice and start destination. Administration separates membership, case grants, configuration draft/validation/activation, integration status, recovery and audit. The regional sourcing map remains deep navy in every profile so routes, specialist roles and buyer gates keep one stable operating language.
+   **Settings Center** saves per-person **Precision**, **Editorial** or **Command**, **Light** or **Dark**, reading scale, motion, Mira/Rami choice and start destination. Administration separates membership, case grants, configuration draft/validation/activation, integration status, recovery and audit. Academic registers exact dataset snapshots, permission decisions, reviewer assignments and frozen allowlisted local runs while keeping capstone training disabled. The regional sourcing map remains deep navy in every profile so routes, specialist roles and buyer gates keep one stable operating language.
 
 Runtime state is stored under `var/`. Use `saqr-worker --once` for one recovery cycle. `just dev` loads the ignored root `.env`; direct backend commands do not. See the runbook for permitted model configuration.
 
@@ -53,7 +53,7 @@ The worker coordinates permitted sandbox messages, waits durably and limits foll
 |---|---|
 | `web/src/` | Buyer workspace: requests, cases, evidence, revisions and comparison. |
 | `backend/src/saqr/domain/` | Sourcing meanings and deterministic commercial values. |
-| `backend/src/saqr/evidence/` | Source-backed claims and controlled knowledge reuse. |
+| `backend/src/saqr/evidence/` | Source-backed claims, controlled knowledge reuse and academic run records. |
 | `backend/src/saqr/workflows/` | Case sequence, durable actions, outbox and restart recovery. |
 | `backend/src/saqr/agents/` | The five approved sourcing business roles. |
 | `backend/src/saqr/language/` | Requirement extraction, retrieval and condition matching. |

@@ -12,7 +12,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter } from "./settings-center.js?v=20261008-1";
+import { renderSettingsCenter } from "./settings-center.js?v=20261008-3";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261007-3";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
@@ -436,7 +436,12 @@ async function openSettings(tab = "personal", navigate = true, caseId = null) {
       }
     } else if (state.settingsTab === "academic") {
       state.academicError = null;
-      try { state.academicSettings = await api.researchEvidence(); }
+      try {
+        const [evidence, registry] = await Promise.all([
+          api.researchEvidence(), api.academicRegistry(),
+        ]);
+        state.academicSettings = { ...evidence, registry };
+      }
       catch (error) { state.academicSettings = null; state.academicError = error.message; }
     }
     if (epoch !== state.openEpoch || state.page !== "settings") return;
@@ -713,6 +718,24 @@ function bindEvents() {
         await api.activateConfiguration(button.dataset.configActivate);
         await openSettings("administration", false, state.systemCaseId); return;
       }
+      if (button.dataset.datasetDecision) {
+        await api.decideAcademicDataset(button.dataset.datasetDecision, {
+          decision: button.dataset.decision,
+          permission_basis: button.dataset.decision === "permitted"
+            ? "Data Owner approved the recorded intended use only"
+            : "Data Owner restricted this snapshot pending a revised permission basis",
+        });
+        await openSettings("academic", false); return;
+      }
+      if (button.dataset.academicRun) {
+        const actions = {
+          freeze: api.freezeAcademicRun,
+          queue: api.queueAcademicRun,
+          "attach-result": api.attachAcademicResult,
+        };
+        await actions[button.dataset.runAction](button.dataset.academicRun);
+        await openSettings("academic", false); return;
+      }
       if (button.dataset.action === "run-recovery") {
         const result = await api.runRecovery();
         toast(`Recovery checked ${result.resumable_cases?.length || 0} resumable cases.`);
@@ -744,6 +767,43 @@ function bindEvents() {
       api.setCaseAccess(event.target.dataset.principal, {
         case_id: form.get("case_id"), access_level: form.get("access_level") || null,
       }).then((snapshot) => { state.administration = snapshot; $("secondary-workspace").innerHTML = settingsMarkup(); }).catch((error) => showError(error, event.target));
+      return;
+    }
+    if (event.target.matches("[data-academic-dataset-form]")) {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      api.requestAcademicDataset({
+        track: form.get("track"), name: form.get("name"),
+        source_key: form.get("source_key"), permission_basis: form.get("permission_basis"),
+        intended_use: form.get("intended_use"),
+      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
+      return;
+    }
+    if (event.target.matches("[data-academic-reviewer-form]")) {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      api.assignAcademicReviewer({
+        track: form.get("track"), principal_id: form.get("principal_id"),
+        review_role: form.get("review_role"),
+      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
+      return;
+    }
+    if (event.target.matches("[data-academic-run-form]")) {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const tracks = {
+        nlp_development_fixture: "applied_nlp",
+        production_local_replay: "ai_in_production",
+        acc_protocol_check: "acc",
+      };
+      const reviewer = form.get("reviewer_assignment_id");
+      api.createAcademicRun({
+        track: tracks[form.get("job_key")], job_key: form.get("job_key"),
+        dataset_snapshot_id: form.get("dataset_snapshot_id") || null,
+        reviewer_assignment_ids: reviewer ? [reviewer] : [],
+        objective: form.get("objective"), limitations: form.get("limitations"),
+        random_seed: Number(form.get("random_seed")),
+      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
       return;
     }
     if (!event.target.matches(".portfolio-search")) return;

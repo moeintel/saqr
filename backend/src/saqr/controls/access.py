@@ -41,8 +41,14 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
         "cases:list", "case:view", "system:read", "release:activate",
         "administration:read",
     }),
-    "researcher": frozenset({"cases:list", "case:view", "research:read"}),
-    "reviewer": frozenset({"cases:list", "case:view", "research:read"}),
+    "researcher": frozenset({
+        "cases:list", "case:view", "research:read", "research:configure",
+        "research:queue",
+    }),
+    "reviewer": frozenset({
+        "cases:list", "case:view", "research:read", "research:configure",
+        "research:queue",
+    }),
     "workspace_admin": frozenset({
         "admin:read", "admin:manage", "administration:read",
         "membership:manage", "config:draft",

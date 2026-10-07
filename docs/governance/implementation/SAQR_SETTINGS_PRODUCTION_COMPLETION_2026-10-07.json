@@ -1,10 +1,10 @@
 {
-  "project": "Saqr \u2014 Autonomous Sourcing Intelligence",
+  "project": "Saqr — Autonomous Sourcing Intelligence",
   "date": "2026-10-07",
-  "status": "Approved; P0, P1 and P2 implemented and verified",
+  "status": "Approved; P0, P1, P2 and P3 implemented and verified",
   "approval": {
     "user_response": "approved",
-    "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0\u2013P6, with external gates enforced.",
+    "approved_text": "APPROVED: Saqr Settings and Production Completion Plan P0–P6, with external gates enforced.",
     "approved_review": "docs/reviews/2026-10-07-settings-production-completion/PLAN.html",
     "approved_review_sha256": "560435c7fdd7d23ec3f31b6b5f483551fad8a8a5a4ba10a7550c8df6f070fc0b",
     "approved_audit": "docs/reviews/2026-10-07-settings-production-completion/AUDIT.json"
@@ -28,7 +28,7 @@
     },
     "P3": {
       "name": "Academic configuration and run registry",
-      "status": "pending",
+      "status": "complete",
       "external_gate": false
     },
     "P4": {
@@ -134,5 +134,21 @@
     ],
     "browser": "Isolated desktop acceptance passed for saved light/dark and text-scale preferences, all three Settings workspaces, configuration draft-validation-activation, legacy System/Research redirects, zero horizontal overflow and zero console warnings/errors.",
     "source_and_brand": "Locked Master Proposal and all Version 12 brand assets are rechecked in the final P2 gate."
+  },
+  "P3_verification": {
+    "backend": "70 tests passed; one existing FastAPI/Starlette test-client deprecation warning",
+    "web": "25 tests passed; syntax checks and static build passed",
+    "academic_controls": [
+      "dataset snapshots are limited to allowlisted local sources and record the exact SHA-256",
+      "Data Owner permission is separate from Researcher configuration",
+      "reviewer assignments require an active principal with the Reviewer role",
+      "Applied NLP freezes only with a permitted matching dataset and reviewer assignment",
+      "frozen manifests preserve job key, dataset hash, reviewer assignments, random seed and the disabled capstone boundary",
+      "only the three allowlisted local evaluation jobs can be queued",
+      "negative, technical-check and inconclusive outcomes are retained with immutable result hashes",
+      "K2 SFT/DPO, LoRA, learned ACC and other capstone training jobs remain unavailable"
+    ],
+    "browser": "Isolated desktop acceptance completed dataset request, Data Owner permission, Reviewer assignment, draft, freeze, queue and immutable negative result at 1707x960 with zero horizontal overflow and zero console warnings/errors.",
+    "source_and_brand": "Locked Master Proposal and all Version 12 brand assets are rechecked in the final P3 gate."
   }
 }

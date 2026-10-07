@@ -6676,6 +6676,31 @@ html[data-text-scale="larger"] #workspace { font-size: 16px; }
 .system-record-list strong, .system-record-summary strong { color: var(--settings-ink); font-size: 11px; }
 .system-record-list small, .system-record-summary span, .system-record-summary small { color: #747d7b; font-size: 9px; }
 .system-record-summary { margin: 18px 0; border-top: 1px solid var(--settings-line); border-left: 1px solid var(--settings-line); }
+.settings-block > h3 { margin: 26px 0 12px; color: var(--settings-ink); font: 500 20px/1.2 SourceSerif, Georgia, serif; }
+.academic-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 22px; padding: 18px; border: 1px solid var(--settings-line); background: color-mix(in srgb, var(--settings-panel-strong) 78%, transparent); }
+.academic-form.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.academic-form label { display: grid; gap: 6px; color: #687271; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.academic-form .wide { grid-column: 1 / -1; }
+.academic-form input, .academic-form select, .academic-form textarea { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #c8c5bb; color: var(--settings-ink); background: var(--settings-panel-strong); font: 400 11px/1.4 Inter, sans-serif; text-transform: none; }
+.academic-form textarea { min-height: 64px; resize: vertical; }
+.academic-form .button { justify-self: start; align-self: end; }
+.academic-ledger, .academic-run-list { border-top: 1px solid var(--settings-line); }
+.academic-ledger article, .academic-run-list > article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--settings-line); }
+.academic-ledger article > div, .academic-run-list header > div { display: grid; gap: 4px; }
+.academic-ledger span, .academic-run-list span { color: #8d6736; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.academic-ledger strong, .academic-run-list strong { color: var(--settings-ink); font-size: 12px; }
+.academic-ledger small, .academic-run-list small { color: #747c7a; font-size: 10px; line-height: 1.45; }
+.academic-ledger article > div:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.academic-ledger button, .academic-run-actions button { padding: 6px 8px; border: 1px solid #8e6734; color: #725127; background: transparent; font-size: 9px; cursor: pointer; }
+.academic-ledger.compact article { grid-template-columns: 1fr; }
+.academic-run-list > article { display: block; }
+.academic-run-list article > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; }
+.academic-run-actions { display: flex; gap: 7px; margin-top: 10px; }
+.academic-result { margin-top: 12px; padding: 12px; border-left: 3px solid #89663a; background: color-mix(in srgb, var(--settings-panel-strong) 82%, transparent); }
+.academic-result.negative { border-left-color: #8f3c37; }
+.academic-result.technical_check { border-left-color: #27685d; }
+.academic-result p { margin: 4px 0; color: var(--settings-body); font-size: 11px; }
+.academic-result-hash { display: block; margin-top: 5px; overflow-wrap: anywhere; }
 
 html[data-appearance="dark"] .settings-center {
   --settings-canvas: #101820;
@@ -6702,6 +6727,12 @@ html[data-appearance="dark"] .integration-grid strong,
 html[data-appearance="dark"] .release-gates strong,
 html[data-appearance="dark"] .academic-tracks strong,
 html[data-appearance="dark"] .artifact-link span { color: var(--settings-ink); }
+html[data-appearance="dark"] .academic-form label { color: #aebbb7; }
+html[data-appearance="dark"] .academic-form input,
+html[data-appearance="dark"] .academic-form select,
+html[data-appearance="dark"] .academic-form textarea { border-color: #526168; }
+html[data-appearance="dark"] .academic-ledger button,
+html[data-appearance="dark"] .academic-run-actions button { color: #e4bd78; }
 
 @media (min-width: 821px) {
   .editorial-v2 .app-shell { grid-template-columns: 208px minmax(0, 1fr); }

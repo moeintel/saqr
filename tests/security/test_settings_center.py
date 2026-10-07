@@ -235,3 +235,153 @@ def test_configuration_validation_keeps_external_adapters_behind_p4_gate(
         "Live search remains disabled until the P4 provider gate is satisfied.",
         "Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.",
     ]
+
+
+def test_academic_dataset_permission_reviewer_and_run_lifecycle(tmp_path: Path) -> None:
+    client = client_for(tmp_path)
+    researcher_id, researcher_csrf = sign_in(client, "academic-researcher", "researcher")
+
+    requested = client.post(
+        "/api/settings/academic/datasets",
+        json={
+            "track": "applied_nlp",
+            "name": "NLP development fixture snapshot",
+            "source_key": "nlp-fixture",
+            "permission_basis": "Author-created labelled development fixture",
+            "intended_use": "Development baseline comparison only",
+        },
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert requested.status_code == 201
+    dataset = requested.json()
+    assert dataset["permission_status"] == "requested"
+    assert len(dataset["sha256"]) == 64
+
+    reviewer_id, _reviewer_csrf = sign_in(client, "independent-reviewer", "reviewer")
+    _researcher_id, researcher_csrf = sign_in(
+        client, "academic-researcher", "researcher"
+    )
+    assigned = client.post(
+        "/api/settings/academic/reviewers",
+        json={
+            "track": "applied_nlp",
+            "principal_id": reviewer_id,
+            "review_role": "independent_reviewer",
+        },
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert assigned.status_code == 201
+
+    draft = client.post(
+        "/api/settings/academic/runs",
+        json={
+            "track": "applied_nlp",
+            "job_key": "nlp_development_fixture",
+            "dataset_snapshot_id": dataset["id"],
+            "reviewer_assignment_ids": [assigned.json()["id"]],
+            "objective": "Compare fixed retrieval and extraction baselines",
+            "limitations": "Development fixture only; no authentic-case claim",
+            "random_seed": 42,
+        },
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert draft.status_code == 201
+    blocked = client.post(
+        f"/api/settings/academic/runs/{draft.json()['id']}/freeze",
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert blocked.status_code == 200
+    assert blocked.json()["status"] == "draft"
+    assert blocked.json()["validation"]["errors"] == [
+        "The selected dataset is not permitted for this run."
+    ]
+
+    _owner_id, owner_csrf = sign_in(client, "academic-data-owner", "data_owner")
+    approved = client.post(
+        f"/api/settings/academic/datasets/{dataset['id']}/decision",
+        json={
+            "decision": "permitted",
+            "permission_basis": "Permitted for the labelled development comparison only",
+        },
+        headers={"X-CSRF-Token": owner_csrf},
+    )
+    assert approved.status_code == 200
+
+    _researcher_id, researcher_csrf = sign_in(
+        client, "academic-researcher", "researcher"
+    )
+    frozen = client.post(
+        f"/api/settings/academic/runs/{draft.json()['id']}/freeze",
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert frozen.json()["status"] == "frozen"
+    assert frozen.json()["validation"]["held_constant"]["dataset_sha256"] == dataset["sha256"]
+    queued = client.post(
+        f"/api/settings/academic/runs/{draft.json()['id']}/queue",
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert queued.json()["status"] == "queued"
+    completed = client.post(
+        f"/api/settings/academic/runs/{draft.json()['id']}/attach-result",
+        headers={"X-CSRF-Token": researcher_csrf},
+    )
+    assert completed.json()["status"] == "completed"
+    assert completed.json()["result_outcome"] == "negative"
+    assert "did not beat" in completed.json()["result"]["summary"]
+    assert completed.json()["result"]["artifact_sha256"] == completed.json()["result_sha256"]
+    assert researcher_id != reviewer_id
+
+
+def test_academic_registry_preserves_unrun_acc_as_inconclusive_and_blocks_capstone(
+    tmp_path: Path,
+) -> None:
+    client = client_for(tmp_path)
+    _researcher_id, csrf = sign_in(client, "acc-researcher", "researcher")
+    invalid = client.post(
+        "/api/settings/academic/runs",
+        json={
+            "track": "acc",
+            "job_key": "capstone_training",
+            "objective": "Must remain blocked",
+            "limitations": "Later capstone only",
+        },
+        headers={"X-CSRF-Token": csrf},
+    )
+    assert invalid.status_code == 422
+
+    draft = client.post(
+        "/api/settings/academic/runs",
+        json={
+            "track": "acc",
+            "job_key": "acc_protocol_check",
+            "reviewer_assignment_ids": [],
+            "objective": "Freeze the four-arm protocol metadata",
+            "limitations": "Protocol check only; no ACC experiment is executed",
+            "random_seed": 42,
+        },
+        headers={"X-CSRF-Token": csrf},
+    ).json()
+    assert client.post(
+        f"/api/settings/academic/runs/{draft['id']}/freeze",
+        headers={"X-CSRF-Token": csrf},
+    ).json()["status"] == "frozen"
+    assert client.post(
+        f"/api/settings/academic/runs/{draft['id']}/queue",
+        headers={"X-CSRF-Token": csrf},
+    ).json()["status"] == "queued"
+    result = client.post(
+        f"/api/settings/academic/runs/{draft['id']}/attach-result",
+        headers={"X-CSRF-Token": csrf},
+    ).json()
+    assert result["status"] == "inconclusive"
+    assert result["result_outcome"] == "inconclusive"
+    assert "has not run" in result["result"]["summary"]
+
+    registry = client.get("/api/settings/academic")
+    assert registry.status_code == 200
+    assert registry.json()["capstone_training"] == "disabled"
+    assert {item["key"] for item in registry.json()["allowed_jobs"]} == {
+        "nlp_development_fixture",
+        "production_local_replay",
+        "acc_protocol_check",
+    }
