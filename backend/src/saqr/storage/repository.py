@@ -1027,6 +1027,10 @@ class CaseRepository:
                 (case_id, supplier_id, supplier_id),
             ),
         }
+        # Keep original v1 fingerprints compatible, but never revive old work
+        # when a later amendment restores the same mandate/completion values.
+        if case["active_authority_version"] > 1:
+            inputs["authority_version"] = case["active_authority_version"]
         return hashlib.sha256(json_text(inputs).encode()).hexdigest()
 
     def wake_run(self, case_id: str) -> None:

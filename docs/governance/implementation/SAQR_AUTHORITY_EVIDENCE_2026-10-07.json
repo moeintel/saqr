@@ -56,6 +56,15 @@
     "docs/reviews/2026-10-07-settings-experience/implemented-research-evidence.png",
     "docs/reviews/2026-10-07-settings-experience/implemented-settings.png"
   ],
+  "pre_merge_recheck": {
+    "date": "2026-10-07",
+    "request": "double check all ok, and push merge, make sure you dont conflact with the other convo work",
+    "starting_commit": "207d3f4",
+    "correction": "Authority revisions now contribute their version to the context fingerprint. Restoring old mandate/completion values cannot revive an earlier decision, draft or pending send. Version 1 retains the previous fingerprint format for compatibility.",
+    "regression": "The restore-to-original-authority test failed before the fix. It now reopens the repository and verifies that the old decision remains stale and the old queued send is cancelled.",
+    "checks": "52 backend tests, 21 web tests, syntax and build passed. Master Proposal lock and 20 brand hashes passed; all 4 files owned by the other UI review remained unchanged.",
+    "coordination": "The UI Work conversation was inspected read-only. Its cinematic and command implementation review directories remain untracked and excluded from this merge; the shared checkout stays on its existing branch."
+  },
   "exclusions": [
     "Locked Master Proposal, formal project idea, assessment wording/PDFs and brand assets",
     "Live supplier search/mailbox, external supplier contact and autonomous award/purchase/payment/signature",

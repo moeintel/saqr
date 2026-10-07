@@ -6,6 +6,7 @@ import shutil
 from saqr.contracts.schemas import CompletionInput, MandateInput
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.database import Database
+from saqr.storage.repository import CaseRepository
 from saqr.workflows.outbox import deliver_pending, stage_message
 
 
@@ -71,6 +72,32 @@ def test_authority_change_cancels_queued_sandbox_send(client, app_paths):
     assert deliver_pending(repository, SandboxMailbox(app_paths["mailbox"]))[0]["status"] == "cancelled"
     row = repository.database.fetch_one("SELECT status FROM outbox WHERE intent_key=?", ("authority-change-pending-send",))
     assert row["status"] == "cancelled"
+
+
+def test_restoring_authority_does_not_revive_old_work_after_restart(client, app_paths):
+    case = client.post("/api/demo").json()
+    repository = client.app.state.repository
+    supplier = case["suppliers"][0]
+    stage_message(
+        repository, case_id=case["id"], supplier_id=supplier["id"],
+        intent_key="original-authority-send",
+        payload={"to": supplier["name"], "subject": "RFQ", "body": "Please quote."},
+    )
+    for version, mandate in (
+        (1, {**case["mandate"], "allowed_actions": ["compare_offers"]}),
+        (2, case["mandate"]),
+    ):
+        response = client.put(f"/api/cases/{case['id']}/authority", json={
+            "mandate": mandate, "completion": case["completion"],
+            "reason": "Buyer revised the permitted routine work", "expected_version": version,
+        })
+        assert response.status_code == 200
+    reopened = CaseRepository(Database(app_paths["database"]))
+    current = reopened.get_case_view(case["id"])
+    assert current["active_authority_version"] == 3
+    assert current["mandate"] == case["mandate"]
+    assert current["latest_decision_package"]["is_stale"] is True
+    assert deliver_pending(reopened, SandboxMailbox(app_paths["mailbox"]))[0]["status"] == "cancelled"
 
 
 def test_system_and_research_views_are_source_linked_without_supplier_payloads(client):
