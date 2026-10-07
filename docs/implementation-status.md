@@ -16,13 +16,17 @@ The approved Unit A in `docs/reviews/2026-10-07-command-implementation/PROPOSAL.
 
 Recorded records remain the default. The ten-case regional field is available only as a labelled fixture view. A case that needs buyer attention remains independently classifiable by its execution state, so an unresolved question can require the buyer while the case is still not started. Current quotation counts remain separate from quotation-revision counts. Supplier, reply, evidence and search results carry exact existing case destinations and retain their source context; local search is deterministic and does not run market discovery.
 
-The right rail shows all five approved specialist roles without claiming that a role is executing unless a saved record confirms it. The map retains the dark operational field across Precision, Editorial and Command styles, each with light and dark chrome. Motion follows the browser preference and operating-system reduced-motion setting. The existing locked falcon assets and timings are reused unchanged.
+The right rail shows all five approved specialist roles without claiming that a role is executing unless a saved record confirms it. The map retains the dark operational field across Precision, Editorial and Command styles, each with light and dark chrome. Motion follows the browser preference and operating-system reduced-motion setting. The nine approved falcon source frames remain unchanged.
 
 Acceptance passed with 56 backend tests and 23 web tests plus syntax and static build. Isolated Codex-browser inspection covered 1280×800, 1440×900 and 1920×1080, all six appearance pairs, keyboard map selection, Back/Forward state, recorded/fixture boundaries, quotation revisions, search destinations, polling failure retention, reduced motion, scan motion and one full falcon interval. The engineering fixture used 100 cases, 1,000 suppliers, 2,000 quotation revisions and 10,000 audit events: portfolio summary p95 was 127.93 ms and local search p95 was 495.36 ms against the approved 500 ms target. Phone and tablet work remains deferred. Live discovery, supplier contact, shared identity/access, hosting and an authentic pilot remain Units B and C, not delivered capability.
 
 ### Polling stability correction
 
 The approved follow-up removes timestamp-only workspace rebuilds. Saqr still checks for recorded changes every three seconds, but Command, Settings and the portfolio destinations now re-render only when business data or an error state changes. This preserves focus, scroll position and motion continuity during an unchanged poll. A focused web regression test distinguishes volatile `as_of` timestamps from material sourcing changes; the complete web suite now contains 24 passing tests.
+
+### Regional falcon layer · Version 13
+
+The approved display revision scales the existing Al-Hurr presence from 118×126 to 354×378 pixels, exactly 300% in each dimension. The presence is now an independent layer above the deep-navy map field and below its heading, controls, routes, map and status. It fades in when Command is entered or refreshed, plays the nine existing frames once over 8.5 seconds, then disappears. Background polling does not restart it. Reduced motion shows one quiet mid-wing frame once for 2.8 seconds. No falcon asset, sourcing state, polling behavior or non-desktop layout changed.
 
 ## Local authority and evidence experience — 7 October 2026
 
