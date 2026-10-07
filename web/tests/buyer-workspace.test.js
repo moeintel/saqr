@@ -205,7 +205,12 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Scenario/);
   assert.match(html, /Recorded/);
   assert.match(html, /class="regional-map-scan"/);
-  assert.match(html, /class="falcon-flight is-replaying"/);
+  assert.match(html, /class="regional-falcon-presence"/);
+  assert.match(html, /al-hurr-wing-up-v11\.png/);
+  assert.match(html, /al-hurr-wing-mid-v11\.png/);
+  assert.match(html, /al-hurr-wing-down-v11\.png/);
+  assert.doesNotMatch(html, /Replay flight/);
+  assert.doesNotMatch(html, /falcon-flight|al-hurr-flight\.png|replay-falcon/);
   assert.match(html, /class="regional-agent-route"/);
   assert.match(html, /class="agent-role-icon"/);
   assert.match(html, /data-agent-stage="brief"/);

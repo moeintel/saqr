@@ -373,13 +373,6 @@ function bindEvents() {
     else if (control.dataset.deskAgent) { state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
-    else if (control.dataset.action === "replay-falcon") {
-      const flight = $("desk-workspace").querySelector(".falcon-flight");
-      if (!flight || state.reducedMotion) return;
-      flight.classList.remove("is-replaying");
-      void flight.offsetWidth;
-      flight.classList.add("is-replaying");
-    }
     else if (control.dataset.action === "load-demo") loadDemo(control);
     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
   });

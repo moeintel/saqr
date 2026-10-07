@@ -1,5 +1,5 @@
 {
-  "version": "10.0",
+  "version": "11.0",
   "masterReferences": [
     {
       "file": "PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/al-hurr-master-benchmark.png",
@@ -79,15 +79,30 @@
       "mode": "RGBA"
     },
     {
-      "file": "../web/src/assets/al-hurr-flight.png",
-      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
-      "dimensions": "1536x1024",
-      "mode": "RGBA"
-    },
-    {
       "file": "../web/src/assets/sourcing-agent-icons.png",
       "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
       "dimensions": "2172x724",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "upstroke",
+      "file": "../web/src/assets/al-hurr-wing-up-v11.png",
+      "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "midstroke",
+      "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
+      "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+      "dimensions": "1199x1312",
+      "mode": "RGBA"
+    },
+    {
+      "pose": "downstroke",
+      "file": "../web/src/assets/al-hurr-wing-down-v11.png",
+      "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+      "dimensions": "1199x1312",
       "mode": "RGBA"
     }
   ],
@@ -100,7 +115,7 @@
     "activeFadedVariantCrops": 0,
     "activeDisconnectedPanelCompositions": 0,
     "archive": "PROJECTS/ARCHIVE/BEFORE_SAQR_TYPE_COLOR_2026-10-06",
-    "status": "Approved Source Serif 4 Saqr signature with large-wing ivory/slate abstract falcon is active in brand and app. The previous Goldmark and records are archived; the white Al-Hurr master and university-to-market scene are unchanged."
+    "status": "The Version 11 regional command uses only the three generated Al-Hurr wing frames for the corner presence. The Version 10 travelling flight is inactive and its records are preserved under brand/history."
   },
   "userSuppliedSources": [
     {
@@ -142,10 +157,11 @@
     "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
   },
   "approvedInterfaceChange": {
-    "approval": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
+    "approval": "Direct user request on 7 October 2026 to replace the cliché travelling flight with a compact fading wingbeat beneath the Emirate heading.",
     "defaultProfile": "Precision · Light",
     "darkMapInvariant": true,
     "peoplePortraitsUsed": false,
-    "historicalBrandVersion": "brand/history/BRAND_LOCK.v9.json"
+    "historicalBrandVersion": "brand/history/BRAND_LOCK.v10.json",
+    "regionalFalcon": "Three-frame in-place Al-Hurr wingbeat; no path travel and no replay control."
   }
 }

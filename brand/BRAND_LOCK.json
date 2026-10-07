@@ -1,16 +1,16 @@
 {
-  "version": "10.0",
+  "version": "11.0",
   "lockedAt": "2026-10-07",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application now uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, a restrained flying Al-Hurr map animation, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, a quiet three-frame Al-Hurr wingbeat beneath the regional heading, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
   "approval": {
-    "source": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
+    "source": "On 7 October 2026 the user directly rejected the travelling falcon flight as cliché and approved replacing it with a corner presence beneath the Emirate heading that fades in and out with realistic wing movement.",
     "approvedChanges": [
+      "Replace the full-map travelling and replayed falcon with a compact three-frame Al-Hurr wingbeat beneath the regional heading, using restrained fade timing.",
       "Replace the wide raster application header with an exact live Saqr wordmark and compact pale falcon emblem while retaining the formal Version 9 signature as a controlled asset.",
       "Represent the five existing specialist agents with distinct non-human procurement role medallions in the map and agent rail.",
-      "Keep the UAE field deep navy in every appearance and add restrained luminous assignment routes, the existing horizontal scan, and a one-time or replayed falcon flight.",
       "Add saved Precision, Editorial and Command visual grammars with Light and Dark appearance choices; default to Precision and Light.",
       "Apply the approved desktop-only command experience without changing sourcing data, controls, agent names or commercial authority."
     ],
@@ -22,8 +22,8 @@
     ]
   },
   "previousVersion": {
-    "version": "9.0",
-    "archive": "brand/history/BRAND_LOCK.v9.json"
+    "version": "10.0",
+    "archive": "brand/history/BRAND_LOCK.v10.json"
   },
   "character": {
     "name": "Al-Hurr",
@@ -75,19 +75,38 @@
       "mode": "RGBA",
       "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
     },
-    "regionalFlight": {
-      "file": "../web/src/assets/al-hurr-flight.png",
-      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
-      "dimensions": "1536x1024",
-      "mode": "RGBA",
-      "use": "Restrained one-time and user-replayable flight over the regional command map; hidden when reduced motion is active."
-    },
     "agentRoleMedallions": {
       "file": "../web/src/assets/sourcing-agent-icons.png",
       "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
       "dimensions": "2172x724",
       "mode": "RGBA",
       "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
+    },
+    "regionalWingCycle": {
+      "frames": [
+        {
+          "pose": "upstroke",
+          "file": "../web/src/assets/al-hurr-wing-up-v11.png",
+          "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "midstroke",
+          "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
+          "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "downstroke",
+          "file": "../web/src/assets/al-hurr-wing-down-v11.png",
+          "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        }
+      ],
+      "use": "Compact in-place wingbeat beneath the regional heading; the presence fades quietly instead of travelling across the map."
     }
   },
   "poseLibrary": {
@@ -153,7 +172,7 @@
       "generic warehouse clip art"
     ],
     "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
-    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one controlled falcon flight."
+    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one compact fading Al-Hurr wingbeat beneath the regional heading."
   },
   "wordmark": {
     "text": "Saqr",
@@ -164,19 +183,21 @@
     ]
   },
   "workspacePolicy": {
-    "activeFalconImageCount": 6,
+    "activeFalconImageCount": 8,
     "activeFalconImages": [
       "reference/al-hurr-master-benchmark.png",
       "saqr-signature-al-hurr.png",
       "saqr-signature-ivory-reverse.png",
       "saqr-university-to-market-al-hurr.png",
       "../web/src/assets/saqr-emblem.png",
-      "../web/src/assets/al-hurr-flight.png"
+      "../web/src/assets/al-hurr-wing-up-v11.png",
+      "../web/src/assets/al-hurr-wing-mid-v11.png",
+      "../web/src/assets/al-hurr-wing-down-v11.png"
     ],
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "reference/BUILD_RECORD.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Verified in the live desktop application at 1477×1483; the historical Version 9 brand review remains preserved."
+    "currentInterfaceReview": "Version 11 replaces the Version 10 travelling flight with three generated transparent Al-Hurr wing frames beneath the regional heading; Version 10 records are preserved in brand/history."
   },
   "researchSources": [
     {
@@ -217,7 +238,7 @@
       "The regional map remains deep navy under every profile.",
       "Agent symbols represent business roles and never use people portraits.",
       "Saved appearance choices persist across refresh.",
-      "Reduced motion removes the falcon flight and route/icon animation.",
+      "Reduced motion holds the regional falcon on one quiet mid-wing frame and stops route/icon animation.",
       "Presentation choices do not alter data, permissions or sourcing behavior."
     ]
   }

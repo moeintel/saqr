@@ -1,0 +1,74 @@
+{
+  "version": "10.0",
+  "date": "2026-10-07",
+  "method": "Use exact live typography for Saqr, retain the controlled Version 9 formal signature, add approved transparent emblem and flight assets, generate one five-role non-human medallion strip, and implement the command dashboard through the existing HTML, CSS and desk renderer.",
+  "authorization": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
+  "previousVersion": "brand/history/BUILD_RECORD.v9.json",
+  "reference": {
+    "file": "reference/command-dashboard-reference.png",
+    "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+    "dimensions": "1672x941",
+    "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+  },
+  "outputs": {
+    "applicationEmblem": {
+      "file": "../web/src/assets/saqr-emblem.png",
+      "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
+      "dimensions": "1312x1199",
+      "mode": "RGBA",
+      "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
+    },
+    "regionalFlight": {
+      "file": "../web/src/assets/al-hurr-flight.png",
+      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
+      "dimensions": "1536x1024",
+      "mode": "RGBA",
+      "use": "Restrained one-time and user-replayable flight over the regional command map; hidden when reduced motion is active."
+    },
+    "agentRoleMedallions": {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
+    },
+    "applicationLockup": {
+      "composition": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
+      "assetUrl": "/src/assets/saqr-emblem.png?v=10-command"
+    },
+    "regionalCommand": {
+      "source": "web/src/cases/desk.js",
+      "styles": "web/src/styles.css",
+      "mapAsset": "web/src/assets/uae-emirates.svg"
+    }
+  },
+  "interaction": {
+    "profiles": [
+      "Precision · Light",
+      "Precision · Dark",
+      "Editorial · Light",
+      "Editorial · Dark",
+      "Command · Light",
+      "Command · Dark"
+    ],
+    "storageKey": "saqr.visualProfile",
+    "falconReplay": "Explicit Replay flight button; one entry flight per render.",
+    "reducedMotion": "Existing saqr.reducedMotion preference hides flight and stops route/icon animation."
+  },
+  "verification": [
+    "Web syntax check passed.",
+    "Web test suite passed: 17 of 17.",
+    "Web production build passed.",
+    "Live Precision Light and Editorial Dark appearances were inspected at desktop width with zero horizontal overflow.",
+    "Appearance selection persisted after reload.",
+    "Agent focus emphasized one role route and dimmed the other four.",
+    "Falcon replay and reduced-motion suppression were verified.",
+    "The deep-navy map remained in both Light and Dark appearances."
+  ],
+  "exclusions": [
+    "No mobile or tablet redesign; responsive expansion remains deferred.",
+    "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
+    "No people portraits or agent avatars in the regional command experience.",
+    "No invented geographies, supplier activity, savings or confidence."
+  ]
+}

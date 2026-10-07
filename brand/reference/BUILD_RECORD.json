@@ -1,9 +1,9 @@
 {
-  "version": "10.0",
+  "version": "11.0",
   "date": "2026-10-07",
-  "method": "Use exact live typography for Saqr, retain the controlled Version 9 formal signature, add approved transparent emblem and flight assets, generate one five-role non-human medallion strip, and implement the command dashboard through the existing HTML, CSS and desk renderer.",
-  "authorization": "Across 6–7 October 2026 the user approved the reviewed desktop visual upgrade, instructed autonomous implementation and push, clarified that agent representations must be elegant map icons rather than people, required the regional map to remain dark, requested the same selectable theme settings, and supplied the command-dashboard image as visual inspiration.",
-  "previousVersion": "brand/history/BUILD_RECORD.v9.json",
+  "method": "Replace the travelling regional-map flight with three transparent Al-Hurr frames generated from the locked character master, place the compact wingbeat beneath the regional heading, and use restrained in-place frame and opacity animation through the existing desk renderer and CSS.",
+  "authorization": "Direct user request on 7 October 2026: the travelling falcon looked cliché and naive; replace it with a corner presence beneath the Emirate heading that fades in and out with realistic wing movement.",
+  "previousVersion": "brand/history/BUILD_RECORD.v10.json",
   "reference": {
     "file": "reference/command-dashboard-reference.png",
     "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
@@ -17,13 +17,6 @@
       "dimensions": "1312x1199",
       "mode": "RGBA",
       "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
-    },
-    "regionalFlight": {
-      "file": "../web/src/assets/al-hurr-flight.png",
-      "sha256": "f668d1c3ef349342d7a33ae818e1ffea865c4915f5836cc4aba212b63f50d7d5",
-      "dimensions": "1536x1024",
-      "mode": "RGBA",
-      "use": "Restrained one-time and user-replayable flight over the regional command map; hidden when reduced motion is active."
     },
     "agentRoleMedallions": {
       "file": "../web/src/assets/sourcing-agent-icons.png",
@@ -40,6 +33,33 @@
       "source": "web/src/cases/desk.js",
       "styles": "web/src/styles.css",
       "mapAsset": "web/src/assets/uae-emirates.svg"
+    },
+    "regionalWingCycle": {
+      "frames": [
+        {
+          "pose": "upstroke",
+          "file": "../web/src/assets/al-hurr-wing-up-v11.png",
+          "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "midstroke",
+          "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
+          "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "downstroke",
+          "file": "../web/src/assets/al-hurr-wing-down-v11.png",
+          "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        }
+      ],
+      "sourceAuthority": "brand/reference/al-hurr-master-benchmark.png",
+      "use": "Compact in-place regional-heading wingbeat with restrained fade timing."
     }
   },
   "interaction": {
@@ -52,18 +72,18 @@
       "Command · Dark"
     ],
     "storageKey": "saqr.visualProfile",
-    "falconReplay": "Explicit Replay flight button; one entry flight per render.",
-    "reducedMotion": "Existing saqr.reducedMotion preference hides flight and stops route/icon animation."
+    "reducedMotion": "The saqr.reducedMotion preference stops the wing and fade animations and leaves the midstroke frame as a quiet static presence; route and icon animation also stop.",
+    "falconPresence": "Automatic in-place upstroke, midstroke and downstroke cycle beneath the regional heading; the whole presence fades in and out without crossing the map."
   },
   "verification": [
     "Web syntax check passed.",
-    "Web test suite passed: 17 of 17.",
-    "Web production build passed.",
-    "Live Precision Light and Editorial Dark appearances were inspected at desktop width with zero horizontal overflow.",
-    "Appearance selection persisted after reload.",
-    "Agent focus emphasized one role route and dimmed the other four.",
-    "Falcon replay and reduced-motion suppression were verified.",
-    "The deep-navy map remained in both Light and Dark appearances."
+    "Web test suite passed: 17 of 17, including the three-frame presence and removal of Replay flight.",
+    "Web production build passed and copied all three frame assets with matching SHA-256 hashes.",
+    "All three active frame URLs returned HTTP 200 from the live Saqr API.",
+    "Live health returned status ok with the API and worker running.",
+    "Source verification found no active falcon-flight, replay-falcon or falcon-command-flight implementation.",
+    "Reduced-motion rules stop the fade and wing animations and retain only the midstroke frame.",
+    "Independent live screenshot capture was unavailable because the browser-control URL policy rejected the local tab."
   ],
   "exclusions": [
     "No mobile or tablet redesign; responsive expansion remains deferred.",

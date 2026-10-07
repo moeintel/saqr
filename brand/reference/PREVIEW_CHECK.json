@@ -1,5 +1,5 @@
 {
-  "version": "10.0",
+  "version": "11.0",
   "checkedAt": "2026-10-07",
   "url": "http://127.0.0.1:4310/?view=desk",
   "desktopViewport": "1477x1483",
@@ -12,20 +12,19 @@
     "visibleAssignmentRoutes": 5,
     "defaultProfile": "Precision · Light",
     "verifiedAlternateProfile": "Editorial · Dark",
-    "mapRemainsDark": true
+    "mapRemainsDark": true,
+    "falconFrames": 3
   },
   "interactiveReview": [
-    "Appearance changed through keyboard-operable controls and persisted after reload.",
-    "Market Research Agent focus changed the field title, retained the selected route at opacity 1 and dimmed the other four routes to 0.18.",
-    "Replay flight restarted the named falcon-command-flight animation.",
-    "Reduce motion hid the flight and removed the new route and icon animations.",
-    "Scenario and recorded states retained their existing labels and sourcing truth boundary."
+    "The travelling offset-path falcon and Replay flight control are absent from the Version 11 renderer.",
+    "The regional heading includes upstroke, midstroke and downstroke transparent frames.",
+    "Reduced-motion CSS stops the frame and fade animations and retains only the midstroke frame.",
+    "Scenario and recorded states retain their existing labels and sourcing truth boundary."
   ],
   "visualInspection": [
-    "The application frame is substantially lighter in the default profile while the UAE command field stays deep navy.",
-    "The exact text wordmark prevents Saqr letter drift; the compact emblem no longer forces a wide raster lockup into the rail.",
-    "Five specialist roles use distinct procurement medallions with no human portraits.",
-    "The horizontal scan, luminous routes and restrained flight create movement without obscuring the map or case truth.",
-    "The light field stream remains readable beneath the command map; the alternate dark profile remains coherent."
+    "The falcon is constrained to a compact corner presence beneath the regional heading and no longer crosses the operating map.",
+    "The three frames follow the locked white Al-Hurr character identity and change wing angle while keeping the bird facing right.",
+    "The existing dark field, horizontal scan, routes, agent medallions and light field stream are unchanged.",
+    "Independent live screenshot capture was unavailable because the browser-control URL policy rejected the local tab; implementation is verified through source, image, test and build checks."
   ]
 }
