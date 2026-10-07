@@ -1,5 +1,5 @@
 {
-  "version": "11.2",
+  "version": "11.3",
   "checkedAt": "2026-10-07",
   "url": "http://127.0.0.1:4310/?view=desk",
   "desktopViewport": "1477x1483",
@@ -16,7 +16,7 @@
     "falconFrames": 3
   },
   "interactiveReview": [
-    "The opacity keyframes produce an approximately 0.2-second fade in and 0.25-second fade out within the unchanged 8.5-second presence cycle.",
+    "The 8.5-second presence cycle holds the falcon visibly for about 2 seconds, then keeps it hidden for about 6 seconds before repeating.",
     "The regional falcon wing cycle is set to 1.45 seconds.",
     "The regional heading includes upstroke, midstroke and downstroke transparent frames.",
     "Reduced-motion CSS stops the frame and fade animations and retains only the midstroke frame.",

@@ -1,0 +1,91 @@
+{
+  "version": "11.2",
+  "date": "2026-10-07",
+  "method": "Replace the travelling regional-map flight with three transparent Al-Hurr frames generated from the locked character master, place the compact wingbeat beneath the regional heading, and use restrained in-place frame and opacity animation through the existing desk renderer and CSS.",
+  "authorization": "Direct user request on 7 October 2026: fade the Version 11.1 regional falcon faster; keep the slower wing movement.",
+  "previousVersion": "brand/history/BUILD_RECORD.v11.1.json",
+  "reference": {
+    "file": "reference/command-dashboard-reference.png",
+    "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+    "dimensions": "1672x941",
+    "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+  },
+  "outputs": {
+    "applicationEmblem": {
+      "file": "../web/src/assets/saqr-emblem.png",
+      "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
+      "dimensions": "1312x1199",
+      "mode": "RGBA",
+      "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
+    },
+    "agentRoleMedallions": {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
+    },
+    "applicationLockup": {
+      "composition": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
+      "assetUrl": "/src/assets/saqr-emblem.png?v=10-command"
+    },
+    "regionalCommand": {
+      "source": "web/src/cases/desk.js",
+      "styles": "web/src/styles.css",
+      "mapAsset": "web/src/assets/uae-emirates.svg"
+    },
+    "regionalWingCycle": {
+      "frames": [
+        {
+          "pose": "upstroke",
+          "file": "../web/src/assets/al-hurr-wing-up-v11.png",
+          "sha256": "0ca687b9d62810f114797de606c7f2ab89bc800921184fb27ef7023a6a2f6904",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "midstroke",
+          "file": "../web/src/assets/al-hurr-wing-mid-v11.png",
+          "sha256": "2af415f48b87b7211ee031b74f53f933568853d623baf5059d42e8a1f3ae1956",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "downstroke",
+          "file": "../web/src/assets/al-hurr-wing-down-v11.png",
+          "sha256": "06ec106862ca242f66e272e44c709efefc10c2aeb5456bc4f5ba5aab04efb444",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        }
+      ],
+      "sourceAuthority": "brand/reference/al-hurr-master-benchmark.png",
+      "use": "Compact in-place regional-heading wingbeat with restrained fade timing."
+    }
+  },
+  "interaction": {
+    "profiles": [
+      "Precision · Light",
+      "Precision · Dark",
+      "Editorial · Light",
+      "Editorial · Dark",
+      "Command · Light",
+      "Command · Dark"
+    ],
+    "storageKey": "saqr.visualProfile",
+    "reducedMotion": "The saqr.reducedMotion preference stops the wing and fade animations and leaves the midstroke frame as a quiet static presence; route and icon animation also stop.",
+    "falconPresence": "Automatic in-place upstroke, midstroke and downstroke cycle beneath the regional heading; 1.45-second wing cycle, approximately 0.2-second fade in and 0.25-second fade out, with no movement across the map."
+  },
+  "verification": [
+    "Web syntax check passed.",
+    "Web test suite passed: 17 of 17.",
+    "Web production build passed.",
+    "Version 11.2 CSS verification confirmed the unchanged 1.45-second wing cycle and approximately 0.2-second in / 0.25-second out fade keyframes.",
+    "Version 11.1 brand, build and preview records are preserved under brand/history."
+  ],
+  "exclusions": [
+    "No mobile or tablet redesign; responsive expansion remains deferred.",
+    "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
+    "No people portraits or agent avatars in the regional command experience.",
+    "No invented geographies, supplier activity, savings or confidence."
+  ]
+}
