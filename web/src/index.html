@@ -49,22 +49,11 @@
           class="case-list"
           aria-label="Saved sourcing cases"
         ></nav>
-        <details id="appearance-settings" class="appearance-settings">
-          <summary><span>Appearance</span><small id="appearance-summary">Precision · Light</small></summary>
-          <div class="appearance-settings-panel">
-            <span>Visual grammar</span>
-            <div class="appearance-options" aria-label="Visual grammar">
-              <button type="button" data-visual-style="precision">Precision</button>
-              <button type="button" data-visual-style="editorial">Editorial</button>
-              <button type="button" data-visual-style="command">Command</button>
-            </div>
-            <span>Canvas</span>
-            <div class="appearance-options" aria-label="Canvas appearance">
-              <button type="button" data-appearance="light">Light</button>
-              <button type="button" data-appearance="dark">Dark</button>
-            </div>
-          </div>
-        </details>
+        <nav class="utility-nav" aria-label="Saqr tools">
+          <button id="system-record-nav" type="button">System Record <small>Local operations</small></button>
+          <button id="research-evidence-nav" type="button">Research Evidence <small>Academic work</small></button>
+          <button id="settings-nav" type="button">Settings <small>Your preferences</small></button>
+        </nav>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
           <p>
@@ -93,6 +82,7 @@
         <section id="desk-workspace" class="desk-workspace">
           <div class="desk-loading" role="status">Loading sourcing cases…</div>
         </section>
+        <section id="secondary-workspace" class="secondary-workspace" hidden></section>
         <section id="case-workspace" hidden>
           <header class="case-header">
             <div class="breadcrumb">
@@ -198,7 +188,7 @@
         <nav class="request-progress" aria-label="Request creation steps">
           <span class="current" data-intake-progress="request"><b>01</b><strong>Tell Saqr</strong><small>Your outcome</small></span>
           <span data-intake-progress="review"><b>02</b><strong>Review brief</strong><small>Facts and gaps</small></span>
-          <span data-intake-progress="confirm"><b>03</b><strong>Launch case</strong><small>You confirm</small></span>
+          <span data-intake-progress="confirm"><b>03</b><strong>Set case authority</strong><small>You confirm</small></span>
         </nav>
         <p id="request-error" class="form-error request-error" role="alert" hidden></p>
         <section class="request-entry" data-intake-stage="request">
@@ -214,7 +204,7 @@
             placeholder="For example: We need two professional photographers for a leadership event in Abu Dhabi on 12 November…"
             ></textarea>
             <div class="request-composer-actions">
-              <label class="request-attachment">＋ Attach brief or scope<input name="file" type="file" accept=".txt,.md,.pdf"></label>
+              <label class="request-attachment">＋ Attach brief or scope (TXT, MD, JSON, CSV, PDF, DOCX)<input name="file" type="file" accept=".txt,.md,.json,.csv,.pdf,.docx"></label>
               <button id="interpret-request" class="button button-primary" type="button">Structure my request →</button>
             </div>
           </div>
@@ -243,9 +233,15 @@
               </div>
               <section class="request-document-section"><span>Known requirements</span><div id="intake-requirements" class="intake-requirements"></div></section>
               <section class="request-questions"><h3 id="intake-question-heading">Questions needing your judgment</h3><p>Answer what you know. Unanswered questions stay explicit in requirement version 1.</p><div id="intake-questions"></div></section>
-              <section class="request-authority"><span>Commercial authority</span><div><strong>Research and prepare controlled sourcing work</strong><p>No supplier message, commitment, award or purchase occurs from creating this case. The buyer retains commercial authority.</p></div></section>
             </div>
-            <footer class="request-confirmation"><p>Confirmation creates requirement version 1 and opens the existing case desk.</p><div><button id="return-to-request" class="button button-secondary" type="button">Edit request</button><button class="button button-primary" type="submit" value="create">Confirm brief &amp; create case</button></div></footer>
+            <footer class="request-confirmation"><p>Check the brief first. Next, set the case authority before anything is saved.</p><div><button id="return-to-request" class="button button-secondary" type="button">Edit request</button><button id="advance-to-authority" class="button button-primary" type="button">Continue to case authority →</button></div></footer>
+          </div>
+        </section>
+        <section class="request-review request-authority-stage" data-intake-stage="authority" hidden>
+          <aside class="request-source"><span class="eyebrow">YOUR REVIEWED BRIEF</span><p id="intake-authority-brief"></p><button id="return-to-brief" class="text-button" type="button">← Return to brief</button></aside>
+          <div class="request-brief">
+            <div class="request-brief-scroll"><header class="request-brief-head"><div><span class="eyebrow">BUYER DECISION</span><h3 tabindex="-1">Set case authority</h3><p>Choose the routine work Saqr may carry out and the conditions for a decision-ready result.</p></div></header><section class="request-authority"><span>Case authority</span><div><strong>Saqr may perform the selected routine sourcing actions after you start the case.</strong><p>Creating the case alone sends no message. Messages go to the local sandbox only. Saqr cannot award, purchase, pay or sign.</p><p id="intake-scope" class="small-note"></p><div id="intake-authority-fields"></div></div></section></div>
+            <footer class="request-confirmation"><p>Confirmation saves requirement and authority version 1. Sourcing starts only when you continue the case.</p><div><button id="return-to-brief-bottom" class="button button-secondary" type="button">Review brief</button><button class="button button-primary" type="submit" value="create">Confirm brief and authority</button></div></footer>
           </div>
         </section>
       </form>

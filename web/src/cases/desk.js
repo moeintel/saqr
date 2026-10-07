@@ -476,6 +476,7 @@ function renderActivity(item, options) {
 export function renderSourcingDesk(cases, view = {}, loadError = null) {
   const options = normalizeView(view, loadError);
   const sourceCases = options.mode === "scenario" ? SCENARIO_CASES : cases;
+  const unavailable = options.mode === "recorded" && Boolean(options.loadError) && !sourceCases.length;
   const agents = agentPortfolio(sourceCases);
   const regions = regionCounts(sourceCases);
   const rows = orderedCases(sourceCases, options.filter)
@@ -487,7 +488,9 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
   const needsBuyer = sourceCases.filter((item) => caseBucket(item) === "Needs you").length;
   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
   const selectedAgent = SOURCING_AGENTS.find((agent) => agent.stage === options.agent);
-  const focus = focusContent(sourceCases, agents, options);
+  const focus = unavailable
+    ? { kicker: "CASE DATA UNAVAILABLE", title: "Saved cases could not be loaded", description: "The current portfolio and agent assignments are unknown until the case list refreshes.", action: "Retry loading before relying on this field." }
+    : focusContent(sourceCases, agents, options);
   const fieldTitle = selectedAgent
     ? `${selectedAgent.name} · ${options.mode === "scenario" ? "illustrative" : "recorded"} assignments`
     : options.region === "all"
@@ -498,10 +501,10 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
     : options.region === "all"
       ? "Select a case, region or specialist to follow its exact operating context."
       : `Only cases whose jurisdiction names ${options.region} appear here.`;
-  const truthLabel = options.mode === "scenario" ? "INTERACTIVE SCENARIO" : "RECORDED CASE STATE";
+  const truthLabel = options.mode === "scenario" ? "INTERACTIVE SCENARIO" : unavailable ? "RECORDED CASES UNAVAILABLE" : "RECORDED CASE STATE";
   const truthCopy = options.mode === "scenario"
     ? "10 illustrative cases · designed to demonstrate the operating experience · not live procurement data."
-    : "Locations and activity come only from saved case state. Saqr does not infer missing work.";
+    : unavailable ? "Saved case state could not be loaded. Retry before relying on counts or assignments." : "Locations and activity come only from saved case state. Saqr does not infer missing work.";
 
   return `<header class="field-prologue">
       <div><span class="eyebrow">SAQR / REGIONAL COMMAND</span><h1>See the sourcing field before opening a case.</h1></div>
@@ -510,8 +513,8 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
     <section class="regional-command" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Regional sourcing command">
       <header class="regional-command-head">
         <div><span class="eyebrow">REGIONAL COMMAND / UAE</span><h2>Where Saqr is working now.</h2><p>${options.mode === "scenario" ? "A labelled operating scenario showing the full sourcing field in motion." : "Recorded cases, agent activity and buyer gates in one operating field."}</p></div>
-        <dl class="regional-metrics"><div><dt>Open cases</dt><dd>${openCases}</dd></div><div><dt>Active runs</dt><dd>${activeCases}</dd></div><div><dt>Agents engaged</dt><dd>${activeAgents}</dd></div><div><dt>Needs buyer</dt><dd>${needsBuyer}</dd></div></dl>
-        <div class="regional-command-actions"><div class="regional-mode-switch" aria-label="Regional command data mode"><button type="button" data-desk-mode="scenario" aria-pressed="${String(options.mode === "scenario")}">Scenario</button><button type="button" data-desk-mode="recorded" aria-pressed="${String(options.mode === "recorded")}">Recorded</button></div><button class="regional-new-request" data-action="new-request" type="button">New request <span aria-hidden="true">↗</span></button></div>
+        <dl class="regional-metrics"><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>Active runs</dt><dd>${unavailable ? "—" : activeCases}</dd></div><div><dt>Agents engaged</dt><dd>${unavailable ? "—" : activeAgents}</dd></div><div><dt>Needs buyer</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div></dl>
+        <div class="regional-command-actions"><div class="regional-mode-switch" aria-label="Regional command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${String(options.mode === "recorded")}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${String(options.mode === "scenario")}">Explore illustrative scenario</button></div><button class="regional-new-request" data-action="new-request" type="button">New request <span aria-hidden="true">↗</span></button></div>
       </header>
       <div class="regional-truth-strip" data-mode="${options.mode}"><span>${truthLabel}</span><p>${truthCopy}</p></div>
       ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Cases could not be refreshed.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
@@ -530,9 +533,9 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
         </aside>
       </div>
       <section class="field-stream" aria-live="polite">
-        <header><div><span class="eyebrow">${options.mode === "scenario" ? "SCENARIO FIELD STREAM" : "LIVE FIELD STREAM"}</span><h3>${escape(fieldTitle)}</h3><p>${escape(fieldNote)}</p></div><nav aria-label="Case state filters">${FILTERS.map((name) => `<button type="button" data-filter="${name}" aria-pressed="${String(options.filter === name)}">${name}</button>`).join("")}</nav></header>
+        <header><div><span class="eyebrow">${options.mode === "scenario" ? "SCENARIO FIELD STREAM" : "RECORDED FIELD STREAM"}</span><h3>${escape(fieldTitle)}</h3><p>${escape(fieldNote)}</p></div><nav aria-label="Case state filters">${FILTERS.map((name) => `<button type="button" data-filter="${name}" aria-pressed="${String(options.filter === name)}">${name}</button>`).join("")}</nav></header>
         <div class="regional-focus-band"><section><span class="eyebrow">FIVE-AGENT WORKFLOW</span><h4>${escape(focus.item ? currentTitle(focus.item) : "Portfolio state")}</h4>${renderWorkflow(focus.item, agents)}</section><section><span class="eyebrow">LATEST FIELD ACTIVITY</span><div class="regional-activity-list">${rows.slice(0, 4).map((item) => renderActivity(item, options)).join("") || "<p>No activity matches this field view.</p>"}</div></section></div>
-        ${rows.length ? `<div class="field-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("")}</div>` : `<div class="field-empty"><h4>${sourceCases.length ? "No cases match this field view." : "Start with the purchasing need."}</h4><p>${sourceCases.length ? "Choose all regions, all agents, or another case state." : "One durable case will hold the brief, supplier evidence, quotations and commercial decision."}</p>${sourceCases.length ? "" : '<button class="button button-secondary" data-action="load-demo" type="button">Explore a labelled development replay</button>'}</div>`}
+        ${rows.length ? `<div class="field-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("")}</div>` : `<div class="field-empty"><h4>${options.loadError && options.mode === "recorded" ? "Saved cases could not be loaded." : sourceCases.length ? "No cases match this field view." : "Start with the purchasing need."}</h4><p>${options.loadError && options.mode === "recorded" ? "Retry loading before relying on this operating view." : sourceCases.length ? "Choose all regions, all agents, or another case state." : "One durable case will hold the brief, supplier evidence, quotations and commercial decision."}</p>${sourceCases.length || options.loadError ? "" : '<button class="button button-secondary" data-action="load-demo" type="button">Explore a labelled development replay</button>'}</div>`}
       </section>
       <footer class="regional-command-foot"><span>SAQR / REGIONAL COMMAND</span><p>${options.mode === "scenario" ? "Illustrative mode demonstrates interaction and motion. Recorded mode remains the source of operational truth." : "Map activity, agent state and buyer gates come from current case records. Saqr does not invent location, progress, savings or confidence."}</p><span>Commercial authority remains with the buyer.</span></footer>
     </section>`;

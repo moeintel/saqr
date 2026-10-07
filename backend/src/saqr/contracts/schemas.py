@@ -9,7 +9,10 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class MandateInput(BaseModel):
-    allowed_actions: list[str] = Field(
+    allowed_actions: list[Literal[
+        "draft_rfq", "sandbox_send", "clarify_terms", "follow_up",
+        "request_revision", "compare_offers"
+    ]] = Field(
         default_factory=lambda: [
             "draft_rfq",
             "sandbox_send",
@@ -23,13 +26,13 @@ class MandateInput(BaseModel):
     max_follow_ups: int = Field(default=2, ge=0, le=5)
     max_negotiation_rounds: int = Field(default=2, ge=0, le=5)
     operating_budget: str = "0"
-    purchase_authority: bool = False
+    purchase_authority: Literal[False] = False
 
 
 class CompletionInput(BaseModel):
     minimum_qualified_suppliers: int = Field(default=2, ge=1, le=20)
     minimum_comparable_quotes: int = Field(default=2, ge=1, le=20)
-    require_all_mandatory_supported: bool = True
+    require_all_mandatory_supported: Literal[True] = True
 
 
 class RequirementInput(BaseModel):
@@ -71,8 +74,8 @@ class CaseCreate(BaseModel):
     category: str = "repeat-purchase-goods"
     jurisdiction: str = "UAE"
     language: str = "en"
-    mandate: MandateInput = Field(default_factory=MandateInput)
-    completion: CompletionInput = Field(default_factory=CompletionInput)
+    mandate: MandateInput
+    completion: CompletionInput
     requirements: list[RequirementInput] | None = None
     unresolved_questions: list[str] = Field(default_factory=list, max_length=20)
 
@@ -83,6 +86,13 @@ class RequirementRevision(BaseModel):
     unresolved_questions: list[str] | None = None
     correction_note: str = Field(min_length=3, max_length=500)
     expected_version: int | None = None
+
+
+class AuthorityRevision(BaseModel):
+    mandate: MandateInput
+    completion: CompletionInput
+    reason: str = Field(min_length=3, max_length=500)
+    expected_version: int = Field(ge=1)
 
 
 class SupplierInput(BaseModel):
@@ -152,6 +162,19 @@ class MessageInput(BaseModel):
         "sandbox_send", "clarify_terms", "follow_up", "request_revision"
     ] = "sandbox_send"
     context_fingerprint: str | None = None
+
+
+class MessageReviewInput(BaseModel):
+    note: str = Field(min_length=3, max_length=1000)
+    quotation: QuotationInput | None = None
+
+    @field_validator("note")
+    @classmethod
+    def meaningful_note(cls, value: str) -> str:
+        note = value.strip()
+        if len(note) < 3:
+            raise ValueError("Explain what was checked in this reply")
+        return note
 
 
 class EventInput(BaseModel):

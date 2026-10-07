@@ -1,0 +1,81 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "applied_and_verified_locally",
+  "approval": {
+    "user_wording": "approved all. make sure you are solid",
+    "bounded_source": "docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md",
+    "interpretation": "Approval of the concrete first local authority-and-evidence implementation unit, including its required synchronization and verification. Optional units B–F in that review require their own specifications and external prerequisites."
+  },
+  "baseline": {
+    "git_commit": "b556242",
+    "preservation": "Prior tracked source remains available in Git at the baseline commit; no locked proposal or assessment export was rewritten.",
+    "master_proposal_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a"
+  },
+  "implemented": [
+    "A third buyer intake step displays the effective mandate, sandbox recipient rule, per-supplier limits, completion thresholds and no-purchase boundary before case creation.",
+    "The case-creation API requires explicit mandate and completion input, rejects unknown routine actions and purchase authority, and stores authority version 1. Migrated legacy v1 rows explicitly say prior buyer confirmation was not recorded.",
+    "Case desk displays current authority, version and history. A reasoned, expected-version amendment is atomic, audited and invalidates stale comparisons and queued sends through the existing context checks.",
+    "A local read-only System Record correlates saved case, run, specialist action, ACC, outbox, model-call and audit status without raw supplier/evidence/prompt bodies.",
+    "Research Evidence separates Applied NLP, AI in Production and later individual capstone claims, with allowlisted artifact links, content hashes, measured results and explicit unrun gates.",
+    "Settings consolidates browser-local appearance, motion and assistant choices. Routes, direct links and browser Back restore these destinations.",
+    "The intake stages fit and reset correctly in a narrow 390-pixel regression check. This is limited to the approved flow; a full phone/tablet redesign remains deferred."
+  ],
+  "changed_surfaces": [
+    "backend/migrations/003_authority_versions.sql",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/contracts/schemas.py",
+    "backend/src/saqr/storage/repository.py",
+    "tests/integration/test_authority_evidence.py",
+    "tests/integration/test_upgrade_workflow.py",
+    "web/package.json",
+    "web/src/api.js",
+    "web/src/app.js",
+    "web/src/cases/authority.js",
+    "web/src/cases/workspace.js",
+    "web/src/index.html",
+    "web/src/requests/form.js",
+    "web/src/secondary-views.js",
+    "web/src/styles.css",
+    "web/tests/buyer-workspace.test.js",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md"
+  ],
+  "verification": {
+    "backend": "uv run pytest -q: 51 passed; one existing Starlette/httpx deprecation warning",
+    "web": "npm run check, npm test (21 passed), npm run build: passed",
+    "browser": "Isolated SQLite/documents/mailbox on localhost:4324. Desktop 1440x900: intake, restricted-recipient validation, create, amendment/reopen, case-filtered and all-case System Record, academic sources, persisted Settings, dark appearance and Back. Narrow 390x844: case, Research Evidence, Settings and all three intake stages; confirmation reachable; no page-wide overflow or console errors.",
+    "boundary": "Artifact endpoint served an allowlisted source with matching SHA-256 and rejected an unlisted path. Pending sandbox send cancelled after authority reduction in integration test.",
+    "source_lock": "Master Proposal SHA-256 unchanged: 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "diff_hygiene": "git diff --check passed"
+  },
+  "review_images": [
+    "docs/reviews/2026-10-07-settings-experience/implemented-case-authority.png",
+    "docs/reviews/2026-10-07-settings-experience/implemented-system-record.png",
+    "docs/reviews/2026-10-07-settings-experience/implemented-research-evidence.png",
+    "docs/reviews/2026-10-07-settings-experience/implemented-settings.png"
+  ],
+  "pre_merge_recheck": {
+    "date": "2026-10-07",
+    "request": "double check all ok, and push merge, make sure you dont conflact with the other convo work",
+    "starting_commit": "207d3f4",
+    "correction": "Authority revisions now contribute their version to the context fingerprint. Restoring old mandate/completion values cannot revive an earlier decision, draft or pending send. Version 1 retains the previous fingerprint format for compatibility.",
+    "regression": "The restore-to-original-authority test failed before the fix. It now reopens the repository and verifies that the old decision remains stale and the old queued send is cancelled.",
+    "checks": "52 backend tests, 21 web tests, syntax and build passed. Master Proposal lock and 20 brand hashes passed; all 4 files owned by the other UI review remained unchanged.",
+    "coordination": "The UI Work conversation was inspected read-only. Its cinematic and command implementation review directories remain untracked and excluded from this merge; the shared checkout stays on its existing branch."
+  },
+  "exclusions": [
+    "Locked Master Proposal, formal project idea, assessment wording/PDFs and brand assets",
+    "Live supplier search/mailbox, external supplier contact and autonomous award/purchase/payment/signature",
+    "Authenticated buyer, data-owner, operator or release-owner roles and protected recovery/reconciliation",
+    "Authentic-case professor export, final buyer outcome record and full phone/tablet redesign",
+    "New ACC outcome, K2 training result, faculty approval or cross-course reuse permission"
+  ],
+  "limitations": [
+    "The local owner may inspect technical data; this is not an access-controlled admin console.",
+    "Research Evidence is a local source-linked development view, not a shareable authentic-case export.",
+    "A staged sandbox message is cancelled at dispatch when its old context no longer matches; the amendment does not rewrite or resend it.",
+    "Current local operation is one configurable category, UAE, English and a filesystem sandbox with external actions disabled."
+  ]
+}

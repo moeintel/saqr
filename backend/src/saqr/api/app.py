@@ -1,6 +1,7 @@
 """Buyer API and static browser application."""
 
 import hashlib
+import json
 import os
 import re
 from pathlib import Path
@@ -13,7 +14,9 @@ from fastapi.staticfiles import StaticFiles
 from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
 from saqr.contracts.schemas import (
+    AuthorityRevision,
     CaseCreate,
+    CompletionInput,
     DraftInput,
     DraftUpdate,
     IntakeInterpretationInput,
@@ -21,6 +24,8 @@ from saqr.contracts.schemas import (
     EvidenceInput,
     EventInput,
     MessageInput,
+    MessageReviewInput,
+    MandateInput,
     QuotationInput,
     RequirementRevision,
     StopInput,
@@ -37,6 +42,15 @@ from saqr.workflows.recovery import recover
 
 
 ROOT = Path(__file__).parents[4]
+RESEARCH_ARTIFACTS = {
+    "nlp-method": ROOT / "docs/assessments/applied_nlp/methods-and-results.md",
+    "nlp-result": ROOT / "evaluations/nlp/results/development_results.json",
+    "production-method": ROOT / "docs/assessments/ai_in_production/methods-and-results.md",
+    "production-result": ROOT / "evaluations/system/results/local_replay_results.json",
+    "acc-protocol": ROOT / "evaluations/acc/variants.json",
+    "reuse-protocol": ROOT / "evaluations/knowledge_reuse/README.md",
+    "assessment-boundaries": ROOT / "docs/assessment-boundaries.md",
+}
 
 
 def create_app(
@@ -105,6 +119,7 @@ def create_app(
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
+        declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
         return {
             "status": "ok",
             "product": "Saqr",
@@ -113,11 +128,103 @@ def create_app(
             "model_configured": not isinstance(flow.model, UnavailableModelService),
             "mailbox": "sandbox",
             "external_actions": "disabled",
+            "validated_scope": {
+                "category": declared_scope["category"],
+                "jurisdiction": declared_scope["jurisdiction"],
+                "language": declared_scope["primary_language"],
+            },
         }
 
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
         return repository.list_cases()
+
+    @app.get("/api/authority-template")
+    def authority_template() -> dict[str, Any]:
+        declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+        return {
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
+            "operating_scope": {
+                "category": declared_scope["category"],
+                "jurisdiction": declared_scope["jurisdiction"],
+                "language": declared_scope["primary_language"],
+                "mailbox": declared_scope["mailbox"],
+                "external_actions": declared_scope["external_actions"],
+            },
+        }
+
+    @app.get("/api/system-record")
+    def system_record(repository: Repo, case_id: str | None = None) -> dict[str, Any]:
+        return repository.system_record(case_id)
+
+    @app.get("/api/research-evidence")
+    def research_evidence() -> dict[str, Any]:
+        artifacts = {
+            key: {
+                "url": f"/api/research-evidence/artifacts/{key}",
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "filename": path.name,
+            }
+            for key, path in RESEARCH_ARTIFACTS.items() if path.is_file()
+        }
+        nlp_path = RESEARCH_ARTIFACTS["nlp-result"]
+        system_path = RESEARCH_ARTIFACTS["production-result"]
+        acc_path = RESEARCH_ARTIFACTS["acc-protocol"]
+        nlp = json.loads(nlp_path.read_text()) if nlp_path.is_file() else None
+        system = json.loads(system_path.read_text()) if system_path.is_file() else None
+        acc = json.loads(acc_path.read_text()) if acc_path.is_file() else None
+        return {
+            "sharing": "Local owner view. Use labelled replay or separately permitted redacted material for a professor.",
+            "artifacts": artifacts,
+            "tracks": [
+                {
+                    "id": "nlp", "title": "Applied NLP · Fall",
+                    "contribution": "Evidence-grounded retrieval, extraction and condition interpretation",
+                    "status": "measured_development_fixture" if nlp else "unavailable",
+                    "finding": (
+                        "Lexical retrieval beat the concept proxy on the small development fixture."
+                        if nlp else "Development result unavailable."
+                    ),
+                    "metrics": {
+                        "lexical_recall_at_3": nlp["retrieval"]["lexical"]["recall_at_3"],
+                        "concept_recall_at_3": nlp["retrieval"]["concept"]["recall_at_3"],
+                    } if nlp else {},
+                    "limit": nlp["claim_limit"] if nlp else "No result file available.",
+                    "sources": ["nlp-method", "nlp-result"],
+                },
+                {
+                    "id": "production", "title": "AI in Production · Fall",
+                    "contribution": "Durable workflow, recovery, monitoring and cost",
+                    "status": "measured_local_replay" if system else "unavailable",
+                    "finding": "Single-process structured replay of 25 local cases." if system else "Local replay result unavailable.",
+                    "metrics": {
+                        "cases": system["declared_load"]["cases"],
+                        "model_calls": system["cost"]["model_calls"],
+                        "queue_final": system["queue"]["depth_after_each_batch"][-1],
+                    } if system else {},
+                    "limit": system["claim_limit"] if system else "No result file available.",
+                    "sources": ["production-method", "production-result", "acc-protocol"],
+                    "protocol_status": acc["status"] if acc else "unavailable",
+                },
+                {
+                    "id": "capstone", "title": "Individual capstone · later",
+                    "contribution": "Fresh integrated evaluation and conditional K2 SFT/DPO specialization",
+                    "status": "future_phase",
+                    "finding": "Training and fresh integrated evaluation remain later capstone work.",
+                    "metrics": {},
+                    "limit": "Authentic grouped cases, frozen protocol, model access, training permission, compute and fresh tests remain gates.",
+                    "sources": ["reuse-protocol", "assessment-boundaries"],
+                },
+            ],
+        }
+
+    @app.get("/api/research-evidence/artifacts/{key}")
+    def research_artifact(key: str) -> FileResponse:
+        path = RESEARCH_ARTIFACTS.get(key)
+        if not path or not path.is_file():
+            raise HTTPException(status_code=404, detail="Research artifact unavailable")
+        return FileResponse(path)
 
     @app.post("/api/intake/interpret")
     def interpret_intake(
@@ -131,6 +238,19 @@ def create_app(
     ) -> dict[str, Any]:
         case_id = workflow.create_from_request(payload.model_dump())
         return repository.get_case_view(case_id)
+
+    @app.put("/api/cases/{case_id}/authority")
+    def revise_authority(
+        case_id: str, payload: AuthorityRevision, repository: Repo
+    ) -> dict[str, Any]:
+        version = repository.revise_authority(
+            case_id,
+            payload.mandate.model_dump(),
+            payload.completion.model_dump(),
+            payload.reason,
+            payload.expected_version,
+        )
+        return {"authority_version": version, "case": repository.get_case_view(case_id)}
 
     @app.post("/api/demo", status_code=201)
     def create_demo(workflow: Flow, repository: Repo) -> dict[str, Any]:
@@ -246,6 +366,11 @@ def create_app(
     def add_quotation(
         case_id: str, payload: QuotationInput, repository: Repo
     ) -> dict[str, Any]:
+        if not payload.source_evidence_id:
+            raise HTTPException(
+                status_code=422,
+                detail="Link the retained source evidence before recording a quotation.",
+            )
         quote_id, revision = repository.add_quotation(case_id, payload.model_dump())
         return {
             "id": quote_id,
@@ -271,6 +396,24 @@ def create_app(
             (intent_key,),
         )
         return {"intent_key": intent_key, "delivery": result}
+
+    @app.post("/api/cases/{case_id}/messages/{message_id}/review")
+    def review_inbound_message(
+        case_id: str,
+        message_id: str,
+        payload: MessageReviewInput,
+        background: BackgroundTasks,
+        repository: Repo,
+        workflow: Flow,
+    ) -> dict[str, Any]:
+        repository.review_inbound_message(
+            case_id,
+            message_id,
+            payload.note,
+            payload.quotation.model_dump() if payload.quotation else None,
+        )
+        background.add_task(workflow.advance, case_id)
+        return repository.get_case_view(case_id)
 
     @app.post("/api/cases/{case_id}/continue", status_code=202)
     def continue_case(

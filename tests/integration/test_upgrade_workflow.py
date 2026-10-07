@@ -1,6 +1,7 @@
 """Reject stale drafts, lost questions, duplicate dispatch and unsafe resume."""
 
 import json
+from saqr.contracts.schemas import CompletionInput, MandateInput
 from saqr.model_service.service import ReplayModelService
 from saqr.storage.database import Database
 from saqr.storage.repository import CaseRepository
@@ -140,6 +141,8 @@ def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
             "description": proposal["description"],
             "category": proposal["category"],
             "jurisdiction": proposal["jurisdiction"],
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
             "requirements": proposal["requirements"],
             "unresolved_questions": [
                 proposal["unresolved_questions"][0]["question"]
@@ -353,6 +356,8 @@ def test_requirement_revision_preserves_questions_unless_explicitly_corrected(cl
         json={
             "title": "Unspecified chairs",
             "description": "Please find suitable chairs for our team.",
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
         },
     ).json()
     url = f"/api/cases/{case['id']}"
@@ -489,6 +494,15 @@ def test_replies_complete_the_run_and_raw_reply_requires_review(client, reposito
             },
         }
         assert client.post(url + "/events", json=reply).status_code == 200
+    pending = next(
+        item for item in client.get(url).json()["messages"]
+        if item["direction"] == "inbound" and item["status"] == "needs_review"
+    )
+    assert client.get(url).json()["run"]["status"] == "needs_buyer"
+    assert client.post(
+        url + f"/messages/{pending['id']}/review",
+        json={"note": "Checked the earlier reply against the later sourced revision."},
+    ).status_code == 200
     final = client.get(url).json()
     assert final["run"]["status"] == "complete", final["run"]
     assert final["latest_decision_package"]["status"] == "decision_ready"

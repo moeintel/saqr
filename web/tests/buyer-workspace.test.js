@@ -26,6 +26,8 @@ import {
   renderWorkflow,
 } from "../src/components/workflow-view.js";
 import { buildCasePayload } from "../src/requests/form.js";
+import { renderAuthority } from "../src/cases/authority.js";
+import { renderResearchEvidence, renderSettings, renderSystemRecord } from "../src/secondary-views.js";
 
 function caseRecord(overrides = {}) {
   return {
@@ -85,11 +87,48 @@ test("intake confirmation turns answers into requirements and preserves unknowns
     jurisdiction: interpretation.jurisdiction,
     requirements: interpretation.requirements,
     answers: ["9000", ""],
+    mandate: { allowed_actions: ["draft_rfq", "compare_offers"], allowed_recipients: [], max_follow_ups: 0, max_negotiation_rounds: 0, operating_budget: "0", purchase_authority: false },
+    completion: { minimum_qualified_suppliers: 2, minimum_comparable_quotes: 2, require_all_mandatory_supported: true },
   });
   assert.equal(payload.requirements.at(-1).value, 9000);
   assert.equal(payload.requirements.at(-1).operator, "lte");
   assert.deepEqual(payload.unresolved_questions, ["Should raw files be included?"]);
   assert.equal(payload.title, "Leadership event photography");
+  assert.deepEqual(payload.mandate.allowed_actions, ["draft_rfq", "compare_offers"]);
+  assert.equal(payload.completion.minimum_comparable_quotes, 2);
+});
+
+test("case authority shows effective limits, version and sandbox recipient boundary", () => {
+  const html = renderAuthority(caseRecord({
+    active_authority_version: 2,
+    authority_versions: [{ version: 1, reason: "Original saved case authority", created_at: "2026-10-06" }, { version: 2, reason: "Buyer removed follow-up permission", created_at: "2026-10-07" }],
+    mandate: { allowed_actions: ["compare_offers"], allowed_recipients: [], max_follow_ups: 0, max_negotiation_rounds: 0, operating_budget: "0", purchase_authority: false },
+    completion: { minimum_qualified_suppliers: 2, minimum_comparable_quotes: 2, require_all_mandatory_supported: true },
+  }));
+  assert.match(html, /Case Authority/);
+  assert.match(html, /Any supplier added to this case/);
+  assert.match(html, /Local sandbox only/);
+  assert.match(html, /Buyer removed follow-up permission/);
+  assert.match(html, /Operating spend control is not active/);
+  assert.doesNotMatch(html, /purchase_authority.*true/);
+});
+
+test("technical and academic pages distinguish recorded data from unrun studies", () => {
+  const system = renderSystemRecord({ scope: "local", case: { id: "case-1", title: "Task chairs", status: "active", phase: "brief", requirement_version: 1, authority_version: 1, run: null }, actions: [], interventions: [], outbox: [], model_calls: [], activity: [] }, { mailbox: "sandbox", external_actions: "disabled", model_configured: false, validated_scope: { jurisdiction: "UAE", language: "en", category: "one category" } });
+  assert.match(system, /No run recorded/);
+  assert.match(system, /No model call recorded/);
+  assert.match(system, /no authenticated operator/i);
+  assert.doesNotMatch(system, /Retry send/);
+  const research = renderResearchEvidence({ sharing: "Local owner view", artifacts: {}, tracks: [
+    { id: "nlp", title: "Applied NLP · Fall", status: "measured_development_fixture", contribution: "Grounded retrieval", finding: "Lexical beat concept proxy", metrics: { lexical_recall_at_3: 0.9167 }, limit: "Tiny fixture", sources: [] },
+    { id: "capstone", title: "Individual capstone · later", status: "future_phase", contribution: "Fresh evaluation", finding: "Four-arm study has not run", metrics: {}, limit: "Model access pending", sources: [] },
+  ] }, []);
+  assert.match(research, /Lexical beat concept proxy/);
+  assert.match(research, /Four-arm study has not run/);
+  assert.match(research, /Load labelled development replay/);
+  const settings = renderSettings({ style: "precision", appearance: "light", reducedMotion: true, person: "mira", health: { external_actions: "disabled" } });
+  assert.match(settings, /data-motion-choice="reduced" aria-pressed="true"/);
+  assert.match(settings, /Case authority is set in each sourcing case/);
 });
 
 test("buyer queue gives unresolved questions priority", () => {
@@ -202,8 +241,8 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Two professional event photographers/);
   assert.match(html, /Fleet EV charging installation/);
   assert.match(html, /Temperature-controlled courier contract/);
-  assert.match(html, /Scenario/);
-  assert.match(html, /Recorded/);
+  assert.match(html, /Explore illustrative scenario/);
+  assert.match(html, /Recorded cases/);
   assert.match(html, /class="regional-map-scan"/);
   assert.match(html, /class="regional-falcon-presence"/);
   assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 9);
@@ -221,6 +260,17 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /data-agent-stage="outreach"/);
   assert.match(html, /data-agent-stage="comparison"/);
   assert.match(html, /data-focus-agent="all"/);
+});
+
+test("recorded cases remain the truthful default, including a load failure", () => {
+  const html = renderSourcingDesk([], {}, "Service unavailable");
+  assert.match(html, /data-command-mode="recorded"/);
+  assert.match(html, /data-desk-mode="recorded" aria-pressed="true"/);
+  assert.match(html, /Explore illustrative scenario/);
+  assert.match(html, /Saved cases could not be loaded/);
+  assert.match(html, /RECORDED CASES UNAVAILABLE/);
+  assert.match(html, /<dt>Open cases<\/dt><dd>—<\/dd>/);
+  assert.doesNotMatch(html, /10 illustrative cases/);
 });
 
 test("regional command does not infer an emirate from a UAE-wide case", () => {
@@ -390,4 +440,17 @@ test("case desk presents one persistent buyer station beside the case motion", (
   assert.match(html, /BUYER STATION/);
   assert.match(html, /Your next commercial move/);
   assert.equal((html.match(/BUYER STATION/g) || []).length, 1);
+});
+
+test("case records expose direct paths to ACC, activity, agents and permitted knowledge", () => {
+  const html = renderTab(caseRecord({
+    interventions: [{ response: "retrieve", reason: "Missing current terms", created_at: "2026-10-06T12:00:00Z" }],
+    reusable_knowledge: [{ supplier_name: "Northstar", claim_key: "lead_time", value: 9, observed_at: "2026-10-06T11:00:00Z", fresh: true }],
+  }), "desk", null, { workflowExpanded: false, motion: {}, person: "mira", health: {} });
+  assert.match(html, /data-action="open-workflow"/);
+  assert.match(html, /data-action="open-acc"/);
+  assert.match(html, /data-action="open-activity"/);
+  assert.match(html, /data-view="knowledge"/);
+  assert.match(html, /id="acc-interventions"/);
+  assert.match(html, /Missing current terms/);
 });

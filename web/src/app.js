@@ -11,6 +11,8 @@ import {
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261006-7";
 import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
+import { authorityPayload } from "./cases/authority.js";
+import { renderResearchEvidence, renderSettings, renderSystemRecord } from "./secondary-views.js";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
 const $ = (id) => document.getElementById(id);
@@ -21,7 +23,8 @@ const VISUAL_STYLES = new Set(["precision", "editorial", "command"]);
 const APPEARANCES = new Set(["light", "dark"]);
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
-  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "scenario", workflowExpanded: false, health: {},
+  systemCaseId: null,
+  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   person: localStorage.getItem("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
   reducedMotion: localStorage.getItem("saqr.reducedMotion") === "true",
   motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0,
@@ -39,7 +42,7 @@ function applyVisualProfile({ style, appearance } = {}) {
   root.dataset.appearance = nextAppearance;
   localStorage.setItem(VISUAL_PROFILE_KEY, JSON.stringify({ style: nextStyle, appearance: nextAppearance }));
   const capitalize = (value) => `${value[0].toUpperCase()}${value.slice(1)}`;
-  $("appearance-summary").textContent = `${capitalize(nextStyle)} · ${capitalize(nextAppearance)}`;
+  if ($("appearance-summary")) $("appearance-summary").textContent = `${capitalize(nextStyle)} · ${capitalize(nextAppearance)}`;
   document.querySelector('meta[name="theme-color"]').content = nextAppearance === "dark" ? "#07141b" : "#f4f1e9";
   document.querySelectorAll("button[data-visual-style]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.visualStyle === nextStyle)));
   document.querySelectorAll("button[data-appearance]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.appearance === nextAppearance)));
@@ -69,6 +72,9 @@ function applyMotionPreference() {
 function renderNavigation() {
   $("case-count").textContent = state.cases.length;
   $("sourcing-desk").setAttribute("aria-current", state.page === "desk" ? "page" : "false");
+  for (const [page, id] of [["system", "system-record-nav"], ["research", "research-evidence-nav"], ["settings", "settings-nav"]]) {
+    $(id).setAttribute("aria-current", state.page === page ? "page" : "false");
+  }
   $("new-request").hidden = state.page === "desk";
   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
   $("case-list").innerHTML = state.cases.map((item) => {
@@ -134,6 +140,7 @@ function showPage(page) {
   state.page = page;
   $("desk-workspace").hidden = page !== "desk";
   $("case-workspace").hidden = page !== "case";
+  $("secondary-workspace").hidden = !["system", "research", "settings"].includes(page);
   renderNavigation();
 }
 function updateUrl(mode = "replace") {
@@ -141,13 +148,37 @@ function updateUrl(mode = "replace") {
   if (state.page === "case" && state.current) {
     params.set("case", state.current.id); params.set("view", state.tab);
     if (state.tab === "suppliers" && state.supplier) params.set("supplier", state.supplier);
-  } else params.set("view", "desk");
+  } else {
+    params.set("view", state.page);
+    if (state.page === "system" && state.systemCaseId) params.set("case_id", state.systemCaseId);
+  }
   history[`${mode}State`]({}, "", `?${params}`);
 }
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   state.current = null; state.supplier = null; state.workflowExpanded = false;
   showPage("desk"); renderDesk(); updateUrl(navigate ? "push" : "replace");
+  window.scrollTo(0, 0);
+  $("workspace").focus({ preventScroll: true });
+}
+async function openSecondary(page, navigate = true, caseId = null) {
+  if (navigate && !canNavigate()) return;
+  const epoch = ++state.openEpoch;
+  state.current = null; state.supplier = null;
+  state.systemCaseId = page === "system" ? caseId : null;
+  showPage(page); updateUrl(navigate ? "push" : "replace");
+  $("secondary-workspace").innerHTML = '<div class="desk-loading" role="status">Loading saved evidence…</div>';
+  try {
+    let markup;
+    if (page === "system") markup = renderSystemRecord(await api.systemRecord(caseId), state.health);
+    else if (page === "research") markup = renderResearchEvidence(await api.researchEvidence(), state.cases);
+    else markup = renderSettings({ style: document.documentElement.dataset.visualStyle, appearance: document.documentElement.dataset.appearance, reducedMotion: state.reducedMotion, person: state.person, health: state.health });
+    if (epoch !== state.openEpoch || state.page !== page) return;
+    $("secondary-workspace").innerHTML = markup;
+  } catch (error) {
+    if (epoch !== state.openEpoch || state.page !== page) return;
+    $("secondary-workspace").innerHTML = `<div class="record-panel"><h1>Record unavailable</h1><p>${escape(error.message)}</p><button type="button" data-action="refresh-system">Retry →</button></div>`;
+  }
   window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
 }
@@ -165,8 +196,8 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
   window.scrollTo(0, 0);
   await refreshCases({ silent: true });
-  const target = { requirements: "requirements-editor", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
-  if (target && $(target)) { $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
+  const target = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
+  if (target && $(target)) { if ($(target).tagName === "DETAILS") $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
 }
 function captureView() {
   const active = document.activeElement;
@@ -271,6 +302,16 @@ async function contentClick(event) {
     const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded; renderCase(); window.scrollTo(0, y); return;
   }
   if (action === "replay-journey") { replayJourney(button); return; }
+  if (action === "open-workflow") {
+    if (!canNavigate()) return;
+    state.workflowExpanded = true;
+    renderCase();
+    $("case-workflow").scrollIntoView({ block: "start" });
+    return;
+  }
+  if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-authority") { $("case-authority").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-system-record") { await openSecondary("system", true, state.current.id); return; }
   if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
@@ -322,6 +363,8 @@ async function contentSubmit(event) {
       });
       if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
       await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
+    } else if (form.id === "authority-form") {
+      await api.reviseAuthority(id, authorityPayload(form, state.current));
     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
     else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
     else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
@@ -330,35 +373,60 @@ async function contentSubmit(event) {
       await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
-      if (data.get("include_quote")) payload.quotation = { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
+      if (data.get("include_quote")) payload.quotation = quotationTerms(data);
       const key = form.dataset.eventKey || `reply-${crypto.randomUUID()}`; form.dataset.eventKey = key;
       await api.recordReply(id, { event_id: key, event_type: "supplier_reply", payload });
     } else if (form.id === "message-form") {
       const supplier = state.current.suppliers.find((item) => item.id === form.dataset.supplier);
       const result = await api.sendMessage(id, { supplier_id: supplier.id, subject: data.get("subject"), body: data.get("body"), action_type: data.get("action_type"), context_fingerprint: supplier.context_fingerprint });
       if (result.delivery.status !== "sent") throw new Error(`Message ${result.delivery.status}: ${result.delivery.last_error || "Check case activity before retrying."}`);
+    } else if (form.classList.contains("message-review-form")) {
+      await api.reviewMessage(id, form.dataset.message, {
+        note: data.get("note").trim(),
+        quotation: data.get("include_quote")
+          ? { ...quotationTerms(data), supplier_id: form.dataset.supplier }
+          : null,
+      });
     }
     state.dirty = false; await refreshCurrent(); toast("Saved to the sourcing case. Versions and history are retained.");
   });
+}
+
+function quotationTerms(data) {
+  return { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
 }
 function bindEvents() {
   bindRequestForm({
     dialog: $("request-dialog"),
     form: $("request-form"),
     onInterpret: api.interpretIntake,
+    onAuthorityTemplate: api.authorityTemplate,
     onCreate: createCase,
   });
   $("sourcing-desk").addEventListener("click", () => openDesk());
+  $("system-record-nav").addEventListener("click", () => openSecondary("system"));
+  $("research-evidence-nav").addEventListener("click", () => openSecondary("research"));
+  $("settings-nav").addEventListener("click", () => openSecondary("settings"));
   $("back-to-desk").addEventListener("click", () => openDesk());
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
-  $("appearance-settings").addEventListener("click", (event) => {
+  $("secondary-workspace").addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
-    applyVisualProfile({
-      style: button.dataset.visualStyle || document.documentElement.dataset.visualStyle,
-      appearance: button.dataset.appearance || document.documentElement.dataset.appearance,
-    });
+    if (button.dataset.case) { openCase(button.dataset.case).catch(showError); return; }
+    if (button.dataset.systemCase) { openSecondary("system", true, button.dataset.systemCase); return; }
+    if (button.dataset.page) { openSecondary(button.dataset.page); return; }
+    if (button.dataset.action === "refresh-system") { openSecondary(state.page, false, state.systemCaseId); return; }
+    if (button.dataset.action === "load-demo") { loadDemo(button); return; }
+    if (button.dataset.visualStyle || button.dataset.appearance) {
+      applyVisualProfile({ style: button.dataset.visualStyle || document.documentElement.dataset.visualStyle, appearance: button.dataset.appearance || document.documentElement.dataset.appearance });
+    } else if (button.dataset.motionChoice) {
+      state.reducedMotion = button.dataset.motionChoice === "reduced";
+      localStorage.setItem("saqr.reducedMotion", String(state.reducedMotion)); applyMotionPreference();
+    } else if (button.dataset.person) {
+      state.person = button.dataset.person; localStorage.setItem("saqr.assistantAppearance", state.person);
+    } else return;
+    $("secondary-workspace").innerHTML = renderSettings({ style: document.documentElement.dataset.visualStyle, appearance: document.documentElement.dataset.appearance, reducedMotion: state.reducedMotion, person: state.person, health: state.health });
   });
   $("desk-workspace").addEventListener("click", (event) => {
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
@@ -401,6 +469,13 @@ function bindEvents() {
   $("tab-content").addEventListener("submit", (event) => contentSubmit(event).catch(showError));
   $("tab-content").addEventListener("input", (event) => { if (!event.target.readOnly) state.dirty = true; });
   $("tab-content").addEventListener("change", (event) => { if (event.target.name === "include_quote") event.target.closest("form").querySelector(".quote-inputs").hidden = !event.target.checked; });
+  $("tab-content").addEventListener("change", (event) => {
+    if (event.target.name !== "recipient_mode") return;
+    const textarea = event.target.closest("form").elements.allowed_recipients;
+    textarea.disabled = event.target.value !== "named";
+    if (textarea.disabled) textarea.value = "";
+    state.dirty = true;
+  });
   $("reduce-motion").addEventListener("click", () => { state.reducedMotion = !state.reducedMotion; localStorage.setItem("saqr.reducedMotion", String(state.reducedMotion)); applyMotionPreference(); });
   $("more-actions").addEventListener("click", () => { $("action-menu").hidden = !$("action-menu").hidden; $("more-actions").setAttribute("aria-expanded", String(!$("action-menu").hidden)); });
   $("stop-case").addEventListener("click", () => { $("action-menu").hidden = true; $("stop-dialog").showModal(); });
@@ -415,7 +490,9 @@ function bindEvents() {
   window.addEventListener("popstate", () => {
     if (!canNavigate()) { history.forward(); return; }
     const params = new URL(location.href).searchParams; const id = params.get("case");
-    if (id) openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError); else openDesk(false);
+    if (id) openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError);
+    else if (["system", "research", "settings"].includes(params.get("view"))) openSecondary(params.get("view"), false, params.get("case_id"));
+    else openDesk(false);
   });
   window.addEventListener("beforeunload", (event) => { if (state.dirty) { event.preventDefault(); event.returnValue = ""; } });
 }
@@ -461,7 +538,9 @@ async function boot() {
   $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
   await refreshCases();
   const params = new URL(location.href).searchParams; const id = params.get("case");
-  if (id && state.cases.some((item) => item.id === id)) await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier")); else openDesk(false);
+  if (id && state.cases.some((item) => item.id === id)) await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier"));
+  else if (["system", "research", "settings"].includes(params.get("view"))) await openSecondary(params.get("view"), false, params.get("case_id"));
+  else openDesk(false);
   state.hydrated = true; $("app").setAttribute("aria-busy", "false"); setInterval(poll, 3000);
 }
 boot().catch((error) => { showError(error); $("app").setAttribute("aria-busy", "false"); });

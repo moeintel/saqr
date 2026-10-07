@@ -1,14 +1,34 @@
 # Saqr implementation status
 
-Updated: 6 October 2026<br>
+Updated: 7 October 2026<br>
 Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
 Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`
 
 ## Three states that must remain separate
 
-1. **APPLICATION IMPLEMENTED:** complete for the approved local initial product, with controlled replay/search/mailbox and no external sends. Live providers and external deployment remain unverified.
+1. **LOCAL APPLICATION IMPLEMENTED:** the buyer-controlled workflow and replay/sandbox paths operate locally. The full first-implementation sourcing scope is incomplete without permitted live discovery, a controlled real mailbox and authentic cases. External deployment remains unverified.
 2. **EXPERIMENTS COMPLETED WITH CREDIBLE EVIDENCE:** not complete. Fixture experiments ran; authentic grouped data, independent labels, runtime model access and full controller trials are missing.
 3. **ASSESSMENT PACKAGE READY AGAINST AVAILABLE OFFICIAL REQUIREMENTS:** working drafts and reproducibility evidence are prepared. Final PDFs, collaborator/team facts, faculty reuse conditions, authentic results and later milestone instructions remain pending.
+
+## Local authority and evidence experience — 7 October 2026
+
+The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md` is implemented. Intake now has a separate **Set case authority** step. The browser submits the exact mandate and completion rule the buyer reviews, and the API rejects omitted authority, unknown actions and purchase authority. Case desk shows the saved rule and an amendment form; each amendment has a reason and immutable version history. A changed mandate or completion rule invalidates earlier comparisons and queued sandbox sends through the existing context check. The buyer still controls all awards and commitments.
+
+The pre-merge audit added the authority version to the context check after version 1: restoring earlier rule values cannot revive older work, including after restart. Its regression test failed before the fix and passed afterward. The final gates passed 52 backend tests and 21 web tests, plus syntax/build, the proposal lock and all 20 brand hashes.
+
+**System Record** is a read-only local operating trace of recorded runs, role actions, ACC interventions, outbox state, model calls and audit events. **Research Evidence** separates the two Fall assessments from the later individual capstone. It links allowlisted source artifacts and their hashes, including the negative NLP development result, the 25-case local Production replay with zero model calls, and the unrun ACC protocol. **Settings** holds existing browser-only appearance, motion and assistant preferences. Browser routes and Back work for the three destinations.
+
+This is a local single-user authority experience. The technical page is not a protected multi-user admin console, and the research page is not a professor-safe export of authentic cases. Live supplier contact, authenticated roles, data-owner permission controls, protected recovery, a final award record and capstone experiments remain separate work. The dated record is `docs/governance/implementation/SAQR_AUTHORITY_EVIDENCE_2026-10-07.json`.
+
+## Approved capability surfacing and review correction — 7 October 2026
+
+The saved-case view now opens first; the ten-case regional scenario remains explicitly illustrative. Case desk provides direct links and counts for recorded agent work, ACC interventions, activity/recovery and permitted reusable knowledge. The Evidence summary also links to permitted knowledge. Browser attachment controls advertise all six text-extractable formats supported by the parser: TXT, MD, JSON, CSV, PDF and DOCX.
+
+The direct quotation API now requires source evidence in the same case/supplier. Neither it nor a later supplier reply clears an earlier inbound message awaiting review. The buyer can review that exact message with a recorded note, optionally capturing its quotation terms as a new revision linked to the original passage in the same transaction; other replies stay pending. The existing reply-plus-quote form still links its captured quote to the original passage. An API quote without evidence now returns 422, so clients using that route must supply a source link.
+
+This is local workflow and discoverability work. Search is still disabled by default, mailbox delivery is still a local sandbox, and the labelled replay is still fixture data. No authentic supplier contact, live market result, independent reviewer judgment, chronological reuse result or completed ACC comparative study is claimed. Completing those approved recommendations depends on permitted real sources, an authorized mailbox and genuine cases; none were supplied for this pass. The locked proposal, brand, assessment packages and exports were not edited.
+
+The bounded approval, baseline and verification are recorded in `docs/governance/implementation/SAQR_CAPABILITY_SURFACING_2026-10-07.json`. A separate Version 12 brand motion commit (`33d627f`) landed in the shared branch during this pass and was not part of this capability change.
 
 ## Capability map
 
