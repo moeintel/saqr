@@ -13,7 +13,7 @@ import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
 import { renderResearchEvidence, renderSettings, renderSystemRecord } from "./secondary-views.js?v=20261007-2";
-import { renderPortfolioWorkspace } from "./portfolio.js?v=20261007-2";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261007-3";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
 const $ = (id) => document.getElementById(id);
@@ -141,18 +141,16 @@ function renderDesk() {
       .filter((item) => item.execution?.case_processing && item.execution.lease_until)
       .map((item) => new Date(item.execution.lease_until).getTime() - Date.now())
       .filter((delay) => delay > 0);
-    const snapshotDelay = state.portfolioSummary?.as_of
-      ? new Date(state.portfolioSummary.as_of).getTime() + 10_001 - Date.now()
-      : null;
-    if (snapshotDelay > 0) deadlines.push(snapshotDelay);
     if (deadlines.length) deskLeaseTimer = setTimeout(renderDesk, Math.min(...deadlines) + 20);
   }
 }
 async function refreshCases({ silent = false } = {}) {
+  const previousLoadError = state.loadError;
   try {
     const cases = await api.listCases();
     const changed = JSON.stringify(cases) !== JSON.stringify(state.cases);
-    const previousPortfolio = JSON.stringify([state.portfolioSummary, state.portfolioActivity]);
+    const previousPortfolio = portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const previousPortfolioError = state.portfolioError;
     state.cases = cases;
     const [summaryResult, activityResult] = await Promise.allSettled([
       api.portfolio({ data_class: "recorded", limit: 100 }),
@@ -167,14 +165,15 @@ async function refreshCases({ silent = false } = {}) {
     }
     if (activityResult.status === "fulfilled") state.portfolioActivity = activityResult.value;
     else if (!state.portfolioError) state.portfolioError = activityResult.reason.message;
-    const portfolioChanged = previousPortfolio !== JSON.stringify([state.portfolioSummary, state.portfolioActivity]);
+    const portfolioChanged = previousPortfolio !== portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const errorChanged = previousPortfolioError !== state.portfolioError || previousLoadError !== null;
     state.loadError = null;
-    renderNavigation();
-    if (state.page === "desk" && (changed || portfolioChanged || !state.hydrated)) renderDesk();
+    if (changed || !state.hydrated) renderNavigation();
+    if (state.page === "desk" && (changed || portfolioChanged || errorChanged || !state.hydrated)) renderDesk();
     return true;
   } catch (error) {
     state.loadError = error.message;
-    if (state.page === "desk") renderDesk();
+    if (state.page === "desk" && previousLoadError !== state.loadError) renderDesk();
     if (!silent) throw error;
     return false;
   }
@@ -287,6 +286,10 @@ async function refreshPortfolio({ query = state.portfolioQuery, preserve = true,
   if (append && !cursor) return;
   const epoch = state.openEpoch;
   const sequence = ++portfolioLoadSequence;
+  const previousContent = portfolioContentFingerprint([
+    state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+  ]);
+  const previousError = state.portfolioError;
   const params = {
     data_class: state.portfolioDataClass, region: state.portfolioRegion,
     stage: state.portfolioStage, state: state.portfolioState, limit: 50,
@@ -322,12 +325,15 @@ async function refreshPortfolio({ query = state.portfolioQuery, preserve = true,
     state.lastPortfolioSuccess = summary.as_of;
     state.pollFailures = 0;
     state.nextPollAt = 0;
-    renderPortfolioPage();
+    const contentChanged = previousContent !== portfolioContentFingerprint([
+      state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+    ]);
+    if (!preserve || contentChanged || previousError !== state.portfolioError) renderPortfolioPage();
   } catch (error) {
     if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence) return;
     state.portfolioError = error.message;
     if (!preserve || !state.portfolioData) state.portfolioData = null;
-    renderPortfolioPage();
+    if (!preserve || previousError !== state.portfolioError) renderPortfolioPage();
     throw error;
   } finally {
     portfolioRequests -= 1;

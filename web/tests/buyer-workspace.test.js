@@ -28,7 +28,7 @@ import {
 import { buildCasePayload } from "../src/requests/form.js";
 import { renderAuthority } from "../src/cases/authority.js";
 import { renderResearchEvidence, renderSettings, renderSystemRecord } from "../src/secondary-views.js";
-import { renderPortfolioWorkspace } from "../src/portfolio.js";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "../src/portfolio.js";
 
 function caseRecord(overrides = {}) {
   return {
@@ -279,6 +279,19 @@ test("portfolio workspaces preserve source context and controlled empty states",
   });
   assert.match(emptyHtml, /Missing data is not replaced with demo content/);
   assert.match(emptyHtml, /Searches saved records only/);
+});
+
+test("portfolio polling ignores timestamp-only snapshots and detects business changes", () => {
+  const first = {
+    as_of: "2026-10-07T10:00:00Z",
+    counts: { cases: 3, needs_buyer_cases: 1 },
+    items: [{ id: "case-1", title: "Event photography", updated_at: "2026-10-07T09:00:00Z" }],
+  };
+  const nextPoll = { ...first, as_of: "2026-10-07T10:00:03Z" };
+  assert.equal(portfolioContentFingerprint(first), portfolioContentFingerprint(nextPoll));
+
+  const changed = { ...nextPoll, counts: { ...nextPoll.counts, needs_buyer_cases: 2 } };
+  assert.notEqual(portfolioContentFingerprint(first), portfolioContentFingerprint(changed));
 });
 
 test("regional command scenario exposes ten labelled illustrative cases", () => {

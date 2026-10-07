@@ -7,6 +7,10 @@ const titles = {
   knowledge: ["EVIDENCE & KNOWLEDGE", "Permitted sourcing knowledge", "Reusable observations retain their source, scope, age and recheck requirement."],
 };
 
+export function portfolioContentFingerprint(value) {
+  return JSON.stringify(value, (key, item) => key === "as_of" ? undefined : item);
+}
+
 const dateTime = (value) => {
   if (!value) return "Not recorded";
   const parsed = new Date(value);

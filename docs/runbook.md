@@ -64,7 +64,7 @@ Settings provides three browser-local styles — **Precision**, **Editorial** an
 
 Use the source arrow beside a gate, quotation or evidence item to open the shared inspector. On a large screen it appears at the right; on a narrow screen it is a dialog. Closing it returns keyboard focus to the source control. An ineligible or stale offer must read **Not comparable** in the main amount cell; inspect any subordinate quoted amount only as historical or conditional context.
 
-Polling runs every three seconds. If a form contains unsaved edits, the page retains them and offers an explicit refresh. A failed case-list refresh keeps the last loaded cases and displays the error; it must not be interpreted as an empty queue.
+Polling checks for recorded changes every three seconds. A timestamp-only response does not rebuild the workspace; the visible page updates only when sourcing data or an error state changes. If a form contains unsaved edits, the page retains them and offers an explicit refresh. A failed case-list refresh keeps the last loaded cases and displays the error; it must not be interpreted as an empty queue.
 
 ## Optional model configuration
 
