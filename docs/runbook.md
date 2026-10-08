@@ -38,6 +38,14 @@ Forms open on demand. Escape or deliberate navigation with unsaved input offers 
 
 ## Academic registry operation
 
+### Complete AI project documents
+
+Open **AI project** directly below Settings Center in the sourcing navigation, or **AI project · All five tabs** inside Settings. The local workspace retains the original five document tabs, headers, Explore navigation, source links, illustrations and PDF/PowerPoint downloads. **← Saqr** returns to the originating destination, case or Settings page. Refresh and browser history retain the selected project tab.
+
+The workspace runs on the same Saqr server at `/src/ai-project/index.html`. No StudyBook server is required. This is a controlled snapshot; it does not synchronize later StudyBook changes automatically or introduce document editing. Source copies and their hashes are recorded in `docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json`. Existing research permissions and registry controls remain in Settings.
+
+### Registry controls
+
 1. **Register a snapshot:** Researcher selects an allowlisted local source and records its name, permission basis and intended use. Saqr stores the exact SHA-256; file presence alone grants no permission.
 2. **Decide permission:** Data Owner permits or restricts that declared use. A changed purpose requires a new recorded decision.
 3. **Assign review:** Researcher assigns an active principal who already holds the Reviewer role. Applied NLP cannot freeze without a permitted snapshot and a matching active reviewer assignment.

@@ -12,8 +12,9 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-settings-v2";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-project-copy";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
+import {projectEntryPath} from "./ai-project/navigation.js?v=20261008-project-copy";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
@@ -540,6 +541,7 @@ async function returnToSourcing() {
 }
 async function handleSettingsAction(control) {
   const action = control.dataset.settingsAction, id = control.dataset.id;
+  if(action==='project-documents') { openProjectDocuments(); return; }
   if(action==='back') { await returnToSourcing(); return; }
   if(action==='keep-editing') { $('settings-dialog').querySelector('[data-settings-discard]')?.remove();$('settings-dialog').querySelector('input,textarea,select')?.focus();return; }
   if(action==='discard') { state.settingsDirty=false;closeSettingsDialog();return; }
@@ -825,6 +827,9 @@ async function contentSubmit(event) {
 function quotationTerms(data) {
   return { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
 }
+function openProjectDocuments() {
+  if (canNavigate()) location.assign(projectEntryPath(location.pathname + location.search + location.hash));
+}
 function bindEvents() {
   bindRequestForm({
     dialog: $("request-dialog"),
@@ -838,6 +843,7 @@ function bindEvents() {
     $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
   }
   $("settings-nav").addEventListener("click", () => openSettings("personal"));
+  $("ai-project-nav").addEventListener("click", openProjectDocuments);
   $("back-to-desk").addEventListener("click", () => openDesk());
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));

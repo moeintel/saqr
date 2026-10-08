@@ -1,0 +1,1576 @@
+/* Same approved logical figure, scoped to the full-project draft. */
+.implementation-diagram { margin: 24px auto; max-width: 678px; }
+.implementation-diagram figcaption { display: grid; gap: 6px; margin-bottom: 20px; font: 14px/1.5 var(--sans); color: var(--sourcing-muted); }
+.implementation-diagram figcaption strong { color: var(--sourcing-heading); font-size: 18px; }
+.implementation-architecture-desktop { display: block; width: 100%; max-width: 678px; height: auto; margin-inline: auto; font: 400 18px var(--sans); }
+.implementation-architecture-boundary { fill: none; stroke: var(--sourcing-rule); stroke-width: 1; stroke-dasharray: 5 5; }
+.implementation-architecture-boundary-label { fill: var(--sourcing-muted); font-size: 16px; }
+.implementation-architecture-node rect { fill: var(--paper,#f5f2eb); stroke: var(--sourcing-rule); stroke-width: 1; }
+.implementation-architecture-node text { fill: var(--sourcing-body); }
+.implementation-architecture-node.contribution rect { stroke: var(--sourcing-accent); stroke-width: 1.5; }
+.implementation-architecture-node.contribution text { fill: var(--sourcing-accent); font-weight: 600; }
+.implementation-architecture-connection { stroke: var(--sourcing-muted); stroke-width: 1.5; fill: none; }
+.implementation-architecture-connection.contribution { stroke: var(--sourcing-accent); }
+.implementation-architecture-edge-label { fill: var(--sourcing-muted); }
+.implementation-architecture-mobile { display: none; }
+.implementation-architecture-notes { margin-top: 20px; }
+.implementation-architecture-notes p { font-size: 14px; line-height: 1.6; }
+
+/* Section 3: an editorial proof pathway, not a decorative card grid. */
+.implementation-objectives-frame { margin: 28px 0 40px; container-type: inline-size; }
+.implementation-objectives-key { display: grid; grid-template-columns: 58px minmax(180px,.82fr) minmax(0,1.35fr); gap: 20px; padding: 0 0 10px; border-bottom: 1px solid var(--sourcing-rule); color: var(--sourcing-muted); font: 600 var(--proposal-label-size,12.5px)/1.5 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.implementation-objectives { position: relative; list-style: none; padding: 0!important; margin: 0!important; }
+.implementation-objectives::before { content: ''; position: absolute; top: 30px; bottom: 30px; left: 24px; width: 1px; background: var(--sourcing-rule); }
+.sourcing-workspace .project-full-document .implementation-objectives li { position: relative; display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 20px; margin: 0; padding: 21px 0 22px; border-bottom: 1px solid var(--sourcing-rule); }
+.implementation-objective-number { position: relative; z-index: 1; align-self: start; width: 48px; background: var(--paper,#f5f2eb); color: var(--sourcing-accent); font: 600 15px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
+.sourcing-workspace .project-full-document .implementation-objectives p { display: grid; grid-template-columns: minmax(180px,.82fr) minmax(0,1.35fr); gap: 20px; margin: 0; }
+.sourcing-workspace .project-full-document .implementation-objectives strong { color: var(--sourcing-heading); font-weight: 600; line-height: 1.55; }
+.sourcing-workspace .project-full-document .implementation-objectives p>span { color: var(--sourcing-body); line-height: 1.7; }
+
+/* Section 3: three mechanisms, their overlap, and the operating result. */
+.implementation-roadmap { margin: 30px 0 42px; container-type: inline-size; }
+.implementation-roadmap figcaption,.implementation-technical-diagram figcaption { display: grid; gap: 5px; margin-bottom: 20px; }
+.implementation-roadmap figcaption strong,.implementation-technical-diagram figcaption strong { color: var(--sourcing-heading); font: 600 var(--proposal-sub-size,20px)/1.4 var(--sans); }
+.implementation-roadmap figcaption span,.implementation-technical-diagram figcaption span { color: var(--sourcing-muted); font: 400 var(--proposal-note-size,14px)/1.65 var(--sans); }
+.implementation-roadmap-source { position: absolute!important; width: 1px!important; height: 1px!important; margin: -1px!important; padding: 0!important; overflow: hidden!important; clip: rect(0 0 0 0)!important; clip-path: inset(50%)!important; white-space: nowrap!important; border: 0!important; }
+.sourcing-workspace .project-full-document .implementation-roadmap-phases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; margin: 0; }
+.implementation-roadmap-stage { position: relative; display: block; min-height: 340px; padding: 40px 22px 22px; border-top: 3px solid var(--sourcing-heading); border-bottom: 1px solid var(--sourcing-rule); background: linear-gradient(180deg,color-mix(in srgb,var(--sourcing-heading) 5%,transparent),transparent 72%); }
+.implementation-roadmap-stage+ .implementation-roadmap-stage:not(.is-evaluation) { border-left: 1px solid var(--sourcing-rule); }
+.implementation-roadmap-stage::before { content: attr(data-stage-label); position: absolute; top: 13px; left: 22px; color: var(--sourcing-heading); font: 600 var(--proposal-label-size,12.5px)/1.4 var(--sans); letter-spacing: .035em; text-transform: uppercase; }
+.implementation-roadmap-stage:nth-child(2) { margin-top: 13px; }
+.implementation-roadmap-stage:nth-child(3) { margin-top: 26px; border-top-color: var(--sourcing-accent); }
+.implementation-roadmap-stage:nth-child(3)::before { color: var(--sourcing-accent); }
+.implementation-roadmap-concepts { display: grid; gap: 8px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--sourcing-rule); color: var(--sourcing-body); font: 400 12.5px/1.48 var(--sans); }
+.implementation-roadmap-concepts::before { content: 'Core AI / IT concepts'; display: block; margin-bottom: 1px; color: var(--sourcing-muted); font: 600 10.5px/1.4 var(--sans); letter-spacing: .055em; text-transform: uppercase; }
+.implementation-roadmap-concept { position: relative; display: block; padding-left: 13px; }
+.implementation-roadmap-concept::before { content: '•'; position: absolute; left: 0; color: var(--sourcing-accent); font-weight: 700; }
+.implementation-roadmap-concept strong { color: var(--sourcing-heading); font-weight: 600; }
+.implementation-roadmap-concept>span { color: var(--sourcing-muted); }
+.implementation-roadmap-stage.is-evaluation { grid-column: 1/-1; min-height: auto; padding: 16px 22px 17px; border-top: 0; border-bottom: 1px solid var(--sourcing-rule); background: transparent; color: var(--sourcing-muted); font-size: var(--proposal-note-size,14px); }
+.implementation-roadmap-stage.is-evaluation::before { position: static; display: inline; margin-right: 7px; color: var(--sourcing-heading); }
+.sourcing-workspace .project-full-document .implementation-roadmap-output { position: relative; margin: 28px 0 0; padding: 24px 26px 24px 30px; border-left: 3px solid var(--sourcing-accent); background: color-mix(in srgb,var(--sourcing-accent) 5%,transparent); }
+.implementation-roadmap-output::before { content: 'Final product'; display: block; margin-bottom: 8px; color: var(--sourcing-accent); font: 600 var(--proposal-label-size,12.5px)/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+.sourcing-workspace .project-full-document .implementation-roadmap-deliverables { margin: 0; padding: 22px 0 0; border-top: 1px solid var(--sourcing-rule); color: var(--sourcing-muted); }
+.implementation-roadmap-deliverables::before { content: 'Delivery package'; display: block; margin-bottom: 8px; color: var(--sourcing-heading); font: 600 var(--proposal-label-size,12.5px)/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
+
+/* Section 7: a second view that exposes where the AI sits inside the production system. */
+.implementation-technical-diagram { margin: 42px 0 44px; container-type: inline-size; }
+.implementation-technical-stack { border-block: 1px solid var(--sourcing-rule); }
+.implementation-technical-layer { position: relative; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 24px; padding: 18px 0; }
+.implementation-technical-layer+.implementation-technical-layer { border-top: 1px solid var(--sourcing-rule); }
+.implementation-technical-layer+.implementation-technical-layer::before { content: '↓'; position: absolute; top: -12px; left: 19px; padding: 0 6px; background: var(--paper,#f5f2eb); color: var(--sourcing-accent); font: 600 15px/1 var(--sans); }
+.implementation-technical-layer.is-ai-layer { margin-inline: -14px; padding-inline: 14px; background: linear-gradient(90deg,color-mix(in srgb,var(--sourcing-heading) 7%,transparent),transparent 86%); }
+.implementation-technical-layer-heading { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: start; }
+.implementation-technical-layer-heading>span { color: var(--sourcing-accent); font: 600 var(--proposal-label-size,12.5px)/1.6 var(--sans); font-variant-numeric: tabular-nums; }
+.sourcing-workspace .project-full-document .implementation-technical-layer h4 { margin: 0; color: var(--sourcing-heading); font: 600 16px/1.45 var(--sans); }
+.sourcing-workspace .project-full-document .implementation-technical-layer-heading p { margin: 4px 0 0; color: var(--sourcing-muted); font-size: 12.5px; line-height: 1.55; }
+.sourcing-workspace .project-full-document .implementation-technical-layer ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.sourcing-workspace .project-full-document .implementation-technical-layer li { display: flex; align-items: center; min-height: 58px; margin: 0; padding: 10px 12px; border: 1px solid var(--sourcing-rule); background: color-mix(in srgb,var(--paper,#f5f2eb) 88%,white); color: var(--sourcing-body); font-size: 13.5px; line-height: 1.45; }
+.sourcing-workspace .project-full-document .implementation-technical-layer li.is-contribution { border-color: var(--sourcing-accent); color: var(--sourcing-accent); font-weight: 600; }
+.sourcing-workspace .project-full-document .implementation-technical-layer li.is-conditional { border-style: dashed; }
+.implementation-technical-crosscut { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 24px; margin-top: 13px; padding: 13px 0; border-bottom: 1px solid var(--sourcing-rule); color: var(--sourcing-muted); font: 400 13px/1.6 var(--sans); }
+.implementation-technical-crosscut strong { color: var(--sourcing-heading)!important; font-size: 13px; }
+.implementation-technical-legend { display: grid; gap: 7px; margin-top: 16px; color: var(--sourcing-muted); font: 400 13px/1.6 var(--sans); }
+.implementation-technical-legend span { display: flex; align-items: center; gap: 9px; }
+.implementation-technical-legend i { width: 24px; height: 11px; border: 1px solid var(--sourcing-rule); }
+.implementation-technical-legend i.is-contribution { border-color: var(--sourcing-accent); }
+.implementation-technical-legend i.is-conditional { border-style: dashed; }
+
+@container (max-width: 600px) {
+  .implementation-objectives-key { display: none; }
+  .implementation-objectives::before { left: 18px; }
+  .sourcing-workspace .project-full-document .implementation-objectives li { grid-template-columns: 44px minmax(0,1fr); gap: 12px; }
+  .implementation-objective-number { width: 36px; }
+  .sourcing-workspace .project-full-document .implementation-objectives p { display: block; }
+  .sourcing-workspace .project-full-document .implementation-objectives p>span { display: block; margin-top: 7px; }
+  .sourcing-workspace .project-full-document .implementation-roadmap-phases { grid-template-columns: 1fr; }
+  .implementation-roadmap-stage { min-height: auto; }
+  .implementation-roadmap-stage+ .implementation-roadmap-stage:not(.is-evaluation) { border-left: 0; }
+  .implementation-roadmap-stage:nth-child(2),.implementation-roadmap-stage:nth-child(3) { margin-top: 0; }
+  .implementation-technical-layer { grid-template-columns: 1fr; gap: 13px; }
+  .sourcing-workspace .project-full-document .implementation-technical-layer ul { grid-template-columns: 1fr; }
+  .implementation-technical-layer+.implementation-technical-layer::before { left: 13px; }
+  .implementation-technical-crosscut { grid-template-columns: 1fr; gap: 5px; }
+}
+
+/* Five-sheet AI/IT blueprint: a separate implementation reference, not a rewrite of the approved documents. */
+.blueprint-document { display: grid; gap: 28px; }
+.blueprint-sheet {
+  position: relative;
+  min-height: 1038px;
+  padding: 54px 62px 74px;
+  border: 1px solid color-mix(in srgb,var(--sourcing-rule) 86%,var(--sourcing-accent) 14%);
+  background:
+    linear-gradient(145deg,color-mix(in srgb,var(--paper,#f5f2eb) 94%,white 6%) 0 74%,color-mix(in srgb,var(--paper,#f5f2eb) 92%,var(--sourcing-heading) 8%) 100%);
+  box-shadow: 0 16px 34px rgb(42 37 31 / 7%);
+}
+.blueprint-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 1px;
+  background: color-mix(in srgb,var(--sourcing-rule) 70%,var(--sourcing-accent) 30%);
+}
+.blueprint-sheet-header,
+.blueprint-sheet-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--sourcing-muted);
+  font: 600 10px/1.45 var(--sans);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.blueprint-sheet-header { padding-bottom: 11px; border-bottom: 1px solid var(--sourcing-rule); }
+.blueprint-sheet-header span:last-child { color: var(--sourcing-accent); }
+.blueprint-sheet > h2 {
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr);
+  gap: 16px;
+  align-items: start;
+  margin: 30px 0 26px;
+  color: var(--sourcing-ink);
+  font: 600 30px/1.08 var(--serif);
+  letter-spacing: -.025em;
+}
+.blueprint-sheet > h2 > span:first-child {
+  padding-top: 5px;
+  color: var(--sourcing-blue,#476b91);
+  font: 600 12px/1.35 var(--sans);
+}
+.blueprint-sheet-body { color: var(--sourcing-body); font: 400 13.2px/1.55 var(--sans); }
+.blueprint-sheet-body h3 {
+  margin: 24px 0 9px;
+  color: var(--sourcing-heading);
+  font: 600 16px/1.35 var(--sans);
+  letter-spacing: -.01em;
+}
+.blueprint-sheet-body h3:first-child { margin-top: 0; }
+.blueprint-sheet-body p { margin: 0 0 13px; }
+.blueprint-sheet-body strong { color: var(--sourcing-ink); font-weight: 600; }
+.blueprint-sheet-body ul,
+.blueprint-sheet-body ol { margin: 9px 0 17px; padding-left: 21px; }
+.blueprint-sheet-body li { margin: 0 0 7px; padding-left: 3px; }
+.blueprint-sheet-body li::marker { color: var(--sourcing-accent); font-weight: 600; }
+.blueprint-table-wrap { margin: 13px 0 20px; overflow: visible; }
+.blueprint-sheet-body table { width: 100%; table-layout: fixed; border-collapse: collapse; font: 400 11.6px/1.42 var(--sans); }
+.blueprint-sheet-body th,
+.blueprint-sheet-body td { padding: 9px 10px; border-bottom: 1px solid var(--sourcing-rule); vertical-align: top; text-align: left; }
+.blueprint-sheet-body th { background: color-mix(in srgb,var(--sourcing-heading) 7%,transparent); color: var(--sourcing-ink); font-weight: 600; }
+.blueprint-sheet-body td:first-child { color: var(--sourcing-heading); font-weight: 600; }
+.blueprint-sheet[data-blueprint-sheet="02"] ol {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 24px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: blueprint-step;
+}
+.blueprint-sheet[data-blueprint-sheet="02"] ol li {
+  position: relative;
+  min-height: 56px;
+  margin: 0;
+  padding: 9px 0 9px 30px;
+  border-top: 1px solid var(--sourcing-rule);
+  counter-increment: blueprint-step;
+}
+.blueprint-sheet[data-blueprint-sheet="02"] ol li::before {
+  content: counter(blueprint-step,decimal-leading-zero);
+  position: absolute;
+  top: 10px;
+  left: 0;
+  color: var(--sourcing-accent);
+  font: 600 10px/1.4 var(--sans);
+}
+.blueprint-sheet-folio {
+  position: absolute;
+  right: 62px;
+  bottom: 24px;
+  left: 62px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sourcing-rule);
+}
+.blueprint-sheet-folio span:last-child { color: var(--sourcing-accent); }
+.blueprint-contents a { white-space: normal!important; }
+
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-active-panel="blueprint"] > .sourcing-navigation { padding-top: 22px!important; }
+}
+
+@media screen and (max-width:960px) {
+  .blueprint-document { gap: 18px; }
+  .blueprint-sheet { min-height: 0; padding: 34px 24px 64px 36px; }
+  .blueprint-sheet::before { left: 15px; }
+  .blueprint-sheet > h2 { grid-template-columns: 32px minmax(0,1fr); font-size: 25px; }
+  .blueprint-sheet-body table { min-width: 640px; }
+  .blueprint-table-wrap { overflow-x: auto; }
+  .blueprint-sheet[data-blueprint-sheet="02"] ol { grid-template-columns: 1fr; }
+  .blueprint-sheet-folio { right: 24px; left: 36px; }
+}
+
+/* 04 PROPOSAL: screen reading sheets echo A4 without pretending to repaginate
+   long tables or diagrams. Each maintained section is one numbered UI folio. */
+.sourcing-header-abstract {
+  display: none;
+}
+.sourcing-workspace[data-document-context="implementation"] {
+  --implementation-header-canvas: #eee9de;
+  --implementation-header-rail: #cfc3b3;
+  --implementation-body-canvas: color-mix(in srgb,var(--implementation-header-canvas) 38%,var(--paper,#f5f2eb) 62%);
+}
+#main-content:has(.sourcing-workspace[data-document-context="implementation"]) {
+  overflow-x: clip;
+}
+.sourcing-workspace[data-document-context="implementation"] .sourcing-header {
+  --implementation-frame-rule: color-mix(in srgb,var(--sourcing-rule) 84%,var(--sourcing-ink) 16%);
+  box-sizing: border-box;
+  grid-template-columns: minmax(0,1fr);
+}
+.sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-hero {
+  grid-column: 1;
+}
+.sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-navigation {
+  display: none;
+}
+.sourcing-workspace[data-document-context="implementation"]:not(.is-reading) .sourcing-header {
+  padding-top: 28px;
+  padding-bottom: 0;
+}
+.sourcing-workspace[data-document-context="implementation"] .sourcing-header::after {
+  content: '';
+  position: absolute;
+  inset: 0 -16px;
+  pointer-events: none;
+  border: 1px solid var(--implementation-frame-rule);
+  border-radius: 3px 3px 0 0;
+  background-image: linear-gradient(to bottom,transparent 0 calc(100% - 2px),color-mix(in srgb,var(--sourcing-accent) 72%,var(--sourcing-rule)) calc(100% - 2px) 100%);
+  box-shadow: inset 0 -1px 0 var(--implementation-frame-rule);
+  z-index: 3;
+}
+.sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .sourcing-panels {
+  --implementation-frame-rule: color-mix(in srgb,var(--sourcing-rule) 84%,var(--sourcing-ink) 16%);
+  box-sizing: border-box;
+  margin: 6px -16px 0!important;
+  display: grid;
+  grid-template-columns: minmax(0,210mm) 268px;
+  column-gap: 24px;
+  align-items: start;
+  padding: 0 16px 72px!important;
+  border-bottom: 1px solid var(--implementation-frame-rule);
+  border-radius: 0 0 3px 3px;
+  background: inherit;
+  box-shadow: inset 1px 0 0 var(--implementation-frame-rule),inset -1px 0 0 var(--implementation-frame-rule);
+}
+.sourcing-workspace[data-document-context="implementation"] [data-sourcing-panel="implementation"] {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px));
+  max-height: calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sourcing-rule) transparent;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-body-index {
+  margin: 0;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-body-index>summary {
+  display: none;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents {
+  position: static;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--sourcing-rule);
+  background: transparent;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-index-heading {
+  margin: 0;
+  padding: 0 10px 8px 12px;
+  color: var(--sourcing-heading);
+  font: 700 10px/1.35 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 0;
+  padding: 0 8px 2px 0;
+  border: 0;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a {
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr);
+  gap: 7px;
+  min-height: 28px;
+  padding: 4px 7px 4px 9px;
+  border-left: 2px solid transparent;
+  color: var(--sourcing-body);
+  font: 400 11.5px/1.3 var(--sans);
+  text-decoration: none;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a>span:first-child {
+  color: var(--sourcing-accent);
+  font-size: 10.5px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a:hover,
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a[aria-current] {
+  border-left-color: var(--sourcing-accent);
+  color: var(--sourcing-accent);
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a[aria-current],
+.sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a[aria-current]>span:first-child {
+  font-weight: 700;
+}
+.sourcing-workspace[data-document-context="implementation"] .proposal-reading-layout {
+  display: block;
+}
+.sourcing-workspace[data-document-context="implementation"] [data-implementation-document].proposal-content-flow {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0!important;
+  background: transparent;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-sheet {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(100%,210mm);
+  min-height: 297mm;
+  margin: 0 auto 32px;
+  padding: 15mm 18mm 17mm;
+  border: 1px solid color-mix(in srgb,var(--sourcing-rule) 82%,var(--sourcing-ink) 18%);
+  background: color-mix(in srgb,var(--paper-strong,#fffdf8) 28%,transparent);
+  box-shadow: 0 20px 48px color-mix(in srgb,var(--sourcing-ink) 13%,transparent);
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-sheet:last-of-type {
+  margin-bottom: 0;
+}
+.sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr);
+  column-gap: 12px;
+  align-items: start;
+  margin: 0 0 9mm;
+  padding: 0 0 7mm;
+  border-top: 0;
+  border-bottom: 1px solid var(--sourcing-rule);
+}
+.sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] .proposal-section-number {
+  position: static;
+  width: 48px;
+  margin: 0;
+  padding: 1px 0 0;
+  color: var(--sourcing-accent);
+  font: 600 30px/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] .proposal-section-number::before {
+  content: none;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-sheet-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 11mm;
+  border-top: 1px solid var(--sourcing-rule);
+  color: var(--sourcing-muted);
+  font: 600 10.5px/1.4 var(--sans);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.sourcing-workspace[data-document-context="implementation"] .implementation-sheet-folio strong {
+  color: var(--sourcing-accent);
+  font-weight: 600;
+}
+.sourcing-workspace[data-document-context="implementation"] [data-implementation-document] > .proposal-back-top {
+  display: block;
+  width: min(100%,210mm);
+  margin: 0 auto;
+  padding: 8px 0 0;
+}
+
+/* Desktop Proposal reuses the 01 The project master frame. Its title, compact
+   page selector and A4/index internals remain Proposal-specific. */
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header,
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .sourcing-panels {
+    --implementation-frame-rule: var(--sourcing-rule);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header {
+    width: 100%;
+    margin-inline: 0;
+    z-index: 101;
+    border: 0;
+    border-block: 1px solid var(--implementation-header-rail);
+    border-radius: 0;
+    background: var(--implementation-header-canvas);
+    box-shadow: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header::before,
+  .sourcing-workspace[data-freeze-header="true"][data-document-context="implementation"] .sourcing-header::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    right: auto;
+    width: 100%;
+    transform: none;
+    background: var(--implementation-header-canvas);
+    box-shadow: 0 0 0 100vmax var(--implementation-header-canvas);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header::after {
+    content: '';
+    inset: auto calc(50% - 50vw) -10px;
+    height: 10px;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--implementation-header-rail),var(--implementation-header-rail)) top/100% 1px no-repeat,
+      radial-gradient(circle,color-mix(in srgb,var(--sourcing-accent) 52%,transparent) 0 1px,transparent 1.5px) center/28px 4px repeat-x,
+      linear-gradient(var(--implementation-header-rail),var(--implementation-header-rail)) bottom/100% 1px no-repeat;
+    box-shadow: none;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .sourcing-panels {
+    margin: 10px 15px 0 24px!important;
+    grid-template-columns: minmax(0,210mm) 264px;
+    column-gap: 4px;
+    padding-left: 8px!important;
+    padding-right: 8px!important;
+    background: var(--implementation-body-canvas);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a {
+    grid-template-columns: 20px minmax(0,1fr);
+    gap: 6px;
+    min-height: 19px;
+    padding: 2px 2px 2px 6px;
+    font: 400 10px/1.4 var(--sans);
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents {
+    padding: 14px 0 0 20px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-index-heading {
+    padding: 0 0 5px 8px;
+    font: 700 11px/1.5 var(--sans);
+    letter-spacing: .09em;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents nav {
+    gap: 0;
+    padding: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a>span:first-child {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a[aria-current],
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a[aria-current]>span:first-child {
+    font-weight: 600;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] {
+    margin-bottom: 18px;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] + .proposal-flow-section[data-reading-role] {
+    margin-top: 0;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet .proposal-flow-section[data-reading-role] > h3[data-proposal-level="3"] {
+    margin-bottom: 10px;
+    color: var(--sourcing-heading);
+    font: 600 16px/1.45 var(--sans);
+    letter-spacing: -.01em;
+  }
+  .implementation-diagram figcaption,
+  .implementation-roadmap figcaption span,
+  .implementation-technical-diagram figcaption span {
+    font: 400 11.5px/1.6 var(--sans);
+  }
+  .implementation-diagram figcaption strong,
+  .implementation-roadmap figcaption strong,
+  .implementation-technical-diagram figcaption strong {
+    color: var(--sourcing-heading);
+    font: 600 16px/1.4 var(--sans);
+  }
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document].project-full-document.proposal-content-flow table :is(th,td),
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document].project-full-document.proposal-content-flow table th,
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document] .implementation-roadmap-stage.is-evaluation,
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document].project-full-document .implementation-technical-layer-heading p,
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document].project-full-document .implementation-technical-layer li,
+  .implementation-technical-crosscut,
+  .implementation-technical-crosscut strong,
+  .implementation-technical-legend {
+    font-size: 12.5px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document] .implementation-architecture-desktop,
+  .sourcing-workspace[data-document-context="implementation"] [data-implementation-document] .implementation-architecture-boundary-label {
+    font-size: 13.5px;
+  }
+  .sourcing-workspace[data-document-context="implementation"]:not(.is-reading) .sourcing-header {
+    padding-top: 28px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-hero {
+    padding-bottom: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block {
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    min-height: 242px;
+    padding: 0 166px 0 28px;
+    width: 100%;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block::after {
+    content: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block > h1 {
+    position: relative;
+    max-width: min(780px,calc(100% - 60px));
+    margin: 0;
+    padding: 0;
+    color: var(--sourcing-ink);
+    font: 600 clamp(30px,2.55vw,34px)/1.07 var(--serif);
+    letter-spacing: -.035em;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block > h1 .sourcing-title-line {
+    display: block;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block > h1::before {
+    content: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block > h1::after {
+    content: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-title-block > .sourcing-header-details {
+    display: contents;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-subtitle {
+    box-sizing: border-box;
+    max-width: 760px;
+    width: auto;
+    margin: 18px 0 0!important;
+    padding: 0;
+    font: 400 17px/1.5 var(--serif);
+    text-align: left;
+    text-align-last: auto;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-abstract {
+    display: block;
+    position: relative;
+    z-index: 2;
+    float: right;
+    width: 260px;
+    height: 100px;
+    margin: -20px 20px 0 24px;
+    opacity: .9;
+    pointer-events: none;
+    transform: translate(90px,-9px) scale(1.275);
+    transform-origin: center;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-abstract img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(90deg);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-details > .sourcing-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2,72px);
+    grid-template-rows: repeat(2,72px);
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    right: 30px;
+    bottom: auto;
+    align-content: start;
+    width: 154px;
+    height: 154px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(90deg,color-mix(in srgb,var(--implementation-header-canvas) 72%,transparent),color-mix(in srgb,var(--implementation-header-canvas) 42%,transparent) 30%,transparent 58%);
+    pointer-events: auto;
+    z-index: auto;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-details > .sourcing-header-actions::before,
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-details > .sourcing-header-actions::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 154px;
+    background: color-mix(in srgb,var(--sourcing-rule) 72%,var(--sourcing-accent) 28%);
+    pointer-events: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-details > .sourcing-header-actions::before {
+    left: -12px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-details > .sourcing-header-actions::after {
+    right: auto;
+    left: 169px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs {
+    display: contents;
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button {
+    position: relative;
+    z-index: 3;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(3) {
+    z-index: 1;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button,
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(n) {
+    position: relative;
+    flex-direction: column;
+    gap: 2px;
+    width: 72px;
+    height: 72px;
+    min-height: 72px;
+    margin: 0;
+    padding: 5px 4px;
+    border: 1px solid color-mix(in srgb,var(--sourcing-rule) 76%,var(--sourcing-accent) 24%);
+    border-radius: 3px;
+    background: color-mix(in srgb,var(--paper-strong,#fffdf8) 28%,transparent);
+    color: var(--sourcing-body);
+    font: 600 8px/1.16 var(--sans);
+    justify-content: center;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: normal;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--paper-strong,#fffdf8) 72%,transparent);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:hover {
+    border-color: color-mix(in srgb,var(--sourcing-accent) 66%,var(--sourcing-rule));
+    background: color-mix(in srgb,var(--paper-strong,#fffdf8) 82%,var(--sourcing-accent) 18%);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button span {
+    color: var(--sourcing-accent);
+    font-size: 10px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button strong {
+    font-weight: 600;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button[aria-selected="true"] {
+    border: 2px solid var(--sourcing-accent);
+    background: color-mix(in srgb,var(--sourcing-ink) 88%,var(--sourcing-accent) 12%);
+    color: var(--paper-strong,#fffdf8);
+    font-weight: 700;
+    box-shadow:
+      inset 0 -4px 0 color-mix(in srgb,var(--sourcing-accent) 88%,white 12%),
+      0 6px 14px color-mix(in srgb,var(--sourcing-ink) 13%,transparent);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button[aria-selected="true"] span {
+    color: color-mix(in srgb,var(--paper-strong,#fffdf8) 62%,var(--sourcing-accent) 38%);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-byline > .sourcing-download {
+    display: flex;
+    position: relative;
+    grid-column: 6;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 52px;
+    margin: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-byline > .sourcing-download .sourcing-button {
+    flex-direction: row;
+    justify-content: center;
+    width: 118px;
+    height: 52px;
+    min-height: 52px;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sourcing-accent);
+    box-shadow: none;
+    font-size: 9.5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header .sourcing-header-byline > .sourcing-download .sourcing-button:hover {
+    background: transparent;
+    color: var(--sourcing-heading);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-byline > .sourcing-download [data-pdf-icon] {
+    display: grid;
+    place-items: center;
+    order: -1;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-byline > .sourcing-download [data-pdf-label] {
+    display: block;
+    text-transform: uppercase;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-byline > .sourcing-download .sourcing-download-status:not(:empty) {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 4;
+    width: 250px;
+    margin: 0!important;
+    padding: 6px 8px;
+    border: 1px solid var(--sourcing-rule);
+    background: var(--paper,#f5f2eb);
+    box-shadow: 0 8px 20px rgb(43 37 31 / 10%);
+    text-align: left;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-details > .sourcing-header-meta {
+    clear: both;
+    position: static;
+    width: auto;
+    margin: 14px -142px 12px 0;
+    padding: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-byline {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,215px)) minmax(0,1fr) 118px;
+    gap: 0;
+    border-block: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-author {
+    display: contents;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-author :is([data-proposal-author],[data-proposal-semester]),
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course,
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course[data-header-course] {
+    position: relative;
+    display: block;
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
+    min-height: 50px;
+    margin: 0;
+    padding: 9px 14px;
+    border: 0;
+    border-block: 1px solid var(--sourcing-rule);
+    border-left: 1px solid var(--sourcing-rule);
+    color: var(--sourcing-body);
+    font: 400 11px/1.4 var(--sans);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-author [data-proposal-author] {
+    padding-left: 14px;
+    border-left: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-author :is([data-proposal-author],[data-proposal-semester])::before,
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course::before {
+    content: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-author :is([data-proposal-author],[data-proposal-semester]) strong,
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course [data-header-course-code] {
+    display: block;
+    justify-content: normal;
+    margin: 0 0 4px;
+    color: var(--sourcing-muted);
+    font: 700 9px/1.35 var(--sans);
+    letter-spacing: .07em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-meta-colon {
+    display: inline;
+    margin-left: 0;
+    text-align: inherit;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course [data-header-course-code] {
+    font-size: 9px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course [data-header-course-code]::after {
+    content: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course .sourcing-header-instructor {
+    display: block;
+    margin: 0!important;
+    color: var(--sourcing-body);
+    font: 400 11px/1.4 var(--sans);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .sourcing-header-course[data-header-course="production"] {
+    padding: 9px 14px;
+  }
+}
+
+@media screen and (max-width:960px) {
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .sourcing-panels {
+    display: block;
+    padding: 0 clamp(12px,2vw,20px) 72px!important;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation {
+    position: static;
+    width: min(100%,210mm);
+    max-height: none;
+    margin: 0 auto 18px;
+    overflow: visible;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-body-index {
+    border-block: 1px solid var(--sourcing-rule);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-body-index>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    color: var(--sourcing-heading);
+    font: 700 13px/1.5 var(--sans);
+    letter-spacing: .06em;
+    list-style: none;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-body-index>summary::-webkit-details-marker {
+    display: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-body-index>summary>span {
+    color: var(--sourcing-accent);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-body-index[open]>summary>span {
+    transform: rotate(45deg);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents {
+    padding: 0;
+    border-left: 0;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-index-heading {
+    display: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--sourcing-rule);
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents a {
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width:680px) {
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .sourcing-panels {
+    margin-inline: 0!important;
+    padding: 0 0 54px!important;
+    border-bottom: 0;
+    border-radius: 0;
+    background: inherit;
+    box-shadow: none;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation {
+    margin-bottom: 20px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation .proposal-contents nav {
+    grid-template-columns: 1fr;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-sheet {
+    width: 100%;
+    min-height: 0;
+    margin: 0 0 42px;
+    padding: 0 0 24px;
+    border: 0;
+    border-bottom: 1px solid var(--sourcing-rule);
+    background: transparent;
+    box-shadow: none;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] {
+    grid-template-columns: 42px minmax(0,1fr);
+    column-gap: 8px;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+  }
+  .sourcing-workspace[data-reading-layout="single-column"][data-document-context="implementation"] .implementation-sheet > h2[data-proposal-level="2"] .proposal-section-number {
+    width: 42px;
+    font-size: 28px;
+  }
+  .sourcing-workspace[data-document-context="implementation"] .implementation-sheet-folio {
+    margin-top: 26px;
+    padding-top: 14px;
+    font-size: 9.5px;
+  }
+}
+
+/* Locked shared desktop header — 29 September 2026.
+   04 Proposal remains the visual source of truth. The three sibling views
+   reuse this header composition without inheriting Proposal's A4 body rules. */
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-header-design="proposal-locked"] {
+    --implementation-header-canvas: #eee9de;
+    --implementation-header-rail: #cfc3b3;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 264px;
+    column-gap: 4px;
+    align-items: start;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header {
+    grid-column: 1/-1;
+    grid-row: 1;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 28px 0 0;
+    z-index: 101;
+    border: 0;
+    border-block: 1px solid var(--implementation-header-rail);
+    border-radius: 0;
+    background: var(--implementation-header-canvas);
+    box-shadow: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 100%;
+    background: var(--implementation-header-canvas);
+    box-shadow: 0 0 0 100vmax var(--implementation-header-canvas);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header::after {
+    content: '';
+    position: absolute;
+    inset: auto calc(50% - 50vw) -10px;
+    height: 10px;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--implementation-header-rail),var(--implementation-header-rail)) top/100% 1px no-repeat,
+      radial-gradient(circle,color-mix(in srgb,var(--sourcing-accent) 52%,transparent) 0 1px,transparent 1.5px) center/28px 4px repeat-x,
+      linear-gradient(var(--implementation-header-rail),var(--implementation-header-rail)) bottom/100% 1px no-repeat;
+    box-shadow: none;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header .sourcing-hero {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block {
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    min-height: 242px;
+    width: 100%;
+    padding: 0 166px 0 28px;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block::after,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block>h1::before,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block>h1::after {
+    content: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block>h1 {
+    position: relative;
+    max-width: min(780px,calc(100% - 60px));
+    margin: 0;
+    padding: 0;
+    color: var(--sourcing-ink);
+    font: 600 clamp(30px,2.55vw,34px)/1.07 var(--serif);
+    letter-spacing: -.035em;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block>h1 .sourcing-title-line {
+    display: block;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-title-block>.sourcing-header-details {
+    display: contents;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-details>.sourcing-subtitle {
+    box-sizing: border-box;
+    width: auto;
+    max-width: 760px;
+    margin: 18px 0 0!important;
+    padding: 0;
+    font: 400 17px/1.5 var(--serif);
+    text-align: left;
+    text-align-last: auto;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-abstract {
+    display: block;
+    position: relative;
+    z-index: 2;
+    float: right;
+    width: 260px;
+    height: 100px;
+    margin: -20px 20px 0 24px;
+    opacity: .9;
+    pointer-events: none;
+    transform: translate(90px,-9px) scale(1.275);
+    transform-origin: center;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-abstract img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(90deg);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header .sourcing-header-details>.sourcing-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2,72px);
+    grid-template-rows: repeat(2,72px);
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    right: 30px;
+    bottom: auto;
+    align-content: start;
+    width: 154px;
+    height: 154px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(90deg,color-mix(in srgb,var(--implementation-header-canvas) 72%,transparent),color-mix(in srgb,var(--implementation-header-canvas) 42%,transparent) 30%,transparent 58%);
+    pointer-events: auto;
+    z-index: auto;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions::before,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 154px;
+    background: color-mix(in srgb,var(--sourcing-rule) 72%,var(--sourcing-accent) 28%);
+    pointer-events: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions::before { left: -12px; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions::after { left: 169px; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs {
+    display: contents;
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:nth-child(n) {
+    position: relative;
+    z-index: 3;
+    flex-direction: column;
+    gap: 2px;
+    width: 72px;
+    height: 72px;
+    min-height: 72px;
+    margin: 0;
+    padding: 5px 4px;
+    border: 1px solid color-mix(in srgb,var(--sourcing-rule) 76%,var(--sourcing-accent) 24%);
+    border-radius: 3px;
+    background: color-mix(in srgb,var(--paper-strong,#fffdf8) 28%,transparent);
+    color: var(--sourcing-body);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--paper-strong,#fffdf8) 72%,transparent);
+    font: 600 8px/1.16 var(--sans);
+    justify-content: center;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: normal;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:nth-child(3) { grid-column: 1; grid-row: 2; z-index: 1; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button:hover {
+    border-color: color-mix(in srgb,var(--sourcing-accent) 66%,var(--sourcing-rule));
+    background: color-mix(in srgb,var(--paper-strong,#fffdf8) 82%,var(--sourcing-accent) 18%);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button span {
+    color: var(--sourcing-accent);
+    font-size: 10px;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button[aria-selected="true"] {
+    border: 2px solid var(--sourcing-accent);
+    background: color-mix(in srgb,var(--sourcing-ink) 88%,var(--sourcing-accent) 12%);
+    color: var(--paper-strong,#fffdf8);
+    font-weight: 700;
+    box-shadow: inset 0 -4px 0 color-mix(in srgb,var(--sourcing-accent) 88%,white 12%),0 6px 14px color-mix(in srgb,var(--sourcing-ink) 13%,transparent);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-actions .sourcing-tabs button[aria-selected="true"] span {
+    color: color-mix(in srgb,var(--paper-strong,#fffdf8) 62%,var(--sourcing-accent) 38%);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-details>.sourcing-header-meta {
+    clear: both;
+    position: static;
+    width: auto;
+    margin: 14px -142px 12px 0;
+    padding: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,215px)) minmax(0,1fr) 118px;
+    gap: 0;
+    margin: 0;
+    border-block: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-author {
+    display: contents;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-author :is([data-proposal-author],[data-proposal-semester]),
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-course {
+    position: relative;
+    display: block;
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
+    min-height: 50px;
+    margin: 0;
+    padding: 9px 14px;
+    border: 0;
+    border-block: 1px solid var(--sourcing-rule);
+    border-left: 1px solid var(--sourcing-rule);
+    color: var(--sourcing-body);
+    font: 400 11px/1.4 var(--sans);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-author [data-proposal-author] {
+    padding-left: 14px;
+    border-left: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-author :is([data-proposal-author],[data-proposal-semester])::before,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-course::before {
+    content: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-author :is([data-proposal-author],[data-proposal-semester]) strong,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-course [data-header-course-code] {
+    display: block;
+    margin: 0 0 4px;
+    color: var(--sourcing-muted);
+    font: 700 9px/1.35 var(--sans);
+    letter-spacing: .07em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-meta-colon {
+    display: inline;
+    margin-left: 0;
+    text-align: inherit;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-course .sourcing-header-instructor {
+    display: block;
+    margin: 0!important;
+    color: var(--sourcing-body);
+    font: 400 11px/1.4 var(--sans);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline>.sourcing-download {
+    display: flex;
+    position: relative;
+    grid-column: 6;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 52px;
+    margin: 0;
+    border: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline>.sourcing-download .sourcing-button {
+    flex-direction: row;
+    justify-content: center;
+    width: 118px;
+    height: 52px;
+    min-height: 52px;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sourcing-accent);
+    box-shadow: none;
+    font-size: 9.5px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline>.sourcing-download [data-pdf-icon] {
+    display: grid;
+    place-items: center;
+    order: -1;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline>.sourcing-download [data-pdf-label] {
+    display: block;
+    text-transform: uppercase;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]) .sourcing-header-byline>.sourcing-download .sourcing-download-status:not(:empty) {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    z-index: 4;
+    width: 250px;
+    margin: 0!important;
+    padding: 6px 8px;
+    border: 1px solid var(--sourcing-rule);
+    background: var(--paper,#f5f2eb);
+    box-shadow: 0 8px 20px rgb(43 37 31 / 10%);
+    text-align: left;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 0 0 20px;
+    border-left: 1px solid var(--sourcing-rule);
+    background: transparent;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation>.proposal-contents {
+    position: sticky;
+    top: calc(var(--header-h,0px) + 22px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-index-heading {
+    margin: 0;
+    padding: 0 0 5px 8px;
+    color: var(--sourcing-heading);
+    font: 700 11px/1.5 var(--sans);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-contents nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-contents a {
+    grid-template-columns: 20px minmax(0,1fr);
+    gap: 6px;
+    min-height: 19px;
+    padding: 2px 2px 2px 6px;
+    border-right: 0;
+    border-left: 2px solid transparent;
+    font: 400 10px/1.4 var(--sans);
+    white-space: nowrap;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-contents a:hover,
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-contents a[aria-current] {
+    border-left-color: var(--sourcing-accent);
+    color: var(--sourcing-accent);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation .proposal-contents a>span:first-child {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-panels {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-navigation {
+    grid-column: 1/-1;
+    grid-row: 2;
+    padding: 8px 0 7px;
+    border-left: 0;
+    border-bottom: 1px solid var(--sourcing-rule);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-navigation>.proposal-contents {
+    position: static;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-navigation .proposal-index-heading {
+    padding-left: 0;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-navigation .proposal-contents nav {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 8px;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-navigation .proposal-contents a {
+    white-space: normal;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-active-panel="presentation"]>.sourcing-panels {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+}
+
+/* A frozen Explore pane must not be pushed up by the document footer. */
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-freeze-header="true"][data-document-context="implementation"] .implementation-navigation {
+    position: fixed;
+    top: var(--sourcing-index-top);
+    left: var(--sourcing-index-left);
+    width: var(--sourcing-index-width);
+    z-index: 100;
+  }
+}
+
+/* The final two squares complete the locked desktop header as a balanced three-by-two set. */
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-document-context="implementation"] .implementation-navigation {
+    top: calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px) + 10px);
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block {
+    padding-right: 248px;
+    isolation: isolate;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block::after {
+    content: none;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract {
+    display: block;
+    position: fixed;
+    z-index: 1;
+    inset: var(--header-h,80px) 16px var(--dock-h,96px) auto;
+    float: none;
+    width: 520px;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    opacity: .78;
+    filter: saturate(.92) contrast(.98);
+    mix-blend-mode: multiply;
+    -webkit-mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
+    mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+    transform: none;
+    transform-origin: center;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract img {
+    position: absolute;
+    top: 50%;
+    left: 340px;
+    width: 1300px;
+    max-width: none;
+    height: 500px;
+    object-fit: contain;
+    transform: translate(-50%,-50%) rotate(90deg);
+    transform-origin: center;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block > h1,
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-subtitle,
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-meta {
+    position: relative;
+    z-index: 2;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header .sourcing-header-details > .sourcing-header-actions {
+    grid-template-columns: repeat(3,72px);
+    grid-template-rows: repeat(2,72px);
+    width: 236px;
+    background: color-mix(in srgb,var(--implementation-header-canvas) 91%,transparent);
+    z-index: 3;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header .sourcing-header-details > .sourcing-header-actions::after {
+    left: 251px;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(5),
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-actions .sourcing-tabs button:nth-child(5) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-details > .sourcing-header-actions .sourcing-tabs button:nth-child(6),
+  .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-actions .sourcing-tabs button:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation {
+    position: relative;
+    z-index: 100;
+  }
+  /* Freeze the complete Explore pane, not a sticky child in a moving parent. */
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]):not([data-active-panel="presentation"])>.sourcing-navigation {
+    position: sticky;
+    top: calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px) + 10px);
+    max-height: calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"])>.sourcing-navigation>.proposal-contents {
+    position: static;
+    padding: 7px 8px 9px;
+    background: transparent;
+  }
+}
+
+@media screen and (min-width:961px) {
+  .sourcing-workspace[data-header-design="proposal-locked"]:not([data-document-context="implementation"]):not([data-active-panel="presentation"])>.sourcing-navigation .proposal-contents a {
+    white-space: normal;
+  }
+}
+
+/* Official Applied NLP proposal preview: exactly two A4 reading sheets. */
+.nlp-proposal-document {
+  display: grid;
+  gap: 30px;
+  justify-items: start;
+}
+.nlp-proposal-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%,794px);
+  min-height: 1123px;
+  padding: 58.667px 66.667px;
+  border: 1px solid rgba(84,70,52,.25);
+  background: rgba(250,247,240,.72);
+  box-shadow: 0 18px 42px rgba(38,32,24,.08);
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+}
+.nlp-proposal-running-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(84,70,52,.25);
+  font-size: 12px;
+}
+.nlp-proposal-identity {
+  margin: 0 0 9.333px;
+  text-align: center;
+}
+.nlp-proposal-identity > p:first-child {
+  margin: 0 0 18.667px;
+  font-size: 14px;
+  line-height: 18.667px;
+}
+.nlp-proposal-identity h2 {
+  max-width: 620px;
+  margin: 0 auto 10.667px;
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 24px;
+  line-height: 28.667px;
+}
+.nlp-proposal-author,.nlp-proposal-supporting {
+  margin: 0;
+  font-size: 15.333px;
+  line-height: 20px;
+}
+.nlp-proposal-supporting {font-style: italic;color:#3e3e3e;}
+.nlp-proposal-professor {margin-top: 9.333px;}
+.nlp-proposal-section {margin-top: 13.333px;}
+.nlp-proposal-sheet-body > .nlp-proposal-section:first-child:not(:has(h3)) {margin-top: 0;}
+.nlp-proposal-section h3 {
+  margin: 0 0 6.667px;
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16.4px;
+  font-weight: 700;
+  line-height: 20.667px;
+}
+.nlp-proposal-section p {
+  margin: 0 0 8px;
+  color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14.667px;
+  line-height: 19.467px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+.nlp-proposal-folio {
+  position: absolute;
+  right: 64px;
+  bottom: 27px;
+  left: 64px;
+  text-align: right;
+  font-size: 13px;
+}
+.nlp-proposal-end {
+  margin: 18.667px 0 0;
+  color: #111;
+  font: 14.667px/19.467px "Times New Roman", Times, serif;
+  text-align: center;
+}
+.nlp-proposal-reference-note {
+  box-sizing: border-box;
+  width: min(100%,794px);
+  margin: -6px 0 0;
+  color: var(--proposal-muted,#4b524b);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Approved: shared detailed ACC reference within System architecture, using the Project's roles. */
+.implementation-acc-reference { margin:44px 0; padding:24px 0 0; border-top:1px solid var(--sourcing-rule); }
+.implementation-acc-reference .acc-reference>section { margin:32px 0; padding-top:22px; border-top:1px solid var(--sourcing-rule); scroll-margin-top:100px; }
+.implementation-acc-reference :is(h4,h5) { margin:24px 0 12px; font:600 var(--proposal-sub-size,20px)/1.4 var(--sans); color:var(--sourcing-heading); }
+.implementation-acc-reference h5 { font-size:var(--proposal-body-size,17px); }
+.implementation-acc-reference .acc-reference-index { display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0;font:500 var(--proposal-note-size,14px)/1.6 var(--sans); }
+.implementation-acc-reference .acc-reference-pairs { margin:12px 0 24px; }
+.implementation-acc-reference .acc-reference-pairs>div { display:grid; grid-template-columns:150px minmax(0,1fr);gap:20px; padding:12px 0;border-bottom:1px solid var(--sourcing-rule); }
+.implementation-acc-reference dt { font-weight:600;color:var(--sourcing-heading);overflow-wrap:anywhere; }
+.implementation-acc-reference dd { margin:0; }
+.implementation-acc-reference :is(.acc-check,.acc-policy-entry,.acc-example) { margin:26px 0; }
+.implementation-acc-reference .ia-visual { max-width:678px;margin:28px auto; }
+.implementation-acc-reference .ia-visual svg { display:block;width:100%;height:auto; }
+.implementation-acc-reference figcaption { margin-bottom:18px;font:600 var(--proposal-sub-size,20px)/1.4 var(--sans);color:var(--sourcing-heading); }
+.implementation-acc-reference :is(.figure-note,.acc-reference-status) { font-size:var(--proposal-note-size,14px);color:var(--sourcing-muted); }
+
+.implementation-acc-reference .acc-framing{margin:28px 0}
+.implementation-acc-reference blockquote{margin:18px 0;padding:0 0 0 20px;border-left:2px solid var(--sourcing-heading);font:400 var(--proposal-body-size,17px)/1.6 var(--sans);color:var(--sourcing-ink)}
+
+.implementation-acc-reference .acc-contract>div{grid-template-columns:200px minmax(0,1fr)}

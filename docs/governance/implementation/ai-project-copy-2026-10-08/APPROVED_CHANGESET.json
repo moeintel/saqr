@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-08",
+  "authorization": "Direct user instruction in this conversation specifying the complete AI project copy and dedicated button below Settings.",
+  "user_instruction": "ok, I want to also to make a copy of the AI project to saqr where it has all my tabs and project details so i can open saqr and deal wotj it indepemepdnly, this can be accessibly through dedicated buttpn we can [lace undersetting, copy the whole ai proejct formatting content and headers..everything.",
+  "predecessor_commit": "c2329de2fe537c2753831b7b94679c11e385a067",
+  "conceptual_before": "Saqr has the locked Master Proposal source and academic controls, but the complete five-tab document presentation opens only from StudyBook.",
+  "conceptual_after": "The complete current five-tab project is a preserved local snapshot inside Saqr, opened below Settings and from the Settings sidebar, served by the existing Saqr server and returning to the originating Saqr page.",
+  "idea_change": "None: approved source content, project scope, research questions, courses, architecture, roles, boundaries and claim status remain exact.",
+  "required_synchronization": {
+    "modified_existing_files": [
+      "web/src/app.js",
+      "web/src/index.html",
+      "web/src/settings-center.js",
+      "web/package.json",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ],
+    "imported_representations": "Every imported renderer, style, data record, source document, font, artwork and PDF/PowerPoint export is individually registered in SNAPSHOT.json.",
+    "host_files": [
+      "web/src/ai-project/index.html",
+      "web/src/ai-project/boot.js",
+      "web/src/ai-project/navigation.js",
+      "web/src/ai-project/host.css",
+      "web/src/ai-project/README.md"
+    ],
+    "verification_files": [
+      "web/tests/ai-project-copy.test.js",
+      "docs/governance/implementation/ai-project-copy-2026-10-08"
+    ]
+  },
+  "allowed_changes": [
+    "Add project entry directly below Settings Center and inside the contextual Settings sidebar, using existing navigation guards.",
+    "Copy all five current tabs, their original headers, formatting, content, art, fonts, source details and downloads.",
+    "Relocate local URLs only in five copied JavaScript files so files remain within the local Saqr bundle.",
+    "Add a minimal local host and a safe return link preserving originating route, case and Settings context.",
+    "Record source and predecessor hashes, approval scope, focused tests, verification and operating instructions."
+  ],
+  "exclusions": [
+    "Changes to the academic repository or other conversation work",
+    "Proposal or assessment wording, research methods, scores, faculty approval or result claims",
+    "Backend changes, runtime database changes, commercial authority, external adapters or supplier contact",
+    "Document editing, automatic cross-repository sync, new framework/service or professor publication portal",
+    "Phone/tablet redesign",
+    "Falcon, command/map, sourcing, authentication, configuration or registry behavior beyond the dedicated document entry"
+  ]
+}
