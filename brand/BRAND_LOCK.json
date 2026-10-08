@@ -1,17 +1,17 @@
 {
-  "version": "13.3",
+  "version": "13.4",
   "lockedAt": "2026-10-08",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large twenty-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large twenty-eight-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
   "approval": {
-    "source": "On 7 October 2026 the user requested a better world-class premium Falcon animation that comes in and out as part of the landing, then on 8 October explicitly requested generating more images, up to twenty, to make it fully animated and approved that expanded change.",
+    "source": "On 8 October 2026 the user directly requested more Falcon frames so the wings continue moving while Al-Hurr flies out.",
     "approvedChanges": [
-      "Replace the nine-frame Falcon presentation with twenty newly generated transparent frames derived from the approved Al-Hurr master.",
-      "Normalize all twenty frames to one 1199 by 1312 pixel transparent canvas and optimize them as WebP application assets.",
-      "Use the full twenty-frame wing cycle in one 3.8-second approach, bank and upper-right departure after a 220-millisecond landing delay.",
-      "Retain the exact 354 by 378 pixel presentation layer, upper-left placement behind the heading and operating objects, and one-shot entry or refresh trigger.",
+      "Preserve the existing twenty-frame approach, bank and climb unchanged.",
+      "Add eight transparent Al-Hurr departure frames derived from the locked master and preceding production pose.",
+      "Use frames 21 through 28 for a complete exit wingbeat during the existing final movement window.",
+      "Keep the 3.8-second duration, 220-millisecond delay, 354 by 378 pixel layer, upper-left placement and one-shot trigger unchanged.",
       "Keep background polling from restarting the animation and preserve the existing single-frame reduced-motion alternative."
     ],
     "exclusions": [
@@ -23,8 +23,8 @@
     ]
   },
   "previousVersion": {
-    "version": "13.1",
-    "gitCommit": "07931b4db0721fe5bd28f8d3a0f91b276979bb5f"
+    "version": "13.3",
+    "gitCommit": "4ef9cb4a95915174413a71eabd615a077d072b0a"
   },
   "character": {
     "name": "Al-Hurr",
@@ -224,16 +224,72 @@
           "sha256": "9b122ea6f38f87c8d47bcd70396162a5850bb5dde1fcd46b61a48301b56db46c",
           "dimensions": "1199x1312",
           "mode": "RGBA"
+        },
+        {
+          "pose": "departure high rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-21.webp",
+          "sha256": "12ee7e19e5635d3eaf40c5ee07c5d817e0c3bfaf80097f1017e802589c0a8ee1",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure full upstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-22.webp",
+          "sha256": "32579cd9a13b396ecc1334b51988517a3010e954ce072c8e6bbc3dc9ee1de2e3",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure early downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-23.webp",
+          "sha256": "9134c89bc51cc02298a7753e70c2ab82939ef0fbda2449b98dfb7680ee534c35",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure level power stroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-24.webp",
+          "sha256": "85357b60af28e490dc62f46f27ff24de1518af7a8048a5116f5879232cb8b0fa",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure deep downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-25.webp",
+          "sha256": "5ad71b03e151c7deac63d79b5f5ede7ae64aaeb5907418550f48f8dc08f5cfe4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure full downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-26.webp",
+          "sha256": "48145f9b676cac0c4b290995c20a0c298ae1af21e4551571f9b4fd0797092870",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure recovery",
+          "file": "../web/src/assets/al-hurr-v13-frame-27.webp",
+          "sha256": "ad495b799cfcf8fd5832e09642e9ac9af25e06645e893a0f1756963998faa29c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure glide",
+          "file": "../web/src/assets/al-hurr-v13-frame-28.webp",
+          "sha256": "4079ad777b877467cf3b8571ebb21fb8ec4a77abe70657249022f736dc54791c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
         }
       ],
-      "use": "Large Al-Hurr arrival and departure integrated into the upper-left of the regional operating field beneath the heading. Its twenty normalized poses complete one wing cycle during a single landing pass, then disappear behind text, controls and map objects.",
-      "provenance": "Twenty transparent source frames were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority. The selected frames were visually ordered, normalized to a common transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.3 implementation record.",
+      "use": "Large Al-Hurr arrival and departure integrated into the upper-left of the regional operating field beneath the heading. Its twenty-eight normalized poses preserve the original twenty-frame arrival and add a complete eight-pose exit wingbeat before disappearing behind text, controls and map objects.",
+      "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record.",
       "display": {
         "previousPixels": "354x378",
         "currentPixels": "354x378",
         "scale": "Retains the approved 300% display size",
         "layer": "upper-left of the map panel, above the regional field background and below the Emirate coverage text, controls and operating objects; softened with tonal blending and a diagonal fade",
-        "timing": "220-millisecond landing delay followed by one 3.8-second approach, bank and upper-right departure; all twenty frames play once during the pass; no continuous loop or polling replay"
+        "timing": "220-millisecond landing delay followed by one 3.8-second approach, bank and upper-right departure; all twenty-eight frames play once during the pass, including one complete eight-pose exit wingbeat; no continuous loop or polling replay"
       }
     }
   },
@@ -311,7 +367,7 @@
     ]
   },
   "workspacePolicy": {
-    "activeFalconImageCount": 25,
+    "activeFalconImageCount": 33,
     "activeFalconImages": [
       "reference/al-hurr-master-benchmark.png",
       "saqr-signature-al-hurr.png",
@@ -337,12 +393,20 @@
       "../web/src/assets/al-hurr-v13-frame-17.webp",
       "../web/src/assets/al-hurr-v13-frame-18.webp",
       "../web/src/assets/al-hurr-v13-frame-19.webp",
-      "../web/src/assets/al-hurr-v13-frame-20.webp"
+      "../web/src/assets/al-hurr-v13-frame-20.webp",
+      "../web/src/assets/al-hurr-v13-frame-21.webp",
+      "../web/src/assets/al-hurr-v13-frame-22.webp",
+      "../web/src/assets/al-hurr-v13-frame-23.webp",
+      "../web/src/assets/al-hurr-v13-frame-24.webp",
+      "../web/src/assets/al-hurr-v13-frame-25.webp",
+      "../web/src/assets/al-hurr-v13-frame-26.webp",
+      "../web/src/assets/al-hurr-v13-frame-27.webp",
+      "../web/src/assets/al-hurr-v13-frame-28.webp"
     ],
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
-    "buildRecord": "reference/BUILD_RECORD.json",
+    "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 13.3 uses twenty new transparent Al-Hurr frames at the approved 354×378 display size. They form one 3.8-second approach, bank and upper-right departure on page entry or refresh, with no polling replay or continuous loop. Version 13.2 remains preserved in Git at merge commit 9313cd6."
+    "currentInterfaceReview": "Version 13.4 uses twenty-eight transparent Al-Hurr frames at the approved 354×378 display size. The unchanged first twenty poses form the approach, bank and climb; eight new poses keep the wings moving through a complete exit beat before the upper-right departure finishes. The one-shot 3.8-second timing, polling boundary and reduced-motion alternative remain unchanged. Version 13.3 is preserved in brand/history/BRAND_LOCK.v13.3.json and Git commit 4ef9cb4a95915174413a71eabd615a077d072b0a."
   },
   "researchSources": [
     {

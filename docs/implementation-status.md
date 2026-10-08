@@ -10,6 +10,12 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 2. **EXPERIMENTS COMPLETED WITH CREDIBLE EVIDENCE:** not complete. Fixture experiments ran; authentic grouped data, independent labels, runtime model access and full controller trials are missing.
 3. **ASSESSMENT PACKAGE READY AGAINST AVAILABLE OFFICIAL REQUIREMENTS:** working drafts and reproducibility evidence are prepared. Final PDFs, collaborator/team facts, faculty reuse conditions, authentic results and later milestone instructions remain pending.
 
+## P4 category gate — 8 October 2026
+
+The first authentic category is **event photography services in Abu Dhabi, UAE**. This records the approved category and geography only. Local operating configuration version 2 was drafted, validated and activated through the controlled Settings lifecycle; version 1 remains superseded in the runtime record. Live discovery, supplier website access, mailbox activity and supplier contact remain disabled. P4 is still blocked pending an approved provider or source set, automated-access decision, snapshot-retention decision, authorized mailbox and recipients, polling or webhook permission, and contact budget.
+
+Verification passed 71 backend tests, including a focused check of the runtime and new-case authority defaults, plus the unchanged 26 web behavior tests, syntax checks and static build. The locked Master Proposal SHA-256 remains unchanged.
+
 ## Identity and access P1 — 7 October 2026
 
 The approved P1 in `docs/reviews/2026-10-07-settings-production-completion/PLAN.html` is implemented. All protected API routes now require either the loopback-only development identity or a valid opaque server session created after OIDC authorization-code login with PKCE, state and nonce validation. Production fails closed when OIDC configuration is incomplete. Provider tokens are validated and discarded; only the opaque Saqr session identifier is stored in an HttpOnly cookie.
@@ -60,6 +66,8 @@ The approved Version 13.2 motion follow-up restores the smaller Version 12 caden
 
 The approved Version 13.3 landing treatment replaces that nine-pose movement with twenty newly generated, transparent Al-Hurr frames derived from the approved master. The frames are normalized to one 1199×1312 canvas and delivered as optimized WebP assets. A 220 ms delay leads into a 3.8-second one-shot approach, bank and climb: the full wing cycle completes during the visible pass, then the Falcon exits toward the upper-right and disappears. It retains the 354×378 presentation layer behind the heading and operating objects, never restarts during polling, and keeps the existing static reduced-motion alternative.
 
+The approved Version 13.4 departure extension preserves those first twenty assets and adds eight transparent exit poses. Frames 21–28 complete a second wingbeat during the existing upper-right departure window, so Al-Hurr no longer holds one pose while leaving the field. The total 3.8-second duration, 220 ms delay, 354×378 layer, one-shot trigger, polling boundary and reduced-motion frame remain unchanged. Static checks, 26 web tests, the production build, 71 backend tests, asset hashes and a separate-browser motion inspection all passed.
+
 ## Local authority and evidence experience — 7 October 2026
 
 The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORITY_UI_CHANGESET.md` is implemented. Intake now has a separate **Set case authority** step. The browser submits the exact mandate and completion rule the buyer reviews, and the API rejects omitted authority, unknown actions and purchase authority. Case desk shows the saved rule and an amendment form; each amendment has a reason and immutable version history. A changed mandate or completion rule invalidates earlier comparisons and queued sandbox sends through the existing context check. The buyer still controls all awards and commitments.
@@ -83,7 +91,7 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 | Master Proposal source | Current requirement | Implementing files | Verification/result | External blocker or limit |
 |---|---|---|---|---|
 | §§1–3 | Request-to-decision sourcing workflow | `workflows/case_flow.py`, API, buyer workspace | Development chair case reaches a supported decision-ready package. | No live supplier pilot authorized. |
-| §2 | One initial category, jurisdiction, language and mailbox | `config/current-scope.json`, request form, sandbox mailbox | UAE/en defaults; category configurable; local mailbox writes files. | Real category/corpus and mailbox credential pending. |
+| §2 | One initial category, jurisdiction, language and mailbox | `config/current-scope.json`, request form, sandbox mailbox | Event photography services / Abu Dhabi, UAE / en defaults; category remains configurable; local mailbox writes files. | Authentic permitted corpus, provider decision and mailbox credential pending. |
 | §§3,5 | Five approved specialist roles | `agents/*.py` | Inputs/outputs/authority expressed in role modules and integrated workflow. | Runtime model not configured. |
 | §4 | Versioned evidence and source traceability | migration, `repository.py`, evidence drawer | Source passage, scope, dates, version and status are visible. | Authentic records/permissions pending. |
 | §4 | Supplier/pricing knowledge reuse with access/freshness checks | `evidence/reuse.py`, Evidence view | Security test excludes case-confidential evidence; stale reusable record is flagged and request-condition recheck required. | Authentic chronological corpus pending. |

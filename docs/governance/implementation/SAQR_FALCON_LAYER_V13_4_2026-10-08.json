@@ -1,0 +1,89 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-08",
+  "version": "13.4",
+  "status": "implemented_and_verified",
+  "approval": "The user directly requested more Falcon frames so the wings continue moving while it flies out.",
+  "baseline_commit": "4ef9cb4a95915174413a71eabd615a077d072b0a",
+  "bounded_change": [
+    "Keep Version 13.3 frames 1 through 20 byte-for-byte unchanged.",
+    "Generate eight transparent Al-Hurr departure poses as frames 21 through 28.",
+    "Redistribute the existing final 39.6 percent of the 3.8-second pass across frames 20 through 28.",
+    "Keep size, placement, trigger, duration, delay, foreground ordering and reduced-motion behavior unchanged.",
+    "Preserve all sourcing behavior and controlled project sources."
+  ],
+  "affected_representations": [
+    "web/src/assets/al-hurr-v13-frame-21.webp through web/src/assets/al-hurr-v13-frame-28.webp",
+    "web/src/cases/desk.js",
+    "web/src/styles.css",
+    "web/tests/buyer-workspace.test.js",
+    "brand/BRAND_LOCK.json",
+    "brand/history/BRAND_LOCK.v13.3.json",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json"
+  ],
+  "generation": {
+    "tool": "Built-in image generation",
+    "reference": "brand/reference/al-hurr-master-benchmark.png",
+    "continuity_reference": "web/src/assets/al-hurr-v13-frame-20.webp followed by each generated prior exit pose",
+    "new_frame_count": 8,
+    "total_frame_count": 28,
+    "poses": {
+      "21": "departure high rise",
+      "22": "departure full upstroke",
+      "23": "departure early downstroke",
+      "24": "departure level power stroke",
+      "25": "departure deep downstroke",
+      "26": "departure full downstroke",
+      "27": "departure recovery",
+      "28": "departure glide"
+    },
+    "normalization": "Each transparent generated pose was proportionally fitted within 1050x1240 pixels and centered on the same 1199x1312 RGBA canvas as Version 13.3.",
+    "delivery": "Transparent WebP, quality 90; hashes recorded in brand/BRAND_LOCK.json",
+    "prompt_invariants": [
+      "One complete right-facing mature Al-Hurr only",
+      "Approved near-white and ivory plumage with sparse charcoal-gray speckles",
+      "Consistent dark eye, compact hooked beak, lean body, aligned tail and tucked talons",
+      "Transparent margin around the full bird and production-frame scale continuity",
+      "No text, logo, scenery, ground, glow, cast shadow, motion blur, crop, second bird or added object"
+    ]
+  },
+  "preserved": [
+    "Approved Al-Hurr master benchmark and Version 13.3 frames 1 through 20",
+    "Exact 354x378 displayed dimensions and integrated upper-left placement",
+    "One-shot page entry or refresh behavior with no polling restart or continuous loop",
+    "The 3.8-second duration and 220-millisecond delay",
+    "Reduced-motion single-frame alternative using frame 10",
+    "Sourcing records, P4 category, five agent roles, buyer authority, proposal, assessments and PDFs"
+  ],
+  "excluded": [
+    "No mobile or tablet redesign",
+    "No backend, database, API, polling or sourcing behavior change",
+    "No replay control, sound or invented supplier activity",
+    "No claim that the visual animation demonstrates an AI sourcing mechanism"
+  ],
+  "verification": {
+    "status": "passed",
+    "web_static_check": "passed",
+    "web_tests": "26 passed",
+    "web_build": "passed",
+    "backend_tests": "71 passed with one third-party Starlette deprecation warning",
+    "asset_integrity": "Frames 1 through 20 match the archived Version 13.3 lock; all 28 production frames exist, match their locked SHA-256 hashes and are 1199x1312 RGBA assets.",
+    "browser": {
+      "environment": "Separate Codex in-app browser at http://127.0.0.1:4310/?view=desk&motion=v13-4",
+      "loaded_frames": 28,
+      "all_frames_loaded": true,
+      "observed_departure_frame": 23,
+      "observed_departure_frame_opacity": 1,
+      "layer_duration": "3.8s",
+      "layer_delay": "0.22s",
+      "layer_iteration_count": 1,
+      "post_pass_layer_opacity": 0,
+      "console_warnings_or_errors": 0
+    },
+    "reduced_motion": "CSS still selects the unchanged frame 10 and disables frame animation.",
+    "proposal_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "diff_check": "passed"
+  }
+}
