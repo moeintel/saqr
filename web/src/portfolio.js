@@ -8,7 +8,7 @@ const titles = {
 };
 
 export function portfolioContentFingerprint(value) {
-  return JSON.stringify(value, (key, item) => key === "as_of" ? undefined : item);
+  return JSON.stringify(value, (key, item) => ["as_of", "next_cursor"].includes(key) ? undefined : item);
 }
 
 const dateTime = (value) => {

@@ -348,6 +348,39 @@ test("portfolio polling ignores timestamp-only snapshots and detects business ch
   assert.notEqual(portfolioContentFingerprint(first), portfolioContentFingerprint(changed));
 });
 
+test("activity pagination timestamps do not restart Command but changed records do", () => {
+  const cursor = (upper) => Buffer.from(JSON.stringify({
+    after_time: "2026-10-06T12:25:15+00:00",
+    after_id: "audit-8",
+    upper,
+    filters: "recorded-activity",
+  })).toString("base64url");
+  const summary = { as_of: "2026-10-08T03:24:45Z", counts: { cases: 3 } };
+  const first = {
+    as_of: summary.as_of,
+    next_cursor: cursor("2026-10-08T03:24:45+00:00"),
+    total: 10,
+    items: [{ id: "audit-8", event_type: "case_created", created_at: "2026-10-06T12:25:15+00:00" }],
+  };
+  const nextPoll = {
+    ...first,
+    as_of: "2026-10-08T03:24:48Z",
+    next_cursor: cursor("2026-10-08T03:24:48+00:00"),
+  };
+  const fingerprint = portfolioContentFingerprint([summary, first]);
+  assert.notEqual(first.next_cursor, nextPoll.next_cursor);
+  assert.equal(fingerprint, portfolioContentFingerprint([summary, nextPoll]));
+  assert.equal(nextPoll.next_cursor, cursor("2026-10-08T03:24:48+00:00"));
+
+  for (const changed of [
+    { ...nextPoll, total: 11 },
+    { ...nextPoll, items: [{ ...first.items[0], event_type: "case_stopped" }] },
+    { ...nextPoll, items: [{ id: "audit-9", event_type: "case_created" }, ...first.items] },
+  ]) {
+    assert.notEqual(fingerprint, portfolioContentFingerprint([summary, changed]));
+  }
+});
+
 test("regional command scenario exposes ten labelled illustrative cases", () => {
   const html = renderSourcingDesk([], { mode: "scenario", playFalcon: true });
   assert.equal(SCENARIO_CASES.length, 10);

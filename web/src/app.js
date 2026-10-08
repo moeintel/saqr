@@ -13,7 +13,7 @@ import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
 import { renderSettingsCenter } from "./settings-center.js?v=20261008-3";
-import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261007-3";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
 const $ = (id) => document.getElementById(id);

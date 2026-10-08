@@ -1,0 +1,35 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-08",
+  "status": "Implemented and verified",
+  "approval": "The user replied 'approve' to the exact bounded polling correction: ignore as_of and next_cursor when comparing rendered sourcing content, add a regression test, refresh module cache versions, test and merge.",
+  "baseline_commit": "e231d7d97fd377ef140605b6bffd1f20f46cb1cc",
+  "previous_version": "The baseline Git commit preserves the prior source and the earlier polling record remains unchanged.",
+  "problem": "The activity response next_cursor encodes a new upper timestamp on every read. Command compared that cursor as sourcing content and rebuilt the map and specialist controls every three seconds even when the case records and activity items were unchanged.",
+  "bounded_change": [
+    "Exclude as_of and next_cursor from portfolioContentFingerprint only.",
+    "Retain the complete API responses, including the current cursor used by pagination.",
+    "Retain three-second polling and detection of changed counts, activity items and errors.",
+    "Refresh the portfolio import and root app cache keys so existing browsers receive the correction.",
+    "Add a regression using activity cursors with different upper timestamps and unchanged sourcing content."
+  ],
+  "affected_representations": [
+    "web/src/portfolio.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/buyer-workspace.test.js",
+    "docs/governance/implementation/SAQR_POLLING_CURSOR_CORRECTION_2026-10-08.json",
+    "web/dist (generated, untracked build)"
+  ],
+  "exclusions": [
+    "No navigation redesign, CSS, falcon assets or animation timing change.",
+    "No backend, database, sourcing workflow, authority, ACC, model, proposal, assessment or brand change."
+  ],
+  "verification": {
+    "regression": "The new cursor-timestamp test failed on the baseline and passed after the correction. Changed activity totals, changed event content and newly added events still change the fingerprint; the pagination cursor remains present in the response object.",
+    "frontend": "Syntax checks, 26 Node tests and production build passed.",
+    "backend": "70 tests passed with one existing Starlette TestClient deprecation warning.",
+    "browser": "Isolated browser on localhost:4311 with the current saved data: Abu Dhabi map focus retained through four 3.2-second intervals; Market Research Agent focus retained for another ten seconds. Map entrance stayed settled, specialist opacity stayed at 1, falcon stayed hidden, and the scan advanced through its existing nine-second cycle without poll-driven resets. No console warnings or errors.",
+    "scope": "Only the four approved frontend source/test files and this correction record changed; all other implementation streams remain in the baseline."
+  }
+}
