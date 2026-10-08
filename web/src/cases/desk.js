@@ -10,6 +10,14 @@ import {
 const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
 const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
 const LIVE_RUN_STATES = new Set(["queued", "running", "waiting", "needs_buyer", "blocked"]);
+const FALCON_FRAME_COUNT = 20;
+
+function renderFalconFrames() {
+  return Array.from({ length: FALCON_FRAME_COUNT }, (_, index) => {
+    const frame = String(index + 1).padStart(2, "0");
+    return `<img class="regional-falcon-frame regional-falcon-v13-frame-${frame}" src="/src/assets/al-hurr-v13-frame-${frame}.webp" alt="">`;
+  }).join("");
+}
 
 export const SOURCING_AGENTS = [
   { stage: "brief", name: "Sourcing Brief Agent", short: "Brief" },
@@ -332,6 +340,7 @@ function normalizeView(view, loadError) {
     mode: view?.mode === "scenario" ? "scenario" : "recorded",
     summary: view?.summary || null,
     activity: view?.activity || null,
+    playFalcon: view?.playFalcon === true,
     loadError: view?.loadError || loadError || null,
   };
 }
@@ -580,7 +589,8 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
       ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Cases could not be refreshed.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
       <div class="regional-operating-field">
         <section class="regional-map-panel" aria-label="Emirate coverage">
-          <header><div class="regional-map-heading"><span class="eyebrow">EMIRATE COVERAGE</span><h3>${options.region === "all" ? "Select a region to inspect activity" : escape(options.region)}</h3><div class="regional-falcon-presence" aria-hidden="true"><img class="regional-falcon-frame regional-falcon-v12-frame-01" src="/src/assets/al-hurr-v12-frame-01.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-02" src="/src/assets/al-hurr-v12-frame-02.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-03" src="/src/assets/al-hurr-v12-frame-03.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-04" src="/src/assets/al-hurr-v12-frame-04.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-05" src="/src/assets/al-hurr-v12-frame-05.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-06" src="/src/assets/al-hurr-v12-frame-06.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-07" src="/src/assets/al-hurr-v12-frame-07.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-08" src="/src/assets/al-hurr-v12-frame-08.png" alt=""><img class="regional-falcon-frame regional-falcon-v12-frame-09" src="/src/assets/al-hurr-v12-frame-09.png" alt=""></div></div><div class="regional-map-actions"><button type="button" data-desk-region="all" aria-pressed="${String(options.region === "all")}">All regions</button></div></header>
+          <div class="regional-falcon-presence${options.playFalcon ? " is-entering" : ""}" aria-hidden="true">${renderFalconFrames()}</div>
+          <header><div class="regional-map-heading"><span class="eyebrow">EMIRATE COVERAGE</span><h3>${options.region === "all" ? "Select a region to inspect activity" : escape(options.region)}</h3></div><div class="regional-map-actions"><button type="button" data-desk-region="all" aria-pressed="${String(options.region === "all")}">All regions</button></div></header>
           <div class="regional-map-scan" aria-hidden="true"></div>
           ${renderMap(options.region, regions, options.mode, agents)}
           <div class="regional-map-status"><span>${explicitRegions ? `${explicitRegions} region-specific ${explicitRegions === 1 ? "case" : "cases"}` : "No emirate-specific case location recorded"}</span><small>${options.mode === "scenario" ? "Activity beacons belong to the labelled scenario." : "UAE-wide cases remain visible in the field stream."} The sweep is ambient presentation, not a sourcing event.</small></div>

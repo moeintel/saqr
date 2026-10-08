@@ -349,7 +349,7 @@ test("portfolio polling ignores timestamp-only snapshots and detects business ch
 });
 
 test("regional command scenario exposes ten labelled illustrative cases", () => {
-  const html = renderSourcingDesk([], { mode: "scenario" });
+  const html = renderSourcingDesk([], { mode: "scenario", playFalcon: true });
   assert.equal(SCENARIO_CASES.length, 10);
   const caseIds = new Set([...html.matchAll(/data-desk-case="(scenario-[^"]+)"/g)].map((match) => match[1]));
   assert.equal(caseIds.size, 10);
@@ -362,11 +362,13 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Explore illustrative scenario/);
   assert.match(html, /Recorded cases/);
   assert.match(html, /class="regional-map-scan"/);
-  assert.match(html, /class="regional-falcon-presence"/);
-  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 9);
-  for (let frame = 1; frame <= 9; frame += 1) {
-    assert.match(html, new RegExp(`al-hurr-v12-frame-${String(frame).padStart(2, "0")}\\.png`));
+  assert.match(html, /class="regional-falcon-presence is-entering"/);
+  assert.match(html, /regional-map-panel"[^>]*>\s*<div class="regional-falcon-presence is-entering"[\s\S]*?<\/div>\s*<header>/);
+  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 20);
+  for (let frame = 1; frame <= 20; frame += 1) {
+    assert.match(html, new RegExp(`al-hurr-v13-frame-${String(frame).padStart(2, "0")}\\.webp`));
   }
+  assert.doesNotMatch(html, /al-hurr-v12-frame-/);
   assert.doesNotMatch(html, /al-hurr-wing-(?:up|upper-mid|mid|lower-mid|down)-v11\.png/);
   assert.doesNotMatch(html, /Replay flight/);
   assert.doesNotMatch(html, /falcon-flight|al-hurr-flight\.png|replay-falcon/);
@@ -378,6 +380,10 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /data-agent-stage="outreach"/);
   assert.match(html, /data-agent-stage="comparison"/);
   assert.match(html, /data-focus-agent="all"/);
+
+  const refreshedHtml = renderSourcingDesk([], { mode: "scenario" });
+  assert.match(refreshedHtml, /class="regional-falcon-presence"/);
+  assert.doesNotMatch(refreshedHtml, /regional-falcon-presence is-entering/);
 });
 
 test("recorded cases remain the truthful default, including a load failure", () => {

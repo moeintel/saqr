@@ -1,0 +1,45 @@
+{
+  "project": "Saqr — Autonomous Sourcing Intelligence",
+  "date": "2026-10-07",
+  "status": "implemented_and_verified",
+  "approval": "The user directly instructed: make the falcon 300% bigger, display it naturally behind the text and objects rather than as the background, and show it only when the page is entered or refreshed. The user immediately clarified that it must not loop continuously.",
+  "baseline_commit": "07dafd9e72128b6cfb5d53cddee36fcfc0dc99c9",
+  "coordination": "Implemented in the isolated codex/falcon-layer worktree while another conversation completed polling work in the shared checkout.",
+  "bounded_change": [
+    "Move the existing nine-frame Al-Hurr presence out of the map heading and into a dedicated regional-field layer.",
+    "Scale its displayed dimensions from 118x126 to 354x378 pixels, exactly 300% in each dimension.",
+    "Place it above the map background and below the heading, controls, scan, map objects and status.",
+    "Fade it in only when Command is entered or the browser is refreshed, crossfade all nine existing frames once over 8.5 seconds, then hide it. Polling, data refreshes and in-page controls render the layer dormant and cannot restart it.",
+    "Use one 2.8-second mid-wing appearance under reduced motion."
+  ],
+  "affected_representations": [
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/styles.css",
+    "web/tests/buyer-workspace.test.js",
+    "brand/BRAND_LOCK.json",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/governance/implementation/SAQR_FALCON_LAYER_V13_2026-10-07.json"
+  ],
+  "preserved": [
+    "All nine approved RGBA frame assets and their hashes",
+    "Formal signature, application emblem and sole Al-Hurr master",
+    "Deep-navy regional field under all visual profiles",
+    "The saved reduced-motion preference and a non-sequenced single-frame alternative",
+    "Sourcing records, five roles, buyer authority, proposal, assessments and PDFs",
+    "The other conversation's polling correction and portfolio work"
+  ],
+  "excluded": [
+    "No new image generation or asset replacement",
+    "No phone or tablet redesign",
+    "No backend, database, API, polling or sourcing behavior change"
+  ],
+  "verification": {
+    "web": "Passed npm run check, 24/24 npm tests and npm run build on 2026-10-07.",
+    "backend": "Passed the unchanged backend suite: 56/56 pytest tests on 2026-10-07.",
+    "browser": "Passed isolated browser QA against port 4325. At 1440x900 and 1280x800 the layer measured exactly 354x378 CSS pixels, stayed inside the regional panel with no horizontal overflow, and used z-index 0 below header/map/status z-index 2. The full sequence had opacity 0 after completion and remained hidden across a later polling interval; a Dubai filter render stayed dormant; Command re-entry and browser refresh each started one new iteration. Reduced motion showed only frame 5 for one 2.8-second appearance and then hid it. No browser console errors were recorded.",
+    "source_and_assets": "Passed. All 20 file hashes recorded in brand/BRAND_LOCK.json match, including all nine Al-Hurr frames. The canonical proposal matches SHA-256 60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a.",
+    "diff": "Passed git diff --check. Final review confirmed only the bounded UI trigger/layer, its focused regression test, brand lock and synchronized implementation records changed."
+  }
+}

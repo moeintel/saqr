@@ -5099,6 +5099,7 @@ input:focus-visible {
   }
   .regional-map-panel {
     position: relative;
+    isolation: isolate;
     min-width: 0;
     min-height: 555px;
     overflow: hidden;
@@ -5117,6 +5118,8 @@ input:focus-visible {
     gap: 24px;
   }
   .regional-map-panel > header { padding: 27px 31px 0; }
+  .regional-map-panel > .regional-map,
+  .regional-map-panel > .regional-map-status { position: relative; z-index: 2; }
   .regional-map-panel h3,
   .regional-agent-panel h3,
   .field-stream h3 {
@@ -6037,15 +6040,19 @@ input:focus-visible {
   .regional-falcon-presence {
     display: block;
     position: absolute;
-    z-index: 3;
-    top: calc(100% + 7px);
-    left: -5px;
-    width: 118px;
-    height: 126px;
+    z-index: 0;
+    top: -62px;
+    left: -18px;
+    width: 354px;
+    height: 378px;
     opacity: 0;
     pointer-events: none;
-    filter: drop-shadow(0 8px 12px rgb(0 0 0 / 26%));
-    animation: falcon-corner-presence 8.5s ease-in-out 420ms infinite both;
+    filter: saturate(.72) contrast(.92) drop-shadow(0 14px 22px rgb(0 0 0 / 24%));
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(135deg, #000 0%, rgb(0 0 0 / 94%) 54%, transparent 100%);
+    mask-image: linear-gradient(135deg, #000 0%, rgb(0 0 0 / 94%) 54%, transparent 100%);
+    transform-origin: 48% 42%;
+    will-change: transform, opacity;
   }
   .regional-falcon-frame {
     position: absolute;
@@ -6054,20 +6061,37 @@ input:focus-visible {
     inset: 0;
     object-fit: contain;
     opacity: 0;
-    animation-duration: 8.5s;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
-    animation-delay: 420ms;
   }
-  .regional-falcon-v12-frame-01 { animation-name: falcon-v12-frame-01; }
-  .regional-falcon-v12-frame-02 { animation-name: falcon-v12-frame-02; }
-  .regional-falcon-v12-frame-03 { animation-name: falcon-v12-frame-03; }
-  .regional-falcon-v12-frame-04 { animation-name: falcon-v12-frame-04; }
-  .regional-falcon-v12-frame-05 { animation-name: falcon-v12-frame-05; }
-  .regional-falcon-v12-frame-06 { animation-name: falcon-v12-frame-06; }
-  .regional-falcon-v12-frame-07 { animation-name: falcon-v12-frame-07; }
-  .regional-falcon-v12-frame-08 { animation-name: falcon-v12-frame-08; }
-  .regional-falcon-v12-frame-09 { animation-name: falcon-v12-frame-09; }
+  .regional-falcon-presence.is-entering {
+    animation: falcon-layer-presence 3.8s cubic-bezier(.22, .61, .36, 1) 220ms 1 both;
+  }
+  .regional-falcon-presence.is-entering .regional-falcon-frame {
+    animation-duration: 3.8s;
+    animation-iteration-count: 1;
+    animation-timing-function: linear;
+    animation-delay: 220ms;
+    animation-fill-mode: both;
+  }
+  .regional-falcon-v13-frame-01 { animation-name: falcon-v13-frame-01; }
+  .regional-falcon-v13-frame-02 { animation-name: falcon-v13-frame-02; }
+  .regional-falcon-v13-frame-03 { animation-name: falcon-v13-frame-03; }
+  .regional-falcon-v13-frame-04 { animation-name: falcon-v13-frame-04; }
+  .regional-falcon-v13-frame-05 { animation-name: falcon-v13-frame-05; }
+  .regional-falcon-v13-frame-06 { animation-name: falcon-v13-frame-06; }
+  .regional-falcon-v13-frame-07 { animation-name: falcon-v13-frame-07; }
+  .regional-falcon-v13-frame-08 { animation-name: falcon-v13-frame-08; }
+  .regional-falcon-v13-frame-09 { animation-name: falcon-v13-frame-09; }
+  .regional-falcon-v13-frame-10 { animation-name: falcon-v13-frame-10; }
+  .regional-falcon-v13-frame-11 { animation-name: falcon-v13-frame-11; }
+  .regional-falcon-v13-frame-12 { animation-name: falcon-v13-frame-12; }
+  .regional-falcon-v13-frame-13 { animation-name: falcon-v13-frame-13; }
+  .regional-falcon-v13-frame-14 { animation-name: falcon-v13-frame-14; }
+  .regional-falcon-v13-frame-15 { animation-name: falcon-v13-frame-15; }
+  .regional-falcon-v13-frame-16 { animation-name: falcon-v13-frame-16; }
+  .regional-falcon-v13-frame-17 { animation-name: falcon-v13-frame-17; }
+  .regional-falcon-v13-frame-18 { animation-name: falcon-v13-frame-18; }
+  .regional-falcon-v13-frame-19 { animation-name: falcon-v13-frame-19; }
+  .regional-falcon-v13-frame-20 { animation-name: falcon-v13-frame-20; }
 
   html[data-appearance="light"] body.editorial-v2 {
     --paper: #f4f1e9;
@@ -6192,36 +6216,53 @@ input:focus-visible {
   0%, 100% { transform: scale(.96); }
   50% { transform: scale(1.04); }
 }
-@keyframes falcon-corner-presence {
-  0%, 100% { opacity: 0; }
-  3.8%, 14.8% { opacity: .68; }
-  21.3% { opacity: 0; }
+@keyframes falcon-layer-presence {
+  0% { opacity: 0; transform: translate(-84px, -64px) scale(.74) rotate(-5deg); }
+  10% { opacity: .18; }
+  30% { opacity: .43; transform: translate(-18px, 9px) scale(.97) rotate(-1.25deg); }
+  46% { opacity: .44; transform: translate(3px, 15px) scale(1.02) rotate(.35deg); }
+  68% { opacity: .34; transform: translate(28px, -2px) scale(.95) rotate(1.4deg); }
+  88% { opacity: .14; }
+  100% { opacity: 0; transform: translate(114px, -86px) scale(.68) rotate(5deg); }
 }
-@keyframes falcon-v12-frame-01 { 0% { opacity: 1; } 2.66%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-02 { 0% { opacity: 0; } 2.66% { opacity: 1; } 5.33%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-03 { 0%, 2.66% { opacity: 0; } 5.33% { opacity: 1; } 7.99%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-04 { 0%, 5.33% { opacity: 0; } 7.99% { opacity: 1; } 10.65%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-05 { 0%, 7.99% { opacity: 0; } 10.65% { opacity: 1; } 13.31%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-06 { 0%, 10.65% { opacity: 0; } 13.31% { opacity: 1; } 15.98%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-07 { 0%, 13.31% { opacity: 0; } 15.98% { opacity: 1; } 18.64%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-08 { 0%, 15.98% { opacity: 0; } 18.64% { opacity: 1; } 21.3%, 100% { opacity: 0; } }
-@keyframes falcon-v12-frame-09 { 0%, 18.64% { opacity: 0; } 21.3%, 100% { opacity: 1; } }
+@keyframes falcon-reduced-presence {
+  0%, 100% { opacity: 0; }
+  18%, 72% { opacity: .32; }
+}
+@keyframes falcon-v13-frame-01 { 0%, 9.99% { opacity: 1; } 10%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-02 { 0%, 9.99% { opacity: 0; } 10.00%, 12.79% { opacity: 1; } 12.80%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-03 { 0%, 12.79% { opacity: 0; } 12.80%, 15.59% { opacity: 1; } 15.60%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-04 { 0%, 15.59% { opacity: 0; } 15.60%, 18.39% { opacity: 1; } 18.40%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-05 { 0%, 18.39% { opacity: 0; } 18.40%, 21.19% { opacity: 1; } 21.20%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-06 { 0%, 21.19% { opacity: 0; } 21.20%, 23.99% { opacity: 1; } 24.00%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-07 { 0%, 23.99% { opacity: 0; } 24.00%, 26.79% { opacity: 1; } 26.80%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-08 { 0%, 26.79% { opacity: 0; } 26.80%, 29.59% { opacity: 1; } 29.60%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-09 { 0%, 29.59% { opacity: 0; } 29.60%, 32.39% { opacity: 1; } 32.40%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-10 { 0%, 32.39% { opacity: 0; } 32.40%, 35.19% { opacity: 1; } 35.20%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-11 { 0%, 35.19% { opacity: 0; } 35.20%, 37.99% { opacity: 1; } 38.00%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-12 { 0%, 37.99% { opacity: 0; } 38.00%, 40.79% { opacity: 1; } 40.80%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-13 { 0%, 40.79% { opacity: 0; } 40.80%, 43.59% { opacity: 1; } 43.60%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-14 { 0%, 43.59% { opacity: 0; } 43.60%, 46.39% { opacity: 1; } 46.40%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-15 { 0%, 46.39% { opacity: 0; } 46.40%, 49.19% { opacity: 1; } 49.20%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-16 { 0%, 49.19% { opacity: 0; } 49.20%, 51.99% { opacity: 1; } 52.00%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-17 { 0%, 51.99% { opacity: 0; } 52.00%, 54.79% { opacity: 1; } 54.80%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-18 { 0%, 54.79% { opacity: 0; } 54.80%, 57.59% { opacity: 1; } 57.60%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-19 { 0%, 57.59% { opacity: 0; } 57.60%, 60.39% { opacity: 1; } 60.40%, 100% { opacity: 0; } }
+@keyframes falcon-v13-frame-20 { 0%, 60.39% { opacity: 0; } 60.4%, 100% { opacity: 1; } }
 
-.reduced-motion .regional-falcon-presence,
 .reduced-motion .regional-falcon-frame,
 .reduced-motion .regional-agent-route,
 .reduced-motion .regional-map-agent,
 .reduced-motion .agent-role-icon { animation: none !important; }
-.reduced-motion .regional-falcon-presence { opacity: .45; }
+.reduced-motion .regional-falcon-presence.is-entering { animation: falcon-reduced-presence 2.8s ease-out 180ms 1 both !important; }
 .reduced-motion .regional-falcon-frame { opacity: 0; }
-.reduced-motion .regional-falcon-v12-frame-05 { opacity: 1; }
+.reduced-motion .regional-falcon-v13-frame-10 { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .regional-falcon-presence,
   .regional-falcon-frame { animation: none !important; }
-  .regional-falcon-presence { opacity: .45; }
+  .regional-falcon-presence.is-entering { animation: falcon-reduced-presence 2.8s ease-out 180ms 1 both !important; }
   .regional-falcon-frame { opacity: 0; }
-  .regional-falcon-v12-frame-05 { opacity: 1; }
+  .regional-falcon-v13-frame-10 { opacity: 1; }
   .regional-agent-route,
   .regional-map-agent,
   .agent-role-icon { animation: none !important; }

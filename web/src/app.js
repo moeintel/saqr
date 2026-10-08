@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261007-2";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261007-3";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261006-7";
 import {
   decisionState,
@@ -166,7 +166,7 @@ function renderNavigation() {
     return `<button type="button" data-case="${item.id}" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
   }).join("");
 }
-function renderDesk() {
+function renderDesk({ playFalcon = false } = {}) {
   const cases = state.deskMode === "recorded" && state.portfolioSummary
     ? state.portfolioSummary.items
     : state.cases;
@@ -179,6 +179,7 @@ function renderDesk() {
     loadError: state.loadError || state.portfolioError,
     summary: state.portfolioSummary,
     activity: state.portfolioActivity,
+    playFalcon,
   });
   clearTimeout(deskLeaseTimer);
   if (state.deskMode === "recorded") {
@@ -296,7 +297,7 @@ function updateUrl(mode = "replace") {
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   state.current = null; state.supplier = null; state.workflowExpanded = false;
-  showPage("desk"); renderDesk(); updateUrl(navigate ? "push" : "replace");
+  showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
   window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
 }
