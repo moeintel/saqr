@@ -1,0 +1,95 @@
+{
+  "artifact": "Saqr Settings experience redesign \u00b7 separate review",
+  "date": "2026-10-08",
+  "state": "draft_for_bounded_approval",
+  "baseline_commit": "4ef9cb4",
+  "user_instruction": "Rethink the Settings Center radically and enhance its UI/UX as a professional SaaS, preserving its representation of the whole app and academic project.",
+  "conceptual_change": {
+    "before": "Three broad tabs, long stacked forms, anchor navigation and a large governance heading. Technical capabilities and academic evidence have compressed summaries.",
+    "after": "One focused Settings shell with searchable grouped navigation, compact context, fifteen direct-linkable task pages and purposeful edit/review dialogs. Operations trace and research explanation connect the existing mechanisms and source-linked evidence.",
+    "idea_implication": "No change to the complete sourcing purpose, intended users, ambition, five specialists, ACC methods, autonomous routine sourcing, Model Service or buyer commercial authority. Architecture is an additive read-only logical explanation."
+  },
+  "navigation": {
+    "My workspace": [
+      "Appearance",
+      "Reading & companion",
+      "Profile & defaults"
+    ],
+    "Administration": [
+      "Workspace overview",
+      "People & access",
+      "Operating configuration",
+      "Connections",
+      "Operations & trace",
+      "Release & audit"
+    ],
+    "Research & evidence": [
+      "Research overview",
+      "Architecture & agents",
+      "Data & reviewers",
+      "Experiment registry",
+      "Results & limitations",
+      "Source library"
+    ]
+  },
+  "behavior_changes": [
+    "Settings uses a contextual sidebar instead of displaying sourcing navigation and case lists alongside a second Settings index. Back to sourcing returns through the existing navigation guard. Other sourcing destinations retain their layout.",
+    "A small route registry maps each page and search keyword to one active destination. Browser history, current case context and legacy settings/system/research links resolve explicitly. Search filters Settings capabilities only.",
+    "Personal controls show real layout samples, loaded companion portraits, a reading-size sample, explicit pending/saved/error feedback and a review dialog before resetting personal preferences. Existing preference APIs and legacy import remain intact.",
+    "People lists use role summaries with inspect/edit dialogs. Change one role or case grant per existing API operation; review before/after and consequences before apply. Preserve permission denials, case scope and the last-administrator guard.",
+    "Operating configuration starts with the active version and recorded policy. Edit the same complete configuration fields in a draft dialog, then review before/after plus reason before creation. Operator validation and Release Owner activation remain separate existing actions.",
+    "Connections show model, discovery and mailbox status, credential presence and the existing external gates. No connect toggle or secret input implies readiness.",
+    "Operations surfaces the existing case-scoped System Record projection: specialist actions, ACC interventions, outbox, model-call measurements and activity/recovery. Missing measurements remain unknown. Protected recovery has an explicit action review and result/error state.",
+    "Academic pages retain exact dataset permission, eligible reviewer and allowlisted run controls. Creation forms open on demand; empty, loading, pending, permission-denied and validation-error states explain the next step. Frozen manifests and immutable result hashes remain visible.",
+    "Architecture explains five exact role names, evidence/state, assessment, seven ACC responses, shared Model Service, workflow validation and commercial controls from the locked source. It makes no new deployment or result claim.",
+    "Research overview and results show distinct NLP, Production and later capstone contributions, the exact locked working question, negative fixture finding, zero-model-call local replay and unrun controller comparison. Source inspection retains complete hashes and existing allowlisted routes.",
+    "Unchanged background polling preserves current page, field values, keyboard focus and open dialogs. Deliberate navigation is guarded for unsaved configuration or academic form input. Success/error messages appear beside the action."
+  ],
+  "required_live_files_after_approval": [
+    "web/src/settings-center.js",
+    "web/src/app.js",
+    "web/src/styles.css (Settings-scoped styles only)",
+    "web/src/index.html (cache keys and contextual Settings shell hook only)",
+    "web/src/settings-definition.js (small route/search registry and source-linked read-only architecture metadata)",
+    "web/tests/ focused Settings behavior tests",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/governance/implementation/ new dated bounded change record"
+  ],
+  "required_synchronization": "Source modules, cache keys and ignored static build; documentation records the implemented experience. No proposal or PDF regeneration.",
+  "preserved": [
+    "Locked Master Proposal and research question; exact roles/responsibilities and existing ACC choices",
+    "Brand bytes and existing assets; all source, assessment, experiment result and PDF bytes",
+    "Backend APIs, schemas, persistence, identity/access permissions, live-provider gates and commercial execution rules",
+    "Personal preference keys/import, role/case-grant separation, versioned configuration and academic run/result lifecycle",
+    "Other chat work and all non-Settings product flows"
+  ],
+  "excluded": [
+    "Phone/tablet redesign",
+    "Live discovery/mailbox adapters or supplier contact",
+    "Hosting, external identity-provider setup and credential entry",
+    "New datasets, evaluation jobs, training, research results or empirical claims",
+    "Professor share portal, export package or authentic supplier disclosure",
+    "New people/invite, notification, billing or account services without existing backend capability"
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:4326/preview.html",
+    "data": "Labelled sanitized local snapshot; source artifact hashes are computed from existing files. Prototype records live only in page memory.",
+    "side_effects": "No fetch, API writes, browser storage, real recovery, experiment execution or supplier communication."
+  },
+  "implementation_verification_after_approval": [
+    "Focused tests for routes, permissions, exact request payloads, version transitions, preserved claim limits and no unsupported controls",
+    "Backend pytest and web check/test/build",
+    "Desktop browser personal save/error/reset, membership denial/review, draft/validate/activate and dataset/reviewer/run lifecycle",
+    "Desktop inspection at 1280\u00d7800, 1440\u00d7900 and 1920\u00d71080; keyboard dialogs, reduced motion and no page-wide overflow",
+    "Polling focus/form/dialog continuity, Back/Forward, legacy links and return to the originating workspace/case",
+    "Final diff and protected source/brand/assessment/result/PDF hashes against approved baseline"
+  ],
+  "routing_detail": {
+    "new_query": "?view=settings&workspace=<existing workspace>&section=<allowlisted task page>",
+    "defaults": "Personal \u2192 Appearance; Administration \u2192 Workspace overview; Academic \u2192 Research overview",
+    "legacy": "Preserve existing settings/system/research URLs, old section anchors and case_id. Legacy System Record links open Operations & trace in the original case scope.",
+    "return": "Retain the originating destination/case in the active application session. Back to sourcing uses the existing unsaved-input navigation guard; direct-entry fallback is Command."
+  },
+  "source_display_detail": "Master Proposal is a read-only citation/lock-metadata record, not a newly exposed raw document route. Methods/results/protocol files continue through their existing authenticated allowlisted artifact routes. No backend endpoint is added."
+}

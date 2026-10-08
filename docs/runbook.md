@@ -24,11 +24,17 @@
 
 ## Settings Center operation
 
-1. **Personal:** choose the visual profile, canvas, reading scale, motion, Mira/Rami appearance and start destination. Reset affects those preferences only.
-2. **People and access:** Workspace Administrator assigns roles. A separate case grant is required for each case and may be assigned only when the administrator can already see that case.
-3. **Operating configuration:** Workspace Administrator creates a reasoned draft, Operator validates it, and Release Owner activates it. Failed validation leaves the version in draft with exact errors.
-4. **External adapters:** the first authentic category is event photography services in Abu Dhabi, UAE. Keep search and mailbox disabled. P4 still requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
-5. **Recovery and audit:** Operator runs recovery only within granted cases. Review the access log after role, grant, configuration or recovery changes.
+Settings has fifteen task pages grouped into **My workspace**, **Administration**, and **Research & evidence**. Its contextual sidebar replaces the sourcing rail while open. Search finds Settings capabilities; **Back to sourcing** returns to the originating destination or case. Direct links use `?view=settings&workspace=<personal|administration|academic>&section=<page>`. Legacy System links open **Operations & trace** with the same `case_id`; legacy research and section-anchor links retain their destination.
+
+1. **My workspace:** Appearance shows layout samples and Light/Dark choices. Reading & companion controls text size, motion and Mira/Rami. Profile & defaults sets the starting destination and reviews preference reset. Saves are per person; errors retain the previous saved choice.
+2. **People & access:** Inspect a member, change one responsibility or one visible case grant, then review before applying. Workspace Administrator does not inherit case visibility, recovery or commercial authority. The server prevents removal of the last administrator.
+3. **Operating configuration:** Prepare the existing fields and a reason, review the before/after, and create a draft. Operator validates it; Release Owner activates a validated version. Failed validation retains the draft and exact errors. Retention values record policy; they do not establish automated deletion.
+4. **Connections and release:** Inspect Model Service, discovery and mailbox status without secret entry. The authentic category remains event photography services in Abu Dhabi, UAE. Search and mailbox remain externally gated. Release & audit shows version history, release requirements and access decisions.
+5. **Operations & trace:** Choose a permitted case to inspect saved specialist actions, ACC interventions, outbox, model measurements and activity. Missing measurements remain unknown. Operator reviews recovery before running it. Buyer trace access does not grant administration access.
+
+Research overview, Architecture & agents, Data & reviewers, Experiment registry, Results & limitations and Source library expose the existing academic controls and source-linked evidence. The architecture is a read-only logical explanation. The Master Proposal is a citation with its full lock hash; methods/results use existing authenticated allowlisted artifact routes. No professor publication service is implied.
+
+Forms open on demand. Escape or deliberate navigation with unsaved input offers **Keep editing** or **Discard edits** inside the dialog; saved records remain intact. Back/Forward restores the current URL if navigation is blocked. Unchanged polling preserves page, field values, focus and open dialogs. Refresh records deliberately reloads the current server snapshot after the same unsaved-edit guard.
 
 ## Academic registry operation
 
