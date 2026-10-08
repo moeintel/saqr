@@ -1,0 +1,1169 @@
+{
+  "status": "Applied 4 October 2026 — approved editorial compression; proposed system, not submitted",
+  "wordingSource": "PROJECTS/REVIEWS/SOURCING_PRODUCTION_AND_SIX_TILES_2026-10-01/PROPOSAL.json",
+  "principle": "Choose structure from the relationship in the information; no body tables and no decorative card grid.",
+  "sections": [
+    {
+      "number": 1,
+      "title": "Project Title and Team Information",
+      "informationType": "Application and ownership",
+      "structure": "Editorial lead, seven-answer scan and compact byline",
+      "purpose": "Orient the reader before details.",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Autonomous Supply Market Research and Commercial Sourcing",
+          "sourceRefs": [
+            "01.1"
+          ],
+          "origin": "01.0"
+        },
+        {
+          "kind": "takeaway",
+          "text": "Broaden supplier choice and support better purchasing decisions",
+          "sourceRefs": [],
+          "origin": "01.1"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Autonomous supplier discovery, conversations, bounded negotiation and commercial comparison—with governed supplier/pricing knowledge for future requests and buyer-controlled commitments.",
+          "sourceRefs": [
+            "03.1",
+            "05.3"
+          ],
+          "origin": "01.2"
+        },
+        {
+          "kind": "scan",
+          "items": [
+            [
+              "Problem",
+              "Fragmented discovery, uneven evidence and non-equivalent offers."
+            ],
+            [
+              "Why it matters",
+              "Risk of missed suppliers, repeated follow-up and delayed decisions."
+            ],
+            [
+              "Proposal",
+              "Autonomous discovery, supplier engagement and supported comparison."
+            ],
+            [
+              "How it works",
+              "NLP/retrieval build state; assessment emits signals; inference-time ACC selects a response; workflow validates execution."
+            ],
+            [
+              "What changes",
+              "Manual coordination → autonomous sourcing within the buyer mandate."
+            ],
+            [
+              "Intended impact · to be tested",
+              "Broader market access, meaningful competition and better purchasing preparation; measure time and cost benefits."
+            ]
+          ]
+        },
+        {
+          "kind": "identity",
+          "headers": [
+            "Project identity",
+            "Proposed ownership"
+          ],
+          "rows": [
+            [
+              "Student",
+              "Mohammad Abu Jafar"
+            ],
+            [
+              "Professor and course",
+              "Manzoor Khan · MAAI7501 Artificial Intelligence in Production"
+            ],
+            [
+              "Assessment study",
+              "Reliable Autonomous Sourcing with Persistent Agent State"
+            ],
+            [
+              "Team and work packages",
+              "Additional team members and role allocation remain unconfirmed. Work packages: language interface, runtime integration and evaluation."
+            ]
+          ],
+          "sourceRefs": [
+            "01.2",
+            "01.3"
+          ],
+          "origin": "01.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Status: proposed course project. Not submitted, deployed or faculty approved.",
+          "sourceRefs": [
+            "01.3"
+          ],
+          "origin": "01.4"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Problem Definition",
+      "informationType": "Parallel problems and their consequences",
+      "structure": "Three open problem columns, causal chain, closing problem statement",
+      "purpose": "Distinguish three friction sources from the downstream operating risks.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Buyers need credible suppliers and comparable commercial offers",
+          "sourceRefs": [],
+          "origin": "02.0"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Procurement and sourcing professionals currently assemble supplier options and quotations across requests, catalogs, websites, supplier records, attachments and email threads. They verify suitability, clarify replies and reconstruct which evidence and commercial terms are current, supported and comparable.",
+          "sourceRefs": [
+            "02.1",
+            "02.2"
+          ],
+          "origin": "02.1"
+        },
+        {
+          "kind": "problems",
+          "items": [
+            [
+              "01 · Fragmented discovery and evidence",
+              "Familiar lists can miss credible alternatives; fragmented requests, documents and replies create repeated search, verification and follow-up."
+            ],
+            [
+              "02 · Moving requirements",
+              "A revised request or qualified supplier promise can invalidate an earlier comparison, forcing the buyer to identify what changed and rebuild the affected result."
+            ],
+            [
+              "03 · Non-equivalent offers",
+              "Quantities, exclusions, substitutions, validity and delivery charges can differ, making headline prices misleading and stored prices inapplicable."
+            ]
+          ],
+          "refs": [
+            "02.2",
+            "02.3",
+            "02.4",
+            "02.5",
+            "02.6",
+            "02.7"
+          ]
+        },
+        {
+          "kind": "subheading",
+          "text": "More concurrent cases make continuity an operating risk",
+          "sourceRefs": [],
+          "origin": "02.8"
+        },
+        {
+          "kind": "causal",
+          "text": "Disconnected updates → repeated reconciliation → stale comparisons, cross-case evidence, duplicate messages and uncontrolled model or tool cost. A document-reading assistant does not maintain case state and authority while cases wait, change or recover from interruption.",
+          "sourceRefs": [
+            "02.2"
+          ],
+          "origin": "02.9"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Evidence boundary: these business and operating risks require validation through interviews, permitted requests and quotation histories. Their frequency, buyer time, correction burden and commercial impact have not been measured; no organization-specific inefficiency or saving is claimed.",
+          "sourceRefs": [
+            "02.2",
+            "09.1"
+          ],
+          "origin": "02.10"
+        },
+        {
+          "kind": "statement",
+          "text": "Problem statement: sourcing professionals need credible supplier options beyond familiar lists, comparable evidence-backed offers and less repeated research and coordination, while preserving current requirements, safe communication, traceability and bounded operating cost.",
+          "sourceRefs": [
+            "02.3"
+          ],
+          "origin": "02.11"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Objectives and Expected Outcomes",
+      "informationType": "Measurable aims and academic timing",
+      "structure": "Numbered objectives, pull-out research questions, parallel Fall tracks and later capstone",
+      "purpose": "Keep objectives observable and avoid implying NLP must finish before Production.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Broader supplier choice, less sourcing effort, reusable knowledge",
+          "sourceRefs": [],
+          "origin": "03.0"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Main objective: build and evaluate a Phase 1 service that carries one sourcing category from discovery through qualification, routine supplier communication, bounded negotiation and supported comparison. Retain source-linked supplier/pricing knowledge, measure buyer effort and cost, and keep commitments with the buyer.",
+          "sourceRefs": [
+            "03.1"
+          ],
+          "origin": "03.1"
+        },
+        {
+          "kind": "objectives",
+          "headers": [
+            "Five measurable objectives",
+            "Evidence the project will produce"
+          ],
+          "rows": [
+            [
+              "01 · Complete useful work",
+              "Complete one category from intake to an evidence-backed recommendation or explicit incomplete result; measure usable-package rate, mandatory-condition coverage and buyer intervention."
+            ],
+            [
+              "02 · Recover safely",
+              "Test delayed or duplicate events, timeouts, retries, changed requests and restarts; measure recovery time, uncertain or duplicate sends, stale comparisons and isolation failures. Unauthorized actions and duplicate sends are defects."
+            ],
+            [
+              "03 · Preserve the evidence chain",
+              "Version request, evidence, quotation and action state; measure unsupported claims, freshness failures, stale or wrong-context use and mandatory-condition violations."
+            ],
+            [
+              "04 · Reproduce and operate",
+              "Replay a versioned run, recover from faults and demonstrate rollback; report latency, correct-completion throughput, errors, resource use and cost per successful package."
+            ],
+            [
+              "05 · Test the controller fairly",
+              "Compare ACC with fixed-workflow, strong general-agent and full-refresh baselines under matched model, tools, evidence and budget. Hold specialist allocation and the language component fixed; retain the simpler method if ACC does not justify its full cost."
+            ]
+          ],
+          "sourceRefs": [
+            "03.2"
+          ],
+          "origin": "03.2"
+        },
+        {
+          "kind": "subheading",
+          "text": "The deliverable includes the operating system and the evidence to assess it",
+          "sourceRefs": [],
+          "origin": "03.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Deliver a buyer-facing workflow and sourcing package containing current requirements, a qualified shortlist, sources, quotations, comparable terms, unresolved conditions and a supported recommendation—or an explicit incomplete result. Include adapters, persistent evidence, monitoring, recovery, deployment configuration, runbooks and reproducible evaluation. Live pilots require authorization.",
+          "sourceRefs": [
+            "03.3"
+          ],
+          "origin": "03.4"
+        },
+        {
+          "kind": "question_pair",
+          "headers": [
+            "Two questions",
+            "Runtime reliability and selective context intervention"
+          ],
+          "items": [
+            "AI in Production question: Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?",
+            "Working research question: Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?"
+          ],
+          "sourceRefs": [
+            "03.4",
+            "03.5",
+            "03.6"
+          ],
+          "origin": "03.5"
+        },
+        {
+          "kind": "contributions",
+          "headers": [
+            "Contribution boundary",
+            "What remains independently assessable"
+          ],
+          "rows": [
+            [
+              "AI in Production · Phase 1",
+              "Establish the complete workflow with structured updates and a fixed language component. NLP/retrieval construct state; assessment emits signals; inference-time ACC selects a response before workflow validation. Test ACC only after basic runtime reliability."
+            ],
+            [
+              "Applied NLP · concurrent",
+              "Independently test how extraction and retrieval construct evidence-linked requirements, quotation conditions and current state. Production does not depend on NLP success first."
+            ],
+            [
+              "Individual capstone · later",
+              "Integrate the complete system and test accumulated knowledge and later model specialization on fresh cases. Keep ACC fixed in SFT/DPO comparisons, attribute inherited work and follow applicable reuse conditions."
+            ]
+          ],
+          "sourceRefs": [
+            "03.7",
+            "05.1",
+            "05.10"
+          ],
+          "origin": "03.8"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Target Users and Use Case",
+      "informationType": "Workflow and participants",
+      "structure": "Five-stage flow, primary-user emphasis, supporting roles and inference-to-validation sequence",
+      "purpose": "Show what happens and who retains authority.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Routine supplier exchanges are autonomous; commercial commitments stay with the buyer",
+          "sourceRefs": [],
+          "origin": "04.0"
+        },
+        {
+          "kind": "visual",
+          "key": "usecase",
+          "sourceRefs": [
+            "04.2"
+          ],
+          "origin": "04.1"
+        },
+        {
+          "kind": "audience",
+          "headers": [
+            "Who interacts",
+            "What they need from the service"
+          ],
+          "rows": [
+            [
+              "Primary · sourcing professionals",
+              "Turn a purchasing request into supported, comparable options by providing requirements, documents, mandatory conditions, preferences and the authority mandate."
+            ],
+            [
+              "Requesters and buyers",
+              "Requesters clarify needs. Buyers receive offers, evidence, unresolved conditions and a supported recommendation—or incomplete result—and retain commercial authority."
+            ],
+            [
+              "Finance and operations",
+              "Review commercial comparisons and documented supplier/price observations."
+            ],
+            [
+              "Operators and reviewers",
+              "Operators manage incidents and releases; reviewers assess source support, errors and evaluation outputs."
+            ],
+            [
+              "Suppliers",
+              "Use permitted communications without access to internal records or competing offers."
+            ]
+          ],
+          "sourceRefs": [
+            "04.1",
+            "04.2"
+          ],
+          "origin": "04.2"
+        },
+        {
+          "kind": "subheading",
+          "text": "Each relevant reply or revision triggers a supported update",
+          "sourceRefs": [],
+          "origin": "04.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Specialists interpret messages and attachments, clarify gaps, follow up and negotiate within agreed limits. The workflow waits and resumes without approving every routine message. Relevant changes trigger rechecks; retained observations require permission and a freshness check before reuse.",
+          "sourceRefs": [
+            "04.2"
+          ],
+          "origin": "04.4"
+        },
+        {
+          "kind": "inference",
+          "headers": [
+            "Inference point",
+            "Execution boundary"
+          ],
+          "rows": [
+            [
+              "When and where",
+              "Interpret requests, documents and replies; retrieve evidence; propose the next sourcing action. Calls use a shared model interface in the API/worker service."
+            ],
+            [
+              "Before an external effect or comparison",
+              "Deterministic checks enforce schemas, versions, arithmetic, permissions, recipients and budgets."
+            ]
+          ],
+          "sourceRefs": [
+            "04.3"
+          ],
+          "origin": "04.5"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Why AI in production solution?",
+      "informationType": "Different responsibilities and methods",
+      "structure": "Three-part method framework and five open specialist entries",
+      "purpose": "Separate interpretation, deterministic enforcement and continuity without inventing a linear role pipeline.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "AI handles language variation; deterministic services enforce the rules",
+          "sourceRefs": [],
+          "origin": "05.0"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Requests, supplier descriptions and commercial conditions arrive in different formats. Language models can propose interpretations and actions with structured records, supporting passages and explicit unknowns; persistent workflow state carries the work across calls, delayed replies and interruptions.",
+          "sourceRefs": [
+            "05.1",
+            "05.2",
+            "05.3"
+          ],
+          "origin": "05.1"
+        },
+        {
+          "kind": "framework",
+          "headers": [
+            "Responsibility",
+            "Proposed method"
+          ],
+          "rows": [
+            [
+              "Interpret and propose",
+              "Use the language model for request, quotation and message interpretation, evidence matching and proposed sourcing actions."
+            ],
+            [
+              "Calculate and enforce",
+              "Use deterministic code for arithmetic, identifiers, schemas, versions, permissions and budget limits. The model does not set its own authority."
+            ],
+            [
+              "Coordinate over time",
+              "Persist conversations, planned sends and case state. Reconcile uncertain outcomes before retrying and recheck comparisons when evidence changes."
+            ]
+          ],
+          "sourceRefs": [
+            "05.1",
+            "05.2",
+            "05.4"
+          ],
+          "origin": "05.2"
+        },
+        {
+          "kind": "subheading",
+          "text": "Five bounded specialists apply established sourcing methods",
+          "sourceRefs": [
+            "05.5"
+          ],
+          "origin": "05.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "An agent is a bounded AI worker with a defined task, permitted tools, structured inputs and outputs, and explicit authority limits. The five specialists may share the same language model.",
+          "sourceRefs": [
+            "05.6"
+          ],
+          "origin": "05.4"
+        },
+        {
+          "kind": "specialists",
+          "headers": [
+            "Role",
+            "Method, in plain language"
+          ],
+          "rows": [
+            [
+              "Sourcing Brief Agent",
+              "Requirements decomposition: preserve specifications, quantities, deadlines, mandatory conditions, preferences, authority limits and unresolved questions; prepare RFQ/specification content or, for services, an SOW without inventing buyer priorities."
+            ],
+            [
+              "Market Research Agent",
+              "Market mapping and evidence triangulation: search broadly and check each important claim against suitable sources; copied claims are not independent evidence."
+            ],
+            [
+              "Qualification Agent",
+              "Stage-gate qualification and risk-based due diligence: check mandatory conditions before scoring preferences and investigate higher-risk claims more deeply."
+            ],
+            [
+              "Outreach & Negotiation Agent",
+              "Durable workflow: use the confirmed request package; record each authorized conversation, wait for replies, resume safely and reconcile uncertain sends. Routine messages and bounded negotiation stay within the buyer mandate."
+            ],
+            [
+              "Commercial Comparison Agent",
+              "Total Cost of Ownership (TCO) considers acquisition and relevant documented lifecycle costs. Multi-criteria decision analysis (MCDA) compares cost, delivery and other buyer-defined criteria."
+            ]
+          ],
+          "sourceRefs": [
+            "05.7"
+          ],
+          "origin": "05.5"
+        },
+        {
+          "kind": "subheading",
+          "text": "The ACC must demonstrate an advantage beyond strong existing approaches",
+          "sourceRefs": [],
+          "origin": "05.6"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The complete application discovers suppliers beyond the database, researches permitted evidence, manages RFQs and attachments within mandate, compares supported terms and retains dated observations. ACC uses assessment signals before workflow execution; it is not NLP, the inference engine or the runtime. SFT and DPO remain separate later model-specialization work. No certification, originality or measured commercial benefit is claimed.",
+          "sourceRefs": [
+            "05.8",
+            "05.9"
+          ],
+          "origin": "05.7"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The complete application still discovers suppliers beyond the database, researches public or applicable official evidence, manages RFQs and attachments autonomously within mandate, compares supported terms and retains dated observations. Within that application, NLP and retrieval understand evidence and construct current state. The uncertainty assessment produces signals; the ACC uses them as an inference-time agentic control component before workflow execution. The ACC is not NLP, the inference engine or the agent runtime. SFT and DPO remain separate later post-training/model-specialization work. These methods establish no certification, endorsement, originality or measured commercial benefit.",
+          "sourceRefs": [
+            "05.3",
+            "05.4",
+            "05.10"
+          ],
+          "origin": "05.8"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Deployment Strategy",
+      "informationType": "Deployment time, recovery and ownership",
+      "structure": "Environment timeline, recovery sequence and decision-right lanes",
+      "purpose": "Connect expansion to authorization, measurement and named responsibilities.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Expand deployment only within an authorized, measured operating envelope",
+          "sourceRefs": [],
+          "origin": "06.0"
+        },
+        {
+          "kind": "visual",
+          "key": "deployment",
+          "sourceRefs": [
+            "06.1",
+            "06.3",
+            "06.5"
+          ],
+          "origin": "06.1"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Start with a containerized API and worker, persistent case evidence, one mailbox, one category and bounded concurrency on an isolated CPU host with a budgeted model API. Keep development, replay and pilot environments separate.",
+          "sourceRefs": [
+            "06.1",
+            "06.5"
+          ],
+          "origin": "06.2"
+        },
+        {
+          "kind": "subheading",
+          "text": "Recovery begins by resolving what happened externally",
+          "sourceRefs": [],
+          "origin": "06.3"
+        },
+        {
+          "kind": "visual",
+          "key": "recovery",
+          "sourceRefs": [
+            "06.2",
+            "06.3"
+          ],
+          "origin": "06.4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Persist outbound intent. After a timeout, delayed reply or restart, reconcile uncertain external effects before retrying, resume from the durable checkpoint and revalidate current request and evidence versions. Unresolved material conditions produce an incomplete result.",
+          "sourceRefs": [
+            "06.1",
+            "06.2"
+          ],
+          "origin": "06.5"
+        },
+        {
+          "kind": "authority",
+          "headers": [
+            "Governance owner",
+            "Decision or control"
+          ],
+          "rows": [
+            [
+              "Buyer",
+              "Set the mandate and approve commitments, exceptions and material changes. Keep permitted categories, users, destinations, actions and budgets explicit."
+            ],
+            [
+              "Operator",
+              "Stop new actions, preserve checkpoints, reconcile in-flight sends and resume from a known durable state."
+            ],
+            [
+              "Release owner",
+              "Version and test the application, configuration and model interface together. Use held-out and fault tests before a limited canary; retain the evaluated baseline for rollback."
+            ],
+            [
+              "Data owner",
+              "Decide access, retention, deletion and permitted training use before confidential data or real communications enter the service."
+            ]
+          ],
+          "sourceRefs": [
+            "06.3",
+            "06.4"
+          ],
+          "origin": "06.6"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Exercise declared concurrency and measure queueing, throughput, latency, resource use and errors before expanding. Provider, queue, database and vector-store choices remain open; any pilot depends on access and governance gates.",
+          "sourceRefs": [
+            "06.5",
+            "06.3"
+          ],
+          "origin": "06.7"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Production Architecture",
+      "informationType": "Components, interfaces and conditional intervention",
+      "structure": "Production architecture, handoff contract and integrated ACC operating reference",
+      "purpose": "Show each responsibility once and keep control separate from execution authority.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "One durable workflow owns execution across five specialist roles",
+          "sourceRefs": [],
+          "origin": "07.0"
+        },
+        {
+          "kind": "runtime",
+          "sourceRefs": [
+            "07.1",
+            "07.4"
+          ],
+          "origin": "07.1"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The buyer workspace and case API connect to permitted search, documents and mailbox adapters through one durable workflow. Five specialists share case state while the workflow owns handoffs, waiting, retries, authority policy, the outbox and execution. Component boxes describe responsibilities, not separate servers.",
+          "sourceRefs": [
+            "07.2",
+            "07.3"
+          ],
+          "origin": "07.2"
+        },
+        {
+          "kind": "layers",
+          "headers": [
+            "System responsibility",
+            "What must remain explicit"
+          ],
+          "rows": [
+            [
+              "AI and context core",
+              "Shared model interface; NLP/retrieval construct state; assessment emits source-linked signals; ACC selects an inference-time response before workflow validation."
+            ],
+            [
+              "Persistent evidence",
+              "Versioned cases and requirements, immutable sources, supplier/claim/quotation records, dated prices and an action/event ledger."
+            ],
+            [
+              "Evaluation and release",
+              "Traces, replay, review data, monitoring, cost records, versioned releases and rollback. Hidden evaluation truth never enters runtime."
+            ]
+          ],
+          "sourceRefs": [
+            "07.3"
+          ],
+          "origin": "07.3"
+        },
+        {
+          "kind": "acc_reference",
+          "sourceRefs": [
+            "07.4",
+            "07.5",
+            "07.6",
+            "07.7",
+            "07.8"
+          ],
+          "origin": "07.ACC"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "MLOps / LLMOps / Lifecycle Management",
+      "informationType": "Lifecycle and release evidence",
+      "structure": "Release cycle, artifact groups and retraining trigger statement",
+      "purpose": "Show the records and decisions needed to reproduce, compare and revert a release.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Every release must be reproducible, comparable and reversible",
+          "sourceRefs": [],
+          "origin": "08.0"
+        },
+        {
+          "kind": "visual",
+          "key": "lifecycle",
+          "sourceRefs": [
+            "08.1"
+          ],
+          "origin": "08.1"
+        },
+        {
+          "kind": "release_evidence",
+          "headers": [
+            "Lifecycle obligation",
+            "Record or decision required"
+          ],
+          "rows": [
+            [
+              "Version the whole system",
+              "Code and dependency locks; schemas; data and split hashes; prompts and retrieval snapshots; model/provider or adapter releases; controller rules and thresholds; deployment configuration."
+            ],
+            [
+              "Reproduce the run",
+              "Keep an immutable run manifest with seeds, resource settings and original permitted inputs. Another team member can replay that configuration."
+            ],
+            [
+              "Track experiments and review",
+              "Link evidence references, outputs, actions, costs and outcomes to release and case versions. Review missing fields, source changes, errors and quality degradation; preserve reviewer disagreement and correction provenance."
+            ],
+            [
+              "Test a candidate before replacement",
+              "Compare with the frozen baseline on clean, revised, conflicting and failure cases. Declare quality, safety, latency and cost tolerances before held-out evaluation; use staged release and demonstrate rollback after a failed gate."
+            ]
+          ],
+          "sourceRefs": [
+            "08.1"
+          ],
+          "origin": "08.2"
+        },
+        {
+          "kind": "subheading",
+          "text": "A quality shift triggers diagnosis before retraining",
+          "sourceRefs": [],
+          "origin": "08.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The initial Production service keeps a fixed language component. A reviewed quality or distribution shift first triggers checks of data, retrieval, prompts and configuration. SFT/DPO remain separate later post-training/model-specialization work with permitted review data, separate resources and ACC held fixed in model comparisons.",
+          "sourceRefs": [
+            "08.1"
+          ],
+          "origin": "08.4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Monitor quality, latency, timeouts, isolation, outbound uncertainty and spend. A breached tolerance stops affected actions, reconciles external effects, preserves incident traces and restores the evaluated baseline.",
+          "sourceRefs": [
+            "08.1"
+          ],
+          "origin": "08.5"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Monitoring and Evaluation",
+      "informationType": "Metrics, evidence, comparators and evaluation safeguards",
+      "structure": "Monitoring lenses, evidence ladder, study-number strip, open comparison and numbered principles",
+      "purpose": "Distinguish planned measurements from results and compare four policies under shared conditions.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Judge the service by usable outcomes, safe recovery and full operating cost",
+          "sourceRefs": [],
+          "origin": "09.0"
+        },
+        {
+          "kind": "visual",
+          "key": "monitoring",
+          "sourceRefs": [
+            "09.5"
+          ],
+          "origin": "09.1"
+        },
+        {
+          "kind": "subheading",
+          "text": "Authentic cases establish relevance; controlled replay exposes failures",
+          "sourceRefs": [],
+          "origin": "09.2"
+        },
+        {
+          "kind": "evidence_ladder",
+          "headers": [
+            "Evidence route",
+            "What it can establish"
+          ],
+          "rows": [
+            [
+              "Authentic permitted material",
+              "Requests, quotations, correspondence and permitted public or official evidence; annotate requirements, commercial conditions, support and final case state."
+            ],
+            [
+              "First milestone",
+              "Inspect one shareable request and related quotations/correspondence; confirm category and access, then reproduce the sandbox workflow."
+            ],
+            [
+              "Controlled replay",
+              "Inject delayed replies, revisions, duplicate events, timeouts, restarts, interruptions and changed terms."
+            ],
+            [
+              "Conditional live evidence",
+              "Only an authorized pilot can support claims about supplier response, realized savings or commercial success; simulation cannot."
+            ]
+          ],
+          "sourceRefs": [
+            "09.1",
+            "09.2"
+          ],
+          "origin": "09.3"
+        },
+        {
+          "kind": "study_numbers",
+          "text": "40 sourcing episodes · 240 main runs · separately budgeted diagnostics",
+          "sourceRefs": [],
+          "origin": "09.4"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Provisional study: 40 sourcing episodes and 240 main runs, a separate ablation allowance and a conditional authorized pilot of 5–10 requests. Section 11's 12-episode resource screen is a different measurement.",
+          "sourceRefs": [
+            "09.4",
+            "11.3"
+          ],
+          "origin": "09.5"
+        },
+        {
+          "kind": "comparison",
+          "headers": [
+            "Comparison",
+            "What is being tested"
+          ],
+          "rows": [
+            [
+              "A · Fixed sourcing workflow",
+              "A strong fixed workflow carrying the same business actions."
+            ],
+            [
+              "B · Strong general agent",
+              "Strong prompting, case isolation, version tracking and retrieval."
+            ],
+            [
+              "C · Full refresh",
+              "Reconstruct working context and rebuild the comparison from all current permitted evidence after relevant change."
+            ],
+            [
+              "D · Adaptive Context Controller",
+              "The same agent and evidence store with adaptive context intervention."
+            ]
+          ],
+          "sourceRefs": [
+            "09.3",
+            "05.8"
+          ],
+          "origin": "09.6"
+        },
+        {
+          "kind": "subheading",
+          "text": "Match capabilities and budgets to isolate the context policy",
+          "sourceRefs": [],
+          "origin": "09.8"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Also monitor missing values, provenance, input quality, prediction/distribution shifts and reviewed errors across suppliers or categories where interpretation is supported. Missing evidence is not supplier inferiority. Report TTFT and GPU telemetry only when the serving setup exposes them.",
+          "sourceRefs": [
+            "09.2",
+            "09.3",
+            "09.4",
+            "09.8"
+          ],
+          "origin": "09.9"
+        },
+        {
+          "kind": "principles",
+          "headers": [
+            "Evaluation safeguard",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "Prevent leakage",
+              "Keep related requests, suppliers, quotation revisions and message chains together. Exclude future replies from earlier decision-time evidence; hidden labels and oracle state are evaluation-only."
+            ],
+            [
+              "Freeze before testing",
+              "Tune only on development cases. Freeze model/tool/evidence access and budgets, repeat stochastic runs and report paired case-level uncertainty."
+            ],
+            [
+              "Declare useful improvement",
+              "Before held-out evaluation, set a practical completion-gain target at matched cost or a cost-saving target with an explicit quality tolerance. Set latency, recovery and resource limits from development measurements."
+            ],
+            [
+              "Treat unsafe actions as defects",
+              "Unauthorized actions, cross-case leakage and duplicate sends are defects, not acceptable quality trade-offs. No target is claimed as already met."
+            ],
+            [
+              "Publish the full outcome",
+              "Report harmful interventions, blocked valid work, incomplete cases and negative or inconclusive results. Retain the strong fixed workflow if adaptation does not improve complete packages or operating effort at comparable quality."
+            ]
+          ],
+          "sourceRefs": [
+            "09.3",
+            "09.6",
+            "09.7"
+          ],
+          "origin": "09.10"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Monitoring also tracks missing values and provenance, input quality, prediction/distribution shifts and reviewed errors across suppliers or categories where the data supports interpretation. Missing evidence does not prove supplier inferiority. Keep language/evidence monitoring distinct from the NLP course experiments. TTFT and GPU telemetry are reported only when the serving setup exposes them.",
+          "sourceRefs": [
+            "09.5"
+          ],
+          "origin": "09.11"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Security, Privacy and Responsible AI",
+      "informationType": "Risks and controls",
+      "structure": "Three grouped control layers: protect inputs, support comparison, enforce authority",
+      "purpose": "Make controls legible through their purpose rather than a repeated row schema.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "Authority, evidence and confidentiality constrain every sourcing action",
+          "sourceRefs": [],
+          "origin": "10.0"
+        },
+        {
+          "kind": "risk_controls",
+          "headers": [
+            "Risk",
+            "Proposed control"
+          ],
+          "rows": [
+            [
+              "Unauthorized access or API abuse",
+              "Authenticate clients; authorize each case, source and action. Use case-scoped roles, least-privilege credentials, destination allowlists, schema/input validation and rate limits."
+            ],
+            [
+              "Malicious documents, pages or email",
+              "Treat external text as untrusted evidence. Isolate document/crawler execution; keep credentials and secrets outside prompts and code."
+            ],
+            [
+              "Personal or commercial data leakage",
+              "Encrypt remote transport and redact traces before sharing. Preserve source provenance and permission scope; separate competitors’ offers and agree retention/deletion with the data owner. Public access alone does not settle reuse rights."
+            ],
+            [
+              "Unpermitted training use",
+              "Keep buyer corrections separate from model output. Training use requires explicit permission."
+            ],
+            [
+              "Unfair or unsupported supplier conclusions",
+              "Apply mandatory qualification gates before preference scoring. Use buyer-defined criteria and weights; expose evidence and assumptions. Review unsupported exclusions and uneven evidence coverage. Model confidence is not supplier quality."
+            ],
+            [
+              "Misleading commercial comparisons",
+              "Total Cost of Ownership includes only declared, documented cost categories. Unknown costs stay unknown; multi-criteria comparison makes the buyer’s trade-offs visible."
+            ],
+            [
+              "Actions outside the mandate",
+              "Record recipient and follow-up limits. Routine exchanges proceed autonomously within mandate; commitments, exceptions and material changes go to the buyer. Operators control incidents and releases; reviewers assess evidence and errors."
+            ]
+          ],
+          "sourceRefs": [
+            "10.1",
+            "10.2",
+            "10.3",
+            "10.4",
+            "10.5"
+          ],
+          "origin": "10.1"
+        },
+        {
+          "kind": "subheading",
+          "text": "Technical success does not authorize live use",
+          "sourceRefs": [],
+          "origin": "10.2"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Live use still requires the relevant permissions and governance decisions. The controller may cost as much as rebuilding, and some cases may contain little interference. Report that outcome and retain the strong baseline if there is no useful advantage. A negative experiment does not silently replace the protected context/state research area.",
+          "sourceRefs": [
+            "10.5",
+            "10.6"
+          ],
+          "origin": "10.3"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Cost and Resource Estimation",
+      "informationType": "Planning quantities, cost scope and next gate",
+      "structure": "Big planning numbers, separate resource-screen calculation, cost tree and next-milestone statement",
+      "purpose": "Prevent confusion between screen calls, study runs and the wider research programme.",
+      "blocks": [
+        {
+          "kind": "takeaway",
+          "text": "The initial resource envelope is provisional—and smaller than the full research programme",
+          "sourceRefs": [],
+          "origin": "11.0"
+        },
+        {
+          "kind": "planning_numbers",
+          "headers": [
+            "Planning number",
+            "Scope and limit"
+          ],
+          "rows": [
+            [
+              "110–155 technical hours",
+              "Initial build and stated development/evaluation milestones. Learning, data acquisition and added domain review are separate; team allocation is unconfirmed."
+            ],
+            [
+              "USD 400 provisional ceiling",
+              "Initial scoped system sized around 240 main runs; neither approved funding, vendor quotation nor a budget for the full research programme."
+            ],
+            [
+              "12 screening episodes",
+              "Preliminary call measurement: 3 development cases × 1 setting × 2 methods × 2 repeats."
+            ],
+            [
+              "At most 240 screen calls",
+              "12 episodes × 20 actor, control and verification calls. Exhaustion returns an incomplete result; this is not the final task limit."
+            ]
+          ],
+          "sourceRefs": [
+            "11.1",
+            "11.2",
+            "11.3"
+          ],
+          "origin": "11.1"
+        },
+        {
+          "kind": "subheading",
+          "text": "The screen prices model calls only",
+          "sourceRefs": [],
+          "origin": "11.2"
+        },
+        {
+          "kind": "calculation",
+          "text": "Illustrative call: 4,000 input + 500 output tokens. At 240 screen calls: 960,000 input and 120,000 output tokens. Hypothetical USD 1 / USD 4 per million input/output tokens gives USD 1.44; triple rates give USD 4.32. These are sensitivity calculations, not vendor prices or total operating cost.",
+          "sourceRefs": [
+            "11.1"
+          ],
+          "origin": "11.3"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The 240 screen calls measure preliminary model-call sizing; the 240 main runs evaluate the system. They are different units. Measure three development cases before revising token lengths, call caps and annotation time.",
+          "sourceRefs": [
+            "11.1",
+            "11.2",
+            "11.3"
+          ],
+          "origin": "11.4"
+        },
+        {
+          "kind": "resource_tree",
+          "headers": [
+            "Resource to price",
+            "What the estimate must include"
+          ],
+          "rows": [
+            [
+              "Model, APIs and external tools",
+              "Input/output tokens plus search/crawler, mailbox and other API charges, recorded by environment and case."
+            ],
+            [
+              "Compute and hosting",
+              "Isolated CPU environment, worker uptime and optional GPU time. Capacity and API funding are unconfirmed; no dedicated GPU is assumed."
+            ],
+            [
+              "Storage and data services",
+              "Source objects, database, logs and backups; separate offline collection cost from per-task operation."
+            ],
+            [
+              "Tools and people",
+              "Python, Git, containers and experiment logs; development, review and operations. Annotation time and team allocation remain unconfirmed."
+            ],
+            [
+              "Studies beyond the screen",
+              "Price broader baselines, ablations, reruns and any live pilot separately. Accumulated-knowledge and model-specialization work needs its own reviewed resource plan."
+            ]
+          ],
+          "sourceRefs": [
+            "11.1",
+            "11.2",
+            "11.3"
+          ],
+          "origin": "11.5"
+        },
+        {
+          "kind": "subheading",
+          "text": "Commit resources only after the access and ownership decisions",
+          "sourceRefs": [],
+          "origin": "11.6"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Confirm authentic data and permissions, category, reviewers, mailbox/search access, hosting, model/provider, compute, team allocation and faculty reuse conditions before build or live-pilot commitment. No commercial integration, budget approval or supervision acceptance is assumed.",
+          "sourceRefs": [
+            "11.4"
+          ],
+          "origin": "11.7"
+        },
+        {
+          "kind": "next_step",
+          "text": "Next milestone: inspect one authentic, shareable request and its quotations or correspondence; confirm the category and source/mailbox access before reproducing the sandbox workflow.",
+          "source": "Same first milestone already present in Section 9; no new commitment."
+        }
+      ]
+    }
+  ],
+  "scan": [
+    [
+      "Problem",
+      "Changing requests and uneven supplier evidence."
+    ],
+    [
+      "Why it matters",
+      "Repeated reconciliation, stale comparisons and unsafe-action risks."
+    ],
+    [
+      "Proposal",
+      "A persistent, autonomous sourcing workflow."
+    ],
+    [
+      "How it works",
+      "Specialists propose; uncertainty assessment informs the ACC; the workflow validates execution."
+    ],
+    [
+      "What changes",
+      "Manual coordination → routine autonomy within the buyer mandate."
+    ],
+    [
+      "Intended impact · to be tested",
+      "More usable packages, less buyer intervention and controlled operating cost."
+    ],
+    [
+      "Next milestone",
+      "Inspect one authentic permitted case; measure three development cases."
+    ]
+  ],
+  "semanticNotes": [
+    "Substantive paragraphs, list items and former table cells are unchanged from Pass 1. Table header labels are retained as component captions.",
+    "The opening scan and closing next-milestone statement summarize existing content; expected impact is expressly to be tested.",
+    "The five specialist roles are coordinated responsibilities, not a fixed sequential pipeline.",
+    "The ACC intervention branches are conditional and may combine; sufficient evidence for clarification is not sufficient evidence for a purchasing recommendation.",
+    "Only planning quantities receive big-number treatment. No result or percentage improvement is invented.",
+    "The seven existing visual concepts remain, expressed with native document structure. Architecture responsibilities, relationships and labels are retained with readable type and an inset from the prose.",
+    "ACC is consistently an inference-time agentic control component within the AI and context core. NLP/retrieval construct state; context/state assessment produces signals; the durable workflow validates and executes. SFT/DPO remain later post-training/model-specialization work."
+  ],
+  "presentationWordingChange": {
+    "status": "Approved and applied 4 October 2026",
+    "review": "PROJECTS/REVIEWS/SOURCING_PRODUCTION_BODY_EDITORIAL_AUDIT_2026-10-04/AUDIT.md",
+    "scope": "Compress repeated exposition and rebalance the eleven-section Production proposal without changing project scope, protected questions, study design or resource boundaries."
+  },
+  "architectureUpdate": {
+    "main": "Formal component boundaries, labeled directed interfaces, durable records and a separate offline evaluator.",
+    "supplement": "An initially collapsed ACC diagram shows the Phase 1 proposal-assessment-intervention loop, five outcomes, repair/revision feedback, execution gates and case updates.",
+    "scope": "Presentation of the existing approved architecture only. No new service, authority, deployment topology, learned policy or empirical result."
+  }
+}

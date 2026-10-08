@@ -22,3 +22,9 @@ This repository is the active authority for Saqr application code, tests, evalua
 - Official exports: `exports/`
 
 The repository move changes file locations only. It does not change the approved product idea, proposal wording, research questions, architecture, agent responsibilities, K2 boundary, business controls or buyer authority.
+
+## Independent AI project workspace — 8 October 2026
+
+`web/src/ai-project/` contains the user-requested complete five-tab presentation copy: Master Proposal, Academic plan, AI in Production, Applied NLP and Supporting Appendix. Original headers, formatting, illustrations, fonts, source details, PDFs and PowerPoint are local to Saqr. Open **AI project** below Settings Center or from the Settings sidebar. Saqr serves the workspace through its existing server; StudyBook does not need to run.
+
+The copy is a versioned snapshot. `governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json` records imported source paths and exact hashes. Only local URLs in five copied JavaScript files are relocated; original source wording, styles and exports are preserved. The controlled Master Proposal and its source lock remain the semantic authority. Future approved revisions must synchronize the affected local presentation and exports, preserve the predecessor and update the snapshot record.

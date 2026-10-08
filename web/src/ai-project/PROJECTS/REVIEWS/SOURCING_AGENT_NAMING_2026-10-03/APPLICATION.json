@@ -1,0 +1,264 @@
+{
+  "date": "2026-10-03",
+  "status": "approved in conversation",
+  "userApproval": "apporve, check all and make sure all ok and ensure full semantics",
+  "archive": "PROJECTS/ARCHIVE/BEFORE_AGENT_NAMING_2026-10-03",
+  "conceptualBefore": "Five bounded roles were named Request Definition Agent, Market Research Agent, Supplier Qualification Agent, Supplier Communication Agent and Commercial Comparison Agent. RFQ preparation sat mainly in the communication stage, so the buyer-facing and market-facing transformation was not explicit in the first role name.",
+  "conceptualAfter": "Keep five bounded roles. Rename only Request Definition to Sourcing Brief, Supplier Qualification to Qualification, and Supplier Communication to Outreach & Negotiation. Keep Market Research and Commercial Comparison. The Sourcing Brief Agent defines the buyer brief and market-request content; Outreach & Negotiation uses the confirmed package for authorized supplier exchanges and bounded negotiation.",
+  "approvedNames": [
+    "Sourcing Brief Agent",
+    "Market Research Agent",
+    "Qualification Agent",
+    "Outreach & Negotiation Agent",
+    "Commercial Comparison Agent"
+  ],
+  "protectedMeaning": [
+    "five specialist agents",
+    "Market Research Agent unchanged",
+    "Commercial Comparison Agent unchanged",
+    "ACC remains a non-agent inference-time control component",
+    "buyer retains commitments, awards, contracts and payments",
+    "bounded negotiation only within the buyer mandate",
+    "research questions, course boundaries, evaluation plans, resources, scores and status unchanged"
+  ],
+  "mappedPaths": [
+    "PROJECTS/IDEAS/harness-executive-control.md",
+    "PROJECTS/IDEAS/harness-executive-control/README.md",
+    "PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+    "PROJECTS/IDEAS/harness-executive-control/project.json",
+    "PROJECTS/IDEAS/ranking.html",
+    "PROJECTS/PROJECT_AUDIT.md",
+    "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-09-25.md",
+    "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_PROPOSAL_2026-09-24.md",
+    "PROJECTS/REQUIREMENTS/sourcing-production-information-architecture.json",
+    "PROJECTS/REQUIREMENTS/sourcing-production-visuals.json",
+    "PROJECTS/REVIEWS/SOURCING_AI_IT_BLUEPRINT_2026-09-29/AI_IT_BLUEPRINT.md",
+    "PROJECTS/REVIEWS/SOURCING_IMPLEMENTATION_PROPOSAL_2026-09-27/PROPOSAL_BASELINE.md",
+    "PROJECTS/REVIEWS/SOURCING_PRODUCTION_AND_SIX_TILES_2026-10-01/PROPOSAL.json",
+    "STUDYBOOK/APP/project-data.js",
+    "STUDYBOOK/APP/proposal-pdfs/ai-it-blueprint-manifest.json",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-acc-technical-reference.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-it-blueprint.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-implementation-baseline.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-project-and-blueprint.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_proposal_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_it_blueprint_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_full_business_proposal_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_implementation_baseline_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_project_and_ai_it_blueprint_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_supporting_appendix_mohammad_abujafar.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/download-names-manifest.json",
+    "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-capstone.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-nlp.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-production.pdf",
+    "STUDYBOOK/APP/proposal-pdfs/implementation-baseline-manifest.json",
+    "STUDYBOOK/APP/proposal-pdfs/manifest.json",
+    "STUDYBOOK/APP/proposal-pdfs/production-integration-manifest.json",
+    "STUDYBOOK/APP/scripts/ai-it-blueprint.mjs",
+    "STUDYBOOK/APP/scripts/approved-acc-reconciliation.mjs",
+    "STUDYBOOK/APP/scripts/approved-production-01-layout-parity.mjs",
+    "STUDYBOOK/APP/scripts/implementation-proposal.mjs",
+    "STUDYBOOK/APP/scripts/production-editorial.py",
+    "STUDYBOOK/APP/scripts/validate-project-decisions.mjs",
+    "STUDYBOOK/APP/sourcing-ai-it-blueprint-data.js",
+    "STUDYBOOK/APP/sourcing-implementation-data.js",
+    "STUDYBOOK/APP/sourcing-production-data.js",
+    "STUDYBOOK/APP/sourcing-slides.js"
+  ],
+  "files": [
+    {
+      "path": "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_PROPOSAL_2026-09-24.md",
+      "beforeSha256": "a330b73b9ee890c3fb3147fef4bd08324f489af595a77d68cd3b1c4796f983bd",
+      "sha256": "8f38dcc558ae1209208ea3a7e8944596f64740fa78bf25df8b157bd4bc263373"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-09-25.md",
+      "beforeSha256": "fb1a5dddceaa68144e86945912540bfd41878a11c7285ad802fc9e9e9ac0146f",
+      "sha256": "888240f4552284d9a4b9f86f55d9be1d4af7873f393a502bc787eaf3c59f1fd0"
+    },
+    {
+      "path": "PROJECTS/REVIEWS/SOURCING_IMPLEMENTATION_PROPOSAL_2026-09-27/PROPOSAL_BASELINE.md",
+      "beforeSha256": "7a5a0684b8fc8d9ef8f9ebc049f006112e4c981a8d255aa60ba615a9ebe03463",
+      "sha256": "e850799979f98732a26c8e86b6da11e84f047e687cfdd6f664ef5c6860faf0f7"
+    },
+    {
+      "path": "PROJECTS/REVIEWS/SOURCING_AI_IT_BLUEPRINT_2026-09-29/AI_IT_BLUEPRINT.md",
+      "beforeSha256": "53dd396124ab879ec6fcba9655160f1d04e74192ce11dcbc4e2fa6416c045249",
+      "sha256": "cb29ec6b95fb02d47ba37d924966063d64122e215e8e089e4201ab661498ef70"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/project.json",
+      "beforeSha256": "6a359d6d364d70cdebcc2baa8bbe22237b5805278042549b26c77022b37b7a70",
+      "sha256": "4befba0d25aeb4a2a869edf5b94df3c3c639ebd35f35d89417d1269bc3ccb231"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/sourcing-production-information-architecture.json",
+      "beforeSha256": "514ae5525faaa4513bb857164cfd2b1e9833b0bafdc76d651b8cf6df199b2feb",
+      "sha256": "7c2c4486f9b1dd85e33172efe987f4ad1628283d95aacca9cf4e4e3c7475b279"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-slides.js",
+      "beforeSha256": "3f8fe3c4b3aaedef3408cc961eeee500d530cc68eac4332779dfc81ffd4e0db2",
+      "sha256": "233e852488ba7ebbb17a2f716bb55fb5fa09d758f108ba4e5cf2f461287759a2"
+    },
+    {
+      "path": "PROJECTS/REVIEWS/SOURCING_PRODUCTION_AND_SIX_TILES_2026-10-01/PROPOSAL.json",
+      "beforeSha256": "c30ac693a1b42c2d09ffb577257ae1684364aa59ad95000c4ecb11dab4e9c774",
+      "sha256": "cd7a9ca6a01dc8e1be66157d3f6f38f8c46a494b9361faba97a9f59e0bf4e4fb"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/production-editorial.py",
+      "beforeSha256": "7560db8a3b9d7859180ff5130ca144e85e8247d79974bf92bb7a9ed5c6946509",
+      "sha256": "72a12d1a46b3f77d633d8b73f9dd42847bc19abdbf08d455e8baced9f4346148"
+    },
+    {
+      "path": "PROJECTS/REQUIREMENTS/sourcing-production-visuals.json",
+      "beforeSha256": "f791399737f6b43800bedd1a683f92786395bb521eb002f53f2a717cd16af267",
+      "sha256": "5650bfffa2187f887d8a0d5b145da5a6a3cd0bd315e0ab37e0d932dcbc771b83"
+    }
+  ],
+  "generatedArtifacts": [
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control.md",
+      "sha256": "9e1712c50453cb12a2bc177ad3590bb0b81d9d118a2a693728a7e1e0f2f01872"
+    },
+    {
+      "path": "PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+      "sha256": "2e16758d9d810be25444bb5abfb06f5fc4353eee289e4d01c2a0054315ac6260"
+    },
+    {
+      "path": "PROJECTS/IDEAS/ranking.html",
+      "sha256": "7b88ee280078248eebf57960bbbebd0f959347d4a9df085853c50eedea9d8f9a"
+    },
+    {
+      "path": "PROJECTS/PROJECT_AUDIT.md",
+      "sha256": "a7de395de2466a1e04d5672abb85324cd743af1d2bb6f7e97ed50ff39799918a"
+    },
+    {
+      "path": "PROJECTS/REVIEWS/SOURCING_AGENT_NAMING_2026-10-03/README.md",
+      "sha256": "9436a9ef8e4778dc3f50f1a14a3065d917e8c49a3e825afe11114515b5de1fa3"
+    },
+    {
+      "path": "STUDYBOOK/APP/project-data.js",
+      "sha256": "0e43be008f62171ed5f32b1760cd672b8379ac00bbf124b4d4181bba79e461ce"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/ai-it-blueprint-manifest.json",
+      "sha256": "ac015bfee212e34c18e806605ba3a1fb2788d88efd8cda9b5d36d71f65dac926"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf",
+      "sha256": "555e2f2667362aec188af995382ee1667146185fdfce134b6a812a8903e8c700"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf",
+      "sha256": "9301cb2e39125927fd7f7c354ca576d32dbb9d44786bd24230bd89629d712e7e"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf",
+      "sha256": "47dce46d1c33be66f05e4c3614fc4d4a430cbe07fd9438cf27abe6b2ba984355"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-ai-it-blueprint.pdf",
+      "sha256": "1bf264ffe1840ea9923bcd74ff196d174f427413832211172e260c5dfa7cd627"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-implementation-baseline.pdf",
+      "sha256": "d5b80d7f76686e1b9a7c6cb614eca4bd49efd9fa6ffd83e8e2efb6fcf2f6443f"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous-sourcing-project-and-blueprint.pdf",
+      "sha256": "0e88d64697461b173341ccc2e9c6868f0b9d35b0164d004d495f0c95ef8add0d"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf",
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_in_production_proposal_mohammad_abujafar.pdf",
+      "sha256": "47dce46d1c33be66f05e4c3614fc4d4a430cbe07fd9438cf27abe6b2ba984355"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_ai_it_blueprint_mohammad_abujafar.pdf",
+      "sha256": "1bf264ffe1840ea9923bcd74ff196d174f427413832211172e260c5dfa7cd627"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_full_business_proposal_mohammad_abujafar.pdf",
+      "sha256": "555e2f2667362aec188af995382ee1667146185fdfce134b6a812a8903e8c700"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_implementation_baseline_mohammad_abujafar.pdf",
+      "sha256": "d5b80d7f76686e1b9a7c6cb614eca4bd49efd9fa6ffd83e8e2efb6fcf2f6443f"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/autonomous_sourcing_project_and_ai_it_blueprint_mohammad_abujafar.pdf",
+      "sha256": "0e88d64697461b173341ccc2e9c6868f0b9d35b0164d004d495f0c95ef8add0d"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/download-names-manifest.json",
+      "sha256": "a77e879e5837dc3fd3657701f65c27dbf467405eecab2ddba0957fb7f0508121"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/harness-executive-control-production.pdf",
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/implementation-baseline-manifest.json",
+      "sha256": "ce31080b788e29724b1160fac04b8f9134e64abcbc6cc3da9df287978efda1cf"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/manifest.json",
+      "sha256": "f2ba038e5b106842b138e27d93ccd07ed625870ebfa79d31cd6d5b28e5a00556"
+    },
+    {
+      "path": "STUDYBOOK/APP/proposal-pdfs/production-integration-manifest.json",
+      "sha256": "101461299dbf18ab5f58b14bedd6a0186e4d1c3aa0038a56f9f3ce11635e2288"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/agent-naming-boundary.mjs",
+      "sha256": "67fb70f30b052fab0a85d2285efb01b410908a65aa33b485cb687543f365187f"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/ai-it-blueprint.mjs",
+      "sha256": "742823d29dbda8ecbef683d61bb5507dc86b06e9f85a37706ea04b11e75f4694"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/approved-acc-reconciliation.mjs",
+      "sha256": "45d02c43a409dc556b8afa59c052d9cf55e540830817452c36e1eb3028b44692"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/approved-agent-naming.mjs",
+      "sha256": "a0824f40e5a014777117cd669cffbcf5e5217a1aea879a3465a5efe434912fc4"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/approved-production-01-layout-parity.mjs",
+      "sha256": "5770680f26d790bf85eb9d76112e593c4ce25a719438b4cf6db5fb69910d8dc9"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/implementation-proposal.mjs",
+      "sha256": "489aab07c75032e7c25674359ef4aeae9a5327b9f657b892a00ac13c3206e9df"
+    },
+    {
+      "path": "STUDYBOOK/APP/scripts/validate-project-decisions.mjs",
+      "sha256": "23548f93eaa89e96cbcd56f091e8e70c22e536aa5f1dfd97598d7a943642d7e7"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-ai-it-blueprint-data.js",
+      "sha256": "c938a9182b680675abab9a364de9e9d3b1b2389fb3613f2628bb17f06c2555f0"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-implementation-data.js",
+      "sha256": "23682ea9503c8f3fb0384692fd0110dc3c1b0aa9899f7438556c05e5ef8d6146"
+    },
+    {
+      "path": "STUDYBOOK/APP/sourcing-production-data.js",
+      "sha256": "e1c9fddf06609b0b93b04565a43a28ec419e23556b26cd9726b18c1f1e1233c7"
+    }
+  ]
+}

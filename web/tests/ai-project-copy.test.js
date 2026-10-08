@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.js';
+
+const bundle = new URL('../src/ai-project/', import.meta.url);
+const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('the independent bundle contains every controlled source, style, asset and export', () => {
+  for (const [path, file] of Object.entries(snapshot.files)) {
+    const bytes = readFileSync(new URL(path, bundle));
+    assert.equal(hash(bytes), file.sha256, path);
+    if (!file.transformations.length) assert.equal(hash(bytes), file.source_sha256, path);
+    else {
+      const restored = bytes.toString().replaceAll(snapshot.runtime_prefix+'/index.html#view=projects', '/#view=projects').replaceAll(snapshot.runtime_prefix+'/', '/');
+      assert.equal(hash(restored), file.source_sha256, `Only local URL relocation is permitted: ${path}`);
+    }
+  }
+});
+
+test('copied data retains the complete approved Master Proposal, five tabs and independent courses', () => {
+  const context = {window:{}};vm.createContext(context);
+  vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
+  const catalog = context.window.MAAI_PROJECTS;
+  const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md', import.meta.url));
+  assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
+  assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 11);
+  assert.equal(snapshot.tabs.length, 5);
+  for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
+  assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md',bundle));
+  assert.equal(hash(source),hash(originalMaster));
+});
+
+test('project entry and return preserve the originating case or Settings page', () => {
+  for (const origin of ['/?view=case&id=case_123&tab=evidence&supplier=supplier_9','/?view=settings&workspace=academic&section=sources','/?view=desk&region=Sharjah']) {
+    const entry = new URL(projectEntryPath(origin), 'https://saqr.local');
+    assert.equal(entry.pathname, '/src/ai-project/index.html');
+    assert.equal(entry.searchParams.get('return'), origin);
+    assert.equal(projectReturnPath(entry.searchParams.get('return')), origin);
+    assert.equal(entry.hash, '#view=projects&project=implementation');
+  }
+  for (const unsafe of [null, '//example.com', 'https://example.com', '/src/private', '/\\example.com', 'javascript:alert(1)']) assert.equal(projectReturnPath(unsafe), '/?view=desk');
+});
+
+test('entry loads only local project modules and the five active PDF targets are real exports', () => {
+  const html=readFileSync(new URL('index.html',bundle),'utf8');
+  assert.doesNotMatch(html,/4173|4326|AIBrain_2026_Fall|experience\.js|learning-engine\.js/);
+  for(const [,path] of html.matchAll(/(?:src|href)="([^"#][^"]+)"/g)) {
+    if(path.startsWith('/'))continue;
+    assert.ok(readFileSync(new URL(path.split('?')[0],bundle)).length, path);
+  }
+  for (const path of ['proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf','proposal-pdfs/autonomous-sourcing-academic-plan.pdf','proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf','proposal-pdfs/harness-executive-control-nlp.pdf','supporting-appendix-business-methods-and-nlp-foundations.pdf']) assert.equal(readFileSync(new URL(path,bundle)).subarray(0,5).toString(),'%PDF-');
+  assert.equal(readFileSync(new URL('autonomous-sourcing-presentation.pptx',bundle)).subarray(0,2).toString(),'PK');
+});

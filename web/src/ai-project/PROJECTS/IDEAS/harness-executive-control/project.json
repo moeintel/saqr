@@ -1,0 +1,943 @@
+{
+  "slug": "harness-executive-control",
+  "title": "Adaptive Executive Control for LLM Agents Under Context Interference",
+  "short": "Adaptive Context Controller",
+  "question": "Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?",
+  "thesis": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+  "example": "An earlier quotation promises ten-day delivery; its revision says twenty days against a twelve-day buyer deadline. Test whether a targeted evidence refresh corrects an agent recommendation that still relies on the earlier commitment, beyond ordinary version filtering.",
+  "boundary": "The full application covers autonomous sourcing through recommendations. The proposed controller is a context intervention component; purchasing commitments remain with the authorized buyer.",
+  "gap": "Existing context intervention, retrieval, compaction and persistent-state methods are strong baselines. The proposed difference is selecting context interventions from current requirements, evidence versions and affected decisions in complete sourcing cases. Method originality remains unestablished; the policy must show a residual advantage over ordinary case separation and version tracking.",
+  "sources": [
+    {
+      "label": "Ledger (2026). Turning Interaction History into Execution State.",
+      "href": "https://arxiv.org/html/2608.00808v1"
+    },
+    {
+      "label": "Self-GC (2026). Self-Governing Context for Long-Horizon LLM Agents.",
+      "href": "https://arxiv.org/html/2607.00692v1"
+    },
+    {
+      "label": "StateComp: Learning When to Compress History in Long Horizon Agents (2026).",
+      "href": "https://arxiv.org/html/2609.27298v1"
+    },
+    {
+      "label": "CHILL-Harness (2026). Counterfactual Harness Learning.",
+      "href": "https://arxiv.org/abs/2607.25825v1"
+    },
+    {
+      "label": "AdaCoM (2026). Learning Agent-Compatible Context Management.",
+      "href": "https://arxiv.org/abs/2605.30785v1"
+    },
+    {
+      "label": "TheAgentCompany. Consequential workplace tasks and self-hosted environment.",
+      "href": "https://github.com/TheAgentCompany/TheAgentCompany"
+    },
+    {
+      "label": "SAP Ariba: sourcing assistant",
+      "href": "https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant"
+    },
+    {
+      "label": "Rafailov et al. Direct Preference Optimization: Your Language Model is Secretly a Reward Model.",
+      "href": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+      "label": "Hu et al. LoRA: Low-Rank Adaptation of Large Language Models.",
+      "href": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "label": "Hugging Face TRL: SFT Trainer.",
+      "href": "https://huggingface.co/docs/trl/en/sft_trainer"
+    },
+    {
+      "label": "Hugging Face TRL: DPO Trainer.",
+      "href": "https://huggingface.co/docs/trl/en/dpo_trainer"
+    }
+  ],
+  "status": "under-consideration",
+  "verdict": "Keep the complete autonomous sourcing application as the practical goal. Evaluate the Adaptive Context Controller only against strong simpler systems; no implementation, advantage or assessment selection is claimed.",
+  "href": "/PROJECTS/IDEAS/harness-executive-control.md",
+  "courses": {
+    "nlp": {
+      "fit": "Direct",
+      "effort": "High",
+      "gate": "Check prior work",
+      "question": "Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?",
+      "build": "Deliver a labelled request, supplier and quotation corpus; an evidence-grounded extraction/matching pipeline; fixed-document comparisons and error analysis.",
+      "data": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value.",
+      "compare": "Lexical versus semantic/hybrid retrieval; direct versus evidence-constrained extraction; prompted relation labels versus a small supervised classifier or reranker.",
+      "measure": "Critical-condition precision/recall, quotation-field accuracy, retrieval quality, source support and unsupported suitability conclusions.",
+      "stop": "Keep the simpler baseline if grounding or adaptation does not improve held-out condition accuracy and source support enough to justify its cost.",
+      "readinessRank": 4,
+      "readinessRecorded": "24 September 2026",
+      "readinessWhy": "Investigation priority 4 of 12 for this assessment. A direct language modeling, retrieval and evaluation contribution under the NLP syllabus. The order reflects scope and access readiness, not measured superiority.",
+      "ablation": "Remove source-span constraints and relation/condition features separately; match documents, model access and development budgets."
+    },
+    "production": {
+      "fit": "Direct",
+      "effort": "High",
+      "gate": "Check prior work",
+      "question": "Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?",
+      "build": "Build the complete sourcing workflow with intake, external research, RFQ/mailbox integration, persistent case state, quote comparison and supplier/price records. NLP/retrieval construct current state; context/state assessment produces signals; the inference-time ACC selects a response before the durable workflow validates execution. Evaluate completion, delayed events, recovery and cost with a fixed language component, and evaluate the ACC separately. The five specialist roles retain explicit handoffs and established procurement methods.",
+      "data": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value.",
+      "compare": "Fixed sourcing workflow; general agent with case isolation, versioning and retrieval; full refresh; the same agent plus Adaptive Context Controller. Match model, tools, evidence and total budget.",
+      "measure": "Usable quotation packages, mandatory-condition coverage, buyer intervention, duplicate sends, recovery, stale comparisons and full cost per successful package.",
+      "stop": "Retain the strong fixed workflow if adaptation fails to improve complete packages or operating effort at comparable quality; report any duplicate send as a defect.",
+      "readinessRank": 3,
+      "readinessRecorded": "24 September 2026",
+      "readinessWhy": "Investigation priority 3 of 12 for this assessment. The deployed service, lifecycle, monitoring and operating evaluation match the Production syllabus. Public environment setup, annotation and API budget remain unconfirmed. The order reflects scope and access readiness, not measured superiority.",
+      "ablation": "Compare adaptive versus fixed context interventions and full refresh with the same agent/evidence store. Count missed errors, unnecessary interventions and recovery cost; budget ablation runs separately from the 240 main runs."
+    },
+    "capstone": {
+      "fit": "Direct",
+      "effort": "High",
+      "gate": "Check prior work",
+      "question": "Does preference-based adaptation of K2 improve evidence-grounded sourcing decisions beyond supervised fine-tuning, particularly when supplier terms are conditional, revised, conflicting, or incomplete?",
+      "hypothesis": "Preference-based adaptation will reduce unsupported conclusions and mandatory-condition errors while improving appropriate clarification and escalation behavior.",
+      "build": "Deliver the complete integrated sourcing system: market research, autonomous routine supplier communication, offer comparison, accumulated supplier/pricing knowledge and the inference-time ACC. Add a reviewed sourcing-decision dataset and later SFT/DPO model specialization, with ACC fixed in model comparisons. Attribute inherited Fall work; deliver new individual integration and fresh system/model evaluation across the five specialist roles.",
+      "data": "Collect permitted sourcing cases, correct demonstrations and preferred/rejected alternatives with decision-time evidence and reviewer judgments. Keep fresh capstone test cases separate from both Fall studies and group related requests, suppliers and revision chains. The author will lead domain review; an additional reviewer, data permissions, review capacity and compute remain to be confirmed.",
+      "compare": "Compare four alternatives from one pinned, feasible K2 checkpoint: strong-prompt base; the same base after SFT; the same SFT plus DPO; and the same SFT trained further on the preferred answers without DPO. The last two branch from the same SFT checkpoint. Decision tests fix the request, evidence and actions; workflow tests match starting records, sources, schedules, opportunities and budgets while recording later evidence differences. Keep tools, response format, ACC policy, thresholds and any assessment model fixed.",
+      "measure": "On fresh cases, measure complete sourcing packages, mandatory-condition coverage, buyer intervention, recovery and full operating cost. Separately measure unsupported conclusions, mandatory-condition errors, appropriate, missed and unnecessary clarification or escalation, valid completion, ordinary-case regressions, human review effort, response time, conditional transfer where feasible and full training cost. Predeclare conditional, revised, conflicting and incomplete term groups.",
+      "stop": "Retain the prompted or supervised baseline if DPO does not improve held-out decision quality enough to justify its full cost, causes unacceptable regressions, or lacks credible independent evaluation. Report negative and inconclusive outcomes.",
+      "readinessRank": 1,
+      "readinessRecorded": "24 September 2026",
+      "readinessWhy": "Investigation priority 1 of 12 for this assessment. A distinct individual method with fresh evidence matches the flexible applied-AI rules. Committee approval, supervision and resources remain unconfirmed. The order reflects scope and access readiness, not measured superiority.",
+      "ablation": "Compare DPO with SFT and with further SFT on the same preferred answers. Because DPO also uses rejected answers and preference relationships, this cannot isolate every training-information difference. Report exposure, effort, compute and cost; evaluate accumulated knowledge separately.",
+      "workingStudyTitle": "Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing"
+    }
+  },
+  "name": "Adaptive Context Controller",
+  "collection": "current",
+  "recommendationRank": 10,
+  "topicRank": 1,
+  "cohort": "four-topics-three-proposals-2026-09-24",
+  "story": {
+    "name": "Adaptive Context Controller",
+    "problem": "Turning an internal request into credible purchasing options requires coordinating requirements, market searches, supplier evidence, quotations and email threads. The buyer needs comparable offers and a clear record of what is known. Interviews and sample cases must establish the real effort and failure patterns in the chosen setting.",
+    "hypothesis": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+    "value": "Measure usable quotation packages, mandatory-condition coverage, comparable offers, buyer intervention time, processing cost and correct updates. Report supplier response and price outcomes only from a separately authorized live pilot; more quotes alone do not prove savings.",
+    "walkthrough": [
+      [
+        "The request",
+        "A department needs 200 items meeting a product standard within ten days. Two suppliers are already known; the system clarifies missing requirements and searches the wider market."
+      ],
+      [
+        "Research and quotations",
+        "It checks catalogs and appropriate registration or accreditation sources, prepares a consistent RFQ and handles replies through the authorized test mailbox. Unknown claims remain visible."
+      ],
+      [
+        "Useful next actions",
+        "One offer omits delivery cost; another substitutes a product; a third needs a 500-unit order for fast delivery. The system asks targeted questions and continues discovery if viable offers remain insufficient."
+      ],
+      [
+        "The practical result",
+        "Return a decision-ready package of equivalent offers, sourced comparisons and unresolved conditions. Save discovered suppliers and time-stamped product or service-price observations with their terms."
+      ],
+      [
+        "The supporting study",
+        "Test whether the Adaptive Context Controller corrects misleading context beyond strong case isolation, version tracking and retrieval. Include normal cases, missed errors, unnecessary interventions and full operating cost."
+      ]
+    ],
+    "architecture": "Clarify specifications, quantity or service scope, delivery needs and buyer criteria; preserve unresolved requirements. Research the wider market using supplier websites, industry resources and relevant government or regulatory sources. Prepare RFQs, handle authorized email conversations and attachments, ask clarifying questions and follow up within the mandate. Normalize supported commercial terms, distinguish non-equivalent offers and return a sourced recommendation or explicit incomplete result. Save supplier discoveries, quotation history and time-stamped commodity, product and service-price observations with their conditions. NLP/retrieval understand evidence and construct current state; context/state assessment produces signals; the inference-time Adaptive Context Controller selects the response; the durable workflow validates and executes the action. ACC is not NLP, the inference engine or the agent runtime. These remain components of the complete application.",
+    "contribution": {
+      "nlp": "Deliver a labelled request, supplier and quotation corpus; an evidence-grounded extraction/matching pipeline; fixed-document comparisons and error analysis.",
+      "production": "Build the complete sourcing workflow with intake, external research, RFQ/mailbox integration, persistent case state, quote comparison and supplier/price records. Evaluate completion, delayed events, recovery and cost with a fixed language component; evaluate the inference-time Adaptive Context Controller separately between context/state assessment and workflow execution.",
+      "capstone": "Integrate and evaluate the complete sourcing system on fresh cases. Add later post-training/model specialization through reproducible SFT and DPO while holding the Adaptive Context Controller fixed; deliver a new individual artifact, held-out evidence and explicit attribution of inherited work."
+    },
+    "comparison": {
+      "nlp": [
+        "Investigation priority 4 of 12 for this assessment. A direct language modeling, retrieval and evaluation contribution under the NLP syllabus. The order reflects scope and access readiness, not measured superiority.",
+        "Keep the simpler baseline if grounding or adaptation does not improve held-out condition accuracy and source support enough to justify its cost."
+      ],
+      "production": [
+        "Investigation priority 3 of 12 for this assessment. The deployed service, lifecycle, monitoring and operating evaluation match the Production syllabus. Public environment setup, annotation and API budget remain unconfirmed. The order reflects scope and access readiness, not measured superiority.",
+        "Retain the strong fixed workflow if adaptation fails to improve complete packages or operating effort at comparable quality; report any duplicate send as a defect."
+      ],
+      "capstone": [
+        "Investigation priority 1 of 12 for this assessment. A distinct individual method with fresh evidence matches the flexible applied-AI rules. Committee approval, supervision and resources remain unconfirmed. The order reflects scope and access readiness, not measured superiority.",
+        "Retain the simpler method if ordinary state management or full refresh transfers equally well, or if bounded adaptation costs no less than full reconfiguration."
+      ]
+    },
+    "pilot": "Inspect one authentic, permitted sourcing request and its quotations or correspondence, define independently checked expected conditions, then run three development cases to size resources and inspect failure frequency. This is a proposed resource screen, not a registered efficacy experiment; no collected dataset, runs or results are claimed.",
+    "pitch": "I want to delegate sourcing work to an agentic system that can turn an internal purchasing request into credible purchasing options with less manual research, coordination and follow-up. The system should explore beyond familiar suppliers, investigate suitability, gather and compare commercial offers, and autonomously manage routine supplier communication. Strategically, each sourcing exercise should expand the organization's supplier network and enrich its database of suppliers, prices and commercial conditions, strengthening future purchasing decisions. The intended value is broader market access, more meaningful competition and better purchasing preparation, with improvements in time and cost measured rather than assumed. I want this growing body of source-linked data to compound in value across requests, making prior discoveries and commercial observations more useful to later sourcing decisions. I want to understand how an AI agent autonomously manages an open-ended sourcing task over time. It has to decide what information is missing, which source or supplier could resolve it, whether to search more or follow up, and when there is enough evidence to stop. It also has to keep the request, sources, quotations, and conversations consistent when information changes. Within this system, I want to build and evaluate an Adaptive Context Controller that identifies when the agent's working context needs correction and selects an appropriate intervention, testing whether this improves reliability over strong simpler approaches."
+  },
+  "research": {
+    "title": "Adaptive Executive Control for LLM Agents Under Context Interference",
+    "area": "Agent Harnesses",
+    "program": "Master of Applied Artificial Intelligence",
+    "type": "Applied AI Research Project",
+    "oneSentence": "An agentic sourcing system that takes an internal purchasing request and independently manages market research, supplier communication and commercial-offer comparison through to a decision-ready recommendation, enriching a supplier and pricing database with each case. The Adaptive Context Controller is a supporting study within this complete system.",
+    "thesis": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+    "firstExperiment": "Inspect one authentic, permitted sourcing request and its quotations or correspondence, define independently checked expected conditions, then run three development cases to size resources and inspect failure frequency. This is a proposed resource screen, not a registered efficacy experiment; no collected dataset, runs or results are claimed.",
+    "terms": [
+      [
+        "Context interference",
+        "Outdated, conflicting or unrelated information in working context misdirecting an agent decision; a revision alone does not establish interference."
+      ],
+      [
+        "Adaptive Context Controller",
+        "An inference-time agentic control component within the AI and context core. It uses context/state assessment signals to decide whether to continue, retrieve or re-ground, reconstruct context, revise the action, clarify, escalate or stop before workflow execution. It is not NLP, the inference engine or the agent runtime."
+      ],
+      [
+        "Executive control",
+        "Supervising task-directed work, reconsidering affected conclusions and deciding when a context intervention is needed."
+      ]
+    ],
+    "mechanisms": [
+      [
+        "Check context",
+        "Compare current requirements and source versions with the working context and proposed action; retain explicit unknowns."
+      ],
+      [
+        "Select an intervention",
+        "Continue unchanged, retrieve evidence, refresh affected context or reconstruct the task context using a fixed development-set policy."
+      ],
+      [
+        "Reconsider and verify",
+        "Reconsider affected work and check it against valid evidence; evaluate final outcomes independently and count every controller call."
+      ]
+    ],
+    "falsifier": "Retain simpler state management if case isolation, version tracking and retrieval match the controller, if gains require weakened baselines or artificial context restrictions, or monitoring and recovery erase the benefit."
+  },
+  "provisionalReview": {
+    "kind": "current-planning",
+    "scores": {
+      "novelty": 5,
+      "depth": 8,
+      "relevance": 9,
+      "thesis": 7,
+      "feasibility": 6,
+      "risk": 7,
+      "payoff": 7,
+      "production": 8,
+      "capstone": 8
+    },
+    "recorded": "24 September 2026",
+    "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md",
+    "note": "New planning estimates, not inherited scores or results. Novelty 5 denotes a moderate, conditional method hypothesis after a focused literature screen, not verified originality. Learned context intervention and state-conditioned compaction already exist. The proposed difference is task-attributed interference diagnosis linked to measured repair benefit, beyond applying a context manager to office tasks. Feasibility and risk reflect unconfirmed resources and baseline overlap."
+  },
+  "alignment": {
+    "tier": "Direct",
+    "reason": "Inside the agent loop, between context assembly and the next model/tool decision; it controls semantic working state. This studies decisions made with changing or unreliable long-horizon task state.",
+    "boundary": "Diagnosis may cost as much as rebuilding; native tasks may contain little interference. A negative result changes the method, not the locked research area.",
+    "reviewed": "24 September 2026",
+    "authority": "Planning judgment against the locked area and explicit student four-topic rebuild.",
+    "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md"
+  },
+  "workspace": "/PROJECTS/IDEAS/harness-executive-control/README.md",
+  "researchState": {
+    "stage": "Scoping",
+    "question": "Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?",
+    "evidence": [
+      {
+        "id": "ledger-screen-20260924",
+        "source": "https://arxiv.org/html/2608.00808v1",
+        "locator": "Method and execution-state representation",
+        "claim": "Ledger structures interaction history into execution state and mediates redundant operations; a state ledger alone is prior work.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "selfgc-screen-20260924",
+        "source": "https://arxiv.org/html/2607.00692v1",
+        "locator": "Method: recoverable context operations",
+        "claim": "Self-GC proposes self-governed context operations and recovery; basic adaptive compaction is not an unoccupied gap.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "statecomp-screen-20260924",
+        "source": "https://arxiv.org/html/2609.27298v1",
+        "locator": "Abstract and workload overview",
+        "claim": "State-conditioned compression already includes workplace tasks; that application alone is not a contribution.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "chill-screen-20260924",
+        "source": "https://arxiv.org/abs/2607.25825v1",
+        "locator": "Abstract and method screened previously in this session",
+        "claim": "Counterfactual harness learning already addresses adaptive context decisions. Reproduction and transfer to workplace interference remain unverified.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "adacom-screen-20260924",
+        "source": "https://arxiv.org/abs/2605.30785v1",
+        "locator": "Abstract and method screened previously in this session",
+        "claim": "Learning a context manager is existing research. The new candidate must isolate task interference rather than claim learned management itself.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "tac-screen-20260924",
+        "source": "https://github.com/TheAgentCompany/TheAgentCompany",
+        "locator": "Official repository README and task/environment documentation",
+        "claim": "Provides an open self-hosted simulated workplace benchmark covering more than software editing. A runnable non-coding subset, resource use and per-asset terms still need verification.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Literature screening only, with abstract-only scope where stated. No reproduction, access confirmation, exhaustive novelty search or proposed performance result is established."
+      },
+      {
+        "id": "applied-use-case-sap_sourcing",
+        "source": "https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant",
+        "locator": "SAP Ariba: sourcing assistant; source review and application boundary in /PROJECTS/REQUIREMENTS/APPLIED_USE_CASE_EVIDENCE_2026-09-24.md",
+        "claim": "SAP describes supplier discovery, sourcing events and bid analysis.",
+        "assessment": "mixed",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Vendor capability description, not independent evidence of savings or of a remaining failure. This supports application framing, not a demonstrated advantage of the proposed method."
+      },
+      {
+        "id": "applied-use-case-agentcompany_applied",
+        "source": "https://github.com/TheAgentCompany/TheAgentCompany",
+        "locator": "TheAgentCompany: workplace agent benchmark; source review and application boundary in /PROJECTS/REQUIREMENTS/APPLIED_USE_CASE_EVIDENCE_2026-09-24.md",
+        "claim": "TheAgentCompany includes financial and administrative roles in a simulated workplace with task evaluators.",
+        "assessment": "supports",
+        "reviewedAt": "2026-09-24",
+        "limitations": "Simulation is not deployment evidence. Reproduce the environment and verify task suitability, licensing and resource needs. This supports application framing, not a demonstrated advantage of the proposed method."
+      }
+    ],
+    "datasets": [
+      {
+        "id": "harness-executive-control-workload",
+        "source": "https://github.com/TheAgentCompany/TheAgentCompany",
+        "licence": "Public route identified; pin the release and verify task/data/model licenses before use.",
+        "accessStatus": "Historical optional workplace-benchmark route retained for provenance; not the primary sourcing dataset. Environment, permitted subset and added annotations remain unconfirmed.",
+        "unitOfAnalysis": "An independently checked task episode; controlled variants grouped with their source task.",
+        "labels": "Task-link precision/recall, repair-benefit ranking and harmful intervention rate on unseen task families. Independent end-state labels; annotator availability unconfirmed.",
+        "splitRule": "Pin non-coding TheAgentCompany document and coordination tasks. Reproduce native actor and grader first; add separately labeled interleaving and instruction-update variants. Split by task family and source template. Native interference frequency, hosting and annotation cost remain unconfirmed.",
+        "record": "/PROJECTS/IDEAS/harness-executive-control/DATA.md"
+      },
+      {
+        "id": "autonomous-sourcing-cases",
+        "source": "/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md#6-data-and-evaluation-plan",
+        "licence": "Authentic requests, quotations and correspondence require owner permission; verify access and reuse terms for public source snapshots. No licence clearance is claimed.",
+        "accessStatus": "Planned primary sourcing route. Organization, authentic cases, permissions, annotation capacity and independent reviewer are unconfirmed; no data collection is claimed.",
+        "unitOfAnalysis": "One sourcing request with its related conversations, evidence, quotation revisions and alternate branches.",
+        "labels": "Requirements and mandatory conditions, quotation fields, source support, suitability and final case state; independent review and adjudication are planned, not completed.",
+        "splitRule": "Provisional initial plan: 40 sourcing episodes, split 12 development / 8 validation / 20 held-out cases; group related requests and revision chains and expose only decision-time evidence. Chronological knowledge evaluation and category-held-out transfer are separately scoped; capstone cases remain fresh relative to Fall studies.",
+        "record": "/PROJECTS/IDEAS/harness-executive-control/SOURCING_DATA_PLAN.md"
+      }
+    ],
+    "experiments": [],
+    "decisions": [
+      {
+        "date": "2026-09-24",
+        "kind": "scope",
+        "decision": "Create a separate candidate in the four-topic, three-proposals-per-topic comparison.",
+        "reason": "Learned context intervention and state-conditioned compaction already exist. The proposed difference is task-attributed interference diagnosis linked to measured repair benefit, beyond applying a context manager to office tasks. Diagnosis may cost as much as rebuilding; native tasks may contain little interference. A negative result changes the method, not the locked research area.",
+        "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "kind": "identity",
+        "decision": "Refine the archived adaptive-executive-runtime direction under a new reviewed scope.",
+        "reason": "Preserve the old identity, PDFs and saved decisions; do not transfer selection or scores. The new contribution is Estimate the task-specific benefit of each context repair using evidence attribution and paired development continuations. Intervene only when expected task improvement exceeds the full diagnostic and restoration cost.",
+        "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "kind": "Applied motives and whole-workflow clarification",
+        "decision": "Preserve this distinct candidate and its method; make its application, both motives, full workflow and assessable output explicit throughout the page, brief and three proposal PDFs.",
+        "reason": "Student clarification: Keep the 12 distinct ideas; improve every proposal. This specifies the existing application scope, not new evidence of novelty, feasibility or faculty fit. Existing criterion points, priorities, method, prior-work comparison and research stage are unchanged.",
+        "source": "/PROJECTS/REQUIREMENTS/APPLIED_MOTIVES_PORTFOLIO_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "kind": "application evidence review",
+        "decision": "Ground this retained mechanism in procurement casework with controlled task switching. Preserve research identity, provisional scores and assessment priorities.",
+        "reason": "Student requested evidence-based use cases and motives grounded in their finance/procurement background. Public sources establish a workflow or evaluation route, not a proven residual research gap.",
+        "source": "/PROJECTS/REQUIREMENTS/APPLIED_USE_CASE_EVIDENCE_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "kind": "presentation and scope clarification",
+        "decision": "Make the practical purpose primary and the technical study secondary; preserve the full applied-system scope.",
+        "reason": "Explicit student correction after the application framing placed too much emphasis on research mechanisms. This hierarchy does not select an assessment or prove the research claim.",
+        "source": "/PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md#practical-purpose-first-and-full-proposal-preserved"
+      },
+      {
+        "date": "2026-09-24",
+        "kind": "scope clarification",
+        "decision": "Align H1 course extracts to section 7 of the complete sourcing proposal. NLP studies evidence-grounded language interpretation; Production delivers the full persistent workflow. Executive control remains the deeper supporting research option.",
+        "reason": "The student said practical purpose must lead and the full generated proposal must not be trimmed. The older extracts narrowed the application to context repair. Existing provisional criterion points and investigation order are retained, with scope and access uncertainty explicit.",
+        "source": "/PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md#practical-purpose-first-and-full-proposal-preserved"
+      },
+      {
+        "date": "2026-09-25",
+        "kind": "approved proposal refinement",
+        "decision": "Lock the applied title Autonomous Supply Market Research and Commercial Sourcing; surface autonomous supplier communication and compounding supplier/pricing knowledge; specify the Adaptive Context Controller while preserving all eleven proposal sections and independent course contributions.",
+        "reason": "The student approved the complete before/after table and requested the full proposal. This supersedes the earlier sourcing freeze only for the approved refinements. No new result, selection, score or novelty claim follows.",
+        "source": "/PROJECTS/REQUIREMENTS/SOURCING_REFINEMENT_2026-09-25.md"
+      },
+      {
+        "date": "2026-09-25",
+        "kind": "workspace-focus",
+        "decision": "Sourcing becomes the sole active project with three distinct assessment versions. Align the capstone extract with sourcing transfer in Section 7 of the approved full proposal.",
+        "reason": "The student requested removing all other research projects. General-workplace benchmark tasks are no longer the primary capstone data route; access and the individual extension remain provisional. Scores, research stage and the complete approved proposal remain unchanged.",
+        "source": "/PROJECTS/REQUIREMENTS/SOURCING_WORKSPACE_2026-09-25.md"
+      },
+      {
+        "date": "2026-09-25",
+        "kind": "approved master proposal integration",
+        "decision": "Apply all 53 reviewed comparison rows except C04. Preserve Working research question and its text. Add later model specialization, supervised/DPO comparisons, expert-led preference review and the distinct individual capstone study.",
+        "reason": "The student approved the complete exact-text review with C04 excluded. Synchronize the live proposal, capstone card and exports without changing the Fall contributions, scores, Scoping status, official requirements or presentation.",
+        "source": "/PROJECTS/REQUIREMENTS/SOURCING_MASTER_APPROVAL_2026-09-25.md"
+      },
+      {
+        "id": "academic-plan-full-capstone-2026-09-26",
+        "date": "2026-09-26",
+        "decision": "Present one complete project with two concurrent Fall course contributions and the full integrated system, including model specialization, as the intended later individual capstone. Consolidate assessment planning and requirements in Academic plan.",
+        "reason": "The student questioned the three-version framing, stated that the full project including the model is the capstone, and approved the two-tab recommendation with “do that carefully”.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_ACADEMIC_PLAN_2026-09-26/PLAN.md",
+        "kind": "student-approved-scope-and-presentation"
+      },
+      {
+        "date": "2026-10-01",
+        "kind": "approved architecture and explanation synchronization",
+        "decision": "Expose five bounded specialist agents and explain established sourcing/process/evidence methods throughout the six-tab workspace and related exports.",
+        "reason": "The student approved the reviewed specialist-agent change and requested all tabs to retain context and overall meaning. Existing bounded negotiation remains inside Supplier Communication; research questions, NLP submission, study sizes, budgets, scores and status are preserved.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_SPECIALIST_METHODS_2026-10-01/APPROVED_CHANGES.json"
+      },
+      {
+        "date": "2026-10-02",
+        "decision": "Approved the selected semantic reconciliation, ACC in Phase 1, and explicit uncertainty assessment with context repair/action revision, bounded rechecks and deterministic workflow execution authority. Preserve C04, the approved headline, five specialists, routine autonomy, buyer commitments, independent assessments and provisional resource limits.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_ACC_SEMANTIC_RECONCILIATION_2026-10-02/APPROVAL.md",
+        "kind": "approved semantic reconciliation and ACC architecture",
+        "reason": "The student approved the reviewed reconciliation, adopted the explained uncertainty-aware architecture and explicitly chose Phase 1 for the controller; preserve the remaining project scope and assessment contributions."
+      },
+      {
+        "date": "2026-10-03",
+        "kind": "approved ACC inference-time positioning",
+        "decision": "Define ACC consistently as an inference-time agentic control component within the AI and context core, after context/state assessment and before workflow execution. NLP/retrieval construct state; assessment produces missing, conflicting, stale, ambiguous or unsupported signals; ACC selects continue, retrieve/re-ground, reconstruct, revise, clarify, escalate or stop. Keep SFT/DPO separate as later post-training/model-specialization work with ACC fixed.",
+        "reason": "The student directly requested sharper terminology without changing project scope, to prevent ACC from being mistaken for NLP, the inference engine or the agent runtime.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_ACC_INFERENCE_TIME_POSITIONING_2026-10-03/APPROVAL.md"
+      },
+      {
+        "date": "2026-10-03",
+        "kind": "approved specialist-agent naming and responsibility synchronization",
+        "decision": "Use Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Comparison Agent consistently across the six-tab workspace and related exports.",
+        "reason": "The student approved the revised five-agent synchronization after choosing to retain Market Research Agent and Commercial Comparison Agent. The Sourcing Brief Agent defines the buyer-facing brief and supplier-request content; the Outreach & Negotiation Agent manages authorized supplier exchanges and bounded negotiation. Agent count, project scope, buyer authority, ACC boundaries, assessment questions and evaluation plans remain unchanged.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_AGENT_NAMING_2026-10-03/APPLICATION.json"
+      },
+      {
+        "date": "2026-10-05",
+        "kind": "approved Master Proposal reconciliation",
+        "decision": "Publish one visible Master Proposal by reconciling the Full business idea with the distinct operating detail from The project and its AI/IT Blueprint. Archive both predecessor versions, retain the exact Working research question and complete C04 wording, preserve technical architecture names, and keep stable legacy routes compatible with the Master Proposal.",
+        "reason": "The student reviewed the full interactive before/after comparison, accepted the 17 recorded decisions with revisions for agentic wording and technical architecture names, chose one visible Master Proposal square with both old versions archived, and explicitly approved applying and pushing the reviewed draft.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_MASTER_PROPOSAL_DRAFT_2026-10-05/AUDIT_AND_CHANGE_REVIEW.md"
+      },
+      {
+        "date": "2026-10-06",
+        "kind": "approved source-of-truth lock and K2 study synchronization",
+        "decision": "Lock the complete Master Proposal as the semantic source of truth; clarify its eight architecture layers; use the exact K2 preference-adaptation question and hypothesis; and synchronize the four-arm K2 comparison across maintained records, five tabs and affected exports while preserving C04 and the independent Fall contributions.",
+        "reason": "The student approved the Astra-reviewed reference, requested clearer architecture-layer sections, then explicitly instructed the next model to proceed with all tab and export updates and provide a tab-by-tab report.",
+        "source": "/PROJECTS/REVIEWS/SOURCING_REFERENCE_LOCK_2026-10-06/SOURCE_LOCK.json"
+      },
+      {
+        "date": "2026-10-06",
+        "kind": "approved bounded Saqr reference v1.1 update",
+        "decision": "Apply the 24 reviewed edits: whole-product Saqr identity, separate ACC and model-specialization study titles, conservative readability changes and explicit initial shared Model Service with one validated runtime model where practical. Publish reference v1.1 and synchronize current representations; preserve v1.0, C04, study design, course boundaries and excluded documents.",
+        "reason": "The student approved the exact separate preview with “approevd”. No application implementation or additional project scope is authorized.",
+        "source": "/PROJECTS/REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json"
+      }
+    ]
+  },
+  "assessmentReview": {
+    "rubric": "assessment-fit-v1",
+    "recorded": "2026-09-24",
+    "basis": "Official saved NLP and Production syllabi/proposal briefs and later individual capstone rules, with resource gates and separate contributions. Practical scope and course contributions were aligned to the complete sourcing proposal on 24 September. Existing criterion points and order are retained provisionally; data access, team capacity and implementation effort need review. Approved wording and context-controller refinements on 25 September preserve criterion points and independent course scope; no new evidence or selection is inferred.",
+    "fits": {
+      "nlp": {
+        "criteria": {
+          "match": 2,
+          "artifact": 2,
+          "evaluation": 2,
+          "inputs": 1,
+          "scope": 2
+        },
+        "rationale": "The proposed corpus, extraction, retrieval, adaptation and error analysis match the NLP syllabus. Fixed documents and replayed messages give this course an independent path. Real quotation access and labels remain unconfirmed; no outcome or approval is claimed.",
+        "faculty": {
+          "source": "artem-profile",
+          "rationale": "Adaptive Context Controller: the language component connects to Artem’s documented reliable NLP and agent-workflow interests; the syllabus, not the profile, controls the fit."
+        }
+      },
+      "production": {
+        "criteria": {
+          "match": 2,
+          "artifact": 2,
+          "evaluation": 2,
+          "inputs": 1,
+          "scope": 1
+        },
+        "rationale": "The full service provides deployment, persistent state, mailbox integration, lifecycle, monitoring and fault evaluation. A fixed language component isolates operating performance from the parallel NLP study. Authentic cases, source access, capacity and model funding remain unconfirmed.",
+        "faculty": {
+          "source": "manzoor-profile",
+          "rationale": "Adaptive Context Controller: the deployed component connects to Manzoor’s efficient and controllable AI-systems interests; the official rubric controls this assessment."
+        }
+      },
+      "capstone": {
+        "criteria": {
+          "match": 2,
+          "artifact": 2,
+          "evaluation": 2,
+          "inputs": 1,
+          "scope": 1
+        },
+        "rationale": "Can the Adaptive Context Controller preserve sourcing decision quality in a new category or sourcing setting with bounded adaptation effort? A distinct individual method with fresh evidence matches the flexible applied-AI rules. Committee approval, supervision and resources remain unconfirmed. Inputs score reflects unconfirmed resources; no faculty bonus is included.",
+        "faculty": {
+          "source": "manzoor-guidance",
+          "rationale": "Adaptive Context Controller: the individual extension connects to Manzoor’s supplied applied-AI reliability guidance; this establishes neither supervision nor committee approval."
+        }
+      }
+    }
+  },
+  "proposal": {
+    "approach": "NLP and retrieval understand evidence and construct current state. Compare that state and the proposed action with current requirements and source versions; produce source-linked signals for missing, conflicting, stale, ambiguous or unsupported information. The inference-time ACC uses those signals to continue, retrieve or re-ground, reconstruct context, revise the action, clarify, escalate or stop. Reconsider affected work, validate execution in the durable workflow and count every controller call.",
+    "data": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value. First milestone: Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.",
+    "ablation": "Compare adaptive context interventions with a fixed intervention policy and full refresh while retaining the same sourcing agent and evidence store. Count missed errors, unnecessary interventions and all monitoring/recovery costs. Declare additional ablation runs separately from the 240 main runs.",
+    "insight": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+    "prior": "Context intervention, retrieval, compaction and persistent state already exist. The proposed context policy must show a remaining advantage over strong state-management and retrieval baselines; this approved refinement does not establish method originality.",
+    "operation": "Check context; Select an intervention; Reconsider and verify",
+    "risk": "Diagnosis may cost as much as rebuilding; native tasks may contain little interference. A negative result changes the method, not the locked research area.",
+    "scaling": "Start with one fully traced task, then bounded concurrency. Start with an isolated CPU-hosted environment and a budgeted model API. Machine capacity, API funding and annotation time are unconfirmed; a GPU is optional for this initial scope.",
+    "nodes": [
+      "Sourcing case",
+      "Evidence + versions",
+      "Context controller",
+      "Agent + tools",
+      "Verified output + total cost"
+    ],
+    "calls": 240,
+    "hours": 155,
+    "referenceKeys": [
+      "ledger",
+      "selfgc",
+      "statecomp",
+      "chill",
+      "adacom",
+      "tac",
+      "sap_sourcing"
+    ],
+    "priorReferenceCount": 5,
+    "visual": {
+      "kind": "adaptive",
+      "problem": "Turning an internal request into credible purchasing options requires coordinating requirements, market searches, supplier evidence, quotations and email threads. The buyer needs comparable offers and a clear record of what is known. Interviews and sample cases must establish the real effort and failure patterns in the chosen setting.",
+      "input": "A department needs 200 items meeting a product standard within ten days. Two suppliers are already known; the system clarifies missing requirements and searches the wider market.",
+      "action": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+      "output": "Return a decision-ready package of equivalent offers, sourced comparisons and unresolved conditions. Save discovered suppliers and time-stamped product or service-price observations with their terms.",
+      "bottleneck": "Within the AI and context core, after context/state assessment and before the durable workflow validates and executes the proposed agent action.",
+      "insight": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+      "test": "Compare adaptive context interventions with a fixed intervention policy and full refresh while retaining the same sourcing agent and evidence store. Count missed errors, unnecessary interventions and all monitoring/recovery costs. Declare additional ablation runs separately from the 240 main runs.",
+      "focus": [
+        1,
+        2
+      ],
+      "diagram": {
+        "heading": "Restore valid evidence before the next sourcing decision",
+        "nodes": [
+          [
+            "Current task",
+            "Twelve-day deadline"
+          ],
+          [
+            "Evidence",
+            "Offer revised to 20"
+          ],
+          [
+            "Context control",
+            "Choose intervention"
+          ],
+          [
+            "CONTINUE",
+            "Evidence is current"
+          ],
+          [
+            "REFRESH",
+            "Retrieve valid terms"
+          ],
+          [
+            "REBUILD",
+            "Reconstruct context"
+          ]
+        ]
+      }
+    },
+    "editorial": {
+      "nlpSubmission": {
+        "title": "Autonomous Supply Market Research and Commercial Sourcing",
+        "author": "Mohammad Abu Jafar",
+        "professor": "Artem Shelmanov",
+        "label": "Applied Natural Language Processing | Course Project Proposal",
+        "sections": [
+          {
+            "heading": "Motivation and objectives",
+            "paragraphs": [
+              "**Autonomous Supply Market Research and Commercial Sourcing** aims to let sourcing professionals delegate a purchasing request to a coordinated team of specialist AI agents. Within an agreed mandate, the system would clarify requirements, research the market beyond familiar suppliers, check suitability, request quotations, autonomously manage routine supplier correspondence and follow-ups, negotiate within agreed limits, and compare commercial offers. It would return evidence-backed purchasing options, comparable terms and unresolved questions, with a recommendation when evidence is sufficient; purchase commitments remain with the buyer. Each case would also enrich reusable supplier and pricing knowledge, with freshness, relevance and permission checks before reuse.",
+              "This Applied NLP project supplies and evaluates the language-understanding component of that wider service. It must distinguish what suppliers can actually provide, not simply find names or retrieve relevant pages. Requirements, catalog descriptions, quotations and email replies describe specifications and commercial conditions in different ways. A low price may apply only to a larger quantity; a promised delivery date may depend on a substitute product; a later email may qualify an earlier offer. Misreading these relationships can make an apparently attractive quotation unsuitable. The component turns documents and multi-turn conversations into evidence-linked requirements, current commercial terms and unresolved questions, supporting autonomous action without treating a retrieved passage as a verified decision.",
+              "The Applied NLP research question is: **Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?** The objective is to build and evaluate a pipeline that helps distinguish supported, incompatible and uncertain supplier offers, including when conditions change across messages.",
+              "**Focus and depth across the programme.** **Applied NLP** builds and evaluates this language-understanding component. **AI in Production**, running concurrently, develops the complete sourcing workflow with autonomous correspondence, persistent state, recovery, monitoring and operating-cost evaluation; the Adaptive Context Controller is evaluated separately within sourcing. The **later individual capstone** integrates the full sourcing system and evaluates accumulated knowledge and supervised/preference-based model specialization on fresh cases, with inherited work attributed. Each assessment retains its own contribution and evaluation; reuse follows applicable faculty conditions."
+            ]
+          },
+          {
+            "heading": "Expected impact",
+            "paragraphs": [
+              "The wider sourcing system aims to let sourcing professionals delegate market research and routine supplier coordination, receiving evidence-backed purchasing options while building reusable supplier and pricing knowledge. Intended benefits include less manual work, shorter sourcing cycles and stronger commercial decisions.",
+              "This NLP project contributes by accurately connecting purchasing requirements to supplier evidence and interpreting quotation conditions across documents and conversations. That could reduce manual checking and the risk of recommending apparently attractive but unsuitable offers. Its experiments will establish whether evidence-grounded methods improve these interpretations; broader commercial benefits require evaluation of the integrated system."
+            ]
+          },
+          {
+            "heading": "Proposed approach and data",
+            "paragraphs": [
+              "Begin with one purchasing category and primary document language. Collect permitted authentic requests, supplier/catalog material, quotations and correspondence, supplemented by public supplier and applicable official-source evidence. Data access and review capacity remain to be confirmed. Redact confidential identifiers and terms where required; retain source location, document identity and message order. Constructed or replayed examples will be labelled and reported separately from authentic evidence.",
+              "Annotate mandatory requirements, preferences, quotation fields, qualifying conditions and their supporting passages. Important fields include specification, quantity, price, currency, minimum order, delivery charges, lead time and validity. Link statements to the requirement or offer they affect, preserving missing values and contradictions. For email threads, identify which statement introduces, clarifies or supersedes a condition; a later message must not automatically erase unrelated terms.",
+              "The pipeline will compare lexical retrieval with semantic or hybrid retrieval, followed by language-model extraction into a structured schema. Evidence-constrained extraction must return supporting spans and explicit unknowns. Requirement–offer relations will be assessed using prompted labels and, if the available labels support training, a small supervised classifier or reranker. Prompt, schema and model choices will be developed on development cases only. Deterministic code will handle arithmetic, unit normalization and explicit mandatory-condition checks.",
+              "For example, when a supplier later says that ten-day delivery requires 500 units, the pipeline should not retain ten-day delivery as confirmed for a 200-unit request. It should link the qualification to the affected offer and expose the unresolved condition to the correspondence agent. Evaluation uses fixed documents and replayed messages; a live mailbox is not a prerequisite for this NLP contribution. Existing extraction, retrieval and classification methods are baselines, not claims of methodological novelty."
+            ]
+          },
+          {
+            "heading": "Evaluation",
+            "paragraphs": [
+              "Create development, validation and held-out test partitions at case or conversation level. Keep related quotations and revision chains together; separate suppliers or templates where feasible and disclose remaining overlap. Future replies must not enter the evidence available for an earlier decision. Final corpus size and the primary metric will be set after checking authentic access, annotation effort and case diversity. Review annotation disagreements and document limitations if independent review is unavailable.",
+              "Compare lexical versus semantic/hybrid retrieval, direct versus evidence-constrained extraction, and prompted versus trained relation scoring where feasible. Match source documents, model access and development budgets. Remove source-span constraints and relation/condition features separately to test which component contributes value.",
+              "Measure critical-condition precision and recall, quotation-field accuracy, retrieval quality, source support and unsupported suitability conclusions. Report errors involving missing charges, substitutes, quantity tiers and revised terms, alongside ordinary cases. Include abstentions, failures, latency and inference cost; report paired case-level differences and uncertainty rather than treating repeated messages as independent cases. Retain the simpler baseline when added complexity does not justify its quality or cost. No preliminary results are claimed or required."
+            ]
+          },
+          {
+            "heading": "Expected deliverables",
+            "paragraphs": [
+              "Deliver a permitted, annotated request–supplier–quotation corpus with correspondence links, a data card and split manifest; a reproducible extraction and evidence-matching pipeline; baseline and ablation experiments; and an error, uncertainty and cost analysis. A replay demonstration will follow a request through successive supplier replies, showing current supported terms, superseded conditions and unresolved clarification needs. Code, schemas, prompts and experiment settings will support reproduction. The resulting component is designed for integration with the wider autonomous sourcing service without presenting the complete deployed service as an already achieved course outcome."
+            ]
+          }
+        ],
+        "pageBreakBefore": {
+          "section": 3,
+          "paragraph": 0
+        },
+        "mainPages": 2,
+        "referencesPages": 0
+      },
+      "short": "Adaptive Context Controller",
+      "problem": "Practical motive. I want to delegate sourcing work to an agentic system that can turn an internal purchasing request into credible purchasing options with less manual research, coordination and follow-up. The system should explore beyond familiar suppliers, investigate suitability, gather and compare commercial offers, and autonomously manage routine supplier communication. Strategically, each sourcing exercise should expand the organization's supplier network and enrich its database of suppliers, prices and commercial conditions, strengthening future purchasing decisions. The intended value is broader market access, more meaningful competition and better purchasing preparation, with improvements in time and cost measured rather than assumed. I want this growing body of source-linked data to compound in value across requests, making prior discoveries and commercial observations more useful to later sourcing decisions. Technical motive. I want to understand how an AI agent autonomously manages an open-ended sourcing task over time. It has to decide what information is missing, which source or supplier could resolve it, whether to search more or follow up, and when there is enough evidence to stop. It also has to keep the request, sources, quotations, and conversations consistent when information changes. Within this system, I want to build and evaluate an Adaptive Context Controller that identifies when the agent's working context needs correction and selects an appropriate intervention, testing whether this improves reliability over strong simpler approaches.",
+      "proposition": "Select context interventions according to current requirements, source-linked evidence and affected decisions. Test whether targeted retrieval, refresh or reconstruction improves completed sourcing work enough to justify all monitoring and recovery costs.",
+      "build": "An agentic sourcing system that takes an internal purchasing request and independently manages market research, supplier communication and commercial-offer comparison through to a decision-ready recommendation, enriching a supplier and pricing database with each case. The Adaptive Context Controller is a supporting study within this complete system.",
+      "steps": [
+        [
+          "Check context",
+          "Compare current requirements and source versions with the working context and proposed action; retain explicit unknowns."
+        ],
+        [
+          "Select an intervention",
+          "Continue unchanged, retrieve evidence, refresh affected context or reconstruct the task context using a fixed development-set policy."
+        ],
+        [
+          "Reconsider and verify",
+          "Reconsider affected work and check it against valid evidence; evaluate final outcomes independently and count every controller call."
+        ]
+      ],
+      "nlpMethod": "Use development-set prompt/schema adaptation and evidence-grounded extraction. Compare lexical with hybrid retrieval; train a small relation classifier or reranker if labels support it. Evaluate fixed documents independently of mailbox deployment.",
+      "nlpData": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value.",
+      "nlpDeliverable": "Deliver a labelled request, supplier and quotation corpus; an evidence-grounded extraction/matching pipeline; fixed-document comparisons and error analysis.",
+      "nlpImpact": "Supported requirements and quotation conditions can make offers more comparable. Commercial savings and context-control novelty require separate evidence.",
+      "nlpSuccess": "Pre-register the primary language metric, practical threshold and calibration target after a resource pilot. Report paired uncertainty and false positives; no preliminary results are required.",
+      "impact": "Measure usable quotation packages, mandatory-condition coverage, comparable offers, buyer intervention time, processing cost and correct updates. Report supplier response and price outcomes only from a separately authorized live pilot; more quotes alone do not prove savings.",
+      "baseline": "Fixed sourcing workflow; general agent with case isolation, versioning and retrieval; full refresh; the same agent plus Adaptive Context Controller. Match model, tools, evidence and total budget.",
+      "attribution": "Compare adaptive versus fixed context interventions and full refresh with the same agent/evidence store. Count missed errors, unnecessary interventions and recovery cost; budget ablation runs separately from the 240 main runs.",
+      "reject": "Retain the strong fixed workflow if adaptation fails to improve complete packages or operating effort at comparable quality; report any duplicate send as a defect.",
+      "productionObjective": "Deliver a complete sourcing workflow, then evaluate whether context control improves its reliability and operating cost.",
+      "productionGoals": [
+        "Run one category from intake through autonomous research, RFQs/email and comparison, enriching supplier/price records.",
+        "Measure usable outcomes, intervention effort, cost and changed-case reliability; keep live commercial outcomes separate."
+      ],
+      "use": "An internal request starts autonomous market research and supplier communication within the buyer mandate. The system gathers and compares commercial offers, presents a decision-ready recommendation and enriches the supplier/pricing database for subsequent sourcing.",
+      "ai": "Use language models to interpret requests, supplier evidence, messages and quotations; return structured records with supporting passages and explicit unknowns. Deterministic code handles arithmetic, identifiers, versions and budget limits. Evaluate adaptive context intervention only after the complete workflow works.",
+      "runtime": [
+        "Internal request",
+        "Source research",
+        "RFQs + replies",
+        "Comparison"
+      ],
+      "runtimeRoles": [
+        "Intake",
+        "Discovery",
+        "Communication",
+        "Decision package"
+      ],
+      "state": "Case evidence, supplier records and dated prices",
+      "failure": "After timeout, delayed reply or restart, resume from durable case state. Reconcile uncertain external effects before retrying; check request/evidence versions before publishing a comparison. Return an explicit incomplete result when material conditions remain unresolved.",
+      "monitor": "Usable quotation packages, mandatory-condition coverage, buyer intervention, duplicate sends, recovery, stale comparisons and full cost per successful package.",
+      "capstoneExtension": "The intended capstone is the complete integrated sourcing system, including later post-training/model specialization. Attribute inherited Fall components and complete fresh individual integration and system evaluation. For the model-specialization study, select one feasible K2 starting checkpoint, keep the inference-time Adaptive Context Controller fixed, use SFT with reviewed sourcing demonstrations, then compare DPO with a branch trained further on the same preferred answers without DPO. Use fresh cases and a separately budgeted transfer test where feasible. Preserve the shared specialist workflow and deterministic decision rules during model comparisons.",
+      "capstoneData": "Collect permitted sourcing cases, correct demonstrations and preferred/rejected alternatives with decision-time evidence and reviewer judgments. Keep fresh capstone test cases separate from both Fall studies and group related requests, suppliers and revision chains. The author will lead domain review; an additional reviewer, data permissions, review capacity and compute remain to be confirmed.",
+      "capstoneTest": "One pinned, feasible K2 starting checkpoint with a strong prompt; the same checkpoint after SFT; the same SFT checkpoint plus DPO; and the same SFT checkpoint trained further on the preferred answers without DPO. The final two alternatives are branches. Use identical decision-time evidence for model-level tests; use matched starting records, permitted sources, event schedules and budgets for complete workflow tests. Hold the ACC policy, tools, response format, assessment thresholds and any assessment model fixed.",
+      "extensionRisk": "Retain the prompted or supervised baseline if DPO does not improve held-out decision quality enough to justify its full cost, causes unacceptable regressions, or lacks credible independent evaluation. Report negative and inconclusive outcomes.",
+      "pilot": {
+        "cases": 3,
+        "variants": 1,
+        "policies": 2,
+        "repeats": 2,
+        "label": "resource screen before the planned 40-episode dataset; not the final 240-run evaluation",
+        "hours": [
+          110,
+          155
+        ],
+        "maxCalls": 20,
+        "inputTokens": 4000,
+        "outputTokens": 500
+      },
+      "diagramCaption": "Illustrative mechanism, not a measured result. Copper marks the proposed decision; models, tools and comparison budgets are controlled.",
+      "audited": "2026-09-25",
+      "auditSource": "PROJECTS/REQUIREMENTS/SOURCING_EXTERNAL_REVIEW_2026-09-25.md",
+      "nlpObjective": "Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?",
+      "productionProblem": "Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?",
+      "deployment": "Deploy a containerized API and worker with persistent case records, source files and one mailbox. Separate development, replay and pilot environments; persist outbound intents and reconcile uncertain sends before retrying. Start with one category and bounded concurrency. One durable workflow coordinates the five specialists and their versioned case records.",
+      "compute": "Start with an isolated CPU-hosted environment and a budgeted model API. Machine capacity, API funding and annotation time are unconfirmed; a GPU is optional for this initial scope.",
+      "security": "Use case-scoped roles and permitted source access. Keep credentials outside prompts; treat websites and email as evidence, not tool instructions. Record the buyer mandate and recipient/follow-up limits; keep competitors’ offers confidential.",
+      "users": "Internal requesters, procurement and operations buyers, and finance teams using documented sourcing and price observations. A decision-ready sourcing package: evidence-backed supplier options, ready quotations, comparable offers, outstanding questions and a recommendation, plus reusable supplier and product/service-price records.",
+      "runtimeHeading": "Application / agent loop",
+      "stateLabel": "Durable session state",
+      "backendLabel": "Shared inference adapter",
+      "backendDetail": "Model API or local engine",
+      "architectureTitle": "Run the full request-to-quotation workflow",
+      "architectureCaption": "Five bounded specialist agents propose sourcing actions; one durable workflow coordinates handoffs, waiting and retries. NLP/retrieval construct current state, context/state assessment produces signals, and the Adaptive Context Controller selects an inference-time response before workflow execution.",
+      "capstoneArchitectureTitle": "Run the full request-to-quotation workflow",
+      "extensionBoundary": "Deliver the complete integrated sourcing system: market research, autonomous routine supplier communication, offer comparison, accumulated supplier/pricing knowledge and the inference-time ACC. Add a reviewed sourcing-decision dataset and later SFT/DPO model specialization, with ACC fixed in model comparisons. Attribute inherited Fall work; deliver new individual integration and fresh system/model evaluation across the five specialist roles.",
+      "practicalBaseline": "A strong fixed workflow and general agent with clear requirements, case isolation, version tracking and retrieval come first. The Adaptive Context Controller must show a remaining advantage.",
+      "practicalSummary": "Delegate market research, routine supplier communication and offer comparison to an agentic sourcing system. Each case enriches the supplier and pricing database to inform future purchasing decisions.",
+      "technicalSummary": "Build and evaluate an inference-time Adaptive Context Controller that uses context/state assessment signals to continue, retrieve/re-ground, reconstruct context, revise, clarify, escalate or stop, testing sourcing reliability and full operating cost against strong simpler baselines.",
+      "assessmentTitles": {
+        "nlp": "Evidence-Grounded Supplier Discovery and Quotation Understanding",
+        "production": "Reliable Autonomous Sourcing with Persistent Agent State",
+        "capstone": "Autonomous Supply Market Research and Commercial Sourcing"
+      },
+      "technicalSummaries": {
+        "nlp": "I will study how evidence-grounded extraction and retrieval preserve requirements, quotation conditions and uncertainty in comparable supplier offers.",
+        "production": "Study how persistent state and event handling keep autonomous sourcing reliable across delayed replies and changed requests; isolate the added Adaptive Context Controller in matched-budget comparisons.",
+        "capstone": "Integrate and evaluate the full sourcing system, including its accumulated knowledge, context controller and specialized model. Within that system, test whether preference-based adaptation of K2 improves evidence-grounded sourcing decisions beyond SFT, especially when supplier terms are conditional, revised, conflicting or incomplete."
+      },
+      "nlpPrior": "Existing sourcing applications already cover supplier discovery and bid analysis [7]. This course evaluates quotation-condition interpretation and evidence grounding. Context-control methods [1–5] inform the supporting technical study; they do not establish novelty for this NLP pipeline.",
+      "productionSteps": [
+        [
+          "Research with evidence",
+          "Interpret requirements, discover suppliers beyond the database and record claim-specific public or official evidence with unresolved conditions."
+        ],
+        [
+          "Communicate with continuity",
+          "Autonomously manage RFQs, replies and attachments within the buyer mandate; persist case state and planned sends, reconciling uncertain outcomes before retrying."
+        ],
+        [
+          "Compare and retain",
+          "Compare supported terms, expose non-equivalent offers, recheck affected conclusions, and retain supplier and dated price observations."
+        ]
+      ],
+      "capstonePrior": "The proposed final phase adds a reviewed sourcing-decision dataset, a reproducible model-adaptation pipeline, a specialized model or adapter if training is feasible, and evidence of whether learned behavior adds value beyond the existing system. DPO, supervised fine-tuning and LoRA are established methods. Their use does not establish novelty. The potential contribution lies in the defined sourcing/context failure, the data and review protocol, the integrated artifact and fair evaluation. Method originality and commercial advantage remain unestablished. A focused review of close domain-adaptation and agent preference-training work is required before making a novelty claim.",
+      "capstoneLearningArchitecture": "The later learning process is separate from live case execution: permitted case traces and reviewer corrections become a versioned dataset; supervised/preference training produces a candidate model; offline evaluation and a release decision determine whether that candidate enters the inference service. Completing a case does not automatically modify model parameters.",
+      "capstoneResourceGate": "Price data access and review; candidate generation; training and failed trials; repeated evaluation; hosting/storage; and contingency. For K2, validate a trainable checkpoint, licence, action format, throughput, latency and total cost. If no candidate meets the quality and resource gate, require an explicit model-family revision. Obtain current prices and approved allocation; a small memory test does not establish scientific adequacy.",
+      "capstoneTrainingTarget": "The bounded training target is the sourcing agent's evidence interpretation and proposed next action. Its output should state the selected action, affected requirement, supporting source identifiers and a short auditable justification, with explicit unknowns. This is an observable decision record, not a claim to reveal the model's hidden reasoning. The durable workflow still enforces permissions, budgets and execution constraints. Arithmetic and mandatory business rules remain deterministic.",
+      "capstoneSteps": [
+        [
+          "Establish the trainable-model baseline.",
+          "Select one K2 checkpoint that meets the task, licence, action-format, quality, training and serving gates. Base K2 means this checkpoint before sourcing-specific training; it may already include general instruction or reasoning training. Develop a strong prompt on development cases. If no candidate passes, require an explicit model-family decision."
+        ],
+        [
+          "Train with correct demonstrations.",
+          "Fine-tune on reviewed examples of grounded interpretations and actions. Preserve a reproducible supervised checkpoint and an untouched base checkpoint."
+        ],
+        [
+          "Add preference training.",
+          "Starting from that same supervised checkpoint, use separately identified preference examples to test whether DPO improves decisions. For the standard DPO comparison, retain a frozen copy of the supervised checkpoint as the reference model. Record pair construction, training settings and the selection rule. [Hugging Face DPO documentation](https://huggingface.co/docs/trl/en/dpo_trainer)."
+        ],
+        [
+          "Evaluate before integration.",
+          "Compare prompted K2, SFT, SFT plus DPO, and the same SFT trained further on preferred answers without DPO. The last two are branches. On frozen unseen ordinary and conditional, revised, conflicting or incomplete cases, report unsupported conclusions, mandatory-condition errors, clarification/escalation quality, regressions and full training cost."
+        ],
+        [
+          "Release only when justified.",
+          "Integrate the selected version through the model service after the agreed quality and resource checks. Preserve rollback to the earlier system. A negative or inconclusive training result remains a valid research finding."
+        ]
+      ],
+      "capstoneReferences": [
+        {
+          "label": "Institute of Foundation Models: K2 Horizon release.",
+          "href": "https://ifm.ai/blog/k2/"
+        },
+        {
+          "label": "Rafailov et al. Direct Preference Optimization: Your Language Model is Secretly a Reward Model.",
+          "href": "https://arxiv.org/abs/2305.18290"
+        },
+        {
+          "label": "Hu et al. LoRA: Low-Rank Adaptation of Large Language Models.",
+          "href": "https://arxiv.org/abs/2106.09685"
+        },
+        {
+          "label": "Hugging Face TRL: SFT Trainer.",
+          "href": "https://huggingface.co/docs/trl/en/sft_trainer"
+        },
+        {
+          "label": "Hugging Face TRL: DPO Trainer.",
+          "href": "https://huggingface.co/docs/trl/en/dpo_trainer"
+        }
+      ]
+    },
+    "specialists": {
+      "status": "Proposed specialist roles; implementation and comparative benefit remain to be demonstrated.",
+      "summary": "Five bounded specialist agents cover sourcing-brief development, market research, supplier qualification, supplier outreach and bounded negotiation, and commercial comparison. They share one versioned case record and buyer mandate; the Adaptive Context Controller checks the context used by each role.",
+      "definition": "An agent is a bounded AI worker with a defined task, permitted tools, structured inputs and outputs, and explicit authority limits. Specialist roles can use the same language model.",
+      "roles": [
+        [
+          "Sourcing Brief Agent",
+          "Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.",
+          "Requirements decomposition: preserve specifications, quantities, deadlines, mandatory conditions, preferences, authority limits and unresolved questions; prepare RFQ/specification content or, for services, an SOW without inventing buyer priorities."
+        ],
+        [
+          "Market Research Agent",
+          "Search beyond familiar suppliers and verify relevant claims.",
+          "Market mapping and evidence triangulation: search broadly and check each important claim against suitable sources; copied claims are not independent evidence."
+        ],
+        [
+          "Qualification Agent",
+          "Check eligibility, suitability and relevant risks.",
+          "Stage-gate qualification and risk-based due diligence: check mandatory conditions before scoring preferences and investigate higher-risk claims more deeply."
+        ],
+        [
+          "Outreach & Negotiation Agent",
+          "Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers.",
+          "Durable workflow: record each conversation, wait for replies, resume safely and reconcile uncertain sends. Routine messages stay within the buyer mandate."
+        ],
+        [
+          "Commercial Comparison Agent",
+          "Normalize offers, explain supported options and prepare the recommendation package.",
+          "Total Cost of Ownership (TCO) considers acquisition and relevant documented lifecycle costs. Multi-criteria decision analysis (MCDA) compares cost, delivery and other buyer-defined criteria."
+        ]
+      ],
+      "methods": "BPMN describes process steps, messages, waiting and exceptions. DMN describes decision tables for eligibility and escalation. W3C PROV describes where evidence came from and how conclusions were derived. NIST AI RMF guides risk identification, testing and monitoring.",
+      "nlpContext": "Within the complete project, the Applied NLP pipeline supplies language understanding to the five specialist roles: sourcing-brief development, market research, supplier qualification, supplier outreach and bounded negotiation, and commercial comparison. Its own assessment evaluates extraction, retrieval and evidence support; workflow execution and procurement scoring remain separate.",
+      "references": [
+        [
+          "BPMN: process modelling",
+          "https://www.omg.org/spec/BPMN/2.0.2/"
+        ],
+        [
+          "DMN: decision rules",
+          "https://www.omg.org/spec/DMN/1.5/"
+        ],
+        [
+          "W3C PROV: evidence provenance",
+          "https://www.w3.org/TR/prov-primer/"
+        ],
+        [
+          "World Bank: rated criteria and lifecycle costs",
+          "https://www.worldbank.org/en/about/rated-criteria"
+        ],
+        [
+          "Government Analysis Function: MCDA",
+          "https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/"
+        ],
+        [
+          "NIST: AI risk management",
+          "https://www.nist.gov/itl/ai-risk-management-framework"
+        ]
+      ]
+    }
+  },
+  "identityHistory": [],
+  "appliedScope": {
+    "workload": "Autonomous Supply Market Research and Commercial Sourcing. An internal request starts autonomous market research and supplier communication within the buyer mandate. The system gathers and compares commercial offers, presents a decision-ready recommendation and enriches the supplier/pricing database for subsequent sourcing.",
+    "customer": "Internal requesters, procurement and operations buyers, and finance teams using documented sourcing and price observations.",
+    "focus": "Inside the agent harness: select context checks and interventions while the sourcing agent chooses business actions and the durable workflow manages execution.",
+    "topics": [
+      "Agent Harnesses"
+    ],
+    "primaryTopic": "Agent Harnesses",
+    "topicRationale": "Inside the agent loop, between context assembly and the next model/tool decision; it controls semantic working state. This placement follows the component being changed, rather than the application domain.",
+    "topicSource": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md",
+    "compute": "Not confirmed yet",
+    "contributionStatus": "Proposed, unimplemented and unvalidated",
+    "review": "/PROJECTS/REQUIREMENTS/SOURCING_REFINEMENT_2026-09-25.md"
+  },
+  "noveltyScreen": {
+    "minimum": 5,
+    "score": 5,
+    "status": "Retained provisional 5/10 screen; approved scope refinement, no new novelty evidence",
+    "difference": "Existing context intervention, retrieval, compaction and persistent-state methods are strong baselines. The proposed difference is selecting context interventions from current requirements, evidence versions and affected decisions in complete sourcing cases. Method originality remains unestablished; the policy must show a residual advantage over ordinary case separation and version tracking. The retained 5/10 screen is provisional and requires a renewed method-level comparison after policy specification; naming does not establish innovation.",
+    "disqualifier": "Retain simpler state management if case isolation, version tracking and retrieval match the controller, if gains require weakened baselines or artificial context restrictions, or monitoring and recovery erase the benefit.",
+    "review": "/PROJECTS/REQUIREMENTS/SOURCING_REFINEMENT_2026-09-25.md"
+  },
+  "appliedFraming": {
+    "label": "Autonomous Supply Market Research and Commercial Sourcing",
+    "summary": "An agentic sourcing system that takes an internal purchasing request and independently manages market research, supplier communication and commercial-offer comparison through to a decision-ready recommendation, enriching a supplier and pricing database with each case.",
+    "user": "Internal requesters, procurement and operations buyers, and finance teams using documented sourcing and price observations.",
+    "input": "An internal goods or services request, attachments, buyer criteria, available supplier records and an agreed research/communication mandate.",
+    "deliverable": "A decision-ready sourcing package: evidence-backed supplier options, ready quotations, comparable offers, outstanding questions and a recommendation, plus reusable supplier and product/service-price records.",
+    "practicalMotive": "I want to delegate sourcing work to an agentic system that can turn an internal purchasing request into credible purchasing options with less manual research, coordination and follow-up. The system should explore beyond familiar suppliers, investigate suitability, gather and compare commercial offers, and autonomously manage routine supplier communication. Strategically, each sourcing exercise should expand the organization's supplier network and enrich its database of suppliers, prices and commercial conditions, strengthening future purchasing decisions. The intended value is broader market access, more meaningful competition and better purchasing preparation, with improvements in time and cost measured rather than assumed. I want this growing body of source-linked data to compound in value across requests, making prior discoveries and commercial observations more useful to later sourcing decisions.",
+    "technicalMotive": "I want to understand how an AI agent autonomously manages an open-ended sourcing task over time. It has to decide what information is missing, which source or supplier could resolve it, whether to search more or follow up, and when there is enough evidence to stop. It also has to keep the request, sources, quotations, and conversations consistent when information changes. Within this system, I want to build and evaluate an Adaptive Context Controller that identifies when the agent's working context needs correction and selects an appropriate intervention, testing whether this improves reliability over strong simpler approaches.",
+    "workflow": [
+      [
+        "Understand the request",
+        "Clarify specifications, quantity or service scope, delivery needs and buyer criteria; preserve unresolved requirements."
+      ],
+      [
+        "Discover and qualify",
+        "Research the wider market using supplier websites, industry resources and relevant government or regulatory sources."
+      ],
+      [
+        "Communicate autonomously",
+        "Request commercial offers and manage routine supplier correspondence, attachments, clarifications and follow-ups within the buyer mandate."
+      ],
+      [
+        "Compare and recommend",
+        "Normalize supported commercial terms, distinguish non-equivalent offers and return a sourced recommendation or explicit incomplete result."
+      ],
+      [
+        "Enrich and refresh knowledge",
+        "Build the supplier and pricing database with source-linked observations, checking freshness and applicability before later reuse."
+      ]
+    ],
+    "success": "Measure usable quotation packages, mandatory-condition coverage, comparable offers, buyer intervention time, processing cost and correct updates. Report supplier response and price outcomes only from a separately authorized live pilot; more quotes alone do not prove savings.",
+    "access": "The full workflow is preserved, with one category, one jurisdiction, one mailbox and one primary document language as the first implementation. Real requests/quotes, permitted source access, test contacts, annotation capacity and API funding remain unconfirmed.",
+    "firstMilestone": "Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.",
+    "recorded": "2026-09-25",
+    "source": "/PROJECTS/REQUIREMENTS/SOURCING_REFINEMENT_2026-09-25.md",
+    "status": "Proposed pilot application; no deployment or measured benefit claimed",
+    "personalConnection": "Your finance and procurement experience helps define comparable commercial offers, sound source evidence and decision-ready recommendations. The complete sourcing workflow leads; the Adaptive Context Controller is a focused technical study within it.",
+    "scenario": "An internal request starts autonomous market research and supplier communication within the buyer mandate. The system gathers and compares commercial offers, presents a decision-ready recommendation and enriches the supplier/pricing database for subsequent sourcing.",
+    "dataRoute": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value.",
+    "existingSolution": "Existing sourcing platforms cover discovery, RFQs and comparisons. Strong fixed workflows and ordinary agent state management are baselines. The Adaptive Context Controller must show a residual advantage beyond case isolation, version tracking and filtered retrieval.",
+    "evidence": [
+      {
+        "key": "sap_sourcing",
+        "label": "SAP Ariba: sourcing assistant",
+        "href": "https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant",
+        "kind": "Existing application",
+        "claim": "SAP describes supplier discovery, sourcing events and bid analysis.",
+        "limitation": "Vendor capability description, not independent evidence of savings or of a remaining failure.",
+        "reviewed": "2026-09-24"
+      },
+      {
+        "key": "tac",
+        "label": "TheAgentCompany: workplace agent benchmark",
+        "href": "https://github.com/TheAgentCompany/TheAgentCompany",
+        "kind": "Public evaluation route",
+        "claim": "TheAgentCompany includes financial and administrative roles in a simulated workplace with task evaluators.",
+        "limitation": "Simulation is not deployment evidence. Reproduce the environment and verify task suitability, licensing and resource needs.",
+        "reviewed": "2026-09-24"
+      }
+    ],
+    "personalBasis": "Student-shared finance and procurement workflows in earlier chats; generalized here without organizational records.",
+    "pdfEvidence": "Collect permitted authentic requests, quotations and correspondence, plus public supplier/catalog and applicable official-source evidence. Annotate requirements, commercial conditions, source support and final case state. Use controlled replay and sandbox mailboxes for delayed replies, revisions and interruptions; simulation alone cannot establish live sourcing value.",
+    "hierarchy": "practical-first",
+    "productName": "Saqr",
+    "productDescriptor": "Autonomous Sourcing Intelligence"
+  },
+  "completeProposal": {
+    "source": "/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md",
+    "title": "Autonomous Supply Market Research and Commercial Sourcing",
+    "filename": "autonomous-market-research-and-supplier-sourcing-full.pdf",
+    "scope": "Master Proposal: the unified business idea and operating plan, preserving the complete eleven-section development scope, distinct operating detail, architecture, evaluation and delivery plan.",
+    "technicalRole": "Adaptive Executive Control for LLM Agents Under Context Interference is the working ACC/controller study title. Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing is the working title of the later capstone model-specialization study. The proposed Adaptive Context Controller remains a supporting component of the complete autonomous sourcing application.",
+    "referenceVersion": "1.1"
+  }
+}

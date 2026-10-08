@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "recorded": "2026-09-24",
+  "status": "Proposal drafts for review; no results, topic selection, submission or faculty approval claimed.",
+  "authors": {
+    "nlp": [
+      "Mohammad Abu Jafar"
+    ],
+    "production": [
+      "Mohammad Abu Jafar"
+    ],
+    "capstone": [
+      "Mohammad Abu Jafar"
+    ]
+  },
+  "authorNote": "Mohammad Abu Jafar, exact spelling corrected by the student on 24 September 2026. Additional Fall-course team members and role allocation remain unconfirmed.",
+  "tracks": {
+    "nlp": {
+      "label": "Applied NLP",
+      "code": "MAAI7601",
+      "source": "PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md",
+      "url": "https://lms.mbzuai.ac.ae/mod/assign/view.php?id=39332",
+      "rule": "Exactly the five supplied sections in order; Times New Roman and justified body text; 1–2 main pages plus an optional references page in one PDF. Preliminary results are not required.",
+      "headings": [
+        "Motivation and objectives",
+        "Expected impact",
+        "Proposed approach and data",
+        "Evaluation",
+        "Expected deliverables"
+      ]
+    },
+    "production": {
+      "label": "AI in Production",
+      "code": "MAAI7501",
+      "source": "PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+      "url": "https://lms.mbzuai.ac.ae/mod/assign/view.php?id=39975",
+      "rule": "All 11 saved proposal sections retained. No page limit or mandatory file format is stated in the supplied brief; PDF is the student-requested export.",
+      "headings": [
+        "Project Title and Team Information",
+        "Problem Definition",
+        "Objectives and Expected Outcomes",
+        "Target Users and Use Case",
+        "Why AI in production solution?",
+        "Deployment Strategy",
+        "Production Architecture",
+        "MLOps / LLMOps / Lifecycle Management",
+        "Monitoring and Evaluation",
+        "Security, Privacy and Responsible AI",
+        "Cost and Resource Estimation"
+      ]
+    },
+    "capstone": {
+      "label": "Individual capstone",
+      "code": "MAAI Final Project",
+      "source": "PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx",
+      "url": "",
+      "rule": "Proposal follows the 12 applicable topics in Section 6. The committee controls approval, format, milestones and evaluation. This is not a final report.",
+      "headings": [
+        "Project title",
+        "Problem statement and motivation",
+        "Objectives and expected outcomes",
+        "Stakeholders, users and application context",
+        "Background and related work",
+        "Proposed AI methodology and system architecture",
+        "Data sources and acquisition strategy",
+        "Evaluation methodology and success criteria",
+        "Scaling and deployment plan",
+        "Implementation plan, milestones and deliverables",
+        "Technical, operational and ethical risks",
+        "Expected outcomes, demonstration and practical impact"
+      ]
+    }
+  },
+  "bibliography": {
+    "chill": {
+      "label": "CHILL-Harness (2026). Counterfactual Harness Learning.",
+      "href": "https://arxiv.org/abs/2607.25825v1"
+    },
+    "adacom": {
+      "label": "AdaCoM (2026). Learning Agent-Compatible Context Management.",
+      "href": "https://arxiv.org/abs/2605.30785v1"
+    },
+    "compint": {
+      "label": "Wang, Z., Zhang, Y., Lee, D., and Yang, Y. (2026). Lost in Compaction: Evaluating Side-Constraint Loss under Context Compaction. arXiv:2608.11242v1.",
+      "href": "https://arxiv.org/abs/2608.11242v1"
+    },
+    "revise": {
+      "label": "REVISE: validity-guided selective recovery (primary source, reviewed 24 September 2026).",
+      "href": "https://arxiv.org/html/2609.00643v1"
+    },
+    "toolmaze": {
+      "label": "Zhu, D., et al. (2026). When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents. arXiv:2606.05806v1.",
+      "href": "https://arxiv.org/abs/2606.05806v1"
+    },
+    "masdrift": {
+      "label": "Xu, Z., et al. (2026). MasDrift: Benchmarking Authorization Preservation Across Multi-Agent Architectures. arXiv:2608.07556v1 (inspected method version).",
+      "href": "https://arxiv.org/abs/2608.07556v1"
+    },
+    "vllm": {
+      "label": "Kwon, W., et al. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP 2023. arXiv:2309.06180.",
+      "href": "https://arxiv.org/abs/2309.06180"
+    },
+    "openhands": {
+      "label": "OpenHands. Context Condenser SDK guide.",
+      "href": "https://docs.openhands.dev/sdk/guides/context-condenser"
+    },
+    "ledger": {
+      "label": "Ledger (2026). Turning Interaction History into Execution State.",
+      "href": "https://arxiv.org/html/2608.00808v1"
+    },
+    "selfgc": {
+      "label": "Self-GC (2026). Self-Governing Context for Long-Horizon LLM Agents.",
+      "href": "https://arxiv.org/html/2607.00692v1"
+    },
+    "aictx": {
+      "label": "Aictx Memory: repository knowledge and diff-driven sync (primary source, reviewed 24 September 2026).",
+      "href": "https://github.com/aictx/memory"
+    },
+    "working": {
+      "label": "The Working Set of a Coding Agent (primary source, reviewed 24 September 2026).",
+      "href": "https://arxiv.org/abs/2608.16630"
+    },
+    "rewind": {
+      "label": "AgentRewind: aligned context and workspace recovery (primary source, reviewed 24 September 2026).",
+      "href": "https://arxiv.org/html/2608.14380v1"
+    },
+    "coderescue": {
+      "label": "CodeRescue: budgeted recovery routing (primary source, reviewed 24 September 2026).",
+      "href": "https://arxiv.org/html/2607.19338v1"
+    },
+    "testmon": {
+      "label": "pytest-testmon: dependency-based test selection (primary source, reviewed 24 September 2026).",
+      "href": "https://www.testmon.org/"
+    },
+    "cursor": {
+      "label": "Cursor: scaling long-running coding agents (primary source, reviewed 24 September 2026).",
+      "href": "https://cursor.com/blog/scaling-agents"
+    },
+    "projects": {
+      "label": "Cursor Projects: persistent context and delegated work (primary source, reviewed 24 September 2026).",
+      "href": "https://cursor.com/blog/projects"
+    },
+    "dynamo": {
+      "label": "NVIDIA Dynamo: agent hints and supported backends (primary source, reviewed 24 September 2026).",
+      "href": "https://docs.nvidia.com/dynamo/v1.0.2/user-guides/agents"
+    },
+    "swepro": {
+      "label": "SWE-bench Pro. Public V2 tasks and evaluation protocol.",
+      "href": "https://github.com/scaleapi/SWE-bench_Pro-os/blob/main/v2/README.md"
+    },
+    "slop": {
+      "label": "SlopCodeBench. Iterative specification refinement benchmark.",
+      "href": "https://github.com/SprocketLab/slop-code-bench"
+    },
+    "tac": {
+      "label": "TheAgentCompany. Consequential workplace tasks and self-hosted environment.",
+      "href": "https://github.com/TheAgentCompany/TheAgentCompany"
+    },
+    "staged": {
+      "label": "StagedWorkspace (2026). A Versioned Workspace for Knowledge-Work Agents.",
+      "href": "https://arxiv.org/html/2608.18050v1"
+    },
+    "drift": {
+      "label": "DRIFT (2026). Where Do Deep-Research Agents Go Wrong?",
+      "href": "https://arxiv.org/html/2606.02060v2"
+    },
+    "effects": {
+      "label": "Trofimov and Novikov (2026). When Tool Calls Succeed but Workflows Fail.",
+      "href": "https://arxiv.org/html/2609.15397v1"
+    },
+    "durable": {
+      "label": "LangGraph. Persistence and durable execution documentation.",
+      "href": "https://docs.langchain.com/oss/python/langgraph/persistence"
+    },
+    "skillrevise": {
+      "label": "SkillRevise (2026). Trace-Conditioned Skill Revision.",
+      "href": "https://arxiv.org/html/2606.01139v4"
+    },
+    "skillrl": {
+      "label": "SkillRL (2026). Recursive Skill-Augmented Reinforcement Learning.",
+      "href": "https://arxiv.org/abs/2602.08234"
+    },
+    "spider": {
+      "label": "Spider 2.0. Enterprise text-to-SQL workflows, data and evaluation.",
+      "href": "https://spider2-sql.github.io/"
+    },
+    "autellix": {
+      "label": "Autellix (2025). Serving LLM Agents as General Programs.",
+      "href": "https://arxiv.org/abs/2502.13965"
+    },
+    "saga": {
+      "label": "SAGA (2026). Workflow-Atomic Scheduling for AI Agent Inference.",
+      "href": "https://arxiv.org/html/2605.00528v1"
+    },
+    "dynamoreleases": {
+      "label": "NVIDIA Dynamo. Versioned documentation and public release history.",
+      "href": "https://github.com/ai-dynamo/dynamo"
+    },
+    "mint": {
+      "label": "MINTEval (2026). Memory under Multi-Target Interference.",
+      "href": "https://arxiv.org/abs/2605.18565v2"
+    },
+    "costspec": {
+      "label": "Fareed (2026). Cost-Aware Speculative Execution for LLM-Agent Workflows.",
+      "href": "https://arxiv.org/html/2606.07846v1"
+    },
+    "bpaste": {
+      "label": "Song (2026). B-PASTE: Beam-Aware Pattern-Guided Speculative Execution.",
+      "href": "https://arxiv.org/html/2604.16469v1"
+    },
+    "continuum": {
+      "label": "Continuum: KV Cache Time-to-Live for Agentic Serving (2026; v7).",
+      "href": "https://arxiv.org/html/2511.02230v7"
+    },
+    "toolprogress": {
+      "label": "Ask the Tool, Don’t Guess (2026).",
+      "href": "https://arxiv.org/html/2609.18849v1"
+    },
+    "cachescout": {
+      "label": "CacheScout: Learning Agent Execution for KV-Cache Management (2026).",
+      "href": "https://arxiv.org/abs/2608.14624"
+    },
+    "agentspec": {
+      "label": "AgentSpec: Speculative Decoding for Batch Inference of LLM Agents (2026).",
+      "href": "https://arxiv.org/html/2608.24004v1"
+    },
+    "svip": {
+      "label": "Draft Model Knows When to Stop (2024).",
+      "href": "https://arxiv.org/abs/2411.18462"
+    },
+    "aspire": {
+      "label": "ASPIRE: Asynchronous Batched Self-Speculative Decoding (2026).",
+      "href": "https://arxiv.org/html/2609.17943v1"
+    },
+    "realm": {
+      "label": "ReaLM-Retrieve: When to Retrieve During Reasoning (2026).",
+      "href": "https://arxiv.org/html/2604.26649v1"
+    },
+    "acts": {
+      "label": "ACTS: Agentic Chain-of-Thought Steering (2026).",
+      "href": "https://arxiv.org/html/2606.03965v1"
+    },
+    "whenplan": {
+      "label": "Learning When to Plan (2025; v2).",
+      "href": "https://arxiv.org/html/2509.03581v2"
+    },
+    "deepverifier": {
+      "label": "DeepVerifier: Inference-Time Scaling of Verification (2026).",
+      "href": "https://arxiv.org/abs/2601.15808"
+    },
+    "caps": {
+      "label": "CAPS: Cascaded Adaptive Pairwise Selection (2026).",
+      "href": "https://arxiv.org/html/2605.15513v1"
+    },
+    "variation": {
+      "label": "Variation in Verification (2025).",
+      "href": "https://arxiv.org/abs/2509.17995"
+    },
+    "learnstop": {
+      "label": "When Does Learning to Stop Help? (2026; v2).",
+      "href": "https://arxiv.org/abs/2606.30852"
+    },
+    "bagen": {
+      "label": "BAGEN: Are LLM Agents Budget-Aware? (2026).",
+      "href": "https://arxiv.org/abs/2606.00198"
+    },
+    "evoresearcher": {
+      "label": "Training-Free Inference-Time Self-Reflection and Cost-Bounded Early Stopping (2026).",
+      "href": "https://arxiv.org/html/2608.18884v1"
+    },
+    "memtx": {
+      "label": "MemTX: Transactional Belief Commit for Stateful Agent Memory (2026).",
+      "href": "https://arxiv.org/html/2607.23929v1"
+    },
+    "higram": {
+      "label": "HiGram: Hierarchical Graph Memory with Path-level Localization and Rewrite (2026).",
+      "href": "https://arxiv.org/html/2608.05095v1"
+    },
+    "tangle": {
+      "label": "TANGLE: When Personal Memory Has No Single Answer (2026).",
+      "href": "https://arxiv.org/abs/2608.13921"
+    },
+    "triage": {
+      "label": "The Compaction Cliff in Long-Running AI Agent Memory (2026).",
+      "href": "https://arxiv.org/html/2608.22752v1"
+    },
+    "statecomp": {
+      "label": "StateComp: Learning When to Compress History in Long Horizon Agents (2026).",
+      "href": "https://arxiv.org/html/2609.27298v1"
+    },
+    "contractdrift": {
+      "label": "Assidiqi et al. Benchmarking Reference-Free LLM Agent Robustness Under Schema, Policy, and Toolset Drift. IEEE Access (2026).",
+      "href": "https://www.researchgate.net/publication/405178151_Benchmarking_Reference-Free_LLM_Agent_Robustness_Under_Schema_Policy_and_Toolset_Drift"
+    },
+    "tau2": {
+      "label": "Sierra Research. tau2-bench: interactive tool-use tasks and end-state evaluation.",
+      "href": "https://github.com/sierra-research/tau2-bench"
+    },
+    "silentprobe": {
+      "label": "SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools (2026).",
+      "href": "https://arxiv.org/abs/2609.00035"
+    },
+    "dynamo_agentic": {
+      "label": "NVIDIA Dynamo: agentic inference (primary source; reviewed 24 September 2026).",
+      "href": "https://docs.nvidia.com/dynamo/dev/digest/agentic-inference"
+    },
+    "sap_sourcing": {
+      "label": "SAP Ariba: sourcing assistant (primary source; reviewed 24 September 2026).",
+      "href": "https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant"
+    },
+    "uae_licences": {
+      "label": "UAE government: business licence enquiries (primary source; reviewed 24 September 2026).",
+      "href": "https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities"
+    },
+    "finqa_applied": {
+      "label": "FinQA: numerical reasoning over financial reports (primary source; reviewed 24 September 2026).",
+      "href": "https://github.com/czyssrs/FinQA"
+    },
+    "financebench_applied": {
+      "label": "FinanceBench: public evaluation sample (primary source; reviewed 24 September 2026).",
+      "href": "https://github.com/patronus-ai/financebench"
+    },
+    "contractnli_applied": {
+      "label": "ContractNLI: contract statements and evidence (primary source; reviewed 24 September 2026).",
+      "href": "https://stanfordnlp.github.io/contract-nli/"
+    },
+    "spreadsheet2_applied": {
+      "label": "SpreadsheetBench 2: business spreadsheet workflows (primary source; reviewed 24 September 2026).",
+      "href": "https://github.com/RUCKBReasoning/SpreadsheetBench-2/blob/main/README.md"
+    },
+    "agentcompany_applied": {
+      "label": "TheAgentCompany: workplace agent benchmark (primary source; reviewed 24 September 2026).",
+      "href": "https://github.com/TheAgentCompany/TheAgentCompany"
+    },
+    "stripe_semantics": {
+      "label": "Stripe: partial-payments API change notice (primary source; reviewed 24 September 2026).",
+      "href": "https://support.stripe.com/questions/breaking-changes-to-partial-payments-api-preview?locale=en-GB"
+    },
+    "finbalance_new": {
+      "label": "FinBalance: document-linked accounting benchmark",
+      "href": "https://arxiv.org/abs/2606.15949"
+    },
+    "apex_new": {
+      "label": "APEX-Accounting: accounting workflow benchmark",
+      "href": "https://arxiv.org/abs/2607.27189"
+    },
+    "oracle_match_new": {
+      "label": "Oracle: matching invoice lines",
+      "href": "https://docs.oracle.com/en/cloud/saas/financials/25d/fappp/matching-invoice-lines.html"
+    },
+    "oracle_agent_new": {
+      "label": "Oracle 26c: Payables Agent",
+      "href": "https://docs.oracle.com/en/cloud/saas/financials/26c/fappp/overview-of-payables-agent.html"
+    },
+    "docile_new": {
+      "label": "DocILE: document and line-item extraction",
+      "href": "https://github.com/rossumai/docile"
+    },
+    "sap_accrual_new": {
+      "label": "SAP: purchase order accruals",
+      "href": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/0fa84c9d9c634132b7c4abb9ffdd8f06/92328b3f8d0141f3a3ad4df8e3fc2ca2.html"
+    },
+    "blackline_new": {
+      "label": "BlackLine: agentic financial operations",
+      "href": "https://www.blackline.com/agentic-financial-operations/"
+    },
+    "sap_commitment_new": {
+      "label": "SAP: commitments from purchase requisitions and orders",
+      "href": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/bd39d476d1e34b48afed98759286efd6/a01315ea9245454aa85a2ec3389400b9.html"
+    },
+    "contracts_finder_new": {
+      "label": "UK Government: Contracts Finder",
+      "href": "https://www.gov.uk/contracts-finder"
+    },
+    "finqa_new": {
+      "label": "FinQA: numerical reasoning in financial data",
+      "href": "https://github.com/czyssrs/FinQA"
+    },
+    "bigfinance_new": {
+      "label": "BigFinanceBench: workflow-grounded financial research",
+      "href": "https://arxiv.org/abs/2606.03829"
+    },
+    "contractnli_new": {
+      "label": "ContractNLI: contract entailment and evidence",
+      "href": "https://stanfordnlp.github.io/contract-nli/"
+    },
+    "contractbench_new": {
+      "label": "ContractBench: preserving observation contracts",
+      "href": "https://arxiv.org/abs/2605.17281"
+    },
+    "oracle_fulfillment_new": {
+      "label": "Oracle: how contract fulfillment works",
+      "href": "https://docs.oracle.com/en/cloud/saas/sales/fasca/how-contract-fulfillment-works.html"
+    },
+    "sap_spend_new": {
+      "label": "SAP: enterprise spend analysis",
+      "href": "https://news.sap.com/2024/10/sap-spend-control-tower-enterprise-wide-spend-analysis/"
+    },
+    "ivalua_spend_new": {
+      "label": "Ivalua: spend analysis",
+      "href": "https://www.ivalua.com/solutions/process/strategic-sourcing/spend-analysis/"
+    },
+    "procurebench_new": {
+      "label": "ProcureBench: procurement task benchmark",
+      "href": "https://tendergate.ai/benchmark"
+    },
+    "oracle_procurement_new": {
+      "label": "Oracle: procurement platform",
+      "href": "https://www.oracle.com/erp/procurement/"
+    },
+    "ivalua_savings_new": {
+      "label": "Ivalua: savings tracking and action plans",
+      "href": "https://info.ivalua.com/plan-dactions-suivi-des-gains-uk"
+    }
+  }
+}
