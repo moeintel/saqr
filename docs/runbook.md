@@ -27,7 +27,7 @@
 1. **Personal:** choose the visual profile, canvas, reading scale, motion, Mira/Rami appearance and start destination. Reset affects those preferences only.
 2. **People and access:** Workspace Administrator assigns roles. A separate case grant is required for each case and may be assigned only when the administrator can already see that case.
 3. **Operating configuration:** Workspace Administrator creates a reasoned draft, Operator validates it, and Release Owner activates it. Failed validation leaves the version in draft with exact errors.
-4. **External adapters:** keep search and mailbox disabled. P4 requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
+4. **External adapters:** the first authentic category is event photography services in Abu Dhabi, UAE. Keep search and mailbox disabled. P4 still requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
 5. **Recovery and audit:** Operator runs recovery only within granted cases. Review the access log after role, grant, configuration or recovery changes.
 
 ## Academic registry operation

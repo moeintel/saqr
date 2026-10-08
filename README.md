@@ -12,7 +12,8 @@ Saqr is a buyer-controlled sourcing workspace. It turns a purchasing request int
 
 - **Implemented and locally tested:** buyer workspace, SQLite case state, five sourcing roles, evidence and quotation versions, mandatory gates, sandbox correspondence, outbox recovery, seven ACC responses, decision package, Model Service boundary, server-enforced identity/role/case access, per-person preferences, versioned operating configuration, and the permission-gated academic run registry.
 - **Evaluated on labelled development fixtures:** software behavior, recovery, queue drain, and small NLP baselines.
-- **Pending external inputs:** authentic permitted sourcing documents, independent label reviewers, live search and mailbox credentials, a runtime model endpoint, deployment access and faculty confirmation of reuse/team details.
+- **Selected first authentic category:** event photography services in Abu Dhabi, UAE. Live discovery and supplier contact remain disabled pending the approved P4 provider, access, retention and mailbox gates.
+- **Pending external inputs:** authentic permitted event-photography documents, independent label reviewers, live search and mailbox credentials, a runtime model endpoint, deployment access and faculty confirmation of reuse/team details.
 - **Excluded from this Fall build:** K2 SFT, DPO, LoRA, learned ACC, live supplier contact and purchasing actions.
 
 ## Run locally

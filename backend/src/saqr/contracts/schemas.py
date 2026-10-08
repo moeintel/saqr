@@ -199,8 +199,8 @@ class IntakeProposal(BaseModel):
 class CaseCreate(BaseModel):
     title: str = Field(min_length=3, max_length=180)
     description: str = Field(min_length=10, max_length=10_000)
-    category: str = "repeat-purchase-goods"
-    jurisdiction: str = "UAE"
+    category: str = "event photography services"
+    jurisdiction: str = "Abu Dhabi, UAE"
     language: str = "en"
     mandate: MandateInput
     completion: CompletionInput
