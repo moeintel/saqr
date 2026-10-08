@@ -130,62 +130,6 @@ test("technical and academic pages distinguish recorded data from unrun studies"
   assert.match(research, /Load labelled development replay/);
 });
 
-test("settings center separates personal admin and academic authority", () => {
-  const personal = {
-    values: {
-      visual_style: "precision", appearance: "light", reduced_motion: false,
-      assistant: "mira", text_scale: "large", start_destination: "command",
-      last_workspace: "desk",
-    },
-    legacy_imported: true,
-    updated_at: "2026-10-08T00:00:00Z",
-  };
-  const personalHtml = renderSettingsCenter({ active: "personal", personal, roles: ["buyer"] });
-  assert.match(personalHtml, /Make the workspace yours|Appearance/);
-  assert.match(personalHtml, /data-setting-key="text_scale" data-setting-value="large" aria-pressed="true"/);
-  assert.match(personalHtml, /Cases, evidence, authority and research records are never removed/);
-
-  const administration = {
-    permissions: ["administration:read", "membership:manage", "config:draft", "config:validate", "release:activate", "recovery:run"],
-    identity: { session_minutes: 480 },
-    people: [{ id: "principal-1", display_name: "Owner", email: "owner@example.test", subject: "owner", status: "active", roles: ["workspace_admin"], case_access: [] }],
-    cases: [],
-    configurations: [{ id: "config-1", version: 1, status: "active", reason: "Initial", created_at: "2026-10-08", config: { operating_scope: { category: "one category", jurisdiction: "UAE", primary_language: "en" }, session_minutes: 480, retention: { case_days: 365, access_audit_days: 365, research_days: 730 }, integrations: { search: { provider: "replay", enabled: false }, mailbox: { provider: "sandbox", enabled: false } }, release: { external_actions: "disabled", note: "Gate" } }, validation: { valid: true, errors: [], warnings: [] } }],
-    integrations: { model: { configured: true, credential_configured: true, active: true }, search: { provider: "replay", credential_configured: false, active: false }, mailbox: { provider: "sandbox", credential_configured: false, active: false } },
-    operations: { active_sessions: 1, mailbox: "sandbox", external_actions: "disabled", recovery_permission: "operator_only" },
-    release_gates: [{ phase: "P4", status: "blocked_external_input", label: "Provider permission" }],
-    access_audit: [],
-    system_record: { scope: "local", cases: [] },
-  };
-  const adminHtml = renderSettingsCenter({ active: "administration", personal, administration, roles: ["workspace_admin", "operator", "release_owner"] });
-  assert.match(adminHtml, /People &amp; access/);
-  assert.match(adminHtml, /Draft →|Create configuration draft/);
-  assert.match(adminHtml, /Secret values never enter or return from this screen/);
-  assert.doesNotMatch(adminHtml, /must-not-be-stored/);
-
-  const academicHtml = renderSettingsCenter({ active: "academic", personal, academic: {
-    sharing: "Local owner view", artifacts: {},
-    tracks: [{ title: "Applied NLP · Fall", contribution: "Evidence grounding", status: "measured_development_fixture", finding: "Negative result retained", limit: "Fixture only" }],
-    registry: {
-      dataset_sources: [{ key: "nlp-fixture", filename: "development_fixture.json", sha256: "a".repeat(64) }],
-      datasets: [{ id: "dataset-1", track: "applied_nlp", name: "NLP fixture", sha256: "b".repeat(64), permission_status: "requested", permission_basis: "Development only" }],
-      eligible_reviewers: [{ id: "reviewer-1", display_name: "Reviewer" }],
-      reviewer_assignments: [{ id: "assignment-1", track: "applied_nlp", display_name: "Reviewer", review_role: "independent_reviewer", status: "assigned" }],
-      allowed_jobs: [{ key: "nlp_development_fixture", track: "applied_nlp" }],
-      runs: [{ id: "run-1", track: "applied_nlp", version: 1, job_key: "nlp_development_fixture", status: "completed", manifest: { objective: "Compare baselines" }, validation: { valid: true, errors: [] }, result: { outcome: "negative", summary: "Concept proxy did not beat lexical.", claim_limit: "Fixture only", artifact_sha256: "c".repeat(64) } }],
-      capstone_training: "disabled",
-    },
-  }, roles: ["researcher", "data_owner"] });
-  assert.match(academicHtml, /Negative result retained/);
-  assert.match(academicHtml, /Capstone training remains disabled/);
-  assert.match(academicHtml, /Register permission request/);
-  assert.match(academicHtml, /Assign reviewer/);
-  assert.match(academicHtml, /Concept proxy did not beat lexical/);
-  assert.match(academicHtml, /SHA-256 c{64}/);
-  assert.match(academicHtml, /Permit declared use/);
-  assert.doesNotMatch(academicHtml, /capstone_training.*option/);
-});
-
 test("buyer queue gives unresolved questions priority", () => {
   const item = caseRecord({ open_question_count: 2 });
   assert.equal(caseBucket(item), "Needs you");

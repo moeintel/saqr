@@ -12,7 +12,8 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter } from "./settings-center.js?v=20261008-3";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-settings-v2";
+import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
 
@@ -24,6 +25,9 @@ const VISUAL_PROFILE_KEY = "saqr.visualProfile";
 const VISUAL_STYLES = new Set(["precision", "editorial", "command"]);
 const APPEARANCES = new Set(["light", "dark"]);
 let preferenceWarning = null;
+let settingsDialogContext = null;
+let navigationIndex = history.state?.saqrIndex || 0;
+let restoringSettingsHistory = false;
 const readPreference = (key) => {
   try { return localStorage.getItem(key); }
   catch { preferenceWarning = "Browser storage is unavailable. Preferences will last for this session only."; return null; }
@@ -35,7 +39,8 @@ const savePreference = (key, value) => {
 const state = {
   cases: [], current: null, page: "desk", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
-  preferences: null, settingsTab: "personal", administration: null,
+  preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+  settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
   administrationError: null, academicSettings: null, academicError: null,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   portfolioSummary: null, portfolioData: null, portfolioSearch: null,
@@ -87,7 +92,8 @@ function showError(error, container) {
 }
 function canNavigate() {
   if (state.busy) { toast("Wait for the current request to finish."); return false; }
-  return !state.dirty || window.confirm("Leave these unsaved edits? Saved wording and case records will be retained.");
+  if (state.dirty && !window.confirm("Leave these unsaved edits? Saved wording and case records will be retained.")) return false;
+  return !$("settings-dialog").open || closeSettingsDialog();
 }
 function applyMotionPreference() {
   document.documentElement.classList.toggle("reduced-motion", motionIsReduced());
@@ -98,7 +104,9 @@ function applyMotionPreference() {
 }
 function settingsMarkup() {
   return renderSettingsCenter({
-    active: state.settingsTab,
+    active: state.settingsTab, section:state.settingsPage, search:state.settingsSearch,
+    notice:state.settingsNotice, principal:state.session?.principal,
+    systemRecord:state.systemRecord, systemError:state.systemError,
     personal: state.preferences,
     administration: state.administration,
     administrationError: state.administrationError,
@@ -147,10 +155,21 @@ async function hydratePreferences() {
 }
 
 async function savePersonalSetting(key, rawValue) {
+  if(state.busy)return;
   const value = key === "reduced_motion" ? rawValue === "true" : rawValue;
-  state.preferences = await api.updatePreferences({ [key]: value });
-  applyPersonalSettings();
-  $("secondary-workspace").innerHTML = settingsMarkup();
+  state.busy=true;
+  const controls=[...document.querySelectorAll('[data-setting-key]')];
+  controls.forEach(b=>{b.disabled=true;});
+  const feedback=document.querySelector('.settings-feedback');
+  feedback.hidden=false;feedback.textContent='Saving preference…';
+  try {
+    state.preferences=await api.updatePreferences({[key]:value});
+    applyPersonalSettings();state.settingsNotice='Preference saved to your profile.';
+    renderSettings(true,{key,value:rawValue});
+  } catch(error) { feedback.textContent='Preference was not saved. Your previous choice is retained.';showError(error,$('secondary-workspace')); }
+  finally {state.busy=false;controls.forEach(b=>{if(b.isConnected)b.disabled=false;});
+    if(controls.some(b=>b.isConnected)) controls.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===rawValue)?.focus({preventScroll:true});
+  }
 }
 function renderNavigation() {
   $("case-count").textContent = state.cases.length;
@@ -256,6 +275,7 @@ function renderCase() {
 }
 function showPage(page) {
   state.page = page;
+  $("app").dataset.settingsOpen = String(page === "settings");
   $("desk-workspace").hidden = page !== "desk";
   $("case-workspace").hidden = page !== "case";
   $("secondary-workspace").hidden = !["settings", ...PORTFOLIO_PAGES].includes(page);
@@ -274,7 +294,7 @@ function updateUrl(mode = "replace") {
   } else {
     params.set("view", state.page);
     if (state.page === "settings") {
-      params.set("workspace", state.settingsTab);
+      params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
       if (state.systemCaseId) params.set("case_id", state.systemCaseId);
     }
     if (PORTFOLIO_PAGES.has(state.page)) {
@@ -292,7 +312,8 @@ function updateUrl(mode = "replace") {
       if (state.filter !== "All") params.set("state", state.filter);
     }
   }
-  history[`${mode}State`]({}, "", `?${params}`);
+  if(mode === "push") navigationIndex += 1;
+  history[`${mode}State`]({...history.state,saqrIndex:navigationIndex}, "", `?${params}`);
 }
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
@@ -415,45 +436,182 @@ async function openPortfolio(page, navigate = true, options = {}) {
   window.scrollTo(0, 0);
   $("workspace").focus({ preventScroll: true });
 }
-async function openSettings(tab = "personal", navigate = true, caseId = null) {
+async function openSettings(tab="personal", navigate=true, caseId=null, section="") {
   if (navigate && !canNavigate()) return;
-  const epoch = ++state.openEpoch;
-  state.current = null; state.supplier = null;
-  state.settingsTab = ["personal", "administration", "academic"].includes(tab) ? tab : "personal";
-  state.systemCaseId = state.settingsTab === "administration" ? caseId : null;
-  showPage("settings"); updateUrl(navigate ? "push" : "replace");
-  $("secondary-workspace").innerHTML = settingsMarkup();
-  try {
-    if (state.settingsTab === "administration") {
-      state.administrationError = null;
-      try {
-        state.administration = await api.administration();
-        if ((state.session?.principal?.roles || []).some((role) => ["buyer", "operator", "release_owner"].includes(role))) {
-          try { state.administration.system_record = await api.systemRecord(caseId); }
-          catch { state.administration.system_record = null; }
-        }
-      } catch (error) {
-        state.administration = null; state.administrationError = error.message;
-      }
-    } else if (state.settingsTab === "academic") {
-      state.academicError = null;
-      try {
-        const [evidence, registry] = await Promise.all([
-          api.researchEvidence(), api.academicRegistry(),
-        ]);
-        state.academicSettings = { ...evidence, registry };
-      }
-      catch (error) { state.academicSettings = null; state.academicError = error.message; }
+  if(state.page!=='settings') state.settingsOrigin={page:state.page,id:state.current?.id,tab:state.tab,supplier:state.supplier};
+  const epoch=++state.openEpoch;
+  const route=resolveSettingsRoute(tab,section);
+  state.current=null;state.supplier=null;state.dirty=false;
+  state.settingsTab=route.workspace;state.settingsPage=route.section;
+  state.systemCaseId=route.workspace==='administration'?caseId:null;
+  showPage('settings');updateUrl(navigate?'push':'replace');
+  if(!state.busy) renderSettings();
+  if(route.workspace==='administration') {
+    let snapshot=null,error=null,record=null,recordError=null;
+    try { snapshot=await api.administration(); } catch(err) {error=err.message;}
+    if(route.section==='operations') {
+      try {record=await api.systemRecord(caseId);} catch(err){recordError=err.message;}
     }
-    if (epoch !== state.openEpoch || state.page !== "settings") return;
-    $("secondary-workspace").innerHTML = settingsMarkup();
-  } catch (error) {
-    if (epoch !== state.openEpoch || state.page !== "settings") return;
-    $("secondary-workspace").innerHTML = `<div class="record-panel"><h1>Settings unavailable</h1><p>${escape(error.message)}</p><button type="button" data-action="refresh-settings">Retry →</button></div>`;
+    if(epoch!==state.openEpoch||state.page!=='settings')return;
+    state.administration=snapshot;state.administrationError=error;
+    state.systemRecord=record;state.systemError=recordError;
+  } else if(route.workspace==='academic') {
+    let snapshot=null,error=null;
+    try {const [evidence,registry]=await Promise.all([api.researchEvidence(),api.academicRegistry()]);snapshot={...evidence,registry};}
+    catch(err){error=err.message;}
+    if(epoch!==state.openEpoch||state.page!=='settings')return;
+    state.academicSettings=snapshot;state.academicError=error;
   }
-  window.scrollTo(0, 0);
-  $("workspace").focus({ preventScroll: true });
+  if(epoch!==state.openEpoch||state.page!=='settings')return;
+  renderSettings();window.scrollTo(0,0);$('settings-page-title')?.focus({preventScroll:true});
 }
+function renderSettings(preserveFocus = false, preference = null) {
+  const focus = document.activeElement;
+  const key = preference?.key || focus?.dataset?.settingKey, value = preference?.value ?? focus?.dataset?.settingValue;
+  const scroll = window.scrollY;
+  $('secondary-workspace').innerHTML = settingsMarkup();
+  if (preserveFocus && key) {
+    const choices=[...document.querySelectorAll('[data-setting-key]')];
+    (choices.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===value) || choices.find(b=>b.dataset.settingKey===key))?.focus({preventScroll:true});
+    window.scrollTo(0,scroll);
+  }
+}
+function closeSettingsDialog() {
+  if (state.busy) { toast('Wait for the current request to finish.'); return false; }
+  if (state.settingsDirty) {
+    if(!$('settings-dialog').querySelector('[data-settings-discard]')) {
+      $('settings-dialog').insertAdjacentHTML('beforeend', '<div class="note amber settings-discard" data-settings-discard role="alert"><div><strong>Discard unsaved Settings edits?</strong><p>Saved records will be retained. Your unsaved form values remain visible above.</p><div class="dialog-actions"><button type="button" class="btn" data-settings-action="keep-editing">Keep editing</button><button type="button" class="btn danger" data-settings-action="discard">Discard edits</button></div></div></div>');
+      $('settings-dialog').querySelector('[data-settings-action="keep-editing"]').focus();
+    }
+    return false;
+  }
+  state.settingsDirty = false;
+  $('settings-dialog').close();
+  settingsDialogContext = null;
+  return true;
+}
+function openSettingsDialog(kind, extra = {}) {
+  settingsDialogContext = {kind,...extra};
+  state.settingsDirty = false;
+  $('settings-dialog').innerHTML = renderSettingsDialog(kind, {
+    administration:state.administration, academic:state.academicSettings, ...extra,
+  });
+  if (!$('settings-dialog').open) $('settings-dialog').showModal();
+  $('settings-dialog-title').focus();
+}
+function reviewSettingsChange(review) {
+  const previous = settingsDialogContext;
+  openSettingsDialog('review', {review, previous});
+  state.settingsDirty = Boolean(review.back);
+}
+async function settingsMutation(action, operation, {dialog = true} = {}) {
+  if (state.busy) return;
+  const container = dialog ? $('settings-dialog') : $('secondary-workspace');
+  const returnFocus=document.activeElement;
+  const errorNode = container.querySelector('.form-error');
+  if (errorNode) errorNode.hidden = true;
+  const controls = [...container.querySelectorAll('button,input,select,textarea')].map(node => [node,node.disabled]);
+  controls.forEach(([node]) => { node.disabled=true; });
+  state.busy = true;
+  container.setAttribute('aria-busy','true');
+  try {
+    state.settingsNotice = null;
+    const result = await operation();
+    state.settingsDirty = false;
+    if (dialog) { $('settings-dialog').close(); settingsDialogContext=null; }
+    state.settingsNotice ||= action;
+    // Refresh the current page from persisted records; no optimistic authority changes.
+    await openSettings(state.settingsTab, false, state.systemCaseId, state.settingsPage);
+    return result;
+  } catch(error) { showError(error,container); }
+  finally {
+    state.busy=false;
+    container.removeAttribute('aria-busy');
+    controls.forEach(([node,disabled]) => { if (node.isConnected) node.disabled=disabled; });
+    if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+  }
+}
+async function returnToSourcing() {
+  if (!canNavigate()) return;
+  const origin = state.settingsOrigin;
+  if (origin?.page === 'case') await openCase(origin.id,origin.tab,true,origin.supplier);
+  else if (PORTFOLIO_PAGES.has(origin?.page)) await openPortfolio(origin.page);
+  else openDesk();
+}
+async function handleSettingsAction(control) {
+  const action = control.dataset.settingsAction, id = control.dataset.id;
+  if(action==='back') { await returnToSourcing(); return; }
+  if(action==='keep-editing') { $('settings-dialog').querySelector('[data-settings-discard]')?.remove();$('settings-dialog').querySelector('input,textarea,select')?.focus();return; }
+  if(action==='discard') { state.settingsDirty=false;closeSettingsDialog();return; }
+  if(action==='close') { closeSettingsDialog(); return; }
+  if(action==='refresh') {
+    if(canNavigate()) await openSettings(state.settingsTab,false,state.systemCaseId,state.settingsPage);
+    return;
+  }
+  if(action==='logout') { if(canNavigate()) { await api.logout(); location.assign('/?view=desk'); } return; }
+  if(action==='open-case') { await openCase(id); return; }
+  if(action==='trace-all') { await openSettings('administration',true,null,'operations'); return; }
+  if(action==='person') {
+    const person=state.administration.people.find(p=>p.id===id);
+    openSettingsDialog('person',{person}); return;
+  }
+  if(['role-info','agent-info','configuration','dataset','dataset-decision','reviewer','run'].includes(action)) {
+    openSettingsDialog(action,{id}); return;
+  }
+  if(action==='reset') {
+    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>api.resetPreferences().then(saved=>{state.preferences=saved;applyPersonalSettings();})});return;
+  }
+  if(['validate','activate'].includes(action)) {
+    const version=state.administration.configurations.find(c=>c.id===id);
+    reviewSettingsChange({title:`${action==='validate'?'Validate':'Activate'} configuration v${version.version}`,detail:action==='validate'?'Operator validation checks this draft. It does not activate it.':'Release Owner activation changes the active configuration. External gates and buyer authority remain enforced.',rows:[['Version state',version.status,action==='validate'?'validated if checks pass':'active']],confirm:action==='validate'?'Validate draft':'Activate version',operation:()=>action==='validate'?api.validateConfiguration(id):api.activateConfiguration(id)});return;
+  }
+  if(action==='recovery') {
+    reviewSettingsChange({title:'Run protected recovery',detail:'Check durable work across your permitted cases and resume eligible work. This does not release external sends or create commercial authority.',rows:[['Recovery','Not requested','Operator-authorized check']],confirm:'Run recovery',operation:async()=>{const result=await api.runRecovery();const count=result.resumable_cases?.length||0;state.settingsNotice=`Recovery checked ${count} resumable case${count===1?'':'s'}.`;return result;},success:null});return;
+  }
+  if(action==='run-step') {
+    const step=control.dataset.step;
+    const operation={freeze:api.freezeAcademicRun,queue:api.queueAcademicRun,'attach-result':api.attachAcademicResult}[step];
+    if(!operation)return;
+    await settingsMutation(step==='attach-result'?'Existing result attached with its original claim limit.':`${label(step)} request recorded.`,async()=>{
+      const result=await operation(id);
+      if(result.validation?.valid===false)state.settingsNotice='Freeze blocked. The draft and validation errors were retained.';
+      return result;
+    },{dialog:false});return;
+  }
+  if(action==='edit-draft') {
+    const ctx=settingsDialogContext;
+    openSettingsDialog('configuration',{draft:ctx.review.draft});state.settingsDirty=true;return;
+  }
+  if(action==='confirm') {
+    const review=settingsDialogContext.review;
+    await settingsMutation(review.success===null?state.settingsNotice:'Reviewed change saved.',review.operation);return;
+  }
+}
+function handleSettingsSubmit(form) {
+  const values=Object.fromEntries(new FormData(form));
+  const kind=form.dataset.settingsForm;
+  const context=settingsDialogContext;
+  if(kind==='configuration') {
+    const base=state.administration.configurations.find(c=>c.status==='active')?.config||{};
+    const payload=configurationPayload(values,base);
+    const fields=[['category','Category',base.operating_scope?.category],['jurisdiction','Jurisdiction',base.operating_scope?.jurisdiction],['session_minutes','Session minutes',base.session_minutes],['case_days','Case retention · days',base.retention?.case_days],['access_audit_days','Access audit · days',base.retention?.access_audit_days],['research_days','Research records · days',base.retention?.research_days]];
+    reviewSettingsChange({title:'Review configuration draft',detail:`Reason: ${values.reason}. The active version stays in place until separate validation and activation. English remains the validated language.`,rows:fields.map(([key,title,before])=>[title,before,values[key]]),confirm:'Create configuration draft',back:true,draft:values,operation:()=>api.createConfiguration(payload)});return;
+  }
+  if(kind==='role'||kind==='grant') {
+    const person=context.person;
+    const payload=kind==='role'?{role:values.role,enabled:values.enabled==='true'}:{case_id:values.case_id,access_level:values.access_level||null};
+    const before=kind==='role'?(person.roles.includes(values.role)?'Granted':'Not granted'):person.case_access.find(g=>g.case_id===values.case_id)?.access_level||'No grant';
+    reviewSettingsChange({title:kind==='role'?'Review role change':'Review case grant',detail:`Person: ${person.display_name}. One responsibility or case grant changes in this operation. The server enforces scope and the last-administrator guard.`,rows:[[kind==='role'?label(values.role):state.administration.cases.find(c=>c.id===values.case_id)?.title,before,kind==='role'?(payload.enabled?'Granted':'Removed'):payload.access_level||'Removed']],operation:()=>kind==='role'?api.setMembershipRole(person.id,payload):api.setCaseAccess(person.id,payload)});return;
+  }
+  const operations={
+    dataset:()=>api.requestAcademicDataset({track:values.track,name:values.name,source_key:values.source_key,permission_basis:values.permission_basis,intended_use:values.intended_use}),
+    'dataset-decision':()=>api.decideAcademicDataset(context.id,{decision:values.decision,permission_basis:values.permission_basis}),
+    reviewer:()=>api.assignAcademicReviewer({track:values.track,principal_id:values.principal_id,review_role:values.review_role}),
+    run:()=>api.createAcademicRun(academicRunPayload(values,state.academicSettings.registry.allowed_jobs)),
+  };
+  if(operations[kind]) settingsMutation('Research record saved.',operations[kind]);
+}
+
 async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
   if (navigate && !canNavigate()) return;
   const epoch = ++state.openEpoch;
@@ -583,7 +741,7 @@ async function contentClick(event) {
   }
   if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
   if (action === "open-authority") { $("case-authority").scrollIntoView({ block: "start" }); return; }
-  if (action === "open-system-record") { await openSettings("administration", true, state.current.id); return; }
+  if (action === "open-system-record") { await openSettings("administration", true, state.current.id,"operations"); return; }
   if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
@@ -684,129 +842,23 @@ function bindEvents() {
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
   $("secondary-workspace").addEventListener("click", async (event) => {
-    const button = event.target.closest("button");
+    const button = event.target.closest("button,[data-settings-page]");
     if (!button) return;
-    if (button.dataset.settingsTab) { await openSettings(button.dataset.settingsTab); return; }
+    if(button.dataset.settingsPage)event.preventDefault();
+    if (button.dataset.settingsPage) {state.settingsNotice=null;await openSettings(null,true,state.systemCaseId,button.dataset.settingsPage);return;}
+    if (button.dataset.settingsAction) {try{await handleSettingsAction(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
     if (button.dataset.action === "portfolio-retry") { refreshPortfolio({ preserve: false }).catch(() => {}); return; }
     if (button.dataset.action === "portfolio-more") { refreshPortfolio({ append: true }).catch(() => {}); return; }
     if (button.dataset.case) { openCase(button.dataset.case, button.dataset.view || "desk", true, button.dataset.supplier || null).catch(showError); return; }
-    if (button.dataset.systemCase) { await openSettings("administration", true, button.dataset.systemCase); return; }
+    if (button.dataset.systemCase) { await openSettings("administration", true, button.dataset.systemCase,"operations"); return; }
     if (button.dataset.page) {
       const workspace = button.dataset.page === "research" ? "academic" : button.dataset.page === "system" ? "administration" : "personal";
-      await openSettings(workspace, true, button.dataset.systemCase || null); return;
+      await openSettings(workspace, true, button.dataset.systemCase || null,button.dataset.page === "system"?"operations":""); return;
     }
-    if (button.dataset.action === "refresh-settings") { await openSettings(state.settingsTab, false, state.systemCaseId); return; }
-    if (button.dataset.action === "load-demo") { loadDemo(button); return; }
-    try {
-      if (button.dataset.settingKey) {
-        await savePersonalSetting(button.dataset.settingKey, button.dataset.settingValue); return;
-      }
-      if (button.dataset.action === "reset-preferences") {
-        state.preferences = await api.resetPreferences(); applyPersonalSettings();
-        $("secondary-workspace").innerHTML = settingsMarkup(); toast("Your workspace preferences were reset. Cases and evidence were retained."); return;
-      }
-      if (button.dataset.rolePrincipal) {
-        state.administration = await api.setMembershipRole(button.dataset.rolePrincipal, {
-          role: button.dataset.role, enabled: button.getAttribute("aria-pressed") !== "true",
-        });
-        $("secondary-workspace").innerHTML = settingsMarkup(); return;
-      }
-      if (button.dataset.configValidate) {
-        await api.validateConfiguration(button.dataset.configValidate);
-        await openSettings("administration", false, state.systemCaseId); return;
-      }
-      if (button.dataset.configActivate) {
-        await api.activateConfiguration(button.dataset.configActivate);
-        await openSettings("administration", false, state.systemCaseId); return;
-      }
-      if (button.dataset.datasetDecision) {
-        await api.decideAcademicDataset(button.dataset.datasetDecision, {
-          decision: button.dataset.decision,
-          permission_basis: button.dataset.decision === "permitted"
-            ? "Data Owner approved the recorded intended use only"
-            : "Data Owner restricted this snapshot pending a revised permission basis",
-        });
-        await openSettings("academic", false); return;
-      }
-      if (button.dataset.academicRun) {
-        const actions = {
-          freeze: api.freezeAcademicRun,
-          queue: api.queueAcademicRun,
-          "attach-result": api.attachAcademicResult,
-        };
-        await actions[button.dataset.runAction](button.dataset.academicRun);
-        await openSettings("academic", false); return;
-      }
-      if (button.dataset.action === "run-recovery") {
-        const result = await api.runRecovery();
-        toast(`Recovery checked ${result.resumable_cases?.length || 0} resumable cases.`);
-        await openSettings("administration", false, state.systemCaseId); return;
-      }
-    } catch (error) { showError(error, $("secondary-workspace")); }
+    if (button.dataset.action === "load-demo") {loadDemo(button);return;}
+    if (button.dataset.settingKey) await savePersonalSetting(button.dataset.settingKey,button.dataset.settingValue);
   });
   $("secondary-workspace").addEventListener("submit", (event) => {
-    if (event.target.matches("[data-configuration-form]")) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      const active = state.administration?.configurations.find((item) => item.status === "active");
-      const base = active?.config || {};
-      api.createConfiguration({
-        reason: form.get("reason"),
-        config: {
-          ...base,
-          operating_scope: { category: form.get("category"), jurisdiction: form.get("jurisdiction"), primary_language: "en" },
-          session_minutes: Number(form.get("session_minutes")),
-          retention: { case_days: Number(form.get("case_days")), access_audit_days: Number(form.get("access_audit_days")), research_days: Number(form.get("research_days")) },
-        },
-      }).then(() => openSettings("administration", false, state.systemCaseId)).catch((error) => showError(error, event.target));
-      return;
-    }
-    if (event.target.matches("[data-membership-case-form]")) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      if (!form.get("case_id")) return;
-      api.setCaseAccess(event.target.dataset.principal, {
-        case_id: form.get("case_id"), access_level: form.get("access_level") || null,
-      }).then((snapshot) => { state.administration = snapshot; $("secondary-workspace").innerHTML = settingsMarkup(); }).catch((error) => showError(error, event.target));
-      return;
-    }
-    if (event.target.matches("[data-academic-dataset-form]")) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      api.requestAcademicDataset({
-        track: form.get("track"), name: form.get("name"),
-        source_key: form.get("source_key"), permission_basis: form.get("permission_basis"),
-        intended_use: form.get("intended_use"),
-      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
-      return;
-    }
-    if (event.target.matches("[data-academic-reviewer-form]")) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      api.assignAcademicReviewer({
-        track: form.get("track"), principal_id: form.get("principal_id"),
-        review_role: form.get("review_role"),
-      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
-      return;
-    }
-    if (event.target.matches("[data-academic-run-form]")) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      const tracks = {
-        nlp_development_fixture: "applied_nlp",
-        production_local_replay: "ai_in_production",
-        acc_protocol_check: "acc",
-      };
-      const reviewer = form.get("reviewer_assignment_id");
-      api.createAcademicRun({
-        track: tracks[form.get("job_key")], job_key: form.get("job_key"),
-        dataset_snapshot_id: form.get("dataset_snapshot_id") || null,
-        reviewer_assignment_ids: reviewer ? [reviewer] : [],
-        objective: form.get("objective"), limitations: form.get("limitations"),
-        random_seed: Number(form.get("random_seed")),
-      }).then(() => openSettings("academic", false)).catch((error) => showError(error, event.target));
-      return;
-    }
     if (!event.target.matches(".portfolio-search")) return;
     event.preventDefault();
     clearTimeout(portfolioSearchTimer);
@@ -815,6 +867,10 @@ function bindEvents() {
     refreshPortfolio().catch(() => {});
   });
   $("secondary-workspace").addEventListener("input", (event) => {
+    if(event.target.id === "settings-search") {
+      state.settingsSearch=event.target.value;
+      $("settings-navigation").innerHTML=renderSettingsNavigation(state.settingsPage,state.settingsSearch,state.session.principal.roles);return;
+    }
     if (event.target.id !== "portfolio-search-input") return;
     clearTimeout(portfolioSearchTimer);
     state.portfolioQuery = event.target.value;
@@ -822,6 +878,7 @@ function bindEvents() {
     portfolioSearchTimer = setTimeout(() => refreshPortfolio().catch(() => {}), 320);
   });
   $("secondary-workspace").addEventListener("change", (event) => {
+    if(event.target.matches("[data-settings-case]")) {openSettings("administration",true,event.target.value||null,"operations");return;}
     if (!event.target.closest(".portfolio-filters")) return;
     const form = event.target.form;
     state.portfolioDataClass = form.elements.data_class.value;
@@ -892,13 +949,29 @@ function bindEvents() {
   $("close-drawer").addEventListener("click", () => $("evidence-drawer").close());
   $("evidence-drawer").addEventListener("close", () => { sourceReturnFocus?.focus({ preventScroll: true }); sourceReturnFocus = null; });
   $("dismiss-error").addEventListener("click", () => ($("global-error").hidden = true));
+  $('settings-dialog').addEventListener('cancel',event=>{event.preventDefault();closeSettingsDialog();});
+  $('settings-dialog').addEventListener('input',()=>{state.settingsDirty=true;});
+  $('settings-dialog').addEventListener('change',()=>{state.settingsDirty=true;});
+  $('settings-dialog').addEventListener('submit',event=>{event.preventDefault();handleSettingsSubmit(event.target);});
+  $('settings-dialog').addEventListener('click',event=>{
+    const control=event.target.closest('[data-settings-action]');
+    if(control)handleSettingsAction(control).catch(error=>showError(error,$('settings-dialog')));
+  });
   $("session-status").addEventListener("click", async (event) => {
     if (!event.target.closest("[data-logout]")) return;
     try { await api.logout(); } finally { location.assign("/?view=desk"); }
   });
   $("refresh-state").addEventListener("click", () => { if (canNavigate()) refreshCurrent().catch(showError); });
-  window.addEventListener("popstate", () => {
-    if (!canNavigate()) { history.forward(); return; }
+  window.addEventListener("popstate", (event) => {
+    if(restoringSettingsHistory) {restoringSettingsHistory=false;return;}
+    if (!canNavigate()) {
+      const targetIndex=event.state?.saqrIndex;
+      if(state.page==='settings' && Number.isInteger(targetIndex) && targetIndex!==navigationIndex) {
+        restoringSettingsHistory=true;history.go(navigationIndex-targetIndex);
+      } else history.forward();
+      return;
+    }
+    navigationIndex=event.state?.saqrIndex ?? navigationIndex;
     const params = new URL(location.href).searchParams; const id = params.get("case");
     if (id) openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError);
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
@@ -907,17 +980,18 @@ function bindEvents() {
     });
     else if (["system", "research", "settings"].includes(params.get("view"))) {
       const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
-      openSettings(workspace, false, params.get("case_id"));
+      const route=resolveSettingsRoute(workspace,params.get("section"),params.get("view"),location.hash);
+      openSettings(route.workspace,false,params.get("case_id"),route.section);
     }
     else { applyDeskParams(params); openDesk(false); }
   });
-  window.addEventListener("beforeunload", (event) => { if (state.dirty) { event.preventDefault(); event.returnValue = ""; } });
+  window.addEventListener("beforeunload", (event) => { if (state.dirty || state.settingsDirty) { event.preventDefault(); event.returnValue = ""; } });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) { state.nextPollAt = 0; poll(); }
   });
   systemMotionPreference?.addEventListener?.("change", () => {
     applyMotionPreference();
-    if (state.page === "settings") $("secondary-workspace").innerHTML = settingsMarkup();
+    if (state.page === "settings" && !$("settings-dialog").open) renderSettings();
   });
 }
 function observedMotion(previous, fresh) {
@@ -1000,7 +1074,8 @@ async function boot() {
   });
   else if (["system", "research", "settings"].includes(params.get("view"))) {
     const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
-    await openSettings(workspace, false, params.get("case_id"));
+    const route=resolveSettingsRoute(workspace,params.get("section"),params.get("view"),location.hash);
+    await openSettings(route.workspace,false,params.get("case_id"),route.section);
   } else if (!params.has("view") && state.preferences.values.start_destination === "last_workspace" && state.preferences.values.last_workspace !== "desk") {
     const destination = state.preferences.values.last_workspace;
     if (PORTFOLIO_PAGES.has(destination)) await openPortfolio(destination, false);
