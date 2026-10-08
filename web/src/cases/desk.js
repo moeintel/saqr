@@ -10,7 +10,7 @@ import {
 const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
 const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
 const LIVE_RUN_STATES = new Set(["queued", "running", "waiting", "needs_buyer", "blocked"]);
-const FALCON_FRAME_COUNT = 20;
+const FALCON_FRAME_COUNT = 28;
 
 function renderFalconFrames() {
   return Array.from({ length: FALCON_FRAME_COUNT }, (_, index) => {

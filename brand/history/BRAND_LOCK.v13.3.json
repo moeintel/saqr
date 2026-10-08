@@ -1,0 +1,390 @@
+{
+  "version": "13.3",
+  "lockedAt": "2026-10-08",
+  "product": "Saqr",
+  "relationship": "Saqr — Autonomous Sourcing Intelligence",
+  "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large twenty-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "approval": {
+    "source": "On 7 October 2026 the user requested a better world-class premium Falcon animation that comes in and out as part of the landing, then on 8 October explicitly requested generating more images, up to twenty, to make it fully animated and approved that expanded change.",
+    "approvedChanges": [
+      "Replace the nine-frame Falcon presentation with twenty newly generated transparent frames derived from the approved Al-Hurr master.",
+      "Normalize all twenty frames to one 1199 by 1312 pixel transparent canvas and optimize them as WebP application assets.",
+      "Use the full twenty-frame wing cycle in one 3.8-second approach, bank and upper-right departure after a 220-millisecond landing delay.",
+      "Retain the exact 354 by 378 pixel presentation layer, upper-left placement behind the heading and operating objects, and one-shot entry or refresh trigger.",
+      "Keep background polling from restarting the animation and preserve the existing single-frame reduced-motion alternative."
+    ],
+    "exclusions": [
+      "No mobile or tablet redesign; responsive expansion remains deferred.",
+      "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
+      "No people portraits or agent avatars in the regional command experience.",
+      "No invented geographies, supplier activity, savings or confidence.",
+      "No continuous loop, replay control, sound or animation triggered by background polling."
+    ]
+  },
+  "previousVersion": {
+    "version": "13.1",
+    "gitCommit": "07931b4db0721fe5bd28f8d3a0f91b276979bb5f"
+  },
+  "character": {
+    "name": "Al-Hurr",
+    "species": "Saker Falcon (Falco cherrug), locally known as Hur",
+    "masterBenchmark": {
+      "file": "reference/al-hurr-master-benchmark.png",
+      "sha256": "b7958472cd973a38912a8a37ff1ebe506d368bc095bb31d1522d4e50193a07a6",
+      "dimensions": "1448x1086",
+      "role": "Sole source of truth for Al-Hurr illustrated anatomy, pale-white and gray-speckled plumage, face, poses and visual style."
+    },
+    "invariants": [
+      "For illustrated uses, follow the approved master: mature, lean falcon proportions; near-white/ivory head, body, tail and wings; sparse delicate charcoal-gray speckles, mainly on the wing coverts and back.",
+      "Keep the master’s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
+      "The current Saqr signature is an abstract product emblem, not an anatomical or plumage reference for Al-Hurr.",
+      "The university-to-market artwork must show the approved white Al-Hurr flying through the central air corridor with open wings and extended talons.",
+      "Use only the master benchmark for generating or checking new literal full-character or head-detail falcon imagery.",
+      "Keep the brand premium, calm and controlled; no vivid color, glossy 3D or childish mascot treatment."
+    ],
+    "sourceOfTruth": "The approved white Al-Hurr sheet at masterBenchmark.file is the only authority for any literal falcon depiction. The photographic reference informed this approved sheet but is not a second production master."
+  },
+  "officialAssets": {
+    "signature": {
+      "file": "saqr-signature-al-hurr.png",
+      "sourceFile": "reference/saqr-signature-final-v9.png",
+      "sha256": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Official formal navy-on-warm-paper Saqr product signature for controlled documents and spacious brand applications.",
+      "provenance": "Approved white Al-Hurr-derived large-wing emblem refined with built-in image generation; Saqr typeset with the bundled Source Serif 4 Semibold font at exact spelling and size."
+    },
+    "reverseSignature": {
+      "file": "saqr-signature-ivory-reverse.png",
+      "sha256": "199e1219885ee1e4acf384ab61b9db4245e68ae7f83787eb1747f9783f9a4081",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Matching ivory wordmark variant for dark navy surfaces."
+    },
+    "universityToMarketCatch": {
+      "file": "saqr-university-to-market-al-hurr.png",
+      "sha256": "53997b6d2bd7ed669ad5ca847087f003c99df603194cf50385ddf0aea602c1a9",
+      "dimensions": "2172x724",
+      "mode": "RGB",
+      "use": "Large title artwork and the university-to-market sourcing story."
+    },
+    "applicationEmblem": {
+      "file": "../web/src/assets/saqr-emblem.png",
+      "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
+      "dimensions": "1312x1199",
+      "mode": "RGBA",
+      "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
+    },
+    "agentRoleMedallions": {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
+    },
+    "regionalWingCycle": {
+      "frames": [
+        {
+          "pose": "full rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-01.webp",
+          "sha256": "bb32999e4d0ede78d6ee9266f50f6056f31a09f5b4922620dd93be97a00f7e42",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "high rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-02.webp",
+          "sha256": "7666bd396cb227d44f6e010491d970a0d12f493d6eeb221f678ea2c483f1feef",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "upper recovery",
+          "file": "../web/src/assets/al-hurr-v13-frame-03.webp",
+          "sha256": "7cb4097c47d5ee68f553526f6cbbb35a0e38f475990e3e480d25b31c24dde0a4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "raised",
+          "file": "../web/src/assets/al-hurr-v13-frame-04.webp",
+          "sha256": "ecb96ea1909e494f350ef511c8b712b783531a78a0e3ee63e060750571910636",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "angled rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-05.webp",
+          "sha256": "343a9942853f114e02b60781f0b76602a74114fd82db7faed0361aec2283fc41",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "upper transition",
+          "file": "../web/src/assets/al-hurr-v13-frame-06.webp",
+          "sha256": "68eb1de7502d2e6b79f87182bb881ae67bfc72b458b43c563c78a09f7516c643",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "mid rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-07.webp",
+          "sha256": "3b8af27d94f61beed58b0420588ad41adfdb77fb93eabcdace4691f2dcf90cca",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "shallow raise",
+          "file": "../web/src/assets/al-hurr-v13-frame-08.webp",
+          "sha256": "d26277e817634999b877c3881742d67129f8c759ceb137df33fb6978d444464c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "raised level",
+          "file": "../web/src/assets/al-hurr-v13-frame-09.webp",
+          "sha256": "657da143dadd543010622bde257673fe6cd0c0ef630b02aaeb62124a85ef28eb",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "level glide",
+          "file": "../web/src/assets/al-hurr-v13-frame-10.webp",
+          "sha256": "2bb99d71c364c385a244d2dfaeb9fc3b6bcafbd2e9ac8f4092f4256e11733ce7",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "shallow downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-11.webp",
+          "sha256": "ce95250f5a4ba627de5a997c217f92cc708ccc437b9b863e51f8f921dd8e3c0d",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition one",
+          "file": "../web/src/assets/al-hurr-v13-frame-12.webp",
+          "sha256": "3539c9beb623ab46d1f8192c82e32cb1c74d3808b59782297000315b101f89ec",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition two",
+          "file": "../web/src/assets/al-hurr-v13-frame-13.webp",
+          "sha256": "fa5ba585cf8959c7daf6cf177108aacf9ecd3840dc9fc3713094a4455f722fda",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "deep downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-14.webp",
+          "sha256": "07ff0f1ce7c9f6a4e7988e95b024dc7a3e7ab2c4f136ecf2792944200abcfe9d",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "full downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-15.webp",
+          "sha256": "87784b7ad72bb65e65d2f1526f5db403127151bc814ea01695f796540d5b8a6f",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery low",
+          "file": "../web/src/assets/al-hurr-v13-frame-16.webp",
+          "sha256": "04799f4ca9aed3a40b646cd97a9c31433e65602c70dc28b1b4d2d2f02706218a",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery middle",
+          "file": "../web/src/assets/al-hurr-v13-frame-17.webp",
+          "sha256": "f358607cfa03427b3935d626af5ce2bd0e2c6c8fa989d107a194646d465f9aa3",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery high",
+          "file": "../web/src/assets/al-hurr-v13-frame-18.webp",
+          "sha256": "7f6437e60b547238103bb693cca3104db37b87e27c8a5f7375e815929eea5bb1",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "recovery turn",
+          "file": "../web/src/assets/al-hurr-v13-frame-19.webp",
+          "sha256": "1c5dc25d61419195efa76398db9216ea8bed1617318a7a3504d1ce48b50f5585",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "recovery lift",
+          "file": "../web/src/assets/al-hurr-v13-frame-20.webp",
+          "sha256": "9b122ea6f38f87c8d47bcd70396162a5850bb5dde1fcd46b61a48301b56db46c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        }
+      ],
+      "use": "Large Al-Hurr arrival and departure integrated into the upper-left of the regional operating field beneath the heading. Its twenty normalized poses complete one wing cycle during a single landing pass, then disappear behind text, controls and map objects.",
+      "provenance": "Twenty transparent source frames were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority. The selected frames were visually ordered, normalized to a common transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.3 implementation record.",
+      "display": {
+        "previousPixels": "354x378",
+        "currentPixels": "354x378",
+        "scale": "Retains the approved 300% display size",
+        "layer": "upper-left of the map panel, above the regional field background and below the Emirate coverage text, controls and operating objects; softened with tonal blending and a diagonal fade",
+        "timing": "220-millisecond landing delay followed by one 3.8-second approach, bank and upper-right departure; all twenty frames play once during the pass; no continuous loop or polling replay"
+      }
+    }
+  },
+  "poseLibrary": {
+    "method": "The complete approved white master sheet is the sole pose and appearance authority; active faded crop files remain removed.",
+    "file": "reference/al-hurr-master-benchmark.png",
+    "availablePoses": [
+      "side profile",
+      "front view",
+      "wings spread",
+      "gliding",
+      "banking turn",
+      "catch / landing",
+      "stooping dive",
+      "head detail"
+    ]
+  },
+  "knowledgeCenter": {
+    "officialReferences": [
+      {
+        "file": "reference/kc-official-front.webp",
+        "sha256": "c94ad4adcc445db46be8cdcf44e7b4597d428cf119e094e89faeb93ef9ee792d",
+        "dimensions": "1269x714",
+        "role": "Primary front geometry, facade proportions, full shell returns, glazing and supports."
+      },
+      {
+        "file": "reference/kc-official-side-night.jpg",
+        "sha256": "a8e8cfde05aabed34c21376521d8e381cad51660941edcc470cadd4496a62410",
+        "dimensions": "785x544",
+        "role": "Three-dimensional shell envelope, faceted exterior skin, deep soffit and end return."
+      },
+      {
+        "file": "reference/mbzuai-campus-buildings.png",
+        "sha256": "8d79ff3a377996ed2c02d2612c50c06e7096fb94c4272ce65ffd59685f162652",
+        "dimensions": "600x400",
+        "role": "Secondary MBZUAI building forms and campus context."
+      }
+    ],
+    "userStyleReference": {
+      "file": "reference/kc-shell-style-reference.webp",
+      "sha256": "b54a9187140550990d020452dfe7c34a9261a52337f94c003237e4fd2f32dabd",
+      "dimensions": "1536x1024",
+      "role": "Light walking-student mood, warm ivory atmosphere, airy watercolor/comic finish and spacious forecourt."
+    },
+    "invariants": [
+      "One continuous end-to-end timber shell begins low at the far left, sweeps across the whole facade and descends to the far right.",
+      "The honey timber underside and regular ribs remain visible across the crown and both side returns.",
+      "A thin slate-gray rim traces the full shell.",
+      "The tall gently sloping blue-green glass curtain wall has a fine dark mullion grid.",
+      "Pale angled V supports and the entry strip remain visible at ground level.",
+      "Trees and neighboring campus buildings stay secondary and do not hide either shell return.",
+      "The building must not become a generic stadium, detached roof canopy, round pavilion or dome."
+    ]
+  },
+  "composition": {
+    "signature": "Transparent 3:1 Source Serif 4 Semibold Saqr wordmark with a large-wing white-and-slate abstract falcon on navy structure; no gold, scene, glow or additional text.",
+    "universityToMarket": "One full-bleed 3:1 scene with a single ground plane and perspective, Knowledge Center at left, supplier market at right and Al-Hurr flying through the central air corridor.",
+    "forbidden": [
+      "disconnected image panels",
+      "feathered or white fades",
+      "glow or vignette",
+      "diagram icons and connector lines",
+      "floating or misaligned buildings",
+      "generic warehouse clip art"
+    ],
+    "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
+    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence integrated into the upper-left behind the operating content."
+  },
+  "wordmark": {
+    "text": "Saqr",
+    "invariants": [
+      "Keep the exact spelling Saqr and use Source Serif 4 Semibold for the product wordmark.",
+      "Use navy #142A3B on warm paper or ivory #F3F0E8 on navy; falcon uses ivory, slate #AEB4B4 and navy contours.",
+      "Use Inter Semibold for the separate Autonomous Sourcing Intelligence descriptor; no subtitle inside the logo artwork."
+    ]
+  },
+  "workspacePolicy": {
+    "activeFalconImageCount": 25,
+    "activeFalconImages": [
+      "reference/al-hurr-master-benchmark.png",
+      "saqr-signature-al-hurr.png",
+      "saqr-signature-ivory-reverse.png",
+      "saqr-university-to-market-al-hurr.png",
+      "../web/src/assets/saqr-emblem.png",
+      "../web/src/assets/al-hurr-v13-frame-01.webp",
+      "../web/src/assets/al-hurr-v13-frame-02.webp",
+      "../web/src/assets/al-hurr-v13-frame-03.webp",
+      "../web/src/assets/al-hurr-v13-frame-04.webp",
+      "../web/src/assets/al-hurr-v13-frame-05.webp",
+      "../web/src/assets/al-hurr-v13-frame-06.webp",
+      "../web/src/assets/al-hurr-v13-frame-07.webp",
+      "../web/src/assets/al-hurr-v13-frame-08.webp",
+      "../web/src/assets/al-hurr-v13-frame-09.webp",
+      "../web/src/assets/al-hurr-v13-frame-10.webp",
+      "../web/src/assets/al-hurr-v13-frame-11.webp",
+      "../web/src/assets/al-hurr-v13-frame-12.webp",
+      "../web/src/assets/al-hurr-v13-frame-13.webp",
+      "../web/src/assets/al-hurr-v13-frame-14.webp",
+      "../web/src/assets/al-hurr-v13-frame-15.webp",
+      "../web/src/assets/al-hurr-v13-frame-16.webp",
+      "../web/src/assets/al-hurr-v13-frame-17.webp",
+      "../web/src/assets/al-hurr-v13-frame-18.webp",
+      "../web/src/assets/al-hurr-v13-frame-19.webp",
+      "../web/src/assets/al-hurr-v13-frame-20.webp"
+    ],
+    "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+    "buildRecord": "reference/BUILD_RECORD.json",
+    "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+    "currentInterfaceReview": "Version 13.3 uses twenty new transparent Al-Hurr frames at the approved 354×378 display size. They form one 3.8-second approach, bank and upper-right departure on page entry or refresh, with no polling replay or continuous loop. Version 13.2 remains preserved in Git at merge commit 9313cd6."
+  },
+  "researchSources": [
+    {
+      "title": "Saker Falcon",
+      "publisher": "Environment Agency – Abu Dhabi",
+      "url": "https://www.ead.gov.ae/en/Discover-Our-Biodiversity/Birds/Saker-Falcon"
+    },
+    {
+      "title": "MBZUAI Media Center — Knowledge Center photograph",
+      "publisher": "Mohamed bin Zayed University of Artificial Intelligence",
+      "url": "https://mbzuai.ac.ae/news-events/media-center"
+    }
+  ],
+  "repositoryAuthority": {
+    "repository": "https://github.com/moeintel/saqr",
+    "path": "brand/BRAND_LOCK.json",
+    "migrated": "2026-10-06",
+    "note": "Location-only synchronization for the approved standalone private repository."
+  },
+  "interfaceSystem": {
+    "reference": {
+      "file": "reference/command-dashboard-reference.png",
+      "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+      "dimensions": "1672x941",
+      "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+    },
+    "defaultProfile": "Precision · Light",
+    "visualGrammars": [
+      "Precision",
+      "Editorial",
+      "Command"
+    ],
+    "appearances": [
+      "Light",
+      "Dark"
+    ],
+    "invariants": [
+      "The regional map remains deep navy under every profile.",
+      "Agent symbols represent business roles and never use people portraits.",
+      "Saved appearance choices persist across refresh.",
+      "Reduced motion holds the regional falcon on one quiet mid-wing frame and stops route/icon animation.",
+      "Presentation choices do not alter data, permissions or sourcing behavior."
+    ]
+  }
+}
