@@ -6,16 +6,8 @@
     <meta name="theme-color" content="#f4f1e9" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
-    <script>
-      try {
-        const saved = JSON.parse(localStorage.getItem("saqr.visualProfile") || "{}");
-        const styles = new Set(["precision", "editorial", "command"]);
-        const appearances = new Set(["light", "dark"]);
-        if (styles.has(saved.style)) document.documentElement.dataset.visualStyle = saved.style;
-        if (appearances.has(saved.appearance)) document.documentElement.dataset.appearance = saved.appearance;
-      } catch {}
-    </script>
-    <link rel="stylesheet" href="/src/styles.css?v=20261007-2" />
+    <script src="/src/startup.js?v=20261007-1"></script>
+    <link rel="stylesheet" href="/src/styles.css?v=20261008-4" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
@@ -56,9 +48,7 @@
           aria-label="Saved sourcing cases"
         ></nav>
         <nav class="utility-nav" aria-label="Saqr tools">
-          <button id="system-record-nav" type="button">System Record <small>Local operations</small></button>
-          <button id="research-evidence-nav" type="button">Research Evidence <small>Academic work</small></button>
-          <button id="settings-nav" type="button">Settings <small>Your preferences</small></button>
+          <button id="settings-nav" type="button">Settings Center <small>Personal · admin · academic</small></button>
         </nav>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
@@ -67,6 +57,7 @@
           </p>
           <span id="runtime-status" class="connection"
             >Checking model connection…</span
+          ><div id="session-status" class="session-status"></div
           ><button id="load-demo" class="text-button" type="button">
             Load labelled development replay
           </button>
@@ -291,6 +282,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261007-3"></script>
+    <script type="module" src="/src/app.js?v=20261008-4"></script>
   </body>
 </html>

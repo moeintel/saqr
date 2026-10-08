@@ -1,8 +1,23 @@
 const jsonHeaders = { "Content-Type": "application/json" };
+const cookie = (name) => document.cookie
+  .split(";")
+  .map((part) => part.trim())
+  .find((part) => part.startsWith(`${name}=`))
+  ?.slice(name.length + 1);
 async function request(path, options = {}) {
   let response;
   try {
-    response = await fetch(path, options);
+    const headers = new Headers(options.headers || {});
+    const method = (options.method || "GET").toUpperCase();
+    if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+      const csrf = cookie("saqr_csrf");
+      if (csrf) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
+    }
+    response = await fetch(path, {
+      ...options,
+      headers,
+      credentials: "same-origin",
+    });
   } catch {
     throw new Error(
       "The Saqr server could not be reached. Your saved case is retained.",
@@ -32,7 +47,31 @@ const queryPath = (path, params = {}) => {
   return `${path}${query.size ? `?${query}` : ""}`;
 };
 export const api = {
-  health: () => request("/api/health"),
+  readiness: () => request("/api/health"),
+  authStatus: () => request("/api/auth/status"),
+  logout: () => request("/api/auth/logout", { method: "POST" }),
+  health: () => request("/api/runtime-status"),
+  preferences: () => request("/api/settings/preferences"),
+  updatePreferences: (body) => send("/api/settings/preferences", body, "PUT"),
+  resetPreferences: () => request("/api/settings/preferences", { method: "DELETE" }),
+  administration: () => request("/api/settings/administration"),
+  setMembershipRole: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/role`, body, "PUT"),
+  setCaseAccess: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/case`, body, "PUT"),
+  createConfiguration: (body) => send("/api/settings/configurations", body),
+  validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
+  activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
+  academicRegistry: () => request("/api/settings/academic"),
+  requestAcademicDataset: (body) => send("/api/settings/academic/datasets", body),
+  decideAcademicDataset: (id, body) =>
+    send(`/api/settings/academic/datasets/${encodeURIComponent(id)}/decision`, body),
+  assignAcademicReviewer: (body) => send("/api/settings/academic/reviewers", body),
+  createAcademicRun: (body) => send("/api/settings/academic/runs", body),
+  freezeAcademicRun: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/freeze`, {}),
+  queueAcademicRun: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/queue`, {}),
+  attachAcademicResult: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/attach-result`, {}),
+  runRecovery: () => send("/api/recovery/run", {}),
   authorityTemplate: () => request("/api/authority-template"),
   systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
   researchEvidence: () => request("/api/research-evidence"),

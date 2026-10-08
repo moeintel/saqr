@@ -7,14 +7,20 @@ import re
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
+from saqr.evidence.academic import AcademicRegistry
 from saqr.contracts.schemas import (
+    AcademicDatasetDecisionInput,
+    AcademicDatasetInput,
+    AcademicReviewerInput,
+    AcademicRunInput,
     AuthorityRevision,
+    CaseAccessInput,
     CaseCreate,
     CompletionInput,
     DraftInput,
@@ -26,6 +32,9 @@ from saqr.contracts.schemas import (
     MessageInput,
     MessageReviewInput,
     MandateInput,
+    MembershipRoleInput,
+    OperatingConfigDraftInput,
+    PersonalPreferencesInput,
     PortfolioResponse,
     PortfolioSearchResponse,
     QuotationInput,
@@ -33,6 +42,9 @@ from saqr.contracts.schemas import (
     StopInput,
     SupplierInput,
 )
+from saqr.controls.access import AccessService, Principal
+from saqr.controls.identity import AuthSettings, IdentityService
+from saqr.controls.settings import SettingsService
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.database import Database, utc_now
@@ -64,6 +76,9 @@ RESEARCH_ARTIFACTS = {
     "reuse-protocol": ROOT / "evaluations/knowledge_reuse/README.md",
     "assessment-boundaries": ROOT / "docs/assessment-boundaries.md",
 }
+ACADEMIC_DATASET_SOURCES = {
+    "nlp-fixture": ROOT / "evaluations/nlp/data/development_fixture.json",
+}
 
 
 def create_app(
@@ -74,12 +89,23 @@ def create_app(
     web_path: str | Path | None = None,
     model_service: Any = None,
     search_adapter: Any = None,
+    auth_settings: AuthSettings | None = None,
 ) -> FastAPI:
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
     )
     database.migrate()
     repository = CaseRepository(database)
+    resolved_auth_settings = auth_settings or AuthSettings.from_env()
+    access = AccessService(database)
+    identity = IdentityService(database, access, resolved_auth_settings)
+    declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+    settings = SettingsService(database, declared_scope)
+    academic = AcademicRegistry(
+        database,
+        dataset_sources=ACADEMIC_DATASET_SOURCES,
+        result_artifacts=RESEARCH_ARTIFACTS,
+    )
     documents = Path(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
@@ -96,21 +122,199 @@ def create_app(
         title="Saqr",
         description="Autonomous Sourcing Intelligence — buyer-controlled sourcing workflow",
         version="0.1.0",
+        docs_url=None if resolved_auth_settings.environment == "production" else "/docs",
+        redoc_url=None if resolved_auth_settings.environment == "production" else "/redoc",
+        openapi_url=None if resolved_auth_settings.environment == "production" else "/openapi.json",
     )
     app.state.database = database
     app.state.repository = repository
     app.state.flow = flow
     app.state.documents = documents
     app.state.mailbox = mailbox
+    app.state.access = access
+    app.state.identity = identity
+    app.state.auth_settings = resolved_auth_settings
+    app.state.settings = settings
+    app.state.academic = academic
 
-    def repo() -> CaseRepository:
-        return app.state.repository
+    def repo(request: Request) -> CaseRepository:
+        principal: Principal = request.state.principal
+        return app.state.repository.scoped(
+            app.state.access.allowed_case_ids(principal, "case:view")
+        )
 
     def case_flow() -> CaseFlow:
         return app.state.flow
 
     Repo = Annotated[CaseRepository, Depends(repo)]
     Flow = Annotated[CaseFlow, Depends(case_flow)]
+
+    def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path == "/api/cases":
+            return ("cases:create" if method == "POST" else "cases:list", None)
+        if path.startswith("/api/portfolio") or path == "/api/search":
+            return "cases:list", None
+        if path in {"/api/authority-template", "/api/intake/interpret"}:
+            return "cases:create", None
+        if path == "/api/system-record":
+            return "system:read", None
+        if path.startswith("/api/research-evidence"):
+            return "research:read", None
+        if path == "/api/recovery/run":
+            return "recovery:run", None
+        if path == "/api/demo":
+            return "fixtures:create", None
+        if path == "/api/settings/preferences":
+            return "authenticated", None
+        if path == "/api/settings/administration":
+            return "administration:read", None
+        if path.startswith("/api/settings/memberships/"):
+            return "membership:manage", None
+        if path == "/api/settings/academic":
+            return "research:read", None
+        if path == "/api/settings/academic/datasets" and method == "POST":
+            return "research:configure", None
+        if re.match(r"^/api/settings/academic/datasets/[^/]+/decision$", path):
+            return "data:approve", None
+        if path == "/api/settings/academic/reviewers" and method == "POST":
+            return "research:configure", None
+        if path == "/api/settings/academic/runs" and method == "POST":
+            return "research:configure", None
+        academic_run_match = re.match(
+            r"^/api/settings/academic/runs/([^/]+)/(freeze|queue|attach-result)$",
+            path,
+        )
+        if academic_run_match:
+            action = academic_run_match.group(2)
+            return (
+                "research:configure" if action == "freeze" else "research:queue",
+                academic_run_match.group(1),
+            )
+        if path == "/api/settings/configurations":
+            return (
+                "config:draft" if method == "POST" else "administration:read",
+                None,
+            )
+        config_match = re.match(
+            r"^/api/settings/configurations/([^/]+)/(validate|activate)$", path
+        )
+        if config_match:
+            action = config_match.group(2)
+            return (
+                "config:validate" if action == "validate" else "release:activate",
+                config_match.group(1),
+            )
+        match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
+        if match:
+            case_id, suffix = match.group(1), match.group(2) or ""
+            if method == "GET":
+                return "case:view", case_id
+            if suffix in {"authority", "requirements", "stop"}:
+                return "case:control", case_id
+            return "case:operate", case_id
+        return "authenticated", None
+
+    @app.middleware("http")
+    async def identity_and_access(request: Request, call_next: Any):
+        path = request.url.path
+        public = (
+            path == "/api/health"
+            or path in {
+                "/api/auth/status", "/api/auth/login", "/api/auth/callback"
+            }
+            or not path.startswith("/api/")
+            or request.method == "OPTIONS"
+        )
+        if public:
+            return await call_next(request)
+
+        principal, identity_reason = identity.authenticate(request)
+        permission, case_id = permission_for(request.method, path)
+        if principal is None:
+            status = 503 if not resolved_auth_settings.ready else 401
+            access.audit(
+                principal=None,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=identity_reason,
+            )
+            return JSONResponse(
+                status_code=status,
+                content={"detail": identity_reason, "code": "authentication_required"},
+            )
+
+        if permission == "fixtures:create":
+            allowed = principal.development
+            reason = (
+                "Development fixture is restricted to the loopback identity"
+                if not allowed else "Loopback development identity"
+            )
+        elif permission == "authenticated":
+            allowed, reason = True, "Authenticated session"
+        else:
+            allowed, reason = access.permits(principal, permission, case_id)
+        if not allowed:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=reason,
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "This account is not permitted to perform that action.", "code": "access_denied"},
+            )
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and not identity.csrf_valid(request):
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason="CSRF validation failed",
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "The session safety token is missing or stale.", "code": "csrf_failed"},
+            )
+
+        request.state.principal = principal
+        request.state.permission = permission
+        if request.method not in {"GET", "HEAD", "OPTIONS"} or permission in {
+            "recovery:run", "admin:manage", "release:activate"
+        }:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=True,
+                reason=reason,
+            )
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next: Any):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "same-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
+            "form-action 'self'; object-src 'none'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "font-src 'self'; connect-src 'self'"
+        )
+        return response
 
     @app.exception_handler(KeyError)
     async def missing_record(_request: Any, exc: KeyError):
@@ -132,7 +336,61 @@ def create_app(
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
-        declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+        return {
+            "status": "ok",
+            "product": "Saqr",
+            "authentication": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+            },
+        }
+
+    @app.get("/api/auth/status")
+    def auth_status(request: Request) -> dict[str, Any]:
+        principal, reason = identity.authenticate(request)
+        return {
+            "authenticated": principal is not None,
+            "mode": resolved_auth_settings.mode,
+            "ready": resolved_auth_settings.ready,
+            "principal": principal.public() if principal else None,
+            "csrf_required": bool(
+                principal and resolved_auth_settings.mode != "development"
+            ),
+            "login_url": "/api/auth/login" if resolved_auth_settings.oidc_ready else None,
+            "reason": None if principal else reason,
+        }
+
+    @app.get("/api/auth/login")
+    async def auth_login(return_to: str | None = None) -> RedirectResponse:
+        if not resolved_auth_settings.oidc_ready:
+            raise HTTPException(status_code=503, detail="OIDC is not configured")
+        return await identity.start_oidc(return_to)
+
+    @app.get("/api/auth/callback")
+    async def auth_callback(request: Request, code: str, state: str) -> RedirectResponse:
+        _principal, raw_session, raw_csrf, return_to = await identity.finish_oidc(
+            request, code=code, state=state
+        )
+        response = RedirectResponse(return_to, status_code=303)
+        identity.set_session_cookies(response, raw_session, raw_csrf)
+        response.delete_cookie(
+            "saqr_oidc_transaction",
+            path="/api/auth/callback",
+            secure=resolved_auth_settings.cookie_secure,
+            httponly=True,
+            samesite="lax",
+        )
+        return response
+
+    @app.post("/api/auth/logout", status_code=204)
+    def auth_logout(request: Request) -> Response:
+        identity.revoke(request)
+        response = Response(status_code=204)
+        identity.clear_session_cookies(response)
+        return response
+
+    @app.get("/api/runtime-status")
+    def runtime_status() -> dict[str, Any]:
         return {
             "status": "ok",
             "product": "Saqr",
@@ -147,6 +405,225 @@ def create_app(
                 "language": declared_scope["primary_language"],
             },
         }
+
+    @app.get("/api/settings/preferences")
+    def personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.preferences(request.state.principal.id)
+
+    @app.put("/api/settings/preferences")
+    def update_personal_preferences(
+        request: Request, payload: PersonalPreferencesInput
+    ) -> dict[str, Any]:
+        return settings.update_preferences(request.state.principal.id, payload)
+
+    @app.delete("/api/settings/preferences")
+    def reset_personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.reset_preferences(request.state.principal.id)
+
+    def administration_snapshot(principal: Principal) -> dict[str, Any]:
+        configurations = settings.configurations(principal.id)
+        visible_case_ids = access.allowed_case_ids(principal, "case:view")
+        people = []
+        for row in database.fetch_all(
+            """SELECT id,issuer,subject,display_name,email,status,created_at,updated_at
+               FROM principals ORDER BY display_name,id"""
+        ):
+            row["roles"] = [
+                item["role"]
+                for item in database.fetch_all(
+                    "SELECT role FROM workspace_roles WHERE principal_id=? ORDER BY role",
+                    (row["id"],),
+                )
+            ]
+            row["case_access"] = [
+                grant for grant in database.fetch_all(
+                """SELECT ca.case_id,c.title AS case_title,ca.access_level,ca.granted_at
+                   FROM case_access ca JOIN cases c ON c.id=ca.case_id
+                   WHERE ca.principal_id=? ORDER BY c.title,c.id""",
+                (row["id"],),
+                ) if grant["case_id"] in visible_case_ids
+            ]
+            people.append(row)
+        active_sessions = database.fetch_one(
+            """SELECT COUNT(*) AS count FROM auth_sessions
+               WHERE revoked_at IS NULL AND expires_at>?""",
+            (utc_now(),),
+        )["count"]
+        return {
+            "permissions": sorted(access.permissions(principal)),
+            "identity": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+                "issuer_configured": bool(resolved_auth_settings.issuer),
+                "client_configured": bool(resolved_auth_settings.client_id),
+                "client_secret_configured": bool(resolved_auth_settings.client_secret),
+                "redirect_configured": bool(resolved_auth_settings.redirect_uri),
+                "session_minutes": resolved_auth_settings.session_minutes,
+                "secure_cookie": resolved_auth_settings.cookie_secure,
+            },
+            "people": people,
+            "cases": [
+                {"id": item["id"], "title": item["title"]}
+                for item in repository.scoped(visible_case_ids).list_cases()
+            ],
+            "configurations": configurations,
+            "integrations": {
+                "model": {
+                    "configured": not isinstance(flow.model, UnavailableModelService),
+                    "credential_configured": bool(os.getenv("SAQR_MODEL_API_KEY")),
+                    "active": not isinstance(flow.model, UnavailableModelService),
+                },
+                "search": {
+                    "provider": "replay" if search_adapter is not None else "unconfigured",
+                    "credential_configured": False,
+                    "active": False,
+                },
+                "mailbox": {
+                    "provider": "sandbox",
+                    "credential_configured": False,
+                    "active": False,
+                },
+            },
+            "operations": {
+                "active_sessions": int(active_sessions),
+                "mailbox": "sandbox",
+                "external_actions": "disabled",
+                "recovery_permission": "operator_only",
+            },
+            "release_gates": [
+                {"phase": "P4", "status": "blocked_external_input", "label": "Provider, permission, mailbox and recipients"},
+                {"phase": "P5", "status": "blocked_external_input", "label": "Host, domain, IdP, owners and retention"},
+                {"phase": "P6", "status": "blocked_external_input", "label": "Genuine cases and pilot release"},
+            ],
+            "access_audit": database.fetch_all(
+                """SELECT principal_id,method,path,action,resource_id,decision,reason,created_at
+                   FROM access_audit ORDER BY created_at DESC,id DESC LIMIT 50"""
+            ),
+        }
+
+    @app.get("/api/settings/administration")
+    def administration_settings(request: Request) -> dict[str, Any]:
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/role")
+    def set_membership_role(
+        request: Request, principal_id: str, payload: MembershipRoleInput
+    ) -> dict[str, Any]:
+        target = database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,))
+        if not target:
+            raise KeyError("Principal was not found")
+        if not payload.enabled and payload.role == "workspace_admin":
+            count = database.fetch_one(
+                "SELECT COUNT(*) AS count FROM workspace_roles WHERE role='workspace_admin'"
+            )["count"]
+            if int(count) <= 1:
+                raise ValueError("Keep at least one Workspace Administrator")
+        if payload.enabled:
+            access.assign_role(
+                principal_id, payload.role, assigned_by=request.state.principal.id
+            )
+        else:
+            access.remove_role(principal_id, payload.role)
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/case")
+    def set_case_membership(
+        request: Request, principal_id: str, payload: CaseAccessInput
+    ) -> dict[str, Any]:
+        if not database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,)):
+            raise KeyError("Principal was not found")
+        if payload.case_id not in access.allowed_case_ids(
+            request.state.principal, "case:view"
+        ):
+            raise PermissionError("Case access can be managed only for a visible case")
+        if not repository.get_case(payload.case_id):
+            raise KeyError("Case was not found")
+        if payload.access_level is None:
+            access.revoke_case(principal_id, payload.case_id)
+        else:
+            access.grant_case(
+                principal_id,
+                payload.case_id,
+                payload.access_level,
+                granted_by=request.state.principal.id,
+            )
+        return administration_snapshot(request.state.principal)
+
+    @app.get("/api/settings/configurations")
+    def operating_configurations(request: Request) -> dict[str, Any]:
+        return {"items": settings.configurations(request.state.principal.id)}
+
+    @app.post("/api/settings/configurations", status_code=201)
+    def create_operating_configuration(
+        request: Request, payload: OperatingConfigDraftInput
+    ) -> dict[str, Any]:
+        return settings.create_draft(
+            request.state.principal.id, payload.config, payload.reason
+        )
+
+    @app.post("/api/settings/configurations/{config_id}/validate")
+    def validate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        return settings.validate(config_id, request.state.principal.id)
+
+    @app.post("/api/settings/configurations/{config_id}/activate")
+    def activate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        return settings.activate(config_id, request.state.principal.id)
+
+    @app.get("/api/settings/academic")
+    def academic_settings() -> dict[str, Any]:
+        return academic.snapshot()
+
+    @app.post("/api/settings/academic/datasets", status_code=201)
+    def request_academic_dataset(
+        request: Request, payload: AcademicDatasetInput
+    ) -> dict[str, Any]:
+        return academic.request_dataset(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/datasets/{dataset_id}/decision")
+    def decide_academic_dataset(
+        request: Request,
+        dataset_id: str,
+        payload: AcademicDatasetDecisionInput,
+    ) -> dict[str, Any]:
+        return academic.decide_dataset(
+            dataset_id,
+            request.state.principal.id,
+            payload.decision,
+            payload.permission_basis,
+        )
+
+    @app.post("/api/settings/academic/reviewers", status_code=201)
+    def assign_academic_reviewer(
+        request: Request, payload: AcademicReviewerInput
+    ) -> dict[str, Any]:
+        return academic.assign_reviewer(
+            request.state.principal.id,
+            track=payload.track,
+            reviewer_id=payload.principal_id,
+            review_role=payload.review_role,
+        )
+
+    @app.post("/api/settings/academic/runs", status_code=201)
+    def create_academic_run(
+        request: Request, payload: AcademicRunInput
+    ) -> dict[str, Any]:
+        return academic.create_run(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/runs/{run_id}/freeze")
+    def freeze_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.freeze(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/queue")
+    def queue_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.queue(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/attach-result")
+    def attach_academic_result(run_id: str) -> dict[str, Any]:
+        return academic.attach_allowlisted_result(run_id)
 
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
@@ -412,10 +889,16 @@ def create_app(
 
     @app.post("/api/cases", status_code=201)
     def create_case(
-        payload: CaseCreate, workflow: Flow, repository: Repo
+        request: Request, payload: CaseCreate, workflow: Flow, repository: Repo
     ) -> dict[str, Any]:
         case_id = workflow.create_from_request(payload.model_dump())
-        return repository.get_case_view(case_id)
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by=request.state.principal.id,
+        )
+        return app.state.repository.get_case_view(case_id)
 
     @app.put("/api/cases/{case_id}/authority")
     def revise_authority(
@@ -431,9 +914,17 @@ def create_app(
         return {"authority_version": version, "case": repository.get_case_view(case_id)}
 
     @app.post("/api/demo", status_code=201)
-    def create_demo(workflow: Flow, repository: Repo) -> dict[str, Any]:
+    def create_demo(
+        request: Request, workflow: Flow, repository: Repo
+    ) -> dict[str, Any]:
         case_id = workflow.create_development_scenario()
-        return repository.get_case_view(case_id)
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by="development_fixture",
+        )
+        return app.state.repository.get_case_view(case_id)
 
     @app.get("/api/cases/{case_id}")
     def get_case(case_id: str, repository: Repo) -> dict[str, Any]:

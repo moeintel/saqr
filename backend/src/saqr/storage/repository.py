@@ -50,8 +50,19 @@ def normalize_identity(name: str) -> str:
 class CaseRepository:
     """Business-shaped persistence methods used by API, workflow and worker."""
 
-    def __init__(self, database: Database) -> None:
+    def __init__(
+        self, database: Database, *, allowed_case_ids: set[str] | None = None
+    ) -> None:
         self.database = database
+        # None is reserved for internal workflow/worker use. An empty set is a
+        # valid authenticated scope with no assigned cases.
+        self.allowed_case_ids = allowed_case_ids
+
+    def scoped(self, case_ids: set[str]) -> "CaseRepository":
+        return CaseRepository(self.database, allowed_case_ids=set(case_ids))
+
+    def allows_case(self, case_id: str) -> bool:
+        return self.allowed_case_ids is None or case_id in self.allowed_case_ids
 
     def create_case(
         self,
@@ -133,8 +144,16 @@ class CaseRepository:
         return case_id
 
     def list_cases(self) -> list[dict[str, Any]]:
+        if self.allowed_case_ids == set():
+            return []
+        scope_sql = ""
+        parameters: tuple[str, ...] = ()
+        if self.allowed_case_ids is not None:
+            ordered_ids = tuple(sorted(self.allowed_case_ids))
+            scope_sql = "WHERE c.id IN (" + ",".join("?" for _ in ordered_ids) + ")"
+            parameters = ordered_ids
         rows = self.database.fetch_all(
-            """
+            f"""
             SELECT c.*,
                    (SELECT COUNT(*) FROM suppliers s WHERE s.case_id=c.id) AS supplier_count,
                    (SELECT COUNT(*) FROM unresolved_questions q
@@ -163,8 +182,9 @@ class CaseRepository:
                    (SELECT created_at FROM audit_log a WHERE a.case_id=c.id ORDER BY rowid DESC LIMIT 1) AS latest_activity_at,
                    (SELECT COUNT(*) FROM messages m
                     WHERE m.case_id=c.id AND m.direction='inbound' AND m.status='needs_review') AS replies_needing_review
-            FROM cases c ORDER BY c.updated_at DESC
-            """
+            FROM cases c {scope_sql} ORDER BY c.updated_at DESC
+            """,
+            parameters,
         )
         cases: list[dict[str, Any]] = []
         for row in rows:
@@ -729,6 +749,8 @@ class CaseRepository:
         }
 
     def get_case(self, case_id: str) -> dict[str, Any] | None:
+        if not self.allows_case(case_id):
+            return None
         row = self.database.fetch_one("SELECT * FROM cases WHERE id=?", (case_id,))
         return self._decode_case(row) if row else None
 

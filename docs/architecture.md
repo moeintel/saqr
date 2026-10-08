@@ -59,7 +59,23 @@ Migration `002_drafts_and_runs.sql` adds durable narrative drafts and run state 
 
 `CaseFlow.advance` connects the existing roles, performs deterministic gates, stages permitted routine correspondence and records waiting or buyer-intervention states. The existing worker resumes queued, interrupted and due work. Supplier callbacks and reviewed revisions are saved together. A lease prevents concurrent workers advancing the same run; stable outbound intents prevent duplicate dispatch. Stop cancels pending outbox, message and action records.
 
-One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. These local controls do not establish production authentication, live supplier operation or research results.
+One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. Identity, roles and case grants are enforced in Business Controls before protected API data is read or changed. This local implementation does not configure an external identity provider, live supplier operation or research results.
+
+## Identity and case-access boundary
+
+Saqr uses OIDC authorization code with PKCE, state and nonce for shared identity. The provider ID/access token is validated during the callback and is not stored in a browser cookie. Saqr issues a new opaque session identifier, stores its hash and session state in SQLite, and binds unsafe requests to a CSRF token. Production serves no protected API data when OIDC configuration is incomplete.
+
+Workspace roles grant responsibilities; a separate case grant limits records. The repository is scoped before portfolio counts, suppliers, quotations, evidence, activity and case documents are assembled. The unrestricted repository remains an internal worker/workflow boundary, while API calls pass both the role check and case grant. Workspace administration alone grants neither case visibility nor commercial authority.
+
+## Settings and operating configuration boundary
+
+Migration `005_settings.sql` separates personal display preferences from shared operating configuration. Personal preferences belong to one authenticated principal. The browser imports legacy local preferences once, then uses the server record; signed-out local state remains only a fallback. Resetting preferences never deletes a sourcing case, evidence, authority or research record.
+
+Operating configuration is a versioned server record. Workspace Administrator may create a draft, Operator may run deterministic validation, and Release Owner may activate a validated version. These roles remain separate from case grants and buyer commercial authority. Browser-visible configuration accepts only typed, secret-free fields. Live search and mailbox activation fail validation until the P4 provider, permission, recipient and contact-budget gates are satisfied.
+
+The desktop Settings Center combines **My workspace**, **Administration** and **Academic** under one route. Legacy System Record and Research Evidence links redirect to the corresponding workspace. Administration reports identity readiness, people and roles, case grants within the caller's own case scope, integration status without credentials, recovery state, release gates and access decisions.
+
+Migration `006_academic_registry.sql` adds controlled dataset snapshots, reviewer assignments and versioned academic runs. A researcher may register only an allowlisted local source and its exact SHA-256; a Data Owner separately permits or restricts the declared use. Only an active principal with the Reviewer role can be assigned. Run inputs remain drafts until deterministic validation freezes the job key, dataset hash, reviewer assignments and random seed. Only the three local evaluation jobs in `AcademicRegistry` can be queued, and each completed record points to a pre-existing allowlisted artifact with its SHA-256 and honest outcome. The negative NLP result and inconclusive ACC protocol remain negative and inconclusive. K2 SFT/DPO, LoRA, learned ACC and other capstone training jobs are absent from the allowlist and remain disabled.
 
 ## Buyer workspace projection — 6 October 2026
 

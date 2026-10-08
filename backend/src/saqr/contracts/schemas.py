@@ -5,7 +5,110 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+class StrictInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class PersonalPreferencesInput(StrictInput):
+    visual_style: Literal["precision", "editorial", "command"] | None = None
+    appearance: Literal["light", "dark"] | None = None
+    reduced_motion: bool | None = None
+    assistant: Literal["mira", "rami"] | None = None
+    text_scale: Literal["standard", "large", "larger"] | None = None
+    start_destination: Literal["command", "last_workspace"] | None = None
+    last_workspace: Literal[
+        "desk", "cases", "suppliers", "quotations", "knowledge", "settings"
+    ] | None = None
+    legacy_import: bool = False
+
+
+class MembershipRoleInput(StrictInput):
+    role: Literal[
+        "buyer", "operator", "data_owner", "release_owner",
+        "researcher", "reviewer", "workspace_admin",
+    ]
+    enabled: bool
+
+
+class CaseAccessInput(StrictInput):
+    case_id: str = Field(min_length=3, max_length=160)
+    access_level: Literal["view", "operate", "owner"] | None
+
+
+class OperatingScopeInput(StrictInput):
+    category: str = Field(min_length=2, max_length=120)
+    jurisdiction: str = Field(min_length=2, max_length=120)
+    primary_language: Literal["en"] = "en"
+
+
+class RetentionInput(StrictInput):
+    case_days: int = Field(default=365, ge=30, le=3650)
+    access_audit_days: int = Field(default=365, ge=90, le=3650)
+    research_days: int = Field(default=730, ge=90, le=3650)
+
+
+class IntegrationControlInput(StrictInput):
+    provider: Literal["unconfigured", "replay", "sandbox"] = "unconfigured"
+    enabled: bool = False
+
+
+class IntegrationSettingsInput(StrictInput):
+    search: IntegrationControlInput = Field(default_factory=IntegrationControlInput)
+    mailbox: IntegrationControlInput = Field(
+        default_factory=lambda: IntegrationControlInput(provider="sandbox")
+    )
+
+
+class ReleaseControlInput(StrictInput):
+    external_actions: Literal["disabled"] = "disabled"
+    note: str = Field(default="External release gate is not satisfied.", max_length=500)
+
+
+class OperatingConfigInput(StrictInput):
+    operating_scope: OperatingScopeInput
+    session_minutes: int = Field(default=480, ge=15, le=1440)
+    retention: RetentionInput = Field(default_factory=RetentionInput)
+    integrations: IntegrationSettingsInput = Field(default_factory=IntegrationSettingsInput)
+    release: ReleaseControlInput = Field(default_factory=ReleaseControlInput)
+
+
+class OperatingConfigDraftInput(StrictInput):
+    config: OperatingConfigInput
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class AcademicDatasetInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    name: str = Field(min_length=3, max_length=180)
+    source_key: str = Field(min_length=3, max_length=80)
+    permission_basis: str = Field(min_length=3, max_length=500)
+    intended_use: str = Field(min_length=3, max_length=500)
+
+
+class AcademicDatasetDecisionInput(StrictInput):
+    decision: Literal["permitted", "restricted", "revoked"]
+    permission_basis: str = Field(min_length=3, max_length=500)
+
+
+class AcademicReviewerInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    principal_id: str = Field(min_length=3, max_length=160)
+    review_role: Literal["annotator", "adjudicator", "independent_reviewer"]
+
+
+class AcademicRunInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    job_key: Literal[
+        "nlp_development_fixture", "production_local_replay", "acc_protocol_check"
+    ]
+    dataset_snapshot_id: str | None = Field(default=None, max_length=160)
+    reviewer_assignment_ids: list[str] = Field(default_factory=list, max_length=20)
+    objective: str = Field(min_length=3, max_length=500)
+    limitations: str = Field(min_length=3, max_length=1000)
+    random_seed: int = Field(default=42, ge=0, le=2_147_483_647)
 
 
 class MandateInput(BaseModel):

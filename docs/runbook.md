@@ -5,15 +5,40 @@
 1. From the repository root, run `cd backend && uv sync --all-extras`.
 2. `uv run saqr-api`
 3. In a second terminal, use `uv run saqr-worker --once` for one recovery cycle, or `uv run saqr-worker` for local polling.
-4. Check `GET /api/health`; expected external-action status is `disabled` and mailbox is `sandbox`.
+4. Check `GET /api/health` for service and identity readiness. After the labelled loopback development identity is active, the protected `/api/runtime-status` reports the expected external-action status `disabled` and mailbox `sandbox`.
+
+## Identity and session operation
+
+- Development defaults to `SAQR_AUTH_MODE=development` and accepts only `127.0.0.1`, `localhost` and the test host. The UI labels this identity. Do not bind this mode to a shared network interface.
+- Production uses `SAQR_ENV=production` and `SAQR_AUTH_MODE=oidc`. Set `SAQR_OIDC_ISSUER`, `SAQR_OIDC_CLIENT_ID`, `SAQR_OIDC_CLIENT_SECRET` and `SAQR_OIDC_REDIRECT_URI` through managed environment injection. Set `SAQR_COOKIE_SECURE=true` behind HTTPS. Do not put these values in Git or browser configuration.
+- `SAQR_BOOTSTRAP_ADMIN_SUBJECT` may assign Workspace Administrator to one exact OIDC subject during initial setup. That role manages membership only and receives no case or commercial authority. Remove the bootstrap setting after controlled membership is established.
+- A logout revokes the server session. Role removal or principal disablement takes effect on the next request. Case access must be granted explicitly. Inspect `access_audit` for denied requests and protected writes; do not copy tokens or secret values into incident notes.
 
 ## Case authority and local evidence
 
 1. In **New sourcing request**, review the proposed brief, then set the six routine-action permissions, sandbox recipient rule, per-supplier limits and completion thresholds. **Confirm brief and authority** saves version 1; it does not send a message. Use **Continue sourcing** when ready for bounded local work.
 2. In Case desk, open **Case Authority** to inspect the effective rule. **Amend authority for future work** requires a reason and current version. If another edit won the race, reload the case before trying again. An amendment returns the case to active work, makes old comparisons and drafts stale, and causes queued sends with an old context to be cancelled at dispatch. Restoring earlier rule values does not revive those records; prepare current work under the new authority version.
-3. Use **System Record** for recorded case, run, agent-action, ACC, outbox, model-call and audit status. It is read-only and local. “Not measured” is not zero; no action listed means none is saved. Recovery and reconciliation still follow the controlled server-side workflow.
-4. Use **Research Evidence** for source-linked development results and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
-5. **Settings** stores only display, motion and assistant choices in this browser. It does not change a case mandate, operator authority, a provider or an experiment protocol.
+3. Open **Settings Center → Administration** for the scoped System Record, roles, visible case grants, operating configuration, integration status, recovery state and access decisions. No secret value is shown or accepted there. “Not measured” is not zero; no action listed means none is saved.
+4. Open **Settings Center → Academic** for source-linked development results, controlled local run records and the separate NLP, Production and later-capstone boundaries. The replay is illustrative. Do not share the local owner application or unrestricted case data as a professor export.
+5. Use **Settings Center → My workspace** for personal display, reading, motion, assistant and start choices. They belong to the authenticated person and do not change a case mandate, operator authority, provider or experiment protocol.
+
+## Settings Center operation
+
+1. **Personal:** choose the visual profile, canvas, reading scale, motion, Mira/Rami appearance and start destination. Reset affects those preferences only.
+2. **People and access:** Workspace Administrator assigns roles. A separate case grant is required for each case and may be assigned only when the administrator can already see that case.
+3. **Operating configuration:** Workspace Administrator creates a reasoned draft, Operator validates it, and Release Owner activates it. Failed validation leaves the version in draft with exact errors.
+4. **External adapters:** keep search and mailbox disabled. P4 requires a permitted provider/source set, automated-access and retention decisions, an authorized mailbox/recipients, polling or webhook permission, and a contact budget.
+5. **Recovery and audit:** Operator runs recovery only within granted cases. Review the access log after role, grant, configuration or recovery changes.
+
+## Academic registry operation
+
+1. **Register a snapshot:** Researcher selects an allowlisted local source and records its name, permission basis and intended use. Saqr stores the exact SHA-256; file presence alone grants no permission.
+2. **Decide permission:** Data Owner permits or restricts that declared use. A changed purpose requires a new recorded decision.
+3. **Assign review:** Researcher assigns an active principal who already holds the Reviewer role. Applied NLP cannot freeze without a permitted snapshot and a matching active reviewer assignment.
+4. **Freeze and queue:** Researcher creates a draft with an allowlisted job, objective, limitations and random seed. Freeze records the held-constant manifest; queue accepts only a valid frozen run.
+5. **Register the result:** Attach only the matching allowlisted local artifact. Saqr records its full SHA-256 and preserves negative, technical-check or inconclusive outcomes. The ACC protocol record explicitly states that the comparison has not run. Capstone K2 SFT/DPO training remains disabled.
+
+Migration `006_academic_registry.sql` is additive and forward-only. Include the database in the coordinated backup before first upgraded start. Do not copy runtime academic records into Git.
 
 Migration 003 adds `authority_versions` and backfills version 1 from each existing case's effective mandate and completion rule. Its history explicitly marks those rows as migrated, because prior buyer confirmation was not recorded. Before starting upgraded API and worker processes, make the coordinated database/documents/mailbox backup described below. This migration has no down migration; use that backup for a coordinated data rollback.
 
@@ -60,7 +85,7 @@ The Case desk record links open saved agent stages, ACC interventions, case acti
 
 Direct API quotation entry requires a retained `source_evidence_id` from the same case and supplier. It does not mark any inbound reply reviewed. The visible supplier reply form captures the original passage and an optional source-linked quote together; the later review form can capture a quote from an already saved raw reply in one recorded action. A separate quote button was not added. Review a raw message with its own note only after handling its claims and terms.
 
-Settings provides three browser-local styles — **Precision**, **Editorial** and **Command** — with **Light** or **Dark** chrome. The regional map remains dark in every combination so its operational encoding stays consistent. On page entry or refresh, the large Al-Hurr presence enters from above-left, completes one twenty-frame wing cycle while banking behind the Emirate coverage heading, climbs toward the upper-right and disappears. The 3.8-second pass runs once after a 220 ms delay; background polling does not restart it. **Reduce motion** follows both the saved browser preference and the operating-system preference; it shows one mid-wing frame once and removes the scan and decorative transitions without pausing or altering a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
+Settings provides three per-person styles — **Precision**, **Editorial** and **Command** — with **Light** or **Dark** chrome. The regional map remains dark in every combination so its operational encoding stays consistent. On page entry or refresh, the large Al-Hurr presence enters from above-left, completes one twenty-frame wing cycle while banking behind the Emirate coverage heading, climbs toward the upper-right and disappears. The 3.8-second pass runs once after a 220 ms delay; background polling does not restart it. **Reduce motion** follows both the saved preference and the operating-system preference; it shows one mid-wing frame once and removes the scan and decorative transitions without pausing or altering a durable sourcing run. The workflow expands to the five exact roles and shows only the recorded run snapshot and supplier waits.
 
 Use the source arrow beside a gate, quotation or evidence item to open the shared inspector. On a large screen it appears at the right; on a narrow screen it is a dialog. Closing it returns keyboard focus to the source control. An ineligible or stale offer must read **Not comparable** in the main amount cell; inspect any subordinate quoted amount only as historical or conditional context.
 

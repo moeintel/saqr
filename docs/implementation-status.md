@@ -1,6 +1,6 @@
 # Saqr implementation status
 
-Updated: 7 October 2026<br>
+Updated: 8 October 2026<br>
 Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
 Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`
 
@@ -9,6 +9,32 @@ Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eee
 1. **LOCAL APPLICATION IMPLEMENTED:** the buyer-controlled workflow and replay/sandbox paths operate locally. The full first-implementation sourcing scope is incomplete without permitted live discovery, a controlled real mailbox and authentic cases. External deployment remains unverified.
 2. **EXPERIMENTS COMPLETED WITH CREDIBLE EVIDENCE:** not complete. Fixture experiments ran; authentic grouped data, independent labels, runtime model access and full controller trials are missing.
 3. **ASSESSMENT PACKAGE READY AGAINST AVAILABLE OFFICIAL REQUIREMENTS:** working drafts and reproducibility evidence are prepared. Final PDFs, collaborator/team facts, faculty reuse conditions, authentic results and later milestone instructions remain pending.
+
+## Identity and access P1 — 7 October 2026
+
+The approved P1 in `docs/reviews/2026-10-07-settings-production-completion/PLAN.html` is implemented. All protected API routes now require either the loopback-only development identity or a valid opaque server session created after OIDC authorization-code login with PKCE, state and nonce validation. Production fails closed when OIDC configuration is incomplete. Provider tokens are validated and discarded; only the opaque Saqr session identifier is stored in an HttpOnly cookie.
+
+Roles and case grants are separate. A role grants a responsibility, while `case_access` limits which cases it can reach. Portfolio counts, supplier rows, quotation rows, evidence, activity, documents and mutations are built through a case-scoped repository. Workspace Administrator does not inherit case, recovery or commercial authority. Recovery requires Operator and is limited to that operator's granted cases. Unsafe requests require a session-bound CSRF token. Denied access and protected writes are recorded in a separate access audit.
+
+The browser checks the session before loading sourcing records. Local use is labelled **Development identity · loopback only**. Production shows a sign-in gate or an identity-configuration gate before requesting case data. The public health route now exposes readiness only; runtime model, mailbox and scope details moved to an authenticated route.
+
+Verification passed 64 backend tests and the unchanged 24 web behavior tests plus syntax and static build. Focused security coverage proves fail-closed production, cross-case row and count isolation, CSRF enforcement, administrator separation, case-scoped recovery, logout revocation, hashed OIDC state with nonce/PKCE and denial auditing. This does not configure an external identity provider, deploy Saqr, grant live supplier contact or satisfy P4–P6.
+
+## Settings Center and versioned configuration P2 — 8 October 2026
+
+The approved P2 uses one desktop Settings Center with **My workspace**, **Administration** and **Academic** workspaces. Personal appearance, reading scale, motion, Mira/Rami choice and start destination are saved per authenticated principal. Existing browser keys are imported once; a signed-out browser retains only a local fallback. Reset restores personal defaults and cannot remove cases, evidence, authority or research records.
+
+Administration is permission aware. Workspace Administrator manages roles and can draft configuration without inheriting case visibility, recovery access or commercial authority. Case grants can be changed only for cases the administrator is separately permitted to see. Operator validates a draft; Release Owner activates it. Every configuration version preserves its reason, actor, timestamps and validation result. Browser-visible configuration excludes unknown fields and secret values. Enabled search or mailbox settings remain invalid until the P4 external gates are satisfied.
+
+The Administration view reports integration state without credential contents, durable operations and recovery status, release gates and recent access decisions. Legacy `?view=system` and `?view=research` links map to the matching Settings workspace. Isolated desktop browser acceptance covered saved personal preferences, all three workspaces, draft → validate → activate, legacy direct links, zero horizontal overflow and zero console warnings/errors. Phone and tablet remain deferred.
+
+## Academic configuration and run registry P3 — 8 October 2026
+
+Migration `006_academic_registry.sql` and `AcademicRegistry` implement the approved academic control path without changing the locked proposal. Researcher registers an exact allowlisted dataset snapshot and declared use; Data Owner separately permits or restricts it. Reviewer assignments accept only an active principal with the Reviewer role. Academic runs are versioned records with draft, validation, frozen inputs, queue state and an immutable allowlisted result hash.
+
+Applied NLP cannot freeze without a permitted matching dataset snapshot and at least one matching reviewer assignment. Only `nlp_development_fixture`, `production_local_replay` and `acc_protocol_check` can be queued. The existing negative NLP result remains negative. The Production replay remains a technical check. The ACC record remains inconclusive and says that the experiment has not run. K2 SFT/DPO, LoRA, learned ACC and other capstone training are not available jobs.
+
+Verification passed 70 backend tests and 25 web tests plus syntax and static build. Focused coverage proves permission separation, role-checked reviewer assignment, invalid-freeze recovery, held-constant dataset hash and seed, allowlisted queueing, immutable result hashing, preserved negative/inconclusive outcomes and rejected capstone jobs. The isolated desktop browser completed request → permit → assign reviewer → draft → freeze → queue → register result with no horizontal overflow and no console warnings/errors.
 
 ## Regional Command and portfolio Unit A — 7 October 2026
 
@@ -40,9 +66,7 @@ The approved first unit of `docs/reviews/2026-10-07-settings-experience/AUTHORIT
 
 The pre-merge audit added the authority version to the context check after version 1: restoring earlier rule values cannot revive older work, including after restart. Its regression test failed before the fix and passed afterward. The final gates passed 52 backend tests and 21 web tests, plus syntax/build, the proposal lock and all 20 brand hashes.
 
-**System Record** is a read-only local operating trace of recorded runs, role actions, ACC interventions, outbox state, model calls and audit events. **Research Evidence** separates the two Fall assessments from the later individual capstone. It links allowlisted source artifacts and their hashes, including the negative NLP development result, the 25-case local Production replay with zero model calls, and the unrun ACC protocol. **Settings** holds existing browser-only appearance, motion and assistant preferences. Browser routes and Back work for the three destinations.
-
-This is a local single-user authority experience. The technical page is not a protected multi-user admin console, and the research page is not a professor-safe export of authentic cases. Live supplier contact, authenticated roles, data-owner permission controls, protected recovery, a final award record and capstone experiments remain separate work. The dated record is `docs/governance/implementation/SAQR_AUTHORITY_EVIDENCE_2026-10-07.json`.
+**System Record** is a read-only operating trace of recorded runs, role actions, ACC interventions, outbox state, model calls and audit events. **Research Evidence** separates the two Fall assessments from the later individual capstone. It links allowlisted source artifacts and their hashes, including the negative NLP development result, the 25-case local Production replay with zero model calls, and the unrun ACC protocol. P1 protects both with authenticated roles and case grants; P2 presents them inside the permission-aware Settings Center; P3 adds separate dataset permission, reviewer and frozen-run records. External identity-provider configuration, live supplier contact, a final award record and capstone experiments remain separate work. The dated record for the original delivery is `docs/governance/implementation/SAQR_AUTHORITY_EVIDENCE_2026-10-07.json`.
 
 ## Approved capability surfacing and review correction — 7 October 2026
 
@@ -65,31 +89,33 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 | §4 | Supplier/pricing knowledge reuse with access/freshness checks | `evidence/reuse.py`, Evidence view | Security test excludes case-confidential evidence; stale reusable record is flagged and request-condition recheck required. | Authentic chronological corpus pending. |
 | §§3–5 | Requirement and quotation versions | repository, requirement editor, supplier workbench | API tests preserve requirement v1/v2 and five quote revisions; a new version returns the case to active work and marks the prior decision package stale. | None for local operation. |
 | §§3–5 | Mandatory gates before price; missing remains unknown | comparison agent, gate matcher | Unit/security tests; Supplier C delivery is unknown, cheap failing supplier is not recommended. | Currency/tax conversion beyond explicitly supplied same-currency terms is not configured. |
-| §§3,5,8 | Buyer mandate and hard authority boundary | `controls/mandate.py`, message API | Purchase/award/payment/signing/change requirement blocked; stop tested. | Production identity/authentication not implemented. |
+| §§3,5,8 | Buyer mandate and hard authority boundary | `controls/mandate.py`, `controls/identity.py`, `controls/access.py`, message API | Purchase/award/payment/signing/change requirement blocked; OIDC/session, role and case denial paths tested. | External OIDC tenant and production deployment remain unconfigured. |
 | §§5,8 | Durable actions, events and recovery | migrations, `actions.py`, `outbox.py`, `recovery.py`, worker | Duplicate events ignored; restart, backup, rollback and reconcile-before-retry tested. | External provider reconciliation semantics unverified. |
 | §5 | ACC builder/assessment/controller/interventions separation | `context/*.py` | All seven responses covered; interventions persist. | Four-arm model comparison not run. |
 | §5 | Replaceable Model Service | `model_service/` | Missing provider, slow intake response and malformed output fail honestly in tests. Two isolated end-to-end intake calls returned validated briefs from the configured IFM/K2 endpoint with explicit JSON mode and intake-only low reasoning. | The two outputs varied in extracted requirement and question counts; authentic-case quality and broader provider availability remain unproven. |
 | §§4–5 | Search, mailbox and document adapters | `integrations/` | Replay search, sandbox mailbox, TXT/MD/JSON/CSV/PDF/DOCX parsers; unsupported files are retained with recoverable status. | Permitted web search, live mailbox and OCR unavailable. |
-| §§5,8 | Operational records and health | audit log, action/intervention/model-call tables, `/api/health` | Local audit/activity view and structured replay result. | Central metrics/tracing/alerts and production uptime not deployed. |
+| §§5,8 | Operational records and health | audit log, access audit, action/intervention/model-call tables, `/api/health`, protected `/api/runtime-status` | Local audit/activity view, access denials and structured replay result. | Central metrics/tracing/alerts and production uptime not deployed. |
 | §§1–5,10 | Premium buyer workspace | `web/src/` | Attention-ordered sourcing desk; persistent five-stage journey; connected buyer-outcome, supplier-field and commercial-outcome flow; one buyer station; four case views; latest-first supplier terms and deltas; shared source inspector; recorded-state replay; version-bound prose drafts; contextual Mira/Rami presence. | No external user/beta feedback. |
 | §6 | NLP retrieval/extraction comparisons | `evaluations/nlp/` | Runner produced actual fixture metrics and negative retrieval finding. | Authentic data, embedding model and independent ground truth missing. |
 | §6 | Four controller variants | `evaluations/acc/variants.json` | Protocol/configuration prepared only. | Authentic cases, frozen protocol, model access and budget missing. |
+| §§6–7 | Controlled academic records | migration 006, `evidence/academic.py`, Settings Center Academic | Dataset permission, Reviewer assignment and allowlisted run lifecycle tested; result hashes and negative/inconclusive outcomes preserved. | Authentic permitted datasets, independent external reviewers and completed ACC experiment remain missing. |
 | §§6,8 | Production replay and recovery evidence | `evaluations/system/` | 25 local cases, queue 25→0, restart/backup/rollback success; processing metrics recorded. | Supplier wait, external load, provider cost and availability unmeasured. |
 | §7 | Applied NLP package | `docs/assessments/applied_nlp/` | Five-heading proposal draft, methods, data card, checklist and defense material. | Final PDF, team, authentic results and reviewers pending. |
 | §7 | AI in Production package | `docs/assessments/ai_in_production/` | Eleven-section draft, measured replay, checklist and defense material. | External deployment/beta, team and later detailed milestone instructions pending. |
 | §7 and capstone boundary | Keep K2 SFT/DPO for later capstone | Model boundary and `assessment-boundaries.md` | No training folders/pipelines or learned ACC created. | Starting checkpoint, compute, training permission and review capacity deliberately deferred. |
-| §§8–9 | Deployment and operating instructions | `deploy/`, `docs/runbook.md` | Local Docker configuration plus backup/recovery/rollback procedure. | Production auth, TLS, secret store, managed database and hosting access absent. |
+| §§8–9 | Deployment and operating instructions | `deploy/`, identity/access controls, `docs/runbook.md` | Local Docker configuration, fail-closed OIDC boundary and backup/recovery/rollback procedure. | OIDC tenant values, TLS, secret store, managed database and hosting access absent. |
 
 ## Latest verification record
 
 | Check | Command | Result |
 |---|---|---|
 | Python syntax/package | `cd backend && uv sync --all-extras && uv run python -m compileall -q src` | Passed after fixing package README and one syntax defect. |
-| Backend behavior | `uv run --project backend pytest -q` | Passed: 56 tests, including the prior workflow, authority and recovery coverage plus truthful recorded/fixture portfolio separation, independent buyer attention, current quotation versus revision counts, exact source-linked destinations, permitted knowledge, local search, keyset pagination and cursor/filter rejection. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
-| Web behavior/syntax/build | `cd web && npm run check && npm test && npm run build` | Passed: syntax, 24 focused Node tests and static build. The added checks cover truthful Regional Command state, five-role summaries without inferred execution, portfolio source context, controlled empty/failure states, the ten labelled fixture cases and stable timestamp-only polling. Existing intake, authority, commercial, journey and evidence tests continue to pass. |
+| Backend behavior | `uv run --project backend pytest -q` | Passed: 70 tests, including prior workflow/authority/recovery coverage plus identity, case isolation, CSRF, OIDC, per-person preferences, membership separation, versioned configuration, P4 adapter-gate checks and the academic registry lifecycle. One dependency deprecation warning from FastAPI/Starlette's test client remains. |
+| Web behavior/syntax/build | `cd web && npm run check && npm test && npm run build` | Passed: syntax, 25 focused Node tests and static build. Settings coverage distinguishes personal, Administration and Academic responsibilities and renders immutable result hashes; existing intake, authority, commercial, journey, portfolio and evidence tests continue to pass. |
 | NLP development run | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py` | Completed; output in `evaluations/nlp/results/`. |
 | Production local replay | `PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py` | Completed; output in `evaluations/system/results/`. |
 | Browser journey | Isolated local API/database plus Codex in-app browser inspection | Unit A passed at 1280×800, 1440×900 and 1920×1080: exact Command geometry, all five roles, map keyboard selection, saved search/filter state, supplier and quotation drill-down, Back/Forward, six appearance pairs, reduced motion, polling recovery and honest recorded/fixture empty states. Phone and tablet verification is deferred by instruction. |
+| P3 desktop browser | Isolated local API/database plus Codex in-app browser inspection | Dataset request, Data Owner permission, Reviewer assignment, draft, freeze, queue and immutable negative result completed at 1707×960 with zero horizontal overflow and zero console warnings/errors. |
 | Historical parent preservation | Pre-migration StudyBook checks | Passed before separation, including the locked Saqr v1.1 diff, project exports and 5,238 release assertions. |
 | Source lock | SHA-256 against `SOURCE_LOCK.json` | Passed after implementation: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`. |
 
@@ -98,7 +124,7 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 1. Permitted authentic requests, quotations and messages with data-use/access decisions, plus independent reviewers.
 2. A permitted search/source provider and configured mailbox with test recipients.
 3. Validated runtime model availability, structured-output quality and experiment budget; K2 checkpoint/access if it is the evaluated family.
-4. External deployment environment, authentication/secret-management choice and beta/pilot authorization.
+4. External deployment environment, OIDC provider/tenant values, initial administrator subject, managed secret handling and beta/pilot authorization.
 5. Confirmed collaborators, AI-assistance disclosure format, cross-course reuse rules and detailed instructions for later Production milestones.
 
 ## Approved upgrade verification — 6 October 2026
