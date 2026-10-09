@@ -1,0 +1,381 @@
+{
+  "title": "Logical architecture",
+  "caption": "Proposed components and relationships; not a deployment diagram.",
+  "width": 740,
+  "height": 754,
+  "boundary": {
+    "x": 10,
+    "y": 68,
+    "width": 720,
+    "height": 584,
+    "label": "Sourcing application"
+  },
+  "nodes": [
+    {
+      "id": "request",
+      "x": 190,
+      "y": 0,
+      "width": 360,
+      "height": 48,
+      "lines": [
+        "Internal request / buyer workspace"
+      ],
+      "kind": "boundary"
+    },
+    {
+      "id": "service",
+      "x": 185,
+      "y": 110,
+      "width": 370,
+      "height": 52,
+      "lines": [
+        "Request and case service"
+      ]
+    },
+    {
+      "id": "agent",
+      "x": 30,
+      "y": 214,
+      "width": 310,
+      "height": 72,
+      "lines": [
+        "Specialist proposals +",
+        "durable workflow execution"
+      ]
+    },
+    {
+      "id": "controller",
+      "x": 426,
+      "y": 214,
+      "width": 284,
+      "height": 72,
+      "lines": [
+        "Adaptive Context Controller",
+        "inference-time agentic control"
+      ],
+      "kind": "contribution"
+    },
+    {
+      "id": "search",
+      "x": 30,
+      "y": 364,
+      "width": 210,
+      "height": 64,
+      "lines": [
+        "Search + source",
+        "lookup adapters"
+      ]
+    },
+    {
+      "id": "language",
+      "x": 265,
+      "y": 364,
+      "width": 210,
+      "height": 64,
+      "lines": [
+        "NLP + retrieval",
+        "construct current state"
+      ]
+    },
+    {
+      "id": "email",
+      "x": 500,
+      "y": 364,
+      "width": 210,
+      "height": 64,
+      "lines": [
+        "Email + document",
+        "adapters"
+      ]
+    },
+    {
+      "id": "state",
+      "x": 175,
+      "y": 484,
+      "width": 390,
+      "height": 52,
+      "lines": [
+        "versioned case state"
+      ]
+    },
+    {
+      "id": "store",
+      "x": 175,
+      "y": 586,
+      "width": 390,
+      "height": 52,
+      "lines": [
+        "Supplier / claim / quote store"
+      ]
+    },
+    {
+      "id": "output",
+      "x": 100,
+      "y": 700,
+      "width": 540,
+      "height": 52,
+      "lines": [
+        "Comparison + evidence-backed recommendation"
+      ],
+      "kind": "boundary"
+    }
+  ],
+  "paths": [
+    {
+      "points": [
+        [
+          370,
+          48
+        ],
+        [
+          370,
+          110
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          370,
+          162
+        ],
+        [
+          370,
+          188
+        ],
+        [
+          185,
+          188
+        ],
+        [
+          185,
+          214
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          340,
+          250
+        ],
+        [
+          426,
+          250
+        ]
+      ],
+      "arrow": true,
+      "backArrow": true,
+      "kind": "contribution"
+    },
+    {
+      "points": [
+        [
+          185,
+          286
+        ],
+        [
+          185,
+          338
+        ],
+        [
+          135,
+          338
+        ],
+        [
+          135,
+          364
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          185,
+          338
+        ],
+        [
+          370,
+          338
+        ],
+        [
+          370,
+          364
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          370,
+          338
+        ],
+        [
+          605,
+          338
+        ],
+        [
+          605,
+          364
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          135,
+          428
+        ],
+        [
+          135,
+          456
+        ],
+        [
+          370,
+          456
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          605,
+          428
+        ],
+        [
+          605,
+          456
+        ],
+        [
+          370,
+          456
+        ]
+      ]
+    },
+    {
+      "points": [
+        [
+          370,
+          428
+        ],
+        [
+          370,
+          484
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          370,
+          536
+        ],
+        [
+          370,
+          586
+        ]
+      ],
+      "arrow": true
+    },
+    {
+      "points": [
+        [
+          370,
+          638
+        ],
+        [
+          370,
+          700
+        ]
+      ],
+      "arrow": true
+    }
+  ],
+  "labels": [
+    {
+      "x": 388,
+      "y": 94,
+      "text": "Request"
+    },
+    {
+      "x": 390,
+      "y": 190,
+      "text": "Case state + event"
+    },
+    {
+      "x": 348,
+      "y": 236,
+      "text": "assessment → ACC",
+      "size": 13
+    },
+    {
+      "x": 32,
+      "y": 321,
+      "text": "Uses tools and language"
+    },
+    {
+      "x": 389,
+      "y": 475,
+      "text": "Records observations"
+    },
+    {
+      "x": 389,
+      "y": 571,
+      "text": "Persist evidence"
+    },
+    {
+      "x": 389,
+      "y": 678,
+      "text": "Compare current evidence"
+    }
+  ],
+  "notes": [
+    "Model inference is a called service. The ACC is neither that service nor the agent runtime.",
+    "NLP and retrieval understand evidence and construct current state.",
+    "Context/state assessment produces missing, conflicting, stale, ambiguous or unsupported signals.",
+    "ACC uses those signals to continue, retrieve/re-ground, reconstruct context, revise, clarify, escalate or stop before workflow validation and execution.",
+    "A specialist proposes an action; the ACC decides the response. Durable workflow validates and executes it through search/source, email and document adapters. All actions produce observable events, costs and source references. SFT and DPO are separate later post-training/model-specialization work."
+  ],
+  "legend": "Copper marks the inference-time Adaptive Context Controller inside the AI and context core, between assessment and execution.",
+  "mobileGroups": [
+    [
+      "request"
+    ],
+    [
+      "service"
+    ],
+    [
+      "agent",
+      "controller"
+    ],
+    [
+      "search",
+      "language",
+      "email"
+    ],
+    [
+      "state"
+    ],
+    [
+      "store"
+    ],
+    [
+      "output"
+    ]
+  ],
+  "mobileConnections": [
+    "Request",
+    "Case state + event",
+    "Uses tools and language",
+    "Records observations",
+    "Persist evidence",
+    "Compare current evidence"
+  ],
+  "source": "/PROJECTS/REQUIREMENTS/AUTONOMOUS_SOURCING_PROPOSAL_2026-09-24.md#5-architecture-and-the-proposed-contribution"
+}

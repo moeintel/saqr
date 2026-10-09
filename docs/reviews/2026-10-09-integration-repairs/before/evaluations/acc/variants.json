@@ -1,0 +1,12 @@
+{
+  "status": "protocol_prepared_not_executed",
+  "variants": [
+    {"id": "fixed_workflow", "label": "Strong fixed workflow"},
+    {"id": "tool_agent", "label": "General tool-using agent with strong state and retrieval"},
+    {"id": "full_refresh", "label": "Full context refresh"},
+    {"id": "tool_agent_acc", "label": "Same general agent with ACC"}
+  ],
+  "held_constant": ["base model", "tools", "evidence access", "case inputs", "operating budgets"],
+  "required_before_execution": ["authentic grouped cases", "frozen protocol", "runtime model access", "approved experiment budget"],
+  "warning": "Development fixtures may test runner behavior but cannot support a claim of ACC superiority."
+}

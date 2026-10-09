@@ -1,0 +1,150 @@
+{
+  "approved_changes": [
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "before_sha256": "71e654770c08cf015013d18673074fbdc457ead98b4ec881c3abb5ffdd83c95a",
+      "after_sha256": "c739450cd36a3dac8380fdc49feb5a9a6f7ce121251f6fa2d30b1c938e303624"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "before_sha256": "4b275ee1126326c276be192e7d1bed5c1b3fcae65ed9c16d49c1bc2b51f5d12b",
+      "after_sha256": "867b01351a897b541c92e96de1e15b2bbcfa0d4baaa35203416f511bac3cd516"
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "before_sha256": "bcb662565e1540984bd572d15ea3c718b98f6880eeba532307e1eba649662848",
+      "after_sha256": "317c12721d8827e72877dd69878febdfdbb7946b90b73aea262a8f51edea1032"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "before_sha256": "8479e6992a8db75e8db3d60e9dc0a4eae28571f12fda95f587173936abe2718f",
+      "after_sha256": "8ab295627c2dc9dc7f6a05c55ae41709f329a8bc9c05486a182c6fbf601d31fb"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "before_sha256": "a964f71722870ddd57194bab3d0b05007a48e71307accae22d8b378e3e99e14f",
+      "after_sha256": "2fbca8d711eb289b55660450b2d6b87887e19c670c18581949a24c27bde95249"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "before_sha256": "f1e06c93ce9fc9d40d23f4f6020bc51c39d3d2dbaf4146c291b2f5721ae3821c",
+      "after_sha256": "2572422a8e6f6b8e3869b21b165bb5cf605ef78402bce2d8aa681613aec8aa29"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "before_sha256": "223d563e4011e635543e66fcf238f0898456e659509eb91da6c1f52a6c8682a4",
+      "after_sha256": "83a71fa8972d4ef0ada87afd43546421673feb2e6e79c8c11b69508129c704af"
+    },
+    {
+      "path": "web/src/components/workflow-view.js",
+      "before_sha256": "72813735605bb033cb2d01676b2c7493e1a513c2fbf5efebe407eb237ae0b4e6",
+      "after_sha256": "c36ae4537e1db22b8898a9b1a066df6e1b4240e02f5bad4d484d5578c9225790"
+    },
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "9b3dc0e31fa53a2ef95324ab8131cfcb5947b46a0f4170b2d34b1a524d4dd150",
+      "after_sha256": "cd90078473a2712814e58661a0d3a61077e70805b0d00f45897e76a0613e5171"
+    },
+    {
+      "path": "web/src/index.html",
+      "before_sha256": "a08097bdc4ee712f3ffbeb62de9f8308b502a27e8a7c215e2fb94570d805972a",
+      "after_sha256": "27ac67b6b70e482f847af8101be84c4fc93d85fcc1d5d4430b2fd6f88216d31e"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "before_sha256": "d2a7853542aa6dce41675ba718f71ad5994230b4b22603b2d12c72c64650c209",
+      "after_sha256": "78b788db07d11ea4a104bdd3922f3af3b6fdbcc7a8b17ac1ee93361157945912"
+    },
+    {
+      "path": "tests/integration/test_commercial_intelligence.py",
+      "before_sha256": "9c0d8ee0af2c4e5b4db7ac9aa6b678a7f461b9c1de30f8d6ec4fb69775528444",
+      "after_sha256": "cd4b0814650311ac0f51f2fcdae932f9ba306deb4cbe6575e6e200d2161cfd80"
+    },
+    {
+      "path": "tests/unit/test_document_pages.py",
+      "before_sha256": "d8243f1d6cb50eb4f8a885bd8bdcd11fbc48339f21c010b7d348f0a3a0a5e0db",
+      "after_sha256": "49f972e2a6ff31584e1dec792275dddbcf5a0bfa53917e0075a9127d3d89ea6a"
+    },
+    {
+      "path": "tests/unit/test_model_service.py",
+      "before_sha256": "93f2fefc647492dee2bb41693621b2701b1fefee234c6e5451ab81fa43d467fb",
+      "after_sha256": "5ed8cea0c06fa27c1f5bf55ddb3cc55c14da9dd0ceed4b821f124992ec2204eb"
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "before_sha256": "8a07baec0daecd2a55903ca16729c17f64d1db2e9047ac8754b78f8a0950710d",
+      "after_sha256": "f8ed60eb824a159023cebe162d58e9e93de550062dd58a7da496cb3e591dada7"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "cfc63a7cc681fa16c0b7ffd30e425cb0a825a588dca2b4e248649ef14b0de835",
+      "after_sha256": "c81633939065f9b0f809e921841a285d9574c1c640f349e82580c78cc0b0dce7"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "before_sha256": "f8a449950ba9827f7474f92c336417d26c809acc136e2354ea22e8f9f4e17985",
+      "after_sha256": "b57be757185f37f926291bb0ad2cec45668626334941a4b803e8d29df023f0b0"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "before_sha256": "6c2663d0ada9deb01ad24404be5bfa63464c5f0f25fcc804ca101864f17e0889",
+      "after_sha256": "2d2a78bb9ff0f7bc21b66033d9fc089bfa5ce4fafb9b1fff381b88e9cdb3c041"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "before_sha256": "e2b9685b7fa29f42e8e8b3b1e085ef8b8dd4011685bd1e3bc55d38ab69948f27",
+      "after_sha256": "66369c291f1d9b06d0b574381a74709ce0a83cbe72a07afad99a3889813d4a02"
+    }
+  ],
+  "before_versions_verified": true,
+  "locks": {
+    "locked_v12": true,
+    "locked_v11": true
+  },
+  "user_source_records": {
+    "cases": {
+      "count": 4,
+      "unchanged": true
+    },
+    "requirement_versions": {
+      "count": 6,
+      "unchanged": true
+    },
+    "suppliers": {
+      "count": 3,
+      "unchanged": true
+    },
+    "evidence": {
+      "count": 8,
+      "unchanged": true
+    },
+    "quotations": {
+      "count": 5,
+      "unchanged": true
+    },
+    "messages": {
+      "count": 0,
+      "unchanged": true
+    },
+    "documents": {
+      "count": 0,
+      "unchanged": true
+    }
+  },
+  "runtime": {
+    "health_status": "ok",
+    "api_worker_restarted": true,
+    "managed_api_pid": 86270,
+    "managed_worker_pid": 86271,
+    "process_records_restored": true,
+    "restart_note": "Old supervisor cleanup removed the new ignored PID files during overlapping teardown/startup; running processes were verified and their PID files restored. Launcher code unchanged."
+  },
+  "no_supplier_messages_or_purchase": true,
+  "commit_or_push": false,
+  "implementation_files_checked": 103,
+  "unexpected_implementation_drift": [],
+  "active_copy_files_checked": 14,
+  "active_copy_drift": [],
+  "final_delta_reverse_check": "passed",
+  "git_diff_check": "Existing locked Markdown hard-line-break whitespace warning only"
+}

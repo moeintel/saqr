@@ -9,7 +9,10 @@ from saqr.storage.repository import CaseRepository
 
 def build_current_context(repository: CaseRepository, case_id: str, supplier_id: str | None = None) -> dict[str, Any]:
     view = repository.get_case_view(case_id)
-    requirements = view["requirements"] or {"version": 0, "requirements": [], "unresolved": []}
+    requirements = dict(view["requirements"] or {"version": 0, "requirements": [], "unresolved": []})
+    # The saved version remains immutable; current questions reflect later buyer answers.
+    requirements["unresolved"] = [item["question"] for item in view["questions"]
+        if item["status"] == "open" and item.get("supplier_id") is None]
     evidence = view["evidence"]
     quotations = view["quotations"]
     if supplier_id:
@@ -22,5 +25,11 @@ def build_current_context(repository: CaseRepository, case_id: str, supplier_id:
         "evidence": evidence,
         "quotations": quotations,
         "open_questions": [item for item in view["questions"] if item["status"] == "open" and item.get("supplier_id") in (None, supplier_id)],
+        "buyer_answers": [
+            {key: item.get(key) for key in ("id", "question", "answer", "answered_requirement_version", "resolved_at")}
+            for item in view["questions"]
+            if item["status"] == "resolved" and item.get("answer")
+            and item.get("supplier_id") in (None, supplier_id)
+        ],
         "supplier_id": supplier_id,
     }

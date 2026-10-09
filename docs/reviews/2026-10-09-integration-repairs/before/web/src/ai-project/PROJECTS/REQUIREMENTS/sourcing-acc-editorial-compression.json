@@ -1,0 +1,220 @@
+{
+  "title": "Adaptive Context Controller · technical reference",
+  "status": "Proposed Phase 1 design, not an implemented or validated algorithm. ACC sits inside the AI and context core after assessment and before workflow validation and execution.",
+  "purpose": "NLP/retrieval construct current state. Assessment emits source-linked signals for missing, conflicting, stale, ambiguous or unsupported information. ACC selects continue, retrieve/re-ground, reconstruct context, revise the action, clarify, escalate or stop; the workflow validates any resulting action.",
+  "sourceBasis": [
+    "PROPOSED_BODY.json §7, blocks 2–14",
+    "PROJECTS/REVIEWS/SOURCING_ACC_SEMANTIC_RECONCILIATION_2026-10-02/APPROVAL.md",
+    "PROJECTS/REVIEWS/SOURCING_IMPLEMENTATION_PROPOSAL_2026-09-27/PROPOSAL_BASELINE.md, ACC control-loop and bounded-assessment paragraphs",
+    "PROJECTS/REVIEWS/SOURCING_ACC_INFERENCE_TIME_POSITIONING_2026-10-03/APPROVAL.md"
+  ],
+  "checks": [
+    {
+      "name": "01 · Missing information",
+      "question": "Is a condition needed for this action absent or unresolved?",
+      "inspect": "Compare the action's information needs with current permitted evidence; distinguish omitted context from information absent from the record.",
+      "record": "Missing condition, affected action, sources and available retrieval route.",
+      "route": "Retrieve/re-ground when available; otherwise clarify or escalate."
+    },
+    {
+      "name": "02 · Conflicting information",
+      "question": "Do relevant sources support incompatible claims?",
+      "inspect": "Compare the same supplier, item, condition and version; first check units, quantities, validity and changed requirements.",
+      "record": "Both claims, sources, versions, unresolved conflict and action effect.",
+      "route": "Reconstruct context, preserve the contradiction and reassess."
+    },
+    {
+      "name": "03 · Stale information",
+      "question": "Does the action depend on superseded or inapplicable evidence?",
+      "inspect": "Check current request/evidence versions, dated prices and validity conditions; date alone does not establish applicability.",
+      "record": "Stale claim, current version or replacement, and affected action.",
+      "route": "Refresh permitted evidence, rebuild the affected state and reassess."
+    },
+    {
+      "name": "04 · Ambiguous interpretation",
+      "question": "Could the evidence support materially different interpretations?",
+      "inspect": "Retain source spans and plausible meanings for unresolved requirements, quotation conditions or extraction/matching output.",
+      "record": "Ambiguity, affected condition, source support and remaining uncertainty.",
+      "route": "Repair from evidence or request targeted clarification."
+    },
+    {
+      "name": "05 · Unsupported proposed action",
+      "question": "Does the action follow from current evidence and requirements?",
+      "inspect": "Compare the proposal with its required conditions; adequate evidence can still support the wrong action.",
+      "record": "Unsupported proposal element, conflicting evidence/rule and required revision.",
+      "route": "Revise the action, then reassess before workflow validation."
+    }
+  ],
+  "mechanism": [
+    [
+      "Record checks",
+      "Compare versions, source references, missing fields, validity conditions and rule violations; retain the observation behind each finding."
+    ],
+    [
+      "Semantic assessment",
+      "Compare meaning, qualification, ambiguity and action support with cited evidence. Rules, structured model output or both must be selected and evaluated; model judgment is fallible."
+    ],
+    [
+      "Action-specific sufficiency",
+      "Judge unresolved conditions against the next action: asking a question and recommending a supplier require different evidence."
+    ],
+    [
+      "Bounded uncertainty",
+      "Use observable inputs/outputs; claim calibrated scores only after validation. Set action thresholds and retry/time/cost limits on development cases."
+    ]
+  ],
+  "signals": [
+    [
+      "Source-evidence status",
+      "What a source supports, qualifies, contradicts or leaves unresolved."
+    ],
+    [
+      "Extraction/model uncertainty",
+      "Uncertainty in interpretation or action; any score needs defined meaning and validated calibration."
+    ],
+    [
+      "Action-priority heuristic",
+      "A scheduling aid kept separate from evidence status and action support."
+    ]
+  ],
+  "contract": [
+    [
+      "case_version / context_version",
+      "Exact case and working state assessed."
+    ],
+    [
+      "proposed_action / evidence_refs",
+      "Action plus sources for its required conditions."
+    ],
+    [
+      "findings[]",
+      "Type, affected condition, source/version, observed reason and action effect; findings can coexist."
+    ],
+    [
+      "evidence_status / model_uncertainty",
+      "Separate source support from interpretation/action uncertainty and calibration status."
+    ],
+    [
+      "context_sufficiency / action_support",
+      "Established, unresolved or inadequate for this action, with reasons and sources."
+    ],
+    [
+      "limits / assessment_version",
+      "Retry/time/cost state and diagnostic configuration."
+    ],
+    [
+      "intervention / next_step",
+      "Chosen response, reason, return point and unresolved conditions; not execution permission."
+    ],
+    [
+      "gate_result / execution_outcome",
+      "Workflow checks, action/failure and observations returned to the durable audit record."
+    ]
+  ],
+  "contractNote": "Implementation interface sketch. Exact schema, checker method, scores and thresholds remain to be specified and tested.",
+  "policy": [
+    [
+      "Continue",
+      "State and action are adequate.",
+      "Send to workflow validation; execute only if current gates pass."
+    ],
+    [
+      "Retrieve / re-ground",
+      "Permitted evidence exists outside current state.",
+      "Retrieve, rebuild the affected state, reconsider and reassess."
+    ],
+    [
+      "Reconstruct context",
+      "State is stale, conflicting or incomplete.",
+      "Preserve versions and contradictions, reconstruct, reconsider and reassess."
+    ],
+    [
+      "Revise action",
+      "Evidence is sufficient but the action is unsupported.",
+      "Revise with that evidence and reassess; validation still follows."
+    ],
+    [
+      "Clarify",
+      "A needed fact can be requested within mandate.",
+      "Propose a targeted question through workflow validation; store the reply as evidence."
+    ],
+    [
+      "Escalate",
+      "A fact, exception or authority decision cannot be resolved.",
+      "Return the unresolved condition and evidence to the authorized path."
+    ],
+    [
+      "Stop / incomplete",
+      "Uncertainty persists or limits are exhausted.",
+      "Stop with an explicit incomplete outcome, unknowns and reason."
+    ]
+  ],
+  "policyNote": "Responses are not a priority order and diagnoses can coexist or be wrong. ACC selects a control response; the durable workflow validates and executes. Freeze policy before held-out tests and measure missed errors, mistaken diagnoses and unnecessary interventions.",
+  "example": [
+    [
+      "Recommend a supplier",
+      "Delivery time is unknown.",
+      "If delivery is mandatory, preserve the unresolved condition and repair or clarify before recommending."
+    ],
+    [
+      "Ask for delivery time",
+      "The same uncertainty remains.",
+      "A clarification can proceed only after current case, recipient, mandate and budget validation."
+    ]
+  ],
+  "exampleNote": "Illustrative action-dependent sufficiency. Neither path grants purchase, award or payment authority; commitments remain with the buyer.",
+  "invariants": [
+    [
+      "Reassess changed proposals",
+      "Bind a new assessment after context repair or action revision; retain unresolved findings."
+    ],
+    [
+      "Validate at execution",
+      "Recheck current version, rules, authority, recipients and budgets immediately before any external action."
+    ],
+    [
+      "Bound the loop",
+      "Apply retry, time and cost limits to assessment, repair and reconsideration; reconstruction cannot create a missing fact."
+    ],
+    [
+      "Preserve the audit trail",
+      "Keep sources, versions, findings, intervention, gate result, outcome and cost; reconcile uncertain sends before retry."
+    ],
+    [
+      "Evaluate ACC separately",
+      "Match starting evidence, model, tools and budget; hide evaluation truth and count missed errors, unnecessary interventions and recovery cost."
+    ]
+  ],
+  "openDecisions": [
+    "Checker implementation and failure handling for each signal.",
+    "Exact schema, reason codes and assessment versioning.",
+    "Action-specific sufficiency rules and score meaning/calibration.",
+    "Measured retry/time/cost limits and evaluation thresholds."
+  ],
+  "framing": {
+    "policyQuote": "ACC is not another orchestration framework. It is an adaptive control policy over agent state, using context-quality and uncertainty signals to determine when state intervention is warranted and which recovery mechanism to trigger.",
+    "questionQuote": "Can uncertainty and state-quality signals support selective context intervention that preserves long-horizon agent reliability while reducing unnecessary re-grounding and inference cost?",
+    "context": [
+      [
+        "Position",
+        "Inside AI/context core after assessment and before workflow validation/execution. NLP/retrieval construct state; runtime executes; SFT/DPO are later work."
+      ],
+      [
+        "Observe",
+        "Reassess at relevant events and before actions using uncertainty, contradiction, staleness, evidence support and state divergence."
+      ],
+      [
+        "Compare",
+        "Reconcile working context with current permitted case, requirement and evidence versions; hidden evaluation truth stays outside runtime."
+      ],
+      [
+        "Intervene",
+        "Act only when policy warrants it, choose a recovery response and reassess; count missed errors and unnecessary interventions."
+      ],
+      [
+        "Measure",
+        "Report reliability with intervention rate, tokens, latency and full cost. Reduced re-grounding and inference cost remain hypotheses."
+      ]
+    ]
+  }
+}

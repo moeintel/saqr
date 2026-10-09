@@ -2,7 +2,7 @@ import { escapeHtml as e } from "./comparisons/table.js";
 
 const specialistRoles = [
   "Sourcing Brief Agent", "Market Research Agent", "Qualification Agent",
-  "Outreach & Negotiation Agent", "Commercial Comparison Agent",
+  "Outreach & Negotiation Agent", "Commercial Intelligence Agent",
 ];
 
 const present = (value, suffix = "") => value == null || value === "" ? "Not measured" : `${e(value)}${suffix}`;

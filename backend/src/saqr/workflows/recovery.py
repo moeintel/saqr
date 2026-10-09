@@ -28,6 +28,9 @@ def recover(
         {"case_id": row["case_id"], **workflow.advance(row["case_id"])}
         for row in pending if repository.allows_case(row["case_id"])
     ]
+    research_pending = repository.database.fetch_all("SELECT case_id FROM market_research WHERE status IN ('queued','running')")
+    research_advanced = [{"case_id": row['case_id'], "result": workflow.research.step(row['case_id'])}
+                         for row in research_pending if repository.allows_case(row['case_id'])]
     # A lost model response is not blindly repeated or charged again after restart.
     if repository.allowed_case_ids is None:
         repository.database.execute(
@@ -53,5 +56,6 @@ def recover(
         "reconciled": reconciled,
         "delivered": delivered,
         "advanced": advanced,
+        "research_advanced": research_advanced,
         "resumable_cases": waiting_cases,
     }

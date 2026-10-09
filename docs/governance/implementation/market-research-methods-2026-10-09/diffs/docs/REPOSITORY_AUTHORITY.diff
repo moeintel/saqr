@@ -1,0 +1,22 @@
+--- approval-baseline/docs/REPOSITORY_AUTHORITY.md
++++ docs/REPOSITORY_AUTHORITY.md
+@@ -15,9 +15,9 @@
+ 
+ ## Controlled sources
+ 
+-- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`
++- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md`
+ - Historical version 1.0: `reference/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md`
+-- Proposal source lock: `governance/reference-v1.1/SOURCE_LOCK.json`
++- Proposal source lock: `governance/reference-v1.4/SOURCE_LOCK.json`
+ - Brand lock: `../brand/BRAND_LOCK.json`
+ - Official exports: `exports/`
+ 
+@@ -28,3 +28,7 @@
+ `web/src/ai-project/` contains the user-requested complete five-tab presentation copy: Master Proposal, Academic plan, AI in Production, Applied NLP and Supporting Appendix. Original headers, formatting, illustrations, fonts, source details, PDFs and PowerPoint are local to Saqr. Open **AI project** below Settings Center or from the Settings sidebar. Saqr serves the workspace through its existing server; StudyBook does not need to run.
+ 
+ The copy is a versioned snapshot. `governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json` records imported source paths and exact hashes. Only local URLs in five copied JavaScript files are relocated; original source wording, styles and exports are preserved. The controlled Master Proposal and its source lock remain the semantic authority. Future approved revisions must synchronize the affected local presentation and exports, preserve the predecessor and update the snapshot record.
++
++## Market Research methods — 9 October 2026
++
++Locked reference v1.4 adds the approved five research activities, permitted prior-case leads, distinct claim sources, saved supplier questions and explicitly sourced recorded answers. The architecture UI stores both approved explanations and reserves the other four specialist slots. External search and live delivery remain subject to their existing release controls. See `governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` and the final audit for this bounded change.

@@ -1,0 +1,181 @@
+/* Personal presentation tokens. Loaded after the existing desktop layout. */
+:root {
+  --reading-step: 0px;
+  --workspace-heading-face: Inter, Arial, sans-serif;
+  --workspace-heading-weight: 600;
+  --workspace-heading-size: 26px;
+  --workspace-panel-padding: 20px;
+  --workspace-corner: 6px;
+  --workspace-row-padding: 16px;
+  --command-head-height: 76px;
+  --command-stream-height: 116px;
+  --command-side-width: 336px;
+  --command-gap: 6px;
+  --command-field-padding: 6px;
+  --command-agent-height: 54px;
+  --command-card-width: 300px;
+}
+html[data-visual-style="editorial"] {
+  --workspace-heading-face: SourceSerif, Georgia, serif;
+  --workspace-heading-weight: 400;
+  --workspace-heading-size: 32px;
+  --workspace-panel-padding: 26px;
+  --workspace-corner: 12px;
+  --workspace-row-padding: 22px;
+  --command-head-height: 92px;
+  --command-stream-height: 140px;
+  --command-side-width: 372px;
+  --command-gap: 12px;
+  --command-field-padding: 12px;
+  --command-agent-height: 66px;
+  --command-card-width: 340px;
+}
+html[data-visual-style="command"] {
+  --workspace-heading-size: 23px;
+  --workspace-panel-padding: 14px;
+  --workspace-corner: 0px;
+  --workspace-row-padding: 10px;
+  --command-head-height: 68px;
+  --command-stream-height: 100px;
+  --command-side-width: 304px;
+  --command-gap: 0px;
+  --command-field-padding: 0px;
+  --command-agent-height: 44px;
+  --command-card-width: 270px;
+}
+html[data-text-scale="large"] { --reading-step: 2px; }
+html[data-text-scale="larger"] { --reading-step: 4px; }
+
+@media (min-width: 821px) {
+  html[data-visual-style] .editorial-v2 .navigation > * { flex-shrink: 0; }
+  html[data-visual-style] .regional-command {
+    grid-template-rows: minmax(calc(var(--command-head-height) + var(--reading-step) * 4),max-content) minmax(0, 1fr) calc(var(--command-stream-height) + var(--reading-step) * 5);
+    background: var(--paper);
+  }
+  html[data-visual-style] .regional-command-head {
+    min-height: 0;
+    padding: 10px var(--workspace-panel-padding);
+    grid-template-columns: minmax(180px, 1fr) auto auto;
+    gap: 14px;
+  }
+  html[data-visual-style] .regional-command-head h2,
+  html[data-visual-style] .regional-map-panel h3,
+  html[data-visual-style] .regional-agent-panel h3 {
+    font-family: var(--workspace-heading-face);
+    font-size: calc(var(--workspace-heading-size) + var(--reading-step));
+    font-weight: var(--workspace-heading-weight);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+  }
+  html[data-visual-style] .regional-operating-field {
+    grid-template-columns: minmax(0, 1fr) var(--command-side-width);
+    gap: var(--command-gap);
+    padding: var(--command-field-padding);
+    background: var(--paper);
+  }
+  html[data-visual-style] .regional-map-panel {
+    border-radius: var(--workspace-corner);
+    background-color: #07141b;
+  }
+  html[data-visual-style] .regional-map-panel > header { padding: var(--workspace-panel-padding) var(--workspace-panel-padding) 0; }
+  html[data-visual-style] .regional-map { min-height: 0; height: calc(100% - 100px - var(--reading-step) * 4); }
+  html[data-visual-style] .regional-map-panel > .regional-map-status { position: absolute; bottom: calc(52px + var(--reading-step) * 3); }
+  html[data-visual-style] .regional-agent-panel {
+    padding: var(--workspace-panel-padding);
+    border-radius: var(--workspace-corner);
+  }
+  html[data-visual-style] .regional-focus { padding: var(--workspace-row-padding); border-radius: var(--workspace-corner); }
+  html[data-visual-style] .regional-agent {
+    min-height: calc(var(--command-agent-height) + var(--reading-step) * 3);
+    padding-block: calc(var(--workspace-row-padding) / 3);
+  }
+  html[data-visual-style] .regional-agent-copy strong,
+  html[data-visual-style] .regional-focus-links button,
+  html[data-visual-style] .regional-focus > button { font-size: calc(11px + var(--reading-step)); }
+  html[data-visual-style] .regional-agent-copy small,
+  html[data-visual-style] .regional-agent-detail,
+  html[data-visual-style] .regional-agent-panel .eyebrow,
+  html[data-visual-style] .regional-scenario-source,
+  html[data-visual-style] .regional-authority :is(span,p),
+  html[data-visual-style] .regional-focus > span,
+  html[data-visual-style] .regional-focus div small,
+  html[data-visual-style] .regional-agent-panel > header > button { font-size: calc(10px + var(--reading-step)); }
+  html[data-visual-style] .regional-focus :is(p,div strong) { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .regional-focus h4 { font-size: calc(19px + var(--reading-step)); }
+  html[data-visual-style] .regional-command-head .eyebrow,
+  html[data-visual-style] .regional-metrics dt,
+  html[data-visual-style] .regional-mode-switch button { font-size: calc(10px + var(--reading-step)); }
+  html[data-visual-style] .regional-metrics > div { min-width: 54px; padding-inline: 8px; }
+  html[data-visual-style] .regional-metrics dd { font-size: calc(22px + var(--reading-step)); }
+  html[data-visual-style] .regional-new-request,
+  html[data-visual-style] .regional-map-actions button,
+  html[data-visual-style] .regional-map-status :is(span,small) { font-size: calc(11px + var(--reading-step)); }
+  html[data-visual-style] .regional-map-region text { font-size: calc(13px + var(--reading-step)); }
+  html[data-visual-style] .regional-truth-strip {
+    right: calc(var(--command-side-width) + var(--command-gap) + var(--command-field-padding) * 2 + 12px);
+    bottom: calc(var(--command-stream-height) + var(--reading-step) * 5 + var(--command-field-padding));
+    left: calc(var(--command-field-padding) + 12px);
+  }
+  html[data-visual-style] .regional-truth-strip :is(span,p) { font-size: calc(10px + var(--reading-step)); }
+  html[data-visual-style] :is(.field-stream,.field-case-list,.field-case) {
+    height: calc(var(--command-stream-height) + var(--reading-step) * 5);
+    min-height: calc(var(--command-stream-height) + var(--reading-step) * 5);
+  }
+  html[data-visual-style] .field-case { flex-basis: var(--command-card-width); padding: var(--workspace-row-padding); }
+  html[data-visual-style] .field-case-copy strong { font-size: calc(16px + var(--reading-step)); }
+  html[data-visual-style] :is(.field-case-copy small,.field-case-state,.field-case-copy > span) { font-size: calc(11px + var(--reading-step)); }
+  html[data-visual-style] .field-empty { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: center; column-gap: 20px; min-height: 0; padding: var(--workspace-panel-padding); }
+  html[data-visual-style] .field-empty :is(h4,p) { grid-column: 1; }
+  html[data-visual-style] .field-empty h4 { color: var(--ink); }
+  html[data-visual-style] .field-empty p { color: var(--muted); }
+  html[data-visual-style] .field-empty button { grid-column: 2; grid-row: 1 / 3; align-self: center; margin-top: 0; color: var(--ink); border-color: var(--line); }
+
+  /* Apply the same language to the records where the buyer actually works. */
+  html[data-visual-style] .portfolio-workspace { padding: calc(var(--workspace-panel-padding) * 2) clamp(28px,4vw,70px) 60px; }
+  html[data-visual-style] .portfolio-hero h1 { font: var(--workspace-heading-weight) calc(var(--workspace-heading-size) + 12px + var(--reading-step))/1.1 var(--workspace-heading-face); }
+  html[data-visual-style] :is(.portfolio-list,.portfolio-search-results) h2 { font: var(--workspace-heading-weight) calc(var(--workspace-heading-size) - 2px + var(--reading-step))/1.2 var(--workspace-heading-face); }
+  html[data-visual-style] .portfolio-row { padding-block: var(--workspace-row-padding); }
+  html[data-visual-style] .portfolio-counts > div { padding-block: var(--workspace-row-padding); }
+  html[data-visual-style] .portfolio-workspace :is(p,small,em,label,input,select,button) { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .portfolio-row strong { font-size: calc(14px + var(--reading-step)); }
+  html[data-visual-style] .editorial-v2 .case-header { padding-block: var(--workspace-panel-padding); }
+  html[data-visual-style] .editorial-v2 .case-header h1 { font-family: var(--workspace-heading-face); font-weight: var(--workspace-heading-weight); font-size: calc(var(--workspace-heading-size) + var(--reading-step)); }
+  html[data-visual-style] .agent-heading h2 { font: var(--workspace-heading-weight) calc(var(--workspace-heading-size) + var(--reading-step))/1.2 var(--workspace-heading-face); }
+  html[data-visual-style] :is(.agent-workspace,.agent-launcher,.agent-source) { --agent-size: calc(14px + var(--reading-step)); --agent-radius: var(--workspace-corner); }
+  html[data-visual-style] .agent-workspace .editor-section { padding-block: var(--workspace-row-padding); }
+  html[data-visual-style] .agent-grid { gap: var(--workspace-panel-padding); }
+  html[data-visual-style] .case-operating-sheet > :is(.request-command,.execution,.supplier-position,.case-authority) { padding: var(--workspace-panel-padding); }
+  html[data-visual-style] :is(.case-operating-sheet,.buyer-station) h2 { font-family: var(--workspace-heading-face); font-weight: var(--workspace-heading-weight); font-size: calc(var(--workspace-heading-size) + var(--reading-step)); }
+  html[data-visual-style] .case-operating-sheet :is(p,small,td,th,dt,label,input,select,textarea,.text-button) { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .case-operating-sheet :is(.request-facts,.authority-facts) strong { font-size: calc(14px + var(--reading-step)); }
+  html[data-visual-style] .buyer-station :is(p,small,dt,dd,.text-button) { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .editorial-v2 .case-tabs button,
+  html[data-visual-style] .agent-workspace-nav button { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header { padding-block: var(--workspace-row-padding); }
+  html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header h1 { font-family: var(--workspace-heading-face); font-weight: var(--workspace-heading-weight); font-size: calc(18px + var(--reading-step)); }
+  html[data-visual-style] .navigation :is(.desk-nav,.portfolio-nav) strong { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .navigation :is(.desk-nav,.portfolio-nav) small { font-size: calc(10px + var(--reading-step)); }
+  html[data-visual-style] .navigation .utility-nav button { font-size: calc(12px + var(--reading-step)); }
+  html[data-visual-style] .settings-v2 .preview-field strong { font-family: var(--workspace-heading-face); font-size: var(--workspace-heading-size); font-weight: var(--workspace-heading-weight); }
+  html[data-visual-style] .settings-v2 .preview-field { padding: var(--workspace-panel-padding); border-radius: var(--workspace-corner); }
+}
+
+/* The map remains navy. Light/Dark changes the agent surface and its controls. */
+html[data-appearance="light"] .regional-agent-panel { background: var(--white); color: var(--ink); border-color: var(--line); }
+html[data-appearance="light"] .regional-agent-panel :is(h3,h4,.regional-agent-copy strong,.regional-focus div strong,.regional-authority strong,.regional-attention-queue strong,.regional-audit-event strong) { color: var(--ink); }
+html[data-appearance="light"] .regional-agent-panel :is(.eyebrow,p,small,.regional-agent-detail,.regional-focus > span,.regional-authority span,.regional-audit-event span,.regional-audit-event time) { color: var(--muted); }
+html[data-appearance="light"] .regional-agent-panel :is(.regional-focus,.regional-authority) { background: var(--paper); border-color: var(--line); }
+html[data-appearance="light"] .regional-agent-panel :is(.regional-agent,.regional-focus div,.regional-focus > button,.regional-attention-queue,.regional-attention-queue button,.regional-audit-list,.regional-audit-event) { border-color: var(--line); }
+html[data-appearance="light"] .regional-agent-panel :is(.regional-focus-links button,.regional-focus > button,.regional-agent-copy em,header > button) { color: var(--teal); border-color: var(--line); background: transparent; }
+
+@media (min-width: 821px) and (max-width: 1300px) {
+  :root { --command-side-width: 296px; }
+  html[data-visual-style="editorial"] { --command-side-width: 320px; }
+  html[data-visual-style="command"] { --command-side-width: 272px; }
+  html[data-visual-style] .regional-command-head { grid-template-columns: minmax(0,1fr) auto; }
+  html[data-visual-style] .regional-command { grid-template-rows: minmax(calc(var(--command-head-height) + 40px + var(--reading-step) * 4),max-content) minmax(0,1fr) calc(var(--command-stream-height) + var(--reading-step) * 5); }
+  html[data-visual-style] .regional-metrics { grid-column: 1 / -1; grid-row: 2; }
+  html[data-visual-style] .regional-command-actions { grid-column: 2; grid-row: 1; }
+  html[data-visual-style] .portfolio-hero { grid-template-columns: minmax(0,1fr); gap: var(--workspace-panel-padding); }
+  html[data-visual-style] .portfolio-row { grid-template-columns: 12px minmax(150px,1.4fr) minmax(120px,1fr) minmax(130px,1fr) 20px; }
+}

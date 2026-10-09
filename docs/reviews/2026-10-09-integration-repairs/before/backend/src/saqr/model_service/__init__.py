@@ -1,0 +1,1 @@
+"""Replaceable foundation-model boundary."""

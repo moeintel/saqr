@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { AGENTS, renderAgentLauncher, renderAgentWorkspace } from '../src/agents/workspace.js';
+import { renderTab } from '../src/cases/workspace.js';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const data = {id:'case',title:'Photography',description:'Photograph a two-day conference',category:'event photography services',jurisdiction:'Abu Dhabi, UAE',status:'active',active_requirement_version:1,requirements:{requirements:[]},requirement_versions:[],suppliers:[],documents:[],evidence:[],quotations:[],questions:[],activity:[],generation_drafts:[],agent_analyses:[]};
+
+test('five specialist workspaces expose their own jobs; only commercial uses the offer-upload journey', () => {
+  assert.equal(AGENTS.length,5);
+  const brief=renderTab(data,'agent-brief');
+  assert.match(brief,/Help me build the brief/);
+  assert.match(brief,/Save new requirement version/);
+  const research=renderTab(data,'agent-research');
+  assert.match(research,/Live web search is not connected/);
+  assert.match(research,/Search terms/);
+  assert.match(research,/Add a supplier you already know/);
+  const qualification=renderTab(data,'agent-qualification');
+  assert.match(qualification,/Check current suppliers/);
+  const outreach=renderTab(data,'agent-outreach');
+  assert.match(outreach,/Add the supplier/);
+  const populated=renderTab({...data,suppliers:[{id:"s",name:"Example",website:"https://example.com"}]},"agent-outreach");
+  assert.match(populated,/Messages currently go to the local test mailbox/);
+  for(const html of [brief,research,qualification,outreach]) assert.doesNotMatch(html,/agent-document-form/);
+  assert.match(renderAgentWorkspace(data,'comparison'),/agent-document-form/);
+});
+
+test('agents can start a direct task or continue a saved case; stopped cases stay excluded', () => {
+  assert.match(renderAgentLauncher([data],'research'),/agent-launch-form/);
+  assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
+  assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
+  assert.match(renderAgentLauncher([],'research'),/exploratory brief/);
+});
+
+test('research shows retained query and source while candidate claims remain unqualified', () => {
+  const html=renderTab({...data,activity:[{id:'search',event_type:'market_search_completed',detail:{query:'photography Abu Dhabi',provider:'ReplaySearchAdapter',candidates:[{name:'Example <supplier>',passage:'Offers photography',source_label:'Directory',source_uri:'https://example.test'}]}}]},'agent-research');
+  assert.match(html,/photography Abu Dhabi/);
+  assert.match(html,/Example &lt;supplier&gt;/);
+  assert.match(html,/Add candidate with source/);
+});
+
+test('current source is locked while earlier approved versions remain byte-preserved', () => {
+  const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.3/SOURCE_LOCK.json',import.meta.url)));
+  const hash=(path)=>createHash('sha256').update(readFileSync(new URL(`../../${path}`,import.meta.url))).digest('hex');
+  assert.equal(hash(lock.canonicalPath),lock.canonicalSha256);
+  assert.equal(hash(lock.previousReference.path),lock.previousReference.sha256);
+  assert.equal(lock.previousReference.sha256,'5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68');
+  const earlier=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.2/SOURCE_LOCK.json',import.meta.url)));
+  assert.equal(hash(earlier.previousReference.path),earlier.previousReference.sha256);
+});
+
+test('qualification never presents earlier passed gates as a current assessment', () => {
+  const html = renderTab({ ...data, qualifications:[{supplier_id:'s',supplier_name:'Synthetic supplier',is_stale:true,gates:[{label:'Quantity',expected:200,actual:200,status:'pass'}]}], latest_decision_package: { is_stale: true, comparison: [
+    { supplier_name: 'Synthetic supplier', supplier_id: 's', gates: [{ label: 'Quantity', expected: 200, actual: 200, status: 'pass' }] },
+  ] } }, 'agent-qualification');
+  assert.doesNotMatch(html, /Meets requirement/);
+  assert.match(html, /Earlier checks remain in the saved case history/);
+});
+
+test('commercial review distinguishes buyer planning context from supplier facts', () => {
+  const analysis={id:'a',agent:'comparison',status:'recorded',created_at:'today',model:{provider:'deterministic_table_extraction'},body:{
+    offer:{supplier_name:'Synthetic supplier',currency:null,lines:[],conditions:[],buyer_assumptions:{currency:'AED',delivery_date:'2027-05-14',note:'Buyer supplied this planning context'}},
+    assessment:{currency:'AED',known_subtotal:'100',before_tax:'100',conditional_total:'105',commercial_action:'HOLD',lines:[],charges:[],questions:['Supplier must confirm delivery'],benchmarks:[],benchmark_status:'No verified comparable benchmark available'},
+  }};
+  const html=renderAgentWorkspace({...data,agent_analyses:[analysis]},'comparison');
+  assert.match(html,/Supplier currency:<\/strong> Unstated/);
+  assert.match(html,/Buyer assumes: AED · delivery 2027-05-14/);
+  assert.match(html,/105.00 AED/);
+  assert.match(html,/fieldset disabled/);
+  assert.match(html,/Buyer supplied this planning context/);
+});
+
+test('buyer review adds assumptions without editing supplier currency or delivery evidence', async () => {
+  const {reviewedOffer}=await import('../src/agents/workspace.js');
+  const values={'assumed_currency':'aed','assumed_delivery_date':'2027-05-14','review_note':'Buyer planning; supplier must confirm'};
+  const form={querySelectorAll:()=>[],querySelector:(selector)=>({value:values[selector.match(/name="(.+?)"/)[1]]})};
+  const original={currency:null,currency_source:null,lines:[],conditions:[]};
+  const result=reviewedOffer(form,{body:{offer:original}});
+  assert.equal(result.currency,null);
+  assert.deepEqual(result.conditions,[]);
+  assert.deepEqual(result.buyer_assumptions,{currency:'AED',delivery_date:'2027-05-14',note:values.review_note});
+  assert.equal(original.buyer_assumptions,undefined);
+});
+
+test('buyer assumption labels follow the offer into supplier, decision and portfolio views', async () => {
+  const {renderPortfolioWorkspace}=await import('../src/portfolio.js');
+  const {valueText}=await import('../src/cases/presentation.js');
+  const commercial={currency:null,quoted_grand_total:'100',lines:[{rate_basis:'fixed'},{rate_basis:'component'}],charges:[],conditions:[],buyer_assumptions:{currency:'AED',delivery_date:'2027-05-14',note:'Buyer planning'}};
+  const quote={id:'q',supplier_id:'s',case_id:'case',revision:1,currency:'AED',created_at:'2026-10-09T00:00:00Z',commercial,terms:{}};
+  const supplier={id:'s',name:'Synthetic supplier',case_id:'case',latest_quotation:quote,pending_replies:0};
+  const comparison={supplier_id:'s',supplier_name:supplier.name,quote_revision:1,eligible:false,unknowns:['Supplier confirmation required'],gates:[],total:'105',currency:'AED'};
+  const caseData={...data,messages:[],outbox:[],drafts:[],mandate:{allowed_actions:["compare_offers"]},completion:{minimum_comparable_quotes:1},suppliers:[supplier],quotations:[quote],evidence:[{id:'e',supplier_id:'s',claim_key:'quotation',source_label:'Synthetic source',version:1,value:commercial,evidence_status:'supplier_stated',scope:'quotation'}],latest_decision_package:{status:'needs_review',is_stale:false,requirement_version:1,comparison:[comparison],recommendation:{reason:'Hold for confirmation'}}};
+  const views=[renderTab(caseData,'suppliers','s'),renderTab(caseData,'decision'),renderTab(caseData,'desk'),renderPortfolioWorkspace('suppliers',{data:{items:[supplier]}}),renderPortfolioWorkspace('quotations',{data:{items:[{...quote,item_type:'quotation',supplier_name:supplier.name}]}})];
+  for(const html of views){assert.match(html,/Buyer assumes AED/);assert.match(html,/Buyer plans delivery 2027-05-14/);}
+  assert.equal(valueText(commercial),'1 priced service entries · 1 included components · 0 charges · 0 conditions · Currency unstated');
+  assert.doesNotMatch(views[0],/rate basis:/);
+});
+
+test('research preserves incomplete outcomes, exact sources and usage without inventing a cost', async()=>{
+  const {renderResearch,researchSource,researchAllowance}=await import('../src/agents/research.js');
+  const research={status:'paused',requirement_version:1,reason:'Buyer paused',usage:{requests:5,model_units:450,tool_credits:2,cost_aed:null,estimated:true},actions:[],state:{goal:'Find event suppliers',location:'Abu Dhabi',depth:'standard',remaining_seconds:120,limits:{max_requests:64,max_model_units:1152000,max_tool_credits:128,max_cost_aed:null},plan:['Event scope'],coverage:[],gaps:['Date unconfirmed'],sources:[{id:'source',title:'Supplier site',url:'https://example.com',type:'page',text:'Dinner <script> is supplier stated',retrieved_at:'2026-10-09T00:00:00Z'}],candidates:[{name:'Example <events>',website:'https://example.com',source_id:'source',passage:'Dinner <script>',summary:'Scope needs checking',fit:'partial',evidence_state:'supplier_stated'}]}};
+  const html=renderResearch({...data,research});
+  assert.match(renderResearch({...data,jurisdiction:'Buyer location requires confirmation'}),/name="location" required minlength="2" maxlength="160" value=""/);
+  assert.match(html,/Paused/);assert.match(html,/Date unconfirmed/);assert.match(html,/Example &lt;events&gt;/);assert.match(html,/max="200"/);
+  const source=researchSource({...data,research},'source');
+  assert.match(source,/Dinner &lt;script&gt;/);assert.match(source,/not independent confirmation/);
+  const allowance=researchAllowance({...data,research});
+  assert.match(allowance,/does not start it automatically/);assert.match(allowance,/Unavailable/);assert.doesNotMatch(allowance,/0 AED/);
+  const stale=renderResearch({...data,research:{...research,status:'changed',is_stale:true}});
+  assert.doesNotMatch(stale,/data-action="research-handoff"/);
+  assert.match(html,/data-action="research-handoff"/);
+  const stopped=renderResearch({...data,research:{...research,status:'stopped'}});
+  assert.doesNotMatch(stopped,/data-action="research-handoff"/);
+  assert.match(stopped,/disabled>Search available source/);
+  assert.match(stopped,/aria-label="Select Example &lt;events&gt;" disabled/);
+});

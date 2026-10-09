@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "exit_code": 0,
+    "log": "frontend-check.log"
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit_code": 0,
+    "log": "frontend-tests.log"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "log": "frontend-build.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "src/agents/concepts.js"
+    ],
+    "exit_code": 0,
+    "log": "concepts-syntax.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "src/agents/research-methods.js"
+    ],
+    "exit_code": 0,
+    "log": "research-methods-syntax.log"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "approval": "just the logo, and better font type for saqr",
+  "scope": [
+    "Simplify both desktop brand links to the original falcon and live Saqr wordmark.",
+    "Use the existing bundled DM Serif Display font for the application wordmark.",
+    "Remove medallion, subtitle, divider and hover Home icon; preserve current Home navigation."
+  ],
+  "baseline": {
+    "web/src/index.html": "be04509adce57fd5a1a3b7ba63735f2755002bc362a7b437809105019ccca12c",
+    "web/src/settings-center.js": "cdf4e1f6e62d8c8d51ecdfefadba9adaf1cd9e77edc7f1c3e4f4eb2ad5a8b915",
+    "web/src/brand-home.css": "e2111bcd279c5b26ae2c0639f400926a687b6b8e495830257afae01693b7ead8",
+    "brand/BRAND_LOCK.json": "817d5129ade2bb5d9b9fd89e4a633d76a7d808df6ade117601ab00479a7500b4"
+  },
+  "exclusions": [
+    "Formal signature images, AI project document header, proposal, exports, animation, global typography and sourcing behavior.",
+    "Other agents\u2019 UI repairs."
+  ]
+}

@@ -10,7 +10,7 @@ An agentic sourcing system that takes an internal purchasing request and indepen
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
-[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md)
+[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md)
 
 ## Applied Natural Language Processing
 
@@ -87,7 +87,7 @@ The original source is reproduced in full below; no section is shortened.
 **Subtitle:** AI that researches markets, engages suppliers autonomously, gathers and compares commercial offers, and builds reusable supplier and pricing knowledge, with the aim of reducing sourcing costs, shortening purchasing cycles, improving negotiation leverage, and strengthening commercial decisions.  
 **Author:** Mohammad Abu Jafar  
 **Document:** Master Proposal · complete project reference  
-**Reference version:** 1.1 · 6 October 2026  
+**Reference version:** 1.4 · 9 October 2026\
 **Reference control:** Locked project reference; changes require explicit approval.  
 **Original proposal date:** 24 September 2026  
 **Status:** Proposed development programme. Implementation and empirical evaluation are planned. Data access, resources, team arrangements, supervision and assessment approval remain to be confirmed.
@@ -230,7 +230,7 @@ One model response cannot demonstrate a case that waits for replies, resumes aft
 
 ## 3. Sourcing workflow and worked example
 
-The five workflow stages below are delivered through the Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Comparison Agent. Section 5 explains their responsibilities and established methods. Evidence retention and context control support every stage.
+The five workflow stages below are delivered through the Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent. Section 5 explains their responsibilities and established methods. Evidence retention and context control support every stage.
 
 | Stage | Input and action | Output and limitation |
 |---|---|---|
@@ -350,7 +350,7 @@ The eight layers answer eight different questions about the system. Layers 1–6
 
 **Purpose:** Turn an internal purchasing request into a usable sourcing package for the buyer.
 
-**Responsibilities:** The Sourcing Brief Agent prepares the requirements; the Market Research Agent finds and investigates suppliers; the Qualification Agent checks suitability; the Outreach & Negotiation Agent handles authorized supplier exchanges; and the Commercial Comparison Agent compares offers and prepares the recommendation.
+**Responsibilities:** The Sourcing Brief Agent prepares the requirements; the Market Research Agent finds and investigates suppliers; the Qualification Agent checks suitability; the Outreach & Negotiation Agent handles authorized supplier exchanges; and the Commercial Intelligence Agent compares offers and prepares the recommendation.
 
 **Result and boundary:** The buyer receives supported options, comparable terms and unresolved questions. These are five software roles that can share a language model. Routine supplier communication can proceed within the buyer's mandate; purchase decisions and exceptions remain with the buyer.
 
@@ -467,7 +467,7 @@ Learning is separate from live execution: permitted traces and corrections form 
 | Buyer workspace and API | Request intake, clarification, visible progress, evidence inspection, quote comparison and export. |
 | Language pipeline and retrieval | Understand requests, messages and quotations; extract and match evidence; retrieve relevant passages; and construct current state with source references and explicit unknowns. |
 | Model Service | Give specialist roles a shared interface to the selected language model. Record model versions, response format, latency and cost; validate a K2 candidate before adopting it. Keep model routing as a future option only if measured need justifies it. |
-| Specialist agents and durable workflow | Coordinate the Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Comparison Agent. Specialists propose actions; the workflow enforces budgets/deadlines and authority, shares versioned case state, persists handoffs, waits for replies and validates execution and retries. |
+| Specialist agents and durable workflow | Coordinate the Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent. Specialists propose actions; the workflow enforces budgets/deadlines and authority, shares versioned case state, persists handoffs, waits for replies and validates execution and retries. |
 | Context/state assessment | Compare the constructed state and proposed action with current requirements and evidence; produce source-linked signals for missing, conflicting, stale, ambiguous or unsupported information. |
 | Adaptive Context Controller | Use those signals at inference time to decide whether to continue, retrieve or re-ground, reconstruct context, revise the action, clarify, escalate or stop. It does not execute the action. |
 | Tools and persistence | Search/source adapters, document parsing, mailbox integration, relational records and source-file storage. Maintain original evidence and normalized views. |
@@ -487,11 +487,35 @@ An agent is a bounded AI worker with a defined task, permitted tools, structured
 | Market Research Agent | Search beyond familiar suppliers and verify relevant claims. | Market mapping and evidence triangulation: search broadly and check each important claim against suitable sources; copied claims are not independent evidence. |
 | Qualification Agent | Check eligibility, suitability and relevant risks. | Stage-gate qualification and risk-based due diligence: check mandatory conditions before scoring preferences and investigate higher-risk claims more deeply. |
 | Outreach & Negotiation Agent | Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers. | Durable workflow: record each conversation, wait for replies, resume safely and reconcile uncertain sends. Routine messages stay within the buyer mandate. |
-| Commercial Comparison Agent | Normalize offers, explain supported options and prepare the recommendation package. | Total Cost of Ownership (TCO) considers acquisition and relevant documented lifecycle costs. Multi-criteria decision analysis (MCDA) compares cost, delivery and other buyer-defined criteria. |
+| Commercial Intelligence Agent | Read and structure offers, check costs and conditions, question unsupported scope or overlaps, use comparable price evidence when available, and prepare the commercial recommendation. | Total Cost of Ownership (TCO) considers acquisition and relevant documented lifecycle costs. Multi-criteria decision analysis (MCDA) compares cost, delivery and other buyer-defined criteria. |
 
 Decision tables preserve qualification and escalation rules; provenance links conclusions to source and version; the ACC checks for outdated, conflicting or unrelated information. The model interprets evidence and proposes actions, while deterministic code controls arithmetic, mandatory rules, permissions and authority. Each handoff carries case/requirement versions, evidence IDs, unresolved conditions, permitted actions and cost; one workflow owns each supplier thread. Outreach and bounded negotiation do not require per-message approval inside the mandate, but request changes, commitments and exceptions remain with the buyer. Missing cost stays unknown. TCO uses a declared evidence-backed scope, and MCDA uses buyer-defined criteria after mandatory gates.
 
 The design references [BPMN](https://www.omg.org/spec/BPMN/2.0.2/) for processes, messages, waiting and exceptions; [DMN](https://www.omg.org/spec/DMN/1.5/) for decision rules; and [W3C PROV](https://www.w3.org/TR/prov-primer/) for evidence origins and derivations. [World Bank procurement guidance](https://www.worldbank.org/en/about/rated-criteria) and [MCDA guidance](https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/) inform transparent comparison; [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) informs risk, testing and monitoring. These references imply no certification, conformance or measured advantage.
+
+### Agent workspaces and commercial offer review
+
+Each specialist has controls for its own sourcing work within the same saved case. The buyer can open a specialist directly without directing the whole workflow step by step. Uploads are available where a document supports the job; an upload box is not the definition of an agent.
+
+| Agent | Its job for the buyer | How it does the work | What the buyer sees and can do |
+|---|---|---|---|
+| Sourcing Brief Agent | Make the purchasing need clear. | Read the buyer's description, propose known requirements and ask about missing quantities, dates, scope and acceptance conditions. Keep proposed wording separate from confirmed requirements. | Describe the need, review the proposed brief, answer questions and explicitly save a requirement version. |
+| Market Research Agent | Find supplier candidates and market options. | Use the shared Model Service to adapt search, page inspection and known-site exploration to gaps; retain source passages, candidate identities, coverage and a durable usage ledger. Discovery does not establish suitability. | Set the goal, area, depth and finite allowance; inspect actual actions, evidence and gaps; pause, resume or explicitly increase work; select candidates for Qualification. An unconnected source reports that no web search ran. |
+| Qualification Agent | Check whether suppliers meet the mandatory conditions. | Compare current source-linked evidence and quotation facts against each mandatory requirement. Keep failed conditions and missing evidence separate. | Run the check, inspect each condition and its source, and supply or correct missing evidence. |
+| Outreach & Negotiation Agent | Obtain and clarify supplier commitments. | Prepare supplier-specific requests and questions using the current brief and that supplier's unresolved terms; retain replies and revisions; apply the existing mandate before communication. | Prepare or edit a request, clarification or revision message; inspect replies and the conversation record. Initial delivery remains within the configured sandbox. |
+| Commercial Intelligence Agent | Understand the real cost and commercial questions in an offer. | Extract source-linked service lines and conditions; calculate amounts in code; inspect need, quantity, rates, structure and terms using the brief and available comparable evidence. | Upload an offer, review its lines and cited pages, record a quotation version, inspect questions and the proposed commercial action. |
+
+The commercial offer record retains supplier identity, explicit currency, categories, descriptions, quantities, durations, units, charging bases, rates, quoted totals, fees, discounts, taxes and conditions. PDF page references, worksheet labels or retained original passages remain inspectable. Packages have one priced parent and unpriced included components. An unpriced component is not a zero-cost independent item. Distinct rows with similar descriptions retain their original context.
+
+Code checks quantity times rate, quantity times duration times rate, fixed amounts, category totals, subtotals, fees, discounts and tax. A derived fee percentage is labelled as derived. An assumed percentage base remains a question. Missing currency remains unknown; location never establishes it. Conditional totals stay separate from amounts that can support a commercial decision. An arithmetic mismatch, unsupported charging basis or material missing condition blocks readiness.
+
+Commercial questions cover whether an item is needed, whether its quantity fits the request, whether a rate has comparable support, whether scope overlaps, and whether conditions fit buyer requirements. Separately priced management roles plus a management fee trigger a question about overlap; they do not prove double billing. Allowances, exclusions, advance payments, rental or ownership exceptions, start triggers and cancellation exposure retain their stated conditions. A source-bearing question is more useful than an unsupported allegation of excessive pricing.
+
+Benchmark comparisons require permitted, dated, supported price observations with an explicit basis for equivalent scope, quantity, duration, unit and currency. Internal purchase observations and prior quotations remain distinct. Expired or incomparable observations are excluded. When no suitable observation exists, the result says that no verified comparable benchmark is available. The model never supplies a market price as a fallback fact. A calculated opportunity against a comparable observation is conditional, not an agreed or realized saving. Historical purchase integrations and external benchmark services require separately authorized sources before use.
+
+The commercial action is APPROVE, NEGOTIATE, HOLD or REJECT with reasons and targeted questions. A failed mandatory condition supports REJECT; unresolved material facts support HOLD; supported negotiable concerns support NEGOTIATE. APPROVE is a recommendation for the buyer, not an award or payment. Readiness still requires the case's mandatory conditions and completion criteria. Arbitrary health scores, uncalibrated confidence percentages, invented saving ranges, broad live-category expansion and later model training are excluded from this change.
+
+Language understanding and proposed questions use the shared Model Service. An explicit table reader can provide a labelled proposal when the model is unavailable. Neither extraction path certifies factual completeness: source checks, arithmetic checks and buyer review remain necessary. The event-production offer supplied for development is a structural stress test; it does not establish live event-production deployment, production readiness or achieved research results.
 
 ### Choosing the next sourcing action
 
@@ -733,7 +757,7 @@ Applied NLP and AI in Production run in parallel. Their outputs can support the 
 
 **Evaluation and independence:** Compare lexical with semantic/hybrid retrieval, direct with evidence-constrained structured extraction, and relation/condition interpretation against independent labels. Fixed documents and replayed messages keep the language study viable without live email. Its contribution is measured understanding and grounding, not tool count.
 
-The [NLP syllabus](/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf) covers corpus/annotation, retrieval, adaptation, integrated applications and evaluation. The work connects to [Artem's published research interests](https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov) without implying supervision. The [latest supplied proposal notice](/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) requires one PDF with 1–2 main pages, an optional references page, and these sections in order: Motivation and objectives; Expected impact; Proposed approach and data; Evaluation; Expected deliverables. Preliminary results are not required. It records 30 September 2026, 15:59 LMS time without restating timezone; group membership remains unconfirmed.
+The [NLP syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf) covers corpus/annotation, retrieval, adaptation, integrated applications and evaluation. The work connects to [Artem's published research interests](https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov) without implying supervision. The [latest supplied proposal notice](OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) requires one PDF with 1–2 main pages, an optional references page, and these sections in order: Motivation and objectives; Expected impact; Proposed approach and data; Evaluation; Expected deliverables. Preliminary results are not required. It records 30 September 2026, 15:59 LMS time without restating timezone; group membership remains unconfirmed.
 
 ### Artificial Intelligence in Production — Professor Manzoor Khan
 
@@ -743,7 +767,7 @@ The [NLP syllabus](/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Langua
 
 **Evaluation and independence:** Start with known structured updates and a fixed language component so runtime completion, recovery and resource use are independent of NLP progress. Add language variability separately; this is not another NLP accuracy experiment.
 
-This matches the [Production syllabus](/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) and [proposal brief](/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md), and connects to [Manzoor's stated interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) without implying supervision. The brief has eleven sections; Production Strategy and MLOps/LLMOps Strategy each carry 20%. The latest LMS calendar displays 30 September 2026, 00:00 with unspecified timezone.
+This matches the [Production syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) and [proposal brief](OFFICIAL/ai-production-project-proposal-deliverable-lms.md), and connects to [Manzoor's stated interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) without implying supervision. The brief has eleven sections; Production Strategy and MLOps/LLMOps Strategy each carry 20%. The latest LMS calendar displays 30 September 2026, 00:00 with unspecified timezone.
 
 ### Later individual capstone — complete sourcing system with model specialization
 
@@ -761,7 +785,7 @@ The intended model family is K2 Horizon. The experiment begins only after a suit
 
 The complete integrated system is the capstone deliverable; model training is one contribution within it. Scope review must confirm category, trainable model, review capacity, compute, fresh tests and minimum contribution. If specialization is infeasible, a revised scope requires explicit agreement; the Fall application alone does not complete the capstone.
 
-The [programme rules](/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) allow applied AI research, engineering and system-development under committee expectations. The direction relates to [Manzoor's public research interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) and supplied [supervision guidance](/PROJECTS/REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md) without establishing supervision, approval or novelty.
+The [programme rules](OFFICIAL/maai-final-project-rules-2026.docx) allow applied AI research, engineering and system-development under committee expectations. The direction relates to [Manzoor's public research interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) and supplied [supervision guidance](OFFICIAL/manzoor-final-project-supervision-message.md) without establishing supervision, approval or novelty.
 
 ### Project lead and domain expertise
 
@@ -933,7 +957,7 @@ The separate NLP submission draws from Sections 1–2, 4–7 and 10 but follows 
 
 ### Capstone proposal coverage
 
-The [supplied programme rules](/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) let the committee refine scope and evidence. This proposal supplies the following material for a later individual capstone proposal:
+The [supplied programme rules](OFFICIAL/maai-final-project-rules-2026.docx) let the committee refine scope and evidence. This proposal supplies the following material for a later individual capstone proposal:
 
 | Capstone proposal topic | Location |
 |---|---|
@@ -956,9 +980,9 @@ The final report and defense follow committee requirements, including individual
 
 | Assessment | Controlling material | Timing recorded in the supplied sources |
 |---|---|---|
-| Applied NLP | [Latest supplied proposal notice](/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) and [syllabus](/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf). Single PDF, 1–2 main pages and at most one references page; preliminary results are not required. | 30 September 2026, 15:59 LMS time; the announcement does not restate the LMS timezone. |
-| AI in Production | [Latest supplied LMS calendar](/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md), [proposal brief](/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md) and [syllabus](/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf). Eleven-section brief; proposal page limit, file format and project team size are not specified in the supplied notice. | 30 September 2026, 00:00 as displayed; display timezone is unspecified. |
-| Later individual capstone | [Programme rules](/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) and [supervision guidance](/PROJECTS/REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md). Committee approval controls the individual project scope and expectations. | No exact outreach or capstone submission date is supplied. |
+| Applied NLP | [Latest supplied proposal notice](OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) and [syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf). Single PDF, 1–2 main pages and at most one references page; preliminary results are not required. | 30 September 2026, 15:59 LMS time; the announcement does not restate the LMS timezone. |
+| AI in Production | [Latest supplied LMS calendar](OFFICIAL/ai-production-assignment-calendar-2026-10-03.md), [proposal brief](OFFICIAL/ai-production-project-proposal-deliverable-lms.md) and [syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf). Eleven-section brief; proposal page limit, file format and project team size are not specified in the supplied notice. | 30 September 2026, 00:00 as displayed; display timezone is unspecified. |
+| Later individual capstone | [Programme rules](OFFICIAL/maai-final-project-rules-2026.docx) and [supervision guidance](OFFICIAL/manzoor-final-project-supervision-message.md). Committee approval controls the individual project scope and expectations. | No exact outreach or capstone submission date is supplied. |
 
 Both Fall courses have 14-week concurrent teaching plans; this does not mean fourteen weeks remain. Faculty requirements govern assessment; broader learning and product goals remain project choices.
 
@@ -1005,8 +1029,13 @@ The three development parts connect business work to specific AI knowledge and i
 
 Reusing stored facts and training model weights are separate processes. Conditional items depend on the data, compute or separately funded evaluation described above.
 
-Sources: [NLP syllabus, pp. 4–9](/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf), [Production syllabus, pp. 4–9](/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) and the [AI Brain concept map](/STUDYBOOK/APP/ai-brain/mind-map-data.js).
+Sources: [NLP syllabus, pp. 4–9](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf#page=4), [Production syllabus, pp. 4–9](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf#page=4) and the [AI Brain concept map](../../STUDYBOOK/APP/ai-brain/mind-map-data.js).
 
 ### How the cited material is used
 
 This Master Proposal states the project's business purpose and complete scope. The Production proposal brief controls its eleven assessment headings; the Applied NLP notice controls its separate five-heading, short proposal. Neither course format becomes a universal capstone rubric. Public papers and documentation on tool-using agents, persistent workflow state, supervised training, preference training and efficient adapters describe existing methods; they do not prove this project's novelty or results. Public faculty interests and supplied supervision guidance provide context only. The selected category's authentic records, permissions and a fair baseline comparison remain necessary before making a practical or research claim.
+
+
+## Approved Market Research methods — 9 October 2026
+
+Locked Master Proposal v1.4 extends the existing saved loop with five research activities: review relevant permitted records, discover additional suppliers, investigate candidates with exact claim sources, investigate material gaps and prepare supplier questions, then return supported findings and next actions. Earlier records remain dated leads requiring rechecks. Research saves supplier questions for Outreach and consumes explicitly linked current evidence for the same case and supplier when research continues. Internal-only findings establish no wider market coverage. The architecture UI retains the written concept and text visual with four other explanation slots reserved. Live provider activation, message delivery and automatic mailbox-triggered resumption remain outside this change. See `docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` in the active Saqr repository.

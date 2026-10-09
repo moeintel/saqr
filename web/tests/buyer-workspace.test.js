@@ -225,7 +225,7 @@ test("regional command presents recorded cases and the next real action", () => 
   assert.match(html, /Market Research Agent/);
   assert.match(html, /Qualification Agent/);
   assert.match(html, /Outreach &amp; Negotiation Agent/);
-  assert.match(html, /Commercial Comparison Agent/);
+  assert.match(html, /Commercial Intelligence Agent/);
   assert.match(html, /UAE-wide · emirate not specified/);
   assert.match(html, /brief needs your judgment/i);
   assert.match(html, /Commercial authority remains with the buyer/);
@@ -517,6 +517,40 @@ test("a current decision package activates the recorded Decide stage", () => {
   });
   assert.deepEqual(recordedJourney(item).recorded, [true, true, true, true, true]);
   assert.match(renderCaseJourney(item), /aria-current="step"[^>]*><span class="journey-index">05/);
+});
+
+test("a manually uploaded offer does not complete other agents", () => {
+  const item = caseRecord({
+    questions: [{status: "open", supplier_id: null, question: "Confirm buyer scope"}],
+    latest_decision_package: {
+      is_stale: false, status: "incomplete",
+      comparison: [{ supplier_id: "supplier-1", eligible: false,
+        gates: [{status: "unknown"}], unknowns: ["Currency unstated"] }],
+    },
+  });
+  assert.deepEqual(recordedJourney(item).completed, [false, false, false, false, false]);
+  const rail = renderCaseJourney(item);
+  const roles = renderWorkflow(item);
+  assert.doesNotMatch(rail + roles, /✓/);
+  assert.match(rail + roles, /Recorded · incomplete/);
+  assert.match(roles, /Uploading an offer does not complete the other agents/);
+});
+
+test("completion requires actual search, resolved checks and communication", () => {
+  const item = caseRecord({
+    run: { steps: { research: { status: "complete" } } },
+    messages: [{ direction: "outbound", status: "draft" }],
+    latest_decision_package: {
+      is_stale: false, status: "incomplete",
+      comparison: [{supplier_id: "supplier-1", gates: [{status: "unknown"}]}],
+    },
+  });
+  assert.deepEqual(recordedJourney(item).completed, [true, true, false, false, false]);
+  item.messages[0].status = "sent";
+  item.latest_decision_package.comparison[0].gates[0].status = "pass";
+  assert.deepEqual(recordedJourney(item).completed, [true, true, true, true, false]);
+  item.latest_decision_package.is_stale = true;
+  assert.equal(recordedJourney(item).completed[2], false);
 });
 
 test("case motion connects buyer outcome, supplier field and commercial outcome", () => {

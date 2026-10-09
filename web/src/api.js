@@ -91,6 +91,7 @@ export const api = {
     send(`${casePath(id)}/requirements`, body, "PUT"),
   reviseAuthority: (id, body) => send(`${casePath(id)}/authority`, body, "PUT"),
   continue: (id) => send(`${casePath(id)}/continue`, {}),
+  qualify: (id) => send(`${casePath(id)}/qualify`, {}),
   compare: (id) => send(`${casePath(id)}/compare`, {}),
   controller: (id) => send(`${casePath(id)}/controller`, {}),
   stop: (id, reason) => send(`${casePath(id)}/stop`, { reason }),
@@ -106,10 +107,17 @@ export const api = {
     send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
   resolveQuestion: (id, question, answer) =>
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
-  uploadDocument: (id, file) => {
+  analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/analyses`, body),
+  startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
+  controlResearch: (id, body) => send(`${casePath(id)}/agents/research/control`, body),
+  saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),
+  answerResearchQuestion: (id, questionId, evidenceId) => send(`${casePath(id)}/agents/research/questions/${encodeURIComponent(questionId)}/answer`, {evidence_id:evidenceId}),
+  researchSearch: (id, query) => send(`${casePath(id)}/agents/research/search`, { query }),
+  recordOffer: (id, analysis, body) => send(`${casePath(id)}/agent-analyses/${encodeURIComponent(analysis)}/record`, body),
+  uploadDocument: (id, file, options = {}) => {
     const body = new FormData();
     body.append("file", file);
-    return request(`${casePath(id)}/documents`, { method: "POST", body });
+    return request(queryPath(`${casePath(id)}/documents`, options), { method: "POST", body });
   },
   document: (id, document) => request(`${casePath(id)}/documents/${document}`),
 };

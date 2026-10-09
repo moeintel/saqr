@@ -20,6 +20,6 @@ def discover(query: str, case_id: str, search: SearchAdapter) -> dict[str, Any]:
         "responsibility": "Search beyond stored suppliers and preserve claim-level sources.",
         "candidates": results,
         "authority": AUTHORITY,
-        "complete": bool(results),
+        "complete": False,
         "limitation": None if results else "No configured search source returned permitted evidence.",
     }

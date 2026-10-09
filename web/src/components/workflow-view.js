@@ -7,7 +7,7 @@ import {
   label,
   requirementText,
   supplierFocus,
-} from "../cases/presentation.js?v=20261006-7";
+} from "../cases/presentation.js?v=20261009-buyer-context-2";
 
 const STAGES = [
   ["define", "Define", "Brief", "requirements"],
@@ -22,7 +22,7 @@ const ROLES = [
   ["research", "Market Research Agent", "Candidate field"],
   ["qualification", "Qualification Agent", "Mandatory conditions"],
   ["outreach", "Outreach & Negotiation Agent", "Supplier terms"],
-  ["comparison", "Commercial Comparison Agent", "Decision package"],
+  ["comparison", "Commercial Intelligence Agent", "Decision package"],
 ];
 
 export function recordedJourney(caseData) {
@@ -31,29 +31,48 @@ export function recordedJourney(caseData) {
       .filter(([, step]) => ["complete", "completed"].includes(step?.status))
       .map(([key]) => key),
   );
-  const hasQualification = (caseData.suppliers || []).some((supplier) => {
+  const activity = caseData.agent_activity || {};
+  const assessments = caseData.qualifications || [];
+  const hasQualification = assessments.length > 0 || (caseData.suppliers || []).some((supplier) => {
     const focus = supplierFocus(caseData, supplier.id);
     return !["no-quote", "incomplete"].includes(focus.key);
   });
   const recorded = [
     Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || completedSteps.has("brief")),
-    Boolean((caseData.suppliers || []).length || completedSteps.has("research")),
-    Boolean(hasQualification || completedSteps.has("qualification")),
+    Boolean((caseData.suppliers || []).length || activity.research || completedSteps.has("research")),
+    Boolean(hasQualification || activity.qualification || completedSteps.has("qualification")),
     Boolean((caseData.messages || []).length || (caseData.quotations || []).length || completedSteps.has("outreach")),
     Boolean(caseData.latest_decision_package && !caseData.latest_decision_package.is_stale || completedSteps.has("comparison")),
   ];
+  const packageData = caseData.latest_decision_package;
+  const buyerQuestions = (caseData.questions || []).some((question) => question.status === "open" && !question.supplier_id);
+  const checkRows = assessments.length ? assessments : packageData?.is_stale ? [] : packageData?.comparison || [];
+  const currentChecks = checkRows.length > 0 && checkRows.length === (caseData.suppliers || []).length
+    && checkRows.every((row) => !row.is_stale && row.gates?.length > 0
+      && row.gates.every((gate) => ["pass", "fail"].includes(gate.status)));
+  const completed = [
+    recorded[0] && !buyerQuestions,
+    completedSteps.has("research") || activity.research?.status === "ready_for_qualification",
+    Boolean(currentChecks),
+    Boolean((caseData.messages || []).some((message) =>
+      message.direction === "outbound" && message.status === "sent"
+      || message.direction === "inbound" && message.status === "reviewed")),
+    Boolean(packageData && !packageData.is_stale && packageData.status === "decision_ready" && !buyerQuestions),
+  ];
   const lastRecorded = recorded.lastIndexOf(true);
-  return { recorded, current: Math.max(0, lastRecorded) };
+  return { recorded, completed, current: Math.max(0, lastRecorded) };
 }
 
 export function renderCaseJourney(caseData, motion = {}) {
   const journey = recordedJourney(caseData);
   return `<nav class="case-journey-rail" aria-label="Sourcing journey">${STAGES.map(([key, name, output, view], index) => {
-    const state = journey.recorded[index]
-      ? index < journey.current ? "complete" : "current"
-      : "not-recorded";
+    const state = index === journey.current ? "current"
+      : journey.completed[index] ? "complete"
+      : journey.recorded[index] ? "recorded" : "not-recorded";
+    const status = journey.completed[index] ? "Complete"
+      : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded";
     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
-    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""}" data-view="${view}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span><span><strong>${name}</strong><small>${output}</small></span><i aria-hidden="true">${state === "complete" ? "✓" : state === "current" ? "●" : "○"}</i></button>`;
+    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""}" data-view="${view}" aria-label="${name}: ${status}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span><span><strong>${name}</strong><small>${output} · ${status}</small></span><i aria-hidden="true">${journey.completed[index] ? "✓" : state === "current" ? "●" : "○"}</i></button>`;
   }).join("")}</nav>`;
 }
 
@@ -69,10 +88,10 @@ export function renderWorkflow(caseData, { expanded = false, motion = {} } = {})
       <span class="motion-connector" aria-hidden="true">→</span>
       ${commercialOutcome(caseData, motion)}
     </div>
-    <div class="workflow-roles">${ROLES.map(([key, name, output], index) => role(caseData, key, name, output, index, motion, journey.recorded[index])).join("")}</div>
+    <div class="workflow-roles">${ROLES.map(([key, name, output], index) => role(caseData, key, name, output, index, motion, journey.recorded[index], journey.completed[index])).join("")}</div>
     ${latestActivity(caseData)}
     ${expanded ? `<div class="workflow-detail"><div class="workflow-returns"><span>Recorded supplier reply</span><span aria-hidden="true">→</span><span>Qualification</span><span aria-hidden="true">→</span><span>Commercial comparison</span><small>Replies return to the recorded case. Saqr does not infer a transition that is absent from the record.</small></div>${waits.length ? `<div class="supplier-waits"><strong>Supplier waits</strong>${waits.map(([supplierId, wait]) => `<div><span class="wait-dot"></span><span>${escape(supplierName(caseData, supplierId))}<small>${escape(readable(wait.intent) || "Awaiting supplier information")} · due ${date(wait.due)}</small></span></div>`).join("")}</div>` : `<p class="workflow-empty">${caseData.run ? escape(caseData.run.reason || "No supplier wait is recorded.") : "No run recorded. Historical evidence and decisions remain available."}</p>`}</div>` : ""}
-    <p class="workflow-truth">Stages come from saved requirements, suppliers, communications, quotations and decision packages. Motion replays those records; it does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;
+    <p class="workflow-truth">Stages show saved records. A tick requires a confirmed brief, a completed search, resolved condition checks, actual communication or a ready decision. Uploading an offer does not complete the other agents. Motion replays saved records; it does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;
 }
 
 function summary(caseData) {
@@ -108,12 +127,12 @@ function outcomeExplanation(caseData, decision) {
   return "Resolve unsupported conditions before making a commercial decision.";
 }
 
-function role(caseData, key, name, output, index, motion, recorded) {
-  const step = caseData.run?.steps?.[key];
-  const current = caseData.run?.stage === key;
+function role(caseData, key, name, output, index, motion, recorded, completed) {
+  const step = caseData.agent_activity?.[key] || caseData.run?.steps?.[key];
+  const current = step?.status === "running" || caseData.run?.status === "running" && caseData.run?.stage === key;
   const changed = motion.stage === key;
   const state = step?.status || (current ? "active" : recorded ? "recorded" : "not-recorded");
-  return `<article class="workflow-role ${escape(state)} ${recorded ? "recorded" : ""} ${current ? "current" : ""} ${changed ? "observed-change" : ""}"><span class="role-index">0${index + 1}</span><span class="role-mark" aria-hidden="true">${["complete", "completed"].includes(step?.status) || recorded && !current ? "✓" : current ? "●" : "○"}</span><div><strong>${name}</strong><small>${escape(step ? label(step.status) : current ? "Current role" : recorded ? "Recorded stage" : "Not recorded")}</small><p>${step?.detail ? escape(readable(step.detail)) : output}</p></div></article>`;
+  return `<article class="workflow-role ${escape(state)} ${recorded ? "recorded" : ""} ${current ? "current" : ""} ${changed ? "observed-change" : ""}"><span class="role-index">0${index + 1}</span><span class="role-mark" aria-hidden="true">${completed ? "✓" : current ? "●" : "○"}</span><div><strong>${name}</strong><small>${escape(completed ? "Complete" : current ? "Current role · incomplete" : recorded ? "Recorded · incomplete" : "Not recorded")}</small><p>${step?.detail ? escape(readable(step.detail)) : output}</p></div></article>`;
 }
 
 function latestActivity(caseData) {

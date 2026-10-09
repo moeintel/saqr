@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from saqr.contracts.commercial import CommercialOffer
 
 
 class StrictInput(BaseModel):
@@ -262,8 +263,9 @@ class EvidenceInput(BaseModel):
 
 
 class QuotationInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     supplier_id: str
-    currency: str = Field(default="AED", min_length=3, max_length=3)
+    currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
     unit_price: str | None = None
     quantity: int | None = Field(default=None, ge=1)
     delivery_charge: str | None = None
@@ -272,6 +274,12 @@ class QuotationInput(BaseModel):
     valid_until: str | None = None
     terms: dict[str, Any] = Field(default_factory=dict)
     source_evidence_id: str | None = None
+    commercial: CommercialOffer | None = None
+
+    @field_validator("currency")
+    @classmethod
+    def normalize_currency(cls, value: str | None) -> str | None:
+        return value.upper() if value else None
 
     @field_validator("valid_until")
     @classmethod

@@ -1,0 +1,29 @@
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -8,18 +8,20 @@
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+     <script src="/src/startup.js?v=20261009-integration-repairs"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-integration-repairs" />
++    <link rel="stylesheet" href="/src/brand-home.css?v=20261009" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+     <div id="app" class="app-shell" aria-busy="true">
+       <aside class="navigation" aria-label="Sourcing cases">
+-        <div class="identity">
+-          <div class="identity-lockup">
++        <a class="identity saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home">
++          <span class="saqr-home-lockup">
++            <span class="saqr-home-emblem"><img src="/src/assets/saqr-emblem.png?v=10-command" alt="" width="48" height="48" /></span>
+             <strong>Saqr</strong>
+-            <img src="/src/assets/saqr-emblem.png?v=10-command" alt="" />
+-          </div>
+-          <span>Autonomous Sourcing Intelligence</span>
+-        </div>
++            <svg class="saqr-home-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h4v-6h4v6h4V10" /></svg>
++          </span>
++          <span class="saqr-home-caption">Autonomous Sourcing Intelligence</span>
++        </a>
+         <button id="sourcing-desk" class="desk-nav" type="button">
+           <span aria-hidden="true">⌂</span><span><strong>Command</strong><small>Regional sourcing field</small></span>
+         </button>

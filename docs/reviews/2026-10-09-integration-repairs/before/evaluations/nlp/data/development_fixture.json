@@ -1,0 +1,26 @@
+{
+  "label": "development_fixture",
+  "review_status": "author_created_not_independently_reviewed",
+  "warning": "These records exercise the evaluation code. They are not authentic supplier data or final research evidence.",
+  "documents": [
+    {"id": "d1", "group": "supplier-b", "text": "Our revised quote is AED 410 per unit for 200 chairs. Delivery is AED 1,200. We can deliver in 8 calendar days. The model complies with EN 1335."},
+    {"id": "d2", "group": "supplier-a", "text": "Ten-day delivery is available only for a minimum order of 500 units. For 200 units, lead time is subject to confirmation."},
+    {"id": "d3", "group": "supplier-c", "text": "Unit price is AED 360. Delivery charge will be confirmed separately. Delivery is in 9 days."},
+    {"id": "d4", "group": "reference", "text": "EN 1335 is an office furniture standard. This reference does not verify any particular supplier model."},
+    {"id": "d5", "group": "supplier-b", "text": "Freight is AED 1,200 and shipment is expected in 8 days."},
+    {"id": "d6", "group": "supplier-history", "text": "Historic unit cost was AED 390 last year. This is not a current offer."}
+  ],
+  "queries": [
+    {"id": "q1", "text": "delivery fee", "relevant": ["d1", "d3", "d5"]},
+    {"id": "q2", "text": "minimum quantity condition", "relevant": ["d2"]},
+    {"id": "q3", "text": "current unit price", "relevant": ["d1", "d3"]},
+    {"id": "q4", "text": "EN 1335 compliance", "relevant": ["d1", "d4"]}
+  ],
+  "extraction": [
+    {"id": "e1", "group": "supplier-b", "text": "Unit price is AED 410. Delivery is AED 1200. Lead time is 8 days. Minimum order is 100 units.", "expected": {"unit_price": "410", "delivery_charge": "1200", "lead_time_days": 8, "minimum_order_quantity": 100}},
+    {"id": "e2", "group": "supplier-c", "text": "Unit price is AED 360. Delivery charge will be confirmed separately. Lead time is 9 days. Minimum order is 100 units.", "expected": {"unit_price": "360", "delivery_charge": null, "lead_time_days": 9, "minimum_order_quantity": 100}},
+    {"id": "e3", "group": "supplier-history", "text": "Historic unit price was AED 390 last year. This is not a current offer.", "expected": {"unit_price": null, "delivery_charge": null, "lead_time_days": null, "minimum_order_quantity": null}},
+    {"id": "e4", "group": "supplier-a", "text": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.", "expected": {"unit_price": null, "delivery_charge": null, "lead_time_days": null, "minimum_order_quantity": 500}},
+    {"id": "e5", "group": "supplier-d", "text": "We quote AED 425 per unit and AED 950 freight. Delivery is 7 days. MOQ is 150 units.", "expected": {"unit_price": "425", "delivery_charge": "950", "lead_time_days": 7, "minimum_order_quantity": 150}}
+  ]
+}

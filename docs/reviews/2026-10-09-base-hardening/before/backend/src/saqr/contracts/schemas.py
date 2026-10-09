@@ -1,0 +1,334 @@
+"""API contracts kept separate from persisted records."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from saqr.contracts.commercial import CommercialOffer
+
+
+class StrictInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class PersonalPreferencesInput(StrictInput):
+    visual_style: Literal["precision", "editorial", "command"] | None = None
+    appearance: Literal["light", "dark"] | None = None
+    reduced_motion: bool | None = None
+    assistant: Literal["mira", "rami"] | None = None
+    text_scale: Literal["standard", "large", "larger"] | None = None
+    start_destination: Literal["command", "last_workspace"] | None = None
+    last_workspace: Literal[
+        "desk", "cases", "suppliers", "quotations", "knowledge", "settings"
+    ] | None = None
+    legacy_import: bool = False
+
+
+class MembershipRoleInput(StrictInput):
+    role: Literal[
+        "buyer", "operator", "data_owner", "release_owner",
+        "researcher", "reviewer", "workspace_admin",
+    ]
+    enabled: bool
+
+
+class CaseAccessInput(StrictInput):
+    case_id: str = Field(min_length=3, max_length=160)
+    access_level: Literal["view", "operate", "owner"] | None
+
+
+class OperatingScopeInput(StrictInput):
+    category: str = Field(min_length=2, max_length=120)
+    jurisdiction: str = Field(min_length=2, max_length=120)
+    primary_language: Literal["en"] = "en"
+
+
+class RetentionInput(StrictInput):
+    case_days: int = Field(default=365, ge=30, le=3650)
+    access_audit_days: int = Field(default=365, ge=90, le=3650)
+    research_days: int = Field(default=730, ge=90, le=3650)
+
+
+class IntegrationControlInput(StrictInput):
+    provider: Literal["unconfigured", "replay", "sandbox"] = "unconfigured"
+    enabled: bool = False
+
+
+class IntegrationSettingsInput(StrictInput):
+    search: IntegrationControlInput = Field(default_factory=IntegrationControlInput)
+    mailbox: IntegrationControlInput = Field(
+        default_factory=lambda: IntegrationControlInput(provider="sandbox")
+    )
+
+
+class ReleaseControlInput(StrictInput):
+    external_actions: Literal["disabled"] = "disabled"
+    note: str = Field(default="External release gate is not satisfied.", max_length=500)
+
+
+class OperatingConfigInput(StrictInput):
+    operating_scope: OperatingScopeInput
+    session_minutes: int = Field(default=480, ge=15, le=1440)
+    retention: RetentionInput = Field(default_factory=RetentionInput)
+    integrations: IntegrationSettingsInput = Field(default_factory=IntegrationSettingsInput)
+    release: ReleaseControlInput = Field(default_factory=ReleaseControlInput)
+
+
+class OperatingConfigDraftInput(StrictInput):
+    config: OperatingConfigInput
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class AcademicDatasetInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    name: str = Field(min_length=3, max_length=180)
+    source_key: str = Field(min_length=3, max_length=80)
+    permission_basis: str = Field(min_length=3, max_length=500)
+    intended_use: str = Field(min_length=3, max_length=500)
+
+
+class AcademicDatasetDecisionInput(StrictInput):
+    decision: Literal["permitted", "restricted", "revoked"]
+    permission_basis: str = Field(min_length=3, max_length=500)
+
+
+class AcademicReviewerInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    principal_id: str = Field(min_length=3, max_length=160)
+    review_role: Literal["annotator", "adjudicator", "independent_reviewer"]
+
+
+class AcademicRunInput(StrictInput):
+    track: Literal["applied_nlp", "ai_in_production", "acc"]
+    job_key: Literal[
+        "nlp_development_fixture", "production_local_replay", "acc_protocol_check"
+    ]
+    dataset_snapshot_id: str | None = Field(default=None, max_length=160)
+    reviewer_assignment_ids: list[str] = Field(default_factory=list, max_length=20)
+    objective: str = Field(min_length=3, max_length=500)
+    limitations: str = Field(min_length=3, max_length=1000)
+    random_seed: int = Field(default=42, ge=0, le=2_147_483_647)
+
+
+class MandateInput(BaseModel):
+    allowed_actions: list[Literal[
+        "draft_rfq", "sandbox_send", "clarify_terms", "follow_up",
+        "request_revision", "compare_offers"
+    ]] = Field(
+        default_factory=lambda: [
+            "draft_rfq",
+            "sandbox_send",
+            "clarify_terms",
+            "follow_up",
+            "request_revision",
+            "compare_offers",
+        ]
+    )
+    allowed_recipients: list[str] = Field(default_factory=list)
+    max_follow_ups: int = Field(default=2, ge=0, le=5)
+    max_negotiation_rounds: int = Field(default=2, ge=0, le=5)
+    operating_budget: str = "0"
+    purchase_authority: Literal[False] = False
+
+
+class CompletionInput(BaseModel):
+    minimum_qualified_suppliers: int = Field(default=2, ge=1, le=20)
+    minimum_comparable_quotes: int = Field(default=2, ge=1, le=20)
+    require_all_mandatory_supported: Literal[True] = True
+
+
+class PortfolioWarning(BaseModel):
+    code: str
+    message: str
+
+
+class PortfolioResponse(BaseModel):
+    as_of: str
+    data_class: Literal["recorded", "fixture"]
+    filters: dict[str, Any]
+    counts: dict[str, int]
+    roles: list[dict[str, Any]] = Field(default_factory=list)
+    items: list[dict[str, Any]]
+    total: int
+    next_cursor: str | None = None
+    warnings: list[PortfolioWarning] = Field(default_factory=list)
+
+
+class PortfolioSearchResponse(BaseModel):
+    as_of: str
+    data_class: Literal["recorded", "fixture"]
+    query: str
+    groups: dict[str, list[dict[str, Any]]]
+    totals: dict[str, int]
+
+
+class RequirementInput(BaseModel):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=160)
+    value: Any
+    mandatory: bool
+    operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
+    unit: str | None = None
+
+
+class IntakeInterpretationInput(BaseModel):
+    description: str = Field(min_length=10, max_length=10_000)
+    language: str = Field(default="en", min_length=2, max_length=12)
+
+
+class IntakeQuestion(BaseModel):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=160)
+    question: str = Field(min_length=3, max_length=500)
+    mandatory: bool = True
+    operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
+    unit: str | None = None
+
+
+class IntakeProposal(BaseModel):
+    title: str = Field(min_length=3, max_length=180)
+    category: str = Field(min_length=2, max_length=120)
+    jurisdiction: str = Field(min_length=2, max_length=120)
+    requirements: list[RequirementInput] = Field(default_factory=list, max_length=40)
+    unresolved_questions: list[IntakeQuestion] = Field(
+        default_factory=list, max_length=20
+    )
+
+
+class CaseCreate(BaseModel):
+    title: str = Field(min_length=3, max_length=180)
+    description: str = Field(min_length=10, max_length=10_000)
+    category: str = "event photography services"
+    jurisdiction: str = "Abu Dhabi, UAE"
+    language: str = "en"
+    mandate: MandateInput
+    completion: CompletionInput
+    requirements: list[RequirementInput] | None = None
+    unresolved_questions: list[str] = Field(default_factory=list, max_length=20)
+
+
+class RequirementRevision(BaseModel):
+    requirements: list[RequirementInput]
+    # Omitting questions preserves them. Sending an explicit list is a buyer correction.
+    unresolved_questions: list[str] | None = None
+    correction_note: str = Field(min_length=3, max_length=500)
+    expected_version: int | None = None
+
+
+class AuthorityRevision(BaseModel):
+    mandate: MandateInput
+    completion: CompletionInput
+    reason: str = Field(min_length=3, max_length=500)
+    expected_version: int = Field(ge=1)
+
+
+class SupplierInput(BaseModel):
+    name: str = Field(min_length=2, max_length=180)
+    website: str | None = None
+    identity_key: str | None = None
+    data_label: Literal["user_supplied", "development_fixture", "permitted_public"] = (
+        "user_supplied"
+    )
+
+
+class EvidenceInput(BaseModel):
+    supplier_id: str | None = None
+    document_id: str | None = None
+    claim_key: str = Field(min_length=1, max_length=100)
+    claim_type: str = Field(min_length=1, max_length=80)
+    value: Any
+    evidence_status: Literal[
+        "supplier_stated", "supported", "contradicted", "superseded", "unresolved"
+    ]
+    source_uri: str | None = None
+    source_label: str = Field(min_length=1, max_length=200)
+    passage: str = Field(min_length=1, max_length=10_000)
+    page: str | None = None
+    scope: str = "case"
+    observed_at: str | None = None
+    valid_until: str | None = None
+    version: int = Field(default=1, ge=1)
+    supersedes_id: str | None = None
+    confidentiality: Literal["case", "supplier", "reusable"] = "case"
+
+    @field_validator("observed_at", "valid_until")
+    @classmethod
+    def normalize_evidence_date(cls, value: str | None) -> str | None:
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC).isoformat()
+
+
+class QuotationInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    supplier_id: str
+    currency: str | None = Field(default=None, min_length=3, max_length=3)
+    unit_price: str | None = None
+    quantity: int | None = Field(default=None, ge=1)
+    delivery_charge: str | None = None
+    lead_time_days: int | None = Field(default=None, ge=0)
+    minimum_order_quantity: int | None = Field(default=None, ge=1)
+    valid_until: str | None = None
+    terms: dict[str, Any] = Field(default_factory=dict)
+    source_evidence_id: str | None = None
+    commercial: CommercialOffer | None = None
+
+    @field_validator("valid_until")
+    @classmethod
+    def normalize_quote_date(cls, value: str | None) -> str | None:
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC).isoformat()
+
+
+class MessageInput(BaseModel):
+    supplier_id: str
+    subject: str = Field(min_length=1, max_length=300)
+    body: str = Field(min_length=1, max_length=20_000)
+    action_type: Literal[
+        "sandbox_send", "clarify_terms", "follow_up", "request_revision"
+    ] = "sandbox_send"
+    context_fingerprint: str | None = None
+
+
+class MessageReviewInput(BaseModel):
+    note: str = Field(min_length=3, max_length=1000)
+    quotation: QuotationInput | None = None
+
+    @field_validator("note")
+    @classmethod
+    def meaningful_note(cls, value: str) -> str:
+        note = value.strip()
+        if len(note) < 3:
+            raise ValueError("Explain what was checked in this reply")
+        return note
+
+
+class EventInput(BaseModel):
+    event_id: str = Field(min_length=3, max_length=160)
+    event_type: str = Field(min_length=2, max_length=100)
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class StopInput(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class DraftInput(BaseModel):
+    surface: Literal["brief", "rfq", "assessment", "clarification", "decision"]
+    supplier_id: str | None = None
+    request_key: str = Field(min_length=8, max_length=100)
+    input_text: str = Field(default="", max_length=20000)
+
+
+class DraftUpdate(BaseModel):
+    action: Literal["save", "apply", "discard"]
+    body: str | None = Field(default=None, max_length=20000)
+
+
+class QuestionResolution(BaseModel):
+    answer: str = Field(min_length=3, max_length=1000)

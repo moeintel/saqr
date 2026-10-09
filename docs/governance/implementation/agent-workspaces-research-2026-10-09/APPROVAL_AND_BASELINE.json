@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-09",
+  "approval": "User: proceed; align with app appearance settings; efficient, practical, neat, elegant premium layouts; verify bugs and UI/UX consistency. Approval follows the clickable proposal at docs/reviews/2026-10-09-market-research-experience/index.html.",
+  "approved_scope": [
+    "Direct job-specific workspace for every specialist, shared by direct use and coordinated flow",
+    "Detailed Market Research investigation loop, evidence, saved state, finite usage and explicit incomplete outcomes",
+    "Reuse existing appearance settings; compact desktop layouts and consistent controls",
+    "Required tests, architecture/specification/governance synchronization and exports"
+  ],
+  "exclusions": [
+    "Global navigation/brand redesign",
+    "Phone/tablet layout work",
+    "New model routing or training",
+    "Mailbox integration or live supplier commitments",
+    "Unvalidated provider quality, research results or production-readiness claims"
+  ],
+  "before_sha256": {
+    "AGENTS.md": "c6eba38a5fcd023d8fcad24c8bab1df64db0d28ed477452bfafe4bf140f81bff",
+    "README.md": "0d8bec295d9f591fc945918cde0ce24aa401e72346f722fa0c48e1ec4ab87af8",
+    "backend/README.md": "e5be1d309c49e6c9351e596d371de2ec6c9c99e28e513ba70f1e868cbc03968a",
+    "backend/src/saqr/agents/market_research.py": "13c63fde855c38df7ca71e3f5452ce3d6ce374f6bf5855e8a4fb8606776040d6",
+    "backend/src/saqr/workflows/case_flow.py": "60bbbf2374d42d1912ddc96cc16bca872ee9b89b2e6858ae64803376d7355b95",
+    "backend/src/saqr/workflows/recovery.py": "48eaaed72c1fbacf6451668e8a9a1817ba30dde3343266c60b8aa41d51c5a8d1",
+    "backend/src/saqr/storage/repository.py": "5bbb06f5799ec66cc2fa6d5c383ed2c2b9a06f94ec184e0f4800fa089d5e0156",
+    "backend/src/saqr/api/app.py": "f6607847bd2e09b5f3b69be17d7915ecfe40952a0d280d78a4f1bf5e83e79d4f",
+    "backend/src/saqr/contracts/schemas.py": "e43a0df438a2fa84d3c5683436f7e3227cea9593ab52edad771f4a4b9b1fede6",
+    "web/package.json": "801f5c4f11f6706988a6972ad6940bdaeb2b9bad0625278761b762afa2c06c7b",
+    "web/src/app.js": "4638effa32b70b3424ad4fa3d01c70574e17480112120aea836d4ca02acd60cf",
+    "web/src/api.js": "8959b13e2b51f2b36e5101b97861ccc90a4bcea0c439bfba696280c85043c503",
+    "web/src/index.html": "d5a266a18649232c7a1cf681516a2d2c3f3abd6b1e571d218d44530ef39da6fb",
+    "web/src/agents/workspace.js": "af5d816127ce520160427bfe767668cb672ea48dd86964bc0371ba1c38f303c9",
+    "web/src/cases/workspace.js": "746269147217c7f64b1c57108ccaa3c97e0befeedb9a71d3694c0fc54eee23f9",
+    "web/src/cases/desk.js": "7ae221224bf92813536bd91a7a2ebb9dbb5b0b8ef280f5e43d0cdcb350731482",
+    "web/src/styles.css": "3072d42f6f5c53a5941e51902093ff2ee181cd093c2f7fb60dbc2c9d1d4f7ca8",
+    "web/src/settings-center.js": "3d4d674fb1c00aef7d8b15e97ceb2071b77d09bd2bd945ea36ac8ac436ceed47",
+    "web/src/settings-definition.js": "629c00fc5fb8210eebea73a5bac161423f85974d61471a602855e4a8a492030b",
+    "web/tests/agent-workspaces.test.js": "722404ec0aa6a100d383a6a94b8238bbceddf980fbd159ce86e48e7ca0fb90d8",
+    "docs/architecture.md": "c81633939065f9b0f809e921841a285d9574c1c640f349e82580c78cc0b0dce7",
+    "docs/exports/README.md": "c7f28e8f7f4365fa7ed4cbd16d0f56b2a24b353c74ff887761be766c79a86346",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md": "5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68",
+    "brand/BRAND_LOCK.json": "f90b7b006c77835286fad3e8629feb4b40f2fa65118c2991b567a49fa7b0f979",
+    "web/src/ai-project/project-data.js": "61f99a2d5d5d3875633cb359b60a53d8c0d557f242d4866cc54b809a02e022a3",
+    "web/src/ai-project/sourcing-production-data.js": "c2b0fb87b9878a663f3690123533564969b690da0443a5dcd434c3cd3c3450ae",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": "efc7c4c703c0f0b7bcad32477c6cfd816b5e1ca8083d17dcb5b00f9b10ec922e"
+  },
+  "preexisting_git_status": " M AGENTS.md\n M Justfile\n M backend/src/saqr/agents/commercial_comparison.py\n M backend/src/saqr/api/app.py\n M backend/src/saqr/contracts/schemas.py\n M backend/src/saqr/integrations/documents/parser.py\n M backend/src/saqr/language/matching/gates.py\n M backend/src/saqr/model_service/providers/openai_compatible.py\n M backend/src/saqr/model_service/service.py\n M backend/src/saqr/storage/database.py\n M backend/src/saqr/storage/repository.py\n M backend/src/saqr/workflows/case_flow.py\n M brand/BRAND_LOCK.json\n M docs/architecture.md\n M docs/exports/README.md\n M docs/exports/autonomous-sourcing-ai-in-production-full-detail.pdf\n M docs/exports/autonomous-sourcing-presentation.pptx\n M docs/exports/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf\n M docs/exports/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf\n M tests/integration/test_upgrade_workflow.py\n M tests/recovery/test_restart_and_outbox.py\n M tests/unit/test_commercial_controls.py\n M tests/unit/test_model_service.py\n M web/package.json\n M web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md\n M web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json\n M web/src/ai-project/PROJECTS/PROJECT_AUDIT.md\n M web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json\n M web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-editorial-compression.json\n M web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-information-architecture.json\n M web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-visuals.json\n M web/src/ai-project/autonomous-sourcing-presentation.pptx\n M web/src/ai-project/project-data.js\n M web/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf\n M web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf\n M web/src/ai-project/proposal-pdfs/harness-executive-control-production.pdf\n M web/src/ai-project/sourcing-production-data.js\n M web/src/ai-project/sourcing-slides.js\n M web/src/api.js\n M web/src/app.js\n M web/src/cases/desk.js\n M web/src/cases/presentation.js\n M web/src/cases/workspace.js\n M web/src/comparisons/table.js\n M web/src/components/source-inspector.js\n M web/src/components/workflow-view.js\n M web/src/index.html\n M web/src/portfolio.js\n M web/src/secondary-views.js\n M web/src/settings-center.js\n M web/src/settings-definition.js\n M web/src/styles.css\n M web/tests/ai-project-copy.test.js\n M web/tests/buyer-workspace.test.js\n M web/tests/settings-experience.test.js\n?? backend/migrations/007_agent_documents.sql\n?? backend/migrations/008_analysis_quotation_link.sql\n?? backend/src/saqr/agents/commercial_analysis.py\n?? backend/src/saqr/contracts/commercial.py\n?? backend/src/saqr/language/extraction/commercial.py\n?? backend/src/saqr/workflows/agent_documents.py\n?? docs/exports/history/\n?? docs/governance/implementation/agent-workspaces-research-2026-10-09/\n?? docs/governance/implementation/commercial-intelligence-2026-10-09/\n?? docs/governance/reference-v1.2/\n?? docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md\n?? docs/reviews/2026-10-08-ai-project-copy/\n?? docs/reviews/2026-10-08-commercial-agent-reconciliation/\n?? docs/reviews/2026-10-08-migration-verification/\n?? docs/reviews/2026-10-08-settings-redesign/\n?? docs/reviews/2026-10-09-base-hardening/\n?? docs/reviews/2026-10-09-buyer-assumptions-and-restart/\n?? docs/reviews/2026-10-09-double-check/\n?? docs/reviews/2026-10-09-hardening-recheck/\n?? docs/reviews/2026-10-09-market-research-experience/\n?? docs/reviews/2026-10-09-offer-repairs/\n?? docs/reviews/2026-10-09-supplied-offer-full-test/\n?? tests/integration/test_commercial_intelligence.py\n?? tests/integration/test_decision_hardening.py\n?? tests/unit/test_document_pages.py\n?? tests/unit/test_storage_hardening.py\n?? web/src/agents/\n?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md\n?? web/src/ai-project/PROJECTS/REVIEWS/COMMERCIAL_INTELLIGENCE_2026-10-09/\n?? web/src/ai-project/history/\n?? web/src/ai-project/proposal-pdfs/history/\n?? web/tests/agent-workspaces.test.js\n?? web/tests/edit-safety.test.js\n"
+}

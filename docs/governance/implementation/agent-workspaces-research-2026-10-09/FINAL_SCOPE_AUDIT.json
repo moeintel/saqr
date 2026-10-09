@@ -1,0 +1,288 @@
+{
+  "approval": "docs/governance/implementation/agent-workspaces-research-2026-10-09/APPROVAL_AND_BASELINE.json",
+  "scope": [
+    "Direct job-specific workspace for every specialist, shared by direct use and coordinated flow",
+    "Detailed Market Research investigation loop, evidence, saved state, finite usage and explicit incomplete outcomes",
+    "Reuse existing appearance settings; compact desktop layouts and consistent controls",
+    "Required tests, architecture/specification/governance synchronization and exports"
+  ],
+  "exclusions": [
+    "Global navigation/brand redesign",
+    "Phone/tablet layout work",
+    "New model routing or training",
+    "Mailbox integration or live supplier commitments",
+    "Unvalidated provider quality, research results or production-readiness claims"
+  ],
+  "comparison_basis": "Initial approval hashes where recorded, plus preserved pre-edit copies for synchronized existing representations. Current-turn new files are listed separately; HEAD includes preexisting user work.",
+  "changed_preserved_representations": [
+    {
+      "path": "README.md",
+      "before_sha256": "0d8bec295d9f591fc945918cde0ce24aa401e72346f722fa0c48e1ec4ab87af8",
+      "after_sha256": "a083fc17c8c990984abb6e1abefdd86b2e83dd1c2fce34bc464213823b9672c7"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "c6eba38a5fcd023d8fcad24c8bab1df64db0d28ed477452bfafe4bf140f81bff",
+      "after_sha256": "1e64fba5bca4a3be3e9ee767195abffb7c9195388b347cf7f12e998a658b1b53"
+    },
+    {
+      "path": "web/package.json",
+      "before_sha256": "801f5c4f11f6706988a6972ad6940bdaeb2b9bad0625278761b762afa2c06c7b",
+      "after_sha256": "cf61c0c806f96ec209605d0288c2cd815dcd3e23f4090744844d8388a700dc49"
+    },
+    {
+      "path": "backend/README.md",
+      "before_sha256": "e5be1d309c49e6c9351e596d371de2ec6c9c99e28e513ba70f1e868cbc03968a",
+      "after_sha256": "fa101e0325c15253f2b096f6a3e256e5db634b37a5a732ec2ab1260bcdac2b09"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "c81633939065f9b0f809e921841a285d9574c1c640f349e82580c78cc0b0dce7",
+      "after_sha256": "74ed18606f26b3267075b0a37781da73fd2198f9e3c5ab9390d7f32dfb7d71d2"
+    },
+    {
+      "path": "docs/exports/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf",
+      "before_sha256": "a9af18bb7defeddb96c0a03ebb3e541a406789fa47e14ad22c6a27a663c8de23",
+      "after_sha256": "a6facd52142c9aba35ddf2c9364d95f729e445ef2a8c07ca6975218b816c6f7e"
+    },
+    {
+      "path": "docs/exports/autonomous-sourcing-presentation.pptx",
+      "before_sha256": "f42432318a3a1f75d8fb0f4c7294da213aa296dcf8fe3f4a8aee9ac02eb89a35",
+      "after_sha256": "aaa95d57b06a05ca3744ffdc617fdec85408cc25edc45a5d22e30de6e4b9c172"
+    },
+    {
+      "path": "docs/exports/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf",
+      "before_sha256": "7d91ad11ffb997bd98cfe05b8d19aff4db1cd2bc17b0576fe5f0f510b2d8e11d",
+      "after_sha256": "2081f22ad415f9ae3b2bcb03aa9226b036b1fc9d7b502d68aa1fb889ce966884"
+    },
+    {
+      "path": "docs/exports/README.md",
+      "before_sha256": "c7f28e8f7f4365fa7ed4cbd16d0f56b2a24b353c74ff887761be766c79a86346",
+      "after_sha256": "ab95fb8428e214c082421f0a66eb4958cd265569e497d4b809856b5fff435273"
+    },
+    {
+      "path": "docs/exports/autonomous-sourcing-ai-in-production-full-detail.pdf",
+      "before_sha256": "0bb51b11b093414b83d95151921f0dfce40f4beea8593f4c66d36f43e16e776b",
+      "after_sha256": "8e12cff97f340cacf0238e3ddaa96f3470e0997b4266e3c3f5f0de226edd47de"
+    },
+    {
+      "path": "backend/src/saqr/workflows/recovery.py",
+      "before_sha256": "48eaaed72c1fbacf6451668e8a9a1817ba30dde3343266c60b8aa41d51c5a8d1",
+      "after_sha256": "e0710b83a0e419abaf9028ac6ea9dba897d70ed0a210acc6781b395558e533cb"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "before_sha256": "60bbbf2374d42d1912ddc96cc16bca872ee9b89b2e6858ae64803376d7355b95",
+      "after_sha256": "c9ba6df17ca80f863e874628b72e17016565590cc9cec08359a2c87ea0dc4054"
+    },
+    {
+      "path": "backend/src/saqr/agents/market_research.py",
+      "before_sha256": "13c63fde855c38df7ca71e3f5452ce3d6ce374f6bf5855e8a4fb8606776040d6",
+      "after_sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "before_sha256": "5bbb06f5799ec66cc2fa6d5c383ed2c2b9a06f94ec184e0f4800fa089d5e0156",
+      "after_sha256": "5ae496219fb3ae21c23018ad8a4ee6b6d0f58c3c2e44550c680b3fa56120611e"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "before_sha256": "f6607847bd2e09b5f3b69be17d7915ecfe40952a0d280d78a4f1bf5e83e79d4f",
+      "after_sha256": "40612a4c958142a91901fe0777364b47118ce9ebffd6c199895b483b57181e0d"
+    },
+    {
+      "path": "tests/unit/test_storage_hardening.py",
+      "before_sha256": "91a59272bade626dc6b0735bad7b37ff017f049d90e37cb92abee449279604f2",
+      "after_sha256": "904aa7fa4ed601c1b6f0fcb90a1b1be5ba75fadde5dca1976ef36b298c211df8"
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "before_sha256": "8b98a69fcfbf42315e06b40a5f001f2f21f016d218832545adbf8a6c3a7fdfe2",
+      "after_sha256": "2bdf466c0eeaf7f9c06ec721ab42160d716bff56337714291dcbe84313e770aa"
+    },
+    {
+      "path": "web/tests/ai-project-copy.test.js",
+      "before_sha256": "24d716a8ff3784254281aba1cebe8e85a2af820ffc49a54ef381953c602afdbd",
+      "after_sha256": "119b9f44d0ed0770e08fda573a22afe303c45c61af333cc7c85736fedb20728d"
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "before_sha256": "722404ec0aa6a100d383a6a94b8238bbceddf980fbd159ce86e48e7ca0fb90d8",
+      "after_sha256": "41429540b8a9cdbad871a3e3e64239242756f3ecd23faab64c77ddd53d309e77"
+    },
+    {
+      "path": "web/src/settings-definition.js",
+      "before_sha256": "629c00fc5fb8210eebea73a5bac161423f85974d61471a602855e4a8a492030b",
+      "after_sha256": "0bdb39d82662948c3ecc296583fab90d597f147de6d04af62f9987af12385041"
+    },
+    {
+      "path": "web/src/index.html",
+      "before_sha256": "d5a266a18649232c7a1cf681516a2d2c3f3abd6b1e571d218d44530ef39da6fb",
+      "after_sha256": "4f942792355afb8ff64002da4e98ddf19c32d444fc399ab6fa9f97a2708e8fdf"
+    },
+    {
+      "path": "web/src/styles.css",
+      "before_sha256": "3072d42f6f5c53a5941e51902093ff2ee181cd093c2f7fb60dbc2c9d1d4f7ca8",
+      "after_sha256": "7a47a417fe0a1c361489dfa1d972cbd4f8ffe2cd268de2b2d18760f7161eac19"
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "before_sha256": "3d4d674fb1c00aef7d8b15e97ceb2071b77d09bd2bd945ea36ac8ac436ceed47",
+      "after_sha256": "91f1bff10bc151701a5023828ec2870d6c87a4ea51753d0485f81697b01f1a62"
+    },
+    {
+      "path": "web/src/api.js",
+      "before_sha256": "8959b13e2b51f2b36e5101b97861ccc90a4bcea0c439bfba696280c85043c503",
+      "after_sha256": "5123e05384038ac198ff24d655490d50b6ffff393ba427ca8a449ffdfb63bac1"
+    },
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "4638effa32b70b3424ad4fa3d01c70574e17480112120aea836d4ca02acd60cf",
+      "after_sha256": "78cd5165031d936f9dea125c78b2a9ba09f6ff2a543f9181f1c8a261abaefa7c"
+    },
+    {
+      "path": "web/src/ai-project/sourcing-slides.css",
+      "before_sha256": "2c32d8cff645dce87de325e83406477a89e35e759250b563c9e3a2611fcb7ed7",
+      "after_sha256": "41f0509bca703dfe4eb915147a42dfd81f2bd5710ad0921570cdc40319fef0d2"
+    },
+    {
+      "path": "web/src/ai-project/index.html",
+      "before_sha256": "3f5548529e75edaac7a5515320408a62e223d53d08cba87a1e05e4020a89b40f",
+      "after_sha256": "f981abaad0f85eb8083513653a7a3d888f04882accc53864bc9b5108cedfee10"
+    },
+    {
+      "path": "web/src/ai-project/autonomous-sourcing-presentation.pptx",
+      "before_sha256": "f42432318a3a1f75d8fb0f4c7294da213aa296dcf8fe3f4a8aee9ac02eb89a35",
+      "after_sha256": "aaa95d57b06a05ca3744ffdc617fdec85408cc25edc45a5d22e30de6e4b9c172"
+    },
+    {
+      "path": "web/src/ai-project/sourcing-production-data.js",
+      "before_sha256": "c2b0fb87b9878a663f3690123533564969b690da0443a5dcd434c3cd3c3450ae",
+      "after_sha256": "aa0b7718e4a25e358aab133c24e61d42884ec75b2032ba7f176081c8ce87b083"
+    },
+    {
+      "path": "web/src/ai-project/project-data.js",
+      "before_sha256": "61f99a2d5d5d3875633cb359b60a53d8c0d557f242d4866cc54b809a02e022a3",
+      "after_sha256": "9a8a39b6562aaaa49f6abd173d53d9c77e6f6a204a97f6396a2d492531c04fc2"
+    },
+    {
+      "path": "web/src/ai-project/project-workspace.js",
+      "before_sha256": "81e3e11e94687a32cba95fed23c9786b9133d842adce0e2e8eb63ba0d473c1ad",
+      "after_sha256": "61f5e6f077cb7d211bc8110c78802106f001cc172aa758e9d6f2594f04984b44"
+    },
+    {
+      "path": "web/src/ai-project/sourcing-slides.js",
+      "before_sha256": "21f3a714f8fd20498f221d699879d93849c4dbe15acb1ac7f819b61d622bcaf5",
+      "after_sha256": "8ea18882b4e3305b98e393c44d0b4cfd2aeb4616a9efc4ef5a230ef1c98d7f92"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "before_sha256": "7ae221224bf92813536bd91a7a2ebb9dbb5b0b8ef280f5e43d0cdcb350731482",
+      "after_sha256": "f33778937dd7050b067b30148c407bbac66cdde175ec1537bffb6ea9445d1431"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "before_sha256": "746269147217c7f64b1c57108ccaa3c97e0befeedb9a71d3694c0fc54eee23f9",
+      "after_sha256": "acb95a0625652e2b03f833ace5361c029341d7c7e7991b91a55639f5b45ac87b"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "before_sha256": "af5d816127ce520160427bfe767668cb672ea48dd86964bc0371ba1c38f303c9",
+      "after_sha256": "3fe5c147a0b47388545236fed4f458e10e2fffdda865f93e979ccf11c0abf6e3"
+    },
+    {
+      "path": "web/src/ai-project/proposal-pdfs/harness-executive-control-production.pdf",
+      "before_sha256": "7d91ad11ffb997bd98cfe05b8d19aff4db1cd2bc17b0576fe5f0f510b2d8e11d",
+      "after_sha256": "2081f22ad415f9ae3b2bcb03aa9226b036b1fc9d7b502d68aa1fb889ce966884"
+    },
+    {
+      "path": "web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf",
+      "before_sha256": "0bb51b11b093414b83d95151921f0dfce40f4beea8593f4c66d36f43e16e776b",
+      "after_sha256": "8e12cff97f340cacf0238e3ddaa96f3470e0997b4266e3c3f5f0de226edd47de"
+    },
+    {
+      "path": "web/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf",
+      "before_sha256": "a9af18bb7defeddb96c0a03ebb3e541a406789fa47e14ad22c6a27a663c8de23",
+      "after_sha256": "a6facd52142c9aba35ddf2c9364d95f729e445ef2a8c07ca6975218b816c6f7e"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "before_sha256": "efc7c4c703c0f0b7bcad32477c6cfd816b5e1ca8083d17dcb5b00f9b10ec922e",
+      "after_sha256": "7a8f23bcfc9f3f964b58627fe750928baee9abd4ff4aec850790576da9498e04"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "before_sha256": "835775975d8fc883185124246c64c2322f26384377eca9e4f0071cd563c96f4e",
+      "after_sha256": "019235abadd91c77240516bd324e23afcb9d5fe92716ccacab52d6db133ab536"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "before_sha256": "d58bd9d7777d6bd89fa4f5446c8dede7245813cd8051d86f6b28eb06230f66ef",
+      "after_sha256": "2edd3890f49cd35fd7a561c8ce37680ab8fd17917e9eb4a7c16f39083f40572b"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/replay.py",
+      "before_sha256": "d73e2fb228f72f39fc48a6561f262ae56de7c30c43e617621849a87fa0f6482f",
+      "after_sha256": "c904d7d74d12ba6d3075dcd243122f1663321ef0d98b94d7ceb770c9049b7d49",
+      "basis": "Clean at approval baseline; HEAD bytes therefore equal the preserved starting file."
+    }
+  ],
+  "new_implementation_files": [
+    {
+      "path": "backend/migrations/009_market_research.sql",
+      "sha256": "efa08fb17f028698b43f294a706a54cd76a956c46f38c2109e8e952e8b81a835"
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "sha256": "7f178272d36891f73b4d4634b97dfe91fd9bc53772f0fa9f38b069cdf1bc91a4"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/tavily.py",
+      "sha256": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "5e285960953713790fa9c071051462f37d34b1aecbd0aa47b3a229c07affa042"
+    },
+    {
+      "path": "web/src/agents/research.js",
+      "sha256": "7fe7c9b32001057a221c7238cd750819c2cbd4e3c9f735e58a21f50da54b30ec"
+    },
+    {
+      "path": "tests/unit/test_research_tools.py",
+      "sha256": "8aa6330531be51b18b7a468a4445681373f6b1d774b9fae349b1f12ef445ff58"
+    },
+    {
+      "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_3_2026-10-09.md",
+      "sha256": "24587398a7c89275b52ec8f02a00a7acf735e0c074cde8f949be026ab4b19cf9"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_3_2026-10-09.md",
+      "sha256": "24587398a7c89275b52ec8f02a00a7acf735e0c074cde8f949be026ab4b19cf9"
+    },
+    {
+      "path": "tests/integration/test_market_research_loop.py",
+      "sha256": "be0260c27fe24778c32be56c459fec4f255b8e472199924b5e7ce48b48ab6a41"
+    }
+  ],
+  "unchanged_preserved_files": [
+    "brand/BRAND_LOCK.json",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md",
+    "backend/src/saqr/contracts/schemas.py",
+    "backend/src/saqr/integrations/search/replay.py"
+  ],
+  "source_check": "v1.2 and brand lock byte-preserved; ten SOT sections outside architecture byte-identical",
+  "secrets_and_runtime": "No commits made. .env, keys, databases, mailbox, runtime exports under var and service PID files are outside the delivery scope.",
+  "known_limitations": [
+    "No released live search connection or current AED rates are configured.",
+    "Replay/local tests do not establish real supplier quality, source permission, coverage, savings or production readiness.",
+    "Outreach remains the existing sandbox integration; live mailbox integration is excluded."
+  ],
+  "verification": {
+    "frontend": "55 tests, check and build passed after final UI/source synchronization",
+    "backend": "194 passed; one existing TestClient deprecation; final source 27.59 seconds",
+    "browser": "docs/reviews/2026-10-09-agent-workspace-implementation/browser-audit.json",
+    "pdf": "docs/governance/reference-v1.3/PDF_VALIDATION.json",
+    "presentation": "docs/governance/reference-v1.3/PRESENTATION_VALIDATION.json"
+  }
+}

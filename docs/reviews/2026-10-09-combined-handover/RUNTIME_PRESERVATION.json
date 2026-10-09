@@ -1,0 +1,339 @@
+{
+  "database_path": "var/saqr.db",
+  "local_backup": "var/run/combined-handover-before-restart.db",
+  "backup_sha256": "e105d614e2b3e2d9eca5ac72e5e96fbc3876f176763216484cebb7bd12ada188",
+  "before_tables": {
+    "academic_dataset_snapshots": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "academic_reviewer_assignments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "academic_runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "access_audit": {
+      "rows": 114,
+      "sha256": "0b3f464e74ac3f4c4c7076a11ce30fdd6cf1ca2d070d624811db2410b46f36aa"
+    },
+    "actions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "agent_analyses": {
+      "rows": 1,
+      "sha256": "30d2319eaa6bbb46a9e260ea86cafd9e6daf3ea69f7100012721b3adf6c52ebe"
+    },
+    "audit_log": {
+      "rows": 46,
+      "sha256": "0b208e35c22453a5529c8281a7191ba53f6b257cb73a1d819877445f238addb6"
+    },
+    "auth_sessions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "authority_versions": {
+      "rows": 6,
+      "sha256": "a2a7626c0f26aef9c0e6831b2b62beb0bce11dafb77c4d27d529e2cda8ec6362"
+    },
+    "buyer_corrections": {
+      "rows": 2,
+      "sha256": "818936dfd389743a6e94b7be86017ba94e7879c9df87379ed3fdf64b3b0979d1"
+    },
+    "case_access": {
+      "rows": 6,
+      "sha256": "239f21864c316e53de5961c656fb9dae6d23d15669e8e055062b896d381f410e"
+    },
+    "case_runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases": {
+      "rows": 6,
+      "sha256": "d88168c05b09f896c86f0109e2c9dae4c0e1babf5cdaae6b0dbb10599013b6dd"
+    },
+    "commercial_conditions": {
+      "rows": 10,
+      "sha256": "9b6b47ad894208bb591055d338cf263d6d355ae6e6199d4db1853ae83c71c750"
+    },
+    "decision_packages": {
+      "rows": 4,
+      "sha256": "813fa6186c13f6a2b16839df2151135e6a9f4bbf81158cb513c204649e60445b"
+    },
+    "documents": {
+      "rows": 1,
+      "sha256": "d7d0c8fc7f742688ddafb3e794cf762dabcee9e5b2dc831124b8fbe3ca6fb1f6"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence": {
+      "rows": 9,
+      "sha256": "295317fd793bd8c90ff9d75b48654ceea559122b6d2d027cba2e133c80263f62"
+    },
+    "generation_drafts": {
+      "rows": 1,
+      "sha256": "9f3ef6a5e14b3a16b7b89b0e273df180e9d895725d320e69ece0914162bcbe24"
+    },
+    "interventions": {
+      "rows": 2,
+      "sha256": "fdaba9bfdca28a77226b71ef8b75f0b49b746f131d014400dc8123eadec1d7b2"
+    },
+    "market_research": {
+      "rows": 1,
+      "sha256": "f056e172a3c5f1e86bb4dd1e3272297ec0dd35516cf108d32a93e3c562a75e6b"
+    },
+    "messages": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model_calls": {
+      "rows": 11,
+      "sha256": "866b98f0bd44d6cad672f9447ed241e3bf95316d491f17bdee972a5848594bcd"
+    },
+    "oidc_transactions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "operating_config_versions": {
+      "rows": 2,
+      "sha256": "cdaf3987c3eeb2e9f8c582d74756188cc0f12a2073f76941d17debc88cd23fb7"
+    },
+    "outbox": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "personal_preferences": {
+      "rows": 1,
+      "sha256": "c88114a4a38c47b3ea8bee1eb435f861e7ef756ee07b42f718e2f2efb4b08062"
+    },
+    "principals": {
+      "rows": 1,
+      "sha256": "0ca8b0eaab13027655c8bbe0e115bd202cae1ef0a56b8bd73914e22d0f15bf20"
+    },
+    "quotations": {
+      "rows": 6,
+      "sha256": "0504771510dc46f21508357f5cc5b9b5dbce4aa043e58e902f63ded3196a40b2"
+    },
+    "requirement_versions": {
+      "rows": 8,
+      "sha256": "d960050e846cef9bf8b19f9b621b33ad44449e387b1e196541f692e9a35ecbbd"
+    },
+    "research_actions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema_migrations": {
+      "rows": 10,
+      "sha256": "50f0e4ab05fbefa850a55737953f882d8debd09dda8f9dce30a0dd4e5f7433ba"
+    },
+    "suppliers": {
+      "rows": 5,
+      "sha256": "cd453a875e30b1f8e1882d7d0b3deadf2fd896342aa1ec2122bd3999ca5a1025"
+    },
+    "unresolved_questions": {
+      "rows": 16,
+      "sha256": "923180827d6a5cda78affee1c681a4baee150f0390c0a61f99729125f8aa93db"
+    },
+    "workspace_roles": {
+      "rows": 7,
+      "sha256": "765c386d5279869090f78a68bca326c42413e02a74ac5907f2d301808eb43fb8"
+    }
+  },
+  "note": "Hashes and row counts only; no private record payloads. Backup remains ignored locally.",
+  "after_tables": {
+    "academic_dataset_snapshots": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "academic_reviewer_assignments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "academic_runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "access_audit": {
+      "rows": 114,
+      "sha256": "0b3f464e74ac3f4c4c7076a11ce30fdd6cf1ca2d070d624811db2410b46f36aa"
+    },
+    "actions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "agent_analyses": {
+      "rows": 1,
+      "sha256": "30d2319eaa6bbb46a9e260ea86cafd9e6daf3ea69f7100012721b3adf6c52ebe"
+    },
+    "audit_log": {
+      "rows": 46,
+      "sha256": "0b208e35c22453a5529c8281a7191ba53f6b257cb73a1d819877445f238addb6"
+    },
+    "auth_sessions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "authority_versions": {
+      "rows": 6,
+      "sha256": "a2a7626c0f26aef9c0e6831b2b62beb0bce11dafb77c4d27d529e2cda8ec6362"
+    },
+    "buyer_corrections": {
+      "rows": 2,
+      "sha256": "818936dfd389743a6e94b7be86017ba94e7879c9df87379ed3fdf64b3b0979d1"
+    },
+    "case_access": {
+      "rows": 6,
+      "sha256": "239f21864c316e53de5961c656fb9dae6d23d15669e8e055062b896d381f410e"
+    },
+    "case_runs": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases": {
+      "rows": 6,
+      "sha256": "d88168c05b09f896c86f0109e2c9dae4c0e1babf5cdaae6b0dbb10599013b6dd"
+    },
+    "commercial_conditions": {
+      "rows": 10,
+      "sha256": "9b6b47ad894208bb591055d338cf263d6d355ae6e6199d4db1853ae83c71c750"
+    },
+    "decision_packages": {
+      "rows": 4,
+      "sha256": "813fa6186c13f6a2b16839df2151135e6a9f4bbf81158cb513c204649e60445b"
+    },
+    "documents": {
+      "rows": 1,
+      "sha256": "d7d0c8fc7f742688ddafb3e794cf762dabcee9e5b2dc831124b8fbe3ca6fb1f6"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence": {
+      "rows": 9,
+      "sha256": "295317fd793bd8c90ff9d75b48654ceea559122b6d2d027cba2e133c80263f62"
+    },
+    "generation_drafts": {
+      "rows": 1,
+      "sha256": "9f3ef6a5e14b3a16b7b89b0e273df180e9d895725d320e69ece0914162bcbe24"
+    },
+    "interventions": {
+      "rows": 2,
+      "sha256": "fdaba9bfdca28a77226b71ef8b75f0b49b746f131d014400dc8123eadec1d7b2"
+    },
+    "market_research": {
+      "rows": 1,
+      "sha256": "f056e172a3c5f1e86bb4dd1e3272297ec0dd35516cf108d32a93e3c562a75e6b"
+    },
+    "messages": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "model_calls": {
+      "rows": 11,
+      "sha256": "866b98f0bd44d6cad672f9447ed241e3bf95316d491f17bdee972a5848594bcd"
+    },
+    "oidc_transactions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "operating_config_versions": {
+      "rows": 2,
+      "sha256": "cdaf3987c3eeb2e9f8c582d74756188cc0f12a2073f76941d17debc88cd23fb7"
+    },
+    "outbox": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "personal_preferences": {
+      "rows": 1,
+      "sha256": "c88114a4a38c47b3ea8bee1eb435f861e7ef756ee07b42f718e2f2efb4b08062"
+    },
+    "principals": {
+      "rows": 1,
+      "sha256": "f288fcbc7abb00f9f22890e0b9d5d8315a284a76e14f95cfe029d0bba597e55c"
+    },
+    "quotations": {
+      "rows": 6,
+      "sha256": "0504771510dc46f21508357f5cc5b9b5dbce4aa043e58e902f63ded3196a40b2"
+    },
+    "requirement_versions": {
+      "rows": 8,
+      "sha256": "d960050e846cef9bf8b19f9b621b33ad44449e387b1e196541f692e9a35ecbbd"
+    },
+    "research_actions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "schema_migrations": {
+      "rows": 10,
+      "sha256": "50f0e4ab05fbefa850a55737953f882d8debd09dda8f9dce30a0dd4e5f7433ba"
+    },
+    "suppliers": {
+      "rows": 5,
+      "sha256": "cd453a875e30b1f8e1882d7d0b3deadf2fd896342aa1ec2122bd3999ca5a1025"
+    },
+    "unresolved_questions": {
+      "rows": 16,
+      "sha256": "923180827d6a5cda78affee1c681a4baee150f0390c0a61f99729125f8aa93db"
+    },
+    "workspace_roles": {
+      "rows": 7,
+      "sha256": "765c386d5279869090f78a68bca326c42413e02a74ac5907f2d301808eb43fb8"
+    }
+  },
+  "unchanged_tables": [
+    "academic_dataset_snapshots",
+    "academic_reviewer_assignments",
+    "academic_runs",
+    "access_audit",
+    "actions",
+    "agent_analyses",
+    "audit_log",
+    "auth_sessions",
+    "authority_versions",
+    "buyer_corrections",
+    "case_access",
+    "case_runs",
+    "cases",
+    "commercial_conditions",
+    "decision_packages",
+    "documents",
+    "events",
+    "evidence",
+    "generation_drafts",
+    "interventions",
+    "market_research",
+    "messages",
+    "model_calls",
+    "oidc_transactions",
+    "operating_config_versions",
+    "outbox",
+    "personal_preferences",
+    "quotations",
+    "requirement_versions",
+    "research_actions",
+    "schema_migrations",
+    "suppliers",
+    "unresolved_questions",
+    "workspace_roles"
+  ],
+  "changed_tables": [
+    "principals"
+  ],
+  "all_35_table_snapshots_retained": false,
+  "principal_startup_changes": {
+    "same_record_ids": true,
+    "changed_columns_per_record": [
+      [
+        "updated_at"
+      ]
+    ]
+  },
+  "business_records_and_authority_retained": true
+}

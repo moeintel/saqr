@@ -1,0 +1,103 @@
+/* Desktop brand presentation only; the approved falcon artwork stays intact. */
+@font-face {
+  font-family: SaqrWordmark;
+  src: url("/src/assets/fonts/SourceSerif4-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 7px 4px 17px;
+  color: #142a3b;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  text-transform: none;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  border: 1px solid #60737e;
+  border-radius: 50%;
+  background: #142a3b;
+  box-shadow: 0 0 0 3px rgb(20 42 59 / 5%);
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-emblem img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home strong {
+  color: inherit;
+  font: 600 41px/1 SaqrWordmark, SourceSerif, Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-caption {
+  display: block;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: 600 9px/1.5 Inter, Arial, sans-serif;
+  letter-spacing: .04em;
+  text-align: left;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-hint {
+  position: absolute;
+  top: 29px;
+  right: 4px;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 15px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:is(:hover, :focus-visible) {
+  background: rgb(20 42 59 / 4%);
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:is(:hover, :focus-visible) .saqr-home-hint { opacity: .7; }
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:focus-visible { outline: 2px solid #8e6028; outline-offset: 3px; }
+html[data-appearance="dark"] :is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home { color: #f3f0e8; }
+html[data-appearance="dark"] :is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:is(:hover, :focus-visible) { background: rgb(243 240 232 / 5%); }
+html.reduced-motion .saqr-home .saqr-home-hint { transition: none; }
+@media (prefers-reduced-motion: reduce) { .saqr-home .saqr-home-hint { transition: none; } }

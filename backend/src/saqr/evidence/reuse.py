@@ -34,8 +34,14 @@ def find_reusable_knowledge(repository: CaseRepository, case_id: str) -> list[di
     )
     candidates: list[dict[str, Any]] = []
     for row in rows:
+        if not repository.allows_case(row["source_case_id"]):
+            continue
         valid_until = row.get("valid_until")
-        fresh = not valid_until or datetime.fromisoformat(valid_until) >= datetime.now(UTC)
+        try:
+            expiry = datetime.fromisoformat(valid_until) if valid_until else None
+            fresh = expiry is None or expiry.replace(tzinfo=expiry.tzinfo or UTC) >= datetime.now(UTC)
+        except (TypeError, ValueError):
+            fresh = False
         candidates.append(
             {
                 **repository._decode_json_fields(row, "value_json"),

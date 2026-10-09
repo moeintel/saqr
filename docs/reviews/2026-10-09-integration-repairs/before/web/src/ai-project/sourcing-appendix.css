@@ -1,0 +1,72 @@
+.appendix-document{display:grid;gap:30px;justify-items:start}
+.appendix-sheet{position:relative;box-sizing:border-box;width:min(100%,794px);min-height:1123px;padding:58.667px 66.667px 78px;border:1px solid rgba(84,70,52,.25);background:rgba(250,247,240,.72);box-shadow:0 18px 42px rgba(38,32,24,.08);color:#111;font-family:"Times New Roman",Times,serif}
+.appendix-running-head{display:flex;justify-content:space-between;gap:20px;margin-bottom:28px;padding-bottom:8px;border-bottom:1px solid rgba(84,70,52,.25);font:12px/1.4 "Times New Roman",Times,serif}
+.appendix-identity{margin:0 0 20px;text-align:center}
+.appendix-sheet .appendix-identity h2{margin:10px auto;color:#111;font:700 24px/28.667px "Times New Roman",Times,serif}
+.appendix-sheet .appendix-identity p{margin:0;text-align:center;font-size:15.333px;line-height:20px}
+.appendix-sheet h3{margin:18px 0 9px;color:#111;font:700 16.4px/20.667px "Times New Roman",Times,serif}
+.appendix-sheet h4{margin:12px 0 4px;color:#111;font:700 14.667px/19.467px "Times New Roman",Times,serif}
+.appendix-sheet p,.appendix-sheet li{margin:0 0 8px;color:#111;font:400 14.667px/19.467px "Times New Roman",Times,serif;text-align:justify;text-justify:inter-word;hyphens:none}
+.appendix-sheet a{color:#17365d;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.appendix-citations{white-space:nowrap}
+.appendix-citations a{font-size:12px}
+.appendix-sheet .appendix-folio{position:absolute;bottom:27px;right:64px;margin:0;text-align:right;font-size:13px}
+.appendix-references{padding-left:22px;margin:14px 0 0}
+.appendix-references li{padding-left:4px;margin-bottom:10px;text-align:left}
+.appendix-sheet :is(h3,li)[tabindex]{scroll-margin-top:calc(var(--app-header-h,0px) + var(--sourcing-frozen-header-h,0px) + 24px)}
+.appendix-sheet :focus-visible{outline:2px solid #963d1d;outline-offset:4px}
+@media(min-width:961px){
+ .sourcing-workspace[data-header-design="proposal-locked"] .sourcing-header .sourcing-header-byline{grid-template-columns:repeat(4,minmax(0,215px)) minmax(0,1fr) 236px}
+ .sourcing-workspace[data-header-design="proposal-locked"] .sourcing-header .sourcing-header-byline>.sourcing-download{width:236px;gap:0;flex-direction:row}
+ .sourcing-workspace[data-header-design="proposal-locked"] .sourcing-header .sourcing-header-byline>.sourcing-download>.sourcing-button{flex:0 0 118px}
+}
+.sourcing-ppt-status:not(:empty){font-size:12px}
+@media print{.appendix-sheet{width:100%;min-height:0;box-shadow:none;border:0;background:white;break-after:page}.appendix-sheet:last-child{break-after:auto}.appendix-return{display:none}.appendix-standalone{margin:0;padding:0}.appendix-concept{break-inside:avoid}}
+
+@media(min-width:961px) and (max-width:1180px){
+ .sourcing-workspace[data-header-design="proposal-locked"] .sourcing-header .sourcing-header-byline{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sourcing-workspace[data-header-design="proposal-locked"] .sourcing-header .sourcing-header-byline>.sourcing-download{grid-column:1/-1;justify-self:end}
+}
+
+/* Requested compact academic tables and continuous section flow. */
+.appendix-continuous{min-height:0;padding-bottom:58.667px}
+.appendix-continuous .appendix-identity{margin-bottom:24px}
+.appendix-major{margin-top:26px;padding-top:12px;border-top:1px solid rgba(84,70,52,.25)}
+.appendix-major>h3{margin-top:0}
+.appendix-sheet .appendix-subsection{margin:21px 0 9px;font-size:15.333px}
+.appendix-methods,.appendix-case{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0 0;color:#111;font:14px/18.667px "Times New Roman",Times,serif}
+.appendix-term-column{width:22%}.appendix-use-column{width:48%}.appendix-limit-column{width:30%}
+.appendix-methods caption,.appendix-case caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.appendix-methods th,.appendix-methods td,.appendix-case th,.appendix-case td{padding:9px 10px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid #d7d0c6;font:inherit;overflow-wrap:break-word}
+.appendix-methods th,.appendix-case th{font-weight:700}
+.appendix-methods thead th{padding-top:0;border-bottom:1px solid #756f66}
+.appendix-methods td:last-child,.appendix-methods th:last-child,.appendix-case td{padding-right:0}
+.appendix-example{display:block;margin-top:4px}
+.appendix-table-citations{display:block;margin-top:4px;font-size:12px;font-weight:400}
+.appendix-case th{width:22%}
+.appendix-methods tr,.appendix-case tr{break-inside:avoid}
+@media print{.appendix-continuous{break-after:auto}.appendix-methods thead{display:table-header-group}}
+
+/* Numbered A4 supporting attachment; shared PDF-point layout scales as a page. */
+.appendix-document{width:min(100%,793.7008px);container-type:inline-size;--appendix-unit:calc(100cqw / 595.2756)}
+.appendix-sheet.appendix-paged{width:100%;height:auto;min-height:0;aspect-ratio:595.2756 / 841.8898;padding:0}
+.appendix-paged .appendix-positioned{position:absolute;left:calc(42 * var(--appendix-unit));width:calc(511.2756 * var(--appendix-unit));margin:0;box-sizing:border-box;color:#111}
+.appendix-paged .appendix-body{font:400 calc(11 * var(--appendix-unit))/calc(14.6 * var(--appendix-unit)) "Times New Roman",Times,serif;text-align:justify}
+.appendix-paged .appendix-title{font:700 calc(18 * var(--appendix-unit))/calc(21.5 * var(--appendix-unit)) "Times New Roman",Times,serif;text-align:center}
+.appendix-paged .appendix-subtitle{font:700 calc(12 * var(--appendix-unit))/calc(15 * var(--appendix-unit)) "Times New Roman",Times,serif;text-align:center}
+.appendix-paged .appendix-identity{font:400 calc(11.5 * var(--appendix-unit))/calc(15 * var(--appendix-unit)) "Times New Roman",Times,serif;text-align:center}
+.appendix-paged .appendix-heading{font:700 calc(12.3 * var(--appendix-unit))/calc(15.5 * var(--appendix-unit)) "Times New Roman",Times,serif}
+.appendix-paged .appendix-subheading{font:700 calc(11.5 * var(--appendix-unit))/calc(14.5 * var(--appendix-unit)) "Times New Roman",Times,serif}
+.appendix-paged .appendix-reference{font:400 calc(10 * var(--appendix-unit))/calc(12 * var(--appendix-unit)) "Times New Roman",Times,serif;text-align:left}
+.appendix-paged .appendix-methods{font:400 calc(10.5 * var(--appendix-unit))/calc(13.1 * var(--appendix-unit)) "Times New Roman",Times,serif}
+.appendix-paged .appendix-methods th,.appendix-paged .appendix-methods td{padding:calc(3 * var(--appendix-unit)) calc(7.5 * var(--appendix-unit)) calc(3 * var(--appendix-unit)) 0;border-bottom:calc(.4 * var(--appendix-unit)) solid #d7d0c6;font:inherit}
+.appendix-paged .appendix-methods th{font-weight:700}
+.appendix-paged .appendix-methods tbody td{font-size:calc(10 * var(--appendix-unit));line-height:calc(12 * var(--appendix-unit))}
+.appendix-paged .appendix-case th{width:20%}
+.appendix-paged .appendix-methods :is(th,td):last-child{padding-right:0}
+.appendix-paged .appendix-methods thead th{padding-top:0;border-bottom:calc(.6 * var(--appendix-unit)) solid #756f66}
+.appendix-paged .appendix-table-citations{margin:0;font:inherit;font-weight:400}
+.appendix-paged .appendix-running-head{position:absolute;top:calc(20 * var(--appendix-unit));left:calc(42 * var(--appendix-unit));margin:0;padding:0;border:0;font:400 calc(9 * var(--appendix-unit))/calc(12 * var(--appendix-unit)) "Times New Roman",Times,serif;color:#4b524b}
+.appendix-paged .appendix-folio{right:calc(42 * var(--appendix-unit));bottom:calc(24 * var(--appendix-unit));font:400 calc(9 * var(--appendix-unit))/calc(12 * var(--appendix-unit)) "Times New Roman",Times,serif;color:#4b524b}
+.appendix-paged [id][tabindex]{scroll-margin-top:calc(var(--app-header-h,0px) + var(--sourcing-frozen-header-h,0px) + 24px)}
+@media print{.appendix-document{width:210mm;--appendix-unit:1pt;gap:0}.appendix-sheet.appendix-paged{width:210mm;height:297mm;aspect-ratio:auto;break-after:page}.appendix-sheet.appendix-paged:last-child{break-after:auto}}

@@ -4,6 +4,10 @@ import hashlib
 import json
 import os
 import re
+from dataclasses import replace
+from zipfile import BadZipFile
+from xml.etree.ElementTree import ParseError
+from pypdf.errors import PdfReadError
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -45,10 +49,15 @@ from saqr.contracts.schemas import (
 from saqr.controls.access import AccessService, Principal
 from saqr.controls.identity import AuthSettings, IdentityService
 from saqr.controls.settings import SettingsService
-from saqr.integrations.documents.parser import UnsupportedDocument, extract_text
+from saqr.controls.mandate import validate_action
+from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
+from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
+from saqr.contracts.research import ResearchStart, ResearchControl, ResearchCandidate, ResearchAnswer
+from fastapi import BackgroundTasks
+from saqr.workflows.agent_documents import analyse_document, get_analysis
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
-from saqr.storage.database import Database, utc_now
-from saqr.model_service.service import UnavailableModelService
+from saqr.storage.database import Database, utc_now, json_text, read_json
+from saqr.model_service.service import UnavailableModelService, ModelUnavailable
 from saqr.storage.repository import CaseRepository, new_id
 from saqr.workflows.case_flow import CaseFlow
 from saqr.workflows.outbox import deliver_pending
@@ -98,9 +107,10 @@ def create_app(
     repository = CaseRepository(database)
     resolved_auth_settings = auth_settings or AuthSettings.from_env()
     access = AccessService(database)
-    identity = IdentityService(database, access, resolved_auth_settings)
     declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
-    settings = SettingsService(database, declared_scope)
+    settings = SettingsService(database, declared_scope, resolved_auth_settings.session_minutes)
+    resolved_auth_settings = replace(resolved_auth_settings, session_minutes=settings.effective_session_minutes())
+    identity = IdentityService(database, access, resolved_auth_settings)
     academic = AcademicRegistry(
         database,
         dataset_sources=ACADEMIC_DATASET_SOURCES,
@@ -209,13 +219,26 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if method == "GET":
                 return "case:view", case_id
-            if suffix in {"authority", "requirements", "stop"}:
+            if suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/control"}:
                 return "case:control", case_id
             return "case:operate", case_id
         return "authenticated", None
 
     @app.middleware("http")
+    async def revalidate_application_assets(request: Request, call_next: Any):
+        response = await call_next(request)
+        if request.url.path == "/" or (request.url.path.startswith("/src/") and request.url.path.endswith((".js", ".mjs", ".css", ".html", ".json"))):
+            response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
+
+    @app.middleware("http")
     async def identity_and_access(request: Request, call_next: Any):
+        nonlocal resolved_auth_settings
+        minutes = settings.effective_session_minutes()
+        if minutes != resolved_auth_settings.session_minutes:
+            resolved_auth_settings = replace(resolved_auth_settings, session_minutes=minutes)
+            identity.settings = resolved_auth_settings
+            app.state.auth_settings = resolved_auth_settings
         path = request.url.path
         public = (
             path == "/api/health"
@@ -334,6 +357,10 @@ def create_app(
 
         return JSONResponse(status_code=409, content={"detail": str(exc)})
 
+    @app.exception_handler(ModelUnavailable)
+    async def model_unavailable(_request: Any, exc: ModelUnavailable):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+
     @app.get("/api/health")
     def health() -> dict[str, Any]:
         return {
@@ -398,6 +425,7 @@ def create_app(
             "model": getattr(flow.model, "model_id", "not_configured"),
             "model_configured": not isinstance(flow.model, UnavailableModelService),
             "mailbox": "sandbox",
+            "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
             "validated_scope": {
                 "category": declared_scope["category"],
@@ -467,6 +495,8 @@ def create_app(
                 for item in repository.scoped(visible_case_ids).list_cases()
             ],
             "configurations": configurations,
+            "runtime": {"operating_scope": declared_scope, "session_minutes": resolved_auth_settings.session_minutes,
+                        "retention_applied": False, "scope_source": "config/current-scope.json"},
             "integrations": {
                 "model": {
                     "configured": not isinstance(flow.model, UnavailableModelService),
@@ -474,9 +504,9 @@ def create_app(
                     "active": not isinstance(flow.model, UnavailableModelService),
                 },
                 "search": {
-                    "provider": "replay" if search_adapter is not None else "unconfigured",
-                    "credential_configured": False,
-                    "active": False,
+                    "provider": getattr(flow.search, "provider", type(flow.search).__name__),
+                    "credential_configured": bool(os.getenv("SAQR_SEARCH_API_KEY")),
+                    "active": type(flow.search).__name__ != "DisabledSearchAdapter",
                 },
                 "mailbox": {
                     "provider": "sandbox",
@@ -571,7 +601,10 @@ def create_app(
     def activate_operating_configuration(
         request: Request, config_id: str
     ) -> dict[str, Any]:
-        return settings.activate(config_id, request.state.principal.id)
+        result = settings.activate(config_id, request.state.principal.id)
+        identity.settings = replace(identity.settings, session_minutes=settings.effective_session_minutes())
+        app.state.auth_settings = identity.settings
+        return result
 
     @app.get("/api/settings/academic")
     def academic_settings() -> dict[str, Any]:
@@ -945,10 +978,13 @@ def create_app(
 
     @app.post("/api/cases/{case_id}/documents", status_code=201)
     async def upload_document(
-        case_id: str, repository: Repo, file: UploadFile = File(...)
+        case_id: str, repository: Repo, file: UploadFile = File(...),
+        agent: Stage | None = Query(default=None), supplier_id: str | None = Query(default=None),
     ) -> dict[str, Any]:
         if repository.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot upload documents")
+        if supplier_id:
+            repository.require_supplier(case_id, supplier_id)
         safe_name = (
             re.sub(r"[^A-Za-z0-9._-]+", "-", file.filename or "document").strip("-")
             or "document"
@@ -958,23 +994,31 @@ def create_app(
         case_dir.mkdir(parents=True, exist_ok=True)
         destination = case_dir / f"{document_id}-{safe_name}"
         digest = hashlib.sha256()
+        size = 0
         with destination.open("wb") as output:
             while chunk := await file.read(1024 * 1024):
+                size += len(chunk)
+                if size > 25 * 1024 * 1024:
+                    destination.unlink(missing_ok=True)
+                    raise HTTPException(status_code=413, detail="Document exceeds the 25 MB upload limit.")
                 digest.update(chunk)
                 output.write(chunk)
         try:
-            text = extract_text(
-                destination, file.content_type or "application/octet-stream"
-            )
+            pages = extract_pages(destination, file.content_type or "application/octet-stream")
+            text = '\n\n'.join(p['text'] for p in pages) if destination.suffix.lower() == '.xlsx' else extract_text(destination, file.content_type or "application/octet-stream")
             status = "extracted"
         except UnsupportedDocument as exc:
             text = ""
+            pages = []
             status = f"unsupported: {exc}"
+        except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError, KeyError, IndexError) as exc:
+            text, pages = '', []
+            status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
         now = utc_now()
         repository.database.execute(
             """INSERT INTO documents(
-                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at
-            ) VALUES (?,?,?,?,?,?,?,?,?)""",
+                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 document_id,
                 case_id,
@@ -985,6 +1029,7 @@ def create_app(
                 text,
                 status,
                 now,
+                json_text(pages), agent, supplier_id,
             ),
         )
         repository.audit(
@@ -1000,6 +1045,7 @@ def create_app(
             "sha256": digest.hexdigest(),
             "extraction_status": status,
             "text_preview": text[:800],
+            "agent": agent, "supplier_id": supplier_id, "page_count": len(pages),
         }
 
     @app.get("/api/cases/{case_id}/documents/{document_id}")
@@ -1008,12 +1054,59 @@ def create_app(
     ) -> dict[str, Any]:
         repository.require_case(case_id)
         row = repository.database.fetch_one(
-            "SELECT id,filename,sha256,extraction_status,extracted_text FROM documents WHERE id=? AND case_id=?",
+            "SELECT id,filename,sha256,extraction_status,extracted_text,pages_json,agent,supplier_id FROM documents WHERE id=? AND case_id=?",
             (document_id, case_id),
         )
         if not row:
             raise KeyError("Document not found in this case")
+        row['pages'] = read_json(row.pop('pages_json'), [])
         return row
+
+    @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
+    def run_document_agent(case_id: str, agent: Stage, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
+        return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
+
+    @app.post('/api/cases/{case_id}/agents/research/start')
+    def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow):
+        result = workflow.research.start(case_id, payload.model_dump())
+        if result['status'] in {'queued', 'running'}:
+            background_tasks.add_task(workflow.research.drive, case_id)
+        return result
+
+    @app.post('/api/cases/{case_id}/agents/research/control')
+    def control_research(case_id: str, payload: ResearchControl, background_tasks: BackgroundTasks, workflow: Flow):
+        result = workflow.research.control(case_id, payload.model_dump())
+        if payload.action == 'resume' and result['status'] in {'queued', 'running'}:
+            background_tasks.add_task(workflow.research.drive, case_id)
+        return result
+
+    @app.post('/api/cases/{case_id}/agents/research/candidates', status_code=201)
+    def save_research_candidate(case_id: str, payload: ResearchCandidate, workflow: Flow):
+        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage)
+
+    @app.post('/api/cases/{case_id}/agents/research/search')
+    def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):
+        return workflow.research_search(case_id, payload.query)
+
+    @app.post('/api/cases/{case_id}/agents/research/questions/{question_id}/answer')
+    def record_research_answer(case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
+        from saqr.workflows.research_methods import record_answer
+        return record_answer(repository, case_id, question_id, payload.evidence_id)
+
+    @app.get('/api/cases/{case_id}/agent-analyses/{analysis_id}')
+    def read_agent_analysis(case_id: str, analysis_id: str, repository: Repo):
+        return get_analysis(repository,case_id,analysis_id)
+
+    @app.post('/api/cases/{case_id}/agent-analyses/{analysis_id}/record',status_code=201)
+    def record_agent_offer(case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):
+        analysis = get_analysis(repository,case_id,analysis_id)
+        if analysis['agent'] != 'comparison':
+            raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
+        quote_id,revision = repository.add_quotation(case_id,{'supplier_id':analysis['supplier_id'],'currency':payload.offer.currency,'commercial':payload.offer.model_dump()},analysis_id=analysis_id,review_note=payload.review_note)
+        view = repository.get_case_view(case_id)
+        if view['requirements'] and view['requirements']['requirements'] and validate_action(action_type='compare_offers', mandate=view['mandate']).allowed:
+            workflow.compare_case(case_id)
+        return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id)}
 
     @app.post("/api/cases/{case_id}/suppliers", status_code=201)
     def add_supplier(
@@ -1133,6 +1226,10 @@ def create_app(
     ) -> dict[str, Any]:
         return workflow.assess_and_control(case_id, supplier_id=supplier_id)
 
+    @app.post("/api/cases/{case_id}/qualify")
+    def qualify_case(case_id: str, workflow: Flow) -> dict[str, Any]:
+        return workflow.qualify_case(case_id)
+
     @app.post("/api/cases/{case_id}/compare")
     def compare_case(case_id: str, workflow: Flow) -> dict[str, Any]:
         try:
@@ -1175,12 +1272,6 @@ app = create_app()
 
 def run() -> None:
     """Start the local Saqr API and buyer workspace."""
-    import uvicorn
-
-    uvicorn.run("saqr.api.app:app", host="127.0.0.1", port=4310, reload=False)
-
-
-def run() -> None:
     import uvicorn
 
     uvicorn.run("saqr.api.app:app", host="127.0.0.1", port=4310, reload=False)

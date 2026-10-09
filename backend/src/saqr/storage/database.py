@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from pathlib import Path
@@ -40,7 +40,14 @@ class Database:
         connection = sqlite3.connect(self.path, timeout=10, check_same_thread=False)
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
-        connection.execute("PRAGMA journal_mode = WAL")
+        try:
+            connection.execute("PRAGMA journal_mode = WAL")
+        except sqlite3.OperationalError as exc:
+            # Another startup can be setting this persistent database mode.
+            # Transaction acquisition still waits and serializes the writes.
+            if exc.sqlite_errorcode != sqlite3.SQLITE_BUSY:
+                connection.close()
+                raise
         return connection
 
     @contextmanager
@@ -74,20 +81,32 @@ class Database:
             connection.close()
 
     def migrate(self) -> None:
-        with self.transaction() as connection:
+        with closing(self.connect()) as connection:
             connection.execute(
                 "CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
             )
+            connection.commit()
+        with self.transaction() as connection:
             applied = {row[0] for row in connection.execute("SELECT version FROM schema_migrations")}
             for migration in sorted(self.migrations_path.glob("*.sql")):
                 version = migration.stem
                 if version in applied:
                     continue
-                connection.executescript(migration.read_text(encoding="utf-8"))
-                connection.execute(
-                    "INSERT INTO schema_migrations(version, applied_at) VALUES (?, ?)",
-                    (version, utc_now()),
+                # Keep the write lock through schema changes and their markers.
+                # executescript would release it before starting its script.
+                has_quote_link = version == "008_analysis_quotation_link" and any(
+                    row[1] == "quotation_id" for row in connection.execute("PRAGMA table_info(agent_analyses)")
                 )
+                if not has_quote_link:
+                    statement = ""
+                    for part in migration.read_text(encoding="utf-8").split(";"):
+                        statement += part + ";"
+                        if sqlite3.complete_statement(statement):
+                            connection.execute(statement)
+                            statement = ""
+                    if statement.strip():
+                        connection.execute(statement)
+                connection.execute("INSERT INTO schema_migrations(version,applied_at) VALUES (?,?)", (version, utc_now()))
 
     def execute(self, sql: str, parameters: Sequence[Any] = ()) -> None:
         with self.transaction() as connection:
@@ -98,7 +117,7 @@ class Database:
         if active is not None:
             row = active.execute(sql, parameters).fetchone()
             return dict(row) if row else None
-        with self.connect() as connection:
+        with closing(self.connect()) as connection:
             row = connection.execute(sql, parameters).fetchone()
         return dict(row) if row else None
 
@@ -107,6 +126,6 @@ class Database:
         if active is not None:
             rows = active.execute(sql, parameters).fetchall()
             return [dict(row) for row in rows]
-        with self.connect() as connection:
+        with closing(self.connect()) as connection:
             rows = connection.execute(sql, parameters).fetchall()
         return [dict(row) for row in rows]

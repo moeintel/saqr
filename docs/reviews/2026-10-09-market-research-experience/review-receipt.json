@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-09",
+  "status": "Separate review proposal; not adopted into active product or locked authority",
+  "preview": "http://127.0.0.1:4315/",
+  "user_requirement": "Each specialist can be used directly through its own workspace, as well as through the coordinated sourcing flow.",
+  "scope": [
+    "Five direct agent interaction concepts with job-specific inputs and results",
+    "Detailed Market Research desktop experience and research loop proposal",
+    "Architecture, finite usage controls, failure states, synchronization scope and acceptance criteria"
+  ],
+  "authority": {
+    "canonicalPath": "docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md",
+    "canonicalSha256": "5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68",
+    "lockMatches": true,
+    "brandVersion": "13.4"
+  },
+  "checks": [
+    "All five specialist screens opened through their visible buttons and showed their job-specific example outputs.",
+    "Research depth selection, start, pause and resume changed the displayed state.",
+    "Source drawer showed supporting passage, source, date, evidence status and limitations; Escape returned focus.",
+    "Deselecting all suppliers disabled the handoff action.",
+    "Allowance review showed an explicit increase confirmation; cancellation returned focus.",
+    "Changed requirements retained earlier findings and removed current handoff.",
+    "Unavailable search, empty findings, missing location and stopped states displayed distinct headings.",
+    "All four written proposal sections opened with the expected headings.",
+    "Light and dark appearances were visually reviewed.",
+    "Depth selection preserved keyboard focus after the review-artifact fix.",
+    "No horizontal overflow at the observed 1687 pixel desktop viewport; no captured browser errors or warnings.",
+    "HTML section and agent inventories, local image paths and the locked canonical hash validated."
+  ],
+  "limitations": [
+    "All suppliers, passages, activity and amounts are illustrative.",
+    "No live model/search/email calls, real file uploads or application case writes.",
+    "Other four agent screens are interaction concepts; the complete new backend scope is Market Research.",
+    "1280/1440 pixel layouts, 200 percent zoom, measured contrast and production recovery/budget behavior remain implementation acceptance checks.",
+    "Product regression suites were not run because this turn wrote only the separate review directory."
+  ],
+  "active_product_changes_this_turn": [],
+  "artifactSha256": "f03faedc3d7b11e3b3bc82561efd4bcf37be6439e62c2ebfc53be143b39bfd56",
+  "screenshots": [
+    "current-screen.png",
+    "research-setup.png",
+    "research-results.png",
+    "research-evidence.png",
+    "research-dark.png",
+    "commercial-workspace.png"
+  ]
+}

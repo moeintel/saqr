@@ -7,6 +7,8 @@ import binascii
 import hashlib
 import json
 import re
+import unicodedata
+from urllib.parse import urlsplit
 from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
@@ -22,7 +24,7 @@ PORTFOLIO_ROLES = {
     "research": "Market Research Agent",
     "qualification": "Qualification Agent",
     "outreach": "Outreach & Negotiation Agent",
-    "comparison": "Commercial Comparison Agent",
+    "comparison": "Commercial Intelligence Agent",
 }
 PORTFOLIO_REGIONS = {
     "abu dhabi": "abu_dhabi",
@@ -44,7 +46,13 @@ def new_id(prefix: str) -> str:
 
 
 def normalize_identity(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    normalized = unicodedata.normalize("NFKC", name).casefold()
+    return "-".join(re.findall(r"[^\W_]+", normalized)) or hashlib.sha256(normalized.encode()).hexdigest()[:16]
+
+
+def supplier_website(website: str | None) -> str:
+    parsed = urlsplit(website or "")
+    return (parsed.netloc.casefold().removeprefix("www.") + parsed.path.rstrip("/")).rstrip("/")
 
 
 class CaseRepository:
@@ -247,10 +255,9 @@ class CaseRepository:
                     "decision_created_at",
                 ):
                     case.pop(field, None)
+            case["context_fingerprint"] = self.context_fingerprint(case["id"])
             if decision:
-                decision["is_stale"] = (
-                    decision.get("context_fingerprint") != self.context_fingerprint(case["id"])
-                )
+                decision["is_stale"] = decision.get("context_fingerprint") != case["context_fingerprint"]
             case["latest_decision_package"] = decision
             activity_type = case.pop("latest_activity_type")
             case["latest_activity"] = (
@@ -265,8 +272,43 @@ class CaseRepository:
             if not activity_type:
                 case.pop("latest_activity_detail_json", None)
                 case.pop("latest_activity_at", None)
+            case["agent_activity"] = self.agent_activity(case)
             cases.append(case)
         return cases
+
+    def agent_activity(self, case: dict[str, Any]) -> dict[str, Any]:
+        """Project independent work without pretending it is a complete case run."""
+        case_id, now = case["id"], utc_now()
+        activity = {}
+        research = self.database.fetch_one("SELECT * FROM market_research WHERE case_id=?", (case_id,))
+        if research:
+            status = research["status"]
+            state = read_json(research["state_json"], {})
+            if research["requirement_version"] != case["active_requirement_version"]:
+                status = "changed"
+            elif status in {"queued", "running"}:
+                status = "running" if research["lease_until"] and research["lease_until"] > now else "queued"
+                if state.get("deadline") and state["deadline"] <= now:
+                    status = "paused"
+            activity["research"] = {"status": status, "detail": research["reason"],
+                "updated_at": research["updated_at"], "lease_until": research["lease_until"], "origin": "independent"}
+        for row in self.database.fetch_all("SELECT agent,status,context_fingerprint,created_at FROM agent_analyses WHERE case_id=? ORDER BY rowid", (case_id,)):
+            activity[row["agent"]] = {"status": "changed" if row["context_fingerprint"] != case["context_fingerprint"] else "complete",
+                "detail": "Saved document review", "updated_at": row["created_at"], "origin": "independent"}
+        surfaces = {"brief":"brief", "rfq":"outreach", "clarification":"outreach", "assessment":"qualification", "decision":"comparison"}
+        for row in self.database.fetch_all("SELECT surface,supplier_id,status,context_fingerprint,created_at FROM generation_drafts WHERE case_id=? ORDER BY rowid", (case_id,)):
+            stage = surfaces[row["surface"]]
+            if stage in activity and activity[stage]["updated_at"] >= row["created_at"]:
+                continue
+            activity[stage] = {"status": "changed" if row["context_fingerprint"] != self.context_fingerprint(case_id, row["supplier_id"]) else "failed" if row["status"] == "failed" else "recorded",
+                "detail": "Saved wording activity · " + row["status"], "updated_at": row["created_at"], "origin": "independent"}
+        checks = self.database.fetch_all("SELECT qualification_checked_at,qualification_fingerprint FROM suppliers WHERE case_id=? AND qualification_checked_at IS NOT NULL", (case_id,))
+        if checks:
+            activity["qualification"] = {"status": "complete" if all(r["qualification_fingerprint"] == case["context_fingerprint"] for r in checks) else "changed",
+                "detail": "Saved supplier fit checks", "updated_at": max(r["qualification_checked_at"] for r in checks), "origin": "independent"}
+        if case["status"] == "stopped":
+            activity = {stage: {**item, "status": "stopped"} for stage, item in activity.items()}
+        return activity
 
     @staticmethod
     def _portfolio_location(case: dict[str, Any]) -> dict[str, Any]:
@@ -285,19 +327,24 @@ class CaseRepository:
     @staticmethod
     def _portfolio_state(case: dict[str, Any], as_of: str) -> dict[str, Any]:
         run = case.get("run") or {}
-        status = run.get("status")
-        lease = run.get("lease_until")
+        research = (case.get("agent_activity") or {}).get("research") or {}
+        research_active = research.get("status") in {"queued", "running"}
+        execution = research if research_active else run
+        status = execution.get("status")
+        lease = execution.get("lease_until")
+        stage = "research" if research_active else run.get("stage")
         processing = bool(status == "running" and lease and lease > as_of)
         lease_expired = bool(status == "running" and lease and lease <= as_of)
         if case.get("status") == "stopped":
             state = "stopped"
+            processing = False
         elif status in {"needs_buyer", "blocked", "waiting", "queued"}:
             state = status
         elif processing:
             state = "running"
         elif case.get("latest_decision_package") and not case["latest_decision_package"].get("is_stale"):
             state = "ready"
-        elif run:
+        elif run or case.get("agent_activity"):
             state = "recorded"
         else:
             state = "not_started"
@@ -305,14 +352,14 @@ class CaseRepository:
             "state": state,
             "case_processing": processing,
             "lease_expired": lease_expired,
-            "recorded_stage": run.get("stage"),
-            "confirmed_executing_role": None,
+            "recorded_stage": stage,
+            "confirmed_executing_role": PORTFOLIO_ROLES["research"] if research_active and processing else None,
             "lease_until": lease,
-            "updated_at": run.get("updated_at") or case.get("updated_at"),
+            "updated_at": execution.get("updated_at") or case.get("updated_at"),
             "label": (
-                f"Case processing · last recorded stage: {run.get('stage')}"
+                f"Case processing · last recorded stage: {stage}"
                 if processing else (
-                    f"Execution unconfirmed · recovery needed · last recorded stage: {run.get('stage')}"
+                    f"Execution unconfirmed · recovery needed · last recorded stage: {stage}"
                     if lease_expired else state.replace("_", " ").title()
                 )
             ),
@@ -422,7 +469,7 @@ class CaseRepository:
             steps = run.get("steps") or {}
             if region and item["location"]["region"] != region:
                 continue
-            if stage and run.get("stage") != stage and stage not in steps:
+            if stage and run.get("stage") != stage and stage not in steps and stage not in (case.get("agent_activity") or {}):
                 continue
             if state and not (
                 (state == "needs_buyer" and item["buyer_attention"]["needs_buyer"])
@@ -461,7 +508,7 @@ class CaseRepository:
             assignments = 0
             for case in cases:
                 run = case.get("run") or {}
-                step = (run.get("steps") or {}).get(role_stage)
+                step = (case.get("agent_activity") or {}).get(role_stage) or (run.get("steps") or {}).get(role_stage)
                 if run.get("stage") == role_stage:
                     step = {"status": run.get("status"), **(step or {})}
                 if not step:
@@ -472,7 +519,7 @@ class CaseRepository:
             roles.append({
                 "stage": role_stage, "name": PORTFOLIO_ROLES[role_stage],
                 "assignments": assignments, "states": states,
-                "confirmed_running": 0,
+                "confirmed_running": sum(case["execution"].get("confirmed_executing_role") == PORTFOLIO_ROLES[role_stage] for case in cases),
             })
         case_ids = [case["id"] for case in cases]
         quote_revision_count = 0
@@ -529,7 +576,7 @@ class CaseRepository:
                JOIN cases c ON c.id=s.case_id ORDER BY s.updated_at DESC, s.id DESC"""
         )
         latest = {
-            row["supplier_id"]: self._decode_json_fields(row, "terms_json")
+            row["supplier_id"]: self._decode_json_fields(row, "terms_json", "commercial_json")
             for row in self.database.fetch_all(
                 """SELECT q.* FROM quotations q WHERE q.revision=(
                    SELECT MAX(q2.revision) FROM quotations q2
@@ -557,7 +604,7 @@ class CaseRepository:
             ):
                 continue
             items.append({
-                **row, "latest_quotation": latest.get(row["id"]),
+                **self.current_qualification(row, case["context_fingerprint"]), "latest_quotation": latest.get(row["id"]),
                 "pending_replies": pending.get(row["id"], 0),
                 "case_state": case["execution"]["state"],
                 "location": case["location"],
@@ -602,7 +649,7 @@ class CaseRepository:
             case = by_id.get(row["case_id"])
             if not case or (case_id and row["case_id"] != case_id):
                 continue
-            decoded = self._decode_json_fields(row, "terms_json")
+            decoded = self._decode_json_fields(row, "terms_json", "commercial_json")
             supplier = suppliers.get(row["supplier_id"], {})
             items.append({
                 **decoded, "item_type": "quotation", "case_title": case["title"],
@@ -811,14 +858,23 @@ class CaseRepository:
             case["decision_packages"][0] if case["decision_packages"] else None
         )
         case["context_fingerprint"] = self.context_fingerprint(case_id)
+        case["suppliers"] = [self.current_qualification(s, case["context_fingerprint"]) for s in case["suppliers"]]
+        case["qualifications"] = [
+            {"supplier_id": s["id"], "supplier_name": s["name"], "gates": s["qualification_gates"],
+             "qualification_status": s["qualification_status"], "is_stale": s["qualification_is_stale"]}
+            for s in case["suppliers"] if s.get("qualification_checked_at")
+        ]
         for package in case["decision_packages"]:
             package["is_stale"] = (
                 package.get("context_fingerprint") != case["context_fingerprint"]
             )
         case["documents"] = self.database.fetch_all(
-            "SELECT id,filename,media_type,sha256,extraction_status,created_at FROM documents WHERE case_id=? ORDER BY rowid DESC",
+            "SELECT id,filename,media_type,sha256,extraction_status,created_at,agent,supplier_id FROM documents WHERE case_id=? ORDER BY rowid DESC",
             (case_id,),
         )
+        case['agent_analyses'] = [self._decode_json_fields(row,'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
+        for analysis in case['agent_analyses']:
+            analysis['is_stale'] = analysis['context_fingerprint'] != case['context_fingerprint']
         case["drafts"] = [
             self._decode_json_fields(row, "source_ids_json", "model_json")
             for row in self.database.fetch_all(
@@ -832,13 +888,16 @@ class CaseRepository:
         case["run"] = (
             self._decode_json_fields(run, "state_json", "steps_json") if run else None
         )
+        from saqr.workflows.market_research import research_view
+        case["research"] = research_view(self, case_id)
         case["activity"] = [
             self._decode_json_fields(row, "detail_json")
             for row in self.database.fetch_all(
-                "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC LIMIT 100",
+                "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC,rowid DESC LIMIT 100",
                 (case_id,),
             )
         ]
+        case["agent_activity"] = self.agent_activity(case)
         return case
 
     def requirement_versions(self, case_id: str) -> list[dict[str, Any]]:
@@ -922,6 +981,17 @@ class CaseRepository:
             "SELECT status,stage,reason,created_at,updated_at FROM case_runs WHERE case_id=?",
             (case_id,),
         )
+        research_calls = []
+        for row in self.database.fetch_all("SELECT * FROM research_actions WHERE case_id=? AND kind='model' ORDER BY started_at DESC LIMIT 100", (case_id,)):
+            result, inputs = read_json(row["result_json"], {}), read_json(row["input_json"], {})
+            model = result.get("model", {})
+            research_calls.append({"id": row["id"], "origin": "market_research", "provider": model.get("provider"),
+                "model_id": model.get("model_id", "Not returned"), "model_version": model.get("model_version"),
+                "prompt_version": inputs.get("prompt_version"), "status": row["status"], "created_at": row["started_at"],
+                "latency_ms": model.get("latency_ms"), "input_units": model.get("input_units"), "output_units": model.get("output_units"),
+                "cost": model.get("cost"), "estimated_cost_aed": row["cost_aed"], "usage_state": row["usage_state"],
+                "charged_units": row["charged_units"]})
+        general_calls = self.database.fetch_all("SELECT id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at FROM model_calls WHERE case_id=? ORDER BY created_at DESC LIMIT 100", (case_id,))
         return {
             "scope": "local",
             "case": {
@@ -931,6 +1001,7 @@ class CaseRepository:
                 "authority_version": case["active_authority_version"],
                 "run": run,
             },
+            "agent_activity": self.agent_activity({**case, "context_fingerprint": self.context_fingerprint(case_id)}),
             "actions": self.database.fetch_all(
                 """SELECT id,actor_role,action_type,status,authority_check,
                    requirement_version,created_at,completed_at FROM actions
@@ -945,11 +1016,7 @@ class CaseRepository:
                    FROM outbox WHERE case_id=? ORDER BY created_at DESC LIMIT 100""",
                 (case_id,),
             ),
-            "model_calls": self.database.fetch_all(
-                """SELECT id,provider,model_id,model_version,prompt_version,status,
-                   latency_ms,input_units,output_units,cost,created_at FROM model_calls
-                   WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
-            ),
+            "model_calls": sorted(general_calls + research_calls, key=lambda row: row["created_at"], reverse=True)[:100],
             "activity": self.database.fetch_all(
                 """SELECT id,actor,event_type,created_at FROM audit_log
                    WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
@@ -1066,7 +1133,9 @@ class CaseRepository:
             raise ValueError("Stopped cases cannot add suppliers")
         supplier_id = new_id("supplier")
         now = utc_now()
-        identity = identity_key or normalize_identity(name)
+        normalized_name = normalize_identity(name)
+        website_key = supplier_website(website)
+        identity = identity_key or normalized_name + ("-" + hashlib.sha256(website_key.encode()).hexdigest()[:16] if website_key else "")
         with self.database.transaction() as connection:
             if (
                 connection.execute(
@@ -1076,11 +1145,13 @@ class CaseRepository:
             ):
                 raise ValueError("The buyer stopped this case")
             existing = connection.execute(
-                "SELECT id FROM suppliers WHERE case_id=? AND identity_key=?",
-                (case_id, identity),
-            ).fetchone()
-            if existing:
-                return str(existing[0])
+                "SELECT id,name,website,identity_key FROM suppliers WHERE case_id=?", (case_id,)
+            ).fetchall()
+            for candidate in existing:
+                if normalize_identity(candidate["name"]) == normalized_name and supplier_website(candidate["website"]) == website_key:
+                    return str(candidate["id"])
+                if candidate["identity_key"] == identity:
+                    raise ValueError("This supplier identity belongs to a different company. Review the name and website.")
             connection.execute(
                 """INSERT INTO suppliers(
                     id,case_id,name,website,identity_key,status,qualification_status,thread_owner,data_label,created_at,updated_at
@@ -1108,6 +1179,28 @@ class CaseRepository:
             )
         self.wake_run(case_id)
         return supplier_id
+
+    def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str) -> None:
+        now = utc_now()
+        with self.database.transaction() as connection:
+            if self.context_fingerprint(case_id) != fingerprint or self.require_case(case_id)["status"] == "stopped":
+                raise ValueError("Case changed while checking suppliers. Check again.")
+            for row in rows:
+                self.require_supplier(case_id, row["supplier_id"])
+                connection.execute("""UPDATE suppliers SET qualification_status=?,qualification_fingerprint=?,
+                    qualification_gates_json=?,qualification_checked_at=?,updated_at=? WHERE id=? AND case_id=?""",
+                    (row["qualification_status"], fingerprint, json_text(row["gates"]), now, now, row["supplier_id"], case_id))
+            self._audit(connection, case_id, "Qualification Agent", "suppliers_qualified",
+                        {"context_fingerprint": fingerprint, "assessments": rows})
+
+    @staticmethod
+    def current_qualification(supplier: dict[str, Any], fingerprint: str) -> dict[str, Any]:
+        previous = supplier["qualification_status"]
+        checked = bool(supplier.get("qualification_checked_at") or previous not in {"unknown", "not_assessed"})
+        stale = checked and supplier.get("qualification_fingerprint") != fingerprint
+        return {**supplier, "qualification_previous_status": previous, "qualification_is_stale": stale,
+                "qualification_status": "needs_check" if stale else previous,
+                "qualification_gates": read_json(supplier.get("qualification_gates_json"), [])}
 
     def suppliers(self, case_id: str) -> list[dict[str, Any]]:
         return self.database.fetch_all(
@@ -1146,6 +1239,12 @@ class CaseRepository:
                 ).fetchone()
             ):
                 raise PermissionError("Document is outside this case")
+            if record.get("document_id"):
+                document = connection.execute(
+                    "SELECT supplier_id FROM documents WHERE id=? AND case_id=?", (record["document_id"], case_id),
+                ).fetchone()
+                if document["supplier_id"] and document["supplier_id"] != supplier_id:
+                    raise PermissionError("Document belongs to another supplier")
             if record.get("supersedes_id"):
                 old = connection.execute(
                     "SELECT id,supplier_id,claim_key FROM evidence WHERE id=? AND case_id=?",
@@ -1208,17 +1307,17 @@ class CaseRepository:
         if supplier_id:
             self.require_supplier(case_id, supplier_id)
             rows = self.database.fetch_all(
-                "SELECT * FROM evidence WHERE case_id=? AND supplier_id=? ORDER BY created_at DESC",
+                "SELECT * FROM evidence WHERE case_id=? AND supplier_id=? ORDER BY created_at DESC,rowid DESC",
                 (case_id, supplier_id),
             )
         else:
             rows = self.database.fetch_all(
-                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC",
+                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC,rowid DESC",
                 (case_id,),
             )
         return [self._decode_json_fields(row, "value_json") for row in rows]
 
-    def add_quotation(self, case_id: str, record: dict[str, Any]) -> tuple[str, int]:
+    def add_quotation(self, case_id: str, record: dict[str, Any], *, analysis_id: str | None = None, review_note: str = "") -> tuple[str, int]:
         if self.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot add quotations")
         supplier = self.require_supplier(case_id, record["supplier_id"])
@@ -1232,6 +1331,41 @@ class CaseRepository:
                 == "stopped"
             ):
                 raise ValueError("The buyer stopped this case")
+            if analysis_id:
+                analysis = connection.execute("SELECT * FROM agent_analyses WHERE id=? AND case_id=?", (analysis_id,case_id)).fetchone()
+                if not analysis or analysis['agent'] != 'comparison' or analysis['supplier_id'] != supplier['id']:
+                    raise PermissionError('Commercial analysis belongs to another case, supplier or role')
+                if analysis['status'] == 'recorded':
+                    from saqr.contracts.commercial import CommercialOffer
+                    prior_quote = connection.execute('SELECT id,revision,commercial_json FROM quotations WHERE id=?',(analysis['quotation_id'],)).fetchone()
+                    if CommercialOffer.model_validate(read_json(prior_quote['commercial_json'])).model_dump() != record.get('commercial'):
+                        raise ValueError('This analysis was already recorded. Analyse the revised offer to create a new quotation version.')
+                    return prior_quote['id'],prior_quote['revision']
+                if analysis['context_fingerprint'] != self.context_fingerprint(case_id):
+                    raise ValueError('Case inputs changed after extraction. Analyse the current offer again.')
+                doc = connection.execute('SELECT * FROM documents WHERE id=? AND case_id=?',(analysis['document_id'],case_id)).fetchone()
+                record = dict(record)
+                record['source_evidence_id'] = new_id('evidence')
+                connection.execute(
+                    '''INSERT INTO evidence(id,case_id,supplier_id,document_id,claim_key,claim_type,value_json,evidence_status,
+                    source_label,passage,scope,observed_at,version,confidentiality,created_at)
+                    VALUES (?,?,?,?,'quotation','commercial_terms',?,'supplier_stated',?,?,'quotation',?,1,'case',?)''',
+                    (record['source_evidence_id'],case_id,supplier['id'],doc['id'],json_text({k:v for k,v in record['commercial'].items() if k != 'buyer_assumptions'}),doc['filename'],doc['extracted_text'][:10000],now,now),
+                )
+            if record.get('commercial'):
+                from saqr.contracts.commercial import CommercialOffer
+                from saqr.language.extraction.commercial import validate_sources
+                source = connection.execute('SELECT document_id,passage FROM evidence WHERE id=? AND case_id=? AND supplier_id=?',(record.get('source_evidence_id'),case_id,supplier['id'])).fetchone()
+                if not source:
+                    raise PermissionError('Link commercial facts to retained source evidence')
+                document = connection.execute('SELECT pages_json FROM documents WHERE id=? AND case_id=?',(source['document_id'],case_id)).fetchone() if source['document_id'] else None
+                pages = read_json(document['pages_json'],[]) if document else [{'page':1,'text':source['passage']}]
+                offer = CommercialOffer.model_validate(record['commercial'])
+                validate_sources(offer,pages)
+                currency = offer.currency or (offer.buyer_assumptions.currency if offer.buyer_assumptions else None)
+                if record.get('currency') and record['currency'] != currency:
+                    raise ValueError('Quotation currency must match the source-linked commercial offer')
+                record = {**record,'currency':currency,'commercial':offer.model_dump()}
             latest = connection.execute(
                 "SELECT * FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1",
                 (case_id, supplier["id"]),
@@ -1251,14 +1385,14 @@ class CaseRepository:
                 """INSERT INTO quotations(
                     id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
                     lead_time_days,minimum_order_quantity,valid_until,terms_json,source_evidence_id,
-                    supersedes_id,created_at
-                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    supersedes_id,created_at,commercial_json
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     quotation_id,
                     case_id,
                     supplier["id"],
                     revision,
-                    record.get("currency", "AED"),
+                    record.get("currency") or "UNKNOWN",
                     record.get("unit_price"),
                     record.get("quantity"),
                     record.get("delivery_charge"),
@@ -1269,8 +1403,18 @@ class CaseRepository:
                     record.get("source_evidence_id"),
                     latest["id"] if latest else None,
                     now,
+                    json_text(record['commercial']) if record.get('commercial') else None,
                 ),
             )
+            if analysis_id:
+                from saqr.agents.commercial_analysis import analyse_offer
+                reviewed = read_json(analysis['body_json'])
+                if reviewed['offer'] != record['commercial']:
+                    reviewed['original_offer'] = reviewed['offer']
+                reviewed['offer'] = record['commercial']
+                reviewed['assessment'] = analyse_offer(offer, self.evidence(case_id))
+                connection.execute("UPDATE agent_analyses SET status='recorded',recorded_at=?,quotation_id=?,body_json=? WHERE id=?",(now,quotation_id,json_text(reviewed),analysis_id))
+                self._audit(connection,case_id,'Commercial Intelligence Agent','commercial_extraction_recorded',{'analysis_id':analysis_id,'quotation_id':quotation_id,'review_note':review_note})
             connection.execute(
                 "UPDATE suppliers SET status='quoted', updated_at=? WHERE id=?",
                 (now, supplier["id"]),
@@ -1300,7 +1444,7 @@ class CaseRepository:
                WHERE q.case_id=? ORDER BY s.name, q.revision""",
             (case_id,),
         )
-        return [self._decode_json_fields(row, "terms_json") for row in rows]
+        return [self._decode_json_fields(row, "terms_json", "commercial_json") for row in rows]
 
     def review_inbound_message(
         self, case_id: str, message_id: str, note: str, quotation: dict[str, Any] | None = None
@@ -1324,11 +1468,19 @@ class CaseRepository:
             if quotation:
                 if quotation["supplier_id"] != message["supplier_id"] or quotation.get("source_evidence_id"):
                     raise PermissionError("Quotation must use this reply and its supplier as source")
-                if not any(quotation.get(key) not in (None, "") for key in (
+                if not quotation.get('commercial') and not any(quotation.get(key) not in (None, "") for key in (
                     "unit_price", "quantity", "delivery_charge", "lead_time_days",
                     "minimum_order_quantity", "valid_until"
                 )):
                     raise ValueError("Record at least one quotation term from the reply")
+                if quotation.get('commercial'):
+                    from saqr.contracts.commercial import CommercialOffer
+                    from saqr.language.extraction.commercial import validate_sources
+                    offer = CommercialOffer.model_validate(quotation['commercial'])
+                    validate_sources(offer,[{'page':1,'text':message['body']}])
+                    if quotation.get('currency') and quotation['currency'] != offer.currency:
+                        raise ValueError('Quotation currency differs from the supported offer currency')
+                    quotation['currency'] = offer.currency
                 evidence_id = new_id("evidence")
                 connection.execute(
                     """INSERT INTO evidence(id,case_id,supplier_id,claim_key,claim_type,value_json,evidence_status,
@@ -1347,13 +1499,13 @@ class CaseRepository:
                     """INSERT INTO quotations(
                     id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
                     lead_time_days,minimum_order_quantity,valid_until,terms_json,source_evidence_id,
-                    supersedes_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    supersedes_id,created_at,commercial_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (quote_id, case_id, message["supplier_id"], revision,
-                     quotation["currency"], quotation["unit_price"], quotation["quantity"],
+                     quotation["currency"] or 'UNKNOWN', quotation["unit_price"], quotation["quantity"],
                      quotation["delivery_charge"], quotation["lead_time_days"],
                      quotation["minimum_order_quantity"], quotation["valid_until"],
                      json_text(quotation["terms"]), evidence_id,
-                     prior["id"] if prior else None, now),
+                     prior["id"] if prior else None, now,json_text(quotation['commercial']) if quotation.get('commercial') else None),
                 )
                 connection.execute(
                     "UPDATE suppliers SET status='quoted',updated_at=? WHERE id=?",
@@ -1394,7 +1546,7 @@ class CaseRepository:
             """,
             (case_id, case_id),
         )
-        return [self._decode_json_fields(row, "terms_json") for row in rows]
+        return [self._decode_json_fields(row, "terms_json", "commercial_json") for row in rows]
 
     def update_case_state(
         self, case_id: str, *, status: str | None = None, phase: str | None = None
@@ -1428,6 +1580,7 @@ class CaseRepository:
                 "UPDATE case_runs SET status='stopped',reason=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?",
                 (reason, now, case_id),
             )
+            connection.execute("UPDATE market_research SET status='stopped',reason='The buyer stopped this case.',updated_at=? WHERE case_id=?", (now, case_id))
             # Correspondence and its durable intent must show the same stopped outcome.
             connection.execute(
                 "UPDATE messages SET status='cancelled' WHERE case_id=? AND dedupe_key IN (SELECT intent_key FROM outbox WHERE case_id=? AND status='pending')",
@@ -1499,7 +1652,7 @@ class CaseRepository:
             self._audit(
                 connection,
                 case_id,
-                "Commercial Comparison Agent",
+                "Commercial Intelligence Agent",
                 "decision_package_created",
                 {"package_id": package_id, "status": status},
             )
@@ -1530,6 +1683,7 @@ class CaseRepository:
             if not supplier_id or row["supplier_id"] == supplier_id
         ]
         inputs = {
+            "commercial_controls_revision": "2026-10-09-integration-repairs",
             "version": case["active_requirement_version"],
             "stopped": case["stopped_at"],
             "mandate": case["mandate"],
@@ -1545,7 +1699,7 @@ class CaseRepository:
             ),
             "quotes": sorted((q["id"], expired(q["valid_until"])) for q in quotes),
             "questions": self.database.fetch_all(
-                "SELECT id,status FROM unresolved_questions WHERE case_id=? ORDER BY id",
+                "SELECT id,status,answer,answered_requirement_version FROM unresolved_questions WHERE case_id=? ORDER BY id",
                 (case_id,),
             ),
             "documents": self.database.fetch_all(
@@ -1553,12 +1707,11 @@ class CaseRepository:
                 (case_id,),
             ),
             "replies": self.database.fetch_all(
-                "SELECT id FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
+                "SELECT id,status FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
                 (case_id, supplier_id, supplier_id),
             ),
         }
-        # Keep original v1 fingerprints compatible, but never revive old work
-        # when a later amendment restores the same mandate/completion values.
+        # Never revive old work when an amendment restores the same authority values.
         if case["active_authority_version"] > 1:
             inputs["authority_version"] = case["active_authority_version"]
         return hashlib.sha256(json_text(inputs).encode()).hexdigest()
@@ -1571,7 +1724,16 @@ class CaseRepository:
             (utc_now(), case_id, case_id),
         )
 
+    def buyer_answers(self, case_id: str) -> list[dict[str, Any]]:
+        self.require_case(case_id)
+        return self.database.fetch_all("""SELECT id,question,answer,answered_requirement_version,resolved_at
+            FROM unresolved_questions WHERE case_id=? AND supplier_id IS NULL AND status='resolved' AND answer IS NOT NULL
+            ORDER BY resolved_at DESC,rowid DESC""", (case_id,))
+
     def resolve_question(self, case_id: str, question_id: str, answer: str) -> None:
+        answer = answer.strip()
+        if not answer:
+            raise ValueError("Record an answer before resolving this question")
         if self.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot resolve questions")
         with self.database.transaction() as connection:
@@ -1588,8 +1750,10 @@ class CaseRepository:
             ).fetchone():
                 raise KeyError("Question not found in this case")
             connection.execute(
-                "UPDATE unresolved_questions SET status='resolved',resolved_at=? WHERE id=? AND case_id=?",
-                (utc_now(), question_id, case_id),
+                """UPDATE unresolved_questions SET status='resolved',resolved_at=?,answer=?,
+                   answered_requirement_version=(SELECT active_requirement_version FROM cases WHERE id=?)
+                   WHERE id=? AND case_id=?""",
+                (utc_now(), answer, case_id, question_id, case_id),
             )
             self._audit(
                 connection,
@@ -1630,7 +1794,9 @@ class CaseRepository:
     def _decode_json_fields(row: dict[str, Any], *fields: str) -> dict[str, Any]:
         decoded = dict(row)
         for field in fields:
-            decoded[field.removesuffix("_json")] = read_json(decoded.pop(field), {})
+            decoded[field.removesuffix("_json")] = read_json(decoded.pop(field), None if field == "commercial_json" else {})
+        if decoded.get('currency') == 'UNKNOWN':
+            decoded['currency'] = None
         return decoded
 
     def require_draft(self, case_id: str, draft_id: str) -> dict[str, Any]:

@@ -1,0 +1,321 @@
+{
+  "approved_scope": "APPROVED_METHODS.md",
+  "exclusions": [
+    "Live message delivery or provider activation",
+    "New providers, vector databases, general crawling, model routing/training",
+    "Pricing benchmark collection, qualification business-rule changes",
+    "Unrelated UI repairs, global navigation or brand redesign, phone/tablet work"
+  ],
+  "verification": {
+    "backend": "cd backend && uv run pytest: 220 passed, one existing Starlette deprecation warning",
+    "frontend": "npm run check; npm test: 67 passed; npm run build; new module syntax checked",
+    "browser": [
+      "Both full saved responses open under the Market Research role in the architecture page",
+      "Historical record date and expired-lead warning visible",
+      "Third-party claim evidence stays unresolved",
+      "Linked same-supplier answer shows resolved with source status preserved; request usage unchanged",
+      "Save questions opens Outreach for the same supplier in the same case without a message",
+      "Master and Production explain the approved five activities with Reference 1.4 visible",
+      "Final application serves the architecture at port 4310"
+    ],
+    "exports": {
+      "master_pdf_pages": 43,
+      "methods_addendum_pages": 2,
+      "presentation_slides": 8,
+      "slides_1_through_7": "Rendered bytes identical to predecessor",
+      "predecessor_exports": "All affected v1.3 exports preserved byte-for-byte",
+      "deck_receipt": "var/research-methods-exports/build/presentation-validation.json"
+    },
+    "source_locks": "v1.4 and predecessor v1.3 verified",
+    "brand_retained": true
+  },
+  "coordination": {
+    "other_chat": "Check project alignment",
+    "final_status": "Completed all 13 audited repairs before this task completed",
+    "policy": "No messages, interruption, resets, checkouts, commits or broad staging. Existing functions received anchored additions. Baseline diffs are comparison evidence and can include concurrent edits; they are not a claim of exclusive file ownership.",
+    "repair_workspace_hash_checks": [
+      {
+        "path": "backend/src/saqr/agents/commercial_analysis.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/agents/commercial_comparison.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/agents/qualification.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/api/app.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/context/builder.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/contracts/commercial.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/controls/settings.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/evidence/reuse.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/workflows/case_flow.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "backend/src/saqr/workflows/market_research.py",
+        "recorded_workspace_hash_retained": false
+      },
+      {
+        "path": "web/src/agents/workspace.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/api.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/app.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/cases/desk.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/cases/presentation.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/cases/workspace.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/components/workflow-view.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/index.html",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/portfolio.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/settings-center.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/src/styles.css",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "tests/security/test_settings_center.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/tests/agent-workspaces.test.js",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/tests/settings-experience.test.js",
+        "recorded_workspace_hash_retained": false
+      },
+      {
+        "path": "backend/README.md",
+        "recorded_workspace_hash_retained": false
+      },
+      {
+        "path": "docs/architecture.md",
+        "recorded_workspace_hash_retained": false
+      },
+      {
+        "path": "backend/migrations/010_answers_and_qualification.sql",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "tests/integration/test_integration_repairs.py",
+        "recorded_workspace_hash_retained": true
+      },
+      {
+        "path": "web/tests/integration-repairs.test.js",
+        "recorded_workspace_hash_retained": false
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "sha256": "37cb17d73233b095000f22a6413a585c2ff9347d84ba94e39d68bac9ab3ed0d1",
+      "approval_baseline_sha256": "7f178272d36891f73b4d4634b97dfe91fd9bc53772f0fa9f38b069cdf1bc91a4"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_methods.py",
+      "sha256": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+      "approval_baseline_sha256": "3657119d62a4ba8d0a8ce529f88f6ced345453310621f5937f4d12caf404761a"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "sha256": "88662c7c1f32913d0719e057ca999550457ffb37e6b5bcba16cfd7a77cc59770",
+      "approval_baseline_sha256": "f29602a15a7ce7d52a14abc51a56384e19ec685afcc692d2d06f5f101f12fe1c"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+      "approval_baseline_sha256": "91858d0360d51d732d912a7fe103c6986ed4528b5d1b0f90e961e4b69f128167"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "915268d8f599fa538de29e7960b71870540893faee6629402affd901278dfd73",
+      "approval_baseline_sha256": "5224533c29be28925ea8d7b6f8576ad578fe38e18ac756c493cc0aef2cda393f"
+    },
+    {
+      "path": "web/src/agents/concepts.js",
+      "sha256": "717b78fccd6a26030e1ca21d8fe210aa0bcf23ba1e0cd6b6349c07740426bab8",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "web/src/agents/research-methods.js",
+      "sha256": "b4bff653ce38bb785e5d2ce9e2c5c7e8901a6e1481f02762607bc9436e90a87c",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "web/src/agents/research.js",
+      "sha256": "1f91b936e843fd3086522fb334afa383f5e1fe2fafa1dd9fab0bf2a1b78bb870",
+      "approval_baseline_sha256": "7fe7c9b32001057a221c7238cd750819c2cbd4e3c9f735e58a21f50da54b30ec"
+    },
+    {
+      "path": "web/src/api.js",
+      "sha256": "61370b4c562e8fe22d59a1600a7aab83e8f8edf58fbc9d3c4cf9659bf8bd9f20",
+      "approval_baseline_sha256": "ba65c8958fb3181846ae10b8702a24e972a47063f9beb931e434e02688f26460"
+    },
+    {
+      "path": "web/src/app.js",
+      "sha256": "700a23a96b3a9956869c3bb82a5238245681b864567151ba52d412a518775a23",
+      "approval_baseline_sha256": "73ff852c3b0756c014de13c0a821d760e60fa4b84ed4a08e8ad369f2d71f5813"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "sha256": "b8dd63ebf5333750fb3df38782ce0b855ed117aebf71cef48ebb80f2ba6894b3",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "sha256": "5f705bd684a0215de236d6fc41d553d18ec61ba6914ab26c09c379b8f0e8e718",
+      "approval_baseline_sha256": "a0a18dc8dcc175b0f67488cf98133c7bfdbd47989060a4e3786b0df5d6cc2727"
+    },
+    {
+      "path": "web/src/settings-definition.js",
+      "sha256": "e6db237df136935aa4bc0c5a4e28cf437db39b029c9e46aff141d5fcba782cc6",
+      "approval_baseline_sha256": "0bdb39d82662948c3ecc296583fab90d597f147de6d04af62f9987af12385041"
+    },
+    {
+      "path": "tests/integration/test_research_methods.py",
+      "sha256": "1cf71de05c4e2f4e36e931f0501cef07a1bb5ff906955afd47c81b5ae69b6195",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "tests/integration/test_market_research_loop.py",
+      "sha256": "440dd2d76b4543ead88897cb0a95155f3e4905582794c0b77ad23c7ce4e155c2",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "web/tests/research-methods.test.js",
+      "sha256": "4cbc387bfa2dc03de4833541656d1a6fe097e118dfca9586c8fe5af368dc7272",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "web/tests/ai-project-copy.test.js",
+      "sha256": "6c8ac3d429c61ff57ba7e5f93d41a1e85df203dbe59532f1492e4aec2bea087c",
+      "approval_baseline_sha256": "119b9f44d0ed0770e08fda573a22afe303c45c61af333cc7c85736fedb20728d"
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "sha256": "12e68341161a40bf62e1e0bafa79c8744d92167cda3999faad25f8de5f314bc8",
+      "approval_baseline_sha256": "844b187b5bbbe40cc20365f15e271d721e83424b6d5179369cdaf1cf2c956a5a"
+    },
+    {
+      "path": "web/tests/integration-repairs.test.js",
+      "sha256": "da29c36b2f4ed112a9f20f4dbead359e5c490af74f78fa55574ef450161a1498",
+      "approval_baseline_sha256": "c6d4cbb1575fa90d1279037e4758dba67136be9d6cfbf6c062260bfbcd1a213f"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+      "approval_baseline_sha256": "1e64fba5bca4a3be3e9ee767195abffb7c9195388b347cf7f12e998a658b1b53"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d1b7a0c6655fe5d6a81d7bfb77235cdc3b60da3da0ec4995ce11392e524405d4",
+      "approval_baseline_sha256": "a083fc17c8c990984abb6e1abefdd86b2e83dd1c2fce34bc464213823b9672c7"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256": "7d677099cf1dbb033c5ed2126cb16fc778e18c42e44761480b1365828ccfa50b",
+      "approval_baseline_sha256": "fa101e0325c15253f2b096f6a3e256e5db634b37a5a732ec2ab1260bcdac2b09"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "987813fd6434bdc5584c63fc36ae7133496fc5050cc19c925112593ee2f285ae",
+      "approval_baseline_sha256": "74ed18606f26b3267075b0a37781da73fd2198f9e3c5ab9390d7f32dfb7d71d2"
+    },
+    {
+      "path": "docs/REPOSITORY_AUTHORITY.md",
+      "sha256": "6f9837f546718944528cadda035f6cc3d85f5a1c59cc792f11d891335d85c0bb",
+      "approval_baseline_sha256": "54e1a212d74e90f60086064fe07a4948a0141f629a4a167c90ece8fa9f943f1d"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "a23d56b7481246d3f752640fe89fd90962fe09b82c9cd0482919075804a24281",
+      "approval_baseline_sha256": "26072babb318925b9877053cdb269bd955dcb9e617f0e6560d3bffcf5dec593c"
+    },
+    {
+      "path": "docs/exports/README.md",
+      "sha256": "708e69b515a9b40810dbbc7fcdce04347b16acba9786d9fe6f5eb8995c49dfe7",
+      "approval_baseline_sha256": "ab95fb8428e214c082421f0a66eb4958cd265569e497d4b809856b5fff435273"
+    },
+    {
+      "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md",
+      "sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "docs/governance/reference-v1.4/SOURCE_LOCK.json",
+      "sha256": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+      "approval_baseline_sha256": null
+    },
+    {
+      "path": "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json",
+      "sha256": "9b6ced80090466f46e393223df5d197ff165e53df3c5a166e05aa09705577f06",
+      "approval_baseline_sha256": null
+    }
+  ],
+  "active_copy_manifest": "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json",
+  "live_limitations": [
+    "No live source-quality study or supplier delivery performed",
+    "No dedicated registry connector or automatic mailbox-driven research resumption added",
+    "Model planning and source access still require the existing permitted configuration"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "recorded_utc": "2026-10-09T03:16:22.419349+00:00",
+  "overall": "FAIL: complete AI-backed commercial offer acceptance criteria are not met",
+  "scope": "Supplied three-page PDF through upload, extraction, independent field and arithmetic checks, review, recording, persistence, decision controls and negative tests",
+  "source_sha256": "7c57252e2482b4772a2de75e1b17fb7715257b00c4e14ea42f4e5f67da79b676",
+  "source_pages": 3,
+  "priced_entries": 67,
+  "included_components": 30,
+  "categories": 11,
+  "baseline_checks": {
+    "local": {
+      "passed": 41,
+      "total": 41
+    },
+    "live": {
+      "passed": 41,
+      "total": 41
+    },
+    "diagnostic": {
+      "passed": 41,
+      "total": 41
+    }
+  },
+  "independent_checks": {
+    "local": {
+      "all_67_priced_rows_fields_match": true,
+      "all_30_component_fields_match": true,
+      "all_12_unique_non_tax_terms_retained": true,
+      "each_condition_occurs_once": false,
+      "no_signature_footer_in_conditions": false,
+      "conditions_cite_visible_page_3": false,
+      "vat_cites_visible_page_3": false
+    },
+    "live": {
+      "all_67_priced_rows_fields_match": true,
+      "all_30_component_fields_match": true,
+      "all_12_unique_non_tax_terms_retained": true,
+      "each_condition_occurs_once": false,
+      "no_signature_footer_in_conditions": false,
+      "conditions_cite_visible_page_3": false,
+      "vat_cites_visible_page_3": false
+    },
+    "diagnostic": {
+      "all_67_priced_rows_fields_match": true,
+      "all_30_component_fields_match": true,
+      "all_12_unique_non_tax_terms_retained": true,
+      "each_condition_occurs_once": false,
+      "no_signature_footer_in_conditions": false,
+      "conditions_cite_visible_page_3": false,
+      "vat_cites_visible_page_3": false
+    }
+  },
+  "adversarial_checks": [
+    {
+      "test": "swapped_quantity_and_rate",
+      "source_validation_rejected": false,
+      "record_status": 201,
+      "unsupported_fact_rejected": false,
+      "saved_mutation_retained": true,
+      "no_supplier_recommended": true
+    },
+    {
+      "test": "reversed_venue_exclusion",
+      "source_validation_rejected": false,
+      "record_status": 201,
+      "unsupported_fact_rejected": false,
+      "saved_mutation_retained": true,
+      "no_supplier_recommended": true
+    },
+    {
+      "test": "dropped_all_conditions",
+      "source_validation_rejected": false,
+      "record_status": 201,
+      "unsupported_fact_rejected": false,
+      "saved_mutation_retained": true,
+      "no_supplier_recommended": true
+    }
+  ],
+  "live_model": {
+    "provider_host": "api.ifm.ai",
+    "model": "IFM/K2-Horizon-375B-A23B",
+    "normal_limit_seconds": 60,
+    "normal_latency_ms": 60317,
+    "normal_error": "Configured model request failed: The read operation timed out",
+    "diagnostic_limit_seconds": 180,
+    "diagnostic_latency_ms": 164315,
+    "diagnostic_error": "Configured model returned malformed structured output",
+    "validated_live_responses": 0,
+    "both_used_labelled_table_fallback": true,
+    "usage_and_cost": "unknown; no zero-cost claim"
+  },
+  "ui": {
+    "file_upload": true,
+    "review_rows": 97,
+    "included_components": 30,
+    "recorded_quotation_verified": true,
+    "decision_not_comparable_verified": true,
+    "no_supplier_recommended_verified": true,
+    "reload": "not performed; browser permission declined and browser actions stopped",
+    "progress_indicator": "incorrectly marks earlier stages complete in an incomplete case"
+  },
+  "repository_checks": {
+    "backend_tests_passed": 124,
+    "frontend_tests_passed": 49,
+    "frontend_check": "passed",
+    "frontend_build": "passed",
+    "backend_duration_seconds": 19.91,
+    "warning": "Upstream TestClient/httpx deprecation"
+  },
+  "preservation": {
+    "user_source_records": {
+      "cases": {
+        "count": 4,
+        "unchanged": true
+      },
+      "requirement_versions": {
+        "count": 6,
+        "unchanged": true
+      },
+      "suppliers": {
+        "count": 3,
+        "unchanged": true
+      },
+      "evidence": {
+        "count": 8,
+        "unchanged": true
+      },
+      "quotations": {
+        "count": 5,
+        "unchanged": true
+      },
+      "messages": {
+        "count": 0,
+        "unchanged": true
+      },
+      "documents": {
+        "count": 0,
+        "unchanged": true
+      }
+    },
+    "locked_v12_preserved": true,
+    "locked_v11_preserved": true,
+    "implementation_files_checked": 101,
+    "implementation_drift": []
+  },
+  "product_source_changes": false,
+  "supplier_messages_sent": 0,
+  "purchase_approval": false,
+  "commit_or_push": false,
+  "privacy": "Supplier offer contents, prices, private test databases and provider details are outside the repository; this receipt omits the offer contents and prices",
+  "private_report": "/Users/moe/.codex/visualizations/2026/10/08/01a11c1a-7c33-78d2-89df-c1ba73338998/saqr-supplied-offer-full-test/FULL_TEST_REPORT.md",
+  "limitations": [
+    "No validated live K2 extraction returned",
+    "Final browser reload permission declined",
+    "Live market search and external supplier negotiation were not exercised",
+    "One supplied offer does not establish general accuracy or production readiness"
+  ]
+}

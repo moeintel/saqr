@@ -1,0 +1,266 @@
+{
+  "recorded_utc": "2026-10-09T06:07:38.325592+00:00",
+  "authorization": "User requested remaining repairs; AED and 14 May 2027 explicitly confirmed. Temporary Outlook account selected. No external supplier send authorized.",
+  "overall": "Local repairs and supplied-offer review verified; external search and Saqr mailbox setup still outstanding. Not a production-readiness claim.",
+  "source_sha256": "7c57252e2482b4772a2de75e1b17fb7715257b00c4e14ea42f4e5f67da79b676",
+  "source_pages": 3,
+  "priced_service_entries": 67,
+  "included_components": 30,
+  "conditions_preserved": 12,
+  "quote_acceptance": {
+    "local_passed": 44,
+    "local_total": 44,
+    "live_passed": 44,
+    "live_total": 44,
+    "live_fact_method": "Explicit table facts copied in code; K2 supplies source-linked questions",
+    "latest_source_validator_rechecked_locally": true
+  },
+  "broader_formats": {
+    "real_model_extraction_formats": [
+      "TXT",
+      "CSV",
+      "DOCX",
+      "XLSX"
+    ],
+    "passed_checks": 38,
+    "unreadable_pdf_honestly_rejected": true,
+    "tax_base_note": "TXT/DOCX produced correct conditional VAT scenarios. CSV/XLSX kept the tax base unknown and withheld a total. The test accepts a correct conditional scenario or this explicit unresolved state; it does not require inventing a base.",
+    "failed_attempts_preserved": true
+  },
+  "intake": {
+    "schema_and_unknown_guards": "verified",
+    "unavailable_model_location_fallback": "Unconfirmed; asks buyer instead of defaulting to UAE",
+    "real_model_diagnostic": "Earlier valid K2 proposal retained; latest request timed out and returned a safe fallback",
+    "output_budget": 4096
+  },
+  "repository_checks": {
+    "backend_tests_passed": 168,
+    "frontend_tests_passed": 54,
+    "frontend_check": "passed",
+    "frontend_build": "passed",
+    "warning": "Upstream Starlette TestClient/httpx deprecation"
+  },
+  "browser": {
+    "actual_offer_uploaded_analysed_and_recorded": true,
+    "five_role_workspaces_checked": true,
+    "current_original_database_upgrade_verified": true,
+    "restart_persistence_verified": true,
+    "fresh_page_cached_missing_export_fixed": true,
+    "buyer_labels_in_supplier_decision_and_portfolio_views": true,
+    "long_source_value_replaced_with_readable_summary": true,
+    "full_portfolio_assumption_label_visible": true,
+    "screenshots_saved_outside_repository": true
+  },
+  "preservation": {
+    "recorded_utc": "2026-10-09T06:05:46.613874+00:00",
+    "approved_changes": [
+      {
+        "path": "backend/src/saqr/contracts/commercial.py",
+        "before_sha256": "867b01351a897b541c92e96de1e15b2bbcfa0d4baaa35203416f511bac3cd516",
+        "after_sha256": "fe798b67856b3aefe6eb9cbd893e6907c42bf19ff5301cf710ac54c7f73ebc4e"
+      },
+      {
+        "path": "backend/src/saqr/agents/commercial_analysis.py",
+        "before_sha256": "ab5f17b7df10549f8656163586dcd2c109c5fdc32ba98b5507e181f73b99532f",
+        "after_sha256": "4fcf7ff434642e8583161bd04f1f1638158d825e7723f5a2d4af14f50441494f"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "before_sha256": "c739450cd36a3dac8380fdc49feb5a9a6f7ce121251f6fa2d30b1c938e303624",
+        "after_sha256": "71c715ad5a3da6fdc5a45c3de64ca0f35aabc224d099cada0dd777b31af7f554"
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "before_sha256": "83a71fa8972d4ef0ada87afd43546421673feb2e6e79c8c11b69508129c704af",
+        "after_sha256": "5bbb06f5799ec66cc2fa6d5c383ed2c2b9a06f94ec184e0f4800fa089d5e0156"
+      },
+      {
+        "path": "web/src/agents/workspace.js",
+        "before_sha256": "78b788db07d11ea4a104bdd3922f3af3b6fdbcc7a8b17ac1ee93361157945912",
+        "after_sha256": "af5d816127ce520160427bfe767668cb672ea48dd86964bc0371ba1c38f303c9"
+      },
+      {
+        "path": "tests/integration/test_commercial_intelligence.py",
+        "before_sha256": "cd4b0814650311ac0f51f2fcdae932f9ba306deb4cbe6575e6e200d2161cfd80",
+        "after_sha256": "379a1f73ed5ce1aef24a0ced6bd4381aef65eed8bb94447961d28b3d71f24f1f"
+      },
+      {
+        "path": "tests/recovery/test_restart_and_outbox.py",
+        "before_sha256": "f1b49f5a18001546547575bfbe75d5f9c071de6fd73602d5c98eb92e3e08ac86",
+        "after_sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0"
+      },
+      {
+        "path": "web/tests/agent-workspaces.test.js",
+        "before_sha256": "a15bbf600c447ac40967b35bcbf2e39bf86044eea0d9f8cd43fce8153ff506d1",
+        "after_sha256": "722404ec0aa6a100d383a6a94b8238bbceddf980fbd159ce86e48e7ca0fb90d8"
+      },
+      {
+        "path": "backend/src/saqr/workflows/case_flow.py",
+        "before_sha256": "2d2a78bb9ff0f7bc21b66033d9fc089bfa5ce4fafb9b1fff381b88e9cdb3c041",
+        "after_sha256": "60bbbf2374d42d1912ddc96cc16bca872ee9b89b2e6858ae64803376d7355b95"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "before_sha256": "62b5659f9044124ab45bb5be748d2155786e44d682e33e18987ea702bd736f97",
+        "after_sha256": "f75d78bdad3a06e43ae11185ebb6e4e681766bb370a44c52aa163b2e2ccfc2a5"
+      },
+      {
+        "path": "backend/src/saqr/storage/database.py",
+        "before_sha256": "bc0d48ad8668d2a9f2d86b42ef1998e03449ef7d53e0f7358d5c7d72b20f829b",
+        "after_sha256": "f8b54d6c0032ec400c3aefbc931f5de666ba7a3fcd2cddad7ef4a0c9aa41aa2f"
+      },
+      {
+        "path": "tests/unit/test_storage_hardening.py",
+        "before_sha256": "b48fa8e293c6e94f6b6d1b429f195fd8219b3049129476e87364fb2ec52ec501",
+        "after_sha256": "91a59272bade626dc6b0735bad7b37ff017f049d90e37cb92abee449279604f2"
+      },
+      {
+        "path": "web/src/cases/workspace.js",
+        "before_sha256": "66369c291f1d9b06d0b574381a74709ce0a83cbe72a07afad99a3889813d4a02",
+        "after_sha256": "746269147217c7f64b1c57108ccaa3c97e0befeedb9a71d3694c0fc54eee23f9"
+      },
+      {
+        "path": "web/src/cases/presentation.js",
+        "before_sha256": "898eece344513b071cb203cc00cf805cd7c65333d81cbb62af45f1b2051c1f5c",
+        "after_sha256": "3ef9fa9b61d9f54aaf5cc80b99040dc2c334aaff77b119f1a5700643c61a5ece"
+      },
+      {
+        "path": "web/src/comparisons/table.js",
+        "before_sha256": "cd71093160b8ccd3f817533c60e5afd700e937ec8e5095303159ea95f6fa7f35",
+        "after_sha256": "55954a7a822c2ec86337cc02ede5eeb3d23f5b7e6a2b97db7686ee54449577f5"
+      },
+      {
+        "path": "web/src/portfolio.js",
+        "before_sha256": "961ab63ce56ee88787689b11a521ae5e8c008df706129fc3497d373fba981c9b",
+        "after_sha256": "bfc0536059e8bfd630f02c605be9e26260c69392505947e665510fd75cfccb23"
+      },
+      {
+        "path": "backend/src/saqr/integrations/documents/parser.py",
+        "before_sha256": "317c12721d8827e72877dd69878febdfdbb7946b90b73aea262a8f51edea1032",
+        "after_sha256": "705087151f789e7604107986e3a0e5988ad7b8de28cc27ca5f77c4ffa301eea1"
+      },
+      {
+        "path": "tests/unit/test_document_pages.py",
+        "before_sha256": "49f972e2a6ff31584e1dec792275dddbcf5a0bfa53917e0075a9127d3d89ea6a",
+        "after_sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+      },
+      {
+        "path": "web/src/app.js",
+        "before_sha256": "cd90078473a2712814e58661a0d3a61077e70805b0d00f45897e76a0613e5171",
+        "after_sha256": "4638effa32b70b3424ad4fa3d01c70574e17480112120aea836d4ca02acd60cf"
+      },
+      {
+        "path": "web/src/index.html",
+        "before_sha256": "27ac67b6b70e482f847af8101be84c4fc93d85fcc1d5d4430b2fd6f88216d31e",
+        "after_sha256": "d5a266a18649232c7a1cf681516a2d2c3f3abd6b1e571d218d44530ef39da6fb"
+      },
+      {
+        "path": "web/src/cases/desk.js",
+        "before_sha256": "cc87a2028cdbc176bd8c1773945335e33910e40049b111d61884d9a23b0880d8",
+        "after_sha256": "7ae221224bf92813536bd91a7a2ebb9dbb5b0b8ef280f5e43d0cdcb350731482"
+      },
+      {
+        "path": "web/src/components/source-inspector.js",
+        "before_sha256": "542b2ef04ec62e49270b27fa5d8cd11fe75912dd768f3a84394c23c05a02ff8e",
+        "after_sha256": "810b4291162d5e2c8ca67085a2f153efb24f3f4e9ebf84c2ccba7a51bf3b0344"
+      },
+      {
+        "path": "web/src/components/workflow-view.js",
+        "before_sha256": "c36ae4537e1db22b8898a9b1a066df6e1b4240e02f5bad4d484d5578c9225790",
+        "after_sha256": "81dc94e5662516b52eac2906d509daf750284803b1a2d5e2c4400be2e1e953a0"
+      },
+      {
+        "path": "web/src/styles.css",
+        "before_sha256": "e5d6434ff69161cb4fa1e2d95a69c8a0df8b97aa029991729e79eb556d3c2772",
+        "after_sha256": "3072d42f6f5c53a5941e51902093ff2ee181cd093c2f7fb60dbc2c9d1d4f7ca8"
+      },
+      {
+        "path": "Justfile",
+        "before_sha256": "5a57924327c89a58edda183b8cfbebe5ac2e8b13fa77fe5d7d8eeaceacbe51ed",
+        "after_sha256": "176481827243381a11fa137dae156427dce7b30e4aa132f4a734370d1a8576bc"
+      },
+      {
+        "path": "backend/migrations/008_analysis_quotation_link.sql",
+        "before_sha256": null,
+        "after_sha256": "8aadab2357d4912dc8fb06836039afeb0124bfa4098a1c2914d9967247cd6a4a"
+      }
+    ],
+    "before_versions_verified": true,
+    "final_delta_reverse_check": "passed",
+    "new_delta_whitespace_check": "passed",
+    "locks": {
+      "v1.2": true,
+      "v1.1": true
+    },
+    "active_copy_files_checked": 14,
+    "active_copy_drift": [],
+    "original_records_preserved": {
+      "cases": {
+        "previous_rows": 4,
+        "current_rows": 5,
+        "all_original_rows_unchanged": true
+      },
+      "requirement_versions": {
+        "previous_rows": 6,
+        "current_rows": 7,
+        "all_original_rows_unchanged": true
+      },
+      "suppliers": {
+        "previous_rows": 3,
+        "current_rows": 4,
+        "all_original_rows_unchanged": true
+      },
+      "evidence": {
+        "previous_rows": 8,
+        "current_rows": 9,
+        "all_original_rows_unchanged": true
+      },
+      "quotations": {
+        "previous_rows": 5,
+        "current_rows": 6,
+        "all_original_rows_unchanged": true
+      },
+      "messages": {
+        "previous_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_unchanged": true
+      },
+      "documents": {
+        "previous_rows": 0,
+        "current_rows": 1,
+        "all_original_rows_unchanged": true
+      },
+      "case_runs": {
+        "previous_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_unchanged": true
+      }
+    },
+    "user_workspace_checks_passed": 23,
+    "user_workspace_checks_total": 23,
+    "runtime": [
+      "API: running (PID 7723)",
+      "Worker: running (PID 7724)",
+      "Health: responding at http://127.0.0.1:4310/api/health"
+    ],
+    "no_supplier_messages_or_purchase": true,
+    "commit_or_push": false,
+    "external_setup_remaining": [
+      "Saqr live supplier-search adapter and chosen service",
+      "Saqr Microsoft mailbox OAuth/app registration; Codex Outlook profile verification is a separate connection"
+    ],
+    "known_model_limit": "Latest isolated K2 intake request timed out; transparent manual-confirmation fallback returned no invented location."
+  },
+  "temporary_mailbox": {
+    "profile_verified_through_Codex_connector": true,
+    "Saqr_backend_connected": false,
+    "messages_read": 0,
+    "supplier_messages_sent": 0
+  },
+  "pending": [
+    "Choose and connect a live supplier-search service",
+    "Configure Saqr Microsoft mailbox integration and authorized OAuth connection",
+    "Supplier confirmation of currency, delivery, scope, VAT base and commercial terms"
+  ],
+  "privacy": "Repository audit omits private offer contents and amounts, mailbox identity, databases, attachments and API keys. Detailed user evidence stays in a private local artifact."
+}

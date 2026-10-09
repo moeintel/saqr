@@ -1,0 +1,1191 @@
+import { api } from "./api.js";
+import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-offer-repairs";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261009-agents-4";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-offer-repairs";
+import {
+  decisionState,
+  importantRequirements,
+  label,
+  requirementText,
+  workState,
+} from "./cases/presentation.js?v=20261009-agents-4";
+import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-agents-4";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-offer-repairs";
+import { bindRequestForm } from "./requests/form.js";
+import { authorityPayload } from "./cases/authority.js";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-project-copy";
+import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
+import {projectEntryPath} from "./ai-project/navigation.js?v=20261008-project-copy";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
+import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-agents-4";
+
+const $ = (id) => document.getElementById(id);
+const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
+const PORTFOLIO_PAGES = new Set(["cases", "suppliers", "quotations", "knowledge"]);
+const aliases = { overview: "desk", requirements: "desk", activity: "desk", conversations: "suppliers", comparison: "decision", knowledge: "evidence" };
+const VISUAL_PROFILE_KEY = "saqr.visualProfile";
+const VISUAL_STYLES = new Set(["precision", "editorial", "command"]);
+const APPEARANCES = new Set(["light", "dark"]);
+let preferenceWarning = null;
+let settingsDialogContext = null;
+let navigationIndex = history.state?.saqrIndex || 0;
+let restoringSettingsHistory = false;
+const readPreference = (key) => {
+  try { return localStorage.getItem(key); }
+  catch { preferenceWarning = "Browser storage is unavailable. Preferences will last for this session only."; return null; }
+};
+const savePreference = (key, value) => {
+  try { localStorage.setItem(key, value); preferenceWarning = null; return true; }
+  catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
+};
+const state = {
+  cases: [], current: null, page: "desk", tab: "desk", supplier: null,
+  systemCaseId: null, session: null,
+  preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+  settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
+  administrationError: null, academicSettings: null, academicError: null,
+  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
+  portfolioSummary: null, portfolioData: null, portfolioSearch: null,
+  portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
+  portfolioRegion: "", portfolioStage: "", portfolioState: "", portfolioActivity: null,
+  portfolioPageNotice: null,
+  lastPortfolioSuccess: null, pollFailures: 0, nextPollAt: 0,
+  person: readPreference("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
+  reducedMotion: readPreference("saqr.reducedMotion") === "true",
+  motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0, editEpoch: 0,
+};
+const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
+let toastTimer;
+let sourceReturnFocus;
+let journeyReplayTimer;
+let portfolioSearchTimer;
+let deskLeaseTimer;
+let portfolioLoadSequence = 0;
+let pollInFlight = false;
+let portfolioRequests = 0;
+const systemMotionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+const motionIsReduced = () => state.reducedMotion || Boolean(systemMotionPreference?.matches);
+
+function applyVisualProfile({ style, appearance } = {}) {
+  const root = document.documentElement;
+  const nextStyle = VISUAL_STYLES.has(style) ? style : root.dataset.visualStyle || "precision";
+  const nextAppearance = APPEARANCES.has(appearance) ? appearance : root.dataset.appearance || "light";
+  root.dataset.visualStyle = nextStyle;
+  root.dataset.appearance = nextAppearance;
+  savePreference(VISUAL_PROFILE_KEY, JSON.stringify({ style: nextStyle, appearance: nextAppearance }));
+  const capitalize = (value) => `${value[0].toUpperCase()}${value.slice(1)}`;
+  if ($("appearance-summary")) $("appearance-summary").textContent = `${capitalize(nextStyle)} · ${capitalize(nextAppearance)}`;
+  document.querySelector('meta[name="theme-color"]').content = nextAppearance === "dark" ? "#07141b" : "#f4f1e9";
+  document.querySelectorAll("button[data-visual-style]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.visualStyle === nextStyle)));
+  document.querySelectorAll("button[data-appearance]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.appearance === nextAppearance)));
+}
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => ($("toast").hidden = true), 6000);
+}
+function showError(error, container) {
+  const node = container?.querySelector(".form-error") || container?.querySelector(".generation-error");
+  if (node) { node.textContent = error.message; node.hidden = false; return; }
+  $("global-error").querySelector("span").textContent = error.message;
+  $("global-error").hidden = false;
+}
+function canNavigate() {
+  if (state.busy) { toast("Wait for the current request to finish."); return false; }
+  if (state.dirty && !window.confirm("Leave these unsaved edits? Saved wording and case records will be retained.")) return false;
+  return !$("settings-dialog").open || closeSettingsDialog();
+}
+function applyMotionPreference() {
+  document.documentElement.classList.toggle("reduced-motion", motionIsReduced());
+  $("reduce-motion").setAttribute("aria-pressed", String(state.reducedMotion));
+  $("reduce-motion").textContent = state.reducedMotion
+    ? "Use recorded motion"
+    : systemMotionPreference?.matches ? "System is reducing motion" : "Reduce motion";
+}
+function settingsMarkup() {
+  return renderSettingsCenter({
+    active: state.settingsTab, section:state.settingsPage, search:state.settingsSearch,
+    notice:state.settingsNotice, principal:state.session?.principal,
+    systemRecord:state.systemRecord, systemError:state.systemError,
+    personal: state.preferences,
+    administration: state.administration,
+    administrationError: state.administrationError,
+    academic: state.academicSettings,
+    academicError: state.academicError,
+    roles: state.session?.principal?.roles || [],
+    systemReducedMotion: systemMotionPreference?.matches || false,
+    warning: preferenceWarning,
+  });
+}
+
+function applyPersonalSettings() {
+  const values = state.preferences?.values;
+  if (!values) return;
+  state.person = values.assistant;
+  state.reducedMotion = Boolean(values.reduced_motion);
+  document.documentElement.dataset.textScale = values.text_scale;
+  applyVisualProfile({ style: values.visual_style, appearance: values.appearance });
+  savePreference("saqr.assistantAppearance", state.person);
+  savePreference("saqr.reducedMotion", String(state.reducedMotion));
+  savePreference("saqr.textScale", values.text_scale);
+  savePreference("saqr.startDestination", values.start_destination);
+  applyMotionPreference();
+}
+
+function legacyPreferences() {
+  let profile = {};
+  try { profile = JSON.parse(readPreference(VISUAL_PROFILE_KEY) || "{}"); } catch { profile = {}; }
+  return {
+    visual_style: VISUAL_STYLES.has(profile.style) ? profile.style : "precision",
+    appearance: APPEARANCES.has(profile.appearance) ? profile.appearance : "light",
+    reduced_motion: readPreference("saqr.reducedMotion") === "true",
+    assistant: readPreference("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
+    text_scale: ["standard", "large", "larger"].includes(readPreference("saqr.textScale")) ? readPreference("saqr.textScale") : "standard",
+    start_destination: readPreference("saqr.startDestination") === "last_workspace" ? "last_workspace" : "command",
+    legacy_import: true,
+  };
+}
+
+async function hydratePreferences() {
+  state.preferences = await api.preferences();
+  if (!state.preferences.legacy_imported) {
+    state.preferences = await api.updatePreferences(legacyPreferences());
+  }
+  applyPersonalSettings();
+}
+
+async function savePersonalSetting(key, rawValue) {
+  if(state.busy)return;
+  const value = key === "reduced_motion" ? rawValue === "true" : rawValue;
+  state.busy=true;
+  const controls=[...document.querySelectorAll('[data-setting-key]')];
+  controls.forEach(b=>{b.disabled=true;});
+  const feedback=document.querySelector('.settings-feedback');
+  feedback.hidden=false;feedback.textContent='Saving preference…';
+  try {
+    state.preferences=await api.updatePreferences({[key]:value});
+    applyPersonalSettings();state.settingsNotice='Preference saved to your profile.';
+    renderSettings(true,{key,value:rawValue});
+  } catch(error) { feedback.textContent='Preference was not saved. Your previous choice is retained.';showError(error,$('secondary-workspace')); }
+  finally {state.busy=false;controls.forEach(b=>{if(b.isConnected)b.disabled=false;});
+    if(controls.some(b=>b.isConnected)) controls.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===rawValue)?.focus({preventScroll:true});
+  }
+}
+function renderNavigation() {
+  $("case-count").textContent = state.cases.length;
+  $("sourcing-desk").setAttribute("aria-current", state.page === "desk" ? "page" : "false");
+  for (const page of PORTFOLIO_PAGES) {
+    $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
+  }
+  $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
+  $("new-request").hidden = state.page === "desk";
+  $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
+  $("case-list").innerHTML = state.cases.map((item) => {
+    const work = workState(item);
+    return `<button type="button" data-case="${item.id}" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
+  }).join("");
+}
+function renderDesk({ playFalcon = false } = {}) {
+  const cases = state.deskMode === "recorded" && state.portfolioSummary
+    ? state.portfolioSummary.items
+    : state.cases;
+  $("desk-workspace").innerHTML = renderSourcingDesk(cases, {
+    filter: state.filter,
+    region: state.deskRegion,
+    agent: state.deskAgent,
+    caseId: state.deskCase,
+    mode: state.deskMode,
+    loadError: state.loadError || state.portfolioError,
+    summary: state.portfolioSummary,
+    launchCases: state.cases,
+    activity: state.portfolioActivity,
+    playFalcon,
+  });
+  clearTimeout(deskLeaseTimer);
+  if (state.deskMode === "recorded") {
+    const deadlines = cases
+      .filter((item) => item.execution?.case_processing && item.execution.lease_until)
+      .map((item) => new Date(item.execution.lease_until).getTime() - Date.now())
+      .filter((delay) => delay > 0);
+    if (deadlines.length) deskLeaseTimer = setTimeout(renderDesk, Math.min(...deadlines) + 20);
+  }
+}
+async function refreshCases({ silent = false } = {}) {
+  const previousLoadError = state.loadError;
+  try {
+    const cases = await api.listCases();
+    const changed = JSON.stringify(cases) !== JSON.stringify(state.cases);
+    const previousPortfolio = portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const previousPortfolioError = state.portfolioError;
+    state.cases = cases;
+    const [summaryResult, activityResult] = await Promise.allSettled([
+      api.portfolio({ data_class: "recorded", limit: 100 }),
+      api.portfolioActivity({ data_class: "recorded", limit: 8 }),
+    ]);
+    if (summaryResult.status === "fulfilled") {
+      state.portfolioSummary = summaryResult.value;
+      state.lastPortfolioSuccess = state.portfolioSummary.as_of;
+      state.portfolioError = null;
+    } else {
+      state.portfolioError = summaryResult.reason.message;
+    }
+    if (activityResult.status === "fulfilled") state.portfolioActivity = activityResult.value;
+    else if (!state.portfolioError) state.portfolioError = activityResult.reason.message;
+    const portfolioChanged = previousPortfolio !== portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const errorChanged = previousPortfolioError !== state.portfolioError || previousLoadError !== null;
+    state.loadError = null;
+    if (changed || !state.hydrated) renderNavigation();
+    if (state.page === "desk" && (changed || portfolioChanged || errorChanged || !state.hydrated)) renderDesk();
+    return true;
+  } catch (error) {
+    state.loadError = error.message;
+    if (state.page === "desk" && previousLoadError !== state.loadError) renderDesk();
+    if (!silent) throw error;
+    return false;
+  }
+}
+function renderHeader() {
+  const data = state.current;
+  const work = workState(data);
+  const decision = decisionState(data);
+  $("case-title").textContent = currentTitle(data);
+  $("case-reference").textContent = data.id.slice(-8).toUpperCase();
+  $("data-label").textContent = data.data_label === "development_fixture" ? "DEVELOPMENT REPLAY · ILLUSTRATIVE DATA" : `${data.category} · ${data.jurisdiction}`;
+  $("case-work-status").textContent = work.label;
+  $("case-work-status").className = `state-badge ${work.tone}`;
+  $("case-decision-status").textContent = decision.label;
+  $("case-decision-status").className = `state-badge ${decision.tone}`;
+  const requirements = importantRequirements(data, 3);
+  const mandatoryCount = data.requirements.requirements.filter(
+    (item) => item.mandatory,
+  ).length;
+  $("case-facts").innerHTML = `<div><span>Current request</span><strong>${requirements.length ? requirements.map((item) => escape(requirementText(item, { includeLabel: false }))).join(" · ") : "Not recorded"}</strong><small>${escape(label(data.category))} · ${escape(data.jurisdiction)}</small></div><div><span>Requirement set</span><strong>Version ${data.active_requirement_version}</strong><small>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}</small></div><div><span>Supplier position</span><strong>${data.suppliers.length} ${data.suppliers.length === 1 ? "candidate" : "candidates"}</strong><small>${escape(decision.label)}</small></div><div><span>Commercial authority</span><strong>Buyer decides</strong><small>No purchase authority delegated</small></div>`;
+}
+function renderCase() {
+  renderHeader();
+  $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion);
+  $("case-tabs").querySelectorAll("[data-tab]").forEach((button) => {
+    const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && state.tab.startsWith("agent-"));
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+  $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
+  $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, health: state.health });
+  state.dirty = false;
+  $("refresh-notice").hidden = true;
+}
+function showPage(page) {
+  state.page = page;
+  $("app").dataset.settingsOpen = String(page === "settings");
+  $("desk-workspace").hidden = page !== "desk";
+  $("case-workspace").hidden = page !== "case";
+  $("secondary-workspace").hidden = !["settings", ...PORTFOLIO_PAGES].includes(page);
+  renderNavigation();
+  const destination = page === "case" ? "desk" : page;
+  if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+    state.preferences.values.last_workspace = destination;
+    api.updatePreferences({ last_workspace: destination }).then((saved) => { state.preferences = saved; }).catch(() => {});
+  }
+}
+function updateUrl(mode = "replace") {
+  const params = new URLSearchParams();
+  if (state.page === "case" && state.current) {
+    params.set("case", state.current.id); params.set("view", state.tab);
+    if ((state.tab === "suppliers" || state.tab.startsWith("agent-")) && state.supplier) params.set("supplier", state.supplier);
+  } else {
+    params.set("view", state.page);
+    if (state.page === "settings") {
+      params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
+      if (state.systemCaseId) params.set("case_id", state.systemCaseId);
+    }
+    if (PORTFOLIO_PAGES.has(state.page)) {
+      if (state.portfolioQuery) params.set("q", state.portfolioQuery);
+      if (state.portfolioDataClass !== "recorded") params.set("data_class", state.portfolioDataClass);
+      if (state.portfolioRegion) params.set("region", state.portfolioRegion);
+      if (state.portfolioStage) params.set("stage", state.portfolioStage);
+      if (state.portfolioState) params.set("state", state.portfolioState);
+    }
+    if (state.page === "desk") {
+      if (state.deskMode !== "recorded") params.set("mode", state.deskMode);
+      if (state.deskRegion !== "all") params.set("region", state.deskRegion);
+      if (state.deskAgent !== "all") params.set("agent", state.deskAgent);
+      if (state.deskCase !== "all") params.set("selected_case", state.deskCase);
+      if (state.filter !== "All") params.set("state", state.filter);
+    }
+  }
+  if(mode === "push") navigationIndex += 1;
+  history[`${mode}State`]({...history.state,saqrIndex:navigationIndex}, "", `?${params}`);
+}
+function openDesk(navigate = true) {
+  if (navigate && !canNavigate()) return;
+  ++state.openEpoch;
+  state.current = null; state.supplier = null; state.workflowExpanded = false;
+  showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
+  window.scrollTo(0, 0);
+  $("workspace").focus({ preventScroll: true });
+}
+function applyDeskParams(params) {
+  state.deskMode = params.get("mode") === "scenario" ? "scenario" : "recorded";
+  state.deskRegion = params.get("region") || "all";
+  state.deskAgent = params.get("agent") || "all";
+  state.deskCase = params.get("selected_case") || "all";
+  state.filter = validDeskFilter(params.get("state"));
+}
+function validDeskFilter(value) {
+  return ["All", "Needs you", "In progress", "Ready", "Waiting"].includes(value) ? value : "All";
+}
+function renderPortfolioPage() {
+  const active = document.activeElement;
+  const restoreSearch = active?.id === "portfolio-search-input";
+  const selection = restoreSearch ? [active.selectionStart, active.selectionEnd] : null;
+  const scrollY = window.scrollY;
+  $("secondary-workspace").innerHTML = renderPortfolioWorkspace(
+    state.page,
+    { summary: state.portfolioSummary, data: state.portfolioData, search: state.portfolioSearch },
+    {
+      query: state.portfolioQuery, error: state.portfolioError,
+      dataClass: state.portfolioDataClass, region: state.portfolioRegion,
+      stage: state.portfolioStage, state: state.portfolioState,
+      pageNotice: state.portfolioPageNotice,
+    },
+  );
+  if (restoreSearch) {
+    const input = $("portfolio-search-input");
+    input?.focus({ preventScroll: true });
+    if (input && selection.every((value) => value != null)) input.setSelectionRange(...selection);
+  }
+  window.scrollTo(0, scrollY);
+}
+async function refreshPortfolio({ query = state.portfolioQuery, preserve = true, append = false } = {}) {
+  const page = state.page;
+  if (!PORTFOLIO_PAGES.has(page)) return;
+  const cursor = append ? state.portfolioData?.next_cursor : null;
+  if (append && !cursor) return;
+  const epoch = state.openEpoch;
+  const sequence = ++portfolioLoadSequence;
+  const previousContent = portfolioContentFingerprint([
+    state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+  ]);
+  const previousError = state.portfolioError;
+  const params = {
+    data_class: state.portfolioDataClass, region: state.portfolioRegion,
+    stage: state.portfolioStage, state: state.portfolioState, limit: 50,
+  };
+  portfolioRequests += 1;
+  try {
+    const pageParams = append ? { ...params, cursor } : params;
+    const summaryPromise = append ? Promise.resolve(state.portfolioSummary) : api.portfolio(params);
+    const dataPromise = page === "cases" ? api.portfolio(pageParams)
+      : page === "suppliers" ? api.portfolioSuppliers(pageParams)
+        : page === "quotations" ? api.portfolioQuotations(pageParams)
+          : api.portfolioKnowledge(pageParams);
+    const searchPromise = !append && query.trim().length >= 2
+      ? api.search(query.trim(), { ...params, limit: 20 })
+      : Promise.resolve(append ? state.portfolioSearch : null);
+    const [summary, data, search] = await Promise.all([summaryPromise, dataPromise, searchPromise]);
+    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence) return;
+    state.portfolioSummary = summary;
+    if (append) {
+      const merged = new Map();
+      for (const item of [...(state.portfolioData?.items || []), ...data.items]) merged.set(item.id, item);
+      const duplicateCount = (state.portfolioData?.items.length || 0) + data.items.length - merged.size;
+      state.portfolioData = { ...data, items: [...merged.values()] };
+      state.portfolioPageNotice = duplicateCount
+        ? `${duplicateCount} changed record ${duplicateCount === 1 ? "was" : "were"} refreshed while paging.`
+        : null;
+    } else {
+      state.portfolioData = data;
+      state.portfolioPageNotice = null;
+    }
+    state.portfolioSearch = search;
+    state.portfolioError = null;
+    state.lastPortfolioSuccess = summary.as_of;
+    state.pollFailures = 0;
+    state.nextPollAt = 0;
+    const contentChanged = previousContent !== portfolioContentFingerprint([
+      state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+    ]);
+    if (!preserve || contentChanged || previousError !== state.portfolioError) renderPortfolioPage();
+  } catch (error) {
+    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence) return;
+    state.portfolioError = error.message;
+    if (!preserve || !state.portfolioData) state.portfolioData = null;
+    if (!preserve || previousError !== state.portfolioError) renderPortfolioPage();
+    throw error;
+  } finally {
+    portfolioRequests -= 1;
+  }
+}
+async function openPortfolio(page, navigate = true, options = {}) {
+  if (!PORTFOLIO_PAGES.has(page)) return;
+  if (navigate && !canNavigate()) return;
+  ++state.openEpoch;
+  state.current = null;
+  state.supplier = null;
+  if (Object.hasOwn(options, "query")) state.portfolioQuery = options.query || "";
+  if (Object.hasOwn(options, "dataClass")) state.portfolioDataClass = options.dataClass === "fixture" ? "fixture" : "recorded";
+  if (Object.hasOwn(options, "region")) state.portfolioRegion = options.region || "";
+  if (Object.hasOwn(options, "stage")) state.portfolioStage = options.stage || "";
+  if (Object.hasOwn(options, "state")) state.portfolioState = options.state || "";
+  state.portfolioData = null;
+  state.portfolioSearch = null;
+  state.portfolioPageNotice = null;
+  showPage(page);
+  updateUrl(navigate ? "push" : "replace");
+  $("secondary-workspace").innerHTML = '<div class="desk-loading" role="status">Loading recorded sourcing state…</div>';
+  try { await refreshPortfolio({ preserve: false }); }
+  catch { /* The portfolio renderer shows the bounded failure state. */ }
+  window.scrollTo(0, 0);
+  $("workspace").focus({ preventScroll: true });
+}
+async function openSettings(tab="personal", navigate=true, caseId=null, section="") {
+  if (navigate && !canNavigate()) return;
+  if(state.page!=='settings') state.settingsOrigin={page:state.page,id:state.current?.id,tab:state.tab,supplier:state.supplier};
+  const epoch=++state.openEpoch;
+  const route=resolveSettingsRoute(tab,section);
+  state.current=null;state.supplier=null;state.dirty=false;
+  state.settingsTab=route.workspace;state.settingsPage=route.section;
+  state.systemCaseId=route.workspace==='administration'?caseId:null;
+  showPage('settings');updateUrl(navigate?'push':'replace');
+  if(!state.busy) renderSettings();
+  if(route.workspace==='administration') {
+    let snapshot=null,error=null,record=null,recordError=null;
+    try { snapshot=await api.administration(); } catch(err) {error=err.message;}
+    if(route.section==='operations') {
+      try {record=await api.systemRecord(caseId);} catch(err){recordError=err.message;}
+    }
+    if(epoch!==state.openEpoch||state.page!=='settings')return;
+    state.administration=snapshot;state.administrationError=error;
+    state.systemRecord=record;state.systemError=recordError;
+  } else if(route.workspace==='academic') {
+    let snapshot=null,error=null;
+    try {const [evidence,registry]=await Promise.all([api.researchEvidence(),api.academicRegistry()]);snapshot={...evidence,registry};}
+    catch(err){error=err.message;}
+    if(epoch!==state.openEpoch||state.page!=='settings')return;
+    state.academicSettings=snapshot;state.academicError=error;
+  }
+  if(epoch!==state.openEpoch||state.page!=='settings')return;
+  renderSettings();window.scrollTo(0,0);$('settings-page-title')?.focus({preventScroll:true});
+}
+function renderSettings(preserveFocus = false, preference = null) {
+  const focus = document.activeElement;
+  const key = preference?.key || focus?.dataset?.settingKey, value = preference?.value ?? focus?.dataset?.settingValue;
+  const scroll = window.scrollY;
+  $('secondary-workspace').innerHTML = settingsMarkup();
+  if (preserveFocus && key) {
+    const choices=[...document.querySelectorAll('[data-setting-key]')];
+    (choices.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===value) || choices.find(b=>b.dataset.settingKey===key))?.focus({preventScroll:true});
+    window.scrollTo(0,scroll);
+  }
+}
+function closeSettingsDialog() {
+  if (state.busy) { toast('Wait for the current request to finish.'); return false; }
+  if (state.settingsDirty) {
+    if(!$('settings-dialog').querySelector('[data-settings-discard]')) {
+      $('settings-dialog').insertAdjacentHTML('beforeend', '<div class="note amber settings-discard" data-settings-discard role="alert"><div><strong>Discard unsaved Settings edits?</strong><p>Saved records will be retained. Your unsaved form values remain visible above.</p><div class="dialog-actions"><button type="button" class="btn" data-settings-action="keep-editing">Keep editing</button><button type="button" class="btn danger" data-settings-action="discard">Discard edits</button></div></div></div>');
+      $('settings-dialog').querySelector('[data-settings-action="keep-editing"]').focus();
+    }
+    return false;
+  }
+  state.settingsDirty = false;
+  $('settings-dialog').close();
+  settingsDialogContext = null;
+  return true;
+}
+function openSettingsDialog(kind, extra = {}) {
+  settingsDialogContext = {kind,...extra};
+  state.settingsDirty = false;
+  $('settings-dialog').innerHTML = renderSettingsDialog(kind, {
+    administration:state.administration, academic:state.academicSettings, ...extra,
+  });
+  if (!$('settings-dialog').open) $('settings-dialog').showModal();
+  $('settings-dialog-title').focus();
+}
+function reviewSettingsChange(review) {
+  const previous = settingsDialogContext;
+  openSettingsDialog('review', {review, previous});
+  state.settingsDirty = Boolean(review.back);
+}
+async function settingsMutation(action, operation, {dialog = true} = {}) {
+  if (state.busy) return;
+  const container = dialog ? $('settings-dialog') : $('secondary-workspace');
+  const returnFocus=document.activeElement;
+  const errorNode = container.querySelector('.form-error');
+  if (errorNode) errorNode.hidden = true;
+  const controls = [...container.querySelectorAll('button,input,select,textarea')].map(node => [node,node.disabled]);
+  controls.forEach(([node]) => { node.disabled=true; });
+  state.busy = true;
+  container.setAttribute('aria-busy','true');
+  try {
+    state.settingsNotice = null;
+    const result = await operation();
+    state.settingsDirty = false;
+    if (dialog) { $('settings-dialog').close(); settingsDialogContext=null; }
+    state.settingsNotice ||= action;
+    // Refresh the current page from persisted records; no optimistic authority changes.
+    await openSettings(state.settingsTab, false, state.systemCaseId, state.settingsPage);
+    return result;
+  } catch(error) { showError(error,container); }
+  finally {
+    state.busy=false;
+    container.removeAttribute('aria-busy');
+    controls.forEach(([node,disabled]) => { if (node.isConnected) node.disabled=disabled; });
+    if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+  }
+}
+async function returnToSourcing() {
+  if (!canNavigate()) return;
+  const origin = state.settingsOrigin;
+  if (origin?.page === 'case') await openCase(origin.id,origin.tab,true,origin.supplier);
+  else if (PORTFOLIO_PAGES.has(origin?.page)) await openPortfolio(origin.page);
+  else openDesk();
+}
+async function handleSettingsAction(control) {
+  const action = control.dataset.settingsAction, id = control.dataset.id;
+  if(action==='project-documents') { openProjectDocuments(); return; }
+  if(action==='back') { await returnToSourcing(); return; }
+  if(action==='keep-editing') { $('settings-dialog').querySelector('[data-settings-discard]')?.remove();$('settings-dialog').querySelector('input,textarea,select')?.focus();return; }
+  if(action==='discard') { state.settingsDirty=false;closeSettingsDialog();return; }
+  if(action==='close') { closeSettingsDialog(); return; }
+  if(action==='refresh') {
+    if(canNavigate()) await openSettings(state.settingsTab,false,state.systemCaseId,state.settingsPage);
+    return;
+  }
+  if(action==='logout') { if(canNavigate()) { await api.logout(); location.assign('/?view=desk'); } return; }
+  if(action==='open-case') { await openCase(id); return; }
+  if(action==='trace-all') { await openSettings('administration',true,null,'operations'); return; }
+  if(action==='person') {
+    const person=state.administration.people.find(p=>p.id===id);
+    openSettingsDialog('person',{person}); return;
+  }
+  if(['role-info','agent-info','configuration','dataset','dataset-decision','reviewer','run'].includes(action)) {
+    openSettingsDialog(action,{id}); return;
+  }
+  if(action==='reset') {
+    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>api.resetPreferences().then(saved=>{state.preferences=saved;applyPersonalSettings();})});return;
+  }
+  if(['validate','activate'].includes(action)) {
+    const version=state.administration.configurations.find(c=>c.id===id);
+    reviewSettingsChange({title:`${action==='validate'?'Validate':'Activate'} configuration v${version.version}`,detail:action==='validate'?'Operator validation checks this draft. It does not activate it.':'Release Owner activation changes the active configuration. External gates and buyer authority remain enforced.',rows:[['Version state',version.status,action==='validate'?'validated if checks pass':'active']],confirm:action==='validate'?'Validate draft':'Activate version',operation:()=>action==='validate'?api.validateConfiguration(id):api.activateConfiguration(id)});return;
+  }
+  if(action==='recovery') {
+    reviewSettingsChange({title:'Run protected recovery',detail:'Check durable work across your permitted cases and resume eligible work. This does not release external sends or create commercial authority.',rows:[['Recovery','Not requested','Operator-authorized check']],confirm:'Run recovery',operation:async()=>{const result=await api.runRecovery();const count=result.resumable_cases?.length||0;state.settingsNotice=`Recovery checked ${count} resumable case${count===1?'':'s'}.`;return result;},success:null});return;
+  }
+  if(action==='run-step') {
+    const step=control.dataset.step;
+    const operation={freeze:api.freezeAcademicRun,queue:api.queueAcademicRun,'attach-result':api.attachAcademicResult}[step];
+    if(!operation)return;
+    await settingsMutation(step==='attach-result'?'Existing result attached with its original claim limit.':`${label(step)} request recorded.`,async()=>{
+      const result=await operation(id);
+      if(result.validation?.valid===false)state.settingsNotice='Freeze blocked. The draft and validation errors were retained.';
+      return result;
+    },{dialog:false});return;
+  }
+  if(action==='edit-draft') {
+    const ctx=settingsDialogContext;
+    openSettingsDialog('configuration',{draft:ctx.review.draft});state.settingsDirty=true;return;
+  }
+  if(action==='confirm') {
+    const review=settingsDialogContext.review;
+    await settingsMutation(review.success===null?state.settingsNotice:'Reviewed change saved.',review.operation);return;
+  }
+}
+function handleSettingsSubmit(form) {
+  const values=Object.fromEntries(new FormData(form));
+  const kind=form.dataset.settingsForm;
+  const context=settingsDialogContext;
+  if(kind==='configuration') {
+    const base=state.administration.configurations.find(c=>c.status==='active')?.config||{};
+    const payload=configurationPayload(values,base);
+    const fields=[['category','Category',base.operating_scope?.category],['jurisdiction','Jurisdiction',base.operating_scope?.jurisdiction],['session_minutes','Session minutes',base.session_minutes],['case_days','Case retention · days',base.retention?.case_days],['access_audit_days','Access audit · days',base.retention?.access_audit_days],['research_days','Research records · days',base.retention?.research_days]];
+    reviewSettingsChange({title:'Review configuration draft',detail:`Reason: ${values.reason}. The active version stays in place until separate validation and activation. English remains the validated language.`,rows:fields.map(([key,title,before])=>[title,before,values[key]]),confirm:'Create configuration draft',back:true,draft:values,operation:()=>api.createConfiguration(payload)});return;
+  }
+  if(kind==='role'||kind==='grant') {
+    const person=context.person;
+    const payload=kind==='role'?{role:values.role,enabled:values.enabled==='true'}:{case_id:values.case_id,access_level:values.access_level||null};
+    const before=kind==='role'?(person.roles.includes(values.role)?'Granted':'Not granted'):person.case_access.find(g=>g.case_id===values.case_id)?.access_level||'No grant';
+    reviewSettingsChange({title:kind==='role'?'Review role change':'Review case grant',detail:`Person: ${person.display_name}. One responsibility or case grant changes in this operation. The server enforces scope and the last-administrator guard.`,rows:[[kind==='role'?label(values.role):state.administration.cases.find(c=>c.id===values.case_id)?.title,before,kind==='role'?(payload.enabled?'Granted':'Removed'):payload.access_level||'Removed']],operation:()=>kind==='role'?api.setMembershipRole(person.id,payload):api.setCaseAccess(person.id,payload)});return;
+  }
+  const operations={
+    dataset:()=>api.requestAcademicDataset({track:values.track,name:values.name,source_key:values.source_key,permission_basis:values.permission_basis,intended_use:values.intended_use}),
+    'dataset-decision':()=>api.decideAcademicDataset(context.id,{decision:values.decision,permission_basis:values.permission_basis}),
+    reviewer:()=>api.assignAcademicReviewer({track:values.track,principal_id:values.principal_id,review_role:values.review_role}),
+    run:()=>api.createAcademicRun(academicRunPayload(values,state.academicSettings.registry.allowed_jobs)),
+  };
+  if(operations[kind]) settingsMutation('Research record saved.',operations[kind]);
+}
+
+async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
+  if (navigate && !canNavigate()) return;
+  const epoch = ++state.openEpoch;
+  const editEpoch = state.editEpoch;
+  const [data, knowledge] = await Promise.all([api.getCase(id), api.getKnowledge(id)]);
+  if (epoch !== state.openEpoch) return;
+  if (editEpoch !== state.editEpoch) { toast("Navigation paused because you started editing. Your edits are still here."); return; }
+  const sameCase = state.current?.id === id;
+  state.current = { ...data, reusable_knowledge: knowledge.candidates };
+  state.tab = aliases[requested] || requested;
+  if (!TABS.includes(state.tab)) state.tab = "desk";
+  state.supplier = supplierId || (sameCase ? state.supplier : null);
+  state.workflowExpanded = sameCase ? state.workflowExpanded : false;
+  showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
+  window.scrollTo(0, 0);
+  await refreshCases({ silent: true });
+  const target = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
+  if (target && $(target)) { if ($(target).tagName === "DETAILS") $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
+}
+function captureView() {
+  const active = document.activeElement;
+  return {
+    scrollY: window.scrollY,
+    details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, index, open: item.open })),
+    focus: active?.id ? { kind: "id", value: active.id } : active?.name ? { kind: "name", value: active.name } : active?.dataset?.action ? { kind: "action", value: active.dataset.action } : null,
+  };
+}
+function restoreView(view) {
+  if (!view) return;
+  const details = [...$("tab-content").querySelectorAll("details")];
+  for (const item of view.details) {
+    const node = item.id ? $(item.id) : details[item.index];
+    if (node) node.open = item.open;
+  }
+  window.scrollTo(0, view.scrollY);
+  if (view.focus) {
+    const selector = view.focus.kind === "id" ? `#${CSS.escape(view.focus.value)}` : view.focus.kind === "name" ? `[name="${CSS.escape(view.focus.value)}"]` : `[data-action="${CSS.escape(view.focus.value)}"]`;
+    $("tab-content").querySelector(selector)?.focus({ preventScroll: true });
+  }
+}
+async function refreshCurrent({ preserve = true } = {}) {
+  if (!state.current) return;
+  const caseId = state.current.id, epoch = state.openEpoch;
+  const view = preserve ? captureView() : null;
+  const [data, knowledge] = await Promise.all([api.getCase(caseId), api.getKnowledge(caseId)]);
+  if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
+  state.current = { ...data, reusable_knowledge: knowledge.candidates };
+  renderCase(); restoreView(view); updateUrl("replace"); await refreshCases({ silent: true });
+}
+async function mutation(button, container, operation) {
+  if (state.busy) return;
+  const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
+  if (state.page === "case" && unsaved.some((node) => node !== container && !container?.contains(node))) {
+    toast("Save your other edits before this action. Your unsaved wording is still here.");
+    return;
+  }
+  state.busy = true;
+  const controls = [...$("tab-content").querySelectorAll("button,input,select,textarea")].map((node) => [node, node.disabled]);
+  controls.forEach(([node]) => { node.disabled = true; });
+  const old = button?.textContent;
+  if (button) { button.disabled = true; button.textContent = "Working…"; }
+  container?.querySelectorAll(".form-error,.generation-error").forEach((node) => (node.hidden = true));
+  try { await operation(); } catch (error) { showError(error, container); }
+  finally {
+    state.busy = false;
+    controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
+    if (button?.isConnected) { button.disabled = false; button.textContent = old; }
+  }
+}
+async function createCase(payload, file) {
+  const created = await api.createCase(payload);
+  await openCase(created.id, "requirements", false);
+  if (file?.size) {
+    try { await api.uploadDocument(created.id, file); await refreshCurrent(); $("requirements-editor").open = true; }
+    catch (error) { showError(new Error(`The case is saved. Document upload failed: ${error.message} Retry from Evidence.`)); }
+  }
+  toast("Brief created. Review the structured requirements and unresolved questions.");
+}
+async function loadDemo(button) {
+  await mutation(button, null, async () => {
+    const data = await api.createDemo();
+    await openCase(data.id, "desk", false);
+    toast("Labelled development replay loaded. These are illustrative supplier records.");
+  });
+}
+async function generate(button) {
+  const field = button.closest("[data-generation]");
+  await mutation(button, field, async () => {
+    const edited = field.querySelector("[data-draft]");
+    if (edited) await api.updateDraft(state.current.id, edited.dataset.draft, { action: "save", body: edited.querySelector("textarea").value });
+    const status = $("tab-content").querySelector("#assistant-status");
+    if (status) status.textContent = `Generating ${field.querySelector("h3").textContent.toLowerCase()} from the current case context…`;
+    const key = field.dataset.requestKey || crypto.randomUUID();
+    field.dataset.requestKey = key;
+    const result = await api.generate(state.current.id, { surface: field.dataset.surface, supplier_id: field.dataset.supplierId || null, input_text: field.querySelector(".accepted-text").value, request_key: key });
+    delete field.dataset.requestKey;
+    await refreshCurrent();
+    const updated = document.querySelector(`[data-generation="${field.dataset.generation}"]`);
+    if (updated?.closest("details")) updated.closest("details").open = true;
+    updated?.querySelector("[data-draft-body]")?.focus();
+    toast(result.status === "failed" ? "Generation did not complete. Saved text and edited drafts are retained." : "Draft ready for review. Commercial fields are unchanged.");
+  });
+}
+function openSource(html, trigger) {
+  sourceReturnFocus = trigger;
+  $("evidence-detail").innerHTML = html;
+  $("evidence-drawer").showModal();
+  $("close-drawer").focus();
+}
+async function contentClick(event) {
+  const button = event.target.closest("button");
+  if (!button || !state.current || state.busy) return;
+  if (button.dataset.analysisSource) {
+    const analysis = state.current.agent_analyses.find((item) => item.id === button.dataset.analysisSource);
+    const doc = await api.document(state.current.id, analysis.document_id);
+    const page = doc.pages.find((item) => item.page === Number(button.dataset.sourcePage));
+    openSource(`<h2>${escape(doc.filename)} · page ${escape(button.dataset.sourcePage)}</h2><h3>Cited passage</h3><pre>${escape(button.dataset.sourceExcerpt)}</pre><h3>Source page text</h3><pre>${escape(page?.text || "Page unavailable")}</pre>`, button); return;
+  }
+  if (button.dataset.researchResult) {
+    const search = state.current.activity.find((item) => item.id === button.dataset.researchResult);
+    const candidate = search.detail.candidates[Number(button.dataset.candidateIndex)];
+    await mutation(button, button.closest("article"), async () => {
+      const supplier = await api.addSupplier(state.current.id, { name: candidate.name, website: candidate.website || null, data_label: candidate.data_label || "permitted_public" });
+      const current = await api.getCase(state.current.id);
+      if (!current.evidence.some((item) => item.supplier_id === supplier.id && item.claim_key === "discovery" && item.passage === candidate.passage)) await api.addEvidence(state.current.id, { supplier_id: supplier.id, claim_key: "discovery", claim_type: "supplier_identity", value: candidate.name, evidence_status: "unresolved", source_uri: candidate.source_uri || null, source_label: candidate.source_label, passage: candidate.passage, scope: "candidate_only" });
+      state.dirty = false; await refreshCurrent(); toast("Candidate and source saved. Qualification still needs checking.");
+    }); return;
+  }
+  if (button.dataset.evidence) {
+    const item = state.current.evidence.find((evidence) => evidence.id === button.dataset.evidence);
+    if (item) openSource(renderEvidenceSource(item, state.current), button);
+    return;
+  }
+  if (button.dataset.document) {
+    try { openSource(renderDocumentSource(await api.document(state.current.id, button.dataset.document)), button); }
+    catch (error) { showError(error); }
+    return;
+  }
+  const supplierId = button.dataset.openSupplier || button.dataset.selectSupplier;
+  if (supplierId) {
+    if (!canNavigate()) return;
+    state.supplier = supplierId; state.tab = "suppliers"; renderCase(); updateUrl("replace"); return;
+  }
+  if (button.dataset.view) {
+    await openCase(state.current.id, button.dataset.view, true, button.dataset.supplier || null); return;
+  }
+  const action = button.dataset.action;
+  if (action === "qualify") { await mutation(button, null, async () => { await api.compare(state.current.id); await refreshCurrent(); toast("Supplier conditions checked against the current brief."); }); return; }
+  if (action === "toggle-workflow") {
+    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded;
+    $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
+    window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
+  }
+  if (action === "replay-journey") { replayJourney(button); return; }
+  if (action === "open-workflow") {
+    if (!canNavigate()) return;
+    state.workflowExpanded = true;
+    renderCase();
+    $("case-workflow").scrollIntoView({ block: "start" });
+    return;
+  }
+  if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-authority") { $("case-authority").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-system-record") { await openSettings("administration", true, state.current.id,"operations"); return; }
+  if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
+  if (action === "generate") return generate(button);
+  if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
+    const panel = button.closest("[data-draft]"); const field = button.closest("[data-generation]");
+    await mutation(button, panel, async () => {
+      await api.updateDraft(state.current.id, panel.dataset.draft, { action: action.split("-")[0], body: panel.querySelector("textarea").value });
+      await refreshCurrent();
+      const updated = document.querySelector(`[data-generation="${field.dataset.generation}"]`);
+      if (updated?.closest("details")) updated.closest("details").open = true;
+      toast(action === "apply-draft" ? "Wording applied. No requirement was changed and no message was sent." : "Draft saved state updated.");
+    }); return;
+  }
+  if (action === "add-requirement") { $("requirement-rows").insertAdjacentHTML("beforeend", requirementRow()); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
+  if (action === "remove-requirement") { button.closest(".requirement-row").remove(); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
+  if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
+  if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
+  if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
+}
+function replayJourney(button) {
+  if (motionIsReduced()) {
+    toast("Recorded motion is reduced. Use the journey rail to inspect each saved stage.");
+    return;
+  }
+  const execution = button.closest(".execution");
+  if (!execution) return;
+  clearTimeout(journeyReplayTimer);
+  execution.classList.remove("journey-replay");
+  void execution.offsetWidth;
+  execution.classList.add("journey-replay");
+  const previous = button.textContent;
+  button.disabled = true;
+  button.textContent = "Replaying recorded stages…";
+  journeyReplayTimer = setTimeout(() => {
+    execution.classList.remove("journey-replay");
+    if (button.isConnected) {
+      button.disabled = false;
+      button.textContent = previous;
+    }
+  }, 4200);
+}
+async function contentSubmit(event) {
+  event.preventDefault();
+  const form = event.target; const data = new FormData(form); const id = state.current.id;
+  // Capture editable values before the request locks the controls.
+  const offerReview = form.classList.contains("record-offer-form")
+    ? reviewedOffer(form, state.current.agent_analyses.find((item) => item.id === form.dataset.analysis)) : null;
+  const authorityReview = form.id === "authority-form" ? authorityPayload(form, state.current) : null;
+  await mutation(event.submitter, form, async () => {
+    if (form.id === "agent-brief-form") {
+      const proposal = await api.interpretIntake({ description: data.get("description"), language: state.current.language || "en" });
+      $("requirement-rows").innerHTML = proposal.requirements.map(requirementRow).join("");
+      const editor = $("requirements-form");
+      editor.elements.unresolved_questions.value = proposal.unresolved_questions.map((item) => item.question).join("\n");
+      editor.elements.correction_note.value = "Reviewed a proposed brief from the updated purchasing need";
+      delete form.dataset.unsaved;
+      editor.dataset.unsaved = "true";
+      $("brief-proposal-notice").textContent = `${proposal.attribution?.label || "Brief proposal"}: review the proposed requirements below, then save to confirm. ${(proposal.notice || "").replaceAll("before creating the case", "before saving the brief").replaceAll("before a case exists", "before the brief changes")}`;
+      state.dirty = true; return;
+    } else if (form.id === "agent-research-form") {
+      await api.researchSearch(id, data.get("query"));
+    } else if (form.id === "agent-document-form") {
+      let supplierId = data.get("supplier_id");
+      if (supplierId === "new") {
+        const name = data.get("new_supplier_name").trim();
+        if (name.length < 2) throw new Error("Enter the new supplier's name.");
+        const supplier = await api.addSupplier(id, { name }); supplierId = supplier.id;
+        form.elements.supplier_id.add(new Option(supplier.name, supplier.id, true, true));
+      }
+      if (!supplierId) throw new Error("Choose the supplier that owns this offer.");
+      const file = data.get("file");
+      let documentId = data.get("document_id");
+      if (file?.size) {
+        const uploaded = await api.uploadDocument(id, file, { agent: "comparison", supplier_id: supplierId });
+        documentId = uploaded.id; form.elements.file.value = "";
+        form.elements.document_id.add(new Option(uploaded.filename, documentId, true, true));
+        form.querySelector(".agent-upload-status").textContent = "Document saved. Reading the offer…";
+      }
+      if (!documentId) throw new Error("Upload an offer or choose a saved document.");
+      await api.analyseAgent(id, "comparison", { supplier_id: supplierId, document_id: documentId, request_key: `analysis-${crypto.randomUUID()}`, instruction: data.get("instruction") });
+      state.supplier = supplierId;
+    } else if (form.classList.contains("record-offer-form")) {
+      const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
+      await api.recordOffer(id, analysis.id, { offer: offerReview, review_note: data.get("review_note") });
+    } else if (form.id === "requirements-form") {
+      const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
+        const get = (key) => row.querySelector(`[data-field="${key}"]`);
+        if (!get("key").value.trim()) get("key").value = `buyer_condition_${crypto.randomUUID().slice(0,8)}`;
+        return { key: get("key").value.trim(), label: get("label").value.trim(), value: scalar(get("value").value), operator: get("operator").value, unit: get("unit").value || null, mandatory: get("mandatory").checked };
+      });
+      if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
+      await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
+    } else if (form.id === "authority-form") {
+      await api.reviseAuthority(id, authorityReview);
+    } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
+    else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
+    else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
+    else if (form.id === "evidence-form") {
+      const old = state.current.evidence.find((item) => item.id === data.get("supersedes_id"));
+      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
+    } else if (form.id === "reply-form") {
+      const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
+      if (data.get("include_quote")) payload.quotation = quotationTerms(data);
+      const key = form.dataset.eventKey || `reply-${crypto.randomUUID()}`; form.dataset.eventKey = key;
+      await api.recordReply(id, { event_id: key, event_type: "supplier_reply", payload });
+    } else if (form.id === "message-form") {
+      const supplier = state.current.suppliers.find((item) => item.id === form.dataset.supplier);
+      const result = await api.sendMessage(id, { supplier_id: supplier.id, subject: data.get("subject"), body: data.get("body"), action_type: data.get("action_type"), context_fingerprint: supplier.context_fingerprint });
+      if (result.delivery.status !== "sent") throw new Error(`Message ${result.delivery.status}: ${result.delivery.last_error || "Check case activity before retrying."}`);
+    } else if (form.classList.contains("message-review-form")) {
+      await api.reviewMessage(id, form.dataset.message, {
+        note: data.get("note").trim(),
+        quotation: data.get("include_quote")
+          ? { ...quotationTerms(data), supplier_id: form.dataset.supplier }
+          : null,
+      });
+    }
+    state.dirty = false; await refreshCurrent(); toast("Saved to the sourcing case. Versions and history are retained.");
+  });
+}
+
+function quotationTerms(data) {
+  return { currency: data.get("currency").toUpperCase() || null, unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
+}
+function openProjectDocuments() {
+  if (canNavigate()) location.assign(projectEntryPath(location.pathname + location.search + location.hash));
+}
+function bindEvents() {
+  bindRequestForm({
+    dialog: $("request-dialog"),
+    form: $("request-form"),
+    onInterpret: api.interpretIntake,
+    onAuthorityTemplate: api.authorityTemplate,
+    onCreate: createCase,
+  });
+  $("sourcing-desk").addEventListener("click", () => openDesk());
+  for (const page of PORTFOLIO_PAGES) {
+    $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
+  }
+  $("settings-nav").addEventListener("click", () => openSettings("personal"));
+  $("ai-project-nav").addEventListener("click", openProjectDocuments);
+  $("back-to-desk").addEventListener("click", () => openDesk());
+  $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
+  $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
+  $("secondary-workspace").addEventListener("click", async (event) => {
+    const button = event.target.closest("button,[data-settings-page]");
+    if (!button) return;
+    if(button.dataset.settingsPage)event.preventDefault();
+    if (button.dataset.settingsPage) {state.settingsNotice=null;await openSettings(null,true,state.systemCaseId,button.dataset.settingsPage);return;}
+    if (button.dataset.settingsAction) {try{await handleSettingsAction(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
+    if (button.dataset.action === "portfolio-retry") { refreshPortfolio({ preserve: false }).catch(() => {}); return; }
+    if (button.dataset.action === "portfolio-more") { refreshPortfolio({ append: true }).catch(() => {}); return; }
+    if (button.dataset.case) { openCase(button.dataset.case, button.dataset.view || "desk", true, button.dataset.supplier || null).catch(showError); return; }
+    if (button.dataset.systemCase) { await openSettings("administration", true, button.dataset.systemCase,"operations"); return; }
+    if (button.dataset.page) {
+      const workspace = button.dataset.page === "research" ? "academic" : button.dataset.page === "system" ? "administration" : "personal";
+      await openSettings(workspace, true, button.dataset.systemCase || null,button.dataset.page === "system"?"operations":""); return;
+    }
+    if (button.dataset.action === "load-demo") {loadDemo(button);return;}
+    if (button.dataset.settingKey) await savePersonalSetting(button.dataset.settingKey,button.dataset.settingValue);
+  });
+  $("secondary-workspace").addEventListener("submit", (event) => {
+    if (!event.target.matches(".portfolio-search")) return;
+    event.preventDefault();
+    clearTimeout(portfolioSearchTimer);
+    state.portfolioQuery = new FormData(event.target).get("q").trim();
+    updateUrl("replace");
+    refreshPortfolio().catch(() => {});
+  });
+  $("secondary-workspace").addEventListener("input", (event) => {
+    if(event.target.id === "settings-search") {
+      state.settingsSearch=event.target.value;
+      $("settings-navigation").innerHTML=renderSettingsNavigation(state.settingsPage,state.settingsSearch,state.session.principal.roles);return;
+    }
+    if (event.target.id !== "portfolio-search-input") return;
+    clearTimeout(portfolioSearchTimer);
+    state.portfolioQuery = event.target.value;
+    updateUrl("replace");
+    portfolioSearchTimer = setTimeout(() => refreshPortfolio().catch(() => {}), 320);
+  });
+  $("secondary-workspace").addEventListener("change", (event) => {
+    if(event.target.matches("[data-settings-case]")) {openSettings("administration",true,event.target.value||null,"operations");return;}
+    if (!event.target.closest(".portfolio-filters")) return;
+    const form = event.target.form;
+    state.portfolioDataClass = form.elements.data_class.value;
+    state.portfolioRegion = form.elements.region.value;
+    state.portfolioStage = form.elements.stage.value;
+    state.portfolioState = form.elements.state.value;
+    state.portfolioData = null;
+    state.portfolioSearch = null;
+    state.portfolioPageNotice = null;
+    updateUrl("replace");
+    refreshPortfolio({ preserve: false }).catch(() => {});
+  });
+  $("desk-workspace").addEventListener("click", (event) => {
+    const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
+    if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
+    else if (control.dataset.deskMode) {
+      state.deskMode = control.dataset.deskMode;
+      state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all"; state.deskCase = "all";
+      renderDesk(); updateUrl("replace");
+    }
+    else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; state.deskAgent = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskAgent = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.deskAgent) { state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.action === "new-request") $("request-dialog").showModal();
+    else if (control.dataset.action === "load-demo") loadDemo(control);
+    else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
+  });
+  $("desk-workspace").addEventListener("keydown", (event) => {
+    const region = event.target.closest('[role="button"][data-desk-region]');
+    if (!region || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault(); region.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
+  $("desk-workspace").addEventListener("submit", (event) => {
+    if (event.target.id !== "agent-launch-form") return;
+    event.preventDefault();
+    openCase(new FormData(event.target).get("case_id"), `agent-${event.target.dataset.agent}`).catch(showError);
+  });
+  $("mobile-case-select").addEventListener("change", (event) => event.target.value ? openCase(event.target.value, "desk").catch(showError) : openDesk());
+  $("case-list").addEventListener("click", (event) => { const button = event.target.closest("[data-case]"); if (button) openCase(button.dataset.case, "desk").catch(showError); });
+  $("case-tabs").addEventListener("click", (event) => { const button = event.target.closest("[data-tab]"); if (button && state.current) openCase(state.current.id, button.dataset.tab).catch(showError); });
+  $("case-tabs").addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault(); const tabs = [...$("case-tabs").querySelectorAll("button")]; const index = tabs.indexOf(document.activeElement);
+    const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length]; next.focus(); next.click();
+  });
+  $("case-journey").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-view]");
+    if (button && state.current) openCase(state.current.id, button.dataset.view).catch(showError);
+  });
+  $("tab-content").addEventListener("click", (event) => {
+    const person = event.target.closest("[data-person]");
+    if (person) {
+      if (state.busy || state.dirty) { toast("Finish your edits before changing the companion appearance."); return; }
+      state.person = person.dataset.person; savePreference("saqr.assistantAppearance", state.person); const view = captureView(); renderCase(); restoreView(view); return;
+    }
+    contentClick(event).catch(showError);
+  });
+  $("tab-content").addEventListener("submit", (event) => contentSubmit(event).catch(showError));
+  const markUnsaved = (event) => {
+    if (event.target.readOnly) return;
+    const editor = event.target.closest("form,[data-draft],[data-generation]");
+    if (editor) editor.dataset.unsaved = "true";
+    state.editEpoch += 1;
+    state.dirty = true;
+  };
+  $("tab-content").addEventListener("input", markUnsaved);
+  $("tab-content").addEventListener("change", markUnsaved);
+  $("tab-content").addEventListener("change", (event) => { if (event.target.name === "include_quote") event.target.closest("form").querySelector(".quote-inputs").hidden = !event.target.checked; });
+  $("tab-content").addEventListener("change", (event) => {
+    if (event.target.name !== "supplier_id" || event.target.form?.id !== "agent-document-form") return;
+    event.target.form.querySelector("[data-new-supplier]").hidden = event.target.value !== "new";
+  });
+  $("tab-content").addEventListener("change", (event) => {
+    if (event.target.name !== "recipient_mode") return;
+    const textarea = event.target.closest("form").elements.allowed_recipients;
+    textarea.disabled = event.target.value !== "named";
+    if (textarea.disabled) textarea.value = "";
+    state.dirty = true;
+  });
+  $("reduce-motion").addEventListener("click", () => { state.reducedMotion = !state.reducedMotion; savePreference("saqr.reducedMotion", String(state.reducedMotion)); applyMotionPreference(); });
+  $("more-actions").addEventListener("click", () => { $("action-menu").hidden = !$("action-menu").hidden; $("more-actions").setAttribute("aria-expanded", String(!$("action-menu").hidden)); });
+  $("stop-case").addEventListener("click", () => { $("action-menu").hidden = true; $("stop-dialog").showModal(); });
+  $("stop-form").addEventListener("submit", (event) => {
+    if (event.submitter.value === "cancel") return;
+    event.preventDefault(); mutation(event.submitter, event.target, async () => { await api.stop(state.current.id, new FormData(event.target).get("reason")); $("stop-dialog").close(); event.target.reset(); await refreshCurrent(); toast("Case stopped. Pending supplier actions are cancelled."); });
+  });
+  $("close-drawer").addEventListener("click", () => $("evidence-drawer").close());
+  $("evidence-drawer").addEventListener("close", () => { sourceReturnFocus?.focus({ preventScroll: true }); sourceReturnFocus = null; });
+  $("dismiss-error").addEventListener("click", () => ($("global-error").hidden = true));
+  $('settings-dialog').addEventListener('cancel',event=>{event.preventDefault();closeSettingsDialog();});
+  $('settings-dialog').addEventListener('input',()=>{state.settingsDirty=true;});
+  $('settings-dialog').addEventListener('change',()=>{state.settingsDirty=true;});
+  $('settings-dialog').addEventListener('submit',event=>{event.preventDefault();handleSettingsSubmit(event.target);});
+  $('settings-dialog').addEventListener('click',event=>{
+    const control=event.target.closest('[data-settings-action]');
+    if(control)handleSettingsAction(control).catch(error=>showError(error,$('settings-dialog')));
+  });
+  $("session-status").addEventListener("click", async (event) => {
+    if (!event.target.closest("[data-logout]")) return;
+    try { await api.logout(); } finally { location.assign("/?view=desk"); }
+  });
+  $("refresh-state").addEventListener("click", () => { if (canNavigate()) refreshCurrent().catch(showError); });
+  window.addEventListener("popstate", (event) => {
+    if(restoringSettingsHistory) {restoringSettingsHistory=false;return;}
+    if (!canNavigate()) {
+      const targetIndex=event.state?.saqrIndex;
+      if(state.page==='settings' && Number.isInteger(targetIndex) && targetIndex!==navigationIndex) {
+        restoringSettingsHistory=true;history.go(navigationIndex-targetIndex);
+      } else history.forward();
+      return;
+    }
+    navigationIndex=event.state?.saqrIndex ?? navigationIndex;
+    const params = new URL(location.href).searchParams; const id = params.get("case");
+    if (id) openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError);
+    else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
+      query: params.get("q") || "", dataClass: params.get("data_class"),
+      region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+    });
+    else if (["system", "research", "settings"].includes(params.get("view"))) {
+      const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
+      const route=resolveSettingsRoute(workspace,params.get("section"),params.get("view"),location.hash);
+      openSettings(route.workspace,false,params.get("case_id"),route.section);
+    }
+    else { applyDeskParams(params); openDesk(false); }
+  });
+  window.addEventListener("beforeunload", (event) => { if (state.dirty || state.settingsDirty) { event.preventDefault(); event.returnValue = ""; } });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) { state.nextPollAt = 0; poll(); }
+  });
+  systemMotionPreference?.addEventListener?.("change", () => {
+    applyMotionPreference();
+    if (state.page === "settings" && !$("settings-dialog").open) renderSettings();
+  });
+}
+function observedMotion(previous, fresh) {
+  if (!state.hydrated || motionIsReduced()) return {};
+  const previousMessages = new Set((previous.messages || []).map((item) => item.id));
+  const previousQuotes = new Set((previous.quotations || []).map((item) => item.id));
+  return {
+    stage:
+      previous.run?.stage !== fresh.run?.stage
+        ? fresh.run?.stage || null
+        : null,
+    inbound: (fresh.messages || []).some(
+      (item) => item.direction === "inbound" && !previousMessages.has(item.id),
+    ),
+    quote: (fresh.quotations || []).some(
+      (item) => !previousQuotes.has(item.id),
+    ),
+    comparison:
+      previous.latest_decision_package?.id !==
+      fresh.latest_decision_package?.id,
+  };
+}
+async function poll() {
+  if (state.busy || document.hidden || pollInFlight || portfolioRequests) return;
+  if (Date.now() < state.nextPollAt) return;
+  pollInFlight = true;
+  try {
+    if (PORTFOLIO_PAGES.has(state.page)) {
+      await refreshPortfolio();
+      return;
+    }
+    if (!state.current) {
+      if (!await refreshCases({ silent: true })) throw new Error("Command refresh failed");
+      state.pollFailures = 0;
+      state.nextPollAt = 0;
+      return;
+    }
+    const caseId = state.current.id;
+    const epoch = state.openEpoch;
+    const fresh = await api.getCase(caseId);
+    if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
+    if (state.busy) return;
+    const changed = fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+    if (!changed) return;
+    if (state.dirty) { $("refresh-notice").hidden = false; return; }
+    const view = captureView(); state.motion = observedMotion(state.current, fresh);
+    state.current = { ...fresh, reusable_knowledge: state.current.reusable_knowledge };
+    renderCase(); restoreView(view); await refreshCases({ silent: true }); setTimeout(() => (state.motion = {}), 1800);
+    state.pollFailures = 0;
+    state.nextPollAt = 0;
+  } catch {
+    state.pollFailures += 1;
+    state.nextPollAt = Date.now() + [6000, 12000, 30000][Math.min(state.pollFailures - 1, 2)];
+    $("runtime-status").textContent = "Server unavailable · saved data is retained";
+  } finally {
+    pollInFlight = false;
+  }
+}
+async function boot() {
+  state.session = await api.authStatus();
+  if (!state.session.authenticated) {
+    const login = state.session.login_url
+      ? `<a class="button button-primary" href="${state.session.login_url}?return_to=${encodeURIComponent(location.pathname + location.search)}">Sign in</a>`
+      : "";
+    $("app").innerHTML = `<main class="auth-gate"><section><span class="eyebrow">SAQR ACCESS</span><h1>${state.session.ready ? "Sign in to continue." : "Identity configuration is required."}</h1><p>${escape(state.session.reason || "A verified session is required before sourcing records can be read.")}</p>${login}</section></main>`;
+    $("app").setAttribute("aria-busy", "false");
+    return;
+  }
+  bindEvents();
+  await hydratePreferences();
+  const principal = state.session.principal;
+  $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
+  try { state.health = await api.health(); } catch { state.health = {}; }
+  $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
+  await refreshCases();
+  const params = new URL(location.href).searchParams; const id = params.get("case");
+  if (id && state.cases.some((item) => item.id === id)) await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier"));
+  else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
+    query: params.get("q") || "", dataClass: params.get("data_class"),
+    region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+  });
+  else if (["system", "research", "settings"].includes(params.get("view"))) {
+    const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
+    const route=resolveSettingsRoute(workspace,params.get("section"),params.get("view"),location.hash);
+    await openSettings(route.workspace,false,params.get("case_id"),route.section);
+  } else if (!params.has("view") && state.preferences.values.start_destination === "last_workspace" && state.preferences.values.last_workspace !== "desk") {
+    const destination = state.preferences.values.last_workspace;
+    if (PORTFOLIO_PAGES.has(destination)) await openPortfolio(destination, false);
+    else if (destination === "settings") await openSettings("personal", false);
+    else { applyDeskParams(params); openDesk(false); }
+  } else { applyDeskParams(params); openDesk(false); }
+  state.hydrated = true; $("app").setAttribute("aria-busy", "false"); setInterval(poll, 3000);
+}
+boot().catch((error) => { showError(error); $("app").setAttribute("aria-busy", "false"); });

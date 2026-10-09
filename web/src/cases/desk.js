@@ -1,11 +1,12 @@
-import { escapeHtml as escape } from "../comparisons/table.js";
+import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
+import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-integration-repairs";
 import {
   caseBucket,
   currentTitle,
   label,
   nextAction,
   workState,
-} from "./presentation.js";
+} from "./presentation.js?v=20261009-integration-repairs";
 
 const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
 const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
@@ -24,7 +25,7 @@ export const SOURCING_AGENTS = [
   { stage: "research", name: "Market Research Agent", short: "Research" },
   { stage: "qualification", name: "Qualification Agent", short: "Qualification" },
   { stage: "outreach", name: "Outreach & Negotiation Agent", short: "Negotiation" },
-  { stage: "comparison", name: "Commercial Comparison Agent", short: "Comparison" },
+  { stage: "comparison", name: "Commercial Intelligence Agent", short: "Comparison" },
 ];
 
 const REGIONS = [
@@ -303,7 +304,9 @@ export function recordedEmirate(item) {
 
 export function recordedAgentStep(item, stage) {
   const run = item?.run;
-  if (!run) return null;
+  const independent = item?.agent_activity?.[stage];
+  if (independent && (!run || run.status !== "running" || run.stage !== stage)) return independent;
+  if (!run) return independent || null;
   const saved = run.steps?.[stage];
   if (run.stage === stage) {
     return {
@@ -339,6 +342,7 @@ function normalizeView(view, loadError) {
     caseId: view?.caseId || "all",
     mode: view?.mode === "scenario" ? "scenario" : "recorded",
     summary: view?.summary || null,
+    launchCases: view?.launchCases || null,
     activity: view?.activity || null,
     playFalcon: view?.playFalcon === true,
     loadError: view?.loadError || loadError || null,
@@ -604,6 +608,7 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
           <div class="regional-authority"><span>Commercial authority</span><strong>Buyer decides.</strong><p>No award, commitment or purchase authority is delegated.</p></div>
         </aside>
       </div>
+      ${options.mode === "recorded" ? renderAgentLauncher((options.launchCases || sourceCases).map((item) => ({ ...item, title: currentTitle(item) })), options.agent) : ""}
       <section class="field-stream" aria-live="polite">
         <header><div><span class="eyebrow">${options.mode === "scenario" ? "SCENARIO FIELD STREAM" : "RECORDED FIELD STREAM"}</span><h3>${escape(fieldTitle)}</h3><p>${escape(fieldNote)}</p></div><nav aria-label="Case state filters">${FILTERS.map((name) => `<button type="button" data-filter="${name}" aria-pressed="${String(options.filter === name)}">${name}</button>`).join("")}</nav></header>
         <div class="regional-focus-band"><section><span class="eyebrow">FIVE-AGENT WORKFLOW</span><h4>${escape(focus.item ? currentTitle(focus.item) : "Portfolio state")}</h4>${renderWorkflow(focus.item, agents)}</section><section><span class="eyebrow">LATEST FIELD ACTIVITY</span><div class="regional-activity-list">${rows.slice(0, 4).map((item) => renderActivity(item, options)).join("") || "<p>No activity matches this field view.</p>"}</div></section></div>

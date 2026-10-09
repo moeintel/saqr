@@ -1,0 +1,65 @@
+{
+  "ungranted_reusable_evidence": {
+    "source_case_read": 403,
+    "target_reuse_read": 200,
+    "foreign_observations_returned": 1,
+    "portfolio_observations": 0
+  },
+  "buyer_answer_context": {
+    "save_status": 200,
+    "question_resolved": true,
+    "answer_retained_in_audit": true,
+    "answer_in_agent_context": false,
+    "requirement_version_after_answer": 2
+  },
+  "distinct_arabic_suppliers": {
+    "different_names_and_websites": true,
+    "same_supplier_id_returned": true,
+    "saved_supplier_count": 1
+  },
+  "ambiguous_same_name_suppliers": {
+    "different_websites": true,
+    "same_supplier_id_returned": true,
+    "second_website_retained": false
+  },
+  "active_config_runtime": {
+    "active_session_minutes": 15,
+    "running_session_minutes": 60,
+    "session_minutes_after_restart": 60,
+    "active_category": "Audit changed category",
+    "runtime_scope_category": "event photography services"
+  },
+  "settings_model_trace": {
+    "research_model_actions": 1,
+    "system_record_model_calls": 0
+  },
+  "standalone_research_command": {
+    "research_status": "running",
+    "command_execution_state": "not_started",
+    "research_stage_filter_matches": 0
+  },
+  "narrative_input_allowance": {
+    "accepted_prompt_characters": 226652,
+    "output_limit": 2048,
+    "input_cap_checked": false,
+    "live_model_called": false
+  },
+  "standalone_qualification": {
+    "ui_handler": "api.compare",
+    "error": "compare_offers is outside the buyer mandate",
+    "separate_qualification_route_exists": false
+  },
+  "stale_portfolio_qualification": {
+    "new_maximum_days": 3,
+    "supplier_evidence_days": 5,
+    "decision_is_stale": true,
+    "portfolio_qualification_status": "qualified",
+    "portfolio_stale_marker": null
+  },
+  "tax_inclusive_grand_total": {
+    "source_total_including_tax": "105",
+    "calculated_payable": "105.00",
+    "false_grand_total_mismatch": true,
+    "commercial_action": "HOLD"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "zero_total_ranking": {
+    "expected_supplier": "free",
+    "actual_supplier": "paid",
+    "mandatory_conditions_pass": true
+  },
+  "required_condition": [
+    {
+      "source_value": true,
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "source_value": false,
+      "expected": "fail",
+      "actual": "fail"
+    },
+    {
+      "source_value": "yes",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "source_value": "no",
+      "expected": "fail",
+      "actual": "pass"
+    },
+    {
+      "source_value": "false",
+      "expected": "fail",
+      "actual": "pass"
+    },
+    {
+      "source_value": "unconfirmed",
+      "expected": "unknown",
+      "actual": "pass"
+    }
+  ],
+  "negative_text_recommendation": {
+    "expected_eligible": false,
+    "actual_eligible": true,
+    "actual_status": "decision_ready"
+  }
+}

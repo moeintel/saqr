@@ -1,0 +1,1150 @@
+--- a/backend/src/saqr/contracts/commercial.py
++++ b/backend/src/saqr/contracts/commercial.py
+@@ -2,9 +2,15 @@
+ from __future__ import annotations
+ 
+ from decimal import Decimal, InvalidOperation
+-from typing import Literal
++from datetime import date
++from typing import Annotated, Literal
+ 
+ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
++
++DecimalString = Annotated[str, Field(
++    description="Bare decimal digits as a string, such as 10 or 50.00. No units, currency symbols, commas or percent sign. Keep units in the unit field.",
++    json_schema_extra={"pattern": r"^\d+(?:\.\d+)?$"},
++)]
+ 
+ 
+ class CommercialRecord(BaseModel):
+@@ -20,12 +26,12 @@
+     id: str = Field(min_length=1, max_length=100)
+     category: str = Field(min_length=1, max_length=200)
+     description: str = Field(min_length=1, max_length=1000)
+-    quantity: str | None = None
+-    duration: str | None = None
++    quantity: DecimalString | None = None
++    duration: DecimalString | None = None
+     unit: str | None = None
+     rate_basis: Literal["fixed", "quantity", "quantity_duration", "component", "unknown"]
+-    unit_rate: str | None = None
+-    quoted_total: str | None = None
++    unit_rate: DecimalString | None = None
++    quoted_total: DecimalString | None = None
+     parent_id: str | None = None
+     allowance: bool = False
+     source: SourceLocation
+@@ -47,8 +53,8 @@
+ class OfferCharge(CommercialRecord):
+     description: str
+     kind: Literal["fee", "tax", "discount"]
+-    amount: str | None = None
+-    percent: str | None = None
++    amount: DecimalString | None = None
++    percent: DecimalString | None = None
+     base: Literal["subtotal", "subtotal_plus_fees", "unknown"] = "unknown"
+     base_status: Literal["stated", "assumed", "unknown"] = "unknown"
+     source: SourceLocation
+@@ -65,7 +71,7 @@
+ class OfferCondition(CommercialRecord):
+     kind: Literal["advance", "exclusion", "cancellation", "availability", "ownership", "start", "delivery", "validity", "other"]
+     text: str = Field(min_length=1, max_length=4000)
+-    percent: str | None = None
++    percent: DecimalString | None = None
+     trigger: str | None = None
+     source: SourceLocation
+ 
+@@ -89,12 +95,33 @@
+     observations: list[CommercialReviewQuestion] = Field(default_factory=list, max_length=4)
+ 
+ 
++class BuyerCommercialAssumptions(CommercialRecord):
++    """Buyer planning context, never a supplier statement or commitment."""
++    currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
++    delivery_date: str | None = None
++    note: str = Field(min_length=3, max_length=1000)
++
++    @field_validator("currency")
++    @classmethod
++    def upper_currency(cls, value):
++        return value.upper() if value else None
++
++    @field_validator("delivery_date")
++    @classmethod
++    def iso_date(cls, value):
++        if value is not None:
++            if date.fromisoformat(value).isoformat() != value:
++                raise ValueError("Use a delivery date in YYYY-MM-DD format")
++        return value
++
++
+ class CommercialOffer(CommercialRecord):
+     supplier_name: str | None = None
+     currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
+     currency_source: SourceLocation | None = None
+-    quoted_subtotal: str | None = None
+-    quoted_grand_total: str | None = None
++    buyer_assumptions: BuyerCommercialAssumptions | None = None
++    quoted_subtotal: DecimalString | None = None
++    quoted_grand_total: DecimalString | None = None
+     total_source: SourceLocation | None = None
+     lines: list[OfferLine] = Field(default_factory=list, max_length=600)
+     charges: list[OfferCharge] = Field(default_factory=list, max_length=50)
+@@ -115,6 +142,8 @@
+ 
+     @model_validator(mode="after")
+     def valid_hierarchy(self):
++        if self.currency and self.buyer_assumptions and self.buyer_assumptions.currency not in (None, self.currency):
++            raise ValueError("Buyer currency must not override the supplier's stated currency")
+         ids = [line.id for line in self.lines]
+         if len(ids) != len(set(ids)):
+             raise ValueError("Each offer line needs a distinct ID")
+--- a/backend/src/saqr/agents/commercial_analysis.py
++++ b/backend/src/saqr/agents/commercial_analysis.py
+@@ -24,8 +24,15 @@
+     def flag(code, text, source=None, severity='Medium', question=None):
+         flags.append({'code':code,'severity':severity,'text':text,'source':source.model_dump() if source else None,'question':question})
+ 
++    assumptions = offer.buyer_assumptions
++    currency = offer.currency or (assumptions.currency if assumptions else None)
+     if not offer.currency:
+-        unknowns.append('Currency is not explicitly stated')
++        if currency:
++            unknowns.append(f'Buyer assumes {currency} for planning; supplier currency confirmation is required')
++        else:
++            unknowns.append('Currency is not explicitly stated')
++    if assumptions and assumptions.delivery_date:
++        unknowns.append(f'Buyer plans delivery on {assumptions.delivery_date}; supplier confirmation of this deadline is required')
+     for line in offer.lines:
+         amount = None
+         formula = None
+@@ -160,4 +167,4 @@
+         multiplier = Decimal(1) if line.rate_basis == 'fixed' else Decimal(line.quantity or '1')*(Decimal(line.duration or '1') if line.rate_basis == 'quantity_duration' else 1)
+         benchmark_results.append({'line_id':line.id,'evidence_id':observation['id'],'observed_at':value['observed_at'],'observation_type':value['observation_type'],'comparison_basis':value['comparison_basis'],'benchmark_rate':str(rate),'quoted_rate':str(quoted),'difference_percent':str(difference/rate*100),'conditional_opportunity':money(max(difference,Decimal(0))*multiplier),'outcome':'Historical comparable observation; not a supplier commitment or realized saving'})
+     payable = before_tax+tax_total if before_tax is not None and tax_complete else None
+-    return {'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':offer.currency,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+unknowns)),'benchmarks':benchmark_results,'benchmark_status':'Supported comparable observations available' if benchmark_results else 'No verified comparable benchmark available','commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
++    return {'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+unknowns)),'benchmarks':benchmark_results,'benchmark_status':'Supported comparable observations available' if benchmark_results else 'No verified comparable benchmark available','commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
+--- a/backend/src/saqr/language/extraction/commercial.py
++++ b/backend/src/saqr/language/extraction/commercial.py
+@@ -9,13 +9,15 @@
+ from saqr.contracts.commercial import CommercialOffer, CommercialReview, CommercialObservation
+ from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution
+ 
++NUMBER_PATTERN = r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?!\w|\.\d)"
++
+ 
+ def compact(text: str) -> str:
+     return re.sub(r"\s+", "", text).casefold()
+ 
+ 
+ def numbers(text: str) -> set[Decimal]:
+-    return {Decimal(n.replace(",", "")) for n in re.findall(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?![\w.])", text)}
++    return {Decimal(n.replace(",", "")) for n in re.findall(NUMBER_PATTERN, text)}
+ 
+ 
+ def source_terms(pages: list[dict]):
+@@ -25,8 +27,12 @@
+     footer = re.compile(r'\n(?:[^\n]*\|\s*Client\s*$|(?:Name:|Title:|Date:|Stamp\b|Signature\b)[^\n]*)', re.M)
+     for page in pages:
+         text = page['text']
+-        blocks = re.split(r'\n(?=\s*-\s)', text) if re.search(r'^\s*-\s', text, re.M) else text.splitlines()
++        chunks = re.split(r'\n(?=\s*-\s)', text) if re.search(r'^\s*-\s', text, re.M) else text.splitlines()
++        # Wrapped bullet clauses stay together; the non-bulleted price preamble does not.
++        blocks = [block for chunk in chunks for block in ([chunk] if chunk.lstrip().startswith('-') else chunk.splitlines())]
+         for block in blocks:
++            if not block.lstrip().startswith('-') and re.search(r'\b(?:subtotal|grand total|total before tax)\b', block, re.I) and not re.search(r'\d+(?:\.\d+)?\s*%', block):
++                continue
+             if not block.lstrip().startswith('-') and not ('|' not in block and material.search(block)):
+                 continue
+             clause = footer.split(block, maxsplit=1)[0].strip()
+@@ -39,20 +45,20 @@
+ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
+     lookup = {p["page"]: p["text"] for p in pages}
+ 
+-    def check(source, values=()):
++    def check(source, values=(), context='commercial fact'):
+         if source is None or source.page not in lookup or compact(source.excerpt) not in compact(lookup[source.page]):
+             raise ValueError("A commercial fact cites a missing page or passage")
+         available = numbers(source.excerpt)
+         for value in values:
+             if value is not None and Decimal(str(value)) not in available:
+-                raise ValueError("An extracted number is not present in its cited passage")
++                raise ValueError(f"An extracted number is not present in its cited passage ({context}: {value})")
+ 
+     for line in offer.lines:
+-        check(line.source, (line.quantity, line.duration, line.unit_rate, line.quoted_total))
++        check(line.source, (line.quantity, line.duration, line.unit_rate, line.quoted_total), line.description)
+         if not any(p.get('rows') for p in pages):
+             # In a plain price passage preserve the field order, rather than a
+             # bag of numbers. A fixed price may be stated just once.
+-            ordered = [Decimal(n.replace(',', '')) for n in re.findall(r'(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?![\w.])', line.source.excerpt)]
++            ordered = [Decimal(n.replace(',', '')) for n in re.findall(NUMBER_PATTERN, line.source.excerpt)]
+             cursor, previous = 0, None
+             for value in (line.quantity, line.duration, line.unit_rate, line.quoted_total):
+                 if value is None: continue
+@@ -62,7 +68,7 @@
+                 except ValueError as exc: raise ValueError('Quantity, duration, rate and total must match their source fields') from exc
+                 previous = value
+     for charge in offer.charges:
+-        check(charge.source, (charge.amount, charge.percent))
++        check(charge.source, (charge.amount, charge.percent), charge.description)
+     for condition in offer.conditions:
+         check(condition.source, (condition.percent,))
+         if compact(condition.text) != compact(condition.source.excerpt):
+@@ -123,10 +129,17 @@
+         "Keep missing currency null; never infer AED from location. Preserve categories and prices counted once. "
+         "For packages, retain one priced parent and unpriced component children. A blank component price is not zero. "
+         "Preserve staffing, duration, units, fixed/per-unit/per-duration bases, fees, discounts and taxes. "
++        "All numeric fields contain only decimal digit strings: quantity 10, duration 2, unit_rate 50, percent 5. "
++        "Never put guests, days, currency, commas or % in numeric fields; use the separate unit field. "
++        "Leave every unstated quantity and duration null, including fixed packages; never insert an inferred 1. "
++        "Keep fixed fees as amount, with percent null. Never promote a derived fee ratio or computed tax to a supplier-stated amount. "
+         "Do not invent component allocations, tax/fee bases, buyer requirements, benchmark prices or savings. "
+         "Where a tax percentage is stated but its base only implied, mark base_status assumed. "
+         "Every number must occur in its source excerpt. Every excerpt must be copied from the supplied page text. "
+         "Retain advance minimums, exclusions, cancellation exposure, rental/ownership exceptions and start/delivery conditions. "
++        "Represent each VAT/tax clause once in charges; do not also repeat it in conditions. "
++        "For each condition with an explicit percentage, copy that percentage into its percent field. "
++        "Condition text must copy its entire source excerpt verbatim, including any leading bullet or workbook cell label. "
+         "Propose commercial questions across need, quantity, structure and terms with source evidence; never assert unproved double billing. "
+         "Return quoted totals with a total_source excerpt containing both totals if both are extracted. "
+         "Preserve distinct occurrences of similar items and deduplicate repeated identical terms."
+@@ -163,6 +176,7 @@
+         inputs['source_passages'] = [{'source_id':key, **source.model_dump()} for key,source in review_sources.items()]
+     else:
+         inputs['source_pages'] = [{k:v for k,v in p.items() if k != 'rows'} for p in pages]
++        inputs['supplier_conditions_to_retain'] = list(source_terms(pages))
+     try:
+         response = model.complete(ModelRequest(
+             task='commercial_review' if explicit_table else 'commercial_extraction',
+@@ -193,6 +207,17 @@
+             offer = table
+         else:
+             offer = CommercialOffer.model_validate(response.content)
++            if offer.buyer_assumptions is not None:
++                raise ValueError('A model cannot create buyer assumptions; enter them during buyer review')
++            # A tax clause repeated as a condition adds no evidence or separate obligation.
++            tax_sources = {(charge.source.page, compact(charge.source.excerpt)) for charge in offer.charges if charge.kind == 'tax'}
++            offer.conditions = [condition for condition in offer.conditions
++                if not (condition.source and (condition.source.page, compact(condition.source.excerpt)) in tax_sources
++                        and compact(condition.text.lstrip('-• ')) == compact(condition.source.excerpt.lstrip('-• ')))]
++            for condition in offer.conditions:
++                # Canonicalize bullet formatting only when every word matches.
++                if compact(condition.text.lstrip('-• ')) == compact(condition.source.excerpt.lstrip('-• ')):
++                    condition.text = condition.source.excerpt
+         validate_sources(offer, pages)
+     except (ValueError, TypeError) as exc:
+         exc.model_attribution = attribution
+--- a/backend/src/saqr/storage/repository.py
++++ b/backend/src/saqr/storage/repository.py
+@@ -529,7 +529,7 @@
+                JOIN cases c ON c.id=s.case_id ORDER BY s.updated_at DESC, s.id DESC"""
+         )
+         latest = {
+-            row["supplier_id"]: self._decode_json_fields(row, "terms_json")
++            row["supplier_id"]: self._decode_json_fields(row, "terms_json", "commercial_json")
+             for row in self.database.fetch_all(
+                 """SELECT q.* FROM quotations q WHERE q.revision=(
+                    SELECT MAX(q2.revision) FROM quotations q2
+@@ -602,7 +602,7 @@
+             case = by_id.get(row["case_id"])
+             if not case or (case_id and row["case_id"] != case_id):
+                 continue
+-            decoded = self._decode_json_fields(row, "terms_json")
++            decoded = self._decode_json_fields(row, "terms_json", "commercial_json")
+             supplier = suppliers.get(row["supplier_id"], {})
+             items.append({
+                 **decoded, "item_type": "quotation", "case_title": case["title"],
+@@ -1246,8 +1246,9 @@
+                 if not analysis or analysis['agent'] != 'comparison' or analysis['supplier_id'] != supplier['id']:
+                     raise PermissionError('Commercial analysis belongs to another case, supplier or role')
+                 if analysis['status'] == 'recorded':
++                    from saqr.contracts.commercial import CommercialOffer
+                     prior_quote = connection.execute('SELECT id,revision,commercial_json FROM quotations WHERE id=?',(analysis['quotation_id'],)).fetchone()
+-                    if read_json(prior_quote['commercial_json']) != record.get('commercial'):
++                    if CommercialOffer.model_validate(read_json(prior_quote['commercial_json'])).model_dump() != record.get('commercial'):
+                         raise ValueError('This analysis was already recorded. Analyse the revised offer to create a new quotation version.')
+                     return prior_quote['id'],prior_quote['revision']
+                 if analysis['context_fingerprint'] != self.context_fingerprint(case_id):
+@@ -1259,7 +1260,7 @@
+                     '''INSERT INTO evidence(id,case_id,supplier_id,document_id,claim_key,claim_type,value_json,evidence_status,
+                     source_label,passage,scope,observed_at,version,confidentiality,created_at)
+                     VALUES (?,?,?,?,'quotation','commercial_terms',?,'supplier_stated',?,?,'quotation',?,1,'case',?)''',
+-                    (record['source_evidence_id'],case_id,supplier['id'],doc['id'],json_text(record['commercial']),doc['filename'],doc['extracted_text'][:10000],now,now),
++                    (record['source_evidence_id'],case_id,supplier['id'],doc['id'],json_text({k:v for k,v in record['commercial'].items() if k != 'buyer_assumptions'}),doc['filename'],doc['extracted_text'][:10000],now,now),
+                 )
+             if record.get('commercial'):
+                 from saqr.contracts.commercial import CommercialOffer
+@@ -1271,9 +1272,10 @@
+                 pages = read_json(document['pages_json'],[]) if document else [{'page':1,'text':source['passage']}]
+                 offer = CommercialOffer.model_validate(record['commercial'])
+                 validate_sources(offer,pages)
+-                if record.get('currency') and record['currency'] != offer.currency:
++                currency = offer.currency or (offer.buyer_assumptions.currency if offer.buyer_assumptions else None)
++                if record.get('currency') and record['currency'] != currency:
+                     raise ValueError('Quotation currency must match the source-linked commercial offer')
+-                record = {**record,'currency':offer.currency,'commercial':offer.model_dump()}
++                record = {**record,'currency':currency,'commercial':offer.model_dump()}
+             latest = connection.execute(
+                 "SELECT * FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1",
+                 (case_id, supplier["id"]),
+@@ -1590,7 +1592,7 @@
+             if not supplier_id or row["supplier_id"] == supplier_id
+         ]
+         inputs = {
+-            "commercial_controls_revision": "2026-10-09-offer-source-3",
++            "commercial_controls_revision": "2026-10-09-buyer-assumptions-4",
+             "version": case["active_requirement_version"],
+             "stopped": case["stopped_at"],
+             "mandate": case["mandate"],
+--- a/web/src/agents/workspace.js
++++ b/web/src/agents/workspace.js
+@@ -1,4 +1,4 @@
+-import { escapeHtml as e } from "../comparisons/table.js";
++import { escapeHtml as e } from "../comparisons/table.js?v=20261009-buyer-context-2";
+ 
+ export const AGENTS = [
+   { stage: "brief", name: "Sourcing Brief Agent", job: "Turn your brief into proposed requirements and identify missing buyer decisions.", documents: "Briefs, specifications and scope documents" },
+@@ -48,13 +48,17 @@
+ 
+ function renderOffer(analysis, disabled) {
+   const { offer, assessment } = analysis.body;
+-  return `<p><strong>Supplier stated in document:</strong> ${e(offer.supplier_name || "Unknown")} · <strong>Currency:</strong> ${e(offer.currency || "Unstated")}</p>
+-  <dl class="brief-facts"><div><dt>Recalculated subtotal</dt><dd>${amount(assessment.known_subtotal, offer.currency)}</dd></div><div><dt>Before additional tax</dt><dd>${amount(assessment.before_tax, offer.currency)}</dd></div><div><dt>Conditional total</dt><dd>${amount(assessment.conditional_total, offer.currency)}</dd></div><div><dt>Proposed action</dt><dd>${e(assessment.commercial_action)} · buyer decides</dd></div></dl>
++  const assumptions = offer.buyer_assumptions;
++  const currency = assessment.currency;
++  const saved = analysis.status === "recorded";
++  return `<p><strong>Supplier stated in document:</strong> ${e(offer.supplier_name || "Unknown")} · <strong>Supplier currency:</strong> ${e(offer.currency || "Unstated")}</p>
++  <dl class="brief-facts"><div><dt>Recalculated subtotal</dt><dd>${amount(assessment.known_subtotal, currency)}</dd></div><div><dt>Before additional tax</dt><dd>${amount(assessment.before_tax, currency)}</dd></div><div><dt>Conditional total</dt><dd>${amount(assessment.conditional_total, currency)}</dd></div><div><dt>Proposed action</dt><dd>${e(assessment.commercial_action)} · buyer decides</dd></div></dl>
+   <p class="small-note">A conditional total depends on the recorded tax base and charging basis. Open issues prevent automatic comparison.</p>
+-  <form class="record-offer-form" data-analysis="${e(analysis.id)}"><details class="offer-lines"><summary>Review ${offer.lines.length} service lines and included components</summary><p>Review the charging basis. Supplier quantities, prices and conditions must match the uploaded document; changed supplier facts need a revised document.</p><div class="table-wrap"><table class="record-table"><thead><tr><th>Category / service</th><th>Quantity</th><th>Duration</th><th>Charging basis</th><th>Rate</th><th>Quoted total</th><th>Check / source</th></tr></thead><tbody>${assessment.lines.map((line) => `<tr data-offer-line="${e(line.id)}"><td>${e(line.category)}<br><strong>${e(line.description)}</strong>${line.parent_id ? "<small>Included component · no separate price</small>" : ""}</td>${["quantity", "duration"].map((field) => `<td><input aria-label="${field} for ${e(line.description)}" data-offer-field="${field}" type="number" step="any" min="0" value="${e(line[field])}" ${line.parent_id ? "disabled" : ""}></td>`).join("")}<td><select aria-label="Charging basis for ${e(line.description)}" data-offer-field="rate_basis" ${line.parent_id ? "disabled" : ""}>${["fixed", "quantity", "quantity_duration", "component", "unknown"].map((basis) => `<option value="${basis}" ${basis === line.rate_basis ? "selected" : ""}>${{ fixed: "Fixed amount", quantity: "Quantity × rate", quantity_duration: "Quantity × duration × rate", component: "Included component", unknown: "Unresolved" }[basis]}</option>`).join("")}</select></td>${["unit_rate", "quoted_total"].map((field) => `<td><input aria-label="${field === "unit_rate" ? "Rate" : "Quoted total"} for ${e(line.description)}" data-offer-field="${field}" type="number" step="any" min="0" value="${e(line[field])}" ${line.parent_id ? "disabled" : ""}></td>`).join("")}<td>${e(line.formula || line.state)}<br>${line.calculated_total == null ? "" : amount(line.calculated_total, offer.currency)}<br>${source(analysis, line.source)}</td></tr>`).join("")}</tbody></table></div></details>
+-  <h4>Fees, discounts and tax</h4>${assessment.charges.map((charge) => `<p><strong>${e(charge.description)}:</strong> ${charge.percent != null ? `${e(charge.percent)}% · ${e(charge.base.replaceAll("_", " "))} · ${e(charge.base_status)}` : amount(charge.amount, offer.currency)} → ${amount(charge.calculated_amount, offer.currency)} ${source(analysis, charge.source)}</p>`).join("") || "<p>No charges extracted; confirm completeness.</p>"}
++  <form class="record-offer-form" data-analysis="${e(analysis.id)}"><details class="offer-lines"><summary>Review ${offer.lines.length} service lines and included components</summary><p>Review the charging basis. Supplier quantities, prices and conditions must match the uploaded document; changed supplier facts need a revised document.</p><div class="table-wrap"><table class="record-table"><thead><tr><th>Category / service</th><th>Quantity</th><th>Duration</th><th>Charging basis</th><th>Rate</th><th>Quoted total</th><th>Check / source</th></tr></thead><tbody>${assessment.lines.map((line) => `<tr data-offer-line="${e(line.id)}"><td>${e(line.category)}<br><strong>${e(line.description)}</strong>${line.parent_id ? "<small>Included component · no separate price</small>" : ""}</td>${["quantity", "duration"].map((field) => `<td><input aria-label="${field} for ${e(line.description)}" data-offer-field="${field}" type="number" step="any" min="0" value="${e(line[field])}" ${line.parent_id || disabled || saved ? "disabled" : ""}></td>`).join("")}<td><select aria-label="Charging basis for ${e(line.description)}" data-offer-field="rate_basis" ${line.parent_id || disabled || saved ? "disabled" : ""}>${["fixed", "quantity", "quantity_duration", "component", "unknown"].map((basis) => `<option value="${basis}" ${basis === line.rate_basis ? "selected" : ""}>${{ fixed: "Fixed amount", quantity: "Quantity × rate", quantity_duration: "Quantity × duration × rate", component: "Included component", unknown: "Unresolved" }[basis]}</option>`).join("")}</select></td>${["unit_rate", "quoted_total"].map((field) => `<td><input aria-label="${field === "unit_rate" ? "Rate" : "Quoted total"} for ${e(line.description)}" data-offer-field="${field}" type="number" step="any" min="0" value="${e(line[field])}" ${line.parent_id || disabled || saved ? "disabled" : ""}></td>`).join("")}<td>${e(line.formula || line.state)}<br>${line.calculated_total == null ? "" : amount(line.calculated_total, currency)}<br>${source(analysis, line.source)}</td></tr>`).join("")}</tbody></table></div></details>
++  <h4>Fees, discounts and tax</h4>${assessment.charges.map((charge) => `<p><strong>${e(charge.description)}:</strong> ${charge.percent != null ? `${e(charge.percent)}% · ${e(charge.base.replaceAll("_", " "))} · ${e(charge.base_status)}` : amount(charge.amount, currency)} → ${amount(charge.calculated_amount, currency)} ${source(analysis, charge.source)}</p>`).join("") || "<p>No charges extracted; confirm completeness.</p>"}
+   <details><summary>Commercial conditions</summary>${offer.conditions.map((condition) => `<p>${e(condition.text)} ${source(analysis, condition.source)}</p>`).join("") || "<p>No conditions extracted; confirm completeness.</p>"}</details>
+   <h4>Questions and flags</h4>${list(assessment.questions)}<p><strong>Benchmark:</strong> ${e(assessment.benchmark_status)}</p>${assessment.benchmarks.map((item) => `<p>Line ${e(item.line_id)}: ${e(item.difference_percent)}% rate difference. ${e(item.outcome)} <button type="button" class="text-button" data-evidence="${e(item.evidence_id)}">Benchmark source ↗</button></p>`).join("")}
++  <fieldset ${disabled || saved ? "disabled" : ""}><legend>Your planning assumptions</legend><p class="small-note">Use these when planning. They stay separate from supplier statements and require supplier confirmation.</p><label>Assumed currency<input name="assumed_currency" aria-label="Assumed currency" maxlength="3" pattern="[A-Za-z]{3}" placeholder="e.g. AED" value="${e(assumptions?.currency || "")}"></label><label>Planned delivery date<input name="assumed_delivery_date" aria-label="Planned delivery date" type="date" value="${e(assumptions?.delivery_date || "")}"></label>${assumptions ? `<p>Buyer assumes: ${e(assumptions.currency || "Currency not set")} · delivery ${e(assumptions.delivery_date || "Date not set")}.</p><p>Buyer note: ${e(assumptions.note)}</p>` : ""}</fieldset>
+   ${analysis.status === "recorded" ? '<p>Saved as a versioned quotation. Upload a revision or run a fresh analysis to record a new version.</p><button class="text-button" type="button" data-view="decision">Open commercial decision →</button>' : `<label>Review note<textarea name="review_note" minlength="3" maxlength="1000" required rows="2" placeholder="Confirm what you checked and which questions remain"></textarea></label><button class="button button-primary" type="submit" ${disabled ? "disabled" : ""}>Record reviewed quotation</button><p class="small-note">Recording preserves the source and unresolved questions. It does not approve the offer or send a supplier message. Edits are recalculated when recorded.</p><p class="form-error" role="alert" hidden></p>`}</form>`;
+ }
+ 
+@@ -64,5 +68,10 @@
+     const line = offer.lines.find((item) => item.id === row.dataset.offerLine);
+     for (const input of row.querySelectorAll("[data-offer-field]:not(:disabled)")) line[input.dataset.offerField] = input.value || null;
+   }
++  const currency = form.querySelector('[name="assumed_currency"]')?.value.trim().toUpperCase() || null;
++  const deliveryDate = form.querySelector('[name="assumed_delivery_date"]')?.value || null;
++  offer.buyer_assumptions = currency || deliveryDate ? {
++    currency, delivery_date: deliveryDate, note: form.querySelector('[name="review_note"]').value.trim(),
++  } : null;
+   return offer;
+ }
+--- a/tests/integration/test_commercial_intelligence.py
++++ b/tests/integration/test_commercial_intelligence.py
+@@ -308,3 +308,157 @@
+         {'dimension':'terms','question':'Confirm the fee scope?','source_id':'invented_source'}]}})
+     with pytest.raises(ValueError,match='unknown source passage'):
+         extract_offer(model,table_pages(),'test-case')
++
++
++def test_buyer_currency_date_survive_reopen_without_upgrading_supplier_evidence(tmp_path):
++    raw = offer(); raw['currency'] = None; raw['currency_source'] = None
++    client = make_client(tmp_path, raw); base, payload = prepare(client)
++    analysis = client.post(base+'/agents/comparison/analyses', json=payload).json()
++    reviewed = deepcopy(analysis['body']['offer'])
++    reviewed['buyer_assumptions'] = {'currency':'aed','delivery_date':'2027-05-14','note':'Buyer planning assumptions; ask supplier to confirm.'}
++    request = {'offer':reviewed,'review_note':'Buyer planning assumptions; ask supplier to confirm.'}
++    response = client.post(base+f"/agent-analyses/{analysis['id']}/record", json=request)
++    assert response.status_code == 201, response.text
++    reopened = make_client(tmp_path).get(base).json()
++    quote = next(q for q in reopened['quotations'] if q['id'] == response.json()['id'])
++    assert quote['currency'] == 'AED'
++    assert quote['commercial']['currency'] is None
++    assert quote['commercial']['currency_source'] is None
++    assert quote['commercial']['buyer_assumptions']['delivery_date'] == '2027-05-14'
++    evidence = next(e for e in reopened['evidence'] if e['id'] == quote['source_evidence_id'])
++    assert 'buyer_assumptions' not in evidence['value']
++    assert evidence['value']['currency'] is None
++    saved = make_client(tmp_path).get(base+f"/agent-analyses/{analysis['id']}").json()
++    assert saved['body']['original_offer']['buyer_assumptions'] is None
++    assessment = saved['body']['assessment']
++    assert assessment['currency'] == 'AED' and assessment['supplier_currency'] is None
++    assert assessment['commercial_action'] == 'HOLD'
++    assert any('supplier confirmation' in q and '2027-05-14' in q for q in assessment['questions'])
++    assert not reopened['latest_decision_package']['comparison'][0]['eligible']
++    repeat = client.post(base+f"/agent-analyses/{analysis['id']}/record", json=request)
++    assert repeat.json()['id'] == response.json()['id']
++    request['offer']['buyer_assumptions']['delivery_date'] = '2027-05-15'
++    assert client.post(base+f"/agent-analyses/{analysis['id']}/record", json=request).status_code == 409
++
++
++@pytest.mark.parametrize('assumptions', [
++    {'currency':'USD','note':'Cannot override supplier currency'},
++    {'delivery_date':'2027-02-30','note':'Reject an impossible date'},
++    {'delivery_date':'20270514','note':'Require ISO calendar date'},
++])
++def test_invalid_buyer_assumptions_are_rejected_without_saving(tmp_path, assumptions):
++    client = make_client(tmp_path); base, payload = prepare(client)
++    analysis = client.post(base+'/agents/comparison/analyses', json=payload).json()
++    raw = analysis['body']['offer']; raw['buyer_assumptions'] = assumptions
++    response = client.post(base+f"/agent-analyses/{analysis['id']}/record", json={'offer':raw,'review_note':'Buyer review'})
++    assert response.status_code == 422
++    assert len(client.get(base).json()['quotations']) == 5
++
++
++def test_model_cannot_invent_buyer_assumptions_even_with_buyer_instruction(tmp_path):
++    raw = offer();raw['buyer_assumptions'] = {'currency':'AED','delivery_date':'2027-05-14','note':'Invented by model'}
++    client = make_client(tmp_path, raw);base,payload = prepare(client)
++    payload['instruction'] = 'Assume delivery 14 May 2027'
++    response = client.post(base+'/agents/comparison/analyses', json=payload)
++    assert response.status_code == 409
++    assert 'cannot create buyer assumptions' in response.text
++    assert not client.get(base).json()['agent_analyses']
++
++
++def test_existing_recorded_quotation_retry_accepts_new_optional_field(tmp_path):
++    client = make_client(tmp_path); base,payload = prepare(client)
++    analysis = client.post(base+'/agents/comparison/analyses', json=payload).json()
++    request = {'offer':analysis['body']['offer'],'review_note':'Reviewed source'}
++    response = client.post(base+f"/agent-analyses/{analysis['id']}/record", json=request)
++    assert response.status_code == 201
++    import json
++    legacy = deepcopy(analysis['body']['offer']); legacy.pop('buyer_assumptions')
++    client.app.state.database.execute('UPDATE quotations SET commercial_json=? WHERE id=?',(json.dumps(legacy),response.json()['id']))
++    repeat = client.post(base+f"/agent-analyses/{analysis['id']}/record", json=request)
++    assert repeat.status_code == 201 and repeat.json()['id'] == response.json()['id']
++
++
++def test_existing_007_database_can_save_the_review_after_upgrade(tmp_path):
++    client = make_client(tmp_path);base,payload = prepare(client)
++    analysis = client.post(base+'/agents/comparison/analyses',json=payload).json()
++    # Reproduce the schema already installed before quotation_id joined 007.
++    database = client.app.state.database
++    database.execute('ALTER TABLE agent_analyses DROP COLUMN quotation_id')
++    database.execute("DELETE FROM schema_migrations WHERE version='008_analysis_quotation_link'")
++    before = database.fetch_all('SELECT * FROM agent_analyses')
++    reopened = make_client(tmp_path)
++    assert reopened.app.state.database.fetch_all('SELECT id,status,body_json FROM agent_analyses') == [{k:row[k] for k in ['id','status','body_json']} for row in before]
++    response = reopened.post(base+f"/agent-analyses/{analysis['id']}/record",json={'offer':analysis['body']['offer'],'review_note':'Review existing retained source after schema upgrade'})
++    assert response.status_code == 201, response.text
++    assert reopened.get(base+f"/agent-analyses/{analysis['id']}").json()['quotation_id'] == response.json()['id']
++    assert reopened.app.state.database.fetch_all('PRAGMA foreign_key_check') == []
++
++
++def test_portfolio_retains_service_offer_and_buyer_context(tmp_path):
++    client=make_client(tmp_path);base,payload=prepare(client)
++    analysis=client.post(base+'/agents/comparison/analyses',json=payload).json()
++    raw=analysis['body']['offer'];raw['buyer_assumptions']={'delivery_date':'2027-05-14','note':'Buyer plans this date; supplier confirmation needed'}
++    saved=client.post(base+f"/agent-analyses/{analysis['id']}/record",json={'offer':raw,'review_note':'Buyer review'}).json()
++    quotes=client.get('/api/portfolio/quotations',params={'data_class':'fixture','case_id':base.split('/')[-1]}).json()['items']
++    quote=next(q for q in quotes if q['id']==saved['id'])
++    assert quote['commercial']['quoted_grand_total']=='123420'
++    assert quote['commercial']['buyer_assumptions']['delivery_date']=='2027-05-14'
++    assert 'commercial_json' not in quote
++    suppliers=client.get('/api/portfolio/suppliers',params={'data_class':'fixture','case_id':base.split('/')[-1]}).json()['items']
++    supplier=next(s for s in suppliers if s['id']==payload['supplier_id'])
++    assert supplier['latest_quotation']['commercial']==quote['commercial']
++
++
++def test_model_number_schema_keeps_units_separate_and_runtime_validation_strict():
++    schema=CommercialOffer.model_json_schema()
++    numeric=schema['$defs']['OfferLine']['properties']['quantity']['anyOf'][0]
++    assert numeric['pattern']==r'^\d+(?:\.\d+)?$'
++    assert 'No units' in numeric['description']
++    raw=offer();raw['lines'][0]['quantity']='170 people'
++    with pytest.raises(ValueError,match='decimal amount'):
++        CommercialOffer.model_validate(raw)
++
++
++def test_sentence_final_prices_match_sources_without_accepting_decimal_fragments():
++    from saqr.language.extraction.commercial import numbers
++    assert numbers('Total 1,000. Fee 50.25. Tax 5%.') == {Decimal('1000'),Decimal('50.25'),Decimal('5')}
++    assert numbers('Version v2; identifier X50; decimal 50.25.') == {Decimal('50.25')}
++    raw=offer();raw['lines'][2]['source']=S('Package fixed amount 1000.')
++    pages=[{'page':1,'text':TEXT+'\nPackage fixed amount 1000.'}]
++    validate_sources(CommercialOffer.model_validate(raw),pages)
++    raw['lines'][2]['quantity']='1'
++    with pytest.raises(ValueError,match='not present'):
++        validate_sources(CommercialOffer.model_validate(raw),pages)
++
++
++def test_model_bullet_formatting_is_copied_from_its_verified_source(tmp_path):
++    raw=offer()
++    for condition in raw['conditions']:
++        condition['source']['excerpt']='- '+condition['text']
++    client=make_client(tmp_path,raw)
++    case=client.post('/api/demo').json();base=f"/api/cases/{case['id']}";supplier=case['suppliers'][0]['id']
++    # Only the supplier terms are bulleted; preceding totals stay separate.
++    text=TEXT.split('\nMinimum 50%')[0]+'\n'+'\n'.join(c['source']['excerpt'] for c in raw['conditions'])
++    doc=client.post(base+'/documents',params={'agent':'comparison','supplier_id':supplier},files={'file':('bullets.txt',text.encode(),'text/plain')}).json()
++    response=client.post(base+'/agents/comparison/analyses',json={'document_id':doc['id'],'supplier_id':supplier,'request_key':'bullet-canonicalization'})
++    assert response.status_code==201,response.text
++    assert all(c['text']==c['source']['excerpt'] for c in response.json()['body']['offer']['conditions'])
++
++
++def test_price_preamble_is_not_a_supplier_condition_and_wrapped_terms_stay_whole():
++    from saqr.language.extraction.commercial import source_terms
++    pages=[{'page':1,'text':'Subtotal 1000\nGrand total before tax 1100.\n- VAT 5% added to final price.\n- Minimum 50% upfront,\n  before work commences.\n- Venue hire is not included.\n- Advance based on subtotal.'}]
++    clauses=list(source_terms(pages))
++    assert [c['excerpt'] for c in clauses]==['- VAT 5% added to final price.','- Minimum 50% upfront,\n  before work commences.','- Venue hire is not included.','- Advance based on subtotal.']
++
++
++def test_model_duplicate_tax_condition_does_not_create_a_second_obligation(tmp_path):
++    raw=offer()
++    raw['conditions'].append({'kind':'other','text':'VAT 5% added to final price','source':S('VAT 5% added to final price')})
++    client=make_client(tmp_path,raw);base,payload=prepare(client)
++    response=client.post(base+'/agents/comparison/analyses',json=payload)
++    assert response.status_code==201,response.text
++    saved=response.json()['body']['offer']
++    assert len(saved['conditions'])==3
++    assert sum(c['kind']=='tax' for c in saved['charges'])==1
++    assert response.json()['body']['assessment']['conditional_total']=='129591.00'
+--- a/tests/recovery/test_restart_and_outbox.py
++++ b/tests/recovery/test_restart_and_outbox.py
+@@ -44,3 +44,19 @@
+     row = repository.database.fetch_one("SELECT * FROM outbox WHERE intent_key=?", (intent_key,))
+     assert row["status"] == "sent"
+     assert row["attempt_count"] == 1
++
++
++def test_old_development_cleanup_preserves_a_new_runs_pid_files(tmp_path):
++    """Reproduce the real delayed-cleanup race, without killing any services."""
++    from pathlib import Path
++    import subprocess
++    import re
++    text = (Path(__file__).parents[2]/'justfile').read_text()
++    helper = re.search(r'    remove_owned_pid\(\) \{.*?\n    \}', text, re.S).group()
++    for filename in ['api.pid','worker.pid','stop.requested']:
++        path = tmp_path/filename
++        path.write_text('2002\n')
++        subprocess.run(['bash','-c',helper+'\nremove_owned_pid "$1" "$2"','cleanup',str(path),'1001'],check=True)
++        assert path.read_text() == '2002\n'
++        subprocess.run(['bash','-c',helper+'\nremove_owned_pid "$1" "$2"','cleanup',str(path),'2002'],check=True)
++        assert not path.exists()
+--- a/web/tests/agent-workspaces.test.js
++++ b/web/tests/agent-workspaces.test.js
+@@ -52,3 +52,42 @@
+   assert.doesNotMatch(html, /Meets requirement/);
+   assert.match(html, /Earlier checks remain in the saved decision history/);
+ });
++
++test('commercial review distinguishes buyer planning context from supplier facts', () => {
++  const analysis={id:'a',agent:'comparison',status:'recorded',created_at:'today',model:{provider:'deterministic_table_extraction'},body:{
++    offer:{supplier_name:'Synthetic supplier',currency:null,lines:[],conditions:[],buyer_assumptions:{currency:'AED',delivery_date:'2027-05-14',note:'Buyer supplied this planning context'}},
++    assessment:{currency:'AED',known_subtotal:'100',before_tax:'100',conditional_total:'105',commercial_action:'HOLD',lines:[],charges:[],questions:['Supplier must confirm delivery'],benchmarks:[],benchmark_status:'No verified comparable benchmark available'},
++  }};
++  const html=renderAgentWorkspace({...data,agent_analyses:[analysis]},'comparison');
++  assert.match(html,/Supplier currency:<\/strong> Unstated/);
++  assert.match(html,/Buyer assumes: AED · delivery 2027-05-14/);
++  assert.match(html,/105.00 AED/);
++  assert.match(html,/fieldset disabled/);
++  assert.match(html,/Buyer supplied this planning context/);
++});
++
++test('buyer review adds assumptions without editing supplier currency or delivery evidence', async () => {
++  const {reviewedOffer}=await import('../src/agents/workspace.js');
++  const values={'assumed_currency':'aed','assumed_delivery_date':'2027-05-14','review_note':'Buyer planning; supplier must confirm'};
++  const form={querySelectorAll:()=>[],querySelector:(selector)=>({value:values[selector.match(/name="(.+?)"/)[1]]})};
++  const original={currency:null,currency_source:null,lines:[],conditions:[]};
++  const result=reviewedOffer(form,{body:{offer:original}});
++  assert.equal(result.currency,null);
++  assert.deepEqual(result.conditions,[]);
++  assert.deepEqual(result.buyer_assumptions,{currency:'AED',delivery_date:'2027-05-14',note:values.review_note});
++  assert.equal(original.buyer_assumptions,undefined);
++});
++
++test('buyer assumption labels follow the offer into supplier, decision and portfolio views', async () => {
++  const {renderPortfolioWorkspace}=await import('../src/portfolio.js');
++  const {valueText}=await import('../src/cases/presentation.js');
++  const commercial={currency:null,quoted_grand_total:'100',lines:[{rate_basis:'fixed'},{rate_basis:'component'}],charges:[],conditions:[],buyer_assumptions:{currency:'AED',delivery_date:'2027-05-14',note:'Buyer planning'}};
++  const quote={id:'q',supplier_id:'s',case_id:'case',revision:1,currency:'AED',created_at:'2026-10-09T00:00:00Z',commercial,terms:{}};
++  const supplier={id:'s',name:'Synthetic supplier',case_id:'case',latest_quotation:quote,pending_replies:0};
++  const comparison={supplier_id:'s',supplier_name:supplier.name,quote_revision:1,eligible:false,unknowns:['Supplier confirmation required'],gates:[],total:'105',currency:'AED'};
++  const caseData={...data,messages:[],outbox:[],drafts:[],mandate:{allowed_actions:["compare_offers"]},completion:{minimum_comparable_quotes:1},suppliers:[supplier],quotations:[quote],evidence:[{id:'e',supplier_id:'s',claim_key:'quotation',source_label:'Synthetic source',version:1,value:commercial,evidence_status:'supplier_stated',scope:'quotation'}],latest_decision_package:{status:'needs_review',is_stale:false,requirement_version:1,comparison:[comparison],recommendation:{reason:'Hold for confirmation'}}};
++  const views=[renderTab(caseData,'suppliers','s'),renderTab(caseData,'decision'),renderTab(caseData,'desk'),renderPortfolioWorkspace('suppliers',{data:{items:[supplier]}}),renderPortfolioWorkspace('quotations',{data:{items:[{...quote,item_type:'quotation',supplier_name:supplier.name}]}})];
++  for(const html of views){assert.match(html,/Buyer assumes AED/);assert.match(html,/Buyer plans delivery 2027-05-14/);}
++  assert.equal(valueText(commercial),'1 priced service entries · 1 included components · 0 charges · 0 conditions · Currency unstated');
++  assert.doesNotMatch(views[0],/rate basis:/);
++});
+--- a/backend/src/saqr/workflows/case_flow.py
++++ b/backend/src/saqr/workflows/case_flow.py
+@@ -232,7 +232,8 @@
+ 
+         description = request["description"].strip()
+         language = request.get("language", "en")
+-        baseline = prepare_brief(description, "UAE")
++        baseline = prepare_brief(description, "Unconfirmed")
++        baseline["requirements"] = [item for item in baseline["requirements"] if item["key"] != "jurisdiction"]
+         fallback_questions = []
+         question_shapes = {
+             "What quantity is required?": {
+@@ -287,6 +288,9 @@
+                     label="Acceptance outcome",
+                     question="What measurable outcome or specification defines acceptable delivery?",
+                 )
++        fallback_questions.append({"key":"jurisdiction", "label":"Delivery location",
++            "question":"Which country and location must the supplier serve?",
++            "mandatory":True, "operator":"equals", "unit":None})
+         first_sentence = re.split(r"[.!?]", description, maxsplit=1)[0]
+         fallback_title = " ".join(first_sentence.split()[:8]).strip(" ,;:-")
+         if len(fallback_title) < 3:
+@@ -295,7 +299,7 @@
+             "title": fallback_title[0].upper() + fallback_title[1:],
+             "description": description,
+             "category": "general-sourcing",
+-            "jurisdiction": "UAE",
++            "jurisdiction": "Unconfirmed",
+             "language": language,
+             "requirements": baseline["requirements"],
+             "unresolved_questions": fallback_questions,
+@@ -303,27 +307,18 @@
+             "attribution": {"label": "Deterministic extraction"},
+             "notice": "K2 was unavailable or returned an invalid brief. Saqr used the transparent deterministic baseline; review every field before creating the case.",
+         }
+-        schema = {
+-            "type": "object",
+-            "required": [
+-                "title",
+-                "category",
+-                "jurisdiction",
+-                "requirements",
+-                "unresolved_questions",
+-            ],
+-            "properties": {
+-                "title": {"type": "string"},
+-                "category": {"type": "string"},
+-                "jurisdiction": {"type": "string"},
+-                "requirements": {"type": "array"},
+-                "unresolved_questions": {"type": "array"},
+-            },
+-        }
++        schema = IntakeProposal.model_json_schema()
++        schema["required"] = ["title", "category", "jurisdiction", "requirements", "unresolved_questions"]
+         prompt = (
+             "For each known requirement use key, label, value, mandatory, operator and unit. "
+             "For each unresolved question use key, label, question, mandatory, operator and unit. "
+             "Operators: equals, lte, gte, contains or true. Extract only supplied facts; never invent. "
++            "A key may occur only once across requirements and unresolved_questions. "
++            "Unknown, unconfirmed, unspecified and TBD values belong only in unresolved_questions. "
++            "Use operator true only with Boolean value true; never use an action or status string as its value. "
++            "Buyer workflow instructions and limits are not supplier qualification requirements. "
++            "Do not infer a location from AED. If location is unknown, label jurisdiction as unconfirmed and ask for it. "
++            "Use ISO YYYY-MM-DD for a stated calendar date. Keep this a concise purchasing brief. "
+             "Return only JSON.\n"
+             + json_text(
+                 {
+@@ -336,7 +331,8 @@
+             task="intake",
+             prompt=prompt,
+             response_schema=schema,
+-            prompt_version="sourcing-intake-v1",
++            prompt_version="sourcing-intake-v2",
++            max_output_tokens=4096,
+             timeout_seconds=30,
+             reasoning_effort="low",
+         )
+@@ -355,6 +351,13 @@
+                 for item in proposal["requirements"]
+             ):
+                 raise ValueError("The model returned an empty known requirement")
++            if any(
++                (isinstance(item["value"], str) and item["value"].strip().casefold() in
++                 {"unknown", "unconfirmed", "unspecified", "not specified", "tbd", "to be confirmed"})
++                or (item["operator"] == "true" and item["value"] is not True)
++                for item in proposal["requirements"]
++            ):
++                raise ValueError("Unconfirmed details must be questions; Required conditions need Boolean true")
+             metadata = model_attribution(response)
+             self.repository.database.execute(
+                 """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,
+--- a/tests/integration/test_upgrade_workflow.py
++++ b/tests/integration/test_upgrade_workflow.py
+@@ -127,11 +127,11 @@
+     assert proposal["interpretation_mode"] == "model"
+     assert proposal["attribution"]["label"] == "Development replay"
+     assert proposal["requirements"][0]["value"] == 2
++    assert requests[0].max_output_tokens == 4096
+     assert requests[0].timeout_seconds == 30
+     assert requests[0].reasoning_effort == "low"
+-    assert requests[0].response_schema["properties"]["requirements"] == {
+-        "type": "array"
+-    }
++    assert requests[0].response_schema["properties"]["requirements"]["items"]["$ref"] == "#/$defs/RequirementInput"
++    assert requests[0].prompt_version == "sourcing-intake-v2"
+     assert client.get("/api/cases").json() == []
+ 
+     created = client.post(
+@@ -562,3 +562,26 @@
+         ).status_code
+         == 422
+     )
++
++
++def test_intake_rejects_unknown_values_and_action_strings_as_known_facts(client):
++    for value,operator in [('unconfirmed','equals'),('Review the offer','true')]:
++        client.app.state.flow.model = ReplayModelService({'intake':{
++            'title':'Synthetic offer review','category':'service review','jurisdiction':'Unconfirmed',
++            'requirements':[{'key':'scope','label':'Required scope','value':value,'mandatory':True,'operator':operator,'unit':None}],
++            'unresolved_questions':[],
++        }})
++        response=client.post('/api/intake/interpret',json={'description':'Review a service offer; required scope is unconfirmed.'})
++        assert response.status_code == 200
++        assert response.json()['interpretation_mode'] == 'deterministic_fallback'
++        assert client.get('/api/cases').json() == []
++
++
++def test_intake_fallback_never_infers_supplier_location_from_currency(client):
++    response=client.post('/api/intake/interpret',json={'description':'Review an event offer. Use AED for planning; event location is unconfirmed.'})
++    proposal=response.json()
++    assert proposal['interpretation_mode']=='deterministic_fallback'
++    assert proposal['jurisdiction']=='Unconfirmed'
++    assert not any(r['key']=='jurisdiction' for r in proposal['requirements'])
++    assert any(q['key']=='jurisdiction' and q['mandatory'] for q in proposal['unresolved_questions'])
++    assert client.get('/api/cases').json()==[]
+--- a/backend/src/saqr/storage/database.py
++++ b/backend/src/saqr/storage/database.py
+@@ -40,7 +40,14 @@
+         connection = sqlite3.connect(self.path, timeout=10, check_same_thread=False)
+         connection.row_factory = sqlite3.Row
+         connection.execute("PRAGMA foreign_keys = ON")
+-        connection.execute("PRAGMA journal_mode = WAL")
++        try:
++            connection.execute("PRAGMA journal_mode = WAL")
++        except sqlite3.OperationalError as exc:
++            # Another startup can be setting this persistent database mode.
++            # Transaction acquisition still waits and serializes the writes.
++            if exc.sqlite_errorcode != sqlite3.SQLITE_BUSY:
++                connection.close()
++                raise
+         return connection
+ 
+     @contextmanager
+@@ -74,22 +81,32 @@
+             connection.close()
+ 
+     def migrate(self) -> None:
+-        with self.transaction() as connection:
++        with closing(self.connect()) as connection:
+             connection.execute(
+                 "CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
+             )
++            connection.commit()
++        with self.transaction() as connection:
+             applied = {row[0] for row in connection.execute("SELECT version FROM schema_migrations")}
+             for migration in sorted(self.migrations_path.glob("*.sql")):
+                 version = migration.stem
+                 if version in applied:
+                     continue
+-                # executescript commits an existing transaction before running.
+-                # Put the schema change and its marker in the same explicit transaction.
+-                version_literal = version.replace("'", "''")
+-                connection.executescript(
+-                    "BEGIN IMMEDIATE;\n" + migration.read_text(encoding="utf-8")
+-                    + f"\nINSERT INTO schema_migrations(version,applied_at) VALUES ('{version_literal}','{utc_now()}');\nCOMMIT;"
++                # Keep the write lock through schema changes and their markers.
++                # executescript would release it before starting its script.
++                has_quote_link = version == "008_analysis_quotation_link" and any(
++                    row[1] == "quotation_id" for row in connection.execute("PRAGMA table_info(agent_analyses)")
+                 )
++                if not has_quote_link:
++                    statement = ""
++                    for part in migration.read_text(encoding="utf-8").split(";"):
++                        statement += part + ";"
++                        if sqlite3.complete_statement(statement):
++                            connection.execute(statement)
++                            statement = ""
++                    if statement.strip():
++                        connection.execute(statement)
++                connection.execute("INSERT INTO schema_migrations(version,applied_at) VALUES (?,?)", (version, utc_now()))
+ 
+     def execute(self, sql: str, parameters: Sequence[Any] = ()) -> None:
+         with self.transaction() as connection:
+--- a/tests/unit/test_storage_hardening.py
++++ b/tests/unit/test_storage_hardening.py
+@@ -44,3 +44,22 @@
+     assert path.stat().st_size < 100000
+     with pytest.raises(UnsupportedDocument, match='25 MB'):
+         extract_pages(path, 'application/octet-stream')
++
++
++def test_concurrent_startups_apply_each_migration_once(tmp_path):
++    from concurrent.futures import ThreadPoolExecutor
++    path = tmp_path/'concurrent.db'
++    # Both API and worker call migrate at startup.
++    with ThreadPoolExecutor(max_workers=2) as executor:
++        list(executor.map(lambda _: Database(path).migrate(), range(2)))
++    rows = Database(path).fetch_all('SELECT version FROM schema_migrations')
++    assert len(rows) == 8
++    assert len({row['version'] for row in rows}) == 8
++    assert Database(path).fetch_all('PRAGMA foreign_key_check') == []
++
++
++def test_migration_keeps_semicolons_inside_sql_strings(tmp_path):
++    migrations=tmp_path/'migrations';migrations.mkdir()
++    (migrations/'001_strings.sql').write_text("CREATE TABLE notes(value TEXT); INSERT INTO notes VALUES ('confirmed; source retained');")
++    database=Database(tmp_path/'db.sqlite',migrations);database.migrate()
++    assert database.fetch_one('SELECT value FROM notes')['value'] == 'confirmed; source retained'
+--- a/web/src/cases/workspace.js
++++ b/web/src/cases/workspace.js
+@@ -1,14 +1,15 @@
+ import {
++  buyerPlanningText,
+   decisionIsStale,
+   escapeHtml as e,
+   renderComparison,
+-} from "../comparisons/table.js?v=20261009-agents-4";
++} from "../comparisons/table.js?v=20261009-buyer-context-2";
+ import { renderAssistant } from "../components/assistant-presence.js?v=20261009-agents-4";
+ import { renderK2Field } from "../components/k2-action.js?v=20261009-agents-4";
+-import { humanClaim } from "../components/source-inspector.js?v=20261009-agents-4";
+-import { renderWorkflow } from "../components/workflow-view.js?v=20261009-offer-repairs";
++import { humanClaim } from "../components/source-inspector.js?v=20261009-buyer-context-2";
++import { renderWorkflow } from "../components/workflow-view.js?v=20261009-buyer-context-2";
+ import { renderAuthority } from "./authority.js";
+-import { AGENTS, renderAgentWorkspace } from "../agents/workspace.js?v=20261009-agents-4";
++import { AGENTS, renderAgentWorkspace } from "../agents/workspace.js?v=20261009-buyer-context-2";
+ import {
+   currentTitle,
+   date,
+@@ -25,9 +26,9 @@
+   supplierFocus,
+   valueText,
+   workState,
+-} from "./presentation.js?v=20261009-agents-4";
+-
+-export { currentTitle, date, label, valueText } from "./presentation.js?v=20261009-agents-4";
++} from "./presentation.js?v=20261009-buyer-context-2";
++
++export { currentTitle, date, label, valueText } from "./presentation.js?v=20261009-buyer-context-2";
+ 
+ export function renderTab(caseData, tab, supplierId, options = {}) {
+   const context = { caseData, options };
+@@ -150,7 +151,7 @@
+         ? "Current mandatory terms supported"
+         : failed[0]?.explanation || row?.unknowns?.[0] || "Current fit not established";
+     const comparable = Boolean(row?.eligible && !stale);
+-    return `<tr><td><button type="button" class="supplier-link" data-open-supplier="${supplier.id}">${e(supplier.name)} ↗</button><small>${quote ? `Revision ${quote.revision} · ${quote.commercial ? "complete service offer" : `${quote.quantity ?? "quantity unknown"} units`}` : "No quotation recorded"}</small></td><td class="${comparable ? "supported" : "condition-text"}">${e(fit)}<small>${comparable ? "Comparable for the current request" : "Does not establish a current comparable offer"}</small></td><td>${quote?.lead_time_days == null ? "Unknown" : `${e(quote.lead_time_days)} days`}<small>${quote?.delivery_charge == null ? "Delivery charge not supplied" : `${e(quote.currency)} ${e(quote.delivery_charge)} delivery`}</small></td><td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>Supported comparable total</small>` : `<strong>Not comparable</strong>${row?.total != null ? `<small>Historical/conditional amount ${money(row.total, row.currency)}</small>` : ""}`}</td><td>${quote?.source_evidence_id ? `<button class="source-button" type="button" data-evidence="${quote.source_evidence_id}" aria-label="Inspect ${e(supplier.name)} quotation source">↗</button>` : '<span class="source-missing">Not linked</span>'}</td></tr>`;
++    return `<tr><td><button type="button" class="supplier-link" data-open-supplier="${supplier.id}">${e(supplier.name)} ↗</button><small>${quote ? `Revision ${quote.revision} · ${quote.commercial ? "complete service offer" : `${quote.quantity ?? "quantity unknown"} units`}` : "No quotation recorded"}</small></td><td class="${comparable ? "supported" : "condition-text"}">${e(fit)}<small>${comparable ? "Comparable for the current request" : "Does not establish a current comparable offer"}</small></td><td>${quote?.lead_time_days == null ? "Unknown" : `${e(quote.lead_time_days)} days`}<small>${quote?.delivery_charge == null ? "Delivery charge not supplied" : `${e(quote.currency)} ${e(quote.delivery_charge)} delivery`}</small></td><td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>Supported comparable total</small>` : `<strong>Not comparable</strong>${row?.total != null ? `<small>Historical/conditional amount ${money(row.total, row.currency)}</small>` : ""}`}${buyerPlanningText(quote) ? `<small>${e(buyerPlanningText(quote))}</small>` : ""}</td><td>${quote?.source_evidence_id ? `<button class="source-button" type="button" data-evidence="${quote.source_evidence_id}" aria-label="Inspect ${e(supplier.name)} quotation source">↗</button>` : '<span class="source-missing">Not linked</span>'}</td></tr>`;
+   }).join("")}</tbody></table></div>`;
+ }
+ 
+@@ -167,7 +168,7 @@
+ function supplierListItem(data, supplier, selected) {
+   const quote = latestQuotes(data).get(supplier.id);
+   const focus = supplierFocus(data, supplier.id);
+-  const price = quote?.commercial ? `Quoted amount ${money(quote.commercial.quoted_grand_total, quote.currency)} · check tax` : quote?.unit_price == null ? "Price unknown" : `${quote.currency || "Currency unknown"} ${quote.unit_price} / unit`;
++  const price = quote?.commercial ? `Quoted amount ${money(quote.commercial.quoted_grand_total, quote.currency)} · check tax${buyerPlanningText(quote) ? ` · ${buyerPlanningText(quote)}` : ""}` : quote?.unit_price == null ? "Price unknown" : `${quote.currency || "Currency unknown"} ${quote.unit_price} / unit`;
+   return `<button type="button" data-select-supplier="${supplier.id}" aria-current="${selected ? "page" : "false"}"><span class="supplier-list-top"><strong>${e(supplier.name)}</strong><i class="supplier-state ${e(focus.tone)}">${e(focus.label)}</i></span><span>${e(price)}</span><small>${quote ? `Quotation v${quote.revision} · ${quote.commercial ? "complete service offer" : `${quote.quantity ?? "quantity unknown"} units`}` : "No quotation recorded"}</small></button>`;
+ }
+ 
+@@ -193,7 +194,7 @@
+   const clarification = `Thank you for your quotation. Please confirm:\n${unresolved.map((item) => `- ${item}`).join("\n")}\nNo purchase commitment is made.`;
+   return `<header class="supplier-command-head"><div><span class="eyebrow">SELECTED SUPPLIER</span><h2>${e(supplier.name)}</h2><p>${e(label(supplier.data_label))} · Thread owner: Outreach &amp; Negotiation Agent</p></div>${statusBadge(focus.label, focus.tone)}</header>
+     <section class="supplier-focus ${e(focus.tone)}" aria-label="Next supplier action"><span class="eyebrow">WHAT MATTERS NOW</span><strong>${e(focus.title)}</strong><p>${e(focus.reason)}</p></section>
+-    ${latest ? `<section class="current-quote offer-sheet"><div class="offer-heading"><div><span class="eyebrow">CURRENT OFFER · REVISION ${latest.revision}</span><div class="offer-price"><strong>${latest.commercial?.lines ? money(latest.commercial.quoted_grand_total, latest.currency) : latest.unit_price == null ? "Price unknown" : `${e(latest.currency)} ${e(latest.unit_price)}`}</strong>${latest.commercial?.lines ? "<span>quoted grand total · review tax treatment</span>" : latest.unit_price == null ? "" : "<span>per unit</span>"}</div></div><div class="offer-source"><span>Recorded ${date(latest.created_at)}</span>${latest.source_evidence_id ? `<button class="text-button" data-evidence="${latest.source_evidence_id}">Inspect source →</button>` : '<span class="source-warning">Source link not recorded</span>'}</div></div><dl class="quote-facts">${quoteFacts(latest)}</dl>${prior ? quoteDelta(latest, prior) : '<p class="small-note">This is the first recorded quotation revision.</p>'}</section>` : '<p class="empty-note">No quotation is recorded. The sourcing run can prepare a routine RFQ within the mandate.</p>'}
++    ${latest ? `<section class="current-quote offer-sheet"><div class="offer-heading"><div><span class="eyebrow">CURRENT OFFER · REVISION ${latest.revision}</span><div class="offer-price"><strong>${latest.commercial?.lines ? money(latest.commercial.quoted_grand_total, latest.currency) : latest.unit_price == null ? "Price unknown" : `${e(latest.currency)} ${e(latest.unit_price)}`}</strong>${latest.commercial?.lines ? "<span>quoted grand total · review tax treatment</span>" : latest.unit_price == null ? "" : "<span>per unit</span>"}</div></div><div class="offer-source"><span>Recorded ${date(latest.created_at)}</span>${latest.source_evidence_id ? `<button class="text-button" data-evidence="${latest.source_evidence_id}">Inspect source →</button>` : '<span class="source-warning">Source link not recorded</span>'}</div></div>${buyerPlanningText(latest) ? `<p class="small-note">${e(buyerPlanningText(latest))}</p>` : ""}<dl class="quote-facts">${quoteFacts(latest)}</dl>${prior ? quoteDelta(latest, prior) : '<p class="small-note">This is the first recorded quotation revision.</p>'}</section>` : '<p class="empty-note">No quotation is recorded. The sourcing run can prepare a routine RFQ within the mandate.</p>'}
+     ${gates ? `<section class="supplier-gates"><div class="condition-heading"><div><span class="eyebrow">CURRENT REQUEST</span><h3>Mandatory-condition ledger</h3></div><div class="condition-counts"><span class="pass">${gateCounts.pass} supported</span><span class="fail">${gateCounts.fail} failed</span><span class="unknown">${gateCounts.unknown} unknown</span></div></div>${gates.gates.map((gate) => `<div class="supplier-gate ${gate.status}"><span aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</span><div><strong>${e(gate.label)}</strong><small>${e(qualificationExplanation(data, gate))}</small></div>${gate.evidence_id ? `<button type="button" class="source-button" data-evidence="${gate.evidence_id}" aria-label="Inspect source for ${e(gate.label)}">↗</button>` : '<span class="source-missing">Not linked</span>'}</div>`).join("")}</section>` : ""}
+     ${quotes.length > 1 ? `<details class="editor-section"><summary>Earlier quotation revisions · ${quotes.length - 1}</summary><div class="revision-stack">${quotes.slice(1).map((quote) => `<article class="revision"><div class="revision-head"><strong>Revision ${quote.revision}</strong><span>${date(quote.created_at)}</span></div><dl class="quote-facts">${quoteFacts(quote)}</dl>${quote.source_evidence_id ? `<button class="text-button" data-evidence="${quote.source_evidence_id}">Open supporting passage →</button>` : ""}</article>`).join("")}</div></details>` : ""}
+     <details class="editor-section"><summary>Record a supplier reply or revised quotation</summary>${replyForm(id, data.status === "stopped")}</details>
+--- a/web/src/cases/presentation.js
++++ b/web/src/cases/presentation.js
+@@ -1,4 +1,4 @@
+-import { decisionIsStale, escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
++import { decisionIsStale, escapeHtml as escape } from "../comparisons/table.js?v=20261009-buyer-context-2";
+ 
+ export const label = (value) =>
+   String(value || "").replaceAll("_", " ").replaceAll("-", " ");
+@@ -15,6 +15,10 @@
+   if (value == null || value === "") return "Unknown";
+   if (Array.isArray(value)) return value.map(valueText).join(", ");
+   if (typeof value !== "object") return String(value);
++  if (Array.isArray(value.lines) && Array.isArray(value.charges)) {
++    const priced = value.lines.filter((line) => line.rate_basis !== "component").length;
++    return `${priced} priced service entries · ${value.lines.length - priced} included components · ${value.charges.length} charges · ${value.conditions?.length || 0} conditions · ${value.currency || "Currency unstated"}`;
++  }
+   const fields = {
+     currency: "Currency",
+     unit_price: "Unit price",
+--- a/web/src/comparisons/table.js
++++ b/web/src/comparisons/table.js
+@@ -44,7 +44,7 @@
+       <td><button type="button" class="supplier-link" data-open-supplier="${row.supplier_id}">${escapeHtml(row.supplier_name)} ↗</button><span class="offer-inline">${quote?.commercial?.lines ? `${quote.commercial.lines.filter((line) => line.rate_basis !== "component").length} priced service lines` : quote?.unit_price == null ? "Unit price unknown" : `${escapeHtml(quote.currency)} ${escapeHtml(quote.unit_price)} / unit`}</span><small>Quotation v${row.quote_revision ?? "—"}${quote?.quantity ? ` · ${escapeHtml(quote.quantity)} units` : ""}</small></td>
+       <td><div class="decision-gates">${row.gates.map((gate) => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}"><i aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</i><b>${escapeHtml(gate.label)}</b><small>${escapeHtml(gate.status)}</small>${gate.evidence_id ? `<button type="button" data-evidence="${gate.evidence_id}" aria-label="Inspect source for ${escapeHtml(gate.label)}">↗</button>` : ""}</span>`).join("")}</div></td>
+       <td>${row.unknowns.length ? `<ul class="unknown-list">${row.unknowns.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : '<span class="resolved-state">No unresolved commercial field</span>'}</td>
+-      <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>${quote?.commercial?.lines ? "Complete service offer" : `For ${escapeHtml(quote?.quantity ?? requestedQuantity ?? "recorded")} units`}</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)}${quote?.commercial?.lines ? " · conditional service total" : ` for ${escapeHtml(quote?.quantity ?? "recorded")} units`}`}</small>`}</td>
++      <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>${quote?.commercial?.lines ? "Complete service offer" : `For ${escapeHtml(quote?.quantity ?? requestedQuantity ?? "recorded")} units`}</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)}${quote?.commercial?.lines ? " · conditional service total" : ` for ${escapeHtml(quote?.quantity ?? "recorded")} units`}`}</small>`}${buyerPlanningText(quote) ? `<small>${escapeHtml(buyerPlanningText(quote))}</small>` : ""}</td>
+       <td>${comparable ? '<span class="decision-outcome eligible">Comparable</span>' : `<span class="decision-outcome ${stale ? "historical" : "blocked"}">${stale ? "Historical" : "Not comparable"}</span>`}</td>
+     </tr>`;
+       },
+@@ -99,3 +99,13 @@
+       ],
+   );
+ }
++
++export function buyerPlanningText(quote) {
++  const offer = quote?.commercial;
++  const assumptions = offer?.buyer_assumptions;
++  if (!assumptions) return "";
++  const parts = [];
++  if (!offer.currency && assumptions.currency) parts.push(`Buyer assumes ${assumptions.currency}`);
++  if (assumptions.delivery_date) parts.push(`Buyer plans delivery ${assumptions.delivery_date}`);
++  return parts.length ? `${parts.join(" · ")} · supplier confirmation required` : "";
++}
+--- a/web/src/portfolio.js
++++ b/web/src/portfolio.js
+@@ -1,4 +1,4 @@
+-import { escapeHtml as e } from "./comparisons/table.js";
++import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-buyer-context-2";
+ 
+ const titles = {
+   cases: ["CASE COMMAND", "All sourcing cases", "Attention, stage and commercial readiness across the recorded portfolio."],
+@@ -80,7 +80,7 @@
+       <span class="portfolio-state-mark" data-tone="${item.pending_replies ? "attention" : "recorded"}" aria-hidden="true"></span>
+       <span><small>${e(item.case_title)}</small><strong>${e(item.name)}</strong><em>${e(item.website || "Website not recorded")}</em></span>
+       <span><small>Case qualification</small><strong>${e(String(item.qualification_status || "not assessed").replaceAll("_", " "))}</strong><em>Case-linked supplier record</em></span>
+-      <span><small>Latest quotation</small><strong>${quote ? `${e(quote.currency)} ${e(quote.unit_price ?? "terms captured")}` : "No quotation captured"}</strong><em>${item.pending_replies} ${item.pending_replies === 1 ? "reply" : "replies"} need review</em></span>
++      <span><small>Latest quotation</small><strong>${quote ? `${e(quote.currency)} ${e(quote.commercial?.quoted_grand_total ?? quote.unit_price ?? "terms captured")}${quote.commercial ? " · quoted total before tax" : ""}` : "No quotation captured"}</strong>${buyerPlanningText(quote) ? `<em class="buyer-planning-context">${e(buyerPlanningText(quote))}</em>` : ""}<em>${item.pending_replies} ${item.pending_replies === 1 ? "reply" : "replies"} need review</em></span>
+       <i aria-hidden="true">→</i>
+     </button>`;
+   }).join("");
+@@ -95,7 +95,7 @@
+     return `<button class="portfolio-row quotation-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="${reply ? "suppliers" : "decision"}" ${item.supplier_id ? `data-supplier="${e(item.supplier_id)}"` : ""}>
+       <span class="portfolio-state-mark" data-tone="${reply ? "attention" : "recorded"}" aria-hidden="true"></span>
+       <span><small>${reply ? "SUPPLIER REPLY" : `QUOTATION · REVISION ${item.revision}`}</small><strong>${e(item.supplier_name)}</strong><em>${e(item.case_title)}</em></span>
+-      <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.unit_price ?? "price not supplied")}`}</strong><em>${e(conditions)}</em></span>
++      <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.commercial?.quoted_grand_total ?? item.unit_price ?? "price not supplied")}${item.commercial ? " · quoted total before tax" : ""}`}</strong>${buyerPlanningText(item) ? `<em class="buyer-planning-context">${e(buyerPlanningText(item))}</em>` : ""}<em>${e(conditions)}</em></span>
+       <span><small>Recorded</small><strong>${e(dateTime(item.sort_time || item.created_at))}</strong><em>${reply ? "Original message retained" : item.valid_until ? `Valid until ${e(item.valid_until)}` : "Validity not supplied"}</em></span>
+       <i aria-hidden="true">→</i>
+     </button>`;
+--- a/backend/src/saqr/integrations/documents/parser.py
++++ b/backend/src/saqr/integrations/documents/parser.py
+@@ -24,13 +24,13 @@
+ def extract_text(path: str | Path, media_type: str) -> str:
+     file_path = Path(path)
+     suffix = file_path.suffix.lower()
++    if suffix == ".csv" or media_type == "text/csv":
++        rows = csv.reader(io.StringIO(file_path.read_text(encoding="utf-8", errors="replace")))
++        return "\n".join(" | ".join(row) for row in rows)
+     if suffix in {".txt", ".md"} or media_type.startswith("text/"):
+         return file_path.read_text(encoding="utf-8", errors="replace")
+     if suffix == ".json" or media_type == "application/json":
+         return json.dumps(json.loads(file_path.read_text(encoding="utf-8")), indent=2)
+-    if suffix == ".csv" or media_type == "text/csv":
+-        rows = csv.reader(io.StringIO(file_path.read_text(encoding="utf-8", errors="replace")))
+-        return "\n".join(" | ".join(row) for row in rows)
+     if suffix == ".pdf" or media_type == "application/pdf":
+         reader = PdfReader(str(file_path))
+         return "\n\n".join((page.extract_text() or "") for page in reader.pages)
+--- a/tests/unit/test_document_pages.py
++++ b/tests/unit/test_document_pages.py
+@@ -63,3 +63,9 @@
+     text = extract_pages(path, 'application/pdf')[0]['text']
+     assert all(value in text for value in ['Visible price', 'Restored outer clip', 'Visible after restore'])
+     assert all(value not in text for value in ['Clipped duplicate', 'Nested clipped', 'Invisible price'])
++
++
++def test_csv_is_decoded_before_the_generic_text_media_type(tmp_path):
++    path=tmp_path/'offer.csv';path.write_text('"Stage, lighting",1,1000\n"- Venue hire is not included."\n')
++    pages=extract_pages(path,'text/csv')
++    assert pages[0]['text']=='Stage, lighting | 1 | 1000\n- Venue hire is not included.'
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -1,23 +1,23 @@
+ import { api } from "./api.js";
+-import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-offer-repairs";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-agents-4";
+-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-offer-repairs";
++import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-buyer-context-2";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261009-buyer-context-2";
++import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-buyer-context-2";
+ import {
+   decisionState,
+   importantRequirements,
+   label,
+   requirementText,
+   workState,
+-} from "./cases/presentation.js?v=20261009-agents-4";
+-import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-agents-4";
+-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-offer-repairs";
++} from "./cases/presentation.js?v=20261009-buyer-context-2";
++import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-buyer-context-2";
++import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-buyer-context-2";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+ import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-project-copy";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261008-project-copy";
+-import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
+-import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-agents-4";
++import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-buyer-context-2";
++import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-buyer-context-2";
+ 
+ const $ = (id) => document.getElementById(id);
+ const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -7,7 +7,7 @@
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+     <script src="/src/startup.js?v=20261007-1"></script>
+-    <link rel="stylesheet" href="/src/styles.css?v=20261009-agents-4-settings-v2" />
++    <link rel="stylesheet" href="/src/styles.css?v=20261009-buyer-context-2" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -285,6 +285,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-offer-repairs"></script>
++    <script type="module" src="/src/app.js?v=20261009-buyer-context-2"></script>
+   </body>
+ </html>
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -1,12 +1,12 @@
+-import { escapeHtml as escape } from "../comparisons/table.js";
+-import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-agents-4";
++import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-buyer-context-2";
++import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-buyer-context-2";
+ import {
+   caseBucket,
+   currentTitle,
+   label,
+   nextAction,
+   workState,
+-} from "./presentation.js";
++} from "./presentation.js?v=20261009-buyer-context-2";
+ 
+ const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
+ const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
+--- a/web/src/components/source-inspector.js
++++ b/web/src/components/source-inspector.js
+@@ -1,5 +1,5 @@
+ import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
+-import { date, label, valueText } from "../cases/presentation.js?v=20261006-7";
++import { date, label, valueText } from "../cases/presentation.js?v=20261009-buyer-context-2";
+ 
+ export function renderEvidenceSource(item, caseData) {
+   const supplier = caseData.suppliers?.find((record) => record.id === item.supplier_id);
+--- a/web/src/components/workflow-view.js
++++ b/web/src/components/workflow-view.js
+@@ -7,7 +7,7 @@
+   label,
+   requirementText,
+   supplierFocus,
+-} from "../cases/presentation.js?v=20261006-7";
++} from "../cases/presentation.js?v=20261009-buyer-context-2";
+ 
+ const STAGES = [
+   ["define", "Define", "Brief", "requirements"],
+--- a/web/src/styles.css
++++ b/web/src/styles.css
+@@ -6468,6 +6468,7 @@
+ .portfolio-row small { overflow: hidden; color: #707775; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+ .portfolio-row strong { overflow: hidden; color: #1b343c; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+ .portfolio-row em { overflow: hidden; color: #646d6d; font-size: 12px; font-style: normal; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
++.portfolio-row em.buyer-planning-context { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+ .portfolio-row > i { color: #986a32; font-style: normal; }
+ .portfolio-state-mark { width: 7px; height: 7px; border: 1px solid #63838a; border-radius: 50%; background: transparent; }
+ .portfolio-state-mark[data-tone="processing"] { border-color: #267884; background: #5cb9c2; box-shadow: 0 0 8px rgb(92 185 194 / 45%); }
+--- a/Justfile
++++ b/Justfile
+@@ -19,7 +19,6 @@
+     worker_pid_file="$run_dir/worker.pid"
+     stop_file="$run_dir/stop.requested"
+     mkdir -p "$run_dir"
+-    rm -f "$stop_file"
+ 
+     pid_matches() {
+         local pid="$1"
+@@ -47,9 +46,16 @@
+ 
+     refuse_duplicate "$api_pid_file" "saqr-api" "API"
+     refuse_duplicate "$worker_pid_file" "saqr-worker" "worker"
++    rm -f "$stop_file"
+ 
+     api_pid=""
+     worker_pid=""
++    remove_owned_pid() {
++        local file="$1" owner="$2"
++        if [[ -n "$owner" && -f "$file" && "$(cat "$file")" == "$owner" ]]; then
++            rm -f "$file"
++        fi
++    }
+     cleanup() {
+         trap - EXIT INT TERM HUP
+         for pid in "$api_pid" "$worker_pid"; do
+@@ -62,7 +68,9 @@
+                 wait "$pid" 2>/dev/null || true
+             fi
+         done
+-        rm -f "$api_pid_file" "$worker_pid_file" "$stop_file"
++        remove_owned_pid "$api_pid_file" "$api_pid"
++        remove_owned_pid "$worker_pid_file" "$worker_pid"
++        remove_owned_pid "$stop_file" "$api_pid"
+         echo "Saqr development services stopped."
+     }
+     trap cleanup EXIT INT TERM HUP
+@@ -119,7 +127,10 @@
+     run_dir="$root/var/run"
+     stopped=0
+     mkdir -p "$run_dir"
+-    touch "$run_dir/stop.requested"
++    api_pid="$(cat "$run_dir/api.pid" 2>/dev/null || true)"
++    worker_pid="$(cat "$run_dir/worker.pid" 2>/dev/null || true)"
++    printf '%s\n' "$api_pid" > "$run_dir/stop.requested"
++    stopped_pids=()
+ 
+     stop_recorded_process() {
+         local file="$1"
+@@ -127,23 +138,35 @@
+         local label="$3"
+         [[ -f "$file" ]] || return 0
+ 
+-        local pid command
+-        pid="$(cat "$file")"
++        local pid="$4" command
+         if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+             command="$(ps -p "$pid" -o command= 2>/dev/null || true)"
+             if [[ "$command" == *"$expected"* ]]; then
+                 kill "$pid"
+                 echo "Stopping Saqr $label (PID $pid)..."
+                 stopped=1
++                stopped_pids+=("$pid")
+             else
+                 echo "Ignored stale $label PID file; PID $pid belongs to another command."
+             fi
+         fi
+-        rm -f "$file"
+-    }
+-
+-    stop_recorded_process "$run_dir/api.pid" "saqr-api" "API"
+-    stop_recorded_process "$run_dir/worker.pid" "saqr-worker" "worker"
++        if [[ -f "$file" && "$(cat "$file")" == "$pid" ]]; then
++            rm -f "$file"
++        fi
++    }
++
++    stop_recorded_process "$run_dir/api.pid" "saqr-api" "API" "$api_pid"
++    stop_recorded_process "$run_dir/worker.pid" "saqr-worker" "worker" "$worker_pid"
++    for pid in "${stopped_pids[@]}"; do
++        for _ in {1..40}; do
++            kill -0 "$pid" 2>/dev/null || break
++            sleep 0.25
++        done
++        if kill -0 "$pid" 2>/dev/null; then
++            echo "Saqr process $pid has not exited; wait before restarting." >&2
++            exit 1
++        fi
++    done
+ 
+     if [[ "$stopped" -eq 0 ]]; then
+         rm -f "$run_dir/stop.requested"
+diff --git a/backend/migrations/008_analysis_quotation_link.sql b/backend/migrations/008_analysis_quotation_link.sql
+new file mode 100644
+--- /dev/null
++++ b/backend/migrations/008_analysis_quotation_link.sql
+@@ -0,0 +1,3 @@
++-- Early installations applied 007 before this link was added to its table.
++-- The migration runner checks the column under its transaction lock.
++ALTER TABLE agent_analyses ADD COLUMN quotation_id TEXT REFERENCES quotations(id);

@@ -1,25 +1,27 @@
-import { api } from "./api.js";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261007-3";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261006-7";
+import { api } from "./api.js?v=20261009-integration-repairs";
+import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261009-integration-repairs";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
 import {
   decisionState,
   importantRequirements,
   label,
   requirementText,
   workState,
-} from "./cases/presentation.js?v=20261006-7";
-import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261006-7";
-import { renderCaseJourney } from "./components/workflow-view.js?v=20261006-7";
+} from "./cases/presentation.js?v=20261009-integration-repairs";
+import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-integration-repairs";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-project-copy";
-import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
-import {projectEntryPath} from "./ai-project/navigation.js?v=20261008-project-copy";
-import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
-import { escapeHtml as escape } from "./comparisons/table.js?v=20261006-7";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261009-settings-effects";
+import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 const $ = (id) => document.getElementById(id);
-const TABS = ["desk", "suppliers", "evidence", "decision"];
+const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
 const PORTFOLIO_PAGES = new Set(["cases", "suppliers", "quotations", "knowledge"]);
 const aliases = { overview: "desk", requirements: "desk", activity: "desk", conversations: "suppliers", comparison: "decision", knowledge: "evidence" };
 const VISUAL_PROFILE_KEY = "saqr.visualProfile";
@@ -51,7 +53,7 @@ const state = {
   lastPortfolioSuccess: null, pollFailures: 0, nextPollAt: 0,
   person: readPreference("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
   reducedMotion: readPreference("saqr.reducedMotion") === "true",
-  motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0,
+  motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0, editEpoch: 0,
 };
 const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
 let toastTimer;
@@ -62,6 +64,7 @@ let deskLeaseTimer;
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let portfolioRequests = 0;
+let preferenceSave = Promise.resolve();
 const systemMotionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const motionIsReduced = () => state.reducedMotion || Boolean(systemMotionPreference?.matches);
 
@@ -150,9 +153,37 @@ function legacyPreferences() {
 async function hydratePreferences() {
   state.preferences = await api.preferences();
   if (!state.preferences.legacy_imported) {
-    state.preferences = await api.updatePreferences(legacyPreferences());
+    await persistPreferences(legacyPreferences());
   }
   applyPersonalSettings();
+}
+
+function persistPreferences(changes, { reset = false } = {}) {
+  // Navigation, display changes and resets share one ordered write stream.
+  const pending = preferenceSave.catch(() => {}).then(async () => {
+    const saved = reset ? await api.resetPreferences() : await api.updatePreferences(changes);
+    state.preferences = saved;
+    applyPersonalSettings();
+    return saved;
+  });
+  preferenceSave = pending;
+  return pending;
+}
+
+async function persistPersonalSetting(key, value) {
+  await persistPreferences({[key]: value});
+}
+
+async function saveShortcutPreference(key, value, button) {
+  if (state.busy || state.dirty) { toast("Finish your edits before changing this preference."); return; }
+  state.busy = true;
+  button.disabled = true;
+  try {
+    await persistPersonalSetting(key, value);
+    if (key === "assistant") { const view = captureView(); renderCase(); restoreView(view); }
+    toast("Preference saved to your profile.");
+  } catch (error) { toast("Preference was not saved. Your previous choice is retained."); showError(error); }
+  finally { state.busy = false; if (button.isConnected) button.disabled = false; }
 }
 
 async function savePersonalSetting(key, rawValue) {
@@ -164,8 +195,8 @@ async function savePersonalSetting(key, rawValue) {
   const feedback=document.querySelector('.settings-feedback');
   feedback.hidden=false;feedback.textContent='Saving preference…';
   try {
-    state.preferences=await api.updatePreferences({[key]:value});
-    applyPersonalSettings();state.settingsNotice='Preference saved to your profile.';
+    await persistPersonalSetting(key, value);
+    state.settingsNotice='Preference saved to your profile.';
     renderSettings(true,{key,value:rawValue});
   } catch(error) { feedback.textContent='Preference was not saved. Your previous choice is retained.';showError(error,$('secondary-workspace')); }
   finally {state.busy=false;controls.forEach(b=>{if(b.isConnected)b.disabled=false;});
@@ -198,6 +229,7 @@ function renderDesk({ playFalcon = false } = {}) {
     mode: state.deskMode,
     loadError: state.loadError || state.portfolioError,
     summary: state.portfolioSummary,
+    launchCases: state.cases,
     activity: state.portfolioActivity,
     playFalcon,
   });
@@ -262,14 +294,15 @@ function renderHeader() {
   $("case-facts").innerHTML = `<div><span>Current request</span><strong>${requirements.length ? requirements.map((item) => escape(requirementText(item, { includeLabel: false }))).join(" · ") : "Not recorded"}</strong><small>${escape(label(data.category))} · ${escape(data.jurisdiction)}</small></div><div><span>Requirement set</span><strong>Version ${data.active_requirement_version}</strong><small>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}</small></div><div><span>Supplier position</span><strong>${data.suppliers.length} ${data.suppliers.length === 1 ? "candidate" : "candidates"}</strong><small>${escape(decision.label)}</small></div><div><span>Commercial authority</span><strong>Buyer decides</strong><small>No purchase authority delegated</small></div>`;
 }
 function renderCase() {
+  $("case-workspace").classList.toggle("agent-mode", state.tab.startsWith("agent-"));
   renderHeader();
   $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion);
   $("case-tabs").querySelectorAll("[data-tab]").forEach((button) => {
-    const selected = button.dataset.tab === state.tab;
+    const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && state.tab.startsWith("agent-"));
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
   });
-  $("tab-content").setAttribute("aria-labelledby", `tab-${state.tab}`);
+  $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, health: state.health });
   state.dirty = false;
   $("refresh-notice").hidden = true;
@@ -283,15 +316,14 @@ function showPage(page) {
   renderNavigation();
   const destination = page === "case" ? "desk" : page;
   if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
-    state.preferences.values.last_workspace = destination;
-    api.updatePreferences({ last_workspace: destination }).then((saved) => { state.preferences = saved; }).catch(() => {});
+    persistPreferences({ last_workspace: destination }).catch(() => { toast('Your last workspace could not be saved.'); });
   }
 }
 function updateUrl(mode = "replace") {
   const params = new URLSearchParams();
   if (state.page === "case" && state.current) {
     params.set("case", state.current.id); params.set("view", state.tab);
-    if (state.tab === "suppliers" && state.supplier) params.set("supplier", state.supplier);
+    if ((state.tab === "suppliers" || state.tab.startsWith("agent-")) && state.supplier) params.set("supplier", state.supplier);
   } else {
     params.set("view", state.page);
     if (state.page === "settings") {
@@ -318,6 +350,7 @@ function updateUrl(mode = "replace") {
 }
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
+  ++state.openEpoch;
   state.current = null; state.supplier = null; state.workflowExpanded = false;
   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
   window.scrollTo(0, 0);
@@ -561,7 +594,7 @@ async function handleSettingsAction(control) {
     openSettingsDialog(action,{id}); return;
   }
   if(action==='reset') {
-    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>api.resetPreferences().then(saved=>{state.preferences=saved;applyPersonalSettings();})});return;
+    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>persistPreferences({}, {reset:true})});return;
   }
   if(['validate','activate'].includes(action)) {
     const version=state.administration.configurations.find(c=>c.id===id);
@@ -617,8 +650,10 @@ function handleSettingsSubmit(form) {
 async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
   if (navigate && !canNavigate()) return;
   const epoch = ++state.openEpoch;
+  const editEpoch = state.editEpoch;
   const [data, knowledge] = await Promise.all([api.getCase(id), api.getKnowledge(id)]);
   if (epoch !== state.openEpoch) return;
+  if (editEpoch !== state.editEpoch) { toast("Navigation paused because you started editing. Your edits are still here."); return; }
   const sameCase = state.current?.id === id;
   state.current = { ...data, reusable_knowledge: knowledge.candidates };
   state.tab = aliases[requested] || requested;
@@ -635,12 +670,15 @@ function captureView() {
   const active = document.activeElement;
   return {
     scrollY: window.scrollY,
+    researchSelected: [...$("tab-content").querySelectorAll("[data-research-select]:checked")].map(node=>node.dataset.researchSelect),
     details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, index, open: item.open })),
     focus: active?.id ? { kind: "id", value: active.id } : active?.name ? { kind: "name", value: active.name } : active?.dataset?.action ? { kind: "action", value: active.dataset.action } : null,
   };
 }
 function restoreView(view) {
   if (!view) return;
+  for(const node of $("tab-content").querySelectorAll("[data-research-select]")) node.checked = view.researchSelected?.includes(node.dataset.researchSelect) || false;
+  updateResearchSelection();
   const details = [...$("tab-content").querySelectorAll("details")];
   for (const item of view.details) {
     const node = item.id ? $(item.id) : details[item.index];
@@ -654,19 +692,32 @@ function restoreView(view) {
 }
 async function refreshCurrent({ preserve = true } = {}) {
   if (!state.current) return;
+  const caseId = state.current.id, epoch = state.openEpoch;
   const view = preserve ? captureView() : null;
-  const [data, knowledge] = await Promise.all([api.getCase(state.current.id), api.getKnowledge(state.current.id)]);
+  const [data, knowledge] = await Promise.all([api.getCase(caseId), api.getKnowledge(caseId)]);
+  if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
   state.current = { ...data, reusable_knowledge: knowledge.candidates };
   renderCase(); restoreView(view); updateUrl("replace"); await refreshCases({ silent: true });
 }
 async function mutation(button, container, operation) {
   if (state.busy) return;
+  const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
+  if (state.page === "case" && unsaved.some((node) => node !== container && !container?.contains(node))) {
+    toast("Save your other edits before this action. Your unsaved wording is still here.");
+    return;
+  }
   state.busy = true;
+  const controls = [...$("tab-content").querySelectorAll("button,input,select,textarea")].map((node) => [node, node.disabled]);
+  controls.forEach(([node]) => { node.disabled = true; });
   const old = button?.textContent;
   if (button) { button.disabled = true; button.textContent = "Working…"; }
   container?.querySelectorAll(".form-error,.generation-error").forEach((node) => (node.hidden = true));
   try { await operation(); } catch (error) { showError(error, container); }
-  finally { state.busy = false; if (button?.isConnected) { button.disabled = false; button.textContent = old; } }
+  finally {
+    state.busy = false;
+    controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
+    if (button?.isConnected) { button.disabled = false; button.textContent = old; }
+  }
 }
 async function createCase(payload, file) {
   const created = await api.createCase(payload);
@@ -708,9 +759,58 @@ function openSource(html, trigger) {
   $("evidence-drawer").showModal();
   $("close-drawer").focus();
 }
+function updateResearchSelection() {
+  const count=$("tab-content").querySelectorAll('[data-research-select]:checked').length;
+  const button=$("tab-content").querySelector('[data-action="research-handoff"]');
+  if(button) button.disabled=count===0;
+  if($("research-selected-count")) $("research-selected-count").textContent=count?`${count} ${count===1?'company':'companies'} selected`:'Select companies to keep for qualification.';
+}
 async function contentClick(event) {
   const button = event.target.closest("button");
-  if (!button || !state.current) return;
+  if (!button || !state.current || state.busy) return;
+  if(button.dataset.researchSource) {openSource(researchSource(state.current,button.dataset.researchSource),button);return;}
+  if(button.dataset.researchDetail) {openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
+  if(button.dataset.researchControl) {await mutation(button,null,async()=>{await api.controlResearch(state.current.id,{action:button.dataset.researchControl});await refreshCurrent();toast('Research state saved. Earlier findings and usage are retained.');});return;}
+  if(button.dataset.action==='research-connections') {await openSettings('administration',true,state.current.id,'integrations');return;}
+  if(button.dataset.researchOutreach!==undefined) {
+    const candidate=state.current.research.state.candidates[Number(button.dataset.researchOutreach)];
+    if(!candidate)return;
+    await mutation(button,null,async()=>{
+      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit});
+      state.dirty=false;await openCase(state.current.id,'agent-outreach',false,saved.id);
+      toast('Research questions saved for Outreach. No message was sent.');
+    });return;
+  }
+  if(button.dataset.researchAnswer) {
+    const evidenceId=button.parentElement.querySelector('select[name="evidence_id"]')?.value;
+    if(!evidenceId){toast('Choose saved evidence answering this question.');return;}
+    await mutation(button,null,async()=>{await api.answerResearchQuestion(state.current.id,button.dataset.researchAnswer,evidenceId);await refreshCurrent();toast('Answer evidence linked. Continue research explicitly when ready.');});return;
+  }
+  if(button.dataset.action==='research-handoff') {
+    const selected=[...$("tab-content").querySelectorAll('[data-research-select]:checked')].map(node=>state.current.research.state.candidates[Number(node.value)]);
+    if(!selected.length)return;
+    await mutation(button,null,async()=>{
+      let first=null;
+      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit});first ||= saved.id;}
+      state.dirty=false; await openCase(state.current.id,'agent-qualification',false,first);toast('Selected candidates and sources saved. Qualification remains a separate check.');
+    });return;
+  }
+  if (button.dataset.analysisSource) {
+    const analysis = state.current.agent_analyses.find((item) => item.id === button.dataset.analysisSource);
+    const doc = await api.document(state.current.id, analysis.document_id);
+    const page = doc.pages.find((item) => item.page === Number(button.dataset.sourcePage));
+    openSource(`<h2>${escape(doc.filename)} · page ${escape(button.dataset.sourcePage)}</h2><h3>Cited passage</h3><pre>${escape(button.dataset.sourceExcerpt)}</pre><h3>Source page text</h3><pre>${escape(page?.text || "Page unavailable")}</pre>`, button); return;
+  }
+  if (button.dataset.researchResult) {
+    const search = state.current.activity.find((item) => item.id === button.dataset.researchResult);
+    const candidate = search.detail.candidates[Number(button.dataset.candidateIndex)];
+    await mutation(button, button.closest("article"), async () => {
+      const supplier = await api.addSupplier(state.current.id, { name: candidate.name, website: candidate.website || null, data_label: candidate.data_label || "permitted_public" });
+      const current = await api.getCase(state.current.id);
+      if (!current.evidence.some((item) => item.supplier_id === supplier.id && item.claim_key === "discovery" && item.passage === candidate.passage)) await api.addEvidence(state.current.id, { supplier_id: supplier.id, claim_key: "discovery", claim_type: "supplier_identity", value: candidate.name, evidence_status: "unresolved", source_uri: candidate.source_uri || null, source_label: candidate.source_label, passage: candidate.passage, scope: "candidate_only" });
+      state.dirty = false; await refreshCurrent(); toast("Candidate and source saved. Qualification still needs checking.");
+    }); return;
+  }
   if (button.dataset.evidence) {
     const item = state.current.evidence.find((evidence) => evidence.id === button.dataset.evidence);
     if (item) openSource(renderEvidenceSource(item, state.current), button);
@@ -730,8 +830,11 @@ async function contentClick(event) {
     await openCase(state.current.id, button.dataset.view, true, button.dataset.supplier || null); return;
   }
   const action = button.dataset.action;
+  if (action === "qualify") { await mutation(button, null, async () => { await api.qualify(state.current.id); await refreshCurrent(); toast("Supplier conditions checked against the current brief."); }); return; }
   if (action === "toggle-workflow") {
-    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded; renderCase(); window.scrollTo(0, y); return;
+    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded;
+    $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
+    window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
   }
   if (action === "replay-journey") { replayJourney(button); return; }
   if (action === "open-workflow") {
@@ -756,8 +859,8 @@ async function contentClick(event) {
       toast(action === "apply-draft" ? "Wording applied. No requirement was changed and no message was sent." : "Draft saved state updated.");
     }); return;
   }
-  if (action === "add-requirement") { $("requirement-rows").insertAdjacentHTML("beforeend", requirementRow()); state.dirty = true; return; }
-  if (action === "remove-requirement") { button.closest(".requirement-row").remove(); state.dirty = true; return; }
+  if (action === "add-requirement") { $("requirement-rows").insertAdjacentHTML("beforeend", requirementRow()); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
+  if (action === "remove-requirement") { button.closest(".requirement-row").remove(); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
   if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
@@ -787,16 +890,62 @@ function replayJourney(button) {
 async function contentSubmit(event) {
   event.preventDefault();
   const form = event.target; const data = new FormData(form); const id = state.current.id;
+  // Capture editable values before the request locks the controls.
+  const offerReview = form.classList.contains("record-offer-form")
+    ? reviewedOffer(form, state.current.agent_analyses.find((item) => item.id === form.dataset.analysis)) : null;
+  const authorityReview = form.id === "authority-form" ? authorityPayload(form, state.current) : null;
   await mutation(event.submitter, form, async () => {
-    if (form.id === "requirements-form") {
+    if (form.id === "agent-brief-form") {
+      const proposal = await api.interpretIntake({ description: data.get("description"), language: state.current.language || "en" });
+      $("requirement-rows").innerHTML = proposal.requirements.map(requirementRow).join("");
+      const editor = $("requirements-form");
+      editor.elements.unresolved_questions.value = proposal.unresolved_questions.map((item) => item.question).join("\n");
+      editor.elements.correction_note.value = "Reviewed a proposed brief from the updated purchasing need";
+      delete form.dataset.unsaved;
+      editor.dataset.unsaved = "true";
+      $("brief-proposal-notice").textContent = `${proposal.attribution?.label || "Brief proposal"}: review the proposed requirements below, then save to confirm. ${(proposal.notice || "").replaceAll("before creating the case", "before saving the brief").replaceAll("before a case exists", "before the brief changes")}`;
+      state.dirty = true; return;
+    } else if(form.id==='research-start-form') {
+      const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
+      await api.startResearch(id,{goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
+      delete form.dataset.requestKey;
+    } else if (form.id === "agent-research-form") {
+      await api.researchSearch(id, data.get("query"));
+    } else if (form.id === "agent-document-form") {
+      let supplierId = data.get("supplier_id");
+      if (supplierId === "new") {
+        const name = data.get("new_supplier_name").trim();
+        if (name.length < 2) throw new Error("Enter the new supplier's name.");
+        const supplier = await api.addSupplier(id, { name }); supplierId = supplier.id;
+        form.elements.supplier_id.add(new Option(supplier.name, supplier.id, true, true));
+      }
+      if (!supplierId) throw new Error("Choose the supplier that owns this offer.");
+      const file = data.get("file");
+      let documentId = data.get("document_id");
+      if (file?.size) {
+        const uploaded = await api.uploadDocument(id, file, { agent: "comparison", supplier_id: supplierId });
+        documentId = uploaded.id; form.elements.file.value = "";
+        const savedDocumentOption = new Option(uploaded.filename, documentId, true, true);
+        savedDocumentOption.dataset.owner = supplierId;
+        form.elements.document_id.add(savedDocumentOption);
+        form.querySelector(".agent-upload-status").textContent = "Document saved. Reading the offer…";
+      }
+      if (!documentId) throw new Error("Upload an offer or choose a saved document.");
+      await api.analyseAgent(id, "comparison", { supplier_id: supplierId, document_id: documentId, request_key: `analysis-${crypto.randomUUID()}`, instruction: data.get("instruction") });
+      state.supplier = supplierId;
+    } else if (form.classList.contains("record-offer-form")) {
+      const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
+      await api.recordOffer(id, analysis.id, { offer: offerReview, review_note: data.get("review_note") });
+    } else if (form.id === "requirements-form") {
       const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
         const get = (key) => row.querySelector(`[data-field="${key}"]`);
+        if (!get("key").value.trim()) get("key").value = `buyer_condition_${crypto.randomUUID().slice(0,8)}`;
         return { key: get("key").value.trim(), label: get("label").value.trim(), value: scalar(get("value").value), operator: get("operator").value, unit: get("unit").value || null, mandatory: get("mandatory").checked };
       });
       if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
       await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
     } else if (form.id === "authority-form") {
-      await api.reviseAuthority(id, authorityPayload(form, state.current));
+      await api.reviseAuthority(id, authorityReview);
     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
     else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
     else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
@@ -825,12 +974,19 @@ async function contentSubmit(event) {
 }
 
 function quotationTerms(data) {
-  return { currency: data.get("currency").toUpperCase(), unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
+  return { currency: data.get("currency").toUpperCase() || null, unit_price: data.get("unit_price") || null, delivery_charge: data.get("delivery_charge") || null, quantity: scalar(data.get("quantity")), lead_time_days: scalar(data.get("lead_time_days")), minimum_order_quantity: scalar(data.get("minimum_order_quantity")), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null };
 }
 function openProjectDocuments() {
   if (canNavigate()) location.assign(projectEntryPath(location.pathname + location.search + location.hash));
 }
+function handleBrandHome(event) {
+  const link = event.target.closest("[data-brand-home]");
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openDesk();
+}
 function bindEvents() {
+  document.addEventListener("click", handleBrandHome);
   bindRequestForm({
     dialog: $("request-dialog"),
     form: $("request-form"),
@@ -918,6 +1074,18 @@ function bindEvents() {
     if (!region || !["Enter", " "].includes(event.key)) return;
     event.preventDefault(); region.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
+  $("desk-workspace").addEventListener("submit", (event) => {
+    if(event.target.id==='agent-direct-form') {
+      event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
+      if(state.busy)return;state.busy=true;button.disabled=true;
+      api.createCase({title:values.get('title').trim(),description:values.get('description').trim(),category:'Unclassified purchasing need',jurisdiction:values.get('jurisdiction').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+        .then(async created=>{state.busy=false;await openCase(created.id,`agent-${form.dataset.agent}`,false);toast('Task saved. You can use this specialist directly; purchasing requirements remain unconfirmed.');})
+        .catch(error=>showError(error,form)).finally(()=>{state.busy=false;if(button.isConnected)button.disabled=false;});return;
+    }
+    if (event.target.id !== "agent-launch-form") return;
+    event.preventDefault();
+    openCase(new FormData(event.target).get("case_id"), `agent-${event.target.dataset.agent}`).catch(showError);
+  });
   $("mobile-case-select").addEventListener("change", (event) => event.target.value ? openCase(event.target.value, "desk").catch(showError) : openDesk());
   $("case-list").addEventListener("click", (event) => { const button = event.target.closest("[data-case]"); if (button) openCase(button.dataset.case, "desk").catch(showError); });
   $("case-tabs").addEventListener("click", (event) => { const button = event.target.closest("[data-tab]"); if (button && state.current) openCase(state.current.id, button.dataset.tab).catch(showError); });
@@ -932,12 +1100,37 @@ function bindEvents() {
   });
   $("tab-content").addEventListener("click", (event) => {
     const person = event.target.closest("[data-person]");
-    if (person) { state.person = person.dataset.person; savePreference("saqr.assistantAppearance", state.person); const view = captureView(); renderCase(); restoreView(view); return; }
+    if (person) {
+      if (state.busy || state.dirty) { toast("Finish your edits before changing the companion appearance."); return; }
+      saveShortcutPreference("assistant", person.dataset.person, person); return;
+    }
     contentClick(event).catch(showError);
   });
   $("tab-content").addEventListener("submit", (event) => contentSubmit(event).catch(showError));
-  $("tab-content").addEventListener("input", (event) => { if (!event.target.readOnly) state.dirty = true; });
+  const markUnsaved = (event) => {
+    if (event.target.readOnly || event.target.matches("[data-research-select]")) return;
+    const editor = event.target.closest("form,[data-draft],[data-generation]");
+    if (editor) editor.dataset.unsaved = "true";
+    state.editEpoch += 1;
+    state.dirty = true;
+  };
+  $("tab-content").addEventListener("input", markUnsaved);
+  $("tab-content").addEventListener("change", markUnsaved);
+  $("tab-content").addEventListener("change",event=>{if(event.target.matches("[data-research-select]"))updateResearchSelection();});
   $("tab-content").addEventListener("change", (event) => { if (event.target.name === "include_quote") event.target.closest("form").querySelector(".quote-inputs").hidden = !event.target.checked; });
+  $("tab-content").addEventListener("change", (event) => {
+    const form=event.target.form;
+    if(form?.id !== "agent-document-form") return;
+    if(event.target.name === "file" && event.target.files.length) form.elements.document_id.value="";
+    if(event.target.name === "document_id" && event.target.value) form.elements.file.value="";
+    if(event.target.name !== "supplier_id") return;
+    form.querySelector("[data-new-supplier]").hidden = event.target.value !== "new";
+    form.elements.new_supplier_name.required = event.target.value === "new";
+    for(const option of form.elements.document_id.options) {
+      option.disabled = Boolean(option.dataset.owner && option.dataset.owner !== event.target.value);
+      if(option.disabled && option.selected) form.elements.document_id.value="";
+    }
+  });
   $("tab-content").addEventListener("change", (event) => {
     if (event.target.name !== "recipient_mode") return;
     const textarea = event.target.closest("form").elements.allowed_recipients;
@@ -945,15 +1138,21 @@ function bindEvents() {
     if (textarea.disabled) textarea.value = "";
     state.dirty = true;
   });
-  $("reduce-motion").addEventListener("click", () => { state.reducedMotion = !state.reducedMotion; savePreference("saqr.reducedMotion", String(state.reducedMotion)); applyMotionPreference(); });
+  $("reduce-motion").addEventListener("click", (event) => saveShortcutPreference("reduced_motion", !state.reducedMotion, event.currentTarget));
   $("more-actions").addEventListener("click", () => { $("action-menu").hidden = !$("action-menu").hidden; $("more-actions").setAttribute("aria-expanded", String(!$("action-menu").hidden)); });
-  $("stop-case").addEventListener("click", () => { $("action-menu").hidden = true; $("stop-dialog").showModal(); });
+  $("stop-case").addEventListener("click", () => { $("action-menu").hidden = true; $("more-actions").setAttribute("aria-expanded", "false"); $("stop-dialog").showModal(); });
   $("stop-form").addEventListener("submit", (event) => {
     if (event.submitter.value === "cancel") return;
     event.preventDefault(); mutation(event.submitter, event.target, async () => { await api.stop(state.current.id, new FormData(event.target).get("reason")); $("stop-dialog").close(); event.target.reset(); await refreshCurrent(); toast("Case stopped. Pending supplier actions are cancelled."); });
   });
+  $("evidence-detail").addEventListener('submit',event=>{
+    if(event.target.id!=='research-allowance-form')return;event.preventDefault();const form=event.target,values=new FormData(form);
+    const payload={action:'increase',reason:values.get('reason').trim(),max_requests:Number(values.get('max_requests')),additional_minutes:Number(values.get('additional_minutes'))};
+    if(values.get('max_cost_aed'))payload.max_cost_aed=values.get('max_cost_aed');
+    mutation(event.submitter,form,async()=>{await api.controlResearch(state.current.id,payload);$('evidence-drawer').close();await refreshCurrent();toast('Allowance updated. Research continues only when you choose Continue.');});
+  });
   $("close-drawer").addEventListener("click", () => $("evidence-drawer").close());
-  $("evidence-drawer").addEventListener("close", () => { sourceReturnFocus?.focus({ preventScroll: true }); sourceReturnFocus = null; });
+  $("evidence-drawer").addEventListener("close", () => { const replacement=sourceReturnFocus?.dataset.researchSource?document.querySelector(`[data-research-source="${CSS.escape(sourceReturnFocus.dataset.researchSource)}"]`):sourceReturnFocus?.dataset.researchDetail?document.querySelector(`[data-research-detail="${CSS.escape(sourceReturnFocus.dataset.researchDetail)}"]`):null;(sourceReturnFocus?.isConnected?sourceReturnFocus:replacement||$('agent-heading'))?.focus({preventScroll:true});sourceReturnFocus=null; });
   $("dismiss-error").addEventListener("click", () => ($("global-error").hidden = true));
   $('settings-dialog').addEventListener('cancel',event=>{event.preventDefault();closeSettingsDialog();});
   $('settings-dialog').addEventListener('input',()=>{state.settingsDirty=true;});
@@ -1039,7 +1238,8 @@ async function poll() {
     const epoch = state.openEpoch;
     const fresh = await api.getCase(caseId);
     if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
-    const changed = fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+    if (state.busy) return;
+    const changed = JSON.stringify(fresh.research) !== JSON.stringify(state.current.research) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
     if (!changed) return;
     if (state.dirty) { $("refresh-notice").hidden = false; return; }
     const view = captureView(); state.motion = observedMotion(state.current, fresh);

@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "brand_version": "13.5",
+  "files": {
+    "web/src/index.html": "be04509adce57fd5a1a3b7ba63735f2755002bc362a7b437809105019ccca12c",
+    "web/src/app.js": "434848d30306282a95532fecd4cf13f4b597629b8e224d51a13795416b3db80b",
+    "web/src/settings-center.js": "cdf4e1f6e62d8c8d51ecdfefadba9adaf1cd9e77edc7f1c3e4f4eb2ad5a8b915",
+    "web/src/brand-home.css": "e2111bcd279c5b26ae2c0639f400926a687b6b8e495830257afae01693b7ead8",
+    "web/src/assets/fonts/SourceSerif4-Semibold.ttf": "36db62940cb5728b12b1802476dc7fcf4c6c519a7bdd476ba23a4e555fc4655f",
+    "web/tests/brand-home.test.js": "ebbdfd9a8570115ca20fb9f05d317e96837019c0876ab71a908a68c7460bd690",
+    "brand/BRAND_LOCK.json": "817d5129ade2bb5d9b9fd89e4a633d76a7d808df6ade117601ab00479a7500b4",
+    "brand/history/BRAND_LOCK.v13.4.json": "f90b7b006c77835286fad3e8629feb4b40f2fa65118c2991b567a49fa7b0f979"
+  },
+  "verification": {
+    "web_syntax": "passed",
+    "frontend_tests": {
+      "passed": 72,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "Settings brand link returns to /?view=desk.",
+      "Main sidebar Home link supports Enter from the Cases workspace.",
+      "Clicking the falcon image in Settings returns to Home.",
+      "Main brand has no horizontal overflow: clientWidth=179, scrollWidth=179.",
+      "Exact live Saqr spelling, Source Serif 4 Semibold, correct navy color and no inherited uppercase.",
+      "No browser console errors."
+    ],
+    "backend": "Not rerun: no backend or business behavior changed.",
+    "changed_text_diff_check": "passed",
+    "preservation": [
+      "Version 13.4 brand lock preserved byte-for-byte.",
+      "Existing falcon assets, pose library, interface choices and role names unchanged.",
+      "Shared files changed only through the recorded narrow additions; no other work reset or committed."
+    ]
+  },
+  "exclusions": [
+    "AI project document return header and formal logos remain as approved.",
+    "No artwork regeneration, proposal or export edits.",
+    "No broader layout, navigation, sourcing or provider changes."
+  ]
+}

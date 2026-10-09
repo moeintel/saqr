@@ -1,0 +1,67 @@
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -14,7 +14,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-integration-repairs";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261009-integration-repairs";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261009-settings-effects";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+@@ -64,6 +64,7 @@
+ let portfolioLoadSequence = 0;
+ let pollInFlight = false;
+ let portfolioRequests = 0;
++let preferenceSave = Promise.resolve();
+ const systemMotionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+ const motionIsReduced = () => state.reducedMotion || Boolean(systemMotionPreference?.matches);
+ 
+@@ -152,14 +153,25 @@
+ async function hydratePreferences() {
+   state.preferences = await api.preferences();
+   if (!state.preferences.legacy_imported) {
+-    state.preferences = await api.updatePreferences(legacyPreferences());
++    await persistPreferences(legacyPreferences());
+   }
+   applyPersonalSettings();
++}
++
++function persistPreferences(changes, { reset = false } = {}) {
++  // Navigation, display changes and resets share one ordered write stream.
++  const pending = preferenceSave.catch(() => {}).then(async () => {
++    const saved = reset ? await api.resetPreferences() : await api.updatePreferences(changes);
++    state.preferences = saved;
++    applyPersonalSettings();
++    return saved;
++  });
++  preferenceSave = pending;
++  return pending;
+ }
+ 
+ async function persistPersonalSetting(key, value) {
+-  state.preferences = await api.updatePreferences({[key]: value});
+-  applyPersonalSettings();
++  await persistPreferences({[key]: value});
+ }
+ 
+ async function saveShortcutPreference(key, value, button) {
+@@ -304,8 +316,7 @@
+   renderNavigation();
+   const destination = page === "case" ? "desk" : page;
+   if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+-    state.preferences.values.last_workspace = destination;
+-    api.updatePreferences({ last_workspace: destination }).then((saved) => { state.preferences = saved; }).catch(() => {});
++    persistPreferences({ last_workspace: destination }).catch(() => { toast('Your last workspace could not be saved.'); });
+   }
+ }
+ function updateUrl(mode = "replace") {
+@@ -583,7 +594,7 @@
+     openSettingsDialog(action,{id}); return;
+   }
+   if(action==='reset') {
+-    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>api.resetPreferences().then(saved=>{state.preferences=saved;applyPersonalSettings();})});return;
++    reviewSettingsChange({title:'Reset personal preferences',detail:'Restore default appearance, reading size, motion, companion and start destination. Cases, evidence, permissions and research records remain intact.',rows:[['Personal preferences','Your saved choices','Default personal choices']],confirm:'Reset preferences',operation:()=>persistPreferences({}, {reset:true})});return;
+   }
+   if(['validate','activate'].includes(action)) {
+     const version=state.administration.configurations.find(c=>c.id===id);

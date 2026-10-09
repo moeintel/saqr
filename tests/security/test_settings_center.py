@@ -64,6 +64,80 @@ def active_config(client: TestClient, csrf: str) -> dict:
     )
 
 
+def test_concurrent_preference_patches_preserve_each_field(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError
+    from threading import Event, current_thread
+    from saqr.contracts.schemas import PersonalPreferencesInput
+    from saqr.controls import settings as settings_module
+    from saqr.controls.settings import SettingsService
+
+    client = client_for(tmp_path)
+    principal, _csrf = sign_in(client, "concurrent-preferences", "buyer")
+    service = SettingsService(client.app.state.database, {})
+    service.update_preferences(principal, PersonalPreferencesInput(appearance="light"))
+    first_read, release = Event(), Event()
+    original = settings_module.read_json
+
+    def delayed_read(value, default=None):
+        if current_thread().name.endswith("_0") and not first_read.is_set():
+            first_read.set()
+            assert release.wait(5)
+        return original(value, default)
+
+    monkeypatch.setattr(settings_module, "read_json", delayed_read)
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="preference") as pool:
+        first = pool.submit(service.update_preferences, principal, PersonalPreferencesInput(last_workspace="cases"))
+        assert first_read.wait(5)
+        second = pool.submit(service.update_preferences, principal, PersonalPreferencesInput(appearance="dark"))
+        try:
+            second.result(timeout=.2)
+        except TimeoutError:
+            pass
+        finally:
+            release.set()
+        first.result(timeout=5)
+        second.result(timeout=5)
+    values = service.preferences(principal)["values"]
+    assert values["appearance"] == "dark"
+    assert values["last_workspace"] == "cases"
+
+
+def test_active_session_policy_applies_to_new_sessions_and_survives_restart(tmp_path):
+    from datetime import datetime
+    client = client_for(tmp_path)
+    principal, csrf = sign_in(client, "session-policy-admin", "workspace_admin", "operator", "release_owner")
+    config = active_config(client, csrf)["config"]
+    config["session_minutes"] = 15
+    headers = {"X-CSRF-Token":csrf}
+    draft = client.post("/api/settings/configurations", json={"config":config,"reason":"Shorter sessions"}, headers=headers).json()
+    assert client.post(f"/api/settings/configurations/{draft['id']}/validate", headers=headers).json()["status"] == "validated"
+    assert client.post(f"/api/settings/configurations/{draft['id']}/activate", headers=headers).status_code == 200
+    assert client.get("/api/settings/administration").json()["runtime"]["session_minutes"] == 15
+    identity = client.app.state.identity
+    _, _, expiry = identity.issue_session(client.app.state.access.get_principal(principal))
+    remaining = (datetime.fromisoformat(expiry)-datetime.now(datetime.fromisoformat(expiry).tzinfo)).total_seconds()
+    assert 895 <= remaining <= 901
+    reopened = client_for(tmp_path)
+    assert reopened.app.state.auth_settings.session_minutes == 15
+    config["operating_scope"]["category"] = "An unvalidated category"
+    draft = client.post("/api/settings/configurations", json={"config":config,"reason":"Scope must stay locked"}, headers=headers).json()
+    validation = client.post(f"/api/settings/configurations/{draft['id']}/validate", headers=headers).json()
+    assert validation["status"] == "draft" and validation["validation"]["errors"]
+
+
+def test_reusable_endpoint_cannot_read_an_ungranted_source_case(tmp_path):
+    client = client_for(tmp_path)
+    repo = CaseRepository(client.app.state.database)
+    target, source = create_case(repo), create_case(repo)
+    supplier = repo.add_supplier(source, name="Private fixture supplier", website=None)
+    repo.add_evidence(source, dict(supplier_id=supplier,claim_key="capability",claim_type="sourcing_claim",value="Private fixture",
+        evidence_status="supported",source_label="Fixture source",passage="Private fixture source passage",confidentiality="reusable"))
+    sign_in(client,"scoped-reuse-buyer","buyer",case_id=target,access_level="owner")
+    assert client.get(f"/api/cases/{source}").status_code == 403
+    response = client.get(f"/api/cases/{target}/knowledge")
+    assert response.status_code == 200 and response.json()["candidates"] == []
+
+
 def test_preferences_are_per_person_import_legacy_once_and_reset_only_preferences(
     tmp_path: Path,
 ) -> None:

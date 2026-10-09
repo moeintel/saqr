@@ -6,20 +6,21 @@
     <meta name="theme-color" content="#f4f1e9" />
     <title>Saqr · Autonomous Sourcing Intelligence</title>
     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
-    <script src="/src/startup.js?v=20261007-1"></script>
-    <link rel="stylesheet" href="/src/styles.css?v=20261008-settings-v2" />
+    <script src="/src/startup.js?v=20261009-settings-effects"></script>
+    <link rel="stylesheet" href="/src/styles.css?v=20261009-integration-repairs" />
+    <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-settings-effects" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
     <div id="app" class="app-shell" aria-busy="true">
       <aside class="navigation" aria-label="Sourcing cases">
-        <div class="identity">
-          <div class="identity-lockup">
+        <a class="identity saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home">
+          <span class="saqr-home-lockup">
+            <span class="saqr-home-emblem"><img src="/src/assets/saqr-emblem.png?v=10-command" alt="" width="60" height="60" /></span>
             <strong>Saqr</strong>
-            <img src="/src/assets/saqr-emblem.png?v=10-command" alt="" />
-          </div>
-          <span>Autonomous Sourcing Intelligence</span>
-        </div>
+          </span>
+        </a>
         <button id="sourcing-desk" class="desk-nav" type="button">
           <span aria-hidden="true">⌂</span><span><strong>Command</strong><small>Regional sourcing field</small></span>
         </button>
@@ -125,6 +126,7 @@
               data-tab="desk"
             >
               Case desk</button
+            ><button id="tab-agent-brief" role="tab" aria-controls="tab-content" aria-selected="false" data-tab="agent-brief" tabindex="-1">Agents</button
             ><button
               id="tab-suppliers"
               role="tab"
@@ -284,6 +286,6 @@
       </form>
     </dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261008-project-copy"></script>
+    <script type="module" src="/src/app.js?v=20261009-settings-effects"></script>
   </body>
 </html>

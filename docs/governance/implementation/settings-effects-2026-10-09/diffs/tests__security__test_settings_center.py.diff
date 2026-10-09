@@ -1,0 +1,47 @@
+--- before/tests/security/test_settings_center.py
++++ tests/security/test_settings_center.py
+@@ -62,6 +62,44 @@
+     return next(
+         item for item in response.json()["configurations"] if item["status"] == "active"
+     )
++
++
++def test_concurrent_preference_patches_preserve_each_field(tmp_path, monkeypatch):
++    from concurrent.futures import ThreadPoolExecutor, TimeoutError
++    from threading import Event, current_thread
++    from saqr.contracts.schemas import PersonalPreferencesInput
++    from saqr.controls import settings as settings_module
++    from saqr.controls.settings import SettingsService
++
++    client = client_for(tmp_path)
++    principal, _csrf = sign_in(client, "concurrent-preferences", "buyer")
++    service = SettingsService(client.app.state.database, {})
++    service.update_preferences(principal, PersonalPreferencesInput(appearance="light"))
++    first_read, release = Event(), Event()
++    original = settings_module.read_json
++
++    def delayed_read(value, default=None):
++        if current_thread().name.endswith("_0") and not first_read.is_set():
++            first_read.set()
++            assert release.wait(5)
++        return original(value, default)
++
++    monkeypatch.setattr(settings_module, "read_json", delayed_read)
++    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="preference") as pool:
++        first = pool.submit(service.update_preferences, principal, PersonalPreferencesInput(last_workspace="cases"))
++        assert first_read.wait(5)
++        second = pool.submit(service.update_preferences, principal, PersonalPreferencesInput(appearance="dark"))
++        try:
++            second.result(timeout=.2)
++        except TimeoutError:
++            pass
++        finally:
++            release.set()
++        first.result(timeout=5)
++        second.result(timeout=5)
++    values = service.preferences(principal)["values"]
++    assert values["appearance"] == "dark"
++    assert values["last_workspace"] == "cases"
+ 
+ 
+ def test_active_session_policy_applies_to_new_sessions_and_survives_restart(tmp_path):

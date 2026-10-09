@@ -1,0 +1,14 @@
+{
+  "scope": "Complete required representation synchronization from the already approved v1.4 Market Research implementation.",
+  "before": [
+    "backend README names v1.3 as current",
+    "Active idea page metadata and editable proposal link still name v1.3"
+  ],
+  "after": "Both identify the existing locked v1.4; active copy manifest records the corrected idea-page hash.",
+  "canonical_proposal_bytes_changed": false,
+  "files": [
+    "backend/README.md",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json"
+  ]
+}

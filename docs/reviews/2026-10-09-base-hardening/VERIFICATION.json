@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-09",
+  "scope": "Existing backend/frontend correctness hardening; no new architecture or product scope",
+  "baseline_files_byte_verified": 98,
+  "implementation_delta": [
+    {
+      "path": "backend/src/saqr/contracts/schemas.py",
+      "before_sha256": "a6ed7fcf777adbbcedb12a915e0c80b20134e038b64f7337414f786e55f69f38",
+      "after_sha256": "e43a0df438a2fa84d3c5683436f7e3227cea9593ab52edad771f4a4b9b1fede6"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "before_sha256": "647f8dc8b914ef432cf3b0981e63ea8ca8c134d5e8f77c932f8896c83164091c",
+      "after_sha256": "4b275ee1126326c276be192e7d1bed5c1b3fcae65ed9c16d49c1bc2b51f5d12b"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "before_sha256": "5d2c5f86ac5b3792f469c778f55b84f0df9ad4423b252e98df2d549d309f2e31",
+      "after_sha256": "f1e06c93ce9fc9d40d23f4f6020bc51c39d3d2dbaf4146c291b2f5721ae3821c"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "before_sha256": "1a1898ba2a95bb1d6c1b11a43df83f3165137b9d7e10a072ae2bca70857e1bb8",
+      "after_sha256": "6c2663d0ada9deb01ad24404be5bfa63464c5f0f25fcc804ca101864f17e0889"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "before_sha256": "cc70d37d210490d20220bb1729f06200faea9276650a8b9ed4238f20b41c0af6",
+      "after_sha256": "817c37aa5facefa01ecd7ac3985a5cb779cd8fdbda5b53d88fc7bfa844e34843"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "before_sha256": "492ab186da41ca04b984adffa7810cc58bb9914494f5b703ed72c7ce5346efbb",
+      "after_sha256": "ab5f17b7df10549f8656163586dcd2c109c5fdc32ba98b5507e181f73b99532f"
+    },
+    {
+      "path": "backend/src/saqr/storage/database.py",
+      "before_sha256": "76dd0a0d3e325efa6b4ddfcb04318f68e3dc255821ff7d4eb2598dc8e8bc7389",
+      "after_sha256": "bc0d48ad8668d2a9f2d86b42ef1998e03449ef7d53e0f7358d5c7d72b20f829b"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "before_sha256": "ce7c5f0c1b6f919ba50fae236101fe6a3c8688811d3fd3a01c435fe81c24fc57",
+      "after_sha256": "20ac55ed054faf6d79faf8540f77adb2e5126d9c0adf1e0e971dd9736fe65d1e"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "before_sha256": "d52884263e5e07c53aed1b74d2cbd8bcbc3460bebd035655c5d1c8a6fda40d4d",
+      "after_sha256": "f6607847bd2e09b5f3b69be17d7915ecfe40952a0d280d78a4f1bf5e83e79d4f"
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "before_sha256": "2637edd1f4799cfd77518a9e210bce7a3d9085ae0ba36cbfc2ce6bfb30b50ba9",
+      "after_sha256": "bcb662565e1540984bd572d15ea3c718b98f6880eeba532307e1eba649662848"
+    },
+    {
+      "path": "backend/src/saqr/language/matching/gates.py",
+      "before_sha256": "5b69ff429877cf0475a4ca9182bbb9355f309658b12b49d9dd8c1ea86973c648",
+      "after_sha256": "18212282e83c0a7ce969df8604d1bdbd3bc6b33e34285b5063576ed62b5a0300"
+    },
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "608fd4315177d3e672dd06a698f68e613b37a62046777980b925f9c15baccc3e",
+      "after_sha256": "9b3dc0e31fa53a2ef95324ab8131cfcb5947b46a0f4170b2d34b1a524d4dd150"
+    },
+    {
+      "path": "web/src/comparisons/table.js",
+      "before_sha256": "a703b6575d9cc3bcc87af3ef4cf4d39a88cea31f69b04d206f3e4cf50048c17b",
+      "after_sha256": "cd71093160b8ccd3f817533c60e5afd700e937ec8e5095303159ea95f6fa7f35"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "before_sha256": "b17fcd6396a32d464ce281079bb1375f6f3b96fa88e1500fc7e06d87a6620f83",
+      "after_sha256": "cc87a2028cdbc176bd8c1773945335e33910e40049b111d61884d9a23b0880d8"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "before_sha256": "2a486ee19730652cc8c10ccc1096ac713d6cfa84a8604ad0a73892f486bbd42b",
+      "after_sha256": "e2b9685b7fa29f42e8e8b3b1e085ef8b8dd4011685bd1e3bc55d38ab69948f27"
+    },
+    {
+      "path": "tests/unit/test_commercial_controls.py",
+      "before_sha256": "e500222b3d2297549d9532f87176b7f901b67dc7dcd95e38fb0d5167f99e9656",
+      "after_sha256": "65f3d81fb2bbf80b7c9ce09cd1335bddb5fdb59e7d6f075a929e33ae5ebbef6a"
+    },
+    {
+      "path": "tests/integration/test_commercial_intelligence.py",
+      "before_sha256": "9354821c7f05852be34aec9371bbf4d00a83c357a7e98a2a3bdb878cfb5dbb18",
+      "after_sha256": "9c0d8ee0af2c4e5b4db7ac9aa6b678a7f461b9c1de30f8d6ec4fb69775528444"
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "before_sha256": "78daa85141e70e18cd1382cf4b21eb0f4f0d9e95a4674dbbd1c9f97c81ac1c86",
+      "after_sha256": "a15bbf600c447ac40967b35bcbf2e39bf86044eea0d9f8cd43fce8153ff506d1"
+    },
+    {
+      "path": "tests/integration/test_decision_hardening.py",
+      "new_file": true,
+      "after_sha256": "c4487c7aad6a92cfe908a33f5e604ce05327dc4daccba0cd1d8ee5613da90465"
+    },
+    {
+      "path": "tests/unit/test_storage_hardening.py",
+      "new_file": true,
+      "after_sha256": "b48fa8e293c6e94f6b6d1b429f195fd8219b3049129476e87364fb2ec52ec501"
+    },
+    {
+      "path": "web/tests/edit-safety.test.js",
+      "new_file": true,
+      "after_sha256": "d4441b01d4971284edbf774c21bb6b442ab8a7a48d1113b359f1c7be271ccbab"
+    }
+  ],
+  "cache_entrypoint_sync": {
+    "path": "web/src/index.html",
+    "before_token": "20261009-agents-3",
+    "after_token": "20261009-agents-4",
+    "diff": "CACHE_ENTRYPOINT_DIFF.patch",
+    "note": "Cache-only entrypoint diff; reconstructed from the preceding token. Full HTML was not part of the initial 98-file snapshot."
+  },
+  "backend": {
+    "command": "cd backend && UV_CACHE_DIR=/private/tmp/saqr-uv-cache uv run --no-sync pytest",
+    "passed": 123,
+    "failed": 0,
+    "duration_seconds": 19.62,
+    "warnings": [
+      "Upstream FastAPI/TestClient httpx deprecation"
+    ]
+  },
+  "frontend": {
+    "command": "cd web && npm run check && npm test && npm run build",
+    "syntax_check": "passed",
+    "passed": 49,
+    "failed": 0,
+    "build": "passed"
+  },
+  "private_benchmark": "PRIVATE_BENCHMARK_RESULT.json",
+  "browser": "BROWSER_VERIFICATION.json",
+  "runtime": "LOCAL_RELOAD_VERIFICATION.json",
+  "locked_current_source_verified": true,
+  "historical_v1_1_source_verified": true,
+  "active_copy_manifest_verified_files": 14,
+  "git_diff_check": {
+    "implementation_delta": "clean",
+    "repository": "one pre-existing Markdown hard-line-break warning in locked copied source; byte preserved"
+  },
+  "last_change_after_full_tests": "Removed only the extra blank line at api/app.py EOF; no behavior changed",
+  "external_model_benchmark_run": false,
+  "new_integrations": false,
+  "user_cases_changed_by_tests": false,
+  "commit_or_push": false,
+  "remaining_limits": [
+    "Live K2 commercial extraction has not been evaluated against varied labelled offers",
+    "Search disconnected; supplier mailbox remains local sandbox",
+    "Scanned PDF OCR is unavailable and workbook formulas use saved values",
+    "Source matching does not establish semantic completeness or correct field assignment",
+    "Multiuser load and full automated browser journeys are not validated",
+    "Concurrent identical analysis requests may issue duplicate actual model calls; retry input identity does not cover every instruction/context detail"
+  ],
+  "implementation_delta_reverse_check": "passed: git apply --reverse --check --whitespace=error IMPLEMENTATION_DELTA.patch",
+  "final_api_syntax_check": "passed",
+  "runtime_process_status": {
+    "api": "running",
+    "worker": "running",
+    "health": "responding"
+  }
+}

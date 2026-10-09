@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "brand_version": "13.6",
+  "files": {
+    "web/src/index.html": "84be7687d28b4664861c93231751cfffa653142d955f708c49659b0634c9e5e5",
+    "web/src/settings-center.js": "ea4ff6ed26d63d2befc71e7a7b4ca60debefb4e272c38307293a58390fea87a2",
+    "web/src/brand-home.css": "2b7c73568aa797afcba4ff61ae92af708d3e1222e66e28082a051fa9f4778904",
+    "web/src/assets/fonts/DMSerifDisplay-Regular.ttf": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+    "brand/BRAND_LOCK.json": "59aea28696e6942b6458d7879ce939857db9ce65176070b44d6f8a351f5a8242",
+    "brand/history/BRAND_LOCK.v13.5.json": "817d5129ade2bb5d9b9fd89e4a633d76a7d808df6ade117601ab00479a7500b4"
+  },
+  "verification": {
+    "web_syntax": "passed",
+    "frontend_tests": {
+      "passed": 72,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "DM Serif Display font loaded.",
+      "Only falcon and exact Saqr wordmark in both desktop brand links.",
+      "Both links fit without overflow: clientWidth=161, scrollWidth=161.",
+      "Settings Home link works using Enter.",
+      "No console errors."
+    ],
+    "backend": "Not applicable: branding and markup only.",
+    "preservation": [
+      "Previous version preserved byte-for-byte.",
+      "Home handler unchanged.",
+      "Falcon images, formal signatures, animation, general typography, architecture and sourcing behavior unchanged."
+    ]
+  }
+}

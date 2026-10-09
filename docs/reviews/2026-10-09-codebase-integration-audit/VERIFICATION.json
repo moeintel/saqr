@@ -1,0 +1,87 @@
+{
+  "audit_date": "2026-10-09",
+  "mode": "read-only product audit; separate review artifacts only",
+  "existing_checks": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "exit_code": 0,
+      "passed": 194,
+      "warnings": [
+        "Starlette/httpx deprecation warning"
+      ],
+      "elapsed_seconds": 30.66
+    },
+    "frontend_check": {
+      "command": "cd web && npm run check",
+      "exit_code": 0
+    },
+    "frontend_tests": {
+      "command": "cd web && npm test",
+      "exit_code": 0,
+      "passed": 55
+    },
+    "frontend_build": {
+      "command": "cd web && npm run build",
+      "exit_code": 0
+    },
+    "note": "Results recorded from completed tool executions during this audit. Ignored build output was regenerated."
+  },
+  "additional_checks": {
+    "javascript_sources": 29,
+    "javascript_syntax_passed": true,
+    "python_parse_records": 64,
+    "fixture_probe_receipts": 11,
+    "probe_ids": [
+      "ungranted_reusable_evidence",
+      "buyer_answer_context",
+      "distinct_arabic_suppliers",
+      "ambiguous_same_name_suppliers",
+      "active_config_runtime",
+      "settings_model_trace",
+      "standalone_research_command",
+      "narrative_input_allowance",
+      "standalone_qualification",
+      "stale_portfolio_qualification",
+      "tax_inclusive_grand_total"
+    ],
+    "live_model_calls": false,
+    "external_messages_sent": false,
+    "real_case_mutations": false
+  },
+  "product_immutability": {
+    "baseline_files": 163,
+    "baseline_line_count": 85687,
+    "changed_baseline_files": [],
+    "missing_baseline_files": [],
+    "git_status_matches_baseline_excluding_new_review_directory": true,
+    "note": "Compared against the start-of-audit working checkout, including earlier uncommitted work, not Git HEAD."
+  },
+  "source_authority": {
+    "canonical": "docs/reference/SAQR_MASTER_PROPOSAL_V1_3_2026-10-09.md",
+    "lock": "docs/governance/reference-v1.3/SOURCE_LOCK.json",
+    "sha256": "24587398a7c89275b52ec8f02a00a7acf735e0c074cde8f949be026ab4b19cf9",
+    "matches_lock": true,
+    "project_copy_matches": true,
+    "brand_lock_sha256": "f90b7b006c77835286fad3e8629feb4b40f2fa65118c2991b567a49fa7b0f979",
+    "note": "No source lock or brand lock was edited in this audit."
+  },
+  "browser": {
+    "temporary_audit_tab_closed": true,
+    "appearance_preferences_changed": false,
+    "screenshots": [
+      "settings-appearance.png",
+      "settings-source-library.png",
+      "command-appearance.png"
+    ]
+  },
+  "findings": {
+    "total": 13,
+    "priority_1": 6,
+    "priority_2": 7
+  },
+  "limitations": [
+    "Broad static and focused runtime review, not exhaustive manual line-by-line review",
+    "No live provider, mailbox, load, penetration or exhaustive browser matrix test",
+    "Binary academic exports were not all re-rendered in this audit"
+  ]
+}
