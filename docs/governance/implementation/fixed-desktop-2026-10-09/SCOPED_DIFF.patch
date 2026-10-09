@@ -1,0 +1,1766 @@
+--- before/web/src/styles.css
++++ after/web/src/styles.css
+@@ -813,272 +813,10 @@
+ [hidden] {
+   display: none !important;
+ }
+-@media (min-width: 1450px) {
+-  .case-layout {
+-    grid-template-columns: minmax(0, 1fr) 244px;
+-    gap: 42px;
+-  }
+-  .assistant-image {
+-    width: 174px;
+-    height: 218px;
+-  }
+-  .assistant-panel {
+-    padding-left: 30px;
+-  }
+-  .case-header,
+-  .case-layout {
+-    padding-left: 44px;
+-    padding-right: 44px;
+-  }
+-  .case-tabs,
+-  .workflow {
+-    margin-left: 44px;
+-    margin-right: 44px;
+-  }
+-}
+-@media (max-width: 1150px) {
+-  .app-shell {
+-    grid-template-columns: 175px minmax(0, 1fr);
+-  }
+-  .navigation {
+-    padding: 28px 16px;
+-  }
+-  .case-layout {
+-    grid-template-columns: minmax(0, 1fr) 172px;
+-    gap: 22px;
+-    padding: 25px;
+-  }
+-  .case-header {
+-    padding: 25px;
+-  }
+-  .case-tabs,
+-  .workflow {
+-    margin-left: 25px;
+-    margin-right: 25px;
+-  }
+-  .assistant-panel {
+-    padding-left: 18px;
+-  }
+-  .assistant-image {
+-    width: 132px;
+-    height: 165px;
+-  }
+-  .section-heading {
+-    align-items: flex-start;
+-    flex-wrap: wrap;
+-    gap: 9px;
+-  }
+-  .heading-row {
+-    align-items: flex-start;
+-  }
+-  h1 {
+-    font-size: 30px;
+-  }
+-  h2 {
+-    font-size: 22px;
+-  }
+-  .condition {
+-    flex-wrap: wrap;
+-  }
+-  .inline-link {
+-    margin-left: 33px;
+-  }
+-  .workflow strong {
+-    font-size: 11px;
+-  }
+-}
+-@media (max-width: 820px) {
+-  .app-shell {
+-    display: block;
+-  }
+-  .navigation {
+-    padding: 12px 20px;
+-    display: flex;
+-    flex-direction: row;
+-    align-items: center;
+-    border-right: 0;
+-    border-bottom: 1px solid var(--line);
+-  }
+-  .identity {
+-    width: 140px;
+-    margin: 0;
+-  }
+-  .identity span {
+-    display: none;
+-  }
+-  .nav-label,
+-  .nav-foot,
+-  .case-link {
+-    display: none;
+-  }
+-  .nav-current {
+-    margin-left: auto;
+-    font-size: 12px;
+-  }
+-  .count {
+-    display: none;
+-  }
+-  .case-layout {
+-    grid-template-columns: minmax(0, 1fr) 172px;
+-  }
+-  .workflow strong {
+-    font-size: 11px;
+-  }
+-  .review-bar {
+-    padding: 9px 20px;
+-    font-size: 11px;
+-    flex-wrap: wrap;
+-    gap: 3px;
+-  }
+-  .case-header {
+-    padding: 22px 20px;
+-  }
+-  .breadcrumb {
+-    margin-bottom: 20px;
+-  }
+-  .case-tabs,
+-  .workflow {
+-    margin-left: 20px;
+-    margin-right: 20px;
+-  }
+-  .heading-row {
+-    flex-wrap: wrap;
+-    gap: 13px;
+-  }
+-  .workflow small {
+-    display: none;
+-  }
+-  .field-footer {
+-    flex-direction: column;
+-    gap: 3px;
+-  }
+-}
+-@media (max-width: 620px) {
+-  .case-layout {
+-    display: flex;
+-    flex-direction: column-reverse;
+-    padding: 22px 20px;
+-    gap: 24px;
+-  }
+-  .assistant-panel {
+-    display: grid;
+-    grid-template-columns: 80px 1fr;
+-    border-left: 0;
+-    border-bottom: 1px solid var(--line);
+-    padding: 0 0 18px;
+-    gap: 8px 12px;
+-  }
+-  .assistant-top {
+-    grid-column: 1/-1;
+-    display: flex;
+-    align-items: center;
+-    justify-content: space-between;
+-  }
+-  .appearance-switch {
+-    margin-top: 0;
+-  }
+-  .assistant-image {
+-    grid-column: 1;
+-    grid-row: 2;
+-    width: 72px;
+-    height: 90px;
+-    margin: 4px 0;
+-  }
+-  .assistant-copy {
+-    grid-row: 2;
+-    grid-column: 2;
+-  }
+-  .assistant-copy h2 {
+-    font-size: 20px;
+-  }
+-  .assistant-copy p {
+-    font-size: 12px;
+-    margin-top: 4px;
+-  }
+-  .model-label {
+-    margin-top: 10px;
+-  }
+-  .assistant-panel > .mini-rule,
+-  .assistant-panel > h3,
+-  .assistant-panel > p {
+-    display: none;
+-  }
+-  .case-facts {
+-    gap: 8px 15px;
+-  }
+-  .case-header h1 {
+-    font-size: 29px;
+-  }
+-  .workflow {
+-    display: flex;
+-    overflow-x: auto;
+-    gap: 14px;
+-  }
+-  .workflow > div {
+-    min-width: 122px;
+-    padding: 12px 4px 12px 0;
+-  }
+-  .workflow > div + div {
+-    padding-left: 6px;
+-  }
+-  .workflow strong {
+-    font-size: 12px;
+-  }
+-  .case-tabs {
+-    gap: 24px;
+-  }
+-  .case-tabs button {
+-    font-size: 12px;
+-  }
+-  .section-heading {
+-    gap: 12px;
+-  }
+-  h2 {
+-    font-size: 24px;
+-  }
+-  .lead {
+-    font-size: 14px;
+-  }
+-  .condition small {
+-    font-size: 13px;
+-  }
+-  .condition {
+-    gap: 10px;
+-  }
+-  .condition > span:nth-child(2) {
+-    flex: 1;
+-  }
+-  .inline-link {
+-    display: block;
+-    flex-basis: 100%;
+-    margin-left: 29px;
+-  }
+-  .brief-text {
+-    min-height: 186px;
+-  }
+-  .preview-controls {
+-    margin: 10px 20px 24px;
+-    padding: 15px;
+-  }
+-  .preview-controls strong {
+-    width: 100%;
+-  }
+-  .preview-controls label {
+-    width: 100%;
+-  }
+-  .proposal {
+-    padding: 28px 20px 60px;
+-  }
+-  .proposal h1 {
+-    font-size: 34px;
+-  }
+-  .proposal table {
+-    min-width: 760px;
+-  }
+-  .review-bar a {
+-    font-size: 11px;
+-  }
+-}
++
++
++
++
+ @media (prefers-reduced-motion: reduce) {
+   * {
+     scroll-behavior: auto !important;
+@@ -1114,7 +852,7 @@
+     background: white;
+   }
+ }
+-@media (min-width: 621px) {
++@media screen {
+   .assistant-panel {
+     position: sticky;
+     top: 22px;
+@@ -1140,96 +878,8 @@
+     font-size: 11px;
+   }
+ }
+-@media (max-width: 620px) {
+-  .workflow {
+-    display: grid;
+-    grid-template-columns: 1fr 1fr;
+-    gap: 0 16px;
+-    overflow: visible;
+-  }
+-  .workflow > div {
+-    min-width: 0;
+-    padding: 10px 0;
+-  }
+-  .workflow > div + div {
+-    padding-left: 0;
+-  }
+-  .workflow > div + div:before {
+-    display: none;
+-  }
+-  .workflow strong {
+-    font-size: 11px;
+-    max-width: none;
+-  }
+-  .workflow .step-number {
+-    font-size: 10px;
+-    margin-bottom: 3px;
+-  }
+-  .workflow > div:last-child {
+-    grid-column: 1/-1;
+-  }
+-  .workflow > div:last-child strong {
+-    display: inline;
+-  }
+-  .workflow > div:last-child .step-number {
+-    display: inline;
+-    margin-right: 8px;
+-  }
+-  .assistant-image {
+-    width: 88px;
+-    height: 110px;
+-  }
+-  .assistant-panel {
+-    grid-template-columns: 88px 1fr;
+-  }
+-}
+-@media (max-width: 620px) {
+-  .assistant-panel {
+-    grid-template-columns: 52px minmax(0, 1fr) auto;
+-    gap: 7px;
+-    padding-bottom: 14px;
+-  }
+-  .assistant-top {
+-    grid-column: 3;
+-    grid-row: 1;
+-    align-self: start;
+-  }
+-  .assistant-top .eyebrow {
+-    display: none;
+-  }
+-  .appearance-switch button {
+-    padding: 4px 7px;
+-  }
+-  .assistant-image {
+-    grid-column: 1;
+-    grid-row: 1;
+-    width: 52px;
+-    height: 65px;
+-    margin: 0;
+-  }
+-  .assistant-copy {
+-    grid-column: 2;
+-    grid-row: 1;
+-  }
+-  .assistant-copy > p {
+-    display: none;
+-  }
+-  .assistant-copy h2 {
+-    font-size: 19px;
+-  }
+-  .model-label {
+-    margin-top: 5px;
+-    font-size: 9px;
+-    gap: 5px;
+-  }
+-  .model-label small {
+-    font-size: 9px;
+-  }
+-  .model-label .k2-mark {
+-    font-size: 9px;
+-    padding: 5px 4px;
+-  }
+-}
++
++
+ /* The live workspace reuses the approved review's type, palette and geometry. */
+ [hidden] {
+   display: none !important;
+@@ -2078,114 +1728,9 @@
+ .table-wrap {
+   max-width: 100%;
+ }
+-@media (max-width: 1150px) {
+-  .requirement-row {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .question-form {
+-    display: block;
+-  }
+-  .question-form .button {
+-    margin-top: 10px;
+-  }
+-  .revision-head {
+-    flex-wrap: wrap;
+-  }
+-}
+-@media (max-width: 820px) {
+-  .navigation {
+-    position: static;
+-    height: auto;
+-    display: flex;
+-    flex-direction: row;
+-    flex-wrap: wrap;
+-    padding: 13px 20px;
+-    gap: 10px;
+-  }
+-  .navigation > .button {
+-    margin: 0 0 0 auto;
+-    font-size: 11px;
+-  }
+-  .navigation .identity {
+-    margin: 0;
+-    width: 120px;
+-  }
+-  .navigation .nav-label,
+-  .case-list,
+-  .nav-foot {
+-    display: none;
+-  }
+-  .mobile-case-select {
+-    display: block;
+-    width: 100%;
+-    font-size: 12px;
+-    padding: 8px;
+-    border: 1px solid var(--line);
+-    border-radius: 4px;
+-    background: #faf9f5;
+-    color: var(--body);
+-  }
+-  .global-error,
+-  .refresh-notice {
+-    margin: 16px 20px;
+-  }
+-  .empty-state {
+-    padding: 45px 24px;
+-  }
+-  .empty-state h1 {
+-    font-size: 34px;
+-  }
+-}
+-@media (max-width: 620px) {
+-  .form-grid,
+-  .brief-facts {
+-    grid-template-columns: 1fr;
+-  }
+-  .requirement-row {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .quote-facts {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .accepted-text {
+-    min-height: 170px;
+-  }
+-  .field-footer {
+-    font-size: 11px;
+-  }
+-  .record-table {
+-    min-width: 600px;
+-  }
+-  .source-details {
+-    grid-template-columns: 90px 1fr;
+-  }
+-  .case-controls .pill {
+-    font-size: 11px;
+-  }
+-  .case-layout {
+-    padding: 20px;
+-    gap: 22px;
+-  }
+-  .section-heading h2 {
+-    font-size: 23px;
+-  }
+-  .question-form input {
+-    width: 100%;
+-  }
+-  .global-error,
+-  .refresh-notice {
+-    flex-wrap: wrap;
+-  }
+-  .draft-panel {
+-    padding: 14px;
+-  }
+-  .field-note {
+-    font-size: 12px;
+-  }
+-  .assistant-panel .appearance-switch button {
+-    font-size: 11px;
+-  }
+-}
++
++
++
+ 
+ /* Buyer workspace v2 — one operational surface, driven by saved case state. */
+ :root {
+@@ -3160,7 +2705,7 @@
+ .source-drawer blockquote {
+   font-size: 17px;
+ }
+-@media (min-width: 1280px) {
++@media screen {
+   .source-drawer {
+     width: 390px;
+     height: 100vh;
+@@ -3202,142 +2747,9 @@
+     scroll-behavior: auto !important;
+   }
+ }
+-@media (max-width: 1050px) {
+-  .desk-list-head { display: none; }
+-  .desk-row {
+-    grid-template-columns: minmax(220px, 1fr) minmax(180px, .75fr) minmax(260px, 1.2fr);
+-  }
+-  .desk-open { grid-column: 1 / -1; justify-self: end; }
+-  .next-action {
+-    grid-template-columns: minmax(0, 1fr) auto;
+-  }
+-  .next-action-state {
+-    grid-column: 1;
+-    display: flex;
+-    gap: 16px;
+-    padding: 12px 0 0;
+-    border-left: 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .next-action > .button {
+-    grid-column: 2;
+-    grid-row: 1 / span 2;
+-  }
+-  .workflow-roles { grid-template-columns: 1fr 1fr; }
+-  .workflow-role:last-child { grid-column: 1 / -1; }
+-  .desk-lower { grid-template-columns: 1fr; }
+-  .companion-strip { grid-template-columns: minmax(0, 1fr) auto; }
+-}
+-@media (max-width: 820px) {
+-  .app-shell { display: block; }
+-  .navigation {
+-    position: static;
+-    height: auto;
+-    padding: 12px 18px;
+-    align-items: center;
+-  }
+-  .navigation .identity { width: 105px; }
+-  .desk-nav { width: auto; margin: 0; }
+-  .desk-nav small { display: none; }
+-  .navigation > .button { width: auto; margin: 0 0 0 auto; }
+-  .desk-workspace { padding: 30px 20px 60px; }
+-  .desk-command {
+-    grid-template-columns: 1fr;
+-    gap: 16px;
+-  }
+-  .desk-command dl {
+-    border-top: 1px solid var(--line);
+-    padding-top: 13px;
+-  }
+-  .desk-command dl > div:first-child {
+-    border-left: 0;
+-    padding-left: 0;
+-  }
+-  .desk-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+-  .desk-reason { grid-column: 1 / -1; }
+-  .desk-open { grid-column: 2; }
+-  .case-header { padding: 20px 20px 14px; }
+-  .case-facts { grid-template-columns: 1fr 1fr; }
+-  .case-facts > div:nth-child(3) {
+-    padding-left: 0;
+-    border-left: 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .case-facts > div:nth-child(4) {
+-    border-top: 1px solid var(--line);
+-  }
+-  .case-tabs { padding: 0 20px; overflow-x: auto; }
+-  .case-layout { padding: 18px 20px 60px; }
+-  .supplier-workbench { grid-template-columns: 1fr; }
+-  .supplier-list {
+-    position: static;
+-    display: flex;
+-    overflow-x: auto;
+-  }
+-  .supplier-list button { min-width: 180px; border-right: 1px solid var(--line); }
+-  .supplier-list button[aria-current="page"] { box-shadow: inset 0 -3px var(--teal); }
+-}
+-@media (max-width: 620px) {
+-  .desk-heading { align-items: flex-start; flex-direction: column; }
+-  .desk-heading h1 { font-size: 36px; }
+-  .desk-filters { width: 100%; overflow-x: auto; }
+-  .desk-filters button { white-space: nowrap; }
+-  .desk-command { padding: 16px; }
+-  .desk-command > div > strong { font-size: 20px; }
+-  .desk-command dl {
+-    grid-template-columns: 1fr 1fr;
+-    gap: 12px 0;
+-  }
+-  .desk-command dl > div {
+-    padding: 0 12px;
+-  }
+-  .desk-command dl > div:nth-child(3) {
+-    padding-left: 0;
+-    border-left: 0;
+-  }
+-  .desk-row { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+-  .desk-reason, .desk-open { grid-column: 1; }
+-  .desk-states { grid-template-columns: 1fr 1fr; }
+-  .desk-open { justify-self: start; }
+-  .heading-row { display: block; }
+-  .case-controls { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; }
+-  .case-states { flex-wrap: wrap; }
+-  .case-facts { grid-template-columns: 1fr; }
+-  .case-facts > div,
+-  .case-facts > div + div {
+-    padding: 10px 0;
+-    border-left: 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .case-facts > div:first-child { border-top: 0; }
+-  .case-tabs { gap: 19px; }
+-  .next-action { display: block; }
+-  .next-action-state {
+-    display: grid;
+-    grid-template-columns: 1fr;
+-    margin-top: 14px;
+-  }
+-  .next-action .button { width: 100%; margin-top: 14px; }
+-  .request-command-heading { display: block; }
+-  .request-command-heading .text-button { margin-top: 10px; }
+-  .request-facts { grid-template-columns: 1fr 1fr; }
+-  .request-facts > div:nth-child(even) { border-right: 0; }
+-  .request-facts > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+-  .workflow-summary { grid-template-columns: auto minmax(0, 1fr); }
+-  .workflow-summary small,
+-  .workflow-summary time { grid-column: 2; }
+-  .workflow-roles { grid-template-columns: 1fr; }
+-  .workflow-role:last-child { grid-column: auto; }
+-  .workflow-returns { flex-wrap: wrap; }
+-  .workflow-returns small { width: 100%; margin-left: 0; }
+-  .supplier-waits { align-items: flex-start; flex-direction: column; }
+-  .companion-strip { display: block; }
+-  .assistant-controls { margin-top: 10px; justify-content: space-between; }
+-  .model-label { max-width: 175px; }
+-  .evidence-record { grid-template-columns: 1fr; }
+-  .question-form { grid-template-columns: 1fr; }
+-  .source-drawer { width: calc(100vw - 20px); }
+-}
++
++
++
+ 
+ /* Production sourcing surfaces — supplier, evidence, decision and agent activity. */
+ input:focus-visible {
+@@ -3982,154 +3394,11 @@
+   margin: 18px 0 10px;
+ }
+ 
+-@media (max-width: 1180px) {
+-  .recommendation {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .recommendation > p,
+-  .buyer-authority {
+-    padding: 12px 0 0;
+-    border-top: 1px solid var(--line);
+-    border-left: 0;
+-  }
+-  .workflow-roles {
+-    grid-template-columns: repeat(3, minmax(0, 1fr));
+-  }
+-  .workflow-role:nth-child(4) {
+-    border-left: 0;
+-  }
+-  .workflow-role:nth-child(n + 4) {
+-    border-top: 1px solid var(--line);
+-  }
+-  .companion-strip {
+-    grid-template-columns: 1fr;
+-  }
+-  .assistant-controls {
+-    justify-content: space-between;
+-  }
+-}
+-
+-@media (max-width: 820px) {
+-  .supplier-workbench {
+-    grid-template-columns: 1fr;
+-  }
+-  .supplier-list {
+-    position: static;
+-  }
+-  .offer-sheet .quote-facts {
+-    grid-template-columns: repeat(3, minmax(0, 1fr));
+-  }
+-  .offer-sheet .quote-facts > div:nth-child(3) { border-right: 0; }
+-  .offer-sheet .quote-facts > div:nth-child(n + 4) { border-top: 1px solid var(--line); }
+-  .evidence-record {
+-    grid-template-columns: minmax(0, 1fr) minmax(170px, .7fr);
+-  }
+-  .evidence-record > .text-button {
+-    grid-column: 1 / -1;
+-    justify-self: start;
+-  }
+-}
+-
+-@media (max-width: 620px) {
+-  .workbench-summary,
+-  .evidence-summary,
+-  .decision-summary {
+-    display: grid;
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .workbench-summary span,
+-  .evidence-summary span,
+-  .decision-summary span {
+-    min-width: 0;
+-    border-right: 0;
+-    border-bottom: 1px solid var(--line);
+-  }
+-  .supplier-command-head,
+-  .offer-heading,
+-  .condition-heading,
+-  .generation-heading {
+-    display: block;
+-  }
+-  .supplier-command-head .state-badge {
+-    margin-top: 10px;
+-  }
+-  .offer-source {
+-    justify-items: start;
+-    margin-top: 12px;
+-    text-align: left;
+-  }
+-  .offer-sheet .quote-facts {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .offer-sheet .quote-facts > div,
+-  .offer-sheet .quote-facts > div:nth-child(3) {
+-    border-right: 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .offer-sheet .quote-facts > div:nth-child(odd) {
+-    border-right: 1px solid var(--line);
+-  }
+-  .condition-counts {
+-    justify-content: flex-start;
+-    margin-top: 9px;
+-  }
+-  .evidence-tools {
+-    grid-template-columns: 1fr;
+-  }
+-  .evidence-tools .document-row {
+-    grid-column: auto;
+-  }
+-  .evidence-record {
+-    grid-template-columns: 1fr;
+-  }
+-  .recommendation {
+-    grid-template-columns: 1fr;
+-  }
+-  .recommendation-supplier,
+-  .recommendation > p,
+-  .buyer-authority {
+-    padding: 11px 0 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .workflow-roles {
+-    grid-template-columns: 1fr 1fr;
+-  }
+-  .workflow-role,
+-  .workflow-role:nth-child(4) {
+-    border-left: 0;
+-    border-top: 1px solid var(--line);
+-  }
+-  .workflow-role:nth-child(even) {
+-    border-left: 1px solid var(--line);
+-  }
+-  .assistant-controls {
+-    display: grid;
+-    justify-content: stretch;
+-  }
+-  .model-label {
+-    max-width: none;
+-  }
+-  .generation-heading .k2-button {
+-    width: 100%;
+-    justify-content: center;
+-    margin-top: 10px;
+-  }
+-  .generation-state {
+-    align-items: flex-start;
+-    flex-direction: column;
+-  }
+-  .field-footer {
+-    align-items: flex-start;
+-    flex-direction: column;
+-  }
+-  .source-verdict {
+-    grid-template-columns: 1fr;
+-  }
+-  .source-verdict > div + div {
+-    border-top: 1px solid var(--line);
+-    border-left: 0;
+-  }
+-}
++
++
++
++
++
+ 
+ /* Integrated case experience — approved 6 October 2026 */
+ .case-journey {
+@@ -4368,69 +3637,16 @@
+ .journey-replay .workflow-role.recorded:nth-child(4) { animation-delay: 1950ms; }
+ .journey-replay .workflow-role.recorded:nth-child(5) { animation-delay: 2600ms; }
+ 
+-@media (max-width: 1100px) {
+-  .case-capability-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .case-command-grid { display: flex; flex-direction: column; }
+-  .case-command-grid > .execution,
+-  .buyer-station { width: 100%; }
+-  .buyer-station {
+-    position: static;
+-    order: -1;
+-    display: grid;
+-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, .9fr);
+-    gap: 8px 16px;
+-    align-items: start;
+-  }
+-  .buyer-station > .eyebrow,
+-  .buyer-station > h2 { grid-column: 1; }
+-  .buyer-next { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+-  .buyer-state { grid-column: 3; grid-row: 1 / span 3; margin-top: 0; }
+-  .buyer-companion { grid-column: 1; grid-row: 3; margin-top: 4px; }
+-  .buyer-companion .assistant-identity p,
+-  .buyer-companion .model-label small { display: none; }
+-}
+-
+-@media (max-width: 820px) {
+-  .case-journey { padding-inline: 20px; overflow-x: auto; }
+-  .case-journey-rail { min-width: 650px; }
+-  .case-tabs { top: 58px; }
+-  .buyer-station { display: block; }
+-  .buyer-companion { margin-top: 14px; }
+-  .case-motion { grid-template-columns: 1fr; }
+-  .motion-connector { padding: 3px; text-align: center; transform: rotate(90deg); }
+-  .motion-card { min-height: 0; }
+-  .case-command-grid .workflow-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+-  .case-command-grid .workflow-role:nth-child(4) { border-left: 0; }
+-  .case-command-grid .workflow-role:nth-child(n + 4) { border-top: 1px solid var(--line); }
+-}
+-
+-@media (max-width: 620px) {
+-  .case-journey { padding-inline: 14px; }
+-  .case-layout { padding-inline: 14px; }
+-  .execution-heading { align-items: flex-start; }
+-  .execution-actions { display: grid; justify-items: end; }
+-  .case-command-grid .workflow-roles,
+-  .case-command-grid .execution:not(.expanded) .workflow-roles {
+-    display: flex;
+-    margin-inline: -16px;
+-    overflow-x: auto;
+-    scroll-snap-type: x mandatory;
+-  }
+-  .case-command-grid .workflow-role {
+-    flex: 0 0 154px;
+-    border-top: 0;
+-    border-left: 1px solid var(--line);
+-    scroll-snap-align: start;
+-  }
+-  .workflow-returns { align-items: flex-start; flex-wrap: wrap; }
+-  .workflow-returns small { width: 100%; margin-left: 0; }
+-  .supplier-waits { align-items: flex-start; flex-direction: column; }
+-}
++
++
++
++
++
+ 
+ .reduced-motion .journey-replay .workflow-role.recorded { animation: none !important; }
+ 
+ /* Radical editorial V2 — approved 6 October 2026. Desktop presentation only. */
+-@media (min-width: 821px) {
++@media screen {
+   .editorial-v2 {
+     --editorial-night: #101820;
+     --editorial-night-soft: #17232a;
+@@ -4968,7 +4184,7 @@
+ }
+ 
+ /* Saqr Regional Command — approved desktop landing, 6 October 2026. */
+-@media (min-width: 821px) {
++@media screen {
+   .editorial-v2 .desk-workspace {
+     min-height: 100vh;
+     color: #eef0e9;
+@@ -5512,7 +4728,7 @@
+   100% { opacity: 0; transform: translateX(500%); }
+ }
+ 
+-@media (min-width: 1041px) {
++@media screen {
+   .field-prologue > * { animation: regional-panel-in 520ms cubic-bezier(.2,.75,.2,1) both; }
+   .field-prologue > p { animation-delay: 90ms; }
+   .regional-command-head > * { animation: regional-panel-in 480ms cubic-bezier(.2,.75,.2,1) both; }
+@@ -5810,7 +5026,7 @@
+ }
+ 
+ /* Saqr visual profiles and regional command instruments — approved 7 October 2026. */
+-@media (min-width: 821px) {
++@media screen {
+   .editorial-v2 .identity {
+     display: grid;
+     gap: 7px;
+@@ -6515,67 +5731,9 @@
+ html[data-appearance="dark"] .portfolio-row:focus-visible { background: #182a32; }
+ html[data-appearance="dark"] .portfolio-search-results { border-color: #45555a; background: #17272e; }
+ 
+-@media (max-width: 1100px) {
+-  .case-command-grid > .case-operating-sheet { width: 100%; min-width: 0; }
+-  .research-tracks { grid-template-columns: 1fr; }
+-  .role-ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+-  .role-ledger > div { border-bottom: 1px solid #d9d6cc; }
+-}
+-@media (max-width: 820px) {
+-  .editorial-v2 .navigation { overflow: visible; }
+-  .utility-nav { display: flex; flex-wrap: wrap; width: 100%; margin-top: 0; padding-top: 7px; }
+-  .utility-nav button { width: auto; }
+-  .record-columns, .settings-sections { grid-template-columns: 1fr; }
+-  .settings-sections > section:last-child { grid-column: auto; }
+-  .authority-summary { grid-template-columns: 1fr; }
+-  .authority-summary > div + div { border-left: 0; border-top: 1px solid #d6d3c9; }
+-  .editorial-v2 .request-entry,
+-  .editorial-v2 .request-review { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; overflow: visible; }
+-  .editorial-v2 .request-composer,
+-  .editorial-v2 .request-guidance,
+-  .editorial-v2 .request-source,
+-  .editorial-v2 .request-brief { margin: 14px; min-width: 0; }
+-  .editorial-v2 .request-guidance,
+-  .editorial-v2 .request-source { margin-top: 0; }
+-  .editorial-v2 .request-brief { display: block; overflow: visible; }
+-  .editorial-v2 .request-brief-scroll { overflow: visible; }
+-  .request-identity-fields { grid-template-columns: 1fr; }
+-  .intake-requirement { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); }
+-  .intake-requirement > :nth-child(n + 4) { grid-column: 2 / -1; }
+-  .intake-question { grid-template-columns: 1fr; }
+-  .intake-question > small,
+-  .intake-question > input { grid-column: 1; grid-row: auto; }
+-}
+-@media (max-width: 620px) {
+-  .secondary-page { padding: 25px 17px 50px; }
+-  .secondary-hero h1 { font-size: 34px; }
+-  .system-environment { grid-template-columns: 1fr; }
+-  .system-environment > div + div { padding-left: 0; border-left: 0; border-top: 1px solid #d6d3c9; }
+-  .authority-grid, .authority-actions { display: grid; grid-template-columns: 1fr; }
+-  .authority-actions .checkbox-label { width: 100%; }
+-  .request-authority { grid-template-columns: 1fr; }
+-  .case-operating-sheet > .case-authority { padding: 20px 18px; }
+-  .role-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .editorial-v2 .request-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+-  .editorial-v2 .request-dialog-head { padding: 15px 18px; }
+-  .editorial-v2 .request-dialog-head h2 { font-size: 30px; }
+-  .editorial-v2 .request-progress { padding: 0 10px; }
+-  .editorial-v2 .request-progress > span { grid-template-columns: 19px 1fr; gap: 3px; padding: 9px 3px; }
+-  .editorial-v2 .request-progress strong { font-size: 8px; }
+-  .editorial-v2 .request-progress small { font-size: 7px; }
+-  .editorial-v2 .request-composer { padding: 20px 18px; box-shadow: none; }
+-  .editorial-v2 .request-composer > label { font-size: 25px; }
+-  .editorial-v2 .request-composer-actions,
+-  .editorial-v2 .request-confirmation { flex-wrap: wrap; }
+-  .editorial-v2 .request-composer-actions > *,
+-  .editorial-v2 .request-confirmation > div,
+-  .editorial-v2 .request-confirmation button { width: 100%; }
+-  .editorial-v2 .request-brief { box-shadow: none; }
+-  .editorial-v2 .request-brief-scroll { padding: 20px 16px; }
+-  .request-brief-head { flex-wrap: wrap; }
+-  .request-questions { padding: 14px; }
+-  .request-confirmation > div { flex-wrap: wrap; }
+-}
++
++
++
+ 
+ /* Unit A command viewport and portfolio filtering contract — desktop only. */
+ .portfolio-filters {
+@@ -6792,7 +5950,7 @@
+ html[data-appearance="dark"] .academic-ledger button,
+ html[data-appearance="dark"] .academic-run-actions button { color: #e4bd78; }
+ 
+-@media (min-width: 821px) {
++@media screen {
+   .editorial-v2 .app-shell { grid-template-columns: 208px minmax(0, 1fr); }
+   .editorial-v2 .navigation { position: sticky; top: 0; height: 100vh; padding: 18px 14px; overflow-y: auto; }
+   .editorial-v2 .identity { margin-bottom: 12px; padding-bottom: 12px; }
+@@ -6903,39 +6061,9 @@
+   .regional-command-foot { display: none; }
+ }
+ 
+-@media (min-width: 1800px) {
+-  .editorial-v2 .app-shell { grid-template-columns: 216px minmax(0, 1fr); }
+-  .regional-command { grid-template-rows: 72px minmax(0, 1fr) 120px; }
+-  .regional-command-head, html[data-visual-style="command"] .regional-command-head { min-height: 72px; }
+-  .regional-operating-field, html[data-visual-style="command"] .regional-operating-field { grid-template-columns: minmax(0, 1fr) 360px; }
+-  .regional-truth-strip { right: 372px; bottom: 120px; }
+-  .field-stream, .field-case-list, .field-case { height: 120px; min-height: 120px; }
+-}
+-
+-@media (min-width: 821px) and (max-width: 1300px) {
+-  .editorial-v2 .app-shell { grid-template-columns: 184px minmax(0, 1fr); }
+-  .regional-command { grid-template-rows: 72px minmax(0, 1fr) 104px; }
+-  .regional-command-head, html[data-visual-style="command"] .regional-command-head { grid-template-columns: minmax(210px, 1fr) auto 214px; min-height: 72px; padding-inline: 12px; }
+-  .regional-command-head h2 { font-size: 23px; }
+-  .regional-metrics > div { min-width: 55px; padding-inline: 7px; }
+-  .regional-metrics dt { font-size: 9px; }
+-  .regional-metrics dd { font-size: 19px; }
+-  .regional-operating-field, html[data-visual-style="command"] .regional-operating-field { grid-template-columns: minmax(0, 1fr) 300px; }
+-  .regional-truth-strip { right: 312px; bottom: 104px; }
+-  .regional-agent-panel { padding-inline: 12px; }
+-  .regional-focus { padding-block: 10px; }
+-  .regional-focus > p,
+-  .regional-focus .regional-focus-state,
+-  .regional-focus .regional-focus-condition { display: none; }
+-  .regional-focus h4 { margin: 5px 0 0; }
+-  .regional-mode-full { display: none; }
+-  .regional-mode-short { display: inline; }
+-  .regional-mode-switch button { white-space: nowrap; }
+-  .regional-agent-detail { display: none; }
+-  .regional-agent { min-height: 45px; padding-block: 4px; }
+-  .field-stream, .field-case-list, .field-case { height: 104px; min-height: 104px; }
+-  .field-case { flex-basis: 270px; padding-block: 10px; }
+-}
++
++
++
+ 
+ /* Approved Settings v2 — scoped to the contextual Settings shell. */
+ .settings-v2{--nav:var(--paper);--canvas:var(--paper);--panel:var(--white);--blue:#315f9a;--soft:color-mix(in srgb,var(--white) 92%,var(--teal));font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--canvas);font-synthesis:none}
+@@ -7080,12 +6208,8 @@
+ .settings-v2 .mini-map img{width:85%;height:100%;object-fit:contain;filter:sepia(.9) saturate(.5) brightness(1.6);opacity:.85}
+ .settings-v2 .mini-lines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+ .settings-v2 .mini-lines i{border:1px solid #c2ccc5;background:#fdfdf8;border-radius:2px}
+-.settings-v2 .mini.editorial .mini-content{grid-template-rows:13px 42px 1fr}
+ .settings-v2 .mini.editorial .mini-heading{height:9px;background:none;border-top:2px solid #597373;border-bottom:1px solid #adbbb5}
+-.settings-v2 .mini.editorial .mini-lines{grid-template-columns:1fr}
+ .settings-v2 .mini.command{background:#dce5e0}
+-.settings-v2 .mini.command .mini-content{grid-template-rows:8px 64px 1fr;gap:6px}
+-.settings-v2 .mini.command .mini-lines{grid-template-columns:repeat(5,1fr)}
+ .settings-v2 .full-preview{background:#e9ece7;border:1px solid #d6ded9;border-radius:7px;padding:15px;margin-top:21px}
+ .settings-v2 .full-preview-label{font-size:9px;color:var(--muted);letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between}
+ .settings-v2 .preview-field{height:150px;background:#11283d;border-radius:5px;position:relative;overflow:hidden;padding:18px 20px;color:#ebf1e9}
+@@ -7262,48 +6386,9 @@
+ html[data-appearance="dark"] .settings-v2 .rail-box{border-color:#7a9786}
+ html[data-appearance="dark"] .settings-v2 .field input[readonly]{background:#223b3f;color:#becdc7}
+ html[data-appearance="dark"] .settings-v2 .facts dt{color:var(--muted)}
+-@media(min-width:1500px){.settings-v2 .settings-main{padding-top:38px}
+-.settings-v2 .page-heading{margin-bottom:30px}
+-.settings-v2 .content-grid{grid-template-columns:minmax(0,1fr) 268px;gap:36px}
+-.settings-v2 .section-body{padding:26px 28px}
+-.settings-v2 .section-head{padding:22px 28px 18px}
+-.settings-v2 .mini{height:158px}
+-.settings-v2 .preview-field{height:166px}
+-}
+-@media(max-width:1250px){.settings-v2 .sidebar{width:218px;padding-left:12px;padding-right:12px}
+-.settings-v2 .shell{margin-left:218px}
+-.settings-v2 .preview-notice{left:218px}
+-.settings-v2 .settings-main{padding:25px 26px 80px}
+-.settings-v2 .topbar{padding:0 26px}
+-.settings-v2 .content-grid,
+-.settings-v2 .content-grid.wide{grid-template-columns:minmax(0,1fr) 215px;gap:20px}
+-.settings-v2 .section-body{padding:20px}
+-.settings-v2 .section-head{padding:18px 20px 15px}
+-.settings-v2 .segment button{padding:7px 10px}
+-.settings-v2 .mini{height:120px;padding:8px}
+-.settings-v2 .theme-options{gap:10px}
+-.settings-v2 .architecture-roles{grid-template-columns:repeat(5,minmax(0,1fr))}
+-.settings-v2 .agent-box{padding:10px 8px}
+-.settings-v2 .agent-box strong{font-size:10px}
+-.settings-v2 .topbar-right .quiet{display:none}
+-.settings-v2 .stat{padding:13px}
+-.settings-v2 .preview-notice{padding-left:26px;padding-right:26px}
+-.settings-v2 .toast{left:calc(50% + 109px)}
+-}
+-@media(max-width:1050px){.settings-v2 .content-grid,
+-.settings-v2 .content-grid.wide{grid-template-columns:1fr}
+-.settings-v2 .rail{grid-template-columns:1fr 1fr}
+-.settings-v2 .page-heading h1{font-size:31px}
+-.settings-v2 .theme-options .mini{height:140px}
+-.settings-v2 .stat-grid{gap:9px}
+-.settings-v2 .field-grid{gap:14px}
+-.settings-v2 .topbar{height:60px}
+-.settings-v2 .brand{margin-bottom:13px}
+-.settings-v2 .nav-group{margin-top:9px;margin-bottom:13px}
+-.settings-v2 .nav-link{padding-top:6px;padding-bottom:6px;min-height:31px}
+-.settings-v2 .search{margin-top:7px;margin-bottom:8px}
+-.settings-v2 .sidebar{padding-top:17px}
+-}
++
++
++
+ @media(prefers-reduced-motion:no-preference){.settings-v2 .btn,
+ .settings-v2 .theme-option,
+ .settings-v2 .nav-link{transition:background .15s,border-color .15s,box-shadow .15s}
+@@ -7425,7 +6510,6 @@
+ .agent-heading h2 { font: 400 30px/1.2 SourceSerif,Georgia,serif; margin: 5px 0 8px; letter-spacing: -.45px; }
+ .agent-heading p { font-size: var(--agent-size); color: var(--muted); max-width: 760px; }
+ html[data-visual-style="precision"] .agent-heading h2 { font-family: Inter,Arial,sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -.6px; }
+-html[data-visual-style="command"] .agent-heading { margin-block: 18px 14px; }
+ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -.3px; }
+ .agent-brief-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 11px 0; border-block: 1px solid var(--line); margin-bottom: 22px; font-size: calc(var(--agent-size) - 1px); }
+ .agent-brief-strip > span { flex: 1 1 420px; overflow-wrap: anywhere; }
+@@ -7524,20 +6608,9 @@
+ .agent-source blockquote { margin: 16px 0; padding: 2px 0 2px 15px; border-left: 2px solid var(--agent-accent); color: var(--ink); font-size: var(--agent-size); }
+ .agent-source article { padding: 14px 0; border-top: 1px solid var(--line); }
+ .agent-source small { font-size: calc(var(--agent-size) - 2px); color: var(--muted); }
+-@media (max-width: 1250px) {
+-  .editorial-v2 #case-workspace.agent-mode .case-layout { padding-inline: 24px; }
+-  .agent-grid { grid-template-columns: minmax(0,1fr) 235px; gap: 20px; }
+-  .commercial-grid { grid-template-columns: minmax(250px,300px) minmax(0,1fr); }
+-  .research-candidate { grid-template-columns: 18px minmax(0,1fr); }
+-  .research-candidate > .text-button { grid-column: 2; justify-self: start; }
+-}
++
+ /* Zoom reflow for desktop accessibility; phone/tablet design remains deferred. */
+-@media (max-width: 1000px) {
+-  .agent-grid { grid-template-columns: minmax(0,1fr); }
+-  .agent-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+-  .agent-workspace .plain-requirements .requirement-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+-  .agent-fields { grid-template-columns: minmax(0,1fr); }
+-}
++
+ .agent-form > label, .agent-document-form > label { margin: 0; }
+ .agent-workspace .agent-document-form > p { margin: 0; }
+ .agent-workspace .agent-document-form.editor-section { padding-top: 0; }
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -20,15 +20,9 @@
+   --workspace-heading-face:SourceSerif,Georgia,serif;
+   --workspace-heading-weight:400;
+   --workspace-heading-size:26px;
+-  --workspace-panel-padding:20px;
+-  --workspace-row-padding:14px;
+-  --workspace-corner:9px;
+ }
+ html[data-visual-style="command"] {
+   --workspace-heading-size:22px;
+-  --workspace-panel-padding:12px;
+-  --workspace-row-padding:10px;
+-  --workspace-corner:3px;
+ }
+ html[data-text-scale="large"] {
+   --reading-step:2px;
+@@ -36,7 +30,7 @@
+ html[data-text-scale="larger"] {
+   --reading-step:4px;
+ }
+-@media(min-width:821px) {
++@media screen {
+   html[data-visual-style] .editorial-v2 {
+     --panel:var(--white);
+     --editorial-sheet:var(--white);
+@@ -55,6 +49,9 @@
+   }
+   #workspace:focus {
+     outline:none;
++  }
++  body.editorial-v2 {
++    min-width:1200px;
+   }
+   html[data-visual-style] body,html[data-visual-style] #workspace {
+     font-size:var(--workspace-body-size);
+@@ -672,7 +669,7 @@
+   .command-scenario button {
+     margin-left:12px;
+   }
+-  .command-home .regional-map-panel {
++  html[data-visual-style] .command-home .regional-map-panel {
+     min-height:0;
+     height:auto;
+     background:#07141b;
+@@ -1109,11 +1106,11 @@
+     font-size:var(--workspace-body-size);
+   }
+   html[data-visual-style] .settings-v2 .sidebar {
+-    width:220px;
++    width:200px;
+     padding:14px;
+   }
+   html[data-visual-style] .settings-v2 .shell {
+-    margin-left:220px;
++    margin-left:200px;
+   }
+   html[data-visual-style] .settings-v2 .topbar {
+     height:48px;
+@@ -1152,6 +1149,9 @@
+   }
+   html[data-visual-style] .settings-v2 .nav-group h2 {
+     font-size:calc(11px + var(--reading-step));
++    letter-spacing:.06em;
++    padding-inline:8px;
++    overflow-wrap:anywhere;
+   }
+   html[data-visual-style] .settings-v2 .btn {
+     min-height:calc(35px + var(--reading-step)*2);
+@@ -1165,6 +1165,7 @@
+     grid-template-columns:minmax(0,1fr) 45% minmax(0,1fr);
+     gap:8px;
+     align-content:start;
++    grid-template-rows:9px 54px;
+   }
+   html[data-visual-style] .settings-v2 .mini-heading {
+     grid-column:1/-1;
+@@ -1179,6 +1180,7 @@
+     grid-column:1;
+     grid-row:2;
+     margin:0;
++    grid-template-columns:1fr;
+   }
+   html[data-visual-style] .settings-v2 .mini-activity {
+     grid-column:3;
+@@ -1222,47 +1224,26 @@
+     font-size:var(--workspace-support-size);
+   }
+ }
+-@media(min-width:821px) and (max-width:1250px) {
+-  .command-home {
+-    padding-inline:22px;
+-  }
+-  .command-dashboard {
+-    gap:16px;
+-    grid-template-columns:repeat(2,minmax(0,1fr));
+-  }
+-  .command-aside {
+-    grid-column:1/-1;
+-    grid-row:1;
+-    width:min(100%,600px);
+-    justify-self:center;
+-  }
+-  .command-work {
+-    grid-column:1;
+-    grid-row:2;
+-  }
+-  .command-updates {
+-    grid-column:2;
+-    grid-row:2;
+-  }
+-  .command-agent-grid {
+-    gap:8px;
+-  }
+-  .command-agent {
+-    padding:12px 10px;
+-  }
+-  .command-agent-title {
+-    display:block;
+-  }
+-  .command-agent .agent-role-icon {
+-    margin-bottom:7px;
+-  }
+-  .command-work-row {
+-    gap:6px 12px;
+-  }
+-  html[data-visual-style] .portfolio-hero {
+-    grid-template-columns:minmax(0,1fr);
+-  }
+-  html[data-visual-style] .portfolio-row {
+-    grid-template-columns:12px minmax(150px,1.4fr) minmax(120px,1fr) minmax(130px,1fr) 20px;
++
++
++/* One desktop composition. Only brief colour feedback; no moving page chrome. */
++@media screen {
++  html[data-visual-style][data-appearance] .editorial-v2 *,
++  html[data-visual-style][data-appearance] .editorial-v2 *::before,
++  html[data-visual-style][data-appearance] .editorial-v2 *::after {
++    animation:none!important;
++    transition:none!important;
++    scroll-behavior:auto!important;
++  }
++  html[data-visual-style][data-appearance] .editorial-v2 :is(button,a,input,select,textarea,summary) {
++    transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease!important;
++  }
++  html.reduced-motion[data-visual-style][data-appearance] .editorial-v2 :is(button,a,input,select,textarea,summary) {
++    transition:none!important;
+   }
+ }
++@media screen and (prefers-reduced-motion:reduce) {
++  html[data-visual-style][data-appearance] .editorial-v2 :is(button,a,input,select,textarea,summary) {
++    transition:none!important;
++  }
++}
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,7 +1,7 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-command-appearance";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261009-fixed-desktop";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -11,10 +11,10 @@
+   workState,
+ } from "./cases/presentation.js?v=20261009-integration-repairs";
+ import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
+-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-integration-repairs";
++import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261009-command-appearance";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261009-fixed-desktop";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+@@ -58,7 +58,6 @@
+ const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
+ let toastTimer;
+ let sourceReturnFocus;
+-let journeyReplayTimer;
+ let portfolioSearchTimer;
+ let deskLeaseTimer;
+ let portfolioLoadSequence = 0;
+@@ -103,8 +102,8 @@
+   document.documentElement.classList.toggle("reduced-motion", motionIsReduced());
+   $("reduce-motion").setAttribute("aria-pressed", String(state.reducedMotion));
+   $("reduce-motion").textContent = state.reducedMotion
+-    ? "Use recorded motion"
+-    : systemMotionPreference?.matches ? "System is reducing motion" : "Reduce motion";
++    ? "Allow subtle feedback"
++    : systemMotionPreference?.matches ? "Motion off · system preference" : "Remove subtle feedback";
+ }
+ function settingsMarkup() {
+   return renderSettingsCenter({
+@@ -233,7 +232,7 @@
+     return `<button type="button" data-case="${item.id}" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
+   }).join("");
+ }
+-function renderDesk({ playFalcon = false } = {}) {
++function renderDesk() {
+   const desk = $("desk-workspace");
+   const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
+   const mapOpen = Boolean($("command-map-dialog")?.open);
+@@ -257,7 +256,6 @@
+     summary: state.portfolioSummary,
+     launchCases: state.cases,
+     activity: state.portfolioActivity,
+-    playFalcon,
+     appearanceMarkup: renderAppearanceShortcut(state.preferences?.values),
+   });
+   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
+@@ -391,7 +389,7 @@
+   if (navigate && !canNavigate()) return;
+   ++state.openEpoch;
+   state.current = null; state.supplier = null; state.workflowExpanded = false;
+-  showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
++  showPage("desk"); renderDesk(); updateUrl(navigate ? "push" : "replace");
+   window.scrollTo(0, 0);
+   $("workspace").focus({ preventScroll: true });
+ }
+@@ -875,7 +873,6 @@
+     $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
+     window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
+   }
+-  if (action === "replay-journey") { replayJourney(button); return; }
+   if (action === "open-workflow") {
+     if (!canNavigate()) return;
+     state.workflowExpanded = true;
+@@ -903,28 +900,6 @@
+   if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
+   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
+   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
+-}
+-function replayJourney(button) {
+-  if (motionIsReduced()) {
+-    toast("Recorded motion is reduced. Use the journey rail to inspect each saved stage.");
+-    return;
+-  }
+-  const execution = button.closest(".execution");
+-  if (!execution) return;
+-  clearTimeout(journeyReplayTimer);
+-  execution.classList.remove("journey-replay");
+-  void execution.offsetWidth;
+-  execution.classList.add("journey-replay");
+-  const previous = button.textContent;
+-  button.disabled = true;
+-  button.textContent = "Replaying recorded stages…";
+-  journeyReplayTimer = setTimeout(() => {
+-    execution.classList.remove("journey-replay");
+-    if (button.isConnected) {
+-      button.disabled = false;
+-      button.textContent = previous;
+-    }
+-  }, 4200);
+ }
+ async function contentSubmit(event) {
+   event.preventDefault();
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -11,15 +11,6 @@
+ const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
+ const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
+ const LIVE_RUN_STATES = new Set(["queued", "running", "waiting", "needs_buyer", "blocked"]);
+-const FALCON_FRAME_COUNT = 28;
+-
+-function renderFalconFrames() {
+-  return Array.from({ length: FALCON_FRAME_COUNT }, (_, index) => {
+-    const frame = String(index + 1).padStart(2, "0");
+-    return `<img class="regional-falcon-frame regional-falcon-v13-frame-${frame}" src="/src/assets/al-hurr-v13-frame-${frame}.webp" alt="">`;
+-  }).join("");
+-}
+-
+ export const SOURCING_AGENTS = [
+   { stage: "brief", name: "Sourcing Brief Agent", short: "Brief" },
+   { stage: "research", name: "Market Research Agent", short: "Research" },
+@@ -344,7 +335,6 @@
+     summary: view?.summary || null,
+     launchCases: view?.launchCases || null,
+     activity: view?.activity || null,
+-    playFalcon: view?.playFalcon === true,
+     appearanceMarkup: view?.appearanceMarkup || "",
+     loadError: view?.loadError || loadError || null,
+   };
+@@ -596,8 +586,7 @@
+       ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2><p>${needsAttention.length ? "Open a case at its next required step." : "Continue from the latest recorded state."}</p></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+     </div><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+-      <div class="regional-falcon-presence${options.playFalcon ? " is-entering" : ""}" aria-hidden="true">${renderFalconFrames()}</div>
+-      <header><h2>UAE regional view</h2><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></header><div class="regional-map-scan" aria-hidden="true"></div><div class="command-map-canvas">${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
++      <header><h2>UAE regional view</h2><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></header><div class="command-map-canvas">${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
+       <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p></div></section>
+     </aside><aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
+       ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>Recent activity</h2><p>${options.mode === "scenario" ? "Illustrative scenario" : "From saved case events"}</p></div></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
+--- before/web/src/components/workflow-view.js
++++ after/web/src/components/workflow-view.js
+@@ -79,7 +79,7 @@
+ export function renderWorkflow(caseData, { expanded = false, motion = {} } = {}) {
+   const waits = Object.entries(caseData.run?.state?.waiting || {});
+   const journey = recordedJourney(caseData);
+-  return `<section id="case-workflow" class="execution ${expanded ? "expanded" : ""}" aria-label="Case in motion"><div class="execution-heading"><div><span class="eyebrow">CASE IN MOTION</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · five specialist roles · evidence stays attached</span></div><div class="execution-actions"><button class="text-button" type="button" data-action="replay-journey" ${journey.recorded.some(Boolean) ? "" : "disabled"}>Replay recorded journey</button><button class="text-button" type="button" data-action="toggle-workflow" aria-expanded="${expanded}">${expanded ? "Hide detail" : "Show detail"}</button></div></div>
++  return `<section id="case-workflow" class="execution ${expanded ? "expanded" : ""}" aria-label="Case progress"><div class="execution-heading"><div><span class="eyebrow">CASE PROGRESS</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · five specialist roles · evidence stays attached</span></div><div class="execution-actions"><button class="text-button" type="button" data-action="toggle-workflow" aria-expanded="${expanded}">${expanded ? "Hide detail" : "Show detail"}</button></div></div>
+     <div class="workflow-summary">${summary(caseData)}</div>
+     <div class="case-motion" data-recorded-stages="${journey.recorded.filter(Boolean).length}">
+       ${outcomeCard(caseData)}
+@@ -91,7 +91,7 @@
+     <div class="workflow-roles">${ROLES.map(([key, name, output], index) => role(caseData, key, name, output, index, motion, journey.recorded[index], journey.completed[index])).join("")}</div>
+     ${latestActivity(caseData)}
+     ${expanded ? `<div class="workflow-detail"><div class="workflow-returns"><span>Recorded supplier reply</span><span aria-hidden="true">→</span><span>Qualification</span><span aria-hidden="true">→</span><span>Commercial comparison</span><small>Replies return to the recorded case. Saqr does not infer a transition that is absent from the record.</small></div>${waits.length ? `<div class="supplier-waits"><strong>Supplier waits</strong>${waits.map(([supplierId, wait]) => `<div><span class="wait-dot"></span><span>${escape(supplierName(caseData, supplierId))}<small>${escape(readable(wait.intent) || "Awaiting supplier information")} · due ${date(wait.due)}</small></span></div>`).join("")}</div>` : `<p class="workflow-empty">${caseData.run ? escape(caseData.run.reason || "No supplier wait is recorded.") : "No run recorded. Historical evidence and decisions remain available."}</p>`}</div>` : ""}
+-    <p class="workflow-truth">Stages show saved records. A tick requires a confirmed brief, a completed search, resolved condition checks, actual communication or a ready decision. Uploading an offer does not complete the other agents. Motion replays saved records; it does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;
++    <p class="workflow-truth">Stages show saved records. A tick requires a confirmed brief, a completed search, resolved condition checks, actual communication or a ready decision. Uploading an offer does not complete the other agents. This view does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;
+ }
+ 
+ function summary(caseData) {
+--- before/web/src/settings-center.js
++++ after/web/src/settings-center.js
+@@ -47,7 +47,7 @@
+ const tracks = [['applied_nlp','Applied NLP'],['ai_in_production','AI in Production'],['acc','ACC']];
+ const trackName = id => tracks.find(t=>t[0]===id)?.[1] || label(id);
+ const segment = (values,key,items) => `<div class="segment" aria-label="${e(label(key))}">${items.map(([value,text])=>`<button type="button" data-setting-key="${key}" data-setting-value="${value}" aria-pressed="${String(values[key]===value)}">${text}</button>`).join('')}</div>`;
+-const visualProfiles = [['precision','Precision','Sans serif · balanced spacing'],['editorial','Editorial','Serif headings · measured spacing'],['command','Command','Sans serif · compact rows']];
++const visualProfiles = [['precision','Precision','Sans serif · balanced type'],['editorial','Editorial','Serif headings · same layout'],['command','Command','Sans serif · compact headings']];
+ const canvases = [['light','Light'],['dark','Dark']];
+ const textScales = [['standard','Standard'],['large','Large'],['larger','Larger']];
+ 
+@@ -60,10 +60,10 @@
+ }
+ function appearance(v,personal) {
+   const options=visualProfiles;
+-  return grid(section('Visual profile','Typography, panel spacing and row density apply to Command, records and case workspaces.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Cases, a central regional view and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
++  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Cases, a central regional view and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
+ }
+ function comfort(v,systemReducedMotion) {
+-  return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','Brief transitions, without restarting the workspace.',body(row('Reduce motion','Your device’s reduced-motion preference takes priority. Falcon entrances remain one-shot.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Recorded motion is effective.'}</small>`));
++  return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','Minimal feedback, with no decorative movement.',body(row('Reduce motion','Only brief colour changes remain. Turn this on to remove them; your device preference takes priority.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Minimal colour feedback is effective.'}</small>`));
+ }
+ function profile(v,personal,principal) {
+   return grid(section('Your profile','The identity associated with your preferences.',body(facts([['Display name',principal?.display_name],['Identity',principal?.development?'Development · loopback only':'Authenticated session'],['Validated language','English'],['Legacy import',personal?.legacy_imported?'Completed once':'Not imported'],['Last saved',time(personal?.updated_at)]])))+section('Starting point','Open directly on the work that matters to you.',body(row('Open Saqr at','Explicit case and workspace links keep their requested destination.',segment(v,'start_destination',[['command','Command'],['last_workspace','Last workspace']]))+`<p class="small-note">Last workspace: ${e(label(v.last_workspace))}</p>`))+section('Reset personal preferences','Restore display defaults for your profile.',body('<p>Cases, evidence, quotations, permissions and research records remain intact.</p><br>'+button('Reset preferences','reset','danger'))),rail('Data & privacy','<p>Your personal preferences are separate from sourcing and research records.</p>'+link('Inspect workspace data policy','scope'))+rail('Account boundaries','<p>Role and case permissions are managed by an authorized workspace administrator.</p>'+link('People & access','people')));
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -7,9 +7,9 @@
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+-    <link rel="stylesheet" href="/src/styles.css?v=20261009-centered-command" />
++    <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-command-appearance" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-fixed-desktop" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -93,7 +93,7 @@
+                 <h1 id="case-title"></h1>
+               </div>
+               <div class="case-controls">
+-                <button id="reduce-motion" class="text-button motion-control" type="button" aria-pressed="false">Reduce motion</button
++                <button id="reduce-motion" class="text-button motion-control" type="button" aria-pressed="false">Remove subtle feedback</button
+                 ><button
+                   id="more-actions"
+                   class="icon-button"
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-command-appearance"></script>
++    <script type="module" src="/src/app.js?v=20261009-fixed-desktop"></script>
+   </body>
+ </html>
+--- before/web/src/ai-project/host.css
++++ after/web/src/ai-project/host.css
+@@ -8,7 +8,7 @@
+ @media print { .ai-project-header,.skip-link { display:none!important; } :root { --header-h:0px; } }
+ 
+ /* Approved desktop chrome refinement. Academic document and print styles stay intact. */
+-@media screen and (min-width:821px) {
++@media screen {
+   :root { --header-h:64px; --viewer-step:0px; }
+   html[data-viewer-text-scale="large"] { --viewer-step:2px; }
+   html[data-viewer-text-scale="larger"] { --viewer-step:4px; }
+@@ -34,3 +34,14 @@
+   #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-index-heading { font-size:calc(13px + var(--viewer-step))!important; }
+   .reduced-motion .sourcing-workspace * { scroll-behavior:auto!important; transition:none!important; }
+ }
++
++@media screen {
++  body.global-view { min-width:1200px; }
++  html { scroll-behavior:auto!important; }
++  .ai-project-header,.ai-project-header *,
++  #main-content :is(.sourcing-tabs,.sourcing-tabs *, .sourcing-download,.sourcing-download *, .proposal-contents,.proposal-contents *) {
++    animation:none!important;
++    transition:none!important;
++    scroll-behavior:auto!important;
++  }
++}
+--- before/web/src/ai-project/index.html
++++ after/web/src/ai-project/index.html
+@@ -16,7 +16,7 @@
+   <link rel="stylesheet" href="sourcing-production.css">
+   <link rel="stylesheet" href="app-shell.css">
+   <link rel="stylesheet" href="crisp-themes.css">
+-  <link rel="stylesheet" href="host.css?v=20261009-command-refinement">
++  <link rel="stylesheet" href="host.css?v=20261009-fixed-desktop">
+ </head>
+ <body class="global-view" data-view="projects">
+   <a class="skip-link" href="#main-content">Skip to project documents</a>
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.9');
++  assert.equal(JSON.parse(predecessor).version,'13.10');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,18 +1,17 @@
+ {
+-  "version": "13.10",
++  "version": "13.11",
+   "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Approved practical desktop presentation: shared 13px body and 12px support text, 15px section headings, 22/24/26px profile page headings and 12/16/20px panel padding. Command centres a moderate expandable regional map between case actions and recorded activity, with five direct specialists below. Existing sourcing responsibilities, buyer authority, original Al-Hurr assets and DM Serif Display wordmark are preserved.",
++  "scope": "One practical desktop layout across Command, records, cases, specialist workspaces and Settings. Minimum 1200px canvas, centred map and stable panel columns; visual styles change typography, not structure. Decorative motion and animated replay are retired. Only colour feedback up to 120ms remains, with reduced-motion preferences taking priority. Existing sourcing responsibilities, buyer authority and original static brand assets remain.",
+   "approval": {
+-    "source": "Prior desktop refinement and central map approved on 9 October 2026. Bounded revision explicitly requested: make it easier to choose appearnce from the page it self.",
++    "source": "User explicitly requested on 9 October 2026: the app should have only one interface layout, disregard tablet or mobile as much as u can and miinimal transitions.",
+     "approvedChanges": [
+-      "Shared compact desktop typography and spacing across Command, records, cases, five agent workspaces, Settings, forms, tables, dialogs and document-viewer controls.",
+-      "Centred moderate regional map between existing case actions and recorded activity, with first-visit guidance and five direct specialist entries below.",
+-      "Compact navy map, seven-region selector and accessible expanded map. Existing falcon frames and timing fitted to 180x192px.",
+-      "Synchronize Settings previews, brand presentation record, tests and desktop verification.",
+-      "Appearance shortcut on Command with existing personal style, canvas and text-scale choices, saved through the same Settings preference path."
++      "One canonical desktop structure with horizontal scrolling below the 1200px minimum, replacing width-based alternate app layouts.",
++      "Visual style choices share panel geometry; light/dark and text preferences remain connected to the same personal settings.",
++      "Retire decorative entrances, flight, scanning loops and animated workflow replay. Retain brief colour feedback only, removable by reduced-motion preferences.",
++      "Synchronize Settings copy, viewer controls, presentation records and focused tests."
+     ],
+     "exclusions": [
+       "Sourcing logic, agent capabilities, Model Service, provider configuration and commercial authority.",
+@@ -21,9 +20,9 @@
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.9",
+-    "file": "history/BRAND_LOCK.v13.9.json",
+-    "sha256": "061a907dcc813748a4c9f0e382b1a94899a95fdd5c50a8cd1eaa192378e3c344"
++    "version": "13.10",
++    "file": "history/BRAND_LOCK.v13.10.json",
++    "sha256": "af171fa43297e336415afe1337157fd06fc64b14cdf879858f19b216aa4321d9"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -281,14 +280,14 @@
+           "mode": "RGBA"
+         }
+       ],
+-      "use": "One-shot Al-Hurr arrival and departure behind the compact map heading and controls; original twenty-eight frames and timing retained.",
++      "use": "Historical twenty-eight-frame cycle retained with verified asset hashes. Command no longer loads or plays the flight sequence in the minimal-motion desktop interface.",
+       "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record.",
+       "display": {
+         "previousPixels": "354x378",
+-        "currentPixels": "180x192",
+-        "scale": "Fit the unchanged frames to the approved compact regional map",
++        "currentPixels": "Not rendered",
++        "scale": "Historical compact-map scale; playback retired in version 13.11.",
+         "layer": "upper-left of the map panel, above the regional field background and below the Emirate coverage text, controls and operating objects; softened with tonal blending and a diagonal fade",
+-        "timing": "220-millisecond landing delay followed by one 3.8-second approach, bank and upper-right departure; all twenty-eight frames play once during the pass, including one complete eight-pose exit wingbeat; no continuous loop or polling replay"
++        "timing": "No runtime playback or decorative flight animation."
+       }
+     }
+   },
+@@ -355,7 +354,7 @@
+       "generic warehouse clip art"
+     ],
+     "applicationLockup": "Original approved Al-Hurr emblem at 60 pixels beside a live 44-pixel DM Serif Display Regular Saqr wordmark. No medallion, subtitle, divider or added icon. The complete logo links to Command home in both desktop sidebars.",
+-    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence integrated into the upper-left behind the operating content."
++    "regionalCommand": "Warm professional desktop frame around a centred, moderate deep-navy UAE map. Case actions remain left, recorded activity right and the five specialist entry cards below. Stable geometry across visual styles and window widths; no decorative flight, moving scan or simulated activity."
+   },
+   "wordmark": {
+     "text": "Saqr",
+@@ -372,46 +371,18 @@
+     }
+   },
+   "workspacePolicy": {
+-    "activeFalconImageCount": 33,
++    "activeFalconImageCount": 5,
+     "activeFalconImages": [
+       "reference/al-hurr-master-benchmark.png",
+       "saqr-signature-al-hurr.png",
+       "saqr-signature-ivory-reverse.png",
+       "saqr-university-to-market-al-hurr.png",
+-      "../web/src/assets/saqr-emblem.png",
+-      "../web/src/assets/al-hurr-v13-frame-01.webp",
+-      "../web/src/assets/al-hurr-v13-frame-02.webp",
+-      "../web/src/assets/al-hurr-v13-frame-03.webp",
+-      "../web/src/assets/al-hurr-v13-frame-04.webp",
+-      "../web/src/assets/al-hurr-v13-frame-05.webp",
+-      "../web/src/assets/al-hurr-v13-frame-06.webp",
+-      "../web/src/assets/al-hurr-v13-frame-07.webp",
+-      "../web/src/assets/al-hurr-v13-frame-08.webp",
+-      "../web/src/assets/al-hurr-v13-frame-09.webp",
+-      "../web/src/assets/al-hurr-v13-frame-10.webp",
+-      "../web/src/assets/al-hurr-v13-frame-11.webp",
+-      "../web/src/assets/al-hurr-v13-frame-12.webp",
+-      "../web/src/assets/al-hurr-v13-frame-13.webp",
+-      "../web/src/assets/al-hurr-v13-frame-14.webp",
+-      "../web/src/assets/al-hurr-v13-frame-15.webp",
+-      "../web/src/assets/al-hurr-v13-frame-16.webp",
+-      "../web/src/assets/al-hurr-v13-frame-17.webp",
+-      "../web/src/assets/al-hurr-v13-frame-18.webp",
+-      "../web/src/assets/al-hurr-v13-frame-19.webp",
+-      "../web/src/assets/al-hurr-v13-frame-20.webp",
+-      "../web/src/assets/al-hurr-v13-frame-21.webp",
+-      "../web/src/assets/al-hurr-v13-frame-22.webp",
+-      "../web/src/assets/al-hurr-v13-frame-23.webp",
+-      "../web/src/assets/al-hurr-v13-frame-24.webp",
+-      "../web/src/assets/al-hurr-v13-frame-25.webp",
+-      "../web/src/assets/al-hurr-v13-frame-26.webp",
+-      "../web/src/assets/al-hurr-v13-frame-27.webp",
+-      "../web/src/assets/al-hurr-v13-frame-28.webp"
++      "../web/src/assets/saqr-emblem.png"
+     ],
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.10 adds a compact on-page Appearance popover on Command, using the same saved personal settings as Settings Center. The centred regional map, shared typography and existing artwork remain unchanged. Version 13.9 is byte-preserved in brand/history/BRAND_LOCK.v13.9.json. Record: docs/governance/implementation/command-appearance-2026-10-09/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.11 establishes one desktop layout and minimal motion. Command keeps cases left, map centre, recorded activity right and specialists below. Narrow windows scroll instead of rearranging. Animated falcon frames are retained historically but not loaded by Command. Version 13.10 is byte-preserved in brand/history/BRAND_LOCK.v13.10.json. Record: docs/governance/implementation/fixed-desktop-2026-10-09/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {
+@@ -452,13 +423,14 @@
+       "The regional map remains deep navy under every profile.",
+       "Agent symbols represent business roles and never use people portraits.",
+       "Saved appearance choices persist across refresh.",
+-      "Reduced motion holds the regional falcon on one quiet mid-wing frame and stops route/icon animation.",
+-      "Presentation choices do not alter data, permissions or sourcing behavior."
++      "Presentation choices do not alter data, permissions or sourcing behavior.",
++      "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
++      "No decorative animations. Colour feedback lasts at most 120ms and is removed by reduced-motion preferences."
+     ],
+     "profileEffects": {
+       "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
+-      "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 20px panel padding \u00b7 9px corners",
+-      "Command": "Inter headings \u00b7 22px page baseline \u00b7 12px panel padding \u00b7 3px corners",
++      "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 shared 16px panel padding and 7px corners",
++      "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
+       "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
+       "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b."
+     }
+--- before/docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json
++++ after/docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json
+@@ -84,9 +84,10 @@
+       "scope": "Approved Market Research methods and required affected representation synchronization"
+     },
+     "index.html": {
+-      "sha256": "efcd1ee6ddea4615f22fe8d0d41d9f2abb2e94e4f9cf42a051951bf0ad22117b",
+-      "previous_sha256": "7887a163a5c083e9b5008f310df541c08897e9b2795d716cf19367c7a465d14f",
+-      "scope": "Approved desktop viewer controls only; proposal text, academic layouts and PDFs unchanged. Approval: docs/governance/implementation/command-refinement-2026-10-09/APPROVED_SCOPE.json"
++      "sha256": "6b2385e97695313a6322dc2c149c40bdf61c0368c0f51a8aecac7715626d0c14",
++      "previous_sha256": "efcd1ee6ddea4615f22fe8d0d41d9f2abb2e94e4f9cf42a051951bf0ad22117b",
++      "scope": "Approved fixed desktop viewer controls only; academic document content, internal layouts and exports untouched",
++      "presentation_approval": "docs/governance/implementation/fixed-desktop-2026-10-09/APPROVED_SCOPE.json"
+     },
+     "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": {
+       "sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+@@ -94,9 +95,10 @@
+       "scope": "Approved Market Research methods and required affected representation synchronization"
+     },
+     "host.css": {
+-      "sha256": "e671566ea8b42f573be2457c9ddfbc206bcc918d9f3d7988824d906e4dfa97d4",
+-      "previous_sha256": "a12008b75c585ce363bf5c74c30c38d7d61c7dccfc052b5bea80c60c0677bb49",
+-      "scope": "Approved desktop viewer controls only; proposal text, academic layouts and PDFs unchanged. Approval: docs/governance/implementation/command-refinement-2026-10-09/APPROVED_SCOPE.json"
++      "sha256": "881f216811561a57827ad2c3725dab2b756635eb5794f3996032dfeb2ca98592",
++      "previous_sha256": "e671566ea8b42f573be2457c9ddfbc206bcc918d9f3d7988824d906e4dfa97d4",
++      "scope": "Approved fixed desktop viewer controls only; academic document content, internal layouts and exports untouched",
++      "presentation_approval": "docs/governance/implementation/fixed-desktop-2026-10-09/APPROVED_SCOPE.json"
+     }
+   }
+ }
+--- before/web/tests/buyer-workspace.test.js
++++ after/web/tests/buyer-workspace.test.js
+@@ -338,13 +338,7 @@
+   assert.match(html, /Temperature-controlled courier contract/);
+   assert.match(html, /Explore illustrative scenario/);
+   assert.match(html, /Recorded cases/);
+-  assert.match(html, /class="regional-map-scan"/);
+-  assert.match(html, /class="regional-falcon-presence is-entering"/);
+-  assert.match(html, /regional-map-panel"[^>]*>\s*<div class="regional-falcon-presence is-entering"[\s\S]*?<\/div>\s*<header>/);
+-  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 28);
+-  for (let frame = 1; frame <= 28; frame += 1) {
+-    assert.match(html, new RegExp(`al-hurr-v13-frame-${String(frame).padStart(2, "0")}\\.webp`));
+-  }
++  assert.doesNotMatch(html, /regional-map-scan|regional-falcon-presence|regional-falcon-frame/);
+   assert.doesNotMatch(html, /al-hurr-v12-frame-/);
+   assert.doesNotMatch(html, /al-hurr-wing-(?:up|upper-mid|mid|lower-mid|down)-v11\.png/);
+   assert.doesNotMatch(html, /Replay flight/);
+@@ -359,7 +353,7 @@
+   assert.match(html, /data-focus-agent="all"/);
+ 
+   const refreshedHtml = renderSourcingDesk([], { mode: "scenario" });
+-  assert.match(refreshedHtml, /class="regional-falcon-presence"/);
++  assert.doesNotMatch(refreshedHtml, /regional-falcon-presence|al-hurr-v13-frame-/);
+   assert.doesNotMatch(refreshedHtml, /regional-falcon-presence is-entering/);
+ });
+ 
+@@ -558,7 +552,8 @@
+   assert.match(html, /BUYER OUTCOME/);
+   assert.match(html, /SUPPLIER FIELD/);
+   assert.match(html, /COMMERCIAL OUTCOME/);
+-  assert.match(html, /Replay recorded journey/);
++  assert.match(html, /Show detail/);
++  assert.doesNotMatch(html, /replay-journey|Replay recorded journey/);
+   assert.match(html, /does not expose hidden reasoning/);
+ });
+ 

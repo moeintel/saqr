@@ -1,0 +1,160 @@
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -817,6 +817,7 @@
+   .command-home .regional-map-scan {
+     pointer-events:none;
+     inset:8px 12px;
++    z-index:3;
+   }
+   .command-map-controls {
+     position:relative;
+@@ -1373,10 +1374,10 @@
+     animation:regional-map-enter 720ms cubic-bezier(.2,.75,.2,1) 120ms both!important;
+   }
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-home .regional-map-scan::before {
+-    animation:regional-map-scan 9s linear infinite!important;
++    animation:regional-map-scan 9s cubic-bezier(.32,.02,.4,1) infinite!important;
+   }
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-home .regional-map-halo {
+-    animation:regional-map-halo 2.4s ease-out infinite!important;
++    animation:regional-map-halo 2.4s ease-out var(--halo-delay,0ms) infinite!important;
+   }
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-home [data-has-cases="true"] .regional-map-core {
+     animation:regional-beacon-scan 6s ease-in-out var(--scan-delay) infinite!important;
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -403,7 +403,7 @@
+     const count = counts?.[name];
+     const labelPoint = [{x:576,y:540},{x:740,y:327},{x:830,y:295},{x:710,y:180},{x:665,y:110},{x:880,y:45},{x:985,y:210}][index];
+     const beacon = count
+-      ? `<circle class="regional-map-halo" cx="${x}" cy="${y}" r="15" style="animation-delay:${index * 120}ms"></circle><circle class="regional-map-core" cx="${x}" cy="${y}" r="7"></circle><text class="regional-map-count" x="${x + 12}" y="${y + 5}">${count}</text>`
++      ? `<circle class="regional-map-halo" cx="${x}" cy="${y}" r="15" style="--halo-delay:${index * 120}ms"></circle><circle class="regional-map-core" cx="${x}" cy="${y}" r="7"></circle><text class="regional-map-count" x="${x + 12}" y="${y + 5}">${count}</text>`
+       : `<circle class="regional-map-core" cx="${x}" cy="${y}" r="4"></circle>`;
+     return `<g class="regional-map-region" role="button" tabindex="0" style="--scan-delay:${(y / 788 * 4.8).toFixed(2)}s" data-desk-region="${escape(name)}" data-selected="${String(selected)}" data-has-cases="${String(count > 0)}" aria-label="${escape(name)} · ${count == null ? "case records unavailable" : `${count} ${stateLabel} ${count === 1 ? "case" : "cases"}`}"><use href="/src/assets/uae-emirates.svg#${id}"></use>${beacon}<text class="${index > 1 ? "regional-full-label" : "regional-main-label"}" x="${labelPoint.x}" y="${labelPoint.y}"${index === 6 ? ' text-anchor="end"' : ""}>${escape(name)}</text></g>`;
+   }).join("");
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-map-experience" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-map-retention" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261010-map-experience"></script>
++    <script type="module" src="/src/app.js?v=20261010-map-retention"></script>
+   </body>
+ </html>
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,8 +1,8 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { createMapExperience } from "./cases/map-experience.js?v=20261010-map-experience";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-map-experience";
++import { createMapExperience } from "./cases/map-experience.js?v=20261010-map-retention";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261010-map-retention";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -15,7 +15,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-map-experience";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-map-retention";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.16');
++  assert.equal(JSON.parse(predecessor).version,'13.17');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+@@ -130,3 +130,27 @@
+   const unlocated=renderSourcingDesk([item({run:record.run})]);
+   assert.doesNotMatch(unlocated,/class="regional-map-count"|class="regional-map-agent-object"/);
+ });
++
++test('scanner overlays geography without blocking input and retains its original sweep rhythm',()=>{
++  const css=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
++  const mapRule=css.match(/\.command-home \.regional-map \{([^}]+)\}/)[1];
++  const scanRule=css.match(/\.command-home \.regional-map-scan \{([^}]+)\}/)[1];
++  const layer=rule=>Number(rule.match(/z-index:\s*(\d+)/)[1]);
++  assert.ok(layer(scanRule)>layer(mapRule),'sweep must remain visible over the geographic fill');
++  assert.match(scanRule,/pointer-events:none/);
++  assert.match(css,/animation:regional-map-scan 9s cubic-bezier\(\.32,\.02,\.4,1\) infinite!important/);
++  assert.match(css,/\.command-map-canvas \{[^}]*overflow:hidden/s);
++  assert.match(css,/\.command-map-expanded-canvas \{[^}]*overflow:hidden/s);
++});
++
++test('halo stagger survives the important animation override in both map views',()=>{
++  const html=renderSourcingDesk([],{mode:'scenario'});
++  const compact=html.split('<div class="command-map-canvas')[1].split('<div class="command-map-controls">')[0];
++  const expanded=html.split('<dialog id="command-map-dialog"')[1];
++  for(const view of [compact,expanded]) {
++    const delays=[...view.matchAll(/class="regional-map-halo"[^>]*style="--halo-delay:(\d+)ms"/g)].map(match=>Number(match[1]));
++    assert.deepEqual(delays,[0,120,240,360,480,600,720]);
++  }
++  const css=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
++  assert.match(css,/animation:regional-map-halo 2\.4s ease-out var\(--halo-delay,0ms\) infinite!important/);
++});
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,15 +1,16 @@
+ {
+-  "version": "13.17",
++  "version": "13.18",
+   "lockedAt": "2026-10-10",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Restore the original complete transient fly-in/fly-out; a still pose exists only under reduced motion. Start after images decode, retain elapsed flight time through desk updates, and remove completed transient layers. Add a visible pointer/keyboard resize handle, using current 64/36 width and 340px height as minima. Clamp width to retain useful work column and height to the map aspect ratio. Persist size locally in this browser; preserve it through filtering, appearance changes and reload. All existing map details and saved sourcing state remain authoritative.",
++  "scope": "Retain the full approved map animation experience. Restore the foreground scanner over geography with its original 9-second eased rhythm, and preserve staggered regional halo timing. Existing falcon lifecycle, map reveal, beacons, moving connections, truthful agent motion, enlargement and reduced-motion behavior remain.",
+   "approval": {
+-    "source": "User requested on 10 October 2026: something wrongs with the animations, its not the same first experience, also the falcon is stuck,, please cirtiize harshly and make sure this is a great experience, and ability for me to drag and make the map bigger but not smaller,, do fundemtnally no shortcuts",
++    "source": "User requested on 10 October 2026: ok the scanner feel before was above the map, can we please check we retained all animations ? Corrections fall within the earlier explicit restoration of all map animations.",
+     "approvedChanges": [
+-      "Restore the original complete transient fly-in/fly-out; a still pose exists only under reduced motion. Start after images decode, retain elapsed flight time through desk updates, and remove completed transient layers. Add a visible pointer/keyboard resize handle, using current 64/36 width and 340px height as minima. Clamp width to retain useful work column and height to the map aspect ratio. Persist size locally in this browser; preserve it through filtering, appearance changes and reload.",
+-      "Synchronize map controls, Settings guidance, focused tests, cache versions and brand records; preserve all existing sourcing behavior."
++      "Place pointer-transparent scanner above geography within compact and expanded map canvases. Restore its original 9-second cubic-bezier(.32,.02,.4,1) sweep.",
++      "Restore 120ms regional halo staggering lost through the animation reset; verify all retained map effects.",
++      "Synchronize renderer delay property, shared map CSS, regression checks, cache versions and brand records."
+     ],
+     "exclusions": [
+       "Global page transitions, sidebar typography, agent workflows and backend.",
+@@ -18,9 +19,9 @@
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.16",
+-    "file": "history/BRAND_LOCK.v13.16.json",
+-    "sha256": "36d46f961451e891f92948559d363f91d360ce5acef9c29a94111f00c9193d46"
++    "version": "13.17",
++    "file": "history/BRAND_LOCK.v13.17.json",
++    "sha256": "e8b09ef250f487f4c4dff00bbf61c8b8aaa66e7c82e5ae0e0a2a96fd77b3e250"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -408,7 +409,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.17 repairs falcon lifecycle: original transient flight path, decoded frames, continuous timing through updates, no permanent frozen pose in normal motion. The desktop map can be enlarged by pointer or keyboard from its existing 64/36 width and 340px height minima, retaining at least 280px for work and capping height at the useful map aspect. Size is saved in this browser. All scoped map effects remain; reduced motion is authoritative. Version 13.16 is byte-preserved in brand/history/BRAND_LOCK.v13.16.json. Record: docs/governance/implementation/map-experience-2026-10-10/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.18 completes animation retention: scanner is above geography within map canvases, uses the original 9-second eased sweep, and ignores pointer input. Regional halos retain their original per-emirate 120ms stagger. All other map effects, falcon lifecycle, minimum-bounded enlargement and reduced motion remain. Version 13.17 is byte-preserved in brand/history/BRAND_LOCK.v13.17.json. Record: docs/governance/implementation/map-animation-retention-2026-10-10/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {

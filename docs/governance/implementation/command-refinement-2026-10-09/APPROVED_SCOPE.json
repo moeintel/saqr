@@ -1,0 +1,79 @@
+{
+  "status": "Approved for implementation",
+  "baseline_commit": "5c5473238a8bd961751ed557e924f3e0f9cf894b",
+  "previous_version_preserved": "All active product files are committed at baseline_commit; screenshot captures the current Command appearance.",
+  "current_observation": {
+    "viewport": [
+      1419,
+      1100
+    ],
+    "profile": "Editorial / Light / Standard",
+    "map_panel_pixels": [
+      803,
+      814
+    ],
+    "page_heading_px": 32,
+    "agent_label_px": 11
+  },
+  "required_representations": [
+    "Command composition and existing action bindings",
+    "Shared typography and spacing on portfolio, case, five specialist workspaces, forms, tables and dialogs",
+    "Settings appearance previews and saved profile/readability behavior",
+    "Application navigation and document-viewer controls",
+    "Brand presentation record and preserved predecessor",
+    "Focused tests and desktop verification"
+  ],
+  "outside_scope": [
+    "Sourcing logic, Model Service, tokens or provider configuration",
+    "Locked semantic proposal and academic export redesign",
+    "New specialist capabilities or agents",
+    "Phone and tablet design",
+    "Automatic commit/push"
+  ],
+  "baseline_files": {
+    "web/src/cases/desk.js": "ec149a65313bab7051e4145869a258da4229be9417ecc054629b9f24d55b944c",
+    "web/src/app.js": "69fad6eabc8446563bc793132f166f79492519ee0a28af94b7bde351e070ad14",
+    "web/src/workspace-appearance.css": "b7e4da6d110c7a812b2002585bb88b55573a42c38c66b65526cb2926f49e9ab5",
+    "web/src/styles.css": "e781c06195eba7259a9becadbfd6bd29001f1fd0a2dfd2ee5185768074bddeef",
+    "web/src/settings-center.js": "597bb64cd18f0b6e251846b2d84bb123ea8da30d3204c61da2fca75c6d6a882e",
+    "web/src/settings-definition.js": "e6db237df136935aa4bc0c5a4e28cf437db39b029c9e46aff141d5fcba782cc6",
+    "web/src/portfolio.js": "7032a39d86f72d07be1607ea8f6c9a3a96437e096bacc8d80adc0ee8d23ac49b",
+    "web/src/agents/workspace.js": "eb46b03cfd524820d80ada45d89c10156ebeda2ef92687a3ea9573f9d585987d",
+    "web/src/brand-home.css": "2b7c73568aa797afcba4ff61ae92af708d3e1222e66e28082a051fa9f4778904",
+    "web/src/index.html": "14aeb52e3eaba9db50c39c5333d5c777e70794d594783398914fd803196de90d",
+    "brand/BRAND_LOCK.json": "525d04d6a6737c97679a7fcf2fd6afc1d2f2f68f7ca75ad1c72dae2052efb772"
+  },
+  "concrete_design_diff": {
+    "typography": {
+      "before": "Mixed 11px operating labels, 32px Command headings and larger portfolio headings.",
+      "after": "Shared 13px body, 12px supporting text, 15px section titles, 24px page titles; existing Larger choices remain. Editorial page titles 26px and Command 22px."
+    },
+    "spacing": {
+      "before": "Viewport-filling map and independent size overrides; repeated case summaries.",
+      "after": "Shared 4/8/12/16/24px spacing, 12/16/20px profile padding, natural page height and one primary attention list."
+    },
+    "command": {
+      "before": "Regional view dominates; work and direct specialist entry are secondary.",
+      "after": "New case action, current needs and five direct specialist entries; first visit explains the next step without fake activity."
+    },
+    "map": {
+      "before": "803x814px in observed desktop.",
+      "after": "320x294px illustrative preview panel, seven-region dropdown and expandable detailed map."
+    },
+    "brand_presence": {
+      "before": "354x378px single-pass falcon layer.",
+      "after": "Existing frames and timing fitted to compact map, proposed maximum 180x192px; same reduced-motion behavior. Logo artwork and wordmark remain current."
+    },
+    "secondary_detail": {
+      "before": "Always visible runtime metadata, repeated current-focus text and activity panels.",
+      "after": "Plain-language summary with inspectable activity, sources and environment details through existing controls."
+    }
+  },
+  "implementation_approach": "Reuse current renderers, actions and workspace-appearance tokens. Replace conflicting typography/spacing at their source. No additional styling framework, providers or backend changes.",
+  "approval": {
+    "user_message": "do it all",
+    "date": "2026-10-09",
+    "meaning": "Apply the reviewed desktop design and required synchronization; exclusions remain in force."
+  },
+  "verification": "Complete: 221 backend tests, 83 frontend tests, frontend syntax/build, desktop browser audit and source/brand hash verification. See FINAL_AUDIT.json."
+}

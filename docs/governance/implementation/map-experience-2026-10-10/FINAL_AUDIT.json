@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-10",
+  "status": "Approved map scope implemented and verified",
+  "scopeRecord": "APPROVED_SCOPE.json",
+  "diff": "SCOPED_DIFF.patch",
+  "brandVersion": "13.17",
+  "fixed": [
+    "Permanent still falcon in normal motion",
+    "Flight interrupted by desk replacement",
+    "Flight starting before pose decoding",
+    "Oversized downstroke clipped by canvas",
+    "Map entry replaying during flight refresh and expanded effects losing phase"
+  ],
+  "verification": {
+    "frontend": "npm run check, 100 tests passed, npm run build passed",
+    "backend": "uv run pytest -q passed; one existing Starlette/httpx deprecation warning",
+    "browser": "Real pointer enlarge and reverse drag; keyboard minimum/maximum; reload and Settings return persistence; six style/canvas combinations; reduced motion; expanded map, Escape and agent launcher; real saved-case Command entry and completed flight",
+    "evidence": "docs/reviews/2026-10-10-map-experience/browser-audit.json",
+    "brandAssetsVerified": 41,
+    "lockedProposalSha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "activeCopyFilesVerified": 19
+  },
+  "limits": [
+    "Existing fixed desktop canvas remains 1200px; a viewport with less available content width scrolls horizontally.",
+    "Resize is stored in this browser; cloud/profile synchronization is outside this change.",
+    "Tests do not establish production readiness."
+  ],
+  "exclusionsVerified": [
+    "Backend, sourcing state, evidence, permissions, five agent roles and academic source/export content",
+    "New artwork, continuous falcon flight loop, global transitions and phone/tablet layout",
+    "Commit, push, deployment, runtime case data and external messages"
+  ],
+  "finalSha256": {
+    "web/src/cases/desk.js": "9d26b1259e9e5d874eae3e31372069a8a2dd9b7ef839a518cac91edb4ebd3eab",
+    "web/src/workspace-appearance.css": "3dbd3d62cb0b5b9d16a15e352ec061a9a14a0caf4ddbb139802c497a155b3c95",
+    "web/src/app.js": "3ac72f99dd858ccaf1e1c043405cd73a8b18b2bd12f56694fc59a5576d84058f",
+    "web/src/settings-center.js": "fe42b37eea8e46122cee1b1cabc390ad04c6f1281506f5b6debb0b199cb994a7",
+    "web/src/index.html": "e136ecf686f575e3b842d8a668bc2f26ebce093829b088e964205ec543731373",
+    "brand/BRAND_LOCK.json": "e8b09ef250f487f4c4dff00bbf61c8b8aaa66e7c82e5ae0e0a2a96fd77b3e250",
+    "web/package.json": "db028c404bee52f14669c07a7f9eb67be72c3a816935de8f5f4254c30b7ee22a",
+    "web/tests/command-refinement.test.js": "93a98ded036cff37cc0d34ff7fa8e400716aaaa78d94550e86e62f759f4aec7c",
+    "web/tests/buyer-workspace.test.js": "64e7ee9fd6ed1117e79e2e5edf58bec8334110998493e774bc23a9bd929d827c",
+    "web/src/cases/map-experience.js": "b5e3215e6e1a03eb8957b5e8ce3f33552f03197bd0e7dad8eb844c64a99b64fa",
+    "web/tests/map-experience.test.js": "24fc1d1403932b3e7baf2cb4a67d4d8e7b18e83d9aab5ca2e28b85de3f8ab440",
+    "brand/history/BRAND_LOCK.v13.16.json": "36d46f961451e891f92948559d363f91d360ce5acef9c29a94111f00c9193d46"
+  }
+}

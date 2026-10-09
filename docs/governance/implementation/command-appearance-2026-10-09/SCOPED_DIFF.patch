@@ -1,0 +1,406 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,7 +1,7 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-centered-command";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261009-command-appearance";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -14,7 +14,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-integration-repairs";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261009-centered-command";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261009-command-appearance";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+@@ -134,6 +134,9 @@
+   savePreference("saqr.textScale", values.text_scale);
+   savePreference("saqr.startDestination", values.start_destination);
+   applyMotionPreference();
++  document.querySelectorAll('button[data-setting-key][aria-pressed]').forEach(button => {
++    button.setAttribute('aria-pressed', String(String(values[button.dataset.settingKey]) === button.dataset.settingValue));
++  });
+ }
+ 
+ function legacyPreferences() {
+@@ -176,14 +179,27 @@
+ 
+ async function saveShortcutPreference(key, value, button) {
+   if (state.busy || state.dirty) { toast("Finish your edits before changing this preference."); return; }
++  if (button.getAttribute('aria-pressed') === 'true') return;
++  const panel = button.closest('[data-appearance-panel]');
++  const feedback = panel?.querySelector('[role="status"]');
++  const controls = panel ? [...panel.querySelectorAll('[data-setting-key]')] : [button];
+   state.busy = true;
+-  button.disabled = true;
++  controls.forEach(control => { control.disabled = true; });
++  if (feedback) feedback.textContent = 'Saving preference…';
+   try {
+     await persistPersonalSetting(key, value);
+     if (key === "assistant") { const view = captureView(); renderCase(); restoreView(view); }
+-    toast("Preference saved to your profile.");
+-  } catch (error) { toast("Preference was not saved. Your previous choice is retained."); showError(error); }
+-  finally { state.busy = false; if (button.isConnected) button.disabled = false; }
++    if (feedback) feedback.textContent = 'Saved to your profile. Applies across Saqr.';
++    if (!panel) toast("Preference saved to your profile.");
++  } catch (error) {
++    if (feedback) feedback.textContent = 'Could not save. Your previous choice is retained. Try again.';
++    if (!panel) { toast("Preference was not saved. Your previous choice is retained."); showError(error); }
++  }
++  finally {
++    state.busy = false;
++    controls.forEach(control => { if (control.isConnected) control.disabled = false; });
++    if (panel && button.isConnected && panel.matches(':popover-open')) button.focus({preventScroll:true});
++  }
+ }
+ 
+ async function savePersonalSetting(key, rawValue) {
+@@ -221,8 +237,9 @@
+   const desk = $("desk-workspace");
+   const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
+   const mapOpen = Boolean($("command-map-dialog")?.open);
++  const appearanceOpen = Boolean($('command-appearance-panel')?.matches(':popover-open'));
+   const active = desk.contains(document.activeElement) ? document.activeElement : null;
+-  const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
++  const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
+   const launcher = desk.querySelector(".agent-launcher");
+   const launcherStage = launcher?.querySelector("form")?.dataset.agent;
+   const drafts = [...(launcher?.querySelectorAll("input,textarea,select") || [])].map(node => ({name:node.name, form:node.form?.id, value:node.value}));
+@@ -241,6 +258,7 @@
+     launchCases: state.cases,
+     activity: state.portfolioActivity,
+     playFalcon,
++    appearanceMarkup: renderAppearanceShortcut(state.preferences?.values),
+   });
+   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
+   if (launcherStage === state.deskAgent) {
+@@ -251,6 +269,7 @@
+     if (draftOpen) desk.querySelector(".agent-launcher details")?.setAttribute("open", "");
+   }
+   if (mapOpen) $("command-map-dialog")?.showModal();
++  else if (appearanceOpen) $('command-appearance-panel')?.showPopover();
+   const focusScope = mapOpen ? $("command-map-dialog") : desk;
+   if (focusKey) focusScope?.querySelector(focusKey)?.focus({preventScroll:true});
+   clearTimeout(deskLeaseTimer);
+@@ -1075,6 +1094,8 @@
+   });
+   $("desk-workspace").addEventListener("click", (event) => {
+     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
++    if (control.dataset.settingKey) { saveShortcutPreference(control.dataset.settingKey, control.dataset.settingValue, control); return; }
++    if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
+     if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
+     else if (control.dataset.deskMode) {
+       state.deskMode = control.dataset.deskMode;
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -345,6 +345,7 @@
+     launchCases: view?.launchCases || null,
+     activity: view?.activity || null,
+     playFalcon: view?.playFalcon === true,
++    appearanceMarkup: view?.appearanceMarkup || "",
+     loadError: view?.loadError || loadError || null,
+   };
+ }
+@@ -587,7 +588,7 @@
+     : `${regions[options.region] || 0} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases in ${options.region}.`;
+ 
+   return `<section class="command-home" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Sourcing command">
+-    <header class="command-welcome"><div><span class="eyebrow">SAQR / COMMAND</span><h1>${firstVisit ? "Start with what you need." : "Your sourcing work, in focus."}</h1><p>${firstVisit ? "One place to define the need, find suppliers and review their offers." : "Your cases, the next useful step and five specialists ready to help."}</p></div><button class="button button-primary" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></header>
++    <header class="command-welcome"><div><span class="eyebrow">SAQR / COMMAND</span><h1>${firstVisit ? "Start with what you need." : "Your sourcing work, in focus."}</h1><p>${firstVisit ? "One place to define the need, find suppliers and review their offers." : "Your cases, the next useful step and five specialists ready to help."}</p></div><div class="command-welcome-actions">${options.appearanceMarkup}<button class="button button-primary" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></div></header>
+     ${firstVisit ? "" : `<dl class="command-metrics"><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div><span>${options.mode === "scenario" ? "Illustrative example" : "From saved case records"}</span></dl>`}
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+--- before/web/src/settings-center.js
++++ after/web/src/settings-center.js
+@@ -47,16 +47,23 @@
+ const tracks = [['applied_nlp','Applied NLP'],['ai_in_production','AI in Production'],['acc','ACC']];
+ const trackName = id => tracks.find(t=>t[0]===id)?.[1] || label(id);
+ const segment = (values,key,items) => `<div class="segment" aria-label="${e(label(key))}">${items.map(([value,text])=>`<button type="button" data-setting-key="${key}" data-setting-value="${value}" aria-pressed="${String(values[key]===value)}">${text}</button>`).join('')}</div>`;
++const visualProfiles = [['precision','Precision','Sans serif · balanced spacing'],['editorial','Editorial','Serif headings · measured spacing'],['command','Command','Sans serif · compact rows']];
++const canvases = [['light','Light'],['dark','Dark']];
++const textScales = [['standard','Standard'],['large','Large'],['larger','Larger']];
++
++export function renderAppearanceShortcut(values={}) {
++  return `<button type="button" class="button button-secondary command-appearance-trigger" popovertarget="command-appearance-panel">${icon('comfort')}Appearance <span aria-hidden="true">⌄</span></button><section id="command-appearance-panel" class="command-appearance-panel" popover="auto" aria-label="Appearance" data-appearance-panel><header><div><h2>Appearance</h2><p>Make this workspace feel right.</p></div><button type="button" class="text-button" popovertarget="command-appearance-panel" popovertargetaction="hide" aria-label="Close appearance">×</button></header><fieldset><legend>Style</legend>${segment(values,'visual_style',visualProfiles)}</fieldset><fieldset><legend>Canvas</legend>${segment(values,'appearance',canvases)}</fieldset><fieldset><legend>Text size</legend>${segment(values,'text_scale',textScales)}</fieldset><p class="command-appearance-feedback" role="status">Saved to your profile. Applies across Saqr.</p><button type="button" class="text-button" data-action="appearance-settings">All appearance settings →</button></section>`;
++}
+ 
+ export function renderSettingsNavigation(page='appearance',query='',roles=[]) {
+   return searchSettings(query).map(group=>`<section class="nav-group"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="?view=settings&amp;workspace=${group.id}&amp;section=${id}" data-settings-page="${id}" ${id===page?'aria-current="page"':''}>${icon(id)}<span>${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
+ }
+ function appearance(v,personal) {
+-  const options=[['precision','Precision','Sans serif · balanced spacing'],['editorial','Editorial','Serif headings · measured spacing'],['command','Command','Sans serif · compact rows']];
+-  return grid(section('Visual profile','Typography, panel spacing and row density apply to Command, records and case workspaces.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',[['light','Light'],['dark','Dark']]))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Cases, a central regional view and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
++  const options=visualProfiles;
++  return grid(section('Visual profile','Typography, panel spacing and row density apply to Command, records and case workspaces.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Cases, a central regional view and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
+ }
+ function comfort(v,systemReducedMotion) {
+-  return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',[['standard','Standard'],['large','Large'],['larger','Larger']]))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','Brief transitions, without restarting the workspace.',body(row('Reduce motion','Your device’s reduced-motion preference takes priority. Falcon entrances remain one-shot.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Recorded motion is effective.'}</small>`));
++  return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','Brief transitions, without restarting the workspace.',body(row('Reduce motion','Your device’s reduced-motion preference takes priority. Falcon entrances remain one-shot.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Recorded motion is effective.'}</small>`));
+ }
+ function profile(v,personal,principal) {
+   return grid(section('Your profile','The identity associated with your preferences.',body(facts([['Display name',principal?.display_name],['Identity',principal?.development?'Development · loopback only':'Authenticated session'],['Validated language','English'],['Legacy import',personal?.legacy_imported?'Completed once':'Not imported'],['Last saved',time(personal?.updated_at)]])))+section('Starting point','Open directly on the work that matters to you.',body(row('Open Saqr at','Explicit case and workspace links keep their requested destination.',segment(v,'start_destination',[['command','Command'],['last_workspace','Last workspace']]))+`<p class="small-note">Last workspace: ${e(label(v.last_workspace))}</p>`))+section('Reset personal preferences','Restore display defaults for your profile.',body('<p>Cases, evidence, quotations, permissions and research records remain intact.</p><br>'+button('Reset preferences','reset','danger'))),rail('Data & privacy','<p>Your personal preferences are separate from sourcing and research records.</p>'+link('Inspect workspace data policy','scope'))+rail('Account boundaries','<p>Role and case permissions are managed by an authorized workspace administrator.</p>'+link('People & access','people')));
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -394,6 +394,112 @@
+     color:var(--muted);
+     font-size:var(--workspace-body-size);
+   }
++  .command-welcome-actions {
++    display:flex;
++    align-items:center;
++    justify-content:flex-end;
++    flex-wrap:wrap;
++    gap:8px;
++    flex-shrink:0;
++  }
++  .command-appearance-trigger {
++    display:inline-flex;
++    align-items:center;
++    gap:7px;
++    background:var(--white);
++    color:var(--ink);
++    border-color:var(--line);
++    anchor-name:--command-appearance;
++  }
++  .command-appearance-trigger .nav-icon {
++    width:16px;
++    height:16px;
++  }
++  .command-appearance-panel {
++    position:fixed;
++    inset:90px 28px auto auto;
++    margin:0;
++    width:360px;
++    max-width:calc(100vw - 48px);
++    max-height:calc(100vh - 120px);
++    overflow:auto;
++    padding:var(--workspace-panel-padding);
++    background:var(--white);
++    color:var(--body);
++    border:1px solid var(--line);
++    border-radius:var(--workspace-corner);
++    box-shadow:0 12px 36px #0002;
++    font-size:var(--workspace-body-size);
++  }
++  .command-appearance-panel::backdrop {
++    background:transparent;
++  }
++  .command-appearance-panel header {
++    display:flex;
++    align-items:flex-start;
++    justify-content:space-between;
++    gap:16px;
++    margin-bottom:16px;
++  }
++  .command-appearance-panel header p {
++    font-size:var(--workspace-support-size);
++  }
++  .command-appearance-panel header>button {
++    font-size:22px;
++    line-height:1;
++    padding:2px 5px;
++  }
++  .command-appearance-panel fieldset {
++    border:0;
++    padding:0;
++    margin:0 0 16px;
++    min-width:0;
++  }
++  .command-appearance-panel legend {
++    padding:0;
++    margin-bottom:7px;
++    font-size:var(--workspace-support-size);
++    font-weight:600;
++    color:var(--ink);
++  }
++  .command-appearance-panel .segment {
++    display:flex;
++    gap:4px;
++    padding:4px;
++    border:1px solid var(--line);
++    border-radius:5px;
++    background:var(--paper);
++  }
++  .command-appearance-panel .segment button {
++    flex:1;
++    min-width:0;
++    padding:7px 5px;
++    border:1px solid transparent;
++    border-radius:3px;
++    background:transparent;
++    color:var(--muted);
++    font-size:var(--workspace-support-size);
++    font-weight:600;
++  }
++  .command-appearance-panel .segment button[aria-pressed="true"] {
++    background:var(--white);
++    color:var(--ink);
++    border-color:var(--line);
++    box-shadow:0 1px 3px #0001;
++  }
++  .command-home .command-appearance-feedback {
++    font-size:var(--workspace-support-size);
++    color:var(--muted);
++    margin-bottom:10px;
++  }
++  @supports(position-anchor:--command-appearance) {
++    .command-appearance-panel {
++      position-anchor:--command-appearance;
++      top:anchor(bottom);
++      right:anchor(right);
++      margin-top:8px;
++    }
++  }
+   .command-metrics {
+     display:flex;
+     align-items:center;
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-centered-command" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-centered-command" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-command-appearance" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-settings-effects"></script>
++    <script type="module" src="/src/app.js?v=20261009-command-appearance"></script>
+   </body>
+ </html>
+--- before/web/tests/settings-effects.test.js
++++ after/web/tests/settings-effects.test.js
+@@ -2,19 +2,19 @@
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+ import vm from 'node:vm';
+-import {renderSettingsCenter} from '../src/settings-center.js';
++import {renderSettingsCenter,renderAppearanceShortcut} from '../src/settings-center.js';
+ 
+ const defaults = {visual_style:'precision',appearance:'light',text_scale:'standard',assistant:'mira',reduced_motion:false,start_destination:'command',last_workspace:'desk'};
+ function preferences(api, systemMotion = false) {
+   const root = {dataset:{}, classList:{toggle(name,value){this[name]=value;}}};
+-  const nodes = {'reduce-motion':{setAttribute(){}}};
++  const nodes = {'reduce-motion':{setAttribute(){}},toast:{},'global-error':{querySelector:()=>({})}};
+   const context = vm.createContext({
+     document:{documentElement:root,getElementById:id=>nodes[id],querySelector:()=>({}),querySelectorAll:()=>[]},
+     window:{matchMedia:()=>({matches:systemMotion})},localStorage:{getItem:()=>null,setItem(){}},
+     AGENTS:[],api,history:{state:{}},setTimeout(){},clearTimeout(){},
+   });
+   const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+-  vm.runInContext(source+'\nthis.h={state,persistPreferences,applyPersonalSettings};',context);
++  vm.runInContext(source+'\nthis.h={state,persistPreferences,applyPersonalSettings,saveShortcutPreference};',context);
+   context.h.state.preferences={values:{...defaults},legacy_imported:true};
+   return {...context.h,root};
+ }
+@@ -80,3 +80,43 @@
+   assert.equal(root.dataset.crispStyle,'editorial');
+   assert.equal(root.dataset.textScale,undefined);
+ });
++
++
++test('Command appearance uses the same choices and saved selection as Settings',()=>{
++  const values={...defaults,visual_style:'editorial',appearance:'dark',text_scale:'larger'};
++  const shortcut=renderAppearanceShortcut(values);
++  const settings=renderSettingsCenter({active:'personal',section:'appearance',personal:{values}})+renderSettingsCenter({active:'personal',section:'comfort',personal:{values}});
++  for(const [key,choices] of Object.entries({visual_style:['precision','editorial','command'],appearance:['light','dark'],text_scale:['standard','large','larger']})){
++    for(const value of choices){
++      const selected=values[key]===value;
++      const option=new RegExp(`data-setting-key="${key}" data-setting-value="${value}" aria-pressed="${selected}"`);
++      assert.match(shortcut,option);
++      assert.match(settings,option);
++    }
++  }
++  assert.match(shortcut,/popover="auto"/);
++  assert.match(shortcut,/popovertargetaction="hide" aria-label="Close appearance"/);
++  assert.match(shortcut,/data-action="appearance-settings"/);
++});
++
++test('Command preference save holds controls while pending and preserves state after failure',async()=>{
++  let release,fail=false;
++  const h=preferences({updatePreferences:async patch=>{
++    await new Promise(resolve=>{release=resolve});
++    if(fail)throw new Error('Offline');
++    return {values:{...defaults,...patch},legacy_imported:true};
++  }});
++  const feedback={textContent:''};
++  const controls=[{isConnected:true,disabled:false},{isConnected:true,disabled:false}];
++  const panel={querySelector:()=>feedback,querySelectorAll:()=>controls,matches:()=>true};
++  const button={...controls[0],getAttribute:()=> 'false',closest:()=>panel,focus(){this.focused=true}};
++  controls[0]=button;
++  const save=h.saveShortcutPreference('appearance','dark',button);await tick();
++  assert.ok(controls.every(b=>b.disabled));assert.match(feedback.textContent,/Saving/);
++  release();await save;
++  assert.equal(h.root.dataset.appearance,'dark');assert.ok(controls.every(b=>!b.disabled));assert.ok(button.focused);
++  fail=true;
++  const failed=h.saveShortcutPreference('appearance','light',button);await tick();release();await failed;
++  assert.equal(h.root.dataset.appearance,'dark');assert.match(feedback.textContent,/previous choice is retained/);
++  assert.ok(controls.every(b=>!b.disabled));assert.equal(h.state.busy,false);
++});
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.8');
++  assert.equal(JSON.parse(predecessor).version,'13.9');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,17 +1,18 @@
+ {
+-  "version": "13.9",
++  "version": "13.10",
+   "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+   "scope": "Approved practical desktop presentation: shared 13px body and 12px support text, 15px section headings, 22/24/26px profile page headings and 12/16/20px panel padding. Command centres a moderate expandable regional map between case actions and recorded activity, with five direct specialists below. Existing sourcing responsibilities, buyer authority, original Al-Hurr assets and DM Serif Display wordmark are preserved.",
+   "approval": {
+-    "source": "Prior desktop refinement approved on 9 October 2026: do it all. Bounded revision explicitly requested: return the centriciy of the map in the middle.",
++    "source": "Prior desktop refinement and central map approved on 9 October 2026. Bounded revision explicitly requested: make it easier to choose appearnce from the page it self.",
+     "approvedChanges": [
+       "Shared compact desktop typography and spacing across Command, records, cases, five agent workspaces, Settings, forms, tables, dialogs and document-viewer controls.",
+       "Centred moderate regional map between existing case actions and recorded activity, with first-visit guidance and five direct specialist entries below.",
+       "Compact navy map, seven-region selector and accessible expanded map. Existing falcon frames and timing fitted to 180x192px.",
+-      "Synchronize Settings previews, brand presentation record, tests and desktop verification."
++      "Synchronize Settings previews, brand presentation record, tests and desktop verification.",
++      "Appearance shortcut on Command with existing personal style, canvas and text-scale choices, saved through the same Settings preference path."
+     ],
+     "exclusions": [
+       "Sourcing logic, agent capabilities, Model Service, provider configuration and commercial authority.",
+@@ -20,9 +21,9 @@
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.8",
+-    "file": "history/BRAND_LOCK.v13.8.json",
+-    "sha256": "1868dcfc074a32cd53db84dc4cd571345c6d19beb81ac68a3ac90b41060ba465"
++    "version": "13.9",
++    "file": "history/BRAND_LOCK.v13.9.json",
++    "sha256": "061a907dcc813748a4c9f0e382b1a94899a95fdd5c50a8cd1eaa192378e3c344"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -410,7 +411,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.9 restores the regional map to the centre of Command, between case work and recorded activity. Five specialists remain below. Settings samples reflect the central map; the shared typography, saved preferences, original artwork and animation remain unchanged. Version 13.8 is byte-preserved in brand/history/BRAND_LOCK.v13.8.json. Record: docs/governance/implementation/centered-command-2026-10-09/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.10 adds a compact on-page Appearance popover on Command, using the same saved personal settings as Settings Center. The centred regional map, shared typography and existing artwork remain unchanged. Version 13.9 is byte-preserved in brand/history/BRAND_LOCK.v13.9.json. Record: docs/governance/implementation/command-appearance-2026-10-09/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {

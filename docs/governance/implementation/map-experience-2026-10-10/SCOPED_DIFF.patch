@@ -1,0 +1,767 @@
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -12,12 +12,13 @@
+ const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
+ const LIVE_RUN_STATES = new Set(["queued", "running", "waiting", "needs_buyer", "blocked"]);
+ 
+-function renderMapFalcon(play) {
++function renderMapFalcon(play, reduced) {
+   const frames = play ? Array.from({ length: 28 }, (_, index) => {
+     const frame = String(index + 1).padStart(2, "0");
+     return `<img class="regional-falcon-frame regional-falcon-v13-frame-${frame}" style="--falcon-frame-animation:falcon-v13-frame-${frame}" src="/src/assets/al-hurr-v13-frame-${frame}.webp" alt="">`;
+   }).join("") : "";
+-  return `<img class="regional-falcon-still${play ? " after-flight" : ""}" src="/src/assets/al-hurr-v13-frame-10.webp" alt="" aria-hidden="true">${play ? `<div class="regional-falcon-presence is-entering" aria-hidden="true">${frames}</div>` : ""}`;
++  if (reduced) return '<img class="regional-falcon-still" src="/src/assets/al-hurr-v13-frame-10.webp" alt="" aria-hidden="true">';
++  return play ? `<div class="regional-falcon-presence" aria-hidden="true">${frames}</div>` : "";
+ }
+ export const SOURCING_AGENTS = [
+   { stage: "brief", name: "Sourcing Brief Agent", short: "Brief" },
+@@ -605,8 +606,8 @@
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+-      <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
+-      <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p><small class="command-map-legend">${options.mode === "scenario" ? "Illustrative cases and agent assignments" : "Case counts · saved agent assignments"}</small></div></section>
++      <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
++      <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p><small class="command-map-legend">${options.mode === "scenario" ? "Illustrative cases and agent assignments" : "Case counts · saved agent assignments"}</small></div><button type="button" id="command-map-resize" class="command-map-resize" data-map-resize aria-label="Map size" aria-description="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size." title="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size."><span>Drag to enlarge</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M8 13l5-5M13 13h0"/></svg></button></section>
+     </aside><div class="command-work">
+       ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2><p>${needsAttention.length ? "Open a case at its next required step." : "Continue from the latest recorded state."}</p></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+@@ -618,6 +619,6 @@
+     ${firstVisit ? "" : `<details class="command-records" data-command-disclosure="cases"${options.filter !== "All" || options.region !== "all" || options.agent !== "all" || options.caseId !== "all" ? " open" : ""}><summary>Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</summary><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><details data-command-disclosure="workflow"><summary>Inspect workflow and case state</summary>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></details></details>`}
+     <footer class="command-footer"><span>Evidence stays with its case. Commercial authority remains with the buyer.</span><div class="regional-mode-switch" aria-label="Command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${options.mode === "recorded"}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${options.mode === "scenario"}">Explore illustrative scenario</button></div></footer>
+     <details class="command-records" data-command-disclosure="activity"><summary>Source and assignment details</summary><p class="command-truth"><strong>${truthLabel}</strong> · ${truthCopy} Saqr does not invent location, progress, savings or confidence.</p><div class="command-assignment-details">${unavailable ? "<p>Assignments will appear when case records load.</p>" : agents.map(agent => renderAgent(agent, options.agent === agent.stage)).join("")}</div></details>
+-    <dialog id="command-map-dialog" class="command-map-dialog" aria-labelledby="command-map-heading"><header><h2 id="command-map-heading">UAE regional view</h2><div class="command-map-actions"><button class="text-button" type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button class="text-button" type="button" data-action="close-map" aria-label="Close expanded map">Close ×</button></div></header><div class="command-map-detail"><div class="command-map-expanded-canvas${options.playFalcon && options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && options.expandedMap)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "expanded")}</div>${renderRegionSelect(options.region, "expanded")}<p>${escape(regionNote)} Connections show saved agent assignments. Processing and role execution are shown only when confirmed.</p></div></dialog>
++    <dialog id="command-map-dialog" class="command-map-dialog" aria-labelledby="command-map-heading"><header><h2 id="command-map-heading">UAE regional view</h2><div class="command-map-actions"><button class="text-button" type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button class="text-button" type="button" data-action="close-map" aria-label="Close expanded map">Close ×</button></div></header><div class="command-map-detail"><div class="command-map-expanded-canvas${options.playFalcon && options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "expanded")}</div>${renderRegionSelect(options.region, "expanded")}<p>${escape(regionNote)} Connections show saved agent assignments. Processing and role execution are shown only when confirmed.</p></div></dialog>
+   </section>`;
+ }
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -532,7 +532,7 @@
+   }
+   .command-dashboard {
+     display:grid;
+-    grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
++    grid-template-columns:minmax(0,var(--command-map-width,1.8fr)) minmax(280px,1fr);
+     gap:16px;
+     align-items:start;
+   }
+@@ -741,7 +741,7 @@
+     font-size:calc(11px + var(--reading-step));
+   }
+   .command-map-canvas {
+-    height:340px;
++    height:var(--command-map-height,340px);
+     position:relative;
+     padding:4px 12px 0;
+     overflow:hidden;
+@@ -789,10 +789,11 @@
+     stroke:#c7b07d;
+   }
+   .command-home :is(.regional-falcon-presence,.regional-falcon-still) {
+-    top:8px;
+-    left:8px;
+-    width:270px;
+-    height:296px;
++    top:-54px;
++    left:12px;
++    width:auto;
++    height:min(380px,calc(100% - 24px));
++    aspect-ratio:1199 / 1312;
+     mask-image:none;
+     -webkit-mask-image:none;
+   }
+@@ -820,9 +821,30 @@
+   .command-map-controls {
+     position:relative;
+     z-index:2;
+-    padding:12px 16px;
++    padding:12px 16px 32px;
+     border-top:1px solid #2c414a;
+   }
++  .command-map-resize {
++    position:absolute;
++    right:0;
++    bottom:0;
++    z-index:3;
++    display:flex;
++    align-items:center;
++    gap:7px;
++    padding:7px 10px 8px;
++    border:0;
++    background:transparent;
++    color:#b7c5c7;
++    cursor:nwse-resize;
++    touch-action:none;
++    user-select:none;
++    font-size:10px;
++    line-height:1;
++  }
++  .command-map-resize svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; }
++  .command-map-resize:focus-visible { outline:2px solid #dfbb86; outline-offset:-4px; }
++  .regional-map-panel.is-resizing { user-select:none; }
+   .command-region-control {
+     display:flex;
+     justify-content:space-between;
+@@ -1342,13 +1364,10 @@
+ /* Map motion is visual; saved statuses remain the authority for execution. */
+ @media screen and (prefers-reduced-motion:no-preference) {
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-home .regional-falcon-presence.is-entering {
+-    animation:map-falcon-flight 3.8s cubic-bezier(.22,.61,.36,1) 220ms 1 both!important;
++    animation:falcon-layer-presence 3.8s cubic-bezier(.22,.61,.36,1) 220ms 1 both!important;
+   }
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .regional-falcon-presence.is-entering .regional-falcon-frame {
+     animation:var(--falcon-frame-animation) 3.8s linear 220ms 1 both!important;
+-  }
+-  html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .regional-falcon-still.after-flight {
+-    animation:map-falcon-rest 4.02s step-end 1 both!important;
+   }
+   html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-home :is(.command-map-canvas,.command-map-expanded-canvas).is-entering .regional-map {
+     animation:regional-map-enter 720ms cubic-bezier(.2,.75,.2,1) 120ms both!important;
+@@ -1373,16 +1392,3 @@
+     transition:fill 180ms ease,stroke 180ms ease!important;
+   }
+ }
+-@keyframes map-falcon-flight {
+-  0% { opacity:0; transform:translate(0,0) scale(.82) rotate(-1deg); }
+-  10% { opacity:.28; }
+-  30% { opacity:.5; transform:translate(28px,12px) scale(1) rotate(-.5deg); }
+-  46% { opacity:.5; transform:translate(48px,14px) scale(1) rotate(.5deg); }
+-  68% { opacity:.4; transform:translate(78px,4px) scale(.95) rotate(1deg); }
+-  88% { opacity:.2; }
+-  100% { opacity:0; transform:translate(128px,0) scale(.82) rotate(1deg); }
+-}
+-@keyframes map-falcon-rest {
+-  from { opacity:0; }
+-  to { opacity:.28; }
+-}
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,7 +1,8 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-map-motion";
++import { createMapExperience } from "./cases/map-experience.js?v=20261010-map-experience";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261010-map-experience";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -14,7 +15,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-map-motion";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-map-experience";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+@@ -60,6 +61,7 @@
+ let sourceReturnFocus;
+ let portfolioSearchTimer;
+ let deskLeaseTimer;
++let mapExperience;
+ let portfolioLoadSequence = 0;
+ let pollInFlight = false;
+ let portfolioRequests = 0;
+@@ -234,6 +236,11 @@
+ }
+ function renderDesk({ playFalcon = false } = {}) {
+   const desk = $("desk-workspace");
++  mapExperience ||= createMapExperience({
++    readSize: () => readPreference("saqr.commandMapSize"),
++    saveSize: value => savePreference("saqr.commandMapSize", value),
++  });
++  const flightPlaying = mapExperience.prepareFlight(playFalcon, motionIsReduced());
+   const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
+   const mapOpen = Boolean($("command-map-dialog")?.open);
+   const appearanceOpen = Boolean($('command-appearance-panel')?.matches(':popover-open'));
+@@ -257,7 +264,7 @@
+     launchCases: state.cases,
+     activity: state.portfolioActivity,
+     appearanceMarkup: renderAppearanceShortcut(state.preferences?.values),
+-    playFalcon,
++    playFalcon: flightPlaying,
+     reducedMotion: motionIsReduced(),
+     expandedMap: mapOpen,
+   });
+@@ -271,6 +278,7 @@
+   }
+   if (mapOpen) $("command-map-dialog")?.showModal();
+   else if (appearanceOpen) $('command-appearance-panel')?.showPopover();
++  mapExperience.connect(desk);
+   const focusScope = mapOpen ? $("command-map-dialog") : desk;
+   if (focusKey) focusScope?.querySelector(focusKey)?.focus({preventScroll:true});
+   clearTimeout(deskLeaseTimer);
+@@ -348,6 +356,7 @@
+   $("refresh-notice").hidden = true;
+ }
+ function showPage(page) {
++  if (page !== "desk") mapExperience?.stop();
+   state.page = page;
+   $("app").dataset.settingsOpen = String(page === "settings");
+   $("desk-workspace").hidden = page !== "desk";
+--- before/web/src/settings-center.js
++++ after/web/src/settings-center.js
+@@ -60,7 +60,7 @@
+ }
+ function appearance(v,personal) {
+   const options=visualProfiles;
+-  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Regional coverage, current work and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
++  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Regional coverage, current work and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Drag the map’s corner to enlarge it. Its starting size is the minimum. Map size is saved in this browser.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
+ }
+ function comfort(v,systemReducedMotion) {
+   return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','The map brings coverage and agent connections to life; the rest of the interface stays calm.',body(row('Reduce motion','Turn this on to keep the map and falcon still and remove colour transitions. Your device preference takes priority.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Map animation is allowed.'}</small>`));
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-map-motion" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-map-experience" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261010-map-motion"></script>
++    <script type="module" src="/src/app.js?v=20261010-map-experience"></script>
+   </body>
+ </html>
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,16 +1,15 @@
+ {
+-  "version": "13.16",
++  "version": "13.17",
+   "lockedAt": "2026-10-10",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Command gives roughly 64% of the two-column desktop field to the map and 36% to current work and compact recent activity. The 340px map canvas restores scan sweep, case beacons, moving assignment connections, entry reveal and all 28 approved falcon frames at a contained 270x296 display size. Expanded map has the same details and Replay. Personal or system reduced motion keeps every map layer still. Saved case and agent states remain authoritative.",
++  "scope": "Restore the original complete transient fly-in/fly-out; a still pose exists only under reduced motion. Start after images decode, retain elapsed flight time through desk updates, and remove completed transient layers. Add a visible pointer/keyboard resize handle, using current 64/36 width and 340px height as minima. Clamp width to retain useful work column and height to the map aspect ratio. Persist size locally in this browser; preserve it through filtering, appearance changes and reload. All existing map details and saved sourcing state remain authoritative.",
+   "approval": {
+-    "source": "User requested on 10 October 2026: resotore all animaitaitons properly and details, dont skip and make sure its working proeprly in the new size, after you increase the map size to the right reducing conote your work and recent activity less wiedht.",
++    "source": "User requested on 10 October 2026: something wrongs with the animations, its not the same first experience, also the falcon is stuck,, please cirtiize harshly and make sure this is a great experience, and ability for me to drag and make the map bigger but not smaller,, do fundemtnally no shortcuts",
+     "approvedChanges": [
+-      "Widen map to approximately 64% of the Command field; reduce the stacked current work and recent activity column to approximately 36%.",
+-      "Restore full map motion and details with contained full falcon flight, scan sweep, case beacons, moving assignment connections, entry reveal, readable markers, expanded map and Replay.",
+-      "Synchronize Settings previews and motion wording, cache versions, focused tests and brand records. Preserve personal and system reduced motion."
++      "Restore the original complete transient fly-in/fly-out; a still pose exists only under reduced motion. Start after images decode, retain elapsed flight time through desk updates, and remove completed transient layers. Add a visible pointer/keyboard resize handle, using current 64/36 width and 340px height as minima. Clamp width to retain useful work column and height to the map aspect ratio. Persist size locally in this browser; preserve it through filtering, appearance changes and reload.",
++      "Synchronize map controls, Settings guidance, focused tests, cache versions and brand records; preserve all existing sourcing behavior."
+     ],
+     "exclusions": [
+       "Global page transitions, sidebar typography, agent workflows and backend.",
+@@ -19,9 +18,9 @@
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.15",
+-    "file": "history/BRAND_LOCK.v13.15.json",
+-    "sha256": "54e57887fe717ed9a6a551fcbcfac629a62522743f9fb1c09814961b33c08b20"
++    "version": "13.16",
++    "file": "history/BRAND_LOCK.v13.16.json",
++    "sha256": "36d46f961451e891f92948559d363f91d360ce5acef9c29a94111f00c9193d46"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -279,14 +278,14 @@
+           "mode": "RGBA"
+         }
+       ],
+-      "use": "Complete approved twenty-eight-frame wing cycle for one contained entry flight or explicit Replay in either map view. Only the active map renders flight frames. A static level-glide pose remains afterward. Refreshing or filtering does not replay the flight; reduced motion uses only the static pose.",
++      "use": "Complete approved twenty-eight-frame cycle for one fly-in/fly-out on entry or explicit Replay in either map view. Frames decode before flight. Elapsed flight time survives desk updates. The transient layer is removed on completion; only reduced motion shows the static pose.",
+       "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record.",
+       "display": {
+-        "previousPixels": "180x192",
+-        "currentPixels": "270x296",
+-        "scale": "Contained in the map canvas below the header and behind geographic labels and controls.",
++        "previousPixels": "270x296",
++        "currentPixels": "Map height minus 24px, capped at 380px; original 1199:1312 aspect ratio",
++        "scale": "Bound to the actual map height so the complete downstroke fits; original flight path stays in upper-left airspace.",
+         "layer": "upper-left map airspace, within the map canvas; behind geography, labels and controls",
+-        "timing": "3.8 seconds after a 220ms entry delay, one iteration. No flight loops. Personal or system reduced motion prevents all map animation."
++        "timing": "3.8 seconds after a 220ms delay, beginning after all 28 frames decode. One iteration, no flight loop. Personal or system reduced motion prevents all map animation."
+       }
+     }
+   },
+@@ -409,7 +408,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.16 restores the full map motion and details at a wider 64/36 desktop proportion, with a 340px map canvas and contained 270x296 falcon. Compact and expanded map use the same details, scoped animations and Replay. Settings previews match the proportions. Reduced motion disables every map layer. Version 13.15 is byte-preserved in brand/history/BRAND_LOCK.v13.15.json. Record: docs/governance/implementation/map-motion-2026-10-10/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.17 repairs falcon lifecycle: original transient flight path, decoded frames, continuous timing through updates, no permanent frozen pose in normal motion. The desktop map can be enlarged by pointer or keyboard from its existing 64/36 width and 340px height minima, retaining at least 280px for work and capping height at the useful map aspect. Size is saved in this browser. All scoped map effects remain; reduced motion is authoritative. Version 13.16 is byte-preserved in brand/history/BRAND_LOCK.v13.16.json. Record: docs/governance/implementation/map-experience-2026-10-10/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {
+--- before/web/package.json
++++ after/web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js",
++    "check": "node --check src/app.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.15');
++  assert.equal(JSON.parse(predecessor).version,'13.16');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+@@ -91,12 +91,14 @@
+ test('map flight is explicit, bounded and suppressed by reduced motion',()=>{
+   const entry=renderSourcingDesk([],{playFalcon:true});
+   assert.equal((entry.match(/class="regional-falcon-frame /g)||[]).length,28);
+-  assert.match(entry,/regional-falcon-presence is-entering/);
+-  assert.match(entry,/regional-falcon-still after-flight/);
++  assert.match(entry,/regional-falcon-presence"/);
++  assert.doesNotMatch(entry,/regional-falcon-still/);
+   assert.match(entry,/aria-label="Replay map animation"/);
++  assert.match(entry,/data-map-resize aria-label="Map size"/);
+   for(const options of [{},{playFalcon:true,reducedMotion:true}]){
+     const still=renderSourcingDesk([],options);
+-    assert.match(still,/class="regional-falcon-still"/);
++    if(options.reducedMotion) assert.match(still,/class="regional-falcon-still"/);
++    else assert.doesNotMatch(still,/regional-falcon-still/);
+     assert.doesNotMatch(still,/regional-falcon-frame |regional-falcon-presence/);
+     if(options.reducedMotion) assert.match(still,/aria-label="Replay map animation" disabled/);
+   }
+@@ -109,7 +111,7 @@
+   assert.equal((html.match(/class="regional-falcon-frame /g)||[]).length,28);
+   assert.doesNotMatch(compact,/regional-falcon-frame |regional-falcon-presence/);
+   assert.match(expanded,/command-map-expanded-canvas is-entering/);
+-  assert.match(expanded,/regional-falcon-presence is-entering/);
++  assert.match(expanded,/regional-falcon-presence"/);
+   assert.match(expanded,/Replay map animation/);
+   assert.match(expanded,/Connections show saved agent assignments/);
+   assert.equal((expanded.match(/data-desk-region=/g)||[]).length,7);
+--- before/web/tests/buyer-workspace.test.js
++++ after/web/tests/buyer-workspace.test.js
+@@ -339,7 +339,7 @@
+   assert.match(html, /Explore illustrative scenario/);
+   assert.match(html, /Recorded cases/);
+   assert.match(html, /class="regional-map-scan" aria-hidden="true"/);
+-  assert.match(html, /regional-falcon-presence is-entering/);
++  assert.match(html, /regional-falcon-presence"/);
+   assert.doesNotMatch(html, /al-hurr-v12-frame-/);
+   assert.doesNotMatch(html, /al-hurr-wing-(?:up|upper-mid|mid|lower-mid|down)-v11\.png/);
+   assert.doesNotMatch(html, /Replay flight/);
+@@ -355,7 +355,7 @@
+ 
+   const refreshedHtml = renderSourcingDesk([], { mode: "scenario" });
+   assert.doesNotMatch(refreshedHtml, /regional-falcon-presence|class="regional-falcon-frame /);
+-  assert.match(refreshedHtml, /class="regional-falcon-still"/);
++  assert.doesNotMatch(refreshedHtml, /class="regional-falcon-still"/);
+   assert.doesNotMatch(refreshedHtml, /regional-falcon-presence is-entering/);
+ });
+ 
+--- /dev/null
++++ after/web/src/cases/map-experience.js
+@@ -0,0 +1,169 @@
++const FLIGHT_MS = 4020; // The approved 220ms delay and complete 3.8s wing cycle.
++const MIN_HEIGHT = 340;
++const WORK_MIN_WIDTH = 280;
++
++export function readMapSize(raw) {
++  try {
++    const value = JSON.parse(raw);
++    return { width: positive(value?.width), height: positive(value?.height) };
++  } catch { return { width: 0, height: 0 }; }
++}
++
++function positive(value) {
++  return typeof value === "number" && Number.isFinite(value) ? Math.max(0, value) : 0;
++}
++
++export function mapGeometry(gridWidth, size = {}) {
++  const available = Math.max(0, gridWidth - 16);
++  const minimumWidth = available * 9 / 14;
++  const maximumWidth = Math.max(minimumWidth, available - WORK_MIN_WIDTH);
++  const width = Math.min(maximumWidth, minimumWidth + positive(size.width));
++  // Extra height stops when the SVG fills its width; do not add empty navy space.
++  const maximumHeight = Math.max(MIN_HEIGHT, Math.min(760, (width - 26) * 788 / 1000 + 4));
++  const height = Math.min(maximumHeight, MIN_HEIGHT + positive(size.height));
++  return { width, height, minimumWidth, maximumWidth, maximumHeight };
++}
++
++export function createMapFlight({ now = () => performance.now(), schedule = setTimeout, cancel = clearTimeout } = {}) {
++  let run = null;
++  function finish(current = run) {
++    if (!current || current !== run) return;
++    cancel(current.timer);
++    current.layer?.remove();
++    run = null;
++  }
++  return {
++    prepare(play, reduced) {
++      if (reduced) { finish(); return false; }
++      if (play) { finish(); run = { startedAt: null, layer: null }; }
++      if (run && run.startedAt !== null && now() - run.startedAt >= FLIGHT_MS) finish();
++      return Boolean(run);
++    },
++    async connect(layer) {
++      const current = run;
++      if (!current || !layer) return;
++      current.layer = layer;
++      try {
++        // A cold browser must have every pose ready before the clock starts.
++        await Promise.all([...layer.querySelectorAll("img")].map(image => image.decode()));
++      } catch {
++        if (current === run && current.layer === layer) {
++          layer.closest(".regional-map-panel,dialog")?.querySelector('[data-action="replay-map-falcon"]')
++            ?.setAttribute("title", "Animation could not load. Replay to retry.");
++          finish(current);
++        }
++        return;
++      }
++      if (current !== run || current.layer !== layer || !layer.isConnected) return;
++      if (current.startedAt === null) current.startedAt = now();
++      const elapsed = now() - current.startedAt;
++      if (elapsed >= FLIGHT_MS) { finish(current); return; }
++      layer.classList.add("is-entering");
++      for (const animation of layer.getAnimations({ subtree: true })) animation.currentTime = elapsed;
++      layer.addEventListener("animationend", event => {
++        if (event.target === layer && event.animationName === "falcon-layer-presence") finish(current);
++      });
++      cancel(current.timer);
++      current.timer = schedule(() => finish(current), FLIGHT_MS - elapsed + 50);
++    },
++    stop: finish,
++  };
++}
++
++export function createMapExperience({ readSize, saveSize, now = () => performance.now() }) {
++  const flight = createMapFlight({ now });
++  let size = readMapSize(readSize());
++  let observer;
++  let cleanup = () => {};
++  let entryStartedAt = null;
++  const motionStartedAt = now();
++  return {
++    prepareFlight(play, reduced) {
++      if (play) entryStartedAt = now();
++      if (reduced) entryStartedAt = null;
++      return flight.prepare(play, reduced);
++    },
++    connect(root) {
++      cleanup();
++      observer?.disconnect();
++      const grid = root.querySelector(".command-dashboard");
++      const handle = root.querySelector("[data-map-resize]");
++      if (!grid || !handle) return;
++      const panel = handle.closest(".regional-map-panel");
++      let drag = null;
++      const applySize = () => {
++        const geometry = mapGeometry(grid.getBoundingClientRect().width, size);
++        grid.style.setProperty("--command-map-width", `${geometry.width}px`);
++        panel.style.setProperty("--command-map-height", `${geometry.height}px`);
++        handle.setAttribute("aria-description", `${Math.round(geometry.width)} by ${Math.round(geometry.height)} pixels. Drag or use arrow keys to enlarge; the starting size is the minimum. Home restores it.`);
++        return geometry;
++      };
++      const persist = () => {
++        const saved = saveSize(JSON.stringify(size));
++        handle.title = saved === false ? "Size could not be saved; kept for this session." : "Drag right or down to enlarge. Arrow keys also work. Home restores the starting size.";
++      };
++      applySize();
++      // A desk refresh must not fade the geography in again mid-flight.
++      for (const canvas of root.querySelectorAll(".command-map-canvas.is-entering,.command-map-expanded-canvas.is-entering")) {
++        const elapsed = entryStartedAt === null ? Infinity : now() - entryStartedAt;
++        if (elapsed >= 840) canvas.classList.remove("is-entering");
++        else for (const animation of canvas.querySelector(".regional-map").getAnimations()) animation.currentTime = elapsed;
++      }
++      // Keep ongoing map effects in phase across a filter or background update.
++      for (const animation of root.getAnimations({ subtree: true })) {
++        if (animation.effect?.getTiming().iterations === Infinity) animation.currentTime = now() - motionStartedAt;
++      }
++      flight.connect(root.querySelector(".regional-falcon-presence"));
++      const down = event => {
++        if (event.button !== 0 || event.isPrimary === false) return;
++        event.preventDefault();
++        handle.focus({ preventScroll: true });
++        const geometry = applySize();
++        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, geometry };
++        handle.setPointerCapture(event.pointerId);
++        panel.classList.add("is-resizing");
++      };
++      const move = event => {
++        if (!drag || event.pointerId !== drag.id) return;
++        size = {
++          width: Math.max(0, drag.geometry.width - drag.geometry.minimumWidth + event.clientX - drag.x),
++          height: Math.max(0, drag.geometry.height - MIN_HEIGHT + event.clientY - drag.y),
++        };
++        const geometry = applySize();
++        size = { width: geometry.width - geometry.minimumWidth, height: geometry.height - MIN_HEIGHT };
++      };
++      const end = event => {
++        if (!drag || event.pointerId !== drag.id) return;
++        drag = null;
++        panel.classList.remove("is-resizing");
++        if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
++        persist();
++      };
++      const key = event => {
++        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
++        event.preventDefault();
++        const geometry = applySize();
++        size = { width: geometry.width - geometry.minimumWidth, height: geometry.height - MIN_HEIGHT };
++        const step = event.shiftKey ? 48 : 24;
++        if (event.key === "Home") size = { width: 0, height: 0 };
++        else if (event.key === "End") size = { width: geometry.maximumWidth - geometry.minimumWidth, height: 760 };
++        else if (event.key === "ArrowRight") size.width += step;
++        else if (event.key === "ArrowLeft") size.width = Math.max(0, size.width - step);
++        else if (event.key === "ArrowDown") size.height += step;
++        else size.height = Math.max(0, size.height - step);
++        const next = applySize();
++        size = { width: next.width - next.minimumWidth, height: next.height - MIN_HEIGHT };
++        persist();
++      };
++      const events = { pointerdown: down, pointermove: move, pointerup: end, pointercancel: end, lostpointercapture: end, keydown: key };
++      for (const [name, listener] of Object.entries(events)) handle.addEventListener(name, listener);
++      observer = new ResizeObserver(applySize);
++      observer.observe(grid);
++      cleanup = () => {
++        if (drag) { persist(); panel.classList.remove("is-resizing"); }
++        for (const [name, listener] of Object.entries(events)) handle.removeEventListener(name, listener);
++      };
++    },
++    stop() { flight.stop(); cleanup(); observer?.disconnect(); },
++  };
++}
+--- /dev/null
++++ after/web/tests/map-experience.test.js
+@@ -0,0 +1,224 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createMapFlight, createMapExperience, mapGeometry, readMapSize } from "../src/cases/map-experience.js";
++
++function deferred() {
++  let resolve, reject;
++  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
++  return { promise, resolve, reject };
++}
++function layer(readiness = Promise.resolve()) {
++  const classes = new Set();
++  const listeners = {};
++  const animations = Array.from({ length: 29 }, () => ({ currentTime: null }));
++  const value = {
++    isConnected: true, classes, animations, removed: false, listeners,
++    classList: { add: name => classes.add(name) },
++    querySelectorAll: () => Array.from({ length: 28 }, () => ({ decode: () => readiness })),
++    getAnimations: () => animations,
++    addEventListener: (name, listener) => { listeners[name] = listener; },
++    remove() { value.removed = true; value.isConnected = false; },
++    closest: () => null,
++  };
++  return value;
++}
++function flightHarness() {
++  let time = 0;
++  const timers = new Map();
++  let id = 0;
++  return {
++    flight: createMapFlight({ now: () => time, schedule: fn => { timers.set(++id, fn); return id; }, cancel: key => timers.delete(key) }),
++    setTime: value => { time = value; }, timers,
++  };
++}
++
++test("cold flight waits for every decoded frame before its clock starts", async () => {
++  const { flight, setTime, timers } = flightHarness();
++  const ready = deferred();
++  const node = layer(ready.promise);
++  assert.equal(flight.prepare(true, false), true);
++  const connected = flight.connect(node);
++  setTime(9000);
++  assert.equal(node.classes.has("is-entering"), false);
++  assert.equal(timers.size, 0);
++  ready.resolve();
++  await connected;
++  assert.equal(node.classes.has("is-entering"), true);
++  assert.equal(node.animations[0].currentTime, 0);
++  assert.equal(flight.prepare(false, false), true);
++});
++
++test("a filter or data refresh resumes the complete flight at its elapsed time", async () => {
++  const { flight, setTime } = flightHarness();
++  flight.prepare(true, false);
++  await flight.connect(layer());
++  setTime(1700);
++  assert.equal(flight.prepare(false, false), true);
++  const replacement = layer();
++  await flight.connect(replacement);
++  assert.ok(replacement.animations.every(animation => animation.currentTime === 1700));
++  replacement.listeners.animationend({ target: {}, animationName: "falcon-v13-frame-01" });
++  assert.equal(replacement.removed, false);
++  replacement.listeners.animationend({ target: replacement, animationName: "falcon-layer-presence" });
++  assert.equal(replacement.removed, true);
++  assert.equal(flight.prepare(false, false), false);
++});
++
++test("outdated frame decoding cannot start a removed view or a superseded Replay", async () => {
++  const { flight } = flightHarness();
++  const ready = deferred();
++  flight.prepare(true, false);
++  const obsolete = layer(ready.promise);
++  const pending = flight.connect(obsolete);
++  const replacement = layer();
++  await flight.connect(replacement);
++  ready.resolve();
++  await pending;
++  assert.equal(obsolete.classes.size, 0);
++  const replay = layer();
++  flight.prepare(true, false);
++  await flight.connect(replay);
++  assert.equal(replacement.removed, true);
++  assert.equal(replay.animations[0].currentTime, 0);
++});
++
++test("reduced motion cancels pending flight; a failed asset does not freeze a pose", async () => {
++  const { flight } = flightHarness();
++  const ready = deferred();
++  flight.prepare(true, false);
++  const node = layer(ready.promise);
++  const pending = flight.connect(node);
++  assert.equal(flight.prepare(false, true), false);
++  ready.resolve();
++  await pending;
++  assert.equal(node.classes.size, 0);
++  assert.equal(node.removed, true);
++  flight.prepare(true, false);
++  const failed = layer(Promise.reject(new Error("Asset failed")));
++  await flight.connect(failed);
++  assert.equal(failed.removed, true);
++  assert.equal(flight.prepare(false, false), false);
++});
++
++test("completion fallback and expired refresh remove transient layers", async () => {
++  const { flight, timers, setTime } = flightHarness();
++  flight.prepare(true, false);
++  const node = layer();
++  await flight.connect(node);
++  [...timers.values()][0]();
++  assert.equal(node.removed, true);
++  flight.prepare(true, false);
++  const next = layer();
++  await flight.connect(next);
++  setTime(4020);
++  assert.equal(flight.prepare(false, false), false);
++  assert.equal(next.removed, true);
++});
++
++test("resize rejects corrupt storage and preserves current layout as minimum", () => {
++  for (const raw of [null, "bad", "null", '{"width":-99,"height":"400"}', '{"width":1e999}']) {
++    assert.deepEqual(readMapSize(raw), { width: 0, height: 0 });
++  }
++  const base = mapGeometry(1100, { width: -900, height: NaN });
++  assert.equal(base.width, (1100 - 16) * 9 / 14);
++  assert.equal(base.height, 340);
++});
++
++test("maximum map preserves usable work width and has no empty added height", () => {
++  for (const gridWidth of [850, 1100, 1500]) {
++    const enlarged = mapGeometry(gridWidth, { width: 9000, height: 9000 });
++    assert.equal(gridWidth - 16 - enlarged.width, 280);
++    assert.equal(enlarged.height, enlarged.maximumHeight);
++    assert.ok(enlarged.height >= 340 && enlarged.height <= 760);
++    assert.ok(enlarged.height <= Math.max(340, (enlarged.width - 26) * .788 + 4));
++  }
++});
++
++function resizeHarness() {
++  const saved = [];
++  const events = {};
++  const styles = new Map();
++  const attributes = new Map();
++  const classes = new Set();
++  let captured;
++  const panel = { style: { setProperty: (name, value) => styles.set(name, value) }, classList: { add: name => classes.add(name), remove: name => classes.delete(name) } };
++  const handle = {
++    closest: () => panel, focus: () => {}, setAttribute: (name, value) => attributes.set(name, value),
++    setPointerCapture: id => { captured = id; }, hasPointerCapture: id => captured === id, releasePointerCapture: () => { captured = null; },
++    addEventListener: (name, fn) => { events[name] = fn; }, removeEventListener: name => { delete events[name]; },
++  };
++  const grid = { style: panel.style, getBoundingClientRect: () => ({ width: 1100 }), getAnimations: () => [] };
++  const root = { querySelectorAll: () => [], getAnimations: () => [], querySelector: name => name === ".command-dashboard" ? grid : name === "[data-map-resize]" ? handle : null };
++  const experience = createMapExperience({ readSize: () => null, saveSize: value => { saved.push(JSON.parse(value)); return true; }, now: () => 0 });
++  return { experience, root, events, styles, saved, classes, attributes };
++}
++
++test("pointer resize captures drag, clamps minima and maxima, and saves on cancel", () => {
++  const previous = globalThis.ResizeObserver;
++  globalThis.ResizeObserver = class { observe() {} disconnect() {} };
++  try {
++    const { experience, root, events, styles, saved, classes } = resizeHarness();
++    experience.connect(root);
++    const event = { button: 0, pointerId: 1, clientX: 0, clientY: 0, preventDefault() {} };
++    events.pointerdown(event);
++    events.pointermove({ ...event, clientX: -900, clientY: -900 });
++    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
++    assert.equal(styles.get("--command-map-height"), "340px");
++    events.pointermove({ ...event, clientX: 9000, clientY: 9000 });
++    assert.equal(styles.get("--command-map-width"), "804px");
++    events.pointercancel(event);
++    assert.equal(saved.length, 1);
++    assert.equal(classes.has("is-resizing"), false);
++    experience.stop();
++  } finally { globalThis.ResizeObserver = previous; }
++});
++
++test("keyboard resize persists through rebuild; Home cannot shrink below the original", () => {
++  const previous = globalThis.ResizeObserver;
++  globalThis.ResizeObserver = class { observe() {} disconnect() {} };
++  try {
++    const { experience, root, events, styles, saved } = resizeHarness();
++    experience.connect(root);
++    const press = key => events.keydown({ key, preventDefault() {} });
++    press("ArrowRight"); press("ArrowDown");
++    const width = styles.get("--command-map-width");
++    assert.equal(styles.get("--command-map-height"), "364px");
++    experience.connect(root);
++    assert.equal(styles.get("--command-map-width"), width);
++    press("End");
++    assert.equal(styles.get("--command-map-width"), "804px");
++    press("Home"); press("ArrowLeft"); press("ArrowUp");
++    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
++    assert.equal(styles.get("--command-map-height"), "340px");
++    assert.deepEqual(saved.at(-1), { width: 0, height: 0 });
++    experience.stop();
++    assert.equal(Object.keys(events).length, 0);
++  } finally { globalThis.ResizeObserver = previous; }
++});
++
++test("refresh preserves the map reveal clock and phases for both map views", () => {
++  const previous = globalThis.ResizeObserver;
++  globalThis.ResizeObserver = class { observe() {} disconnect() {} };
++  try {
++    const { root } = resizeHarness();
++    let time = 0;
++    const entry = { currentTime: null };
++    const removed = [];
++    root.querySelectorAll = () => [{ classList: { remove: value => removed.push(value) }, querySelector: () => ({ getAnimations: () => [entry] }) }];
++    const compactScan = { currentTime: null, effect: { getTiming: () => ({ iterations: Infinity }) } };
++    const expandedRoute = { currentTime: null, effect: { getTiming: () => ({ iterations: Infinity }) } };
++    root.getAnimations = () => [compactScan, expandedRoute];
++    const experience = createMapExperience({ readSize: () => null, saveSize: () => true, now: () => time });
++    experience.prepareFlight(true, false);
++    time = 500;
++    experience.connect(root);
++    assert.equal(entry.currentTime, 500);
++    assert.equal(compactScan.currentTime, 500);
++    assert.equal(expandedRoute.currentTime, 500);
++    time = 1400;
++    experience.connect(root);
++    assert.deepEqual(removed, ["is-entering"]);
++    assert.equal(expandedRoute.currentTime, 1400);
++    experience.stop();
++  } finally { globalThis.ResizeObserver = previous; }
++});

@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-09",
+  "approval": "bring the map details",
+  "context": "Immediately follows user asking where the animation and eagle went. Full map restoration is the contextual default; optional details-only question remains unanswered after an opportunity to respond.",
+  "before": "Compact map hides case counts and agent markers. Falcon is removed.",
+  "after": "Restore known case counts and recorded assignment markers/routes, preserving unknown locations and truthful status labels. Restore approved falcon artwork, one 3.8s entry flight, a quiet static presence and explicit Replay control. No automatic replay on polling/filter changes. Personal or system reduced motion uses only a static image.",
+  "required_sync": [
+    "web/src/cases/desk.js",
+    "web/src/workspace-appearance.css",
+    "web/src/settings-center.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/command-refinement.test.js",
+    "brand/history/BRAND_LOCK.v13.14.json",
+    "web/tests/buyer-workspace.test.js"
+  ],
+  "excluded": [
+    "Desktop map-left arrangement, current work/activity stack, compact text and sidebar sizes",
+    "New artwork, looping flight, scan animation, workflow replay or simulated live execution",
+    "Backend, sourcing behavior, evidence, academic content, viewer styles and exports",
+    "Commit, push, deployment, runtime data or external messages"
+  ],
+  "before_sha256": {
+    "web/src/cases/desk.js": "41138745e37927fda533414c03e95513d7c2c7d47394f4d3f8dbf77f00bee0e1",
+    "web/src/workspace-appearance.css": "36101e603a3da6d47c0f6e5b47130cedbaae3c76e0341fc64ab8dd196b3b2272",
+    "web/src/settings-center.js": "f0cca76a27e762c5f9a2909ebbc40836c3e4eeaf7a5f96e368630ecb19a0ced8",
+    "web/src/app.js": "3a86440b464c0618a7d08cde8379046fcd40dd7528d66da3600dfaa5927d5721",
+    "web/src/index.html": "c15f865679ee2814f27c619b66502ad0e75b43d978f30ca7e5cbef6295027c36",
+    "brand/BRAND_LOCK.json": "b1fa8ef5a9d89ef075fbab304e14a738cedb1a2129b69b7c7440e0d961537ead",
+    "web/tests/command-refinement.test.js": "bed80f78d0cc574d8e3b27807ac1158c9cd10c447117793767a49e2264e25eca",
+    "web/tests/buyer-workspace.test.js": "1bdc179a13980430221e0b1d76213d12464f5d94cd90d6986dc05986fbea3448"
+  },
+  "verification_note": "The existing scenario test explicitly requests playFalcon=true but asserted the removed flight. Synchronize that expectation with the approved restoration; retain still-only refresh assertions."
+}

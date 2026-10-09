@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-09",
+  "approval": "conite your work can be on top of recent acitives and map on left, recent acitvirs can be secondory smaller elegant without too much text but elegant time stamped 1 row",
+  "before": "Three columns: current work, map, recent activity. Activity events have stacked labels and raw timestamps.",
+  "after": "Two columns: map left; current work above compact secondary activity right. Each event occupies one row with short label, case context and a compact UAE timestamp; full original timestamp and case name remain accessible.",
+  "required_sync": [
+    "web/src/cases/desk.js",
+    "web/src/workspace-appearance.css",
+    "web/src/settings-center.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/command-refinement.test.js",
+    "brand/history/BRAND_LOCK.v13.13.json"
+  ],
+  "excluded": [
+    "Sourcing behavior, queue ordering, evidence, case destinations and backend",
+    "Current compact text scale, sidebar width, five agent roles, desktop-only policy and minimal motion",
+    "Saved preferences, academic document content, viewer styling and exports",
+    "Commit, push, deployment and external messages"
+  ],
+  "before_sha256": {
+    "web/src/cases/desk.js": "4466f9d2dd3f132ae293b2e11dee1d1fd9c00bb05b40f77b163498c48e33a9ac",
+    "web/src/workspace-appearance.css": "ebd7e4c84ddf8b60a9d2e2169b0f11e62c6b84686954b33e5097ac97a026eed0",
+    "web/src/settings-center.js": "28b20c69b44cf31fd17a53658377a31c3162638a9acde34113888bdd0cd89ea9",
+    "web/src/app.js": "d6c932c41d5a365c078467baa177020f8971c48af1afa3962bc58b7c5a6a79df",
+    "web/src/index.html": "a9e3221a7b99724a0cb57fb0af0e9676ec0324a499035453cbca25a62a6b5f8a",
+    "brand/BRAND_LOCK.json": "7382c7e476cfdc59fc52df3815b7fdcff438d5f492d641be93db452061abb4e1",
+    "web/tests/command-refinement.test.js": "7a368b6cb5290bb6001520457ec53b6c0b68e9c7c0e3a328e6e8cde83e69dedc"
+  }
+}

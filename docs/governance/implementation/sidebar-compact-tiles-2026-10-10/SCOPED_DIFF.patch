@@ -1,0 +1,591 @@
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -1,37 +1,37 @@
+ <!doctype html>
+-<html lang="en" data-visual-style="precision" data-appearance="light">
++<html lang="en" data-visual-style="precision" data-appearance="light" data-sidebar-mode="expanded">
+   <head>
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+     <meta name="theme-color" content="#f4f1e9" />
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+-    <script src="/src/startup.js?v=20261009-centered-command"></script>
++    <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-map-retention" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-sidebar-tiles" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+     <div id="app" class="app-shell" aria-busy="true">
+       <aside class="navigation" aria-label="Sourcing cases">
+-        <a class="identity saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home">
++        <div class="sidebar-brand-row"><a class="identity saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home">
+           <span class="saqr-home-lockup">
+             <span class="saqr-home-emblem"><img src="/src/assets/saqr-emblem.png?v=10-command" alt="" width="60" height="60" /></span>
+             <strong>Saqr</strong>
+           </span>
+-        </a>
+-        <button id="sourcing-desk" class="desk-nav" type="button">
+-          <span aria-hidden="true">⌂</span><span><strong>Command</strong><small>Your sourcing work</small></span>
++        </a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div>
++        <button id="sourcing-desk" class="desk-nav" type="button" aria-label="Command" title="Command">
++          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span class="nav-copy"><strong>Command</strong><small>Your sourcing work</small></span>
+         </button>
+         <nav class="portfolio-nav" aria-label="Portfolio workspaces">
+-          <button id="cases-nav" type="button" data-portfolio-page="cases"><span aria-hidden="true">□</span><span><strong>Cases</strong><small>Attention and readiness</small></span></button>
+-          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers"><span aria-hidden="true">◇</span><span><strong>Suppliers</strong><small>Records in case context</small></span></button>
+-          <button id="quotations-nav" type="button" data-portfolio-page="quotations"><span aria-hidden="true">≋</span><span><strong>Quotations</strong><small>Replies and revisions</small></span></button>
+-          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge"><span aria-hidden="true">◉</span><span><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
++          <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v13H3z"/></svg><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
++          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a6 6 0 0 1 12 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5v1"/></svg><span class="nav-copy"><strong>Suppliers</strong><small>Records in case context</small></span></button>
++          <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
++          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h6v18H4zM14 3h6v18h-6zM10 5h4M10 19h4"/></svg><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
+         </nav>
+-        <button id="new-request" class="button button-primary" type="button">
+-          New sourcing request
++        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
++          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
+         </button>
+         <div class="nav-label">
+           CURRENT CASES <span id="case-count" class="count">0</span>
+@@ -49,8 +49,8 @@
+           aria-label="Saved sourcing cases"
+         ></nav>
+         <nav class="utility-nav" aria-label="Saqr tools">
+-          <button id="settings-nav" type="button">Settings <small>Personal · admin · academic</small></button>
+-          <button id="ai-project-nav" type="button">AI project <small>Complete proposal · five document tabs</small></button>
++          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4"/></svg><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
++          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
+         </nav>
+         <div class="nav-foot">
+           <strong>Commercial authority stays with you.</strong>
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261010-map-retention"></script>
++    <script type="module" src="/src/app.js?v=20261010-sidebar-tiles"></script>
+   </body>
+ </html>
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,8 +1,8 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { createMapExperience } from "./cases/map-experience.js?v=20261010-map-retention";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-map-retention";
++import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261010-sidebar-tiles";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -15,7 +15,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-map-retention";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-sidebar-tiles";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+@@ -83,6 +83,26 @@
+   document.querySelectorAll("button[data-appearance]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.appearance === nextAppearance)));
+ }
+ 
++function applySidebarMode(mode = document.documentElement.dataset.sidebarMode) {
++  const expanded = mode !== 'icons';
++  document.documentElement.dataset.sidebarMode = expanded ? 'expanded' : 'icons';
++  document.querySelectorAll('[data-sidebar-toggle]').forEach(button => {
++    button.setAttribute('aria-expanded', String(expanded));
++    const label = expanded ? 'Collapse sidebar' : 'Expand sidebar';
++    button.setAttribute('aria-label', label);
++    button.setAttribute('title', label);
++  });
++}
++function handleSidebarControl(event) {
++  const control = event.target.closest('[data-sidebar-toggle],[data-sidebar-search]');
++  if (!control || event.defaultPrevented) return;
++  const search = control.hasAttribute('data-sidebar-search');
++  const mode = search || document.documentElement.dataset.sidebarMode === 'icons' ? 'expanded' : 'icons';
++  applySidebarMode(mode);
++  if (!savePreference('saqr.sidebarMode', mode)) toast(preferenceWarning);
++  if (search) $('settings-search')?.focus({preventScroll:true});
++}
++
+ function toast(message) {
+   $("toast").textContent = message;
+   $("toast").hidden = false;
+@@ -231,7 +251,7 @@
+   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
+   $("case-list").innerHTML = state.cases.map((item) => {
+     const work = workState(item);
+-    return `<button type="button" data-case="${item.id}" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
++    return `<button type="button" data-case="${item.id}" title="${escape(currentTitle(item))} · ${escape(work.label)} · ${item.supplier_count} suppliers" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
+   }).join("");
+ }
+ function renderDesk({ playFalcon = false } = {}) {
+@@ -553,6 +573,7 @@
+   const key = preference?.key || focus?.dataset?.settingKey, value = preference?.value ?? focus?.dataset?.settingValue;
+   const scroll = window.scrollY;
+   $('secondary-workspace').innerHTML = settingsMarkup();
++  applySidebarMode();
+   if (preserveFocus && key) {
+     const choices=[...document.querySelectorAll('[data-setting-key]')];
+     (choices.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===value) || choices.find(b=>b.dataset.settingKey===key))?.focus({preventScroll:true});
+@@ -1013,6 +1034,7 @@
+ }
+ function bindEvents() {
+   document.addEventListener("click", handleBrandHome);
++  document.addEventListener("click", handleSidebarControl);
+   bindRequestForm({
+     dialog: $("request-dialog"),
+     form: $("request-form"),
+@@ -1314,6 +1336,7 @@
+     return;
+   }
+   bindEvents();
++  applySidebarMode();
+   await hydratePreferences();
+   const principal = state.session.principal;
+   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
+--- before/web/src/startup.js
++++ after/web/src/startup.js
+@@ -1,6 +1,7 @@
+ try {
+   const saved = JSON.parse(localStorage.getItem("saqr.visualProfile") || "{}");
+   const viewerOnly = document.currentScript?.dataset.preferenceScope === "viewer";
++  if (!viewerOnly) document.documentElement.dataset.sidebarMode = localStorage.getItem("saqr.sidebarMode") === "icons" ? "icons" : "expanded";
+   const styles = new Set(["precision", "editorial", "command"]);
+   const appearances = new Set(["light", "dark"]);
+   if (styles.has(saved.style)) document.documentElement.dataset[viewerOnly ? "viewerStyle" : "visualStyle"] = saved.style;
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -569,7 +569,10 @@
+   const target = options.mode === "scenario"
+     ? `data-desk-case="${escape(item.id)}"`
+     : `data-case="${escape(item.id)}" data-view="${escape(action.view || "desk")}"`;
+-  return `<button class="command-work-row" type="button" ${target}><span><strong>${escape(currentTitle(item))}</strong><small>${escape(recordedEmirate(item) || "UAE-wide · emirate not specified")} · ${escape(workState(item).label)}</small></span><span class="command-next">${escape(action.title)}</span><span aria-hidden="true">→</span></button>`;
++  const region = recordedEmirate(item) || "Emirate not specified";
++  const status = workState(item).label;
++  const detail = `${currentTitle(item)} · ${region} · ${status} · ${action.title}`;
++  return `<button class="command-work-row" type="button" ${target} title="${escape(detail)}" aria-label="${escape(detail)}"><span class="command-work-copy"><strong>${escape(currentTitle(item))}</strong><small>${escape(region)} · ${escape(status)}</small><span class="command-next">${escape(action.title)}</span></span><span class="command-work-arrow" aria-hidden="true">→</span></button>`;
+ }
+ 
+ export function renderSourcingDesk(cases, view = {}, loadError = null) {
+@@ -609,7 +612,7 @@
+       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
+       <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p><small class="command-map-legend">${options.mode === "scenario" ? "Illustrative cases and agent assignments" : "Case counts · saved agent assignments"}</small></div><button type="button" id="command-map-resize" class="command-map-resize" data-map-resize aria-label="Map size" aria-description="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size." title="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size."><span>Drag to enlarge</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M8 13l5-5M13 13h0"/></svg></button></section>
+     </aside><div class="command-work">
+-      ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2><p>${needsAttention.length ? "Open a case at its next required step." : "Continue from the latest recorded state."}</p></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
++      ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+     <aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
+       ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel command-activity-panel"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === "scenario" ? "Illustrative" : "UAE time"}</small></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
+--- before/web/src/settings-center.js
++++ after/web/src/settings-center.js
+@@ -22,6 +22,8 @@
+  arrow:'M5 12h14M14 7l5 5-5 5',
+  check:'M5 12l4 4L19 6',
+  mail:'M3 5h18v14H3zM3 5l9 7 9-7',
++ back:'M19 12H5M10 7l-5 5 5 5',
++ logout:'M9 3H3v18h6M12 12h9M16 7l5 5-5 5',
+  search:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14M15 15l6 6',
+ };
+ const icon = (name) => `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.overview}"/></svg>`;
+@@ -56,11 +58,11 @@
+ }
+ 
+ export function renderSettingsNavigation(page='appearance',query='',roles=[]) {
+-  return searchSettings(query).map(group=>`<section class="nav-group"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="?view=settings&amp;workspace=${group.id}&amp;section=${id}" data-settings-page="${id}" ${id===page?'aria-current="page"':''}>${icon(id)}<span>${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
++  return searchSettings(query).map(group=>`<section class="nav-group"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="?view=settings&amp;workspace=${group.id}&amp;section=${id}" data-settings-page="${id}" title="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" aria-label="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" ${id===page?'aria-current="page"':''}>${icon(id)}<span class="nav-copy">${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
+ }
+ function appearance(v,personal) {
+   const options=visualProfiles;
+-  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Regional coverage, current work and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Drag the map’s corner to enlarge it. Its starting size is the minimum. Map size is saved in this browser.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
++  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Regional coverage, current work and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Use the sidebar arrow to switch between icons and full labels. This choice is saved in this browser.</p><p>Drag the map’s corner to enlarge it. Its starting size is the minimum. Map size is saved in this browser.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
+ }
+ function comfort(v,systemReducedMotion) {
+   return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','The map brings coverage and agent connections to life; the rest of the interface stays calm.',body(row('Reduce motion','Turn this on to keep the map and falcon still and remove colour transitions. Your device preference takes priority.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Map animation is allowed.'}</small>`));
+@@ -139,7 +141,7 @@
+   else if (route.workspace==='academic'&&academicError) content=note('Research unavailable',e(academicError),'amber')+button('Retry','refresh');
+   else if (route.workspace==='academic'&&!academic) content=empty('Loading research evidence…','Reading source-linked findings and the controlled registry.','', 'research');
+   else content=({appearance:()=>appearance(v,personal),comfort:()=>comfort(v,systemReducedMotion),profile:()=>profile(v,personal,principal),overview:()=>overview(admin),people:()=>people(admin),scope:()=>scope(admin),integrations:()=>integrations(admin),release:()=>release(admin),research:()=>research(academic),architecture:architecturePage,datasets:()=>datasets(academic,roles),runs:()=>runs(academic,roles),results:()=>results(academic),sources:()=>sources(academic)})[page]();
+-  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><a class="brand saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-emblem.png?v=10-command" alt="" width="60" height="60"></span><strong>Saqr</strong></span></a><button type="button" class="return" data-settings-action="back">← Back to sourcing</button><button type="button" class="return" data-settings-action="project-documents">AI project · All five tabs →</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button('Sign out','logout','small'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
++  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><div class="sidebar-brand-row"><a class="brand saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-emblem.png?v=10-command" alt="" width="60" height="60"></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><button type="button" class="return" data-settings-action="back" aria-label="Back to sourcing" title="Back to sourcing">${icon('back')}<span class="nav-copy">Back to sourcing</span></button><button type="button" class="return" data-settings-action="project-documents" aria-label="AI project · All five tabs" title="AI project · All five tabs">${icon('architecture')}<span class="nav-copy">AI project · All five tabs</span></button><button type="button" class="sidebar-search-shortcut" data-sidebar-search aria-label="Search Settings" title="Search Settings">${icon('search')}</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button(`${icon('logout')}<span class="nav-copy">Sign out</span>`,'logout','small','aria-label="Sign out" title="Sign out"'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
+ }
+ 
+ const field=(title,name,value='',type='text',minimum=null)=>`<label class="field">${title}<input name="${name}" value="${e(value)}" type="${type}" ${minimum!=null?`min="${minimum}"`:''} required></label>`;
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1,5 +1,6 @@
+ /* Shared desktop presentation scale: Command, records, agents and Settings. */
+ :root {
++  --sidebar-width:224px;
+   --reading-step:0px;
+   --workspace-body-size:calc(12px + var(--reading-step));
+   --workspace-support-size:calc(11px + var(--reading-step));
+@@ -62,7 +63,7 @@
+     line-height:1.5;
+   }
+   html[data-visual-style] .editorial-v2 .app-shell {
+-    grid-template-columns:200px minmax(0,1fr);
++    grid-template-columns:var(--sidebar-width) minmax(0,1fr);
+   }
+   html[data-visual-style] .editorial-v2 .navigation {
+     padding:14px;
+@@ -542,7 +543,7 @@
+     min-width:0;
+   }
+   .command-work {
+-    gap:12px;
++    gap:10px;
+   }
+   .command-panel {
+     background:var(--white);
+@@ -571,9 +572,10 @@
+     display:grid;
+     grid-template-columns:minmax(0,1fr) 16px;
+     align-items:center;
+-    gap:6px 12px;
++    gap:10px;
+     min-height:68px;
+-    padding:var(--workspace-row-padding) var(--workspace-panel-padding);
++    padding:9px 14px;
++    line-height:1.4;
+     border:0;
+     border-top:1px solid var(--line);
+     background:transparent;
+@@ -593,25 +595,45 @@
+     color:var(--muted);
+     font-size:var(--workspace-support-size);
+     display:block;
+-    margin-top:4px;
++    margin-top:2px;
+   }
+   .command-next {
+-    color:var(--gold);
++    color:var(--teal);
+     font-size:var(--workspace-support-size);
+     text-align:left;
+-    grid-column:1;
+-  }
+-  .command-work-row>span:last-child {
+-    grid-column:2;
+-    grid-row:1/3;
++    display:block;
++    margin-top:2px;
++  }
++  .command-work-copy {
++    min-width:0;
++  }
++  .command-work-copy :is(strong,small,.command-next) {
++    white-space:nowrap;
++    overflow:hidden;
++    text-overflow:ellipsis;
++  }
++  .command-work-arrow {
++    color:var(--muted);
+   }
+   .command-home .command-activity-panel {
+-    background:transparent;
+-    border:0;
+-    padding:0 var(--workspace-panel-padding);
++    background:color-mix(in srgb,var(--white) 65%,var(--paper));
++    border:1px solid var(--line);
++    padding:0;
++  }
++  .command-work>.command-panel>.command-panel-head {
++    display:grid;
++    grid-template-columns:minmax(0,1fr) auto;
++    padding:12px 14px;
++    gap:8px;
++  }
++  .command-work>.command-panel>.command-panel-head h2 {
++    font-size:calc(13px + var(--reading-step));
++  }
++  .command-work>.command-panel>.command-panel-head>button {
++    white-space:nowrap;
+   }
+   .command-activity-panel .command-panel-head {
+-    padding:8px 0;
++    padding:10px 14px 6px;
+     gap:8px;
+   }
+   .command-home .command-activity-panel h2 {
+@@ -623,7 +645,7 @@
+     color:var(--muted);
+   }
+   .command-recent-activity {
+-    padding:0;
++    padding:0 14px 8px;
+     color:var(--muted);
+   }
+   .command-home .command-recent-activity .regional-audit-event {
+@@ -632,8 +654,8 @@
+     align-items:center;
+     gap:12px;
+     width:100%;
+-    min-height:36px;
+-    padding:8px 0;
++    min-height:30px;
++    padding:6px 0;
+     border-bottom:1px solid var(--line);
+   }
+   .command-recent-activity .regional-audit-event:last-child {
+@@ -763,6 +785,9 @@
+     stroke:#07141b;
+     stroke-width:8px;
+     letter-spacing:0;
++  }
++  .command-home .regional-map-region text[text-anchor="end"] {
++    text-anchor:end;
+   }
+   .command-home .regional-map-count,.command-home .regional-map-agent-layer {
+     display:block;
+@@ -1220,11 +1245,11 @@
+     font-size:var(--workspace-body-size);
+   }
+   html[data-visual-style] .settings-v2 .sidebar {
+-    width:200px;
++    width:var(--sidebar-width);
+     padding:14px;
+   }
+   html[data-visual-style] .settings-v2 .shell {
+-    margin-left:200px;
++    margin-left:var(--sidebar-width);
+   }
+   html[data-visual-style] .settings-v2 .topbar {
+     height:48px;
+@@ -1393,3 +1418,57 @@
+     transition:fill 180ms ease,stroke 180ms ease!important;
+   }
+ }
++
++/* Two desktop navigation widths; switching never replaces workspace content. */
++html[data-sidebar-mode="icons"] { --sidebar-width:72px; }
++@media screen {
++  html[data-visual-style] :is(.navigation,.settings-v2 .sidebar) .sidebar-brand-row {
++    display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:14px;flex-shrink:0;
++  }
++  html[data-visual-style] :is(.navigation,.settings-v2 .sidebar) .sidebar-brand-row .saqr-home { margin:0;padding:4px 0; }
++  :is(.navigation,.settings-v2 .sidebar) .sidebar-toggle {
++    display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:4px;
++    border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);
++  }
++  .sidebar-toggle svg { width:18px;height:18px; }
++  html[data-sidebar-mode="icons"] .sidebar-toggle svg { transform:rotate(180deg); }
++  :is(.navigation,.settings-v2 .sidebar) .sidebar-toggle:hover { color:var(--ink);background:var(--white); }
++  :is(.navigation,.settings-v2 .sidebar) .nav-icon { width:18px;height:18px;flex:0 0 18px; }
++  html[data-visual-style] .navigation :is(.desk-nav,.portfolio-nav button,.utility-nav button) {
++    display:flex;align-items:center;gap:10px;min-width:0;
++  }
++  html[data-visual-style] .navigation .nav-copy { min-width:0; }
++  html[data-visual-style] .navigation .portfolio-nav { margin:0 0 8px; }
++  html[data-visual-style] .navigation .desk-nav { margin-bottom:0; }
++  html[data-visual-style] .navigation .case-list button { display:grid;grid-template-columns:8px minmax(0,1fr);gap:9px; }
++  .navigation .case-list button>span:last-child { min-width:0; }
++  .navigation .case-list :is(strong,small) { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
++  .sidebar-new-request:not([hidden]) { display:flex;align-items:center;justify-content:center;gap:8px; }
++  html[data-visual-style] .settings-v2 .return .nav-copy { font-size:var(--workspace-support-size); }
++  .settings-v2 .sidebar-search-shortcut { display:none; }
++  html[data-sidebar-mode="icons"][data-visual-style] :is(.navigation,.settings-v2 .sidebar) { padding:12px 10px;gap:6px; }
++  html[data-sidebar-mode="icons"][data-visual-style] :is(.navigation,.settings-v2 .sidebar) .sidebar-brand-row {
++    flex-direction:column;gap:10px;margin-bottom:12px;
++  }
++  html[data-sidebar-mode="icons"] :is(.navigation,.settings-v2 .sidebar) .saqr-home strong,
++  html[data-sidebar-mode="icons"] :is(.navigation,.settings-v2 .sidebar) .nav-copy,
++  html[data-sidebar-mode="icons"] .navigation :is(.nav-label,.case-list,.nav-foot),
++  html[data-sidebar-mode="icons"] .settings-v2 :is(.nav-group h2,.search,.sidebar-foot>div) { display:none; }
++  html[data-sidebar-mode="icons"] :is(.navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-emblem { flex-basis:36px;width:36px;height:36px; }
++  html[data-sidebar-mode="icons"] :is(.navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-emblem img { width:36px;height:36px; }
++  html[data-sidebar-mode="icons"][data-visual-style] .navigation :is(.desk-nav,.portfolio-nav button,.utility-nav button),
++  html[data-sidebar-mode="icons"][data-visual-style] .navigation .sidebar-new-request:not([hidden]) {
++    justify-content:center;width:100%;min-height:40px;padding:10px;gap:0;
++  }
++  html[data-sidebar-mode="icons"][data-visual-style] .navigation .portfolio-nav { margin-bottom:0; }
++  html[data-sidebar-mode="icons"][data-visual-style] .settings-v2 :is(.return,.nav-link,.sidebar-search-shortcut) {
++    display:flex;align-items:center;justify-content:center;flex-shrink:0;width:100%;min-height:34px;margin:0;padding:8px;gap:0;border-radius:5px;
++  }
++  html[data-sidebar-mode="icons"] .settings-v2 .sidebar-search-shortcut { color:var(--body);background:transparent;border:1px solid var(--line); }
++  html[data-sidebar-mode="icons"] .settings-v2 .sidebar-search-shortcut:hover { background:var(--white);color:var(--ink); }
++  html[data-sidebar-mode="icons"] .settings-v2 .nav-group { margin:8px 0;padding-top:8px;border-top:1px solid var(--line); }
++  html[data-sidebar-mode="icons"] .settings-v2 .nav-link .nav-lock { position:absolute;right:5px;top:2px; }
++  html[data-sidebar-mode="icons"] .settings-v2 .sidebar-foot { flex-direction:column;align-items:center;gap:8px;padding-inline:0; }
++  html[data-sidebar-mode="icons"] .settings-v2 .sidebar-foot .btn { display:grid;place-items:center;padding:8px; }
++  :is(.navigation,.settings-v2 .sidebar) :is(button,a):focus-visible { outline:2px solid var(--gold);outline-offset:2px; }
++}
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.17');
++  assert.equal(JSON.parse(predecessor).version,'13.18');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+@@ -154,3 +154,26 @@
+   const css=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
+   assert.match(css,/animation:regional-map-halo 2\.4s ease-out var\(--halo-delay,0ms\) infinite!important/);
+ });
++
++
++test('compact work rows preserve complete quoted context in accessible labels and hover titles',()=>{
++  const record=item({title:'Event "Dinner" & stage'});
++  const html=renderSourcingDesk([record]);
++  const row=html.match(/<button class="command-work-row"[\s\S]*?<\/button>/)[0];
++  assert.match(row,/class="command-work-copy"/);
++  assert.match(row,/class="command-work-arrow" aria-hidden="true"/);
++  const title=row.match(/title="([^"]+)"/)[1];
++  const label=row.match(/aria-label="([^"]+)"/)[1];
++  assert.equal(title,label);
++  assert.match(title,/Event &quot;Dinner&quot; &amp; stage/);
++  assert.ok(title.endsWith(nextAction(record).title));
++  assert.match(title,/Emirate not specified/);
++});
++
++
++test('map label alignment honors the existing end anchor at tall desktop sizes',()=>{
++  const html=renderSourcingDesk([item()]);
++  assert.equal((html.match(/text-anchor="end">Fujairah/g)||[]).length,2);
++  const css=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
++  assert.match(css,/\.command-home \.regional-map-region text\[text-anchor="end"\]\s*\{\s*text-anchor:end;/);
++});
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,27 +1,28 @@
+ {
+-  "version": "13.18",
++  "version": "13.19",
+   "lockedAt": "2026-10-10",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Retain the full approved map animation experience. Restore the foreground scanner over geography with its original 9-second eased rhythm, and preserve staggered regional halo timing. Existing falcon lifecycle, map reveal, beacons, moving connections, truthful agent motion, enlargement and reduced-motion behavior remain.",
++  "scope": "Compact, consistent Command work tiles and two desktop sidebar modes shared by the application and Settings: 72px icons-only or 224px expanded. Original map composition, motion, enlargement and sourcing behavior remain.",
+   "approval": {
+-    "source": "User requested on 10 October 2026: ok the scanner feel before was above the map, can we please check we retained all animations ? Corrections fall within the earlier explicit restoration of all map animations.",
++    "source": "User requested: more elegant right side tiles and more compact listing, left sidebar icons-only and slightly wider expanded mode; reinforced no shortcuts and established UI/UX standards.",
+     "approvedChanges": [
+-      "Place pointer-transparent scanner above geography within compact and expanded map canvases. Restore its original 9-second cubic-bezier(.32,.02,.4,1) sweep.",
+-      "Restore 120ms regional halo staggering lost through the animation reset; verify all retained map effects.",
+-      "Synchronize renderer delay property, shared map CSS, regression checks, cache versions and brand records."
++      "Shared accessible sidebar switch with browser-local persistence, instant layout change and draft preservation across Command and Settings.",
++      "Compact work tile headers and case rows with full accessible context; quieter compact timestamped activity tile.",
++      "Synchronize active markup, styles, interaction, initial preference, tests, brand record and local review artifacts.",
++      "Honor existing end-aligned map label attributes to prevent Fujairah clipping at tall desktop map sizes; retain coordinates and motion."
+     ],
+     "exclusions": [
+-      "Global page transitions, sidebar typography, agent workflows and backend.",
+-      "New artwork, continuous falcon flight loop, fabricated locations or claims of live execution.",
+-      "Academic content, viewer styles, exports, commit, push, deployment and external messages."
++      "Backend, sourcing behavior, cases, evidence, permissions and messages.",
++      "Map composition, animation lifecycle, animation definitions and enlargement mechanics.",
++      "Academic content, viewer layout, exports, mobile/tablet redesign, commit, push and deployment."
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.17",
+-    "file": "history/BRAND_LOCK.v13.17.json",
+-    "sha256": "e8b09ef250f487f4c4dff00bbf61c8b8aaa66e7c82e5ae0e0a2a96fd77b3e250"
++    "version": "13.18",
++    "file": "history/BRAND_LOCK.v13.18.json",
++    "sha256": "0c7aa14569fd62e1eb41824607e27203d4fb7c617de25955f6fd74f31ec8d465"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -352,7 +353,7 @@
+       "floating or misaligned buildings",
+       "generic warehouse clip art"
+     ],
+-    "applicationLockup": "Original approved Al-Hurr emblem at 60 pixels beside a live 44-pixel DM Serif Display Regular Saqr wordmark. No medallion, subtitle, divider or added icon. The complete logo links to Command home in both desktop sidebars.",
++    "applicationLockup": "Original approved Al-Hurr emblem at 60 pixels beside a live 44-pixel DM Serif Display Regular Saqr wordmark in the expanded 224px sidebar. Icons-only mode uses the same emblem at 36px, with a complete accessible home label. The logo links to Command in both desktop sidebars.",
+     "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The 340px map canvas shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
+   },
+   "wordmark": {
+@@ -409,7 +410,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.18 completes animation retention: scanner is above geography within map canvases, uses the original 9-second eased sweep, and ignores pointer input. Regional halos retain their original per-emirate 120ms stagger. All other map effects, falcon lifecycle, minimum-bounded enlargement and reduced motion remain. Version 13.17 is byte-preserved in brand/history/BRAND_LOCK.v13.17.json. Record: docs/governance/implementation/map-animation-retention-2026-10-10/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.19: shared 72px icons-only and 224px expanded desktop sidebar, accessible persistent switch, tighter right-side work headers and rows, and quiet compact activity tile. Switching does not replace workspace content or drafts. Map artwork, animations, lifecycle and enlargement mechanics remain unchanged. Version 13.18 byte-preserved in brand/history/BRAND_LOCK.v13.18.json. Scope: docs/governance/implementation/sidebar-compact-tiles-2026-10-10/APPROVED_SCOPE.json. Tall-map audit also corrected CSS overriding the existing Fujairah end anchor; full label fits without changing coordinates or motion."
+   },
+   "researchSources": [
+     {
+@@ -452,7 +453,8 @@
+       "Saved appearance choices persist across refresh.",
+       "Presentation choices do not alter data, permissions or sourcing behavior.",
+       "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
+-      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions."
++      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions.",
++      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles."
+     ],
+     "profileEffects": {
+       "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
+--- /dev/null
++++ after/web/tests/sidebar-layout.test.js
+@@ -0,0 +1,59 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import vm from 'node:vm';
++import {renderSettingsCenter} from '../src/settings-center.js';
++
++function sidebar({storageFails=false}={}) {
++  const root={dataset:{sidebarMode:'expanded'}};
++  const toggles=Array.from({length:2},()=>({attrs:{},setAttribute(key,value){this.attrs[key]=value;}}));
++  const nodes={toast:{hidden:true},'settings-search':{focus(options){this.focused=options;}}};
++  const stored={};
++  const context=vm.createContext({document:{documentElement:root,querySelectorAll:()=>toggles,getElementById:id=>nodes[id]},
++    localStorage:{getItem:()=>null,setItem(key,value){if(storageFails)throw Error('Storage unavailable');stored[key]=value;}},
++    window:{},AGENTS:[],history:{state:{}},setTimeout(){},clearTimeout(){}});
++  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++  vm.runInContext(app+'\nthis.controls={applySidebarMode,handleSidebarControl,state};',context);
++  return {...context.controls,root,toggles,nodes,stored};
++}
++function click(h,search=false) {
++  h.handleSidebarControl({target:{closest:()=>({hasAttribute:()=>search})},defaultPrevented:false});
++}
++test('sidebar changes only layout, retains drafts and synchronizes both accessible toggles',()=>{
++  const h=sidebar();const current={id:'case-draft'};h.state.current=current;h.state.dirty=true;h.state.editEpoch=3;
++  click(h);
++  assert.equal(h.root.dataset.sidebarMode,'icons');assert.equal(h.stored['saqr.sidebarMode'],'icons');
++  for(const toggle of h.toggles){assert.equal(toggle.attrs['aria-expanded'],'false');assert.equal(toggle.attrs['aria-label'],'Expand sidebar');assert.equal(toggle.attrs.title,'Expand sidebar');}
++  assert.equal(h.state.current,current);assert.equal(h.state.dirty,true);assert.equal(h.state.editEpoch,3);
++  click(h);assert.equal(h.root.dataset.sidebarMode,'expanded');assert.equal(h.state.current,current);assert.equal(h.state.dirty,true);assert.equal(h.state.editEpoch,3);
++  h.applySidebarMode('invalid');assert.equal(h.root.dataset.sidebarMode,'expanded');
++});
++test('unavailable storage keeps the requested session layout and explains the save failure',()=>{
++  const h=sidebar({storageFails:true});click(h);
++  assert.equal(h.root.dataset.sidebarMode,'icons');assert.equal(h.nodes.toast.hidden,false);
++  assert.match(h.nodes.toast.textContent,/session only/);
++});
++test('Settings search shortcut expands and focuses the existing input without changing workspace',()=>{
++  const h=sidebar();h.state.page='settings';click(h);click(h,true);
++  assert.equal(h.root.dataset.sidebarMode,'expanded');assert.equal(h.state.page,'settings');
++  assert.equal(h.nodes['settings-search'].focused.preventScroll,true);
++});
++test('sidebar preference applies before paint but never enters document viewer scope',()=>{
++  const startup=readFileSync(new URL('../src/startup.js',import.meta.url),'utf8');
++  for(const viewerOnly of [false,true]) {
++    const root={dataset:{},classList:{toggle(){}}};
++    vm.runInNewContext(startup,{document:{documentElement:root,currentScript:{dataset:{preferenceScope:viewerOnly?'viewer':''}}},localStorage:{getItem:key=>key==='saqr.sidebarMode'?'icons':null},window:{matchMedia:()=>({matches:false})}});
++    assert.equal(root.dataset.sidebarMode,viewerOnly?undefined:'icons');
++  }
++});
++test('icon navigation retains full labels, titles, permission indicators and real destinations',()=>{
++  const index=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
++  for(const name of ['Command','Cases','Suppliers','Quotations','Evidence & knowledge','Settings','AI project']) {
++    assert.ok(index.includes(`aria-label="${name}" title="${name}"`));
++  }
++  const html=renderSettingsCenter({active:'personal',section:'appearance',roles:[]});
++  assert.match(html,/data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar"/);
++  assert.match(html,/data-sidebar-search aria-label="Search Settings"/);
++  assert.match(html,/data-settings-page="people" title="People &amp; access · Permission required" aria-label="People &amp; access · Permission required"/);
++  assert.match(html,/class="nav-lock" aria-label="Permission required"/);
++});

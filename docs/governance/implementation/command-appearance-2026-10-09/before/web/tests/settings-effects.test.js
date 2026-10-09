@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {renderSettingsCenter} from '../src/settings-center.js';
+
+const defaults = {visual_style:'precision',appearance:'light',text_scale:'standard',assistant:'mira',reduced_motion:false,start_destination:'command',last_workspace:'desk'};
+function preferences(api, systemMotion = false) {
+  const root = {dataset:{}, classList:{toggle(name,value){this[name]=value;}}};
+  const nodes = {'reduce-motion':{setAttribute(){}}};
+  const context = vm.createContext({
+    document:{documentElement:root,getElementById:id=>nodes[id],querySelector:()=>({}),querySelectorAll:()=>[]},
+    window:{matchMedia:()=>({matches:systemMotion})},localStorage:{getItem:()=>null,setItem(){}},
+    AGENTS:[],api,history:{state:{}},setTimeout(){},clearTimeout(){},
+  });
+  const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+  vm.runInContext(source+'\nthis.h={state,persistPreferences,applyPersonalSettings};',context);
+  context.h.state.preferences={values:{...defaults},legacy_imported:true};
+  return {...context.h,root};
+}
+const tick = () => new Promise(resolve=>setImmediate(resolve));
+
+test('a slow navigation save cannot overwrite a subsequent display choice',async()=>{
+  let release; const values={...defaults}, calls=[];
+  const h=preferences({updatePreferences:async patch=>{
+    calls.push(patch);if(patch.last_workspace)await new Promise(resolve=>{release=resolve;});
+    Object.assign(values,patch);return {values:{...values},legacy_imported:true};
+  }});
+  const navigation=h.persistPreferences({last_workspace:'cases'});
+  await tick();
+  const display=h.persistPreferences({visual_style:'editorial',appearance:'dark',text_scale:'larger'});
+  await tick(); assert.equal(calls.length,1);
+  release();await Promise.all([navigation,display]);
+  assert.equal(h.state.preferences.values.last_workspace,'cases');
+  assert.equal(h.root.dataset.visualStyle,'editorial');
+  assert.equal(h.root.dataset.appearance,'dark');
+  assert.equal(h.root.dataset.textScale,'larger');
+});
+
+test('a rejected save retains the last applied choices and does not block reset',async()=>{
+  const h=preferences({updatePreferences:async()=>{throw new Error('Offline');},resetPreferences:async()=>({values:{...defaults},legacy_imported:true})});
+  h.state.preferences.values.appearance='dark';h.applyPersonalSettings();
+  await assert.rejects(h.persistPreferences({appearance:'light'}),/Offline/);
+  assert.equal(h.root.dataset.appearance,'dark');
+  await h.persistPreferences({}, {reset:true});
+  assert.equal(h.root.dataset.appearance,'light');
+  assert.equal(h.root.dataset.visualStyle,'precision');
+});
+
+test('system reduced motion remains effective when the personal switch is off',()=>{
+  const h=preferences({},true);h.applyPersonalSettings();
+  assert.equal(h.state.reducedMotion,false);
+  assert.equal(h.root.classList['reduced-motion'],true);
+  assert.equal(h.state.person,'mira');
+  h.state.preferences.values.assistant='rami';h.applyPersonalSettings();assert.equal(h.state.person,'rami');
+});
+
+test('connection screens distinguish replay and sandbox from a live adapter',()=>{
+  const administration={integrations:{model:{configured:true,active:true},search:{provider:'replay',active:true},mailbox:{provider:'sandbox',active:false}},permissions:[]};
+  const html=renderSettingsCenter({active:'administration',section:'integrations',roles:['workspace_admin'],administration});
+  assert.match(html,/Replay only/);assert.match(html,/Recorded fixtures only/);
+  assert.match(html,/Sandbox only/);assert.match(html,/Local correspondence only/);
+  assert.match(html,/Available/);assert.doesNotMatch(html,/Setup required/);
+});
+
+test('boot cache applies saved reading size and reduced motion before the first paint',()=>{
+  const root={dataset:{},classList:{toggle(name,value){this[name]=value;}}};
+  const cache={'saqr.visualProfile':'{"style":"editorial","appearance":"dark"}','saqr.textScale':'larger','saqr.reducedMotion':'true'};
+  vm.runInNewContext(readFileSync(new URL('../src/startup.js',import.meta.url),'utf8'),{localStorage:{getItem:key=>cache[key]},document:{documentElement:root},window:{matchMedia:()=>({matches:false})}});
+  assert.equal(root.dataset.textScale,'larger');assert.equal(root.dataset.visualStyle,'editorial');assert.equal(root.classList['reduced-motion'],true);
+});
+
+test('document viewer preferences style the controls without recoloring academic pages',()=>{
+  const root={dataset:{appearance:'light',crispStyle:'editorial'},classList:{toggle(){}}};
+  const cache={'saqr.visualProfile':'{"style":"command","appearance":"dark"}','saqr.textScale':'larger'};
+  vm.runInNewContext(readFileSync(new URL('../src/startup.js',import.meta.url),'utf8'),{localStorage:{getItem:key=>cache[key]},document:{documentElement:root,currentScript:{dataset:{preferenceScope:'viewer'}}},window:{matchMedia:()=>({matches:false})}});
+  assert.equal(root.dataset.viewerAppearance,'dark');
+  assert.equal(root.dataset.viewerTextScale,'larger');
+  assert.equal(root.dataset.appearance,'light');
+  assert.equal(root.dataset.crispStyle,'editorial');
+  assert.equal(root.dataset.textScale,undefined);
+});

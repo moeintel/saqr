@@ -1,0 +1,95 @@
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -31,10 +31,8 @@
+   --reading-step:4px;
+ }
+ @media screen {
+-  /* Keep navigation at its existing scale while main content is one notch smaller. */
++  /* Navigation uses the same compact text scale as the main workspace. */
+   html[data-visual-style] :is(.navigation,.settings-v2 .sidebar) {
+-    --workspace-body-size:calc(13px + var(--reading-step));
+-    --workspace-support-size:calc(12px + var(--reading-step));
+     font-size:var(--workspace-body-size);
+   }
+   html[data-visual-style] .editorial-v2 {
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-body-text" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-sidebar-text" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,27 +1,27 @@
+ {
+-  "version": "13.12",
++  "version": "13.13",
+   "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Main workspace body/support text is one notch smaller at 12/11px. Navigation retains 13/12px. Existing reading-size increments, headings, one desktop layout, centred map, minimal motion and sourcing responsibilities remain.",
++  "scope": "Left navigation body/support text is one notch smaller, joining the existing shared 12/11px workspace scale. Main content, headings, wordmark, sidebar width, desktop arrangement, reading preferences and minimal motion remain.",
+   "approval": {
+-    "source": "User explicitly requested on 9 October 2026: ok , now a bit more notch smaller body layout text compared to side bars.",
++    "source": "User explicitly requested on 9 October 2026: give that notch to left side bar.",
+     "approvedChanges": [
+-      "Reduce shared main body/support baselines by 1px, preserving navigation baselines.",
+-      "Retain reading-size preferences, headings, spacing and desktop panel arrangement.",
++      "Reduce left navigation body/support baselines from 13/12px to the existing shared 12/11px scale.",
++      "Apply consistently to sourcing navigation and Settings navigation; retain reading increments.",
+       "Refresh style cache and synchronize design record and integrity test."
+     ],
+     "exclusions": [
+-      "Sidebar typography, headings, geometry, appearance choices and saved preferences.",
+-      "Backend, sourcing behavior, academic documents, viewer styles and exports.",
+-      "Commit, push, external messages or deployment."
++      "Main content text, headings, logo, icons, geometry and saved preferences.",
++      "Backend, sourcing behavior, academic documents, viewer styling and exports.",
++      "Commit, push, deployment or external messages."
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.11",
+-    "file": "history/BRAND_LOCK.v13.11.json",
+-    "sha256": "79696769a4a597e00e59fa9fcfe62342f11af5effb08706ece13ea46c70f2e19"
++    "version": "13.12",
++    "file": "history/BRAND_LOCK.v13.12.json",
++    "sha256": "a913f53a2a1c2a9da3cb9b41876ccc23c437a0315a175f802977a395e74c3287"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -381,7 +381,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.12 reduces main workspace body/support text by one pixel while retaining sidebar text and headings. The fixed desktop layout and minimal motion from 13.11 remain. Version 13.11 is byte-preserved in brand/history/BRAND_LOCK.v13.11.json. Record: docs/governance/implementation/body-text-2026-10-09/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.13 reduces left navigation body/support text by one pixel to match the existing main text scale. All other layout and typography decisions remain. Version 13.12 is byte-preserved in brand/history/BRAND_LOCK.v13.12.json. Record: docs/governance/implementation/sidebar-text-2026-10-09/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {
+@@ -432,7 +432,7 @@
+       "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
+       "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
+       "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
+-      "Body text": "Main workspace 12px body / 11px support; navigation remains 13px / 12px. Standard / Large / Larger retain 0 / 2 / 4px increments."
++      "Body text": "Main workspace and left navigation share 12px body / 11px support. Standard / Large / Larger retain 0 / 2 / 4px increments."
+     }
+   },
+   "currentAgentNames": [
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.11');
++  assert.equal(JSON.parse(predecessor).version,'13.12');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-10",
+  "approval": "resotore all animaitaitons properly and details, dont skip and make sure its working proeprly in the new size, after you increase the map size to the right reducing conote your work and recent activity less wiedht",
+  "before": "Approximately 53.5/46.5 map/work columns, 280px map canvas, 180x192 falcon. Only the falcon flight has a scoped animation exception; other map animation is suppressed.",
+  "after": "Approximately 64/36 map/work columns, 340px canvas, larger contained falcon flight and readable markers. Restore scan sweep, known-case beacons, moving assignment connections, map entrance and all 28 flight frames. Scenario and confirmed-running markers may breathe; recorded statuses never claim live execution. Personal or system reduced motion disables all map movement.",
+  "required_sync": [
+    "web/src/cases/desk.js",
+    "web/src/workspace-appearance.css",
+    "web/src/settings-center.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/command-refinement.test.js",
+    "web/tests/buyer-workspace.test.js",
+    "brand/history/BRAND_LOCK.v13.15.json"
+  ],
+  "excluded": [
+    "Global page transitions, sidebar scale, five roles and agent workflows",
+    "Backend, source facts, academic documents, viewer styles and exports",
+    "New artwork, continuous falcon flight loop, fabricated locations or execution",
+    "Commit, push, deployment, real runtime data or external messages"
+  ],
+  "before_sha256": {
+    "web/src/cases/desk.js": "01a8e365e8c1ad9ced0375d00df699498f8324e54ddec9e8e02986888002850d",
+    "web/src/workspace-appearance.css": "389eac4e40870bd1f84077f26d46c020cf5873058f0f4ef8eb23a77f046e09c2",
+    "web/src/settings-center.js": "de07c8848dbc23bb937002a02f9cdde89e1c9b56802264db291ce6b7721c50c4",
+    "web/src/app.js": "e2d586c47abc2ead5b1e4954f6e76bf73f5d72497ab51ae01a295e1e509153cb",
+    "web/src/index.html": "adb7ec75f1a3399ec0112fd77cc92b323ac5d0da3ad93795c6985d1162423b8f",
+    "brand/BRAND_LOCK.json": "54e57887fe717ed9a6a551fcbcfac629a62522743f9fb1c09814961b33c08b20",
+    "web/tests/command-refinement.test.js": "224240eb959bd22f7c8016feebf2ec618db4fea7bd8deb1506194376902eacde",
+    "web/tests/buyer-workspace.test.js": "e49eb8202aa4cedab97d3f4f89f2d9ca89cd76a113ca47104794ffe46b75b3d2"
+  },
+  "review_fixes": [
+    "Remove inherited 620px expanded-dialog cap so the approved 860px expanded map can use its intended width.",
+    "Close expanded map when an agent marker opens its workspace; Escape stops the hidden flight and restores Expand focus.",
+    "Resize markers and separate their positions from labels and counts for the larger map."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-09",
+  "status": "verified",
+  "approvedScope": "APPROVED_SCOPE.json",
+  "after_sha256": {
+    "web/src/workspace-appearance.css": "6435352c945f2c75e62d6ce7308121310e55f66c05a95f8024b32417f25c58c9",
+    "web/src/index.html": "a09b49595864f14e017797cfd2ce9d049279d37df6cf3aa5591ad4e4f30ec38b",
+    "brand/BRAND_LOCK.json": "a913f53a2a1c2a9da3cb9b41876ccc23c437a0315a175f802977a395e74c3287",
+    "web/tests/command-refinement.test.js": "eda8cbfba5fd66b559da152c0841117271ae0c0529ca2b5d5dc8293f47ae4443"
+  },
+  "validation": {
+    "frontendTestsPassed": 86,
+    "frontendTestsFailed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "mainBodyPx": 12,
+    "sidebarBodyPx": 13,
+    "mainSupportPx": 11,
+    "sidebarSupportPx": 12,
+    "unchangedCommandHeadingPx": 22,
+    "proposalBytesVerified": true,
+    "activeCopyHashesVerified": 19,
+    "brandPredecessorBytesVerified": true
+  },
+  "screenshot": "docs/reviews/2026-10-09-body-text/command-desktop.png",
+  "exclusionsVerified": [
+    "Backend, sourcing logic, agent capabilities",
+    "Academic document content, viewer styling and exports",
+    "Sidebar typography, headings, panel geometry, appearance choices, saved preferences",
+    "Commit, push, external actions"
+  ],
+  "notes": "Only the four approved files and preserved predecessor changed. No preference, case data, backend or academic viewer changes."
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-09",
+  "approval": "give that notch to left side bar",
+  "before": "Main content at 12/11px; left navigation at 13/12px.",
+  "after": "Left navigation joins the existing shared 12/11px scale. Main content is unchanged. Reading increments remain 0/2/4px.",
+  "required_sync": [
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/command-refinement.test.js",
+    "brand/history/BRAND_LOCK.v13.12.json"
+  ],
+  "excluded": [
+    "Main workspace text, headings, wordmark, icons, sidebar width and panel arrangement",
+    "Backend, case data, sourcing behavior and saved appearance preferences",
+    "Academic document content, viewer styling and exports",
+    "Commit, push, deployment and external messages"
+  ],
+  "before_sha256": {
+    "web/src/workspace-appearance.css": "6435352c945f2c75e62d6ce7308121310e55f66c05a95f8024b32417f25c58c9",
+    "web/src/index.html": "a09b49595864f14e017797cfd2ce9d049279d37df6cf3aa5591ad4e4f30ec38b",
+    "brand/BRAND_LOCK.json": "a913f53a2a1c2a9da3cb9b41876ccc23c437a0315a175f802977a395e74c3287",
+    "web/tests/command-refinement.test.js": "eda8cbfba5fd66b559da152c0841117271ae0c0529ca2b5d5dc8293f47ae4443"
+  }
+}

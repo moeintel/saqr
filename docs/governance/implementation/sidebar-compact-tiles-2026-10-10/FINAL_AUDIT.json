@@ -1,0 +1,53 @@
+{
+  "status": "Completed and verified within approved sidebar and compact tile scope",
+  "brandVersion": "13.19",
+  "scopeRecord": "APPROVED_SCOPE.json",
+  "diff": "SCOPED_DIFF.patch",
+  "result": [
+    "One 72px icons-only / 224px expanded desktop sidebar shared by app and Settings.",
+    "Accessible icon labels and titles, instant toggle, browser-local persistence and unchanged workspace DOM.",
+    "Compact work rows with complete accessible and hover context; quiet 30px single-row timestamped activity.",
+    "Clear next-step text contrast: light 12.32:1 / dark 10.49:1.",
+    "Existing map end alignment honored so Fujairah fits tall map sizes; motion and coordinates preserved."
+  ],
+  "verification": {
+    "frontend": "npm run check, 109 tests, npm run build passed after final changes.",
+    "browser": "All 24 combinations of Command/Settings, expanded/icons and six style/canvas combinations checked at standard size. Larger text, 1200px/1440px desktop widths, Enter/Space, reload persistence, search expansion, portfolio links, work-row destination, new-case control, unsaved direct-agent and case drafts, and flight continuity checked. No browser error logs.",
+    "desktopMinimum": "Existing 1200px desktop minimum retained. At a 1200px window with a 15px scrollbar, 15px horizontal scroll remains expected; wider desktop widths show no unexpected overflow.",
+    "backend": "Not changed; no backend suite rerun for this presentation-only scope.",
+    "canonicalSha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "activeCopyFilesVerified": 19,
+    "brandAssetsVerified": 41,
+    "mapModuleUnchanged": "b5e3215e6e1a03eb8957b5e8ce3f33552f03197bd0e7dad8eb844c64a99b64fa",
+    "originalMapKeyframesVerified": 42
+  },
+  "preservation": {
+    "previousBrand": "brand/history/BRAND_LOCK.v13.18.json",
+    "before": "before/",
+    "unrelatedExistingWork": "Retained; no commits, push, deployment or real case writes."
+  },
+  "evidence": "docs/reviews/2026-10-10-sidebar-compact-tiles/browser-audit.json",
+  "screenshots": [
+    "docs/reviews/2026-10-10-sidebar-compact-tiles/expanded.png",
+    "docs/reviews/2026-10-10-sidebar-compact-tiles/icons-only.png",
+    "docs/reviews/2026-10-10-sidebar-compact-tiles/settings-icons.png"
+  ],
+  "scopeExclusionsVerified": [
+    "Backend, cases, agents, evidence, permissions, messages and external actions",
+    "Map composition, animation lifecycle, animation definitions and resize mechanics",
+    "Academic source content, viewer layout and exports",
+    "Phone/tablet redesign, slide transitions, commit, push and deployment"
+  ],
+  "finalSha256": {
+    "web/src/index.html": "18fb1b0399a4baf0e5138cb0c4dc93586fab57c8628e014fe7585f24063319f2",
+    "web/src/app.js": "3ccb186d0d04b0db8bec8a161b2b6b0112e31f50fd33adbf0f28c497a53a2015",
+    "web/src/startup.js": "4a1ed45c8fcf7355c97939c7da3e048e5054d2351532336618341f6282dea5a3",
+    "web/src/cases/desk.js": "4d282fc904a10caabb81dcdeaf6f137da651259a925b94cca2188d2dc02fb264",
+    "web/src/settings-center.js": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd",
+    "web/src/workspace-appearance.css": "52d5c9ae1fdd1561696f70c3c634c7a2ac19008d75496444fe75e6531743e8e1",
+    "web/tests/command-refinement.test.js": "df155ec7d6c965e602cec768aa43ac960b49be4107da5852efb83296096e408f",
+    "brand/BRAND_LOCK.json": "6e04d8bad4da8aad68d090ce2f71a2bbc6f8bac815ea947212b0da014265dd7c",
+    "web/tests/sidebar-layout.test.js": "673e14d5adfcd9f789ecc2f3a980deb243e599624cc1e17c114a760b9ca8221c",
+    "brand/history/BRAND_LOCK.v13.18.json": "0c7aa14569fd62e1eb41824607e27203d4fb7c617de25955f6fd74f31ec8d465"
+  }
+}

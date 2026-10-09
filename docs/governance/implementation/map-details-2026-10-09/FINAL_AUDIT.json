@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-10",
+  "result": "Passed scoped implementation, automated checks and browser review",
+  "approved_scope": "docs/governance/implementation/map-details-2026-10-09/APPROVED_SCOPE.json",
+  "changed_files": {
+    "web/src/cases/desk.js": "01a8e365e8c1ad9ced0375d00df699498f8324e54ddec9e8e02986888002850d",
+    "web/src/workspace-appearance.css": "389eac4e40870bd1f84077f26d46c020cf5873058f0f4ef8eb23a77f046e09c2",
+    "web/src/settings-center.js": "de07c8848dbc23bb937002a02f9cdde89e1c9b56802264db291ce6b7721c50c4",
+    "web/src/app.js": "e2d586c47abc2ead5b1e4954f6e76bf73f5d72497ab51ae01a295e1e509153cb",
+    "web/src/index.html": "adb7ec75f1a3399ec0112fd77cc92b323ac5d0da3ad93795c6985d1162423b8f",
+    "brand/BRAND_LOCK.json": "54e57887fe717ed9a6a551fcbcfac629a62522743f9fb1c09814961b33c08b20",
+    "web/tests/command-refinement.test.js": "224240eb959bd22f7c8016feebf2ec618db4fea7bd8deb1506194376902eacde",
+    "web/tests/buyer-workspace.test.js": "e49eb8202aa4cedab97d3f4f89f2d9ca89cd76a113ca47104794ffe46b75b3d2"
+  },
+  "preserved_before_sha256": {
+    "web/src/cases/desk.js": "41138745e37927fda533414c03e95513d7c2c7d47394f4d3f8dbf77f00bee0e1",
+    "web/src/workspace-appearance.css": "36101e603a3da6d47c0f6e5b47130cedbaae3c76e0341fc64ab8dd196b3b2272",
+    "web/src/settings-center.js": "f0cca76a27e762c5f9a2909ebbc40836c3e4eeaf7a5f96e368630ecb19a0ced8",
+    "web/src/app.js": "3a86440b464c0618a7d08cde8379046fcd40dd7528d66da3600dfaa5927d5721",
+    "web/src/index.html": "c15f865679ee2814f27c619b66502ad0e75b43d978f30ca7e5cbef6295027c36",
+    "brand/BRAND_LOCK.json": "b1fa8ef5a9d89ef075fbab304e14a738cedb1a2129b69b7c7440e0d961537ead",
+    "web/tests/command-refinement.test.js": "bed80f78d0cc574d8e3b27807ac1158c9cd10c447117793767a49e2264e25eca",
+    "web/tests/buyer-workspace.test.js": "1bdc179a13980430221e0b1d76213d12464f5d94cd90d6986dc05986fbea3448"
+  },
+  "checks": {
+    "frontend_check": "passed",
+    "frontend_tests": {
+      "passed": 89,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "git_diff_check": "passed",
+    "backend": "unchanged; backend suite not required for this UI restoration"
+  },
+  "browser_proof": {
+    "screenshot": "docs/reviews/2026-10-09-map-details/command-desktop.png",
+    "audit": "docs/reviews/2026-10-09-map-details/browser-audit.json",
+    "verified": [
+      "Known case counts and saved assignment markers visible",
+      "All seven region choices in expanded map",
+      "Expand and Close work",
+      "Marker opens the matching agent launcher",
+      "Replay plays one 3.8-second flight and preserves launcher",
+      "Filtering renders static falcon without restarting flight",
+      "Reduce motion renders static falcon, no flight frames and disabled Replay",
+      "Map left, work and activity right; compact typography retained; Dubai filter preserved"
+    ],
+    "system_reduced_motion": "Covered by existing unit check and media-query guard; browser OS preference was not altered"
+  },
+  "source_integrity": {
+    "canonical_sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "active_copy_files_verified": 19,
+    "brand_predecessor_verified": "13.14",
+    "unchanged_falcon_assets_verified": 28
+  },
+  "scope_review": "Only restored map details, bounded map motion, required setting wording/cache synchronization, focused tests and brand records changed in this turn. Existing earlier work remains intact.",
+  "exclusions_respected": [
+    "Desktop map-left arrangement, current work/activity stack, compact text and sidebar sizes",
+    "New artwork, looping flight, scan animation, workflow replay or simulated live execution",
+    "Backend, sourcing behavior, evidence, academic content, viewer styles and exports",
+    "Commit, push, deployment, runtime data or external messages"
+  ]
+}

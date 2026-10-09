@@ -1,0 +1,38 @@
+{
+  "request": "more elegant right side tiles and more comapct listing , also left side 2 modes one inside jusy icons and the expanded ne a bit more wodth",
+  "before": "Single 200px sidebar; text-heavy work rows and roomy right-side headers; recent activity has a separate uncontained treatment.",
+  "after": "Shared 72px icons-only / 224px expanded sidebar across app and Settings, with one accessible persistent browser-local toggle. Compact, labelled navigation icons; full labels remain available to assistive technology and hover. Right-side work tiles use tighter headers and three compact text lines with full detail labels; activity becomes a quiet compact tile. Switches update layout without rerendering workspace or discarding drafts.",
+  "required_sync": [
+    "web/src/index.html",
+    "web/src/app.js",
+    "web/src/startup.js",
+    "web/src/cases/desk.js",
+    "web/src/settings-center.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/command-refinement.test.js",
+    "brand/BRAND_LOCK.json",
+    "web/tests/sidebar-layout.test.js",
+    "brand/history/BRAND_LOCK.v13.18.json"
+  ],
+  "excluded": [
+    "Backend, cases, agents, evidence, permissions, messages and external actions",
+    "Map composition, animation lifecycle, animation definitions and resize mechanics",
+    "Academic source content, viewer layout and exports",
+    "Phone/tablet redesign, slide transitions, commit, push and deployment"
+  ],
+  "before_sha256": {
+    "web/src/index.html": "548418ec22079b6ca351f4a9f04a4034819ac63a9f11139c7723a416e7904320",
+    "web/src/app.js": "74098eeb2f6067306c0e3099800a6730305ba92bd031d9fa27e95bee70b9f457",
+    "web/src/startup.js": "0402b53b5461d797ff5e8e324acc5c02eff1f1e36602902fa6f262cb84d86640",
+    "web/src/cases/desk.js": "33282fb13ea28884996e32ac3005ef6751df9ab6519d81d4d83874167af1d797",
+    "web/src/settings-center.js": "fe42b37eea8e46122cee1b1cabc390ad04c6f1281506f5b6debb0b199cb994a7",
+    "web/src/workspace-appearance.css": "3c394182767688dd970e255f4caaabb04f9f39cd4a67a948a952c19421495cd5",
+    "web/tests/command-refinement.test.js": "96fe459087f9c17dfaa162b01cd769162a85cc741881d429b96ab05725bb30c7",
+    "brand/BRAND_LOCK.json": "0c7aa14569fd62e1eb41824607e27203d4fb7c617de25955f6fd74f31ec8d465"
+  },
+  "discovered_correction": {
+    "finding": "Tall-map verification exposed an older CSS middle-alignment overriding the existing Fujairah text-anchor=end attribute, causing edge clipping.",
+    "bounded_fix": "Honor the existing end anchor in shared Command map CSS; retain coordinates, artwork, animation definitions and lifecycle.",
+    "authority": "User earlier required all map details retained at the new size; latest no shortcuts reinforces full UI/UX verification. Reported before applying."
+  }
+}

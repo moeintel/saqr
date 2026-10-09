@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-09",
+  "approval": "make it easier to choose appearnce from the page it self",
+  "before": "Appearance choices require opening Settings.",
+  "after": "Appearance button beside New sourcing case on Command opens a compact native popover with the same style, canvas and text choices as Settings. Choices save to the same personal profile; Escape or an outside click closes the panel.",
+  "required_sync": [
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/settings-center.js",
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "web/tests/settings-effects.test.js",
+    "web/tests/command-refinement.test.js",
+    "brand/BRAND_LOCK.json",
+    "brand/history/BRAND_LOCK.v13.9.json"
+  ],
+  "excluded": [
+    "Backend and preference API semantics",
+    "Source proposal and academic content",
+    "Centred map and sourcing behavior",
+    "Mobile and tablet",
+    "External messages, commit, push or deployment"
+  ],
+  "before_sha256": {
+    "web/src/app.js": "c4858217f80b9015de904628637c32de2bcdddac938745026642472f7c32cab5",
+    "web/src/cases/desk.js": "8ba6b35e1e936c36fbbe7372ce08749741bcc20e778f577cd5397605969d0b0f",
+    "web/src/settings-center.js": "4d3ea70f840b22df854164493ed9f1284a1206aea3101cb7ade4e19ccea59ba1",
+    "web/src/workspace-appearance.css": "f6b88714d6481f645f09b988da1198df60eed32676704d8d9a542cda214f9e68",
+    "web/src/index.html": "c4c773619de187e7d6808515069ff5299fb56f9e27d51618f346c6a82a3be390",
+    "web/tests/settings-effects.test.js": "37c0f59747091aa386897e730ceae944d03716c6f8b239bfb1d3ffa15f800028",
+    "web/tests/command-refinement.test.js": "f7f91fd48f19cd379b83c01cdfda3d42a4d7c594719d27393425c05abbf89035",
+    "brand/BRAND_LOCK.json": "061a907dcc813748a4c9f0e382b1a94899a95fdd5c50a8cd1eaa192378e3c344"
+  }
+}

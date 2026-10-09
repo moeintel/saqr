@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-09",
+  "approval": "the app should have only one interface layout, disregard tablet or mobile as much as u can and miinimal transitions",
+  "before": "Width breakpoints switch navigation, Command map position, case/agent columns and Settings structure; decorative entrance, flight, scan and replay animations remain.",
+  "after": "One canonical desktop structure, with a 1200px minimum canvas and horizontal scrolling below that width. Appearance styles retain the same structure. Decorative motion and animated replay are removed; only up to 120ms colour feedback remains, disabled by reduced-motion preferences.",
+  "required_sync": [
+    "web/src/styles.css",
+    "web/src/workspace-appearance.css",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workflow-view.js",
+    "web/src/settings-center.js",
+    "web/src/index.html",
+    "web/src/ai-project/host.css",
+    "web/src/ai-project/index.html",
+    "web/tests/settings-effects.test.js",
+    "web/tests/command-refinement.test.js",
+    "brand/BRAND_LOCK.json",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json",
+    "brand/history/BRAND_LOCK.v13.10.json",
+    "web/tests/buyer-workspace.test.js"
+  ],
+  "excluded": [
+    "Sourcing behavior, backend and preference API",
+    "Academic document content, internal page layouts and exports",
+    "New mobile/tablet designs",
+    "External messages, commit, push or deployment"
+  ],
+  "before_sha256": {
+    "web/src/styles.css": "e1a7bb0d305aa12efe7453a75e5b7aee51e4bcba0c943aa8a015735df40594f5",
+    "web/src/workspace-appearance.css": "119248991ba873fdbc9c01ece9d34192581b8aa1e3f2af4834efdb2ec6e96335",
+    "web/src/app.js": "f4375073231cc691687dd4b2306cdb4005fa65443e945929b9e678767783f0e4",
+    "web/src/cases/desk.js": "aaf2de87f267a9d57d98aa53a979f8a222cbc17ec0d36344f4bfedc2a8a9bca0",
+    "web/src/components/workflow-view.js": "d935f8ea3d1b3b78a5b37d541eb615909bf2b0eba0882369f9a3d658a3ea5114",
+    "web/src/settings-center.js": "b7f8ace79733d5e0e558e1d511dc3eb467fe2ec34fa55cf1e1936c274bd9d453",
+    "web/src/index.html": "bb9492c61c474efad2ae36217d05eea03b7678adb5a94f8a6aa5b24ab7a0c9c4",
+    "web/src/ai-project/host.css": "e671566ea8b42f573be2457c9ddfbc206bcc918d9f3d7988824d906e4dfa97d4",
+    "web/src/ai-project/index.html": "efcd1ee6ddea4615f22fe8d0d41d9f2abb2e94e4f9cf42a051951bf0ad22117b",
+    "web/tests/settings-effects.test.js": "89252c4f143d8ac0a2cc4d508ecdb322a055d00453870fd5443a93f6df50f5a9",
+    "web/tests/command-refinement.test.js": "5282b41b042a846d6c95b33608928de72834c67a94a7e15ea0b5b18bc97b91b0",
+    "brand/BRAND_LOCK.json": "af171fa43297e336415afe1337157fd06fc64b14cdf879858f19b216aa4321d9",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json": "7669ce338ba708d735ddca48012126b9be7c462cc630e63895261288b9b184df",
+    "web/tests/buyer-workspace.test.js": "a0a0528845f410da32039b5888f17862898edd699f98706b347269b1516593d0"
+  },
+  "optional_question": "Keep visual styles with one layout, or one fixed visual style too? Proceeding with retained styles unless user chooses otherwise."
+}

@@ -1,7 +1,8 @@
 import { api } from "./api.js?v=20261009-integration-repairs";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
 import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-integration-repairs";
+import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261010-sidebar-tiles";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
 import {
   decisionState,
@@ -11,10 +12,10 @@ import {
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-integration-repairs";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261009-settings-effects";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-sidebar-tiles";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -58,9 +59,9 @@ const state = {
 const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
 let toastTimer;
 let sourceReturnFocus;
-let journeyReplayTimer;
 let portfolioSearchTimer;
 let deskLeaseTimer;
+let mapExperience;
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let portfolioRequests = 0;
@@ -80,6 +81,26 @@ function applyVisualProfile({ style, appearance } = {}) {
   document.querySelector('meta[name="theme-color"]').content = nextAppearance === "dark" ? "#07141b" : "#f4f1e9";
   document.querySelectorAll("button[data-visual-style]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.visualStyle === nextStyle)));
   document.querySelectorAll("button[data-appearance]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.appearance === nextAppearance)));
+}
+
+function applySidebarMode(mode = document.documentElement.dataset.sidebarMode) {
+  const expanded = mode !== 'icons';
+  document.documentElement.dataset.sidebarMode = expanded ? 'expanded' : 'icons';
+  document.querySelectorAll('[data-sidebar-toggle]').forEach(button => {
+    button.setAttribute('aria-expanded', String(expanded));
+    const label = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+  });
+}
+function handleSidebarControl(event) {
+  const control = event.target.closest('[data-sidebar-toggle],[data-sidebar-search]');
+  if (!control || event.defaultPrevented) return;
+  const search = control.hasAttribute('data-sidebar-search');
+  const mode = search || document.documentElement.dataset.sidebarMode === 'icons' ? 'expanded' : 'icons';
+  applySidebarMode(mode);
+  if (!savePreference('saqr.sidebarMode', mode)) toast(preferenceWarning);
+  if (search) $('settings-search')?.focus({preventScroll:true});
 }
 
 function toast(message) {
@@ -103,8 +124,8 @@ function applyMotionPreference() {
   document.documentElement.classList.toggle("reduced-motion", motionIsReduced());
   $("reduce-motion").setAttribute("aria-pressed", String(state.reducedMotion));
   $("reduce-motion").textContent = state.reducedMotion
-    ? "Use recorded motion"
-    : systemMotionPreference?.matches ? "System is reducing motion" : "Reduce motion";
+    ? "Allow map motion"
+    : systemMotionPreference?.matches ? "Motion off · system preference" : "Reduce motion";
 }
 function settingsMarkup() {
   return renderSettingsCenter({
@@ -134,6 +155,9 @@ function applyPersonalSettings() {
   savePreference("saqr.textScale", values.text_scale);
   savePreference("saqr.startDestination", values.start_destination);
   applyMotionPreference();
+  document.querySelectorAll('button[data-setting-key][aria-pressed]').forEach(button => {
+    button.setAttribute('aria-pressed', String(String(values[button.dataset.settingKey]) === button.dataset.settingValue));
+  });
 }
 
 function legacyPreferences() {
@@ -176,14 +200,27 @@ async function persistPersonalSetting(key, value) {
 
 async function saveShortcutPreference(key, value, button) {
   if (state.busy || state.dirty) { toast("Finish your edits before changing this preference."); return; }
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  const panel = button.closest('[data-appearance-panel]');
+  const feedback = panel?.querySelector('[role="status"]');
+  const controls = panel ? [...panel.querySelectorAll('[data-setting-key]')] : [button];
   state.busy = true;
-  button.disabled = true;
+  controls.forEach(control => { control.disabled = true; });
+  if (feedback) feedback.textContent = 'Saving preference…';
   try {
     await persistPersonalSetting(key, value);
     if (key === "assistant") { const view = captureView(); renderCase(); restoreView(view); }
-    toast("Preference saved to your profile.");
-  } catch (error) { toast("Preference was not saved. Your previous choice is retained."); showError(error); }
-  finally { state.busy = false; if (button.isConnected) button.disabled = false; }
+    if (feedback) feedback.textContent = 'Saved to your profile. Applies across Saqr.';
+    if (!panel) toast("Preference saved to your profile.");
+  } catch (error) {
+    if (feedback) feedback.textContent = 'Could not save. Your previous choice is retained. Try again.';
+    if (!panel) { toast("Preference was not saved. Your previous choice is retained."); showError(error); }
+  }
+  finally {
+    state.busy = false;
+    controls.forEach(control => { if (control.isConnected) control.disabled = false; });
+    if (panel && button.isConnected && panel.matches(':popover-open')) button.focus({preventScroll:true});
+  }
 }
 
 async function savePersonalSetting(key, rawValue) {
@@ -214,10 +251,25 @@ function renderNavigation() {
   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
   $("case-list").innerHTML = state.cases.map((item) => {
     const work = workState(item);
-    return `<button type="button" data-case="${item.id}" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
+    return `<button type="button" data-case="${item.id}" title="${escape(currentTitle(item))} · ${escape(work.label)} · ${item.supplier_count} suppliers" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
   }).join("");
 }
 function renderDesk({ playFalcon = false } = {}) {
+  const desk = $("desk-workspace");
+  mapExperience ||= createMapExperience({
+    readSize: () => readPreference("saqr.commandMapSize"),
+    saveSize: value => savePreference("saqr.commandMapSize", value),
+  });
+  const flightPlaying = mapExperience.prepareFlight(playFalcon, motionIsReduced());
+  const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
+  const mapOpen = Boolean($("command-map-dialog")?.open);
+  const appearanceOpen = Boolean($('command-appearance-panel')?.matches(':popover-open'));
+  const active = desk.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
+  const launcher = desk.querySelector(".agent-launcher");
+  const launcherStage = launcher?.querySelector("form")?.dataset.agent;
+  const drafts = [...(launcher?.querySelectorAll("input,textarea,select") || [])].map(node => ({name:node.name, form:node.form?.id, value:node.value}));
+  const draftOpen = Boolean(launcher?.querySelector("details[open]"));
   const cases = state.deskMode === "recorded" && state.portfolioSummary
     ? state.portfolioSummary.items
     : state.cases;
@@ -231,8 +283,24 @@ function renderDesk({ playFalcon = false } = {}) {
     summary: state.portfolioSummary,
     launchCases: state.cases,
     activity: state.portfolioActivity,
-    playFalcon,
+    appearanceMarkup: renderAppearanceShortcut(state.preferences?.values),
+    playFalcon: flightPlaying,
+    reducedMotion: motionIsReduced(),
+    expandedMap: mapOpen,
   });
+  for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
+  if (launcherStage === state.deskAgent) {
+    for (const field of drafts) {
+      const node = desk.querySelector(`#${CSS.escape(field.form)} [name="${CSS.escape(field.name)}"]`);
+      if (node) node.value = field.value;
+    }
+    if (draftOpen) desk.querySelector(".agent-launcher details")?.setAttribute("open", "");
+  }
+  if (mapOpen) $("command-map-dialog")?.showModal();
+  else if (appearanceOpen) $('command-appearance-panel')?.showPopover();
+  mapExperience.connect(desk);
+  const focusScope = mapOpen ? $("command-map-dialog") : desk;
+  if (focusKey) focusScope?.querySelector(focusKey)?.focus({preventScroll:true});
   clearTimeout(deskLeaseTimer);
   if (state.deskMode === "recorded") {
     const deadlines = cases
@@ -308,6 +376,7 @@ function renderCase() {
   $("refresh-notice").hidden = true;
 }
 function showPage(page) {
+  if (page !== "desk") mapExperience?.stop();
   state.page = page;
   $("app").dataset.settingsOpen = String(page === "settings");
   $("desk-workspace").hidden = page !== "desk";
@@ -504,6 +573,7 @@ function renderSettings(preserveFocus = false, preference = null) {
   const key = preference?.key || focus?.dataset?.settingKey, value = preference?.value ?? focus?.dataset?.settingValue;
   const scroll = window.scrollY;
   $('secondary-workspace').innerHTML = settingsMarkup();
+  applySidebarMode();
   if (preserveFocus && key) {
     const choices=[...document.querySelectorAll('[data-setting-key]')];
     (choices.find(b=>b.dataset.settingKey===key && b.dataset.settingValue===value) || choices.find(b=>b.dataset.settingKey===key))?.focus({preventScroll:true});
@@ -836,7 +906,6 @@ async function contentClick(event) {
     $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
     window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
   }
-  if (action === "replay-journey") { replayJourney(button); return; }
   if (action === "open-workflow") {
     if (!canNavigate()) return;
     state.workflowExpanded = true;
@@ -864,28 +933,6 @@ async function contentClick(event) {
   if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
-}
-function replayJourney(button) {
-  if (motionIsReduced()) {
-    toast("Recorded motion is reduced. Use the journey rail to inspect each saved stage.");
-    return;
-  }
-  const execution = button.closest(".execution");
-  if (!execution) return;
-  clearTimeout(journeyReplayTimer);
-  execution.classList.remove("journey-replay");
-  void execution.offsetWidth;
-  execution.classList.add("journey-replay");
-  const previous = button.textContent;
-  button.disabled = true;
-  button.textContent = "Replaying recorded stages…";
-  journeyReplayTimer = setTimeout(() => {
-    execution.classList.remove("journey-replay");
-    if (button.isConnected) {
-      button.disabled = false;
-      button.textContent = previous;
-    }
-  }, 4200);
 }
 async function contentSubmit(event) {
   event.preventDefault();
@@ -987,6 +1034,7 @@ function handleBrandHome(event) {
 }
 function bindEvents() {
   document.addEventListener("click", handleBrandHome);
+  document.addEventListener("click", handleSidebarControl);
   bindRequestForm({
     dialog: $("request-dialog"),
     form: $("request-form"),
@@ -1055,6 +1103,8 @@ function bindEvents() {
   });
   $("desk-workspace").addEventListener("click", (event) => {
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
+    if (control.dataset.settingKey) { saveShortcutPreference(control.dataset.settingKey, control.dataset.settingValue, control); return; }
+    if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
     if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
     else if (control.dataset.deskMode) {
       state.deskMode = control.dataset.deskMode;
@@ -1063,12 +1113,31 @@ function bindEvents() {
     }
     else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; state.deskAgent = "all"; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskAgent = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
-    else if (control.dataset.deskAgent) { state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.deskAgent) {
+      if (control.closest("#command-map-dialog")) $("command-map-dialog").close();
+      state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace");
+      const launcher = $("desk-workspace").querySelector(".agent-launcher");
+      if (launcher) { launcher.scrollIntoView({block:"nearest"}); launcher.querySelector("select,input")?.focus({preventScroll:true}); }
+    }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
+    else if (control.dataset.action === "all-cases") openPortfolio("cases").catch(showError);
+    else if (control.dataset.action === "expand-map") { $("command-map-dialog").showModal(); renderDesk({ playFalcon: true }); }
+    else if (control.dataset.action === "replay-map-falcon" && !motionIsReduced()) { renderDesk({ playFalcon: true }); const scope = $("command-map-dialog")?.open ? $("command-map-dialog") : $("desk-workspace"); scope.querySelector('[data-action="replay-map-falcon"]')?.focus({preventScroll:true}); }
+    else if (control.dataset.action === "close-map") { $("command-map-dialog").close(); renderDesk(); $("desk-workspace").querySelector('[data-action="expand-map"]')?.focus(); }
     else if (control.dataset.action === "load-demo") loadDemo(control);
     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
   });
+  $("desk-workspace").addEventListener("change", (event) => {
+    if (!event.target.matches("[data-command-region]")) return;
+    state.deskRegion = event.target.value; state.deskAgent = "all"; state.deskCase = "all";
+    renderDesk(); updateUrl("replace");
+  });
+  $("desk-workspace").addEventListener("cancel", (event) => {
+    if (event.target.id !== "command-map-dialog") return;
+    event.preventDefault(); event.target.close(); renderDesk();
+    $("desk-workspace").querySelector('[data-action="expand-map"]')?.focus();
+  }, true);
   $("desk-workspace").addEventListener("keydown", (event) => {
     const region = event.target.closest('[role="button"][data-desk-region]');
     if (!region || !["Enter", " "].includes(event.key)) return;
@@ -1196,6 +1265,7 @@ function bindEvents() {
   });
   systemMotionPreference?.addEventListener?.("change", () => {
     applyMotionPreference();
+    if (state.page === "desk") renderDesk();
     if (state.page === "settings" && !$("settings-dialog").open) renderSettings();
   });
 }
@@ -1266,6 +1336,7 @@ async function boot() {
     return;
   }
   bindEvents();
+  applySidebarMode();
   await hydratePreferences();
   const principal = state.session.principal;
   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
