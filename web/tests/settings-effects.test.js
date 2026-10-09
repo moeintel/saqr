@@ -82,21 +82,13 @@ test('document viewer preferences style the controls without recoloring academic
 });
 
 
-test('Command appearance uses the same choices and saved selection as Settings',()=>{
+test('Command appearance opens the shared reference dialog while Settings retains the profile choices',()=>{
   const values={...defaults,visual_style:'editorial',appearance:'dark',text_scale:'larger'};
   const shortcut=renderAppearanceShortcut(values);
+  assert.match(shortcut,/data-workspace-appearance aria-haspopup="dialog" aria-controls="workspace-appearance"/);
+  assert.doesNotMatch(shortcut,/popover|data-setting-key/);
   const settings=renderSettingsCenter({active:'personal',section:'appearance',personal:{values}})+renderSettingsCenter({active:'personal',section:'comfort',personal:{values}});
-  for(const [key,choices] of Object.entries({visual_style:['precision','editorial','command'],appearance:['light','dark'],text_scale:['standard','large','larger']})){
-    for(const value of choices){
-      const selected=values[key]===value;
-      const option=new RegExp(`data-setting-key="${key}" data-setting-value="${value}" aria-pressed="${selected}"`);
-      assert.match(shortcut,option);
-      assert.match(settings,option);
-    }
-  }
-  assert.match(shortcut,/popover="auto"/);
-  assert.match(shortcut,/popovertargetaction="hide" aria-label="Close appearance"/);
-  assert.match(shortcut,/data-action="appearance-settings"/);
+  for(const [key,options] of Object.entries({visual_style:['precision','editorial','command'],appearance:['light','dark'],text_scale:['standard','large','larger']})) for(const value of options) assert.match(settings,new RegExp(`data-setting-key="${key}" data-setting-value="${value}" aria-pressed="${values[key]===value}"`));
 });
 
 test('Command preference save holds controls while pending and preserves state after failure',async()=>{
