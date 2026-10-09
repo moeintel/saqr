@@ -1,0 +1,128 @@
+{
+  "status": "Approved desktop refinement implemented and verified locally",
+  "approval_record": "docs/governance/implementation/command-refinement-2026-10-09/APPROVED_SCOPE.json",
+  "baseline_commit": "5c5473238a8bd961751ed557e924f3e0f9cf894b",
+  "scope_check": {
+    "required_representations_completed": [
+      "Command composition and existing action bindings",
+      "Shared typography and spacing on portfolio, case, five specialist workspaces, forms, tables and dialogs",
+      "Settings appearance previews and saved profile/readability behavior",
+      "Application navigation and document-viewer controls",
+      "Brand presentation record and preserved predecessor",
+      "Focused tests and desktop verification"
+    ],
+    "exclusions_preserved": [
+      "Sourcing logic, Model Service, tokens or provider configuration",
+      "Locked semantic proposal and academic export redesign",
+      "New specialist capabilities or agents",
+      "Phone and tablet design",
+      "Automatic commit/push"
+    ],
+    "new_capabilities_or_backend_changes": false,
+    "committed_or_pushed": false
+  },
+  "final_behavior": [
+    "Command prioritizes real next actions and all five specialists; existing actions and case records are reused.",
+    "First visit explains one sourcing case using the event example; no invented progress or metrics.",
+    "Compact 320x294px map retains seven regions, an expanded dialog, keyboard dismissal and synchronized selection.",
+    "Shared desktop hierarchy and profile padding cover records, agents, case views, forms, tables, drawers and Settings; removed the separate Settings zoom.",
+    "Document viewer controls follow cached preferences in a separate scope; the academic document canvas, text, pagination and print styles remain governed by their existing design."
+  ],
+  "self_audit_repairs": [
+    "Restored open map, disclosures, focus and same-agent draft values during Command rerender.",
+    "Removed inherited map/case entrance opacity that obscured the initial view.",
+    "Corrected Settings sample overlap, intake field sizing and double reading-size zoom.",
+    "Corrected case panels, controls, companion surfaces and source drawer contrast on Dark.",
+    "Made failed-load counts and assignments explicitly unavailable, including accessible map labels.",
+    "Preserved native onboarding numbering; corrected singular assignment wording and readable recorded state labels.",
+    "Isolated viewer preference attributes to avoid recoloring academic pages; resized copied navigation tracks to fit larger labels."
+  ],
+  "verification": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 221,
+      "warnings": [
+        "Existing Starlette/httpx test-client deprecation warning"
+      ]
+    },
+    "frontend": {
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ],
+      "passed": 83
+    },
+    "desktop_browser": "docs/reviews/2026-10-09-command-refinement/BROWSER_VERIFICATION.json",
+    "appearance_combinations": 18,
+    "console_errors_or_warnings_observed": 0,
+    "active_copy_hashes_verified": 19,
+    "brand_asset_and_predecessor_hashes_verified": 41,
+    "git_diff_check": "Passed",
+    "scope_and_source_check": "No backend, locked semantic source, PDF or presentation binary changed.",
+    "limitations": "Desktop fixture and local workspace checks establish behavior in the tested states; they do not establish production readiness or live supplier/provider authority."
+  },
+  "preservation": {
+    "brand_predecessor": "brand/history/BRAND_LOCK.v13.7.json",
+    "copy_manifest_predecessor": "docs/governance/implementation/command-refinement-2026-10-09/ACTIVE_COPY_MANIFEST.before.json",
+    "product_source_lock": "docs/governance/reference-v1.4/SOURCE_LOCK.json",
+    "user_preferences": "Editorial / Light / Standard retained",
+    "user_case_data": "Read-only in the actual workspace; test operations used temporary isolated databases",
+    "fixtures": "Isolated audit tabs and servers closed after verification"
+  },
+  "file_audit": {
+    "brand/BRAND_LOCK.json": {
+      "before_sha256": "525d04d6a6737c97679a7fcf2fd6afc1d2f2f68f7ca75ad1c72dae2052efb772",
+      "after_sha256": "1868dcfc074a32cd53db84dc4cd571345c6d19beb81ac68a3ac90b41060ba465"
+    },
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json": {
+      "before_sha256": "43995bfcafbfb8f678fbd491715569f1d3ad1a304f4c504c5e1460ff1d6886f0",
+      "after_sha256": "7669ce338ba708d735ddca48012126b9be7c462cc630e63895261288b9b184df"
+    },
+    "web/src/ai-project/host.css": {
+      "before_sha256": "a12008b75c585ce363bf5c74c30c38d7d61c7dccfc052b5bea80c60c0677bb49",
+      "after_sha256": "e671566ea8b42f573be2457c9ddfbc206bcc918d9f3d7988824d906e4dfa97d4"
+    },
+    "web/src/ai-project/index.html": {
+      "before_sha256": "7887a163a5c083e9b5008f310df541c08897e9b2795d716cf19367c7a465d14f",
+      "after_sha256": "efcd1ee6ddea4615f22fe8d0d41d9f2abb2e94e4f9cf42a051951bf0ad22117b"
+    },
+    "web/src/app.js": {
+      "before_sha256": "69fad6eabc8446563bc793132f166f79492519ee0a28af94b7bde351e070ad14",
+      "after_sha256": "f1d64ef12002617955c421302ffc9a7e5cbfa0e8d2ca0b3b1adc1c98fbc64600"
+    },
+    "web/src/cases/desk.js": {
+      "before_sha256": "ec149a65313bab7051e4145869a258da4229be9417ecc054629b9f24d55b944c",
+      "after_sha256": "16567db3130566c4bca4e33c5d66a6961de1d28e1c1b457f8bfa7926d2be5ce0"
+    },
+    "web/src/index.html": {
+      "before_sha256": "14aeb52e3eaba9db50c39c5333d5c777e70794d594783398914fd803196de90d",
+      "after_sha256": "4148a223ad56ddaca31ff8d6840f5817086af198b4737546f91345078c2254c0"
+    },
+    "web/src/settings-center.js": {
+      "before_sha256": "597bb64cd18f0b6e251846b2d84bb123ea8da30d3204c61da2fca75c6d6a882e",
+      "after_sha256": "1b3c5bfc447bc7551f94a015f35317fa9237716d5fc606c342b11b4bd2dafad8"
+    },
+    "web/src/startup.js": {
+      "before_sha256": "465f6bba8136f0f7b0028b7c128e066b2b6e812610c3207579fb7ed19d902894",
+      "after_sha256": "0402b53b5461d797ff5e8e324acc5c02eff1f1e36602902fa6f262cb84d86640"
+    },
+    "web/src/styles.css": {
+      "before_sha256": "e781c06195eba7259a9becadbfd6bd29001f1fd0a2dfd2ee5185768074bddeef",
+      "after_sha256": "e1a7bb0d305aa12efe7453a75e5b7aee51e4bcba0c943aa8a015735df40594f5"
+    },
+    "web/src/workspace-appearance.css": {
+      "before_sha256": "b7e4da6d110c7a812b2002585bb88b55573a42c38c66b65526cb2926f49e9ab5",
+      "after_sha256": "28c6ed8257945796049476f9b2d13019750b87c7345ab0f689fde5acc20a2731"
+    },
+    "web/tests/buyer-workspace.test.js": {
+      "before_sha256": "f8ed60eb824a159023cebe162d58e9e93de550062dd58a7da496cb3e591dada7",
+      "after_sha256": "a0a0528845f410da32039b5888f17862898edd699f98706b347269b1516593d0"
+    },
+    "web/tests/settings-effects.test.js": {
+      "before_sha256": "e10f45ba8dc8a6c5d27eca38ecf0373b74e8a99db00068e14daf5f88c1702581",
+      "after_sha256": "37c0f59747091aa386897e730ceae944d03716c6f8b239bfb1d3ffa15f800028"
+    }
+  },
+  "proof": "docs/reviews/2026-10-09-command-refinement/command-final.png"
+}

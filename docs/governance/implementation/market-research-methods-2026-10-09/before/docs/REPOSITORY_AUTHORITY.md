@@ -1,0 +1,30 @@
+# Repository authority
+
+## Active product
+
+- GitHub: `https://github.com/moeintel/saqr`
+- Local checkout: `/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr`
+- Visibility: private
+- Default branch: `main`
+
+This repository is the active authority for Saqr application code, tests, evaluations, deployment files, current controlled proposal copies, product governance and locked brand assets.
+
+## Academic repository
+
+`MoeIntel/AIBrain_2026_Fall` retains the StudyBook presentation, academic course context, historical reviews and frozen archives. Those retained copies document provenance; they are not the active Saqr codebase.
+
+## Controlled sources
+
+- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`
+- Historical version 1.0: `reference/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md`
+- Proposal source lock: `governance/reference-v1.1/SOURCE_LOCK.json`
+- Brand lock: `../brand/BRAND_LOCK.json`
+- Official exports: `exports/`
+
+The repository move changes file locations only. It does not change the approved product idea, proposal wording, research questions, architecture, agent responsibilities, K2 boundary, business controls or buyer authority.
+
+## Independent AI project workspace — 8 October 2026
+
+`web/src/ai-project/` contains the user-requested complete five-tab presentation copy: Master Proposal, Academic plan, AI in Production, Applied NLP and Supporting Appendix. Original headers, formatting, illustrations, fonts, source details, PDFs and PowerPoint are local to Saqr. Open **AI project** below Settings Center or from the Settings sidebar. Saqr serves the workspace through its existing server; StudyBook does not need to run.
+
+The copy is a versioned snapshot. `governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json` records imported source paths and exact hashes. Only local URLs in five copied JavaScript files are relocated; original source wording, styles and exports are preserved. The controlled Master Proposal and its source lock remain the semantic authority. Future approved revisions must synchronize the affected local presentation and exports, preserve the predecessor and update the snapshot record.

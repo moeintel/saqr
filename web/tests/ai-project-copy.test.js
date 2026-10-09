@@ -6,12 +6,14 @@ import vm from 'node:vm';
 import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.js';
 
 const bundle = new URL('../src/ai-project/', import.meta.url);
+const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('the independent bundle contains every controlled source, style, asset and export', () => {
   for (const [path, file] of Object.entries(snapshot.files)) {
     const bytes = readFileSync(new URL(path, bundle));
+    if (approved.files[path]) { assert.equal(hash(bytes), approved.files[path].sha256, path); continue; }
     assert.equal(hash(bytes), file.sha256, path);
     if (!file.transformations.length) assert.equal(hash(bytes), file.source_sha256, path);
     else {
@@ -26,13 +28,13 @@ test('copied data retains the complete approved Master Proposal, five tabs and i
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
   const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
-  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md', import.meta.url));
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md', import.meta.url));
   assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
   assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 11);
   assert.equal(snapshot.tabs.length, 5);
   for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
   assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
-  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md',bundle));
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',bundle));
   assert.equal(hash(source),hash(originalMaster));
 });
 

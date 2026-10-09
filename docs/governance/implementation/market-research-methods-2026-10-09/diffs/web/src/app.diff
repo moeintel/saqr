@@ -1,0 +1,23 @@
+--- approval-baseline/web/src/app.js
++++ web/src/app.js
+@@ -761,6 +761,20 @@
+   if(button.dataset.researchDetail) {openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
+   if(button.dataset.researchControl) {await mutation(button,null,async()=>{await api.controlResearch(state.current.id,{action:button.dataset.researchControl});await refreshCurrent();toast('Research state saved. Earlier findings and usage are retained.');});return;}
+   if(button.dataset.action==='research-connections') {await openSettings('administration',true,state.current.id,'integrations');return;}
++  if(button.dataset.researchOutreach!==undefined) {
++    const candidate=state.current.research.state.candidates[Number(button.dataset.researchOutreach)];
++    if(!candidate)return;
++    await mutation(button,null,async()=>{
++      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit});
++      state.dirty=false;await openCase(state.current.id,'agent-outreach',false,saved.id);
++      toast('Research questions saved for Outreach. No message was sent.');
++    });return;
++  }
++  if(button.dataset.researchAnswer) {
++    const evidenceId=button.parentElement.querySelector('select[name="evidence_id"]')?.value;
++    if(!evidenceId){toast('Choose saved evidence answering this question.');return;}
++    await mutation(button,null,async()=>{await api.answerResearchQuestion(state.current.id,button.dataset.researchAnswer,evidenceId);await refreshCurrent();toast('Answer evidence linked. Continue research explicitly when ready.');});return;
++  }
+   if(button.dataset.action==='research-handoff') {
+     const selected=[...$("tab-content").querySelectorAll('[data-research-select]:checked')].map(node=>state.current.research.state.candidates[Number(node.value)]);
+     if(!selected.length)return;

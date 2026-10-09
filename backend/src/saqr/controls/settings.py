@@ -23,9 +23,10 @@ DEFAULT_PREFERENCES: dict[str, Any] = {
 class SettingsService:
     """Keep browser-visible settings typed, versioned and secret free."""
 
-    def __init__(self, database: Database, default_scope: dict[str, Any]) -> None:
+    def __init__(self, database: Database, default_scope: dict[str, Any], default_session_minutes: int = 480) -> None:
         self.database = database
         self.default_scope = default_scope
+        self.default_session_minutes = default_session_minutes
 
     def preferences(self, principal_id: str) -> dict[str, Any]:
         row = self.database.fetch_one(
@@ -44,30 +45,35 @@ class SettingsService:
     def update_preferences(
         self, principal_id: str, payload: PersonalPreferencesInput
     ) -> dict[str, Any]:
-        current = self.database.fetch_one(
-            "SELECT * FROM personal_preferences WHERE principal_id=?",
-            (principal_id,),
-        )
-        if payload.legacy_import and current and current["legacy_imported_at"]:
-            return self.preferences(principal_id)
-        values = dict(DEFAULT_PREFERENCES)
-        if current:
-            values.update(read_json(current["preferences_json"], {}))
-        values.update(payload.model_dump(exclude_none=True, exclude={"legacy_import"}))
-        now = utc_now()
-        imported_at = (
-            now if payload.legacy_import else current["legacy_imported_at"] if current else None
-        )
-        self.database.execute(
-            """INSERT INTO personal_preferences(
-                principal_id,preferences_json,legacy_imported_at,created_at,updated_at
-            ) VALUES (?,?,?,?,?)
-            ON CONFLICT(principal_id) DO UPDATE SET
-                preferences_json=excluded.preferences_json,
-                legacy_imported_at=excluded.legacy_imported_at,
-                updated_at=excluded.updated_at""",
-            (principal_id, json_text(values), imported_at, now, now),
-        )
+        with self.database.transaction() as connection:
+            current = connection.execute(
+                "SELECT * FROM personal_preferences WHERE principal_id=?",
+                (principal_id,),
+            ).fetchone()
+            if payload.legacy_import and current and current["legacy_imported_at"]:
+                return {
+                    "values": {**DEFAULT_PREFERENCES, **read_json(current["preferences_json"], {})},
+                    "legacy_imported": True,
+                    "updated_at": current["updated_at"],
+                }
+            values = dict(DEFAULT_PREFERENCES)
+            if current:
+                values.update(read_json(current["preferences_json"], {}))
+            values.update(payload.model_dump(exclude_none=True, exclude={"legacy_import"}))
+            now = utc_now()
+            imported_at = (
+                now if payload.legacy_import else current["legacy_imported_at"] if current else None
+            )
+            connection.execute(
+                """INSERT INTO personal_preferences(
+                    principal_id,preferences_json,legacy_imported_at,created_at,updated_at
+                ) VALUES (?,?,?,?,?)
+                ON CONFLICT(principal_id) DO UPDATE SET
+                    preferences_json=excluded.preferences_json,
+                    legacy_imported_at=excluded.legacy_imported_at,
+                    updated_at=excluded.updated_at""",
+                (principal_id, json_text(values), imported_at, now, now),
+            )
         return self.preferences(principal_id)
 
     def reset_preferences(self, principal_id: str) -> dict[str, Any]:
@@ -91,7 +97,7 @@ class SettingsService:
                 "jurisdiction": self.default_scope["jurisdiction"],
                 "primary_language": self.default_scope["primary_language"],
             },
-            "session_minutes": 480,
+            "session_minutes": self.default_session_minutes,
             "retention": {
                 "case_days": 365,
                 "access_audit_days": 365,
@@ -106,6 +112,12 @@ class SettingsService:
                 "note": "External release gate is not satisfied.",
             },
         }
+
+    def effective_session_minutes(self) -> int:
+        row = self.database.fetch_one("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1")
+        if not row:
+            return self.default_session_minutes
+        return OperatingConfigInput.model_validate(read_json(row["config_json"])).session_minutes
 
     def ensure_initial_config(self, principal_id: str) -> None:
         now = utc_now()
@@ -195,8 +207,10 @@ class SettingsService:
             errors.append("Live search remains disabled until the P4 provider gate is satisfied.")
         if config.integrations.mailbox.enabled:
             errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
-        if config.session_minutes != 480:
-            warnings.append("A session-duration change applies after the runtime configuration is released and restarted.")
+        expected_scope = self._default_config()["operating_scope"]
+        if config.operating_scope.model_dump() != expected_scope:
+            errors.append("Operating scope is fixed by the released scope file. This screen cannot change the validated category, jurisdiction or language.")
+        warnings.append("Session duration applies to new sign-ins after activation; existing sessions keep their original expiry. Retention remains recorded policy, with no automatic deletion.")
         validation = {"valid": not errors, "errors": errors, "warnings": warnings}
         status = "validated" if not errors else "draft"
         self.database.execute(

@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-09",
+  "status": "verified",
+  "approvedScope": "APPROVED_SCOPE.json",
+  "after_sha256": {
+    "web/src/workspace-appearance.css": "ebd7e4c84ddf8b60a9d2e2169b0f11e62c6b84686954b33e5097ac97a026eed0",
+    "web/src/index.html": "a9e3221a7b99724a0cb57fb0af0e9676ec0324a499035453cbca25a62a6b5f8a",
+    "brand/BRAND_LOCK.json": "7382c7e476cfdc59fc52df3815b7fdcff438d5f492d641be93db452061abb4e1",
+    "web/tests/command-refinement.test.js": "7a368b6cb5290bb6001520457ec53b6c0b68e9c7c0e3a328e6e8cde83e69dedc"
+  },
+  "validation": {
+    "frontendTestsPassed": 86,
+    "frontendTestsFailed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "mainBodyPxUnchanged": 12,
+    "sidebarBodyPx": 12,
+    "sidebarSupportPx": 11,
+    "unchangedHeadingPx": 22,
+    "unchangedSidebarWidthPx": 200,
+    "settingsNavOverflowPx": 0,
+    "proposalBytesVerified": true,
+    "activeCopyHashesVerified": 19,
+    "brandPredecessorBytesVerified": true
+  },
+  "screenshot": "docs/reviews/2026-10-09-sidebar-text/command-desktop.png",
+  "exclusionsVerified": [
+    "Main workspace text, headings, wordmark, icons, sidebar width and panel arrangement",
+    "Backend, case data, sourcing behavior and saved appearance preferences",
+    "Academic document content, viewer styling and exports",
+    "Commit, push, deployment and external messages"
+  ],
+  "notes": "Prior work preserved. Sidebar uses shared text variables; no new layout or preference choices. Temporary viewport reset. Original user tab retained; stale prior review tab could not be closed."
+}

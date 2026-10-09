@@ -1,0 +1,110 @@
+{
+  "environment": "Isolated temporary database and replay providers; original user tab and preferences untouched.",
+  "checks": [
+    {
+      "canvas": "light",
+      "font": "Inter, Arial, sans-serif",
+      "overflow": false,
+      "profile": "precision",
+      "size": "26px"
+    },
+    {
+      "canvas": "dark",
+      "font": "Inter, Arial, sans-serif",
+      "overflow": false,
+      "profile": "precision",
+      "size": "26px"
+    },
+    {
+      "canvas": "light",
+      "font": "SourceSerif, Georgia, serif",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "30px"
+    },
+    {
+      "canvas": "dark",
+      "font": "SourceSerif, Georgia, serif",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "30px"
+    },
+    {
+      "canvas": "light",
+      "font": "Inter, Arial, sans-serif",
+      "overflow": false,
+      "profile": "command",
+      "size": "23px"
+    },
+    {
+      "canvas": "dark",
+      "font": "Inter, Arial, sans-serif",
+      "overflow": false,
+      "profile": "command",
+      "size": "23px"
+    },
+    {
+      "check": "text_scale",
+      "overflow": false,
+      "scale": "large"
+    },
+    {
+      "check": "text_scale",
+      "overflow": false,
+      "scale": "larger"
+    },
+    {
+      "check": "text_scale",
+      "overflow": false,
+      "scale": "standard"
+    },
+    {
+      "check": "comfort_reload",
+      "ramiSelected": "true",
+      "motion": "true"
+    },
+    {
+      "check": "buyer_answer_visible",
+      "passed": true
+    },
+    {
+      "check": "qualification_stale",
+      "passed": true
+    },
+    {
+      "check": "qualification_independent",
+      "passed": true,
+      "initialAssertion": "Transient success notice had expired; replaced with persistent result verification."
+    },
+    {
+      "check": "case_shortcuts_saved_to_settings",
+      "passed": true
+    },
+    {
+      "check": "current_source_title",
+      "passed": true
+    },
+    {
+      "check": "runtime_policy_labels",
+      "passed": true
+    },
+    {
+      "check": "command_independent_roles",
+      "passed": true
+    },
+    {
+      "check": "case_journey_independent_qualification",
+      "passed": true
+    },
+    {
+      "check": "supplier_fit_independent",
+      "passed": true,
+      "verification": "Manual inspection of the final rendered DOM snapshot: the Fixture Events row says Current mandatory terms supported and separately Not comparable.",
+      "initialAssertion": "An exact-text locator returned false because the cell includes a nested explanatory note. The rendered row and frontend regression test confirmed the result."
+    },
+    {
+      "check": "direct_research_action",
+      "passed": true
+    }
+  ]
+}

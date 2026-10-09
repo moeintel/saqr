@@ -1,0 +1,19 @@
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -7,7 +7,7 @@
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+     <script src="/src/startup.js?v=20261007-1"></script>
+-    <link rel="stylesheet" href="/src/styles.css?v=20261009-agents-3-settings-v2" />
++    <link rel="stylesheet" href="/src/styles.css?v=20261009-agents-4-settings-v2" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -285,6 +285,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-agents-3-project-copy"></script>
++    <script type="module" src="/src/app.js?v=20261009-agents-4-project-copy"></script>
+   </body>
+ </html>

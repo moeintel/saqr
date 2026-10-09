@@ -1,0 +1,32 @@
+{
+  "scope": "Read-only implementation audit and isolated UI verification; no product or production preference changes.",
+  "verified": {
+    "appearance": [
+      "Light to Dark changes sidebar RGB 244,241,233 to 7,20,27.",
+      "Precision: Inter 26px, 6px panel corners.",
+      "Editorial: Source Serif 30px, 12px panel corners.",
+      "Command: Inter 23px, square panel corners.",
+      "Saved Dark and Editorial persist after page reload."
+    ],
+    "personal": [
+      "Larger reading sample becomes 18px, settings zoom 1.08 and nav text 14.88px.",
+      "Reduce motion applies the root reduced-motion class.",
+      "Rami companion choice, Larger text and reduced motion persist after reload.",
+      "Last workspace startup restores Cases when loading the root URL."
+    ],
+    "backend_settings_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "browser_console_errors": []
+  },
+  "limits": [
+    "Connections is a status surface; provider credentials and mailbox activation are not configured through these controls.",
+    "Retention is recorded policy without automatic deletion.",
+    "Operating scope is fixed by the released scope file.",
+    "Session duration activation applies to new sign-ins.",
+    "Experiment queue and result attachment register existing allowlisted evidence; they do not execute new evaluations.",
+    "Architecture, sources and research summaries are explanatory or evidence views."
+  ],
+  "test_environment": "Separate temporary SQLite database, document directory, sandbox mailbox, development principal and browser origin at loopback port 8181; unavailable model and disabled search; server stopped after verification."
+}

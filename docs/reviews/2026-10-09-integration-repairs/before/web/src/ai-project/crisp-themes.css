@@ -1,0 +1,1142 @@
+/*
+ * StudyBook theme layer imported from CRISP's governed visual-system model.
+ * CRISP owns the style names, palette names and palette values. This layer
+ * maps those semantic choices to StudyBook without changing page content.
+ */
+:root {
+  --crisp-palette-ink-raw: #173b57;
+  --crisp-palette-accent-raw: #742d3e;
+  --crisp-palette-ink: var(--crisp-palette-ink-raw);
+  --crisp-palette-accent: var(--crisp-palette-accent-raw);
+  --crisp-palette-selection: #572330;
+  --crisp-motion-fast: 150ms;
+  --crisp-motion-standard: 250ms;
+  --crisp-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-crisp-style="precision"] {
+  --crisp-display-font: "Proposal Inter", Inter, ui-sans-serif, system-ui, sans-serif;
+  --crisp-body-font: "Proposal Inter", Inter, ui-sans-serif, system-ui, sans-serif;
+  --crisp-heading-weight: 700;
+  --crisp-section-weight: 680;
+  --crisp-body-tracking: -.012em;
+  --crisp-heading-tracking: -.04em;
+  --crisp-label-tracking: .1em;
+  --crisp-label-transform: uppercase;
+  --crisp-radius-tight: 3px;
+  --crisp-radius-panel: 7px;
+  --crisp-rule-width: 2px;
+  --crisp-page-gap: .5rem;
+  --crisp-section-inset: .85rem 1rem;
+  --crisp-surface-shadow: none;
+}
+
+html[data-crisp-style="editorial"] {
+  --crisp-display-font: "Proposal Serif", "Iowan Old Style", Georgia, serif;
+  --crisp-body-font: "Proposal Inter", Inter, ui-sans-serif, system-ui, sans-serif;
+  --crisp-heading-weight: 600;
+  --crisp-section-weight: 600;
+  --crisp-body-tracking: -.004em;
+  --crisp-heading-tracking: -.025em;
+  --crisp-label-tracking: .045em;
+  --crisp-label-transform: none;
+  --crisp-radius-tight: 6px;
+  --crisp-radius-panel: 13px;
+  --crisp-rule-width: 1px;
+  --crisp-page-gap: .85rem;
+  --crisp-section-inset: 1rem 1.15rem;
+  --crisp-surface-shadow: 0 16px 34px -30px color-mix(in srgb, var(--color-ink) 38%, transparent);
+}
+
+html[data-crisp-style="command"] {
+  --crisp-display-font: "Proposal Inter", Inter, ui-sans-serif, system-ui, sans-serif;
+  --crisp-body-font: "Proposal Inter", Inter, ui-sans-serif, system-ui, sans-serif;
+  --crisp-heading-weight: 760;
+  --crisp-section-weight: 720;
+  --crisp-body-tracking: -.006em;
+  --crisp-heading-tracking: -.022em;
+  --crisp-label-tracking: .12em;
+  --crisp-label-transform: uppercase;
+  --crisp-radius-tight: 2px;
+  --crisp-radius-panel: 4px;
+  --crisp-rule-width: 3px;
+  --crisp-page-gap: .35rem;
+  --crisp-section-inset: .7rem .8rem;
+  --crisp-surface-shadow: none;
+}
+
+html[data-appearance="light"],
+html[data-appearance="system"] {
+  color-scheme: light;
+  --crisp-palette-ink: var(--crisp-palette-ink-raw);
+  --crisp-palette-accent: var(--crisp-palette-accent-raw);
+  --color-ink: #2b2d2f;
+  --color-muted: #6d6b67;
+  --color-faint: #6f6c67;
+  --color-line: #d9d4ca;
+  --color-canvas: #f3f0e8;
+  --color-surface: #fbf9f4;
+  --color-track: #e3ded4;
+  --color-on-accent: #fff;
+  --color-on-dark: #f3f0e8;
+  --color-positive: #426c50;
+  --color-warning: #80662f;
+  --color-danger: #9b4c3a;
+  --theme-surface-translucent: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  --theme-surface-hover: color-mix(in srgb, var(--color-surface) 76%, var(--crisp-palette-accent) 7%);
+  --theme-image-wash: color-mix(in srgb, var(--color-canvas) 97%, transparent);
+  --theme-image-fade: color-mix(in srgb, var(--color-canvas) 82%, transparent);
+}
+
+html[data-appearance="dark"] {
+  color-scheme: dark;
+  --crisp-palette-ink: color-mix(in srgb, #fff 48%, var(--crisp-palette-ink-raw) 52%);
+  --crisp-palette-accent: color-mix(in srgb, #fff 48%, var(--crisp-palette-accent-raw) 52%);
+  --color-ink: #f3f0e8;
+  --color-muted: #b9b2a8;
+  --color-faint: #9c958b;
+  --color-line: #373530;
+  --color-canvas: #181817;
+  --color-surface: #211f1c;
+  --color-track: #302e29;
+  --color-on-accent: #fff;
+  --color-on-dark: #f3f0e8;
+  --color-positive: #83b18d;
+  --color-warning: #d1ad63;
+  --color-danger: #e09b87;
+  --theme-surface-translucent: color-mix(in srgb, var(--color-surface) 91%, transparent);
+  --theme-surface-hover: color-mix(in srgb, var(--color-surface) 88%, var(--crisp-palette-accent) 12%);
+  --theme-image-wash: color-mix(in srgb, var(--color-canvas) 96%, transparent);
+  --theme-image-fade: color-mix(in srgb, var(--color-canvas) 86%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-appearance="system"] {
+    color-scheme: dark;
+    --crisp-palette-ink: color-mix(in srgb, #fff 48%, var(--crisp-palette-ink-raw) 52%);
+    --crisp-palette-accent: color-mix(in srgb, #fff 48%, var(--crisp-palette-accent-raw) 52%);
+    --color-ink: #f3f0e8;
+    --color-muted: #b9b2a8;
+    --color-faint: #9c958b;
+    --color-line: #373530;
+    --color-canvas: #181817;
+    --color-surface: #211f1c;
+    --color-track: #302e29;
+    --color-on-accent: #fff;
+    --color-on-dark: #f3f0e8;
+    --color-positive: #83b18d;
+    --color-warning: #d1ad63;
+    --color-danger: #e09b87;
+    --theme-surface-translucent: color-mix(in srgb, var(--color-surface) 91%, transparent);
+    --theme-surface-hover: color-mix(in srgb, var(--color-surface) 88%, var(--crisp-palette-accent) 12%);
+    --theme-image-wash: color-mix(in srgb, var(--color-canvas) 96%, transparent);
+    --theme-image-fade: color-mix(in srgb, var(--color-canvas) 86%, transparent);
+  }
+}
+
+:root[data-crisp-style] {
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --paper: var(--color-canvas);
+  --paper-strong: var(--color-surface);
+  --rule: var(--color-line);
+  --night: var(--color-canvas);
+  --cobalt: var(--crisp-palette-accent);
+  --cobalt-deep: var(--crisp-palette-selection);
+  --red-dark: var(--crisp-palette-ink);
+  --serif: var(--crisp-display-font);
+  --sans: var(--crisp-body-font);
+  --shell: color-mix(in srgb, var(--crisp-palette-ink-raw) 84%, #111 16%);
+  --shell-text: var(--color-on-dark);
+  --shell-muted: color-mix(in srgb, var(--color-on-dark) 73%, var(--crisp-palette-accent));
+  --shell-line: color-mix(in srgb, var(--color-on-dark) 22%, var(--crisp-palette-ink-raw));
+  --shell-accent: color-mix(in srgb, var(--crisp-palette-accent) 74%, #fff 26%);
+}
+
+body,
+#main-content {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  letter-spacing: var(--crisp-body-tracking);
+}
+
+body :is(h1, h2) {
+  letter-spacing: var(--crisp-heading-tracking);
+}
+
+body[data-view="projects"] {
+  color-scheme: inherit;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Shared shell: the MBZUAI mark and its interaction are ported from CRISP. */
+.atlas-header,
+.atlas-dock {
+  border-color: var(--shell-line);
+  font-family: var(--crisp-body-font);
+}
+
+.atlas-header {
+  border-bottom-width: var(--crisp-rule-width);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--shell) 94%, #fff 6%), var(--shell) 58%, color-mix(in srgb, var(--shell) 96%, #000 4%));
+  background-color: var(--shell);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 7%, transparent),
+    0 10px 28px -26px color-mix(in srgb, var(--crisp-palette-ink-raw) 76%, #000);
+}
+
+.atlas-dock {
+  border-top-width: var(--crisp-rule-width);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--shell) 94%, #fff 5%), var(--shell) 54%, color-mix(in srgb, var(--shell) 96%, #000 4%));
+  background-color: var(--shell);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent),
+    0 -10px 28px -26px color-mix(in srgb, var(--crisp-palette-ink-raw) 76%, #000);
+}
+
+.brand-button {
+  position: relative;
+  isolation: isolate;
+  min-width: 218px;
+  gap: 0;
+  min-height: 58px;
+  padding: 0 14px 0 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--shell-text) 13%, var(--shell)) !important;
+  border-radius: calc(var(--crisp-radius-tight) + 1px);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--shell-text) 5%, transparent), color-mix(in srgb, #000 8%, transparent)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--shell-text) 9%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 32%, transparent),
+    0 1px 0 color-mix(in srgb, var(--shell-text) 4%, transparent);
+  perspective: 900px;
+  transition:
+    border-color var(--crisp-motion-fast),
+    background var(--crisp-motion-fast),
+    box-shadow var(--crisp-motion-fast),
+    transform var(--crisp-motion-fast) var(--crisp-ease) !important;
+}
+
+.brand-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28px 50%, color-mix(in srgb, var(--crisp-palette-accent-raw) 23%, transparent), transparent 43px),
+    linear-gradient(90deg, transparent 0 56px, color-mix(in srgb, var(--shell-text) 10%, transparent) 56px 57px, transparent 57px);
+  content: "";
+  pointer-events: none;
+}
+
+.brand-button:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--shell-text) 24%, var(--shell)) !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--shell-text) 8%, transparent), color-mix(in srgb, #000 7%, transparent)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--shell-text) 13%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000 34%, transparent),
+    0 8px 18px -16px color-mix(in srgb, #000 78%, transparent);
+  transform: translateY(-1px);
+}
+
+.brand-button:active {
+  transform: translateY(1px);
+}
+
+.brand-lockup {
+  position: relative;
+  min-width: 0;
+  padding-left: 14px;
+}
+
+.brand-button strong {
+  font-family: var(--serif);
+  font-weight: var(--crisp-heading-weight);
+  letter-spacing: var(--crisp-heading-tracking);
+  color: var(--shell-text);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--shell-text) 10%, transparent),
+    0 -1px 0 color-mix(in srgb, #000 54%, transparent);
+}
+
+.brand-button small {
+  color: var(--shell-muted);
+  letter-spacing: .075em;
+  text-shadow: 0 -1px 0 color-mix(in srgb, #000 42%, transparent);
+}
+
+.brand-emblem {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--crisp-palette-selection) 42%, var(--crisp-palette-ink-raw));
+  border-radius: calc(var(--crisp-radius-tight) + 1px) 3px 3px calc(var(--crisp-radius-tight) + 1px);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, #fff 28%, transparent) 0%, color-mix(in srgb, #fff 6%, transparent) 40%, transparent 66%),
+    linear-gradient(145deg, var(--crisp-palette-accent-raw), var(--crisp-palette-ink-raw));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 54%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, var(--crisp-palette-ink-raw) 24%, transparent),
+    0 8px 18px -15px color-mix(in srgb, var(--crisp-palette-selection) 72%, transparent);
+  backdrop-filter: blur(8px) saturate(1.08);
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 180ms var(--crisp-ease), box-shadow 180ms var(--crisp-ease), filter 180ms var(--crisp-ease);
+  will-change: transform;
+}
+
+.brand-emblem::after {
+  position: absolute;
+  z-index: 1;
+  inset: 4px;
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  border-radius: inherit;
+  background: transparent;
+  content: "";
+}
+
+.brand-emblem-image {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  opacity: 1;
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--crisp-palette-ink-raw) 32%, transparent));
+  transform: none;
+}
+
+.brand-button:is(:hover, :focus-visible) .brand-emblem {
+  filter: saturate(1.035) brightness(1.01);
+  transform: translateZ(2px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 60%, transparent),
+    0 10px 20px -15px color-mix(in srgb, var(--crisp-palette-selection) 76%, transparent);
+}
+
+.brand-button:active .brand-emblem {
+  filter: saturate(1.02) brightness(.985);
+  transform: translateZ(-1px) scale(.992);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--crisp-palette-ink-raw) 24%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #fff 18%, transparent),
+    0 3px 9px -8px color-mix(in srgb, var(--crisp-palette-selection) 58%, transparent);
+  transition-duration: 90ms;
+}
+
+.icon-button,
+.header-resume,
+.mode-switch,
+.mode-switch button,
+.atlas-dock button,
+.atlas-dock::before {
+  border-radius: var(--crisp-radius-tight);
+}
+
+.atlas-dock::before {
+  border-top-color: var(--shell-accent);
+  background: color-mix(in srgb, var(--shell-text) 12%, var(--crisp-palette-accent) 18%);
+}
+
+html[data-crisp-style="command"] :is(.atlas-dock small, .icon-button small, .location-readout span) {
+  font-family: var(--mono);
+  letter-spacing: var(--crisp-label-tracking);
+  text-transform: uppercase;
+}
+
+html[data-crisp-style="editorial"] .location-readout strong {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.icon-button:hover,
+.icon-button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--shell-text) 12%, transparent);
+}
+
+.mode-switch button[aria-pressed="true"] {
+  background: var(--shell-text);
+  color: var(--shell);
+}
+
+.header-resume:hover,
+.atlas-dock::before {
+  background: color-mix(in srgb, var(--shell-text) 13%, var(--crisp-palette-accent) 17%);
+}
+
+.atlas-header button:focus-visible,
+.atlas-dock button:focus-visible,
+body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline-color: var(--crisp-palette-accent);
+}
+
+/* Home */
+.home-gateway,
+.gateway-environment {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.gateway-plate {
+  filter: saturate(.76) contrast(.96);
+}
+
+.gateway-atmosphere {
+  background:
+    linear-gradient(90deg, var(--color-canvas) 0%, var(--theme-image-wash) 29%, var(--theme-image-fade) 45%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--crisp-palette-ink) 4%, transparent), transparent 46%, color-mix(in srgb, var(--crisp-palette-ink) 20%, transparent));
+}
+
+.gateway-copy .eyebrow,
+.gateway-path-copy small,
+.gateway-path > i {
+  color: var(--crisp-palette-accent);
+}
+
+.gateway-copy > p,
+.gateway-scope,
+.gateway-path-copy > span,
+.gateway-path-number {
+  color: var(--color-muted);
+}
+
+.gateway-scope strong,
+.gateway-path {
+  color: var(--color-ink);
+}
+
+.gateway-scope i {
+  background: var(--crisp-palette-accent);
+}
+
+.gateway-paths,
+.gateway-path {
+  border-color: var(--color-line);
+}
+
+.gateway-path {
+  background: var(--theme-surface-translucent);
+  border-radius: 0;
+}
+
+.gateway-path:hover,
+.gateway-path:focus-visible {
+  background: var(--theme-surface-hover);
+}
+
+html[data-crisp-style="editorial"] .gateway-path-copy strong,
+html[data-crisp-style="editorial"] .gateway-copy h1 {
+  font-weight: 400;
+}
+
+/* Core learning and library views */
+.tool-view,
+.library-view,
+.study-view,
+.map-view,
+.review-view,
+.integrated-reader {
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --paper: var(--color-canvas);
+  --paper-strong: var(--color-surface);
+  --rule: var(--color-line);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+:is(.tool-view, .library-view, .study-view, .map-view, .review-view) :is(.eyebrow, .section-heading > span),
+.tool-view .course-tabs button[aria-selected="true"],
+.library-row-status,
+.library-index button > i,
+.course-reading-kind,
+.course-reading :is(a, summary) {
+  color: var(--crisp-palette-accent);
+}
+
+.view-intro > p,
+.library-row-copy small,
+.library-row-number,
+.course-reading :is(p, .course-reading-authority) {
+  color: var(--color-muted);
+}
+
+.library-index button,
+.course-reading-item h3 {
+  color: var(--color-ink);
+}
+
+.library-index button:hover,
+.library-index button:focus-visible,
+.quick-test,
+.assessment-panel,
+.reader-return,
+.personal-note textarea,
+.notes-list textarea,
+.glossary-tools input,
+.glossary-tools select {
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+
+/* Study and course tools */
+.study-view {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.chapter-rail,
+.chapter-rail header {
+  border-color: var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+.chapter-rail :is(header span, button > span, button small),
+.study-breadcrumb,
+.study-title-block > p,
+.learning-chain dd,
+.narrative-block p,
+.learning-layer p,
+.section-heading > p,
+.study-mechanism .diagram-insight p,
+.lab-controls label,
+.lab-note,
+.token-result small,
+.attention-result > p,
+.generation-result > div > span,
+.generation-result dt,
+.metric-result dt,
+.retrieval-result article :is(span, b, p, small) {
+  color: var(--color-muted);
+}
+
+.chapter-rail button {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.chapter-rail button:is(:hover, .is-current) {
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+}
+
+.chapter-rail button.is-current {
+  box-shadow: inset 3px 0 var(--crisp-palette-accent);
+}
+
+.chapter-rail button i,
+.study-section-nav a:hover,
+.study-article :is(.section-heading > span, .worked-example > div > span, .mini-quiz > span, .lab-head > span),
+.study-title-block > .eyebrow,
+.study-mechanism .chapter-diagram figcaption span,
+.study-mechanism .diagram-insight span {
+  color: var(--crisp-palette-accent);
+}
+
+.study-title-block,
+.study-section-nav {
+  border-color: var(--color-line);
+}
+
+.study-section-nav {
+  background: var(--theme-surface-translucent);
+}
+
+.study-section-nav a {
+  color: var(--color-muted);
+}
+
+.study-title-actions button,
+.study-footer button,
+.confidence-controls button,
+.week-list button,
+.mini-quiz button,
+.lab-controls :is(input, select) {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.confidence-controls > span {
+  color: var(--color-muted);
+}
+
+.confidence-controls button.is-selected {
+  border-color: var(--crisp-palette-accent);
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+}
+
+.study-lead blockquote,
+.case-reason {
+  border-color: var(--crisp-palette-accent);
+  color: var(--color-ink);
+}
+
+.learning-chain span,
+.learning-layer summary {
+  color: var(--crisp-palette-accent);
+}
+
+.study-mechanism .chapter-diagram,
+.mechanism-lab {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+}
+
+.study-mechanism .chapter-diagram figcaption,
+.study-mechanism .diagram-insight,
+.equation,
+.token-result span,
+.attention-token,
+.retrieval-result article.is-selected {
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+}
+
+.attention-token.is-focus {
+  background: color-mix(in srgb, var(--color-surface) 78%, var(--crisp-palette-accent) 22%);
+  color: var(--color-ink);
+}
+
+.map-progress-track {
+  background: var(--color-track);
+}
+
+.map-progress-track i,
+.map-chapter-row::before {
+  background: var(--crisp-palette-accent);
+}
+
+.map-chapter-row {
+  color: var(--color-ink);
+}
+
+.map-chapter-row:is(:hover, :focus-visible, .is-current) {
+  background: var(--theme-surface-hover);
+}
+
+.glossary-tools {
+  background: var(--theme-surface-translucent);
+}
+
+.glossary-tools label > span,
+.glossary-tools > span,
+.syllabus-course-head :is(span, p),
+.week-list :is(li > span, p),
+.assessment-panel small {
+  color: var(--color-muted);
+}
+
+.syllabus-course-head a,
+.week-list button,
+.assessment-panel,
+.clo-list li {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--crisp-palette-accent);
+}
+
+/* Visual walkthrough: theme the learning workspace while preserving the
+   deliberately neutral 3D evidence stage as an embedded exhibit. */
+.explore-view {
+  --rule: var(--color-line);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.walkthrough-heading,
+.walkthrough-footer,
+.walkthrough-inputs,
+.case-row {
+  border-color: var(--color-line);
+}
+
+.walkthrough-heading :is(.eyebrow),
+.walkthrough-case .eyebrow,
+.scene-step-copy > span,
+.explore-question > span {
+  color: var(--crisp-palette-accent);
+}
+
+.walkthrough-heading > p,
+.scene-step-copy p,
+.walkthrough-case > header p,
+.case-row dt,
+.case-row dd span,
+.case-reason,
+.lab-head p,
+.lab-controls label,
+.lab-note {
+  color: var(--color-muted);
+}
+
+.world-path {
+  border-color: var(--color-line);
+}
+
+.world-node {
+  color: var(--color-muted);
+}
+
+.world-node:hover {
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+}
+
+.world-node.is-active {
+  border-color: var(--crisp-palette-accent);
+  background: color-mix(in srgb, var(--color-surface) 82%, var(--crisp-palette-accent) 18%);
+  color: var(--crisp-palette-accent);
+}
+
+.walkthrough-case {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--crisp-surface-shadow);
+}
+
+.scene-controls button,
+.walkthrough-footer button,
+.explore-question button,
+.lab-controls :is(input, select) {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.scene-controls .play-button {
+  border-color: var(--crisp-palette-ink-raw);
+  background: var(--crisp-palette-ink-raw);
+  color: var(--color-on-dark);
+}
+
+.scene-controls [data-scene-action="replay"],
+.walkthrough-footer button {
+  background: transparent;
+}
+
+.case-row dd strong {
+  color: var(--color-ink);
+}
+
+.case-row.risk dd strong { color: var(--color-danger); }
+.case-row.ok dd strong { color: var(--color-positive); }
+
+.case-reason {
+  border-color: var(--crisp-palette-accent);
+}
+
+.spatial-stage,
+.spatial-legend {
+  background: color-mix(in srgb, var(--color-canvas) 88%, #f4f0e8 12%);
+}
+
+.spatial-legend,
+.spatial-fallback {
+  color: var(--color-muted);
+}
+
+.lab-controls input[type="range"] {
+  accent-color: var(--crisp-palette-accent);
+}
+
+.spatial-legend i {
+  background: var(--crisp-palette-accent);
+}
+
+.explore-question button.is-selected {
+  border-color: var(--crisp-palette-accent);
+  background: var(--theme-surface-hover);
+}
+
+/* Assignments */
+.assignments-view {
+  --assignment-ink: var(--color-ink);
+  --assignment-body: color-mix(in srgb, var(--color-ink) 91%, var(--color-muted));
+  --assignment-muted: var(--color-muted);
+  --assignment-heading: var(--crisp-palette-ink);
+  --assignment-accent: var(--crisp-palette-accent);
+  --assignment-rule: var(--color-line);
+  --assignment-sans: var(--crisp-body-font);
+  --assignment-serif: var(--crisp-display-font);
+}
+
+.assignments-view :is(button, select, input) {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.assignments-view button:hover {
+  border-color: var(--crisp-palette-accent);
+  background: var(--theme-surface-hover);
+}
+
+/* The protected project keeps its structure and wording; these are presentation tokens only. */
+.sourcing-workspace {
+  --sourcing-rule: var(--color-line);
+  --sourcing-ink: var(--color-ink);
+  --sourcing-body: color-mix(in srgb, var(--color-ink) 92%, var(--color-muted));
+  --sourcing-heading: var(--crisp-palette-ink);
+  --sourcing-purpose: var(--crisp-palette-ink);
+  --sourcing-muted: var(--color-muted);
+  --sourcing-accent: var(--crisp-palette-accent);
+  --sourcing-inverse: var(--color-on-dark);
+  --sourcing-header-canvas: var(--color-canvas);
+}
+
+.sourcing-workspace[data-freeze-header="true"] .sourcing-header::before {
+  background: var(--sourcing-header-canvas);
+}
+
+.sourcing-workspace[data-reading-layout="single-column"] .proposal-content-flow table:not(.proposal-workflow, .proposal-comparison, [data-flow-role="variants"]) th,
+.sourcing-workspace[data-reading-layout="single-column"] .proposal-content-flow .proposal-learning-map .proposal-learning-phase th {
+  background: var(--theme-surface-hover);
+}
+
+.sourcing-workspace[data-reading-layout="single-column"] .proposal-content-flow .proposal-learning-map .proposal-learning-component td:first-child {
+  background: color-mix(in srgb, var(--color-surface) 92%, var(--crisp-palette-accent) 8%);
+}
+
+.sourcing-workspace .sourcing-button {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  color: var(--color-ink);
+}
+
+.sourcing-workspace .sourcing-button.is-primary {
+  border-color: var(--crisp-palette-ink-raw);
+  background: var(--crisp-palette-ink-raw);
+  color: var(--color-on-dark);
+}
+
+.sourcing-workspace .sourcing-button:hover {
+  background: var(--theme-surface-hover);
+}
+
+.sourcing-workspace .sourcing-button.is-primary:hover {
+  background: color-mix(in srgb, var(--crisp-palette-ink-raw) 82%, var(--crisp-palette-accent-raw));
+}
+
+/* AI Brain */
+.ai-brain {
+  --ab-ink: var(--color-ink);
+  --ab-muted: var(--color-muted);
+  --ab-line: var(--color-line);
+  --ab-paper: var(--color-surface);
+  --ab-violet: var(--crisp-palette-ink);
+  --ab-red: var(--crisp-palette-accent);
+  color: var(--color-ink);
+  font-family: var(--crisp-body-font);
+}
+
+.ai-brain.mm-atlas {
+  --mm-ink: var(--color-ink);
+  --mm-muted: var(--color-muted);
+  --mm-accent: var(--crisp-palette-accent);
+  --mm-line: var(--color-line);
+  --mm-paper: var(--color-canvas);
+  --mm-wash: var(--theme-surface-hover);
+  --ns-ink: var(--color-ink);
+  --ns-muted: var(--color-muted);
+  --ns-accent: var(--crisp-palette-accent);
+  --ns-border: var(--color-line);
+  --ns-line: color-mix(in srgb, var(--crisp-palette-accent) 55%, var(--color-line));
+  --ns-paper: var(--color-canvas);
+  --ns-card: var(--color-surface);
+  --ns-wash: var(--theme-surface-hover);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--crisp-body-font);
+}
+
+.mm-atlas :is(.mm-demo-controls button, .mm-search-row input) {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.ai-brain :is(.ab-memory-card, .ab-example, .ab-panel, .ab-desk-card),
+.ai-brain button,
+.ai-brain :is(input, select) {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.ai-brain button:hover:not(:disabled),
+.ai-brain button[aria-pressed="true"] {
+  border-color: var(--crisp-palette-accent);
+  background: var(--theme-surface-hover);
+  color: var(--color-ink);
+}
+
+.ai-brain a,
+.ai-brain .ab-kicker,
+.ai-brain .ab-badge {
+  color: var(--crisp-palette-accent);
+}
+
+/* Dialogs, including the persistent CRISP appearance control. */
+dialog,
+.theme-dialog {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 24px 80px color-mix(in srgb, #000 38%, transparent);
+}
+
+.dialog-head {
+  border-color: var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+}
+
+.dialog-head :is(span, button),
+.search-field span,
+.data-dialog > p {
+  color: var(--color-muted);
+}
+
+.search-field input {
+  border-color: var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.theme-dialog {
+  width: min(820px, calc(100vw - 28px));
+  max-height: min(86vh, 900px);
+}
+
+.theme-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.theme-intro strong {
+  color: var(--color-ink);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.theme-settings {
+  display: grid;
+  gap: 0;
+  padding: 0 24px;
+}
+
+.theme-section {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.theme-section > header {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.theme-section h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 13px;
+  letter-spacing: var(--crisp-label-tracking);
+  text-transform: uppercase;
+}
+
+.theme-section p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.theme-style-grid,
+.theme-palette-grid,
+.theme-appearance-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-style-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.theme-palette-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.theme-appearance-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.theme-choice {
+  position: relative;
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--crisp-motion-fast), background var(--crisp-motion-fast), transform var(--crisp-motion-fast) var(--crisp-ease);
+}
+
+.theme-choice:hover {
+  border-color: color-mix(in srgb, var(--crisp-palette-accent) 68%, var(--color-line));
+  background: var(--theme-surface-hover);
+}
+
+.theme-choice[aria-pressed="true"] {
+  border-color: var(--crisp-palette-accent);
+  background: color-mix(in srgb, var(--color-surface) 84%, var(--crisp-palette-accent) 16%);
+  box-shadow: inset 3px 0 var(--crisp-palette-accent);
+}
+
+.theme-choice[aria-pressed="true"]::after {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  color: var(--crisp-palette-accent);
+  content: "✓";
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.theme-choice > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.theme-choice strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.theme-choice small {
+  padding-right: 14px;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.theme-style-sample {
+  width: 38px;
+  color: var(--color-ink);
+  font-size: 19px;
+  line-height: 1;
+  text-align: center;
+}
+
+.theme-choice[data-theme-style="precision"] .theme-style-sample { font-family: "Proposal Inter", sans-serif; font-weight: 700; }
+.theme-choice[data-theme-style="editorial"] .theme-style-sample { font-family: "Proposal Serif", Georgia, serif; font-weight: 600; }
+.theme-choice[data-theme-style="command"] .theme-style-sample { font-family: var(--mono); font-weight: 700; }
+
+.theme-palette-swatch {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+.theme-palette-swatch i { display: block; }
+.theme-palette-swatch i:first-child { background: var(--swatch-ink); }
+.theme-palette-swatch i:last-child { background: var(--swatch-accent); }
+
+.theme-appearance-grid .theme-choice {
+  min-height: 48px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+.theme-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 15px 24px;
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  border-top: 1px solid var(--color-line);
+}
+
+.theme-footer p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.theme-footer button {
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 1px solid var(--crisp-palette-accent-raw);
+  border-radius: var(--crisp-radius-tight);
+  background: var(--crisp-palette-accent-raw);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+@media (max-width: 700px) {
+  .theme-intro { align-items: flex-start; flex-direction: column; gap: 5px; padding-inline: 18px; }
+  .theme-settings { padding-inline: 18px; }
+  .theme-section > header { grid-template-columns: 1fr; gap: 5px; }
+  .theme-style-grid, .theme-palette-grid { grid-template-columns: 1fr; }
+  .theme-choice { min-height: 58px; }
+  .theme-footer { align-items: stretch; flex-direction: column; padding-inline: 18px; }
+  .theme-footer button { width: 100%; }
+  .brand-button { min-width: 0; min-height: 50px; padding: 0 9px 0 0; }
+  .brand-button::before { background: radial-gradient(circle at 24px 50%, color-mix(in srgb, var(--crisp-palette-accent-raw) 23%, transparent), transparent 36px); }
+  .brand-lockup { padding-left: 10px; }
+  .brand-emblem { width: 48px; height: 48px; flex-basis: 48px; }
+  .brand-emblem-image { width: 39px; height: 39px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-emblem,
+  .theme-choice { transition: none; }
+  .brand-button:is(:hover, :focus-visible) .brand-emblem { transform: none; }
+  .brand-button:active .brand-emblem { transform: translateY(1px); }
+}
+
+@media print {
+  .theme-dialog { display: none !important; }
+}

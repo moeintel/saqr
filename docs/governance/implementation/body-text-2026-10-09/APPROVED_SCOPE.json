@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-09",
+  "approval": "ok , now a bit more notch smaller body layout text compared to side bars",
+  "before": "Shared body/support baselines of 13/12px in main content and navigation.",
+  "after": "Main body/support baselines 12/11px. Navigation keeps 13/12px. Headings, 1200px desktop layout, spacing and existing reading increments unchanged.",
+  "required_sync": [
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/command-refinement.test.js",
+    "brand/history/BRAND_LOCK.v13.11.json"
+  ],
+  "excluded": [
+    "Backend, sourcing logic, agent capabilities",
+    "Academic document content, viewer styling and exports",
+    "Sidebar typography, headings, panel geometry, appearance choices, saved preferences",
+    "Commit, push, external actions"
+  ],
+  "before_sha256": {
+    "web/src/workspace-appearance.css": "e25e1d4a1496b51ed3df6994d8e1db914bf69425679726decd900c991665ad7b",
+    "web/src/index.html": "ddc254d606e780e70f6434c2099c4063aedfb072b51f29555b40ce99fd0164b1",
+    "brand/BRAND_LOCK.json": "79696769a4a597e00e59fa9fcfe62342f11af5effb08706ece13ea46c70f2e19",
+    "web/tests/command-refinement.test.js": "966b18740b1d68fa34fc25a814d8e49016b1c1ba5ded83c842b86929b5309b7f"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only follow-up to distinguish preference persistence and Settings styling from visible Command-page impact.",
+  "verified_on_actual_command_page": {
+    "common_all_profiles": {
+      "layout": "1162.67px 336px at the test viewport",
+      "field_padding": "0px",
+      "agent_padding": "15px 15px 10px",
+      "heading_size": "28px",
+      "map_background": "rgb(7, 20, 27)",
+      "agent_background": "rgba(6, 17, 23, 0.86)"
+    },
+    "precision": {
+      "heading_font": "SourceSerif, Georgia, serif",
+      "map_radius": "0px"
+    },
+    "editorial": {
+      "heading_font": "SourceSerif, Georgia, serif",
+      "map_radius": "12px"
+    },
+    "command": {
+      "heading_font": "Inter, Arial, sans-serif",
+      "map_radius": "0px"
+    },
+    "light_dark": "Header and navigation colors change. Map and agent panel colors remain identical."
+  },
+  "cause": "Later desktop CSS at styles.css lines 6816-6856 sets common header and operating-field grids, padding and spacing; these override earlier intended profile layout differences. Precision and Editorial headings use the same font and size on Command.",
+  "correction_to_prior_audit": "The earlier audit verified saved preferences and Settings-page styles. It did not establish meaningful Command-page layout differences. Appearance is saved and partly applied; profile impact on Command is limited.",
+  "changes": "No product changes. Tests used a temporary database and separate loopback origin. Test server stopped; real preferences untouched."
+}

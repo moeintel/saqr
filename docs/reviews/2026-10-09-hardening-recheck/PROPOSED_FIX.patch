@@ -1,0 +1,22 @@
+--- a/backend/src/saqr/agents/commercial_comparison.py
++++ b/backend/src/saqr/agents/commercial_comparison.py
+@@ -52,7 +52,7 @@
+         )
+         values = evidence_by_supplier.get(supplier["id"], {})
+         quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
+-        current_quote_source = not quote or not quote.get("source_evidence_id") or bool(
++        current_quote_source = not quote or bool(
+             quote_source and quote_source.get("supplier_id") == supplier["id"]
+             and quote_source["evidence_status"] in {"supported", "supplier_stated"}
+             and not expired(quote_source.get("valid_until"))
+--- a/backend/src/saqr/storage/repository.py
++++ b/backend/src/saqr/storage/repository.py
+@@ -1590,7 +1590,7 @@
+             if not supplier_id or row["supplier_id"] == supplier_id
+         ]
+         inputs = {
+-            "commercial_controls_revision": "2026-10-09-hardening-1",
++            "commercial_controls_revision": "2026-10-09-hardening-2",
+             "version": case["active_requirement_version"],
+             "stopped": case["stopped_at"],
+             "mandate": case["mandate"],

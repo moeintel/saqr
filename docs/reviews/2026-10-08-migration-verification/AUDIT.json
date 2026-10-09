@@ -1,0 +1,108 @@
+{
+  "recorded": "2026-10-08",
+  "request": "Verify the entire Saqr migration into its own University folder, independent of StudyBook.",
+  "result": "The active application migration was already completed on 6 October 2026. This audit verifies the current standalone product and the complete five-tab project copy added on 8 October. No duplicate active product folder was created.",
+  "active_folder": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+  "academic_folder": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/AIBrain_2026_Fall",
+  "old_active_subtree_absent": true,
+  "private_repository": "https://github.com/moeintel/saqr",
+  "verified_commit": "23365294c51c13158371d17da4608766cebf9730",
+  "GitHub_main_matches": true,
+  "scope_preserved": [
+    "Product source code, tests, evaluations, deployment and configuration are local to Saqr.",
+    "Controlled Master Proposal, assessment documents, exports, governance and locked brand authority are local to Saqr.",
+    "The complete five-tab AI project renderer, formatting, art, sources and downloads are local to Saqr.",
+    "Credentials, database, documents, mailbox and process records remain ignored local runtime files.",
+    "Academic presentation, reviews and frozen archives remain in StudyBook under the previously approved boundary."
+  ],
+  "verification": {
+    "fresh_checkout": "/tmp/saqr-migration-verification-20261008 (temporary verification copy, retired after checks)",
+    "backend": "71 tests passed in a fresh standalone installation. One existing Starlette/httpx deprecation warning.",
+    "web": "38 tests passed in the fresh checkout; module syntax checks and static build passed.",
+    "runtime": "API and worker launched from the standalone checkout with StudyBook filesystem access explicitly blocked.",
+    "StudyBook_reads_attempted": 0,
+    "standalone_http": {
+      "endpoints": [
+        {
+          "route": "/api/health",
+          "status": 200,
+          "bytes": 85
+        },
+        {
+          "route": "/api/auth/status",
+          "status": 200,
+          "bytes": 325
+        },
+        {
+          "route": "/api/runtime-status",
+          "status": 200,
+          "bytes": 260
+        },
+        {
+          "route": "/api/settings/preferences",
+          "status": 200,
+          "bytes": 222
+        },
+        {
+          "route": "/api/settings/administration",
+          "status": 200,
+          "bytes": 2474
+        },
+        {
+          "route": "/api/settings/academic",
+          "status": 200,
+          "bytes": 523
+        },
+        {
+          "route": "/api/cases",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "route": "/",
+          "status": 200,
+          "bytes": 14979
+        },
+        {
+          "route": "/src/app.js",
+          "status": 200,
+          "bytes": 67734
+        },
+        {
+          "route": "/src/ai-project/index.html",
+          "status": 200,
+          "bytes": 2241
+        },
+        {
+          "route": "/src/ai-project/project-workspace.js",
+          "status": 200,
+          "bytes": 123621
+        }
+      ],
+      "rendered_local_destinations": 59,
+      "source_response_hashes": "matched"
+    },
+    "saved_database": "Read-only SQLite quick_check: ok. Existing runtime records were not modified by the audit.",
+    "runtime_paths": "All four configured database, documents, mailbox and web paths resolve inside the Saqr folder and exist.",
+    "symlinks_to_StudyBook": 0,
+    "backend_editable_install": "Resolves to Saqr/backend/src, rather than the former StudyBook subtree.",
+    "original_migration_inventory": "All 16 preserved files exist. Fifteen retain the original migration hashes. BRAND_LOCK.json has the subsequent approved Falcon changes; all 39 current locked assets match the current 13.4 authority.",
+    "complete_AI_project_copy": "All 159 imported files match the controlled snapshot hashes.",
+    "master_proposal_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "source_of_truth": "The Saqr Master Proposal still exactly matches the original approved academic source.",
+    "Git_credentials_and_runtime": "Root .env and runtime database/process records are not tracked.",
+    "live_services": "Existing API and worker keep running from Saqr on port 4310. The temporary verification server used port 4328 and was retired.",
+    "tracked_product_changes": "None: this request required verification of the existing migration.",
+    "other_conversation_work": "StudyBook working changes and the separate Falcon worktree were left untouched."
+  },
+  "Codex_sidebar": {
+    "current_chat_project": "Fall_26_StudyBook_MAAI",
+    "Saqr_registered_as_local_project": false,
+    "remaining_UI_step": "Create a separate local project named Saqr, add the existing Saqr folder and make it primary. Available app tools can list/reorder projects but cannot register a new local folder or move this active chat to it.",
+    "official_instructions": "https://learn.chatgpt.com/docs/projects#use-local-projects-for-folders-and-codebases"
+  },
+  "limits": [
+    "Migration and local verification do not establish live search, real supplier contact, deployment, authentic research results or faculty approval.",
+    "The existing system evaluation fixture incompatibility documented in the original migration record remains outside this folder-only scope; no experiment or result artifact was rewritten."
+  ]
+}

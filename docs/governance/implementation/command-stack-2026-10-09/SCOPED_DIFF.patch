@@ -1,0 +1,321 @@
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -526,7 +526,17 @@
+ }
+ 
+ function renderRecordedActivity(activity) {
+-  return (activity?.items || []).slice(0, 3).map((item) => `<button class="regional-audit-event" type="button" data-case="${escape(item.case_id)}" data-view="desk"><span>${escape(label(item.event_type))}</span><strong>${escape(item.case_title)}</strong><time>${escape(item.created_at || "Time not recorded")}</time></button>`).join("");
++  return (activity?.items || []).slice(0, 3).map((item) => {
++    const action = label(item.event_type) || "Recorded update";
++    const name = action.charAt(0).toUpperCase() + action.slice(1);
++    const date = item.created_at ? new Date(item.created_at) : null;
++    const validTime = date && Number.isFinite(date.getTime());
++    const time = validTime ? new Intl.DateTimeFormat("en-GB", {
++      day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Dubai",
++    }).format(date).replace(",", " ·") : "Time not recorded";
++    const detail = `${name} · ${item.case_title || "Sourcing case"} · ${item.created_at || "Time not recorded"}`;
++    return `<button class="regional-audit-event" type="button" data-case="${escape(item.case_id)}" data-view="desk" title="${escape(detail)}" aria-label="${escape(detail)}"><span class="command-activity-copy"><strong>${escape(name)}</strong><span> · ${escape(item.case_title || "Sourcing case")}</span></span><time${validTime ? ` datetime="${escape(item.created_at)}"` : ""}>${escape(time)}</time></button>`;
++  }).join("");
+ }
+ 
+ const AGENT_JOBS = {
+@@ -582,15 +592,15 @@
+     ${firstVisit ? "" : `<dl class="command-metrics"><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div><span>${options.mode === "scenario" ? "Illustrative example" : "From saved case records"}</span></dl>`}
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+-    <div class="command-dashboard"><div class="command-work">
++    <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
++      <header><h2>UAE regional view</h2><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></header><div class="command-map-canvas">${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
++      <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p></div></section>
++    </aside><div class="command-work">
+       ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2><p>${needsAttention.length ? "Open a case at its next required step." : "Continue from the latest recorded state."}</p></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+-    </div><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+-      <header><h2>UAE regional view</h2><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></header><div class="command-map-canvas">${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
+-      <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p></div></section>
+-    </aside><aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
+-      ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>Recent activity</h2><p>${options.mode === "scenario" ? "Illustrative scenario" : "From saved case events"}</p></div></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
+-    </aside></div>
++    <aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
++      ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel command-activity-panel"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === "scenario" ? "Illustrative" : "UAE time"}</small></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
++    </aside></div></div>
+     <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Use a specialist directly</h2><p>Start a focused task or continue inside a saved case.</p></div>${options.agent === "all" ? "" : `<button class="text-button" type="button" data-desk-agent="all">All agents</button>`}</header><div class="command-agent-grid">${agents.map(agent => `<button class="command-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" aria-pressed="${options.agent === agent.stage}"><span class="command-agent-title"><span class="agent-role-icon" aria-hidden="true"></span><strong>${escape(agent.name)}</strong></span><span>${escape(AGENT_JOBS[agent.stage])}</span><small>${unavailable ? "Assignments unavailable" : `${escape(agentState(agent).title)} · ${agent.assignments.length} ${agent.assignments.length === 1 ? "assignment" : "assignments"}`}</small><b>Open workspace →</b></button>`).join("")}</div>
+     ${options.mode === "recorded" ? renderAgentLauncher((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent) : ""}</section>
+     ${firstVisit ? "" : `<details class="command-records" data-command-disclosure="cases"${options.filter !== "All" || options.region !== "all" || options.agent !== "all" || options.caseId !== "all" ? " open" : ""}><summary>Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</summary><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><details data-command-disclosure="workflow"><summary>Inspect workflow and case state</summary>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></details></details>`}
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -532,7 +532,7 @@
+   }
+   .command-dashboard {
+     display:grid;
+-    grid-template-columns:minmax(220px,1fr) minmax(380px,1.8fr) minmax(220px,1fr);
++    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+     gap:16px;
+     align-items:start;
+   }
+@@ -540,6 +540,9 @@
+     display:grid;
+     gap:16px;
+     min-width:0;
++  }
++  .command-work {
++    gap:12px;
+   }
+   .command-panel {
+     background:var(--white);
+@@ -602,21 +605,55 @@
+     grid-column:2;
+     grid-row:1/3;
+   }
++  .command-home .command-activity-panel {
++    background:transparent;
++    border:0;
++    padding:0 var(--workspace-panel-padding);
++  }
++  .command-activity-panel .command-panel-head {
++    padding:8px 0;
++    gap:8px;
++  }
++  .command-home .command-activity-panel h2 {
++    font:600 var(--workspace-body-size)/1.5 Inter,Arial,sans-serif;
++    color:var(--muted);
++  }
++  .command-activity-panel .command-panel-head small {
++    font-size:var(--workspace-support-size);
++    color:var(--muted);
++  }
+   .command-recent-activity {
+-    padding:0 var(--workspace-panel-padding) var(--workspace-panel-padding);
+-    color:var(--muted);
+-  }
+-  .command-recent-activity .regional-audit-event {
++    padding:0;
++    color:var(--muted);
++  }
++  .command-home .command-recent-activity .regional-audit-event {
++    display:grid;
++    grid-template-columns:minmax(0,1fr) auto;
++    align-items:center;
++    gap:12px;
+     width:100%;
+-    padding:12px 0;
++    min-height:36px;
++    padding:8px 0;
+     border-bottom:1px solid var(--line);
+   }
+   .command-recent-activity .regional-audit-event:last-child {
+     border-bottom:0;
+   }
+-  .command-recent-activity .regional-audit-event :is(strong,span,time) {
+-    white-space:normal;
+-    overflow-wrap:anywhere;
++  .command-home .command-recent-activity .regional-audit-event :is(strong,span,time) {
++    white-space:nowrap;
++    overflow-wrap:normal;
++    font-size:var(--workspace-support-size);
++  }
++  .command-activity-copy {
++    min-width:0;
++    overflow:hidden;
++    text-overflow:ellipsis;
++  }
++  .command-activity-copy strong {
++    font-weight:500;
++  }
++  .command-recent-activity time {
++    font-variant-numeric:tabular-nums;
+   }
+   .command-empty {
+     padding:var(--workspace-panel-padding);
+@@ -1166,28 +1203,28 @@
+   }
+   html[data-visual-style] .settings-v2 .mini-content {
+     display:grid;
+-    grid-template-columns:minmax(0,1fr) 45% minmax(0,1fr);
++    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+     gap:8px;
+     align-content:start;
+-    grid-template-rows:9px 54px;
++    grid-template-rows:9px 26px 20px;
+   }
+   html[data-visual-style] .settings-v2 .mini-heading {
+     grid-column:1/-1;
+   }
+   html[data-visual-style] .settings-v2 .mini-map {
+-    grid-column:2;
+-    grid-row:2;
++    grid-column:1;
++    grid-row:2/4;
+     height:54px;
+     margin:0;
+   }
+   html[data-visual-style] .settings-v2 .mini-lines {
+-    grid-column:1;
++    grid-column:2;
+     grid-row:2;
+     margin:0;
+     grid-template-columns:1fr;
+   }
+   html[data-visual-style] .settings-v2 .mini-activity {
+-    grid-column:3;
++    grid-row:3;
+   }
+   html[data-visual-style] .settings-v2 .preview-field {
+     height:auto;
+@@ -1205,7 +1242,7 @@
+     grid-row:4;
+     width:180px;
+     height:120px;
+-    justify-self:center;
++    justify-self:start;
+     background:#07141b;
+     padding:8px;
+     border-radius:5px;
+--- before/web/src/settings-center.js
++++ after/web/src/settings-center.js
+@@ -60,7 +60,7 @@
+ }
+ function appearance(v,personal) {
+   const options=visualProfiles;
+-  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Cases, a central regional view and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
++  return grid(section('Visual profile','One desktop layout across Saqr. These styles change typography; panels keep their positions.',body(`<div class="theme-options">${options.map(([value,title,detail])=>`<button type="button" class="theme-option" data-setting-key="visual_style" data-setting-value="${value}" aria-pressed="${v.visual_style===value}"><div class="mini ${value}"><div class="mini-nav"></div><div class="mini-content"><div class="mini-heading"></div><div class="mini-map"><img src="/src/assets/uae-emirates.svg" alt=""></div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-lines mini-activity"><i></i><i></i><i></i></div></div></div><div class="option-label"><div><strong>${title}</strong><small>${detail}</small></div><span aria-hidden="true">${v.visual_style===value?'✓':'○'}</span></div></button>`).join('')}</div>`))+section('Canvas','Choose light or dark surfaces for your workspace.',body(row('Appearance','The regional map keeps its deep navy field in either canvas.',segment(v,'appearance',canvases))+`<div class="full-preview"><div class="full-preview-label"><span>LAYOUT SAMPLE · ${e(label(v.visual_style))}</span><span>NO LIVE CASE DATA</span></div><div class="preview-field"><img src="/src/assets/uae-emirates.svg" alt=""><span>SAQR / COMMAND</span><strong>Your sourcing work, in focus.</strong><small>Regional coverage, current work and five specialists.</small><div class="sample-strip"><span>Define →</span><span>Explore →</span><span>Qualify →</span><span>Engage →</span><span>Decide</span></div></div></div>`)),rail('Your workspace, your preferences','<p>These choices belong to your personal profile. They change presentation.</p><p>Cases, quotations, evidence and authority keep their recorded values.</p>'+facts([['Applies to','Your profile'],['Current sample',label(v.visual_style)],['Last saved',time(personal?.updated_at)]]))+rail('Keep the experience comfortable',link('Reading, motion and companion','comfort'))+rail('Saqr design language','<p>Warm surfaces, precise typography, deep navy context and restrained copper emphasis.</p>'));
+ }
+ function comfort(v,systemReducedMotion) {
+   return grid(section('Reading comfort','Choose a useful size for operating text.',body(row('Text scale','Headings and controls keep a consistent hierarchy.',segment(v,'text_scale',textScales))+`<div class="reading-sample" style="font-size:${({standard:13,large:15,larger:17})[v.text_scale]||13}px"><strong>Supplier evidence, in context.</strong><p>A current quotation supports the price. Delivery remains unknown until a source confirms it.</p></div>`))+section('Motion','Minimal feedback, with no decorative movement.',body(row('Reduce motion','Only brief colour changes remain. Turn this on to remove them; your device preference takes priority.',`<button type="button" class="switch" role="switch" aria-label="Reduce motion" aria-checked="${Boolean(v.reduced_motion)}" data-setting-key="reduced_motion" data-setting-value="${!v.reduced_motion}"></button>`)))+section('Commercial companion','A familiar presence across your sourcing case.',body(`<div class="companion-grid">${['mira','rami'].map(name=>`<button type="button" class="companion" data-setting-key="assistant" data-setting-value="${name}" aria-pressed="${v.assistant===name}"><img src="/src/assets/${name}-idle.png" alt="${label(name)}"><div><strong>${label(name)}</strong><small>Commercial companion</small><small>${v.assistant===name?'✓ Selected':'Choose companion'}</small></div></button>`).join('')}</div><p class="small-note">Mira and Rami use the same Model Service and sourcing authority.</p>`)),rail('Personal comfort','<p>Text size, motion and companion appearance follow your profile.</p><p>These choices do not change specialist responsibilities or the sourcing model.</p>')+rail('Device preference',`<p>${systemReducedMotion?'Your operating system requests reduced motion.':'Your operating system permits recorded motion.'}</p><small>${v.reduced_motion||systemReducedMotion?'Reduced motion is effective.':'Minimal colour feedback is effective.'}</small>`));
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,7 +1,7 @@
+ import { api } from "./api.js?v=20261009-integration-repairs";
+ import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
+ import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-fixed-desktop";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261009-command-stack";
+ import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-integration-repairs";
+ import {
+   decisionState,
+@@ -14,7 +14,7 @@
+ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261009-fixed-desktop";
++import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261009-command-stack";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-sidebar-text" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-command-stack" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -286,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-fixed-desktop"></script>
++    <script type="module" src="/src/app.js?v=20261009-command-stack"></script>
+   </body>
+ </html>
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,27 +1,27 @@
+ {
+-  "version": "13.13",
++  "version": "13.14",
+   "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Left navigation body/support text is one notch smaller, joining the existing shared 12/11px workspace scale. Main content, headings, wordmark, sidebar width, desktop arrangement, reading preferences and minimal motion remain.",
++  "scope": "Command uses two desktop columns: a moderate deep-navy map left and current case work above compact recent activity right. Activity events occupy one row with concise action, case context and a dated UAE timestamp. Full case names and original timestamps remain accessible. Compact typography, five specialist entry cards below, stable desktop geometry and minimal motion remain.",
+   "approval": {
+-    "source": "User explicitly requested on 9 October 2026: give that notch to left side bar.",
++    "source": "User explicitly requested on 9 October 2026: conite your work can be on top of recent acitives and map on left, recent acitvirs can be secondory smaller elegant without too much text but elegant time stamped 1 row.",
+     "approvedChanges": [
+-      "Reduce left navigation body/support baselines from 13/12px to the existing shared 12/11px scale.",
+-      "Apply consistently to sourcing navigation and Settings navigation; retain reading increments.",
+-      "Refresh style cache and synchronize design record and integrity test."
++      "Place the regional map left, with current work and recent activity stacked right.",
++      "Make recent activity secondary and compact: one row per recorded event, preserving case links and original timestamps.",
++      "Synchronize all three appearance previews, cache versions, focused tests and design records."
+     ],
+     "exclusions": [
+-      "Main content text, headings, logo, icons, geometry and saved preferences.",
+-      "Backend, sourcing behavior, academic documents, viewer styling and exports.",
+-      "Commit, push, deployment or external messages."
++      "Sourcing logic, evidence, case destinations, queue ordering and backend.",
++      "Sidebar width, compact text scale, five agent roles, desktop policy, motion policy and saved preferences.",
++      "Academic documents, viewer styles, exports, commit, push, deployment or external messages."
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.12",
+-    "file": "history/BRAND_LOCK.v13.12.json",
+-    "sha256": "a913f53a2a1c2a9da3cb9b41876ccc23c437a0315a175f802977a395e74c3287"
++    "version": "13.13",
++    "file": "history/BRAND_LOCK.v13.13.json",
++    "sha256": "7382c7e476cfdc59fc52df3815b7fdcff438d5f492d641be93db452061abb4e1"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -353,7 +353,7 @@
+       "generic warehouse clip art"
+     ],
+     "applicationLockup": "Original approved Al-Hurr emblem at 60 pixels beside a live 44-pixel DM Serif Display Regular Saqr wordmark. No medallion, subtitle, divider or added icon. The complete logo links to Command home in both desktop sidebars.",
+-    "regionalCommand": "Warm professional desktop frame around a centred, moderate deep-navy UAE map. Case actions remain left, recorded activity right and the five specialist entry cards below. Stable geometry across visual styles and window widths; no decorative flight, moving scan or simulated activity."
++    "regionalCommand": "Warm professional desktop frame with a moderate deep-navy UAE map left. Current case work sits above compact recent activity in the right column; five specialist entry cards sit below. Activity has concise single-line events with UAE timestamps and full source context available. Stable desktop geometry across styles and window widths; no decorative motion or simulated activity."
+   },
+   "wordmark": {
+     "text": "Saqr",
+@@ -381,7 +381,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.13 reduces left navigation body/support text by one pixel to match the existing main text scale. All other layout and typography decisions remain. Version 13.12 is byte-preserved in brand/history/BRAND_LOCK.v13.12.json. Record: docs/governance/implementation/sidebar-text-2026-10-09/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.14 places the Command map left and stacks current work above compact recent activity on the right. Single-line activity uses dated UAE time and preserves original timestamp metadata and case destinations. Settings previews match. Version 13.13 is byte-preserved in brand/history/BRAND_LOCK.v13.13.json. Record: docs/governance/implementation/command-stack-2026-10-09/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.12');
++  assert.equal(JSON.parse(predecessor).version,'13.13');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+@@ -66,12 +66,24 @@
+ });
+ 
+ 
+-test('central Command activity preserves recorded case destinations and avoids invented events',()=>{
++test('compact activity preserves case destinations, full context and exact timestamp metadata',()=>{
+   const event={case_id:'case-next',event_type:'brief_updated',case_title:'Dinner <review>',created_at:'2026-10-09T10:00:00Z'};
+   const html=renderSourcingDesk([item()],{activity:{items:[event]}});
+   assert.equal((html.match(/class="regional-audit-event"/g)||[]).length,1);
+   assert.match(html,/class="command-updates" aria-label="Recent recorded activity"/);
+-  assert.match(html,/data-case="case-next" data-view="desk"><span>brief updated<\/span><strong>Dinner &lt;review&gt;<\/strong>/);
++  assert.match(html,/data-case="case-next" data-view="desk" title="Brief updated · Dinner &lt;review&gt; · 2026-10-09T10:00:00Z"/);
++  assert.match(html,/<strong>Brief updated<\/strong><span> · Dinner &lt;review&gt;<\/span>/);
++  assert.match(html,/<time datetime="2026-10-09T10:00:00Z">9 Oct · 14:00<\/time>/);
++  assert.match(html,/<small>UAE time<\/small>/);
++  assert.doesNotMatch(html,/Dinner <review>/);
+   assert.match(renderSourcingDesk([item()]),/No recorded activity available/);
+   assert.doesNotMatch(renderSourcingDesk([]),/class="regional-audit-event"/);
+ });
++
++test('activity keeps missing or malformed times unknown and retains a bounded recent list',()=>{
++  const events=Array.from({length:4},(_,index)=>({case_id:`case-${index}`,event_type:'brief_updated',case_title:'Event',created_at:index===0?null:index===1?'invalid': '2026-10-09T10:00:00Z'}));
++  const html=renderSourcingDesk([item()],{activity:{items:events}});
++  assert.equal((html.match(/class="regional-audit-event"/g)||[]).length,3);
++  assert.equal((html.match(/<time>Time not recorded<\/time>/g)||[]).length,2);
++  assert.doesNotMatch(html,/<time datetime="invalid"|data-case="case-3"/);
++});

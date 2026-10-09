@@ -1,0 +1,38 @@
+{
+  "artifact": "Saqr Settings redesign preview audit",
+  "date": "2026-10-08",
+  "status": "Review prototype verified; live implementation awaits bounded approval",
+  "baseline": "4ef9cb4",
+  "live_changes": "None. Only separate docs/reviews/2026-10-08-settings-redesign artifacts created.",
+  "source_validation": {
+    "artifacts": 8,
+    "brand_assets": 39,
+    "master_proposal_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "baseline_brand_assets_preserved": 31
+  },
+  "browser_verification": [
+    "All fifteen task pages rendered at measured 1280\u00d7800 with no horizontal page overflow; no missing images.",
+    "Appearance and architecture/research pages checked at measured 1440\u00d7900 and 1920\u00d71080; no horizontal page overflow. Normal browser size restored.",
+    "Search for mailbox filtered navigation to Connections; clearing restored all pages.",
+    "Theme selection updated the preview; dark text/link contrast was corrected during visual review.",
+    "Specialist detail dialog showed exact role responsibility; Escape closed and restored focus to the invoking role.",
+    "Configuration review displayed 365 \u2192 730 days and retained active category/jurisdiction plus reason; no real draft or activation created.",
+    "Missing NLP snapshot/reviewer blocked freezing and retained the draft.",
+    "Dataset request \u2192 permit \u2192 reviewer \u2192 draft \u2192 freeze \u2192 queue \u2192 reference existing result completed in prototype memory; seed 0 and negative finding were preserved.",
+    "Browser Back restored Appearance after navigating to Research overview.",
+    "No console warnings or errors observed."
+  ],
+  "prototype_limits": [
+    "This is a presentation and interaction review, not integrated implementation evidence.",
+    "Authentication, denied permissions, real API failures, last-administrator protection, live configuration validation, form/polling continuity and navigation guards require integration checks after approval.",
+    "Preview edits live in page memory, reset on reload and do not invoke recovery, send messages or execute evaluation jobs.",
+    "Master Proposal entry is citation/lock metadata. Other sources preview metadata for the existing allowlisted artifact routes.",
+    "Phone/tablet remains outside the approved product target."
+  ],
+  "screenshots": [
+    "appearance.jpg",
+    "architecture.jpg"
+  ],
+  "approval_scope": "CHANGESET.json",
+  "concurrent_work": "Other-chat Falcon v13.4 working edits were observed in brand, desk, styles, tests and implementation documents. This chat touched only its separate review folder. Fresh live-source status and preservation checks are required before implementing the approved Settings change."
+}

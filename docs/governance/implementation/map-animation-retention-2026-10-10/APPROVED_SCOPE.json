@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-10",
+  "request": "ok the scanner feel before was above the map, can we please check we retained all animations ?",
+  "existingAuthorization": "User previously requested restore all map animations properly and details, do not skip, and repair animation experience fundamentally. This is correction of omitted visual behavior inside that approved scope.",
+  "before": "Scanner is layer 1 below geography layer 2; 9s sweep uses linear timing instead of original cubic-bezier(.32,.02,.4,1). Important animation shorthand also resets inline regional halo delays to zero.",
+  "after": "Scanner overlays geography at layer 3, stays clipped inside map canvas, and remains pointer-transparent. Restore original 9s eased sweep. Restore 120ms regional halo staggering through a custom delay property. Audit every existing map effect in normal/reduced motion, compact/expanded/enlarged views.",
+  "required_sync": [
+    "web/src/workspace-appearance.css",
+    "web/src/cases/desk.js",
+    "web/src/index.html",
+    "web/src/app.js",
+    "web/tests/command-refinement.test.js",
+    "brand/BRAND_LOCK.json",
+    "brand/history/BRAND_LOCK.v13.17.json"
+  ],
+  "excluded": [
+    "New animations or artwork",
+    "Falcon lifecycle, resize mechanics, global chrome movement, navigation and layouts",
+    "Backend, real case writes, messages, academic sources and exports",
+    "Commit, push and deployment"
+  ],
+  "before_sha256": {
+    "web/src/workspace-appearance.css": "3dbd3d62cb0b5b9d16a15e352ec061a9a14a0caf4ddbb139802c497a155b3c95",
+    "web/src/cases/desk.js": "9d26b1259e9e5d874eae3e31372069a8a2dd9b7ef839a518cac91edb4ebd3eab",
+    "web/src/index.html": "e136ecf686f575e3b842d8a668bc2f26ebce093829b088e964205ec543731373",
+    "web/src/app.js": "3ac72f99dd858ccaf1e1c043405cd73a8b18b2bd12f56694fc59a5576d84058f",
+    "web/tests/command-refinement.test.js": "93a98ded036cff37cc0d34ff7fa8e400716aaaa78d94550e86e62f759f4aec7c",
+    "brand/BRAND_LOCK.json": "e8b09ef250f487f4c4dff00bbf61c8b8aaa66e7c82e5ae0e0a2a96fd77b3e250"
+  }
+}

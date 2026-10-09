@@ -1,0 +1,61 @@
+{
+  "status": "verified locally",
+  "result": "On-page Appearance shortcut shares existing Settings choices and ordered preference persistence.",
+  "changed_files": [
+    {
+      "file": "web/src/app.js",
+      "before_sha256": "c4858217f80b9015de904628637c32de2bcdddac938745026642472f7c32cab5",
+      "after_sha256": "f4375073231cc691687dd4b2306cdb4005fa65443e945929b9e678767783f0e4"
+    },
+    {
+      "file": "web/src/cases/desk.js",
+      "before_sha256": "8ba6b35e1e936c36fbbe7372ce08749741bcc20e778f577cd5397605969d0b0f",
+      "after_sha256": "aaf2de87f267a9d57d98aa53a979f8a222cbc17ec0d36344f4bfedc2a8a9bca0"
+    },
+    {
+      "file": "web/src/settings-center.js",
+      "before_sha256": "4d3ea70f840b22df854164493ed9f1284a1206aea3101cb7ade4e19ccea59ba1",
+      "after_sha256": "b7f8ace79733d5e0e558e1d511dc3eb467fe2ec34fa55cf1e1936c274bd9d453"
+    },
+    {
+      "file": "web/src/workspace-appearance.css",
+      "before_sha256": "f6b88714d6481f645f09b988da1198df60eed32676704d8d9a542cda214f9e68",
+      "after_sha256": "119248991ba873fdbc9c01ece9d34192581b8aa1e3f2af4834efdb2ec6e96335"
+    },
+    {
+      "file": "web/src/index.html",
+      "before_sha256": "c4c773619de187e7d6808515069ff5299fb56f9e27d51618f346c6a82a3be390",
+      "after_sha256": "bb9492c61c474efad2ae36217d05eea03b7678adb5a94f8a6aa5b24ab7a0c9c4"
+    },
+    {
+      "file": "web/tests/settings-effects.test.js",
+      "before_sha256": "37c0f59747091aa386897e730ceae944d03716c6f8b239bfb1d3ffa15f800028",
+      "after_sha256": "89252c4f143d8ac0a2cc4d508ecdb322a055d00453870fd5443a93f6df50f5a9"
+    },
+    {
+      "file": "web/tests/command-refinement.test.js",
+      "before_sha256": "f7f91fd48f19cd379b83c01cdfda3d42a4d7c594719d27393425c05abbf89035",
+      "after_sha256": "5282b41b042a846d6c95b33608928de72834c67a94a7e15ea0b5b18bc97b91b0"
+    },
+    {
+      "file": "brand/BRAND_LOCK.json",
+      "before_sha256": "061a907dcc813748a4c9f0e382b1a94899a95fdd5c50a8cd1eaa192378e3c344",
+      "after_sha256": "af171fa43297e336415afe1337157fd06fc64b14cdf879858f19b216aa4321d9"
+    }
+  ],
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": {
+      "passed": 86,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "source_lock": "unchanged and verified",
+    "active_copy_hashes": 19,
+    "brand_hashes": 41,
+    "browser_record": "docs/reviews/2026-10-09-command-appearance/BROWSER_VERIFICATION.json"
+  },
+  "scope_verification": "Changes limited to Command shortcut and native popover, shared display-choice lists, current preference selection synchronization, bounded save feedback/focus, styling, cache references and associated tests/records. Centred map dimensions, sourcing behavior, backend and source documents remain unchanged.",
+  "backend_tests": "Not repeated; no backend changes.",
+  "commit_push_deploy": "Not performed."
+}

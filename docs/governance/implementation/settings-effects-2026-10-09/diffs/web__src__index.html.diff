@@ -1,0 +1,22 @@
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -6,9 +6,10 @@
+     <meta name="theme-color" content="#f4f1e9" />
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/png" href="/src/assets/saqr-emblem.png?v=10-command" />
+-    <script src="/src/startup.js?v=20261009-integration-repairs"></script>
++    <script src="/src/startup.js?v=20261009-settings-effects"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-integration-repairs" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-settings-effects" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -285,6 +286,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261009-integration-repairs"></script>
++    <script type="module" src="/src/app.js?v=20261009-settings-effects"></script>
+   </body>
+ </html>

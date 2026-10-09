@@ -18,6 +18,7 @@ class ModelRequest:
     prompt_version: str = "v1"
     timeout_seconds: int | None = None
     reasoning_effort: str | None = None
+    max_output_tokens: int = 2048
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,9 @@ class ModelService(Protocol):
 
 
 class ModelUnavailable(RuntimeError):
-    pass
+    def __init__(self, message: str, *, attribution: dict[str, Any] | None = None):
+        super().__init__(message)
+        self.attribution = attribution or {}
 
 
 class UnavailableModelService:

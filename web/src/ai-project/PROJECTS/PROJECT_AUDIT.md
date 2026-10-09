@@ -2220,3 +2220,18 @@ Applied the exact 24-row preview following “approevd”; created `REQUIREMENTS
 Checks: complete StudyBook and project checks pass; Master browser QA 80 checks; five-view A4 parity 125 checks; desktop PDF download/error/retry QA 108 checks with 10 byte-verified downloads; 76 assessed PDF pages / 44 bookmarks pass layout audit. Master PDF 58 pages; desktop Master 55 sheets; Academic Plan 12 pages; capstone 9 pages. Protected NLP, Production and Appendix bytes and all prior archives/reviews remain intact. See [application report](REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/APPLICATION.md) and [controlled lock](REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json).
 
 Remaining scope boundary: the presentation’s older substantive study prose/notes remain unchanged by this identity/title-only approval and still contain the earlier capstone-question wording. Current authoritative study wording is verified in the Master, structured record, Academic Plan and capstone PDF. Broad slide-content reconciliation and the obsolete six-tab slideshow QA are not silently adopted. Mobile work remains deferred; data/compute/faculty dependencies and absence of empirical results remain explicit.
+
+
+## Approved Commercial Intelligence and agent workspaces — 9 October 2026
+
+The user approved source-linked offer review and the Commercial Intelligence Agent name, then clarified that each specialist needs controls for its intended job rather than an upload box. Reference v1.2 supersedes v1.1 for current representations. Historical approvals and locked references remain unchanged. See `REVIEWS/COMMERCIAL_INTELLIGENCE_2026-10-09/APPROVAL_AND_BASELINE.json` and the repository lock `docs/governance/reference-v1.2/SOURCE_LOCK.json`.
+
+
+## Approved specialist experience and bounded research — 9 October 2026
+
+Reference v1.3 supersedes v1.2 for the approved direct specialist workspaces, shared appearance settings and adaptive finite research loop. All five roles retain one case, shared Model Service, ACC, deterministic commercial controls and buyer authority. Academic questions, methods, assessments, brand authority and historical approvals remain unchanged. The full canonical text is mirrored into the active project record. Affected Production PDFs preserve their earlier pages and append the approved operating detail; the presentation adds two slides. Live source quality, permitted pilot use and prices remain unvalidated. See the repository approval and staged audit at `docs/governance/implementation/agent-workspaces-research-2026-10-09/` and lock at `docs/governance/reference-v1.3/SOURCE_LOCK.json`.
+
+
+## Approved Market Research methods — 9 October 2026
+
+Locked Master Proposal v1.4 extends the existing saved loop with five research activities: review relevant permitted records, discover additional suppliers, investigate candidates with exact claim sources, investigate material gaps and prepare supplier questions, then return supported findings and next actions. Earlier records remain dated leads requiring rechecks. Research saves supplier questions for Outreach and consumes explicitly linked current evidence for the same case and supplier when research continues. Internal-only findings establish no wider market coverage. The architecture UI retains the written concept and text visual with four other explanation slots reserved. Live provider activation, message delivery and automatic mailbox-triggered resumption remain outside this change. See `docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` in the active Saqr repository.

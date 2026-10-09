@@ -1,0 +1,319 @@
+{
+  "date": "2026-10-09",
+  "reference_version": "1.2",
+  "verification": {
+    "old_source_and_lock_unchanged": true,
+    "protected_research_and_brand_history_unchanged": true,
+    "historical_project_audit_preserved": true,
+    "historical_project_decisions_preserved": 17,
+    "noncommercial_source_sections_unchanged": {
+      "1": true,
+      "2": true,
+      "4": true,
+      "6": true,
+      "7": true,
+      "8": true,
+      "9": true,
+      "10": true,
+      "11": true
+    },
+    "current_application_agent_names_consistent": true,
+    "case_records_preserved_on_reload": true
+  },
+  "changed_tracked_files": {
+    "AGENTS.md": {
+      "before_sha256": "d3c3fa8f81f42dd9b0e922c38bada576d24333b92bd7492558832d924a2d89ba",
+      "after_sha256": "c6eba38a5fcd023d8fcad24c8bab1df64db0d28ed477452bfafe4bf140f81bff"
+    },
+    "backend/src/saqr/agents/commercial_comparison.py": {
+      "before_sha256": "da9f57d97935e7139e81c8b527358f1dc9aac088e9e42f361309f5071d8a58a8",
+      "after_sha256": "cc70d37d210490d20220bb1729f06200faea9276650a8b9ed4238f20b41c0af6"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before_sha256": "64289a95b4cc77b107efdeb4ba67dd99c39ae31373ecb1cdc4bbcb1593609b58",
+      "after_sha256": "d52884263e5e07c53aed1b74d2cbd8bcbc3460bebd035655c5d1c8a6fda40d4d"
+    },
+    "backend/src/saqr/contracts/schemas.py": {
+      "before_sha256": "7de499e09975c318595ce243fcf7d3e2af357f60d8735a2b2a8a45702cf20843",
+      "after_sha256": "a6ed7fcf777adbbcedb12a915e0c80b20134e038b64f7337414f786e55f69f38"
+    },
+    "backend/src/saqr/integrations/documents/parser.py": {
+      "before_sha256": "8c57c726961b6365760dbd579bdc0728548e5f743cea8eaee0a40788699cd364",
+      "after_sha256": "2637edd1f4799cfd77518a9e210bce7a3d9085ae0ba36cbfc2ce6bfb30b50ba9"
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before_sha256": "4eca1177052bc82f792304dbc1c66dc10ed52c6c8d491c769bf995078197d669",
+      "after_sha256": "a964f71722870ddd57194bab3d0b05007a48e71307accae22d8b378e3e99e14f"
+    },
+    "backend/src/saqr/model_service/service.py": {
+      "before_sha256": "274055d264470d28d78ea49fb49151ee9dd42212fe25b923ba90fcf5ab38d551",
+      "after_sha256": "8479e6992a8db75e8db3d60e9dc0a4eae28571f12fda95f587173936abe2718f"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "before_sha256": "9bd111f67604b15bb8509c46db7d12fa020d3a26a7db08c8143f7b88dd60a710",
+      "after_sha256": "ce7c5f0c1b6f919ba50fae236101fe6a3c8688811d3fd3a01c435fe81c24fc57"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "before_sha256": "8234bda5608c04c473b7578bebddd544fb9fae854d3df8db925d22a291573ab4",
+      "after_sha256": "1a1898ba2a95bb1d6c1b11a43df83f3165137b9d7e10a072ae2bca70857e1bb8"
+    },
+    "brand/BRAND_LOCK.json": {
+      "before_sha256": "f887c0b28e22a062698f9276181bbdb5a2a8019370954843cd1affee12074944",
+      "after_sha256": "f90b7b006c77835286fad3e8629feb4b40f2fa65118c2991b567a49fa7b0f979"
+    },
+    "docs/architecture.md": {
+      "before_sha256": "1b9743d0a318c5d45f517e6c42d6e5d475f41b196db876f330663f168bc0d862",
+      "after_sha256": "cfc63a7cc681fa16c0b7ffd30e425cb0a825a588dca2b4e248649ef14b0de835"
+    },
+    "docs/exports/README.md": {
+      "before_sha256": "f86ca5954c771cdb41991fd512ba2c9cef8d151e54f3026fa496753127c29cbb",
+      "after_sha256": "c7f28e8f7f4365fa7ed4cbd16d0f56b2a24b353c74ff887761be766c79a86346"
+    },
+    "docs/exports/autonomous-sourcing-ai-in-production-full-detail.pdf": {
+      "before_sha256": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893",
+      "after_sha256": "0bb51b11b093414b83d95151921f0dfce40f4beea8593f4c66d36f43e16e776b"
+    },
+    "docs/exports/autonomous-sourcing-presentation.pptx": {
+      "before_sha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f",
+      "after_sha256": "f42432318a3a1f75d8fb0f4c7294da213aa296dcf8fe3f4a8aee9ac02eb89a35"
+    },
+    "docs/exports/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf": {
+      "before_sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad",
+      "after_sha256": "7d91ad11ffb997bd98cfe05b8d19aff4db1cd2bc17b0576fe5f0f510b2d8e11d"
+    },
+    "docs/exports/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf": {
+      "before_sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+      "after_sha256": "a9af18bb7defeddb96c0a03ebb3e541a406789fa47e14ad22c6a27a663c8de23"
+    },
+    "web/package.json": {
+      "before_sha256": "66670b8fed7aa3e54dd5ac845ded3024c52c6bcb2029bd677868f458f2353577",
+      "after_sha256": "801f5c4f11f6706988a6972ad6940bdaeb2b9bad0625278761b762afa2c06c7b"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md": {
+      "before_sha256": "a92836879452dcb5996894c0d9038e0e622a00d7ee9d24a3eb4ca878310a1c0a",
+      "after_sha256": "835775975d8fc883185124246c64c2322f26384377eca9e4f0071cd563c96f4e"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": {
+      "before_sha256": "7681bb65e54c5c8b35ceff84eef415dcbff5cb357fde5fcbfea04c692c80a703",
+      "after_sha256": "d58bd9d7777d6bd89fa4f5446c8dede7245813cd8051d86f6b28eb06230f66ef"
+    },
+    "web/src/ai-project/PROJECTS/PROJECT_AUDIT.md": {
+      "before_sha256": "5594611105690289e49df12324008a007fd45767cbbd788f831ce56019056047",
+      "after_sha256": "ab59594dfaa4a08e4df5ee8893104d86b1a0851b9bf3e7df9cdf88f99557c3f7"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": {
+      "before_sha256": "e600d1db938cfcd89d929cce33ae70f6cc412abc303156247a0190a0e81a28e2",
+      "after_sha256": "efc7c4c703c0f0b7bcad32477c6cfd816b5e1ca8083d17dcb5b00f9b10ec922e"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-editorial-compression.json": {
+      "before_sha256": "8efad5a8861047492ef94dbaf2f3a9e08f222bf6726d3669e0408373c9676e7c",
+      "after_sha256": "58c4308ee9f60e07e92c3bb32b1a0839b00b12a6c805109603a68d475d2be3b1"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-information-architecture.json": {
+      "before_sha256": "15596495124439cf414ec571c90893a632db28c3121dea13c9a85d35ff0d9b9e",
+      "after_sha256": "9e0de74bc260994350a62d4e68bd602f4eb486ee4a626356cea5e6097ee4d15c"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/sourcing-production-visuals.json": {
+      "before_sha256": "5650bfffa2187f887d8a0d5b145da5a6a3cd0bd315e0ab37e0d932dcbc771b83",
+      "after_sha256": "865b820dc2f5847dd924167176d1cee1d1fe7e8ceacc102e5ced576026c80079"
+    },
+    "web/src/ai-project/autonomous-sourcing-presentation.pptx": {
+      "before_sha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f",
+      "after_sha256": "f42432318a3a1f75d8fb0f4c7294da213aa296dcf8fe3f4a8aee9ac02eb89a35"
+    },
+    "web/src/ai-project/project-data.js": {
+      "before_sha256": "c95d81ffa6f1f4d153cfa038b66027abf1e24114f440db08f991a202f2beaaca",
+      "after_sha256": "61f99a2d5d5d3875633cb359b60a53d8c0d557f242d4866cc54b809a02e022a3"
+    },
+    "web/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf": {
+      "before_sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+      "after_sha256": "a9af18bb7defeddb96c0a03ebb3e541a406789fa47e14ad22c6a27a663c8de23"
+    },
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf": {
+      "before_sha256": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893",
+      "after_sha256": "0bb51b11b093414b83d95151921f0dfce40f4beea8593f4c66d36f43e16e776b"
+    },
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-production.pdf": {
+      "before_sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad",
+      "after_sha256": "7d91ad11ffb997bd98cfe05b8d19aff4db1cd2bc17b0576fe5f0f510b2d8e11d"
+    },
+    "web/src/ai-project/sourcing-production-data.js": {
+      "before_sha256": "fecc8043c85dcde0cf560774aa20a9acb602985639d03fd32367a8f6505de75d",
+      "after_sha256": "c2b0fb87b9878a663f3690123533564969b690da0443a5dcd434c3cd3c3450ae"
+    },
+    "web/src/ai-project/sourcing-slides.js": {
+      "before_sha256": "b6404147ab3384f9967051bb081e246258954a137f448409f1f003a38b77a7b5",
+      "after_sha256": "21f3a714f8fd20498f221d699879d93849c4dbe15acb1ac7f819b61d622bcaf5"
+    },
+    "web/src/api.js": {
+      "before_sha256": "8a23a2148034e064745523ed060d17d35a475a39fbb97a8ae047d38ab5a5e587",
+      "after_sha256": "8959b13e2b51f2b36e5101b97861ccc90a4bcea0c439bfba696280c85043c503"
+    },
+    "web/src/app.js": {
+      "before_sha256": "0a7950fbcc759d841d3a737a13a6785c0a5a2bf716273c9155a49455bc7f18da",
+      "after_sha256": "608fd4315177d3e672dd06a698f68e613b37a62046777980b925f9c15baccc3e"
+    },
+    "web/src/cases/desk.js": {
+      "before_sha256": "9afed9aaf745019a4bb7b265ddc9a7f56177378318cfa6e421a77a0a8c13fc01",
+      "after_sha256": "b17fcd6396a32d464ce281079bb1375f6f3b96fa88e1500fc7e06d87a6620f83"
+    },
+    "web/src/cases/workspace.js": {
+      "before_sha256": "e60197f6c0f16ebe008f360c203a5a1c4c92bed8439d1a395981aea29c1ef84d",
+      "after_sha256": "2a486ee19730652cc8c10ccc1096ac713d6cfa84a8604ad0a73892f486bbd42b"
+    },
+    "web/src/comparisons/table.js": {
+      "before_sha256": "07c095bdc0bb7737221defc985fce4c779c020715825c3505b8716691a78ebab",
+      "after_sha256": "a703b6575d9cc3bcc87af3ef4cf4d39a88cea31f69b04d206f3e4cf50048c17b"
+    },
+    "web/src/components/workflow-view.js": {
+      "before_sha256": "3e39638751852c45fbc0aab8a657d6b17e8383a547aea403154122ccfa3edced",
+      "after_sha256": "72813735605bb033cb2d01676b2c7493e1a513c2fbf5efebe407eb237ae0b4e6"
+    },
+    "web/src/index.html": {
+      "before_sha256": "dcef8f1b202fa13ef8c431f5c2203feeda9c5551335145953f5a490d487fa63e",
+      "after_sha256": "a75415f0a1aa6dddd39e16960e65aea9a257b1a18d7a5e78c18c77c8836ac422"
+    },
+    "web/src/secondary-views.js": {
+      "before_sha256": "0ea9455ae6eaf3f2ceed5a3be27da23017ffae360c61d072b639e1de22b1dc92",
+      "after_sha256": "3b93bc551a78ca9b0d08e74c8e53245b3b35742b971774ab7b8484947cc79881"
+    },
+    "web/src/settings-center.js": {
+      "before_sha256": "59896bbf4bd801943069b101bb4fece47c06bd2c018c43356c9fdb80e257f74c",
+      "after_sha256": "3d4d674fb1c00aef7d8b15e97ceb2071b77d09bd2bd945ea36ac8ac436ceed47"
+    },
+    "web/src/settings-definition.js": {
+      "before_sha256": "60dd6ba7b71a3e943ce712ccf58454588ca27decf7630cc3389d3106b60e6dcf",
+      "after_sha256": "629c00fc5fb8210eebea73a5bac161423f85974d61471a602855e4a8a492030b"
+    },
+    "web/src/styles.css": {
+      "before_sha256": "b6a384f79fa11cf5a698671063e7528e1a940cf446699ffbfbca51e148d3ce1f",
+      "after_sha256": "e5d6434ff69161cb4fa1e2d95a69c8a0df8b97aa029991729e79eb556d3c2772"
+    },
+    "web/tests/ai-project-copy.test.js": {
+      "before_sha256": "1679bc713553033bccc5f9eda160c6f3d65b8f21349157c28b6b69ac9adf1016",
+      "after_sha256": "24d716a8ff3784254281aba1cebe8e85a2af820ffc49a54ef381953c602afdbd"
+    },
+    "web/tests/buyer-workspace.test.js": {
+      "before_sha256": "eab0f35bd41478c2cf04960f449e1397d2591fedd1eabeacfc3cf813d47aa594",
+      "after_sha256": "8a07baec0daecd2a55903ca16729c17f64d1db2e9047ac8754b78f8a0950710d"
+    },
+    "web/tests/settings-experience.test.js": {
+      "before_sha256": "2eb7494e9ff5ec02143a3f78d57287acc99a893d89e24c6cec6c65c7b4a506d2",
+      "after_sha256": "8b98a69fcfbf42315e06b40a5f001f2f21f016d218832545adbf8a6c3a7fdfe2"
+    }
+  },
+  "checks": {
+    "backend_pytest": "88 passed",
+    "web_check": "passed",
+    "web_test": "42 passed",
+    "web_build": "passed",
+    "private_benchmark": "67 priced lines + 30 included components; calculations and source-linked record passed",
+    "browser": "Brief draft without automatic save, explicit version 2 save with open questions retained; research attempt retained honestly; qualification; outreach controls; offer upload, source passage and record verified in isolated preview",
+    "presentation": "all six slides rendered and visually reviewed; package and layout validation passed"
+  },
+  "limits": [
+    "Live market search has no connected provider.",
+    "Supplier communication remains in the local sandbox.",
+    "Configured live K2 extraction has not been benchmark-validated in this change; deterministic fallback and replay model paths were checked.",
+    "Scanned PDFs need OCR outside this implementation; formula evaluation is not performed.",
+    "A benchmark offer and passing checks do not establish live event-category rollout, production readiness or research outcomes."
+  ],
+  "intentional_formatting": "One Markdown hard line break in copied proposal metadata is reported by git diff --check; it matches the canonical source.",
+  "new_files": {
+    "backend/migrations/007_agent_documents.sql": {
+      "sha256": "1c117cd84eaec708c5f35ee49fbf20801c721072fa3379cc4eafe457ddd926fb"
+    },
+    "backend/src/saqr/agents/commercial_analysis.py": {
+      "sha256": "492ab186da41ca04b984adffa7810cc58bb9914494f5b703ed72c7ce5346efbb"
+    },
+    "backend/src/saqr/contracts/commercial.py": {
+      "sha256": "647f8dc8b914ef432cf3b0981e63ea8ca8c134d5e8f77c932f8896c83164091c"
+    },
+    "backend/src/saqr/language/extraction/commercial.py": {
+      "sha256": "71e654770c08cf015013d18673074fbdc457ead98b4ec881c3abb5ffdd83c95a"
+    },
+    "backend/src/saqr/workflows/agent_documents.py": {
+      "sha256": "5d2c5f86ac5b3792f469c778f55b84f0df9ad4423b252e98df2d549d309f2e31"
+    },
+    "docs/exports/history/reference-v1.1/autonomous-sourcing-ai-in-production-full-detail.pdf": {
+      "sha256": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893"
+    },
+    "docs/exports/history/reference-v1.1/autonomous-sourcing-presentation.pptx": {
+      "sha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f"
+    },
+    "docs/exports/history/reference-v1.1/autonomous_sourcing_ai_in_production_assessment_summary_mohammad_abujafar.pdf": {
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    "docs/exports/history/reference-v1.1/autonomous_sourcing_master_proposal_mohammad_abujafar.pdf": {
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    "docs/governance/implementation/commercial-intelligence-2026-10-09/APPROVAL_AND_BASELINE.json": {
+      "sha256": "9ff1ca7a3604c309243523f618e0ecf0752353f863e6ab7f34f5d05545b34eaa"
+    },
+    "docs/governance/implementation/commercial-intelligence-2026-10-09/FINAL_AUDIT.md": {
+      "sha256": "7e4b606b3c74b2b3e888592b47c2bb0044065fc5564f6847fa9ea9d8c1dbcba3"
+    },
+    "docs/governance/implementation/commercial-intelligence-2026-10-09/LOCAL_RELOAD_VERIFICATION.json": {
+      "sha256": "100749142b00fbf93c012c5aa125e16dedaa90259bb1b637e448b334fac67b8c"
+    },
+    "docs/governance/implementation/commercial-intelligence-2026-10-09/PRIVATE_BENCHMARK_RESULT.json": {
+      "sha256": "fbb3fedb5377aad18363a06cfddfe9d622327d53efac610f2a7319207d843c06"
+    },
+    "docs/governance/reference-v1.2/ACTIVE_COPY_MANIFEST.json": {
+      "sha256": "f46fdaf2091d710c2cd2f1261fa487b23fed7e3955d041e852fcd15dd28233ef"
+    },
+    "docs/governance/reference-v1.2/EXPORT_LABEL_UPDATES.json": {
+      "sha256": "8b254a27dca9636300a2c097e91873cf9c5426281bbc4227e5c0a025a9e039fa"
+    },
+    "docs/governance/reference-v1.2/EXPORT_VALIDATION.json": {
+      "sha256": "f55a5d7e5f67728a1306dbccea83b823a058e5f53cdfb876e92c6b7a55c5a6c1"
+    },
+    "docs/governance/reference-v1.2/PRESENTATION_VALIDATION.json": {
+      "sha256": "f28e45973d0aab3ef4778684694c8d46e3941c13a241f15181ca34b7838804e5"
+    },
+    "docs/governance/reference-v1.2/SOURCE_LOCK.json": {
+      "sha256": "c40cbda7ce49420f73e94e08773200c397d90c728d5417fe5e4f5f01e3c27c0a"
+    },
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md": {
+      "sha256": "5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68"
+    },
+    "tests/integration/test_commercial_intelligence.py": {
+      "sha256": "9354821c7f05852be34aec9371bbf4d00a83c357a7e98a2a3bdb878cfb5dbb18"
+    },
+    "tests/unit/test_document_pages.py": {
+      "sha256": "d8243f1d6cb50eb4f8a885bd8bdcd11fbc48339f21c010b7d348f0a3a0a5e0db"
+    },
+    "web/src/agents/workspace.js": {
+      "sha256": "d2a7853542aa6dce41675ba718f71ad5994230b4b22603b2d12c72c64650c209"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md": {
+      "sha256": "5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68"
+    },
+    "web/src/ai-project/PROJECTS/REVIEWS/COMMERCIAL_INTELLIGENCE_2026-10-09/APPROVAL_AND_BASELINE.json": {
+      "sha256": "9ff1ca7a3604c309243523f618e0ecf0752353f863e6ab7f34f5d05545b34eaa"
+    },
+    "web/src/ai-project/history/reference-v1.1/autonomous-sourcing-presentation.pptx": {
+      "sha256": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f"
+    },
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/autonomous-market-research-and-supplier-sourcing-full.pdf": {
+      "sha256": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef"
+    },
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/autonomous-sourcing-ai-in-production-full-detail.pdf": {
+      "sha256": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893"
+    },
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/harness-executive-control-production.pdf": {
+      "sha256": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad"
+    },
+    "web/tests/agent-workspaces.test.js": {
+      "sha256": "78daa85141e70e18cd1382cf4b21eb0f4f0d9e95a4674dbbd1c9f97c81ac1c86"
+    }
+  },
+  "preexisting_untracked_review_directories_excluded": [
+    "docs/reviews/2026-10-08-ai-project-copy/",
+    "docs/reviews/2026-10-08-commercial-agent-reconciliation/",
+    "docs/reviews/2026-10-08-migration-verification/",
+    "docs/reviews/2026-10-08-settings-redesign/"
+  ],
+  "ui_proof": "Synthetic case screenshot saved outside the repository: saqr-agent-workspaces-verified.png",
+  "completed_authorized_scope": "Role-specific UI controls, commercial review capabilities, approved active naming and source synchronization. External source connections are explicitly outside this completed change."
+}

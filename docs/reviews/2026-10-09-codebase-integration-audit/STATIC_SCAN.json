@@ -1,0 +1,1139 @@
+{
+  "python_parse": {
+    "backend/src/saqr/worker.py": "parsed",
+    "backend/src/saqr/__init__.py": "parsed",
+    "backend/src/saqr/context/assessment.py": "parsed",
+    "backend/src/saqr/context/controller.py": "parsed",
+    "backend/src/saqr/context/__init__.py": "parsed",
+    "backend/src/saqr/context/builder.py": "parsed",
+    "backend/src/saqr/context/interventions.py": "parsed",
+    "backend/src/saqr/evidence/service.py": "parsed",
+    "backend/src/saqr/evidence/__init__.py": "parsed",
+    "backend/src/saqr/evidence/academic.py": "parsed",
+    "backend/src/saqr/evidence/reuse.py": "parsed",
+    "backend/src/saqr/contracts/research.py": "parsed",
+    "backend/src/saqr/contracts/__init__.py": "parsed",
+    "backend/src/saqr/contracts/schemas.py": "parsed",
+    "backend/src/saqr/contracts/commercial.py": "parsed",
+    "backend/src/saqr/workflows/recovery.py": "parsed",
+    "backend/src/saqr/workflows/actions.py": "parsed",
+    "backend/src/saqr/workflows/__init__.py": "parsed",
+    "backend/src/saqr/workflows/agent_documents.py": "parsed",
+    "backend/src/saqr/workflows/case_flow.py": "parsed",
+    "backend/src/saqr/workflows/market_research.py": "parsed",
+    "backend/src/saqr/workflows/outbox.py": "parsed",
+    "backend/src/saqr/agents/commercial_comparison.py": "parsed",
+    "backend/src/saqr/agents/sourcing_brief.py": "parsed",
+    "backend/src/saqr/agents/__init__.py": "parsed",
+    "backend/src/saqr/agents/qualification.py": "parsed",
+    "backend/src/saqr/agents/outreach_negotiation.py": "parsed",
+    "backend/src/saqr/agents/commercial_analysis.py": "parsed",
+    "backend/src/saqr/agents/market_research.py": "parsed",
+    "backend/src/saqr/language/__init__.py": "parsed",
+    "backend/src/saqr/observability/events.py": "parsed",
+    "backend/src/saqr/observability/__init__.py": "parsed",
+    "backend/src/saqr/storage/database.py": "parsed",
+    "backend/src/saqr/storage/__init__.py": "parsed",
+    "backend/src/saqr/storage/repository.py": "parsed",
+    "backend/src/saqr/integrations/__init__.py": "parsed",
+    "backend/src/saqr/controls/access.py": "parsed",
+    "backend/src/saqr/controls/__init__.py": "parsed",
+    "backend/src/saqr/controls/mandate.py": "parsed",
+    "backend/src/saqr/controls/settings.py": "parsed",
+    "backend/src/saqr/controls/identity.py": "parsed",
+    "backend/src/saqr/api/__init__.py": "parsed",
+    "backend/src/saqr/api/app.py": "parsed",
+    "backend/src/saqr/model_service/service.py": "parsed",
+    "backend/src/saqr/model_service/__init__.py": "parsed",
+    "backend/src/saqr/domain/models.py": "parsed",
+    "backend/src/saqr/domain/__init__.py": "parsed",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "parsed",
+    "backend/src/saqr/model_service/providers/__init__.py": "parsed",
+    "backend/src/saqr/integrations/mailbox/__init__.py": "parsed",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "parsed",
+    "backend/src/saqr/integrations/search/tavily.py": "parsed",
+    "backend/src/saqr/integrations/search/__init__.py": "parsed",
+    "backend/src/saqr/integrations/search/replay.py": "parsed",
+    "backend/src/saqr/integrations/documents/__init__.py": "parsed",
+    "backend/src/saqr/integrations/documents/parser.py": "parsed",
+    "backend/src/saqr/language/matching/__init__.py": "parsed",
+    "backend/src/saqr/language/matching/gates.py": "parsed",
+    "backend/src/saqr/language/retrieval/baselines.py": "parsed",
+    "backend/src/saqr/language/extraction/__init__.py": "parsed",
+    "backend/src/saqr/language/extraction/requirements.py": "parsed",
+    "backend/src/saqr/language/extraction/commercial.py": "parsed",
+    "evaluations/system/run.py": "parsed",
+    "evaluations/nlp/run.py": "parsed"
+  },
+  "js_sources": [
+    "web/src/settings-definition.js",
+    "web/src/startup.js",
+    "web/src/secondary-views.js",
+    "web/src/portfolio.js",
+    "web/src/settings-center.js",
+    "web/src/api.js",
+    "web/src/app.js",
+    "web/src/comparisons/table.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/sourcing-production-data.js",
+    "web/src/ai-project/project-data.js",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/sourcing-slides.js",
+    "web/src/ai-project/navigation.js",
+    "web/src/ai-project/sourcing-reference-appendix.js",
+    "web/src/ai-project/project-presentation.js",
+    "web/src/cases/desk.js",
+    "web/src/cases/workspace.js",
+    "web/src/cases/presentation.js",
+    "web/src/cases/authority.js",
+    "web/src/agents/research.js",
+    "web/src/agents/workspace.js",
+    "web/src/requests/form.js",
+    "web/src/components/source-inspector.js",
+    "web/src/components/workflow-view.js",
+    "web/src/components/k2-action.js",
+    "web/src/components/assistant-presence.js",
+    "web/src/ai-project/STUDYBOOK/APP/ai-brain/mind-map-data.js",
+    "web/scripts/build.mjs"
+  ],
+  "ui_data_attributes": {
+    "action": [
+      "web/src/secondary-views.js",
+      "web/src/secondary-views.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/comparisons/table.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/authority.js",
+      "web/src/cases/authority.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/k2-action.js",
+      "web/src/components/k2-action.js",
+      "web/src/components/k2-action.js",
+      "web/src/components/k2-action.js"
+    ],
+    "case": [
+      "web/src/secondary-views.js",
+      "web/src/secondary-views.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "system-case": [
+      "web/src/secondary-views.js"
+    ],
+    "error": [
+      "web/src/portfolio.js"
+    ],
+    "view": [
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/app.js",
+      "web/src/comparisons/table.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js",
+      "web/src/components/workflow-view.js"
+    ],
+    "tone": [
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "supplier": [
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/portfolio.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/agents/research.js"
+    ],
+    "evidence": [
+      "web/src/portfolio.js",
+      "web/src/comparisons/table.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/components/k2-action.js"
+    ],
+    "page": [
+      "web/src/portfolio.js"
+    ],
+    "settings-action": [
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js"
+    ],
+    "settings-page": [
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/app.js"
+    ],
+    "setting-key": [
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/app.js",
+      "web/src/app.js"
+    ],
+    "setting-value": [
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js"
+    ],
+    "id": [
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js",
+      "web/src/settings-center.js"
+    ],
+    "settings-case": [
+      "web/src/settings-center.js",
+      "web/src/app.js"
+    ],
+    "step": [
+      "web/src/settings-center.js"
+    ],
+    "settings-form": [
+      "web/src/settings-center.js"
+    ],
+    "visual-style": [
+      "web/src/app.js"
+    ],
+    "appearance": [
+      "web/src/app.js"
+    ],
+    "label": [
+      "web/src/app.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "tab": [
+      "web/src/app.js",
+      "web/src/app.js"
+    ],
+    "settings-discard": [
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js"
+    ],
+    "research-select": [
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/agents/research.js"
+    ],
+    "unsaved": [
+      "web/src/app.js"
+    ],
+    "generation": [
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/components/k2-action.js"
+    ],
+    "draft": [
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/components/k2-action.js"
+    ],
+    "draft-body": [
+      "web/src/app.js",
+      "web/src/components/k2-action.js"
+    ],
+    "field": [
+      "web/src/app.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/cases/workspace.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js"
+    ],
+    "desk-region": [
+      "web/src/app.js",
+      "web/src/app.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "person": [
+      "web/src/app.js",
+      "web/src/components/assistant-presence.js",
+      "web/src/components/assistant-presence.js"
+    ],
+    "new-supplier": [
+      "web/src/app.js",
+      "web/src/agents/workspace.js"
+    ],
+    "research-source": [
+      "web/src/app.js",
+      "web/src/agents/research.js"
+    ],
+    "research-detail": [
+      "web/src/app.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js",
+      "web/src/agents/research.js"
+    ],
+    "logout": [
+      "web/src/app.js",
+      "web/src/app.js"
+    ],
+    "open-supplier": [
+      "web/src/comparisons/table.js",
+      "web/src/cases/workspace.js",
+      "web/src/components/workflow-view.js"
+    ],
+    "sourcing-workspace": [
+      "web/src/ai-project/boot.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "production-visual": [
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "implementation-acc-visual": [
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/sourcing-production-data.js"
+    ],
+    "analysis": [
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/agents/workspace.js"
+    ],
+    "only": [
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js"
+    ],
+    "and-evaluation-plan": [
+      "web/src/ai-project/project-data.js"
+    ],
+    "growth": [
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-data.js"
+    ],
+    "download-group": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-pdf": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "pdf-filename": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "pdf-track": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "pdf-label": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "pdf-icon": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "pdf-status": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "academic-map-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "academic-journey": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-block": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "academic-learning-map": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-a4-keep-together": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-a4-keep-with-next": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "complete-proposal": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "academic-document": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "source-hash": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "academic-section": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "academic-role": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "academic-track": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "assessment": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "obligation": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "assessment-question": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-a4-page": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-a4-total": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-document-header": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-cover": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-sheet": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-section": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-proposal-document": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "owner-diverse-v2-2026-10-04": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "owner-filipina-v5-2026-10-04": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "owner-emirati-v3-2026-10-04": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-page-break-before": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "nlp-proposal-sheet": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "nlp-proposal-document": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "main-pages": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-proposal-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "blueprint-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "nlp-proposal-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "slide-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "academic-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "master-navigation": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "shared-navigation": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-navigation": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "implementation-navigation": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-ppt": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "reading-layout": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "header-design": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-square-shell": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "active-panel": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "document-context": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-export": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "production-pdf": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "project-id": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "product-identity": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-subtitle": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-author": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-semester": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-final-semester": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "header-course": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "header-course-code": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "header-instructor": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-status": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "default-status": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "sourcing-tab": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "sourcing-slides": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "sourcing-panel": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "sourcing-deck": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "implementation-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "appendix-jump": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "acc-reference-open": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "acc-reference-supplement": [
+      "web/src/ai-project/project-workspace.js"
+    ],
+    "proposal-top": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "appendix-citation": [
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "slide": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "previous": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "progress": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "next": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "notes-toggle": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "fullscreen": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "deck-status": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "notes-for": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "proposal-link": [
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js",
+      "web/src/ai-project/sourcing-slides.js"
+    ],
+    "appendix-document": [
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "appendix-sheet": [
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "appendix-concept": [
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js",
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "leakage": [
+      "web/src/ai-project/sourcing-reference-appendix.js"
+    ],
+    "applied-purpose": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "practical-motive": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "architecture-node": [
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "architecture-figure": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "reading-role": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "case-part": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "source-fragment": [
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "proposal-level": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "flow-list": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "proposal-visual": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "architecture-part": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "proposal-tone": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "proposal-type": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "proposal-align": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "flow-role": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "evaluation-figure": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "application-evidence": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "existing-solution": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "data-route": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "application-workflow": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "technical-motive": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "applied-scope": [
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "primary-topic": [
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "alignment": [
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "fit-review": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "faculty-fit": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "score-dimension": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "research-track": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "comparison-field": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "contribution": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "project-topic-map": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "topic-coverage-gap": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "selection-objective": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "overlap-rule": [
+      "web/src/ai-project/project-presentation.js"
+    ],
+    "selected": [
+      "web/src/cases/desk.js"
+    ],
+    "has-cases": [
+      "web/src/cases/desk.js"
+    ],
+    "agent-stage": [
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "desk-agent": [
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "desk-case": [
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "command-mode": [
+      "web/src/cases/desk.js"
+    ],
+    "selected-agent": [
+      "web/src/cases/desk.js"
+    ],
+    "desk-mode": [
+      "web/src/cases/desk.js",
+      "web/src/cases/desk.js"
+    ],
+    "mode": [
+      "web/src/cases/desk.js"
+    ],
+    "focus-agent": [
+      "web/src/cases/desk.js"
+    ],
+    "filter": [
+      "web/src/cases/desk.js"
+    ],
+    "message": [
+      "web/src/cases/workspace.js"
+    ],
+    "select-supplier": [
+      "web/src/cases/workspace.js"
+    ],
+    "document": [
+      "web/src/cases/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/components/k2-action.js"
+    ],
+    "question": [
+      "web/src/cases/workspace.js"
+    ],
+    "research-control": [
+      "web/src/agents/research.js"
+    ],
+    "research-result": [
+      "web/src/agents/research.js"
+    ],
+    "candidate-index": [
+      "web/src/agents/research.js"
+    ],
+    "analysis-source": [
+      "web/src/agents/workspace.js"
+    ],
+    "source-page": [
+      "web/src/agents/workspace.js"
+    ],
+    "source-excerpt": [
+      "web/src/agents/workspace.js"
+    ],
+    "agent": [
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js"
+    ],
+    "owner": [
+      "web/src/agents/workspace.js"
+    ],
+    "offer-line": [
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js"
+    ],
+    "offer-field": [
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/workspace.js"
+    ],
+    "requirement": [
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js"
+    ],
+    "question-answer": [
+      "web/src/requests/form.js",
+      "web/src/requests/form.js"
+    ],
+    "intake-stage": [
+      "web/src/requests/form.js",
+      "web/src/requests/form.js",
+      "web/src/requests/form.js"
+    ],
+    "intake-progress": [
+      "web/src/requests/form.js",
+      "web/src/requests/form.js"
+    ],
+    "recorded-stages": [
+      "web/src/components/workflow-view.js"
+    ],
+    "surface": [
+      "web/src/components/k2-action.js"
+    ],
+    "supplier-id": [
+      "web/src/components/k2-action.js"
+    ],
+    "center": [
+      "web/src/ai-project/STUDYBOOK/APP/ai-brain/mind-map-data.js"
+    ]
+  }
+}

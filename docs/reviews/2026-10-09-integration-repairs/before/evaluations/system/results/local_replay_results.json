@@ -1,0 +1,42 @@
+{
+  "evaluated_at": "2026-10-06T00:05:19+00:00",
+  "data_label": "development_fixture",
+  "runtime_model": "not_used_structured_replay",
+  "declared_load": {
+    "cases": 25,
+    "execution": "single_process_local",
+    "supplier_waiting_time_seconds": null
+  },
+  "processing": {
+    "elapsed_seconds": 0.5694,
+    "cases_per_second": 43.9023,
+    "case_latency_ms_p50": 20.6904,
+    "case_latency_ms_p95": 24.072,
+    "peak_resident_memory_mb": 53.9375,
+    "database_bytes": 655360
+  },
+  "queue": {
+    "initial_depth": 25,
+    "depth_after_each_batch": [
+      20,
+      15,
+      10,
+      5,
+      0
+    ],
+    "batch_size": 5
+  },
+  "reliability": {
+    "duplicate_events_ignored": 25,
+    "restart_case_count": 25,
+    "backup_restored_case_count": 25,
+    "rollback_preserved_cases": true,
+    "uncertain_sends_remaining": 0
+  },
+  "cost": {
+    "model_calls": 0,
+    "model_cost": "0",
+    "mailbox": "local_sandbox"
+  },
+  "claim_limit": "Local structured replay only; no external deployment, provider load or supplier waiting time was measured."
+}

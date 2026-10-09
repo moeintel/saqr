@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-10",
+  "result": "Passed",
+  "approval_scope": "APPROVED_SCOPE.json",
+  "final_diff": "SCOPED_DIFF.patch",
+  "changed_files": {
+    "web/src/cases/desk.js": "ab0d7c412ae94f5765e32783533338958ec550efd4bccfa73d8f83afc4037ae9",
+    "web/src/workspace-appearance.css": "793672c9f3dd600b9d8dd3013edbd303263d78f5f89c976f34906494bf6b42f4",
+    "web/src/settings-center.js": "5424256e64a96644516a09ee218c19cbfb30c8d7cc84a2b4916813a5a588671e",
+    "web/src/app.js": "e14f014702a94ebbe1731c1ffdcae659bd6c95e6a372bcc92d600e7259b15f1f",
+    "web/src/index.html": "442647bd8581ca34be2ab7565f0af60c3d2fb60bf6bd66ca970a568e47515d18",
+    "brand/BRAND_LOCK.json": "36d46f961451e891f92948559d363f91d360ce5acef9c29a94111f00c9193d46",
+    "web/tests/command-refinement.test.js": "efbb4d6b8b2227974dd563f03a17a3c53dea997f5087d671d98fbf4c284cb7ee",
+    "web/tests/buyer-workspace.test.js": "1977ce696dd780d85fd1f715040b63f68698144a02eb5ba2d95e247ded163c4c"
+  },
+  "verification": {
+    "frontend_check": "passed",
+    "frontend_tests": {
+      "passed": 90,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "git_diff_check": "passed",
+    "backend": "Unchanged; backend suite not required for this map-only UI change",
+    "browser_assertions": "passed; see browser-audit.json",
+    "appearance_combinations": 6,
+    "desktop_widths": [
+      1200,
+      1280,
+      1440
+    ],
+    "personal_reduced_motion": "Verified both compact and expanded",
+    "system_reduced_motion": "Existing unit coverage and scoped CSS media guard; operating-system preference was not changed"
+  },
+  "source_integrity": {
+    "canonical_sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "active_copy_files_verified": 19,
+    "falcon_assets_unchanged_verified": 28,
+    "brand_predecessor_verified": "13.15"
+  },
+  "proof": {
+    "desktop": "docs/reviews/2026-10-10-map-motion/command-desktop.png",
+    "expanded": "docs/reviews/2026-10-10-map-motion/expanded-map.png",
+    "browser": "docs/reviews/2026-10-10-map-motion/browser-audit.json"
+  },
+  "scope_review": "Restored full map motion and details, widened the map and synchronized previews, motion wording, cache, focused tests and brand record. Expanded map width, marker navigation and Escape fixes are directly required for correct restored map behavior. Earlier uncommitted work preserved.",
+  "exclusions_respected": [
+    "Global page transitions, sidebar scale, five roles and agent workflows",
+    "Backend, source facts, academic documents, viewer styles and exports",
+    "New artwork, continuous falcon flight loop, fabricated locations or execution",
+    "Commit, push, deployment, real runtime data or external messages"
+  ]
+}

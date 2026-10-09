@@ -1,5 +1,5 @@
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
-import { date, label, valueText } from "../cases/presentation.js?v=20261006-7";
+import { date, label, valueText } from "../cases/presentation.js?v=20261009-buyer-context-2";
 
 export function renderEvidenceSource(item, caseData) {
   const supplier = caseData.suppliers?.find((record) => record.id === item.supplier_id);

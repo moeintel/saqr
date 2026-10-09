@@ -19,7 +19,6 @@ dev:
     worker_pid_file="$run_dir/worker.pid"
     stop_file="$run_dir/stop.requested"
     mkdir -p "$run_dir"
-    rm -f "$stop_file"
 
     pid_matches() {
         local pid="$1"
@@ -47,9 +46,16 @@ dev:
 
     refuse_duplicate "$api_pid_file" "saqr-api" "API"
     refuse_duplicate "$worker_pid_file" "saqr-worker" "worker"
+    rm -f "$stop_file"
 
     api_pid=""
     worker_pid=""
+    remove_owned_pid() {
+        local file="$1" owner="$2"
+        if [[ -n "$owner" && -f "$file" && "$(cat "$file")" == "$owner" ]]; then
+            rm -f "$file"
+        fi
+    }
     cleanup() {
         trap - EXIT INT TERM HUP
         for pid in "$api_pid" "$worker_pid"; do
@@ -62,7 +68,9 @@ dev:
                 wait "$pid" 2>/dev/null || true
             fi
         done
-        rm -f "$api_pid_file" "$worker_pid_file" "$stop_file"
+        remove_owned_pid "$api_pid_file" "$api_pid"
+        remove_owned_pid "$worker_pid_file" "$worker_pid"
+        remove_owned_pid "$stop_file" "$api_pid"
         echo "Saqr development services stopped."
     }
     trap cleanup EXIT INT TERM HUP
@@ -119,7 +127,10 @@ stop:
     run_dir="$root/var/run"
     stopped=0
     mkdir -p "$run_dir"
-    touch "$run_dir/stop.requested"
+    api_pid="$(cat "$run_dir/api.pid" 2>/dev/null || true)"
+    worker_pid="$(cat "$run_dir/worker.pid" 2>/dev/null || true)"
+    printf '%s\n' "$api_pid" > "$run_dir/stop.requested"
+    stopped_pids=()
 
     stop_recorded_process() {
         local file="$1"
@@ -127,23 +138,35 @@ stop:
         local label="$3"
         [[ -f "$file" ]] || return 0
 
-        local pid command
-        pid="$(cat "$file")"
+        local pid="$4" command
         if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
             command="$(ps -p "$pid" -o command= 2>/dev/null || true)"
             if [[ "$command" == *"$expected"* ]]; then
                 kill "$pid"
                 echo "Stopping Saqr $label (PID $pid)..."
                 stopped=1
+                stopped_pids+=("$pid")
             else
                 echo "Ignored stale $label PID file; PID $pid belongs to another command."
             fi
         fi
-        rm -f "$file"
+        if [[ -f "$file" && "$(cat "$file")" == "$pid" ]]; then
+            rm -f "$file"
+        fi
     }
 
-    stop_recorded_process "$run_dir/api.pid" "saqr-api" "API"
-    stop_recorded_process "$run_dir/worker.pid" "saqr-worker" "worker"
+    stop_recorded_process "$run_dir/api.pid" "saqr-api" "API" "$api_pid"
+    stop_recorded_process "$run_dir/worker.pid" "saqr-worker" "worker" "$worker_pid"
+    for pid in "${stopped_pids[@]}"; do
+        for _ in {1..40}; do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 0.25
+        done
+        if kill -0 "$pid" 2>/dev/null; then
+            echo "Saqr process $pid has not exited; wait before restarting." >&2
+            exit 1
+        fi
+    done
 
     if [[ "$stopped" -eq 0 ]]; then
         rm -f "$run_dir/stop.requested"

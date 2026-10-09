@@ -1,0 +1,36 @@
+/* The copied document styles stay intact. Only the Saqr return strip replaces the StudyBook shell. */
+:root { --header-h:108px; --dock-h:0px; }
+.ai-project-header { grid-template-columns:180px minmax(0,1fr) auto; }
+.ai-project-return { display:flex; align-items:center; gap:16px; width:max-content; color:inherit; text-decoration:none; font:600 23px/1.2 var(--sans); }
+.ai-project-return img { width:48px; height:48px; object-fit:contain; }
+.ai-project-edition { color:var(--shell-muted); font:400 13px/1.6 var(--sans); text-align:right; }
+.ai-project-load-error { padding:calc(var(--header-h) + 32px) 32px 32px; color:#963d1d; }
+@media print { .ai-project-header,.skip-link { display:none!important; } :root { --header-h:0px; } }
+
+/* Approved desktop chrome refinement. Academic document and print styles stay intact. */
+@media screen and (min-width:821px) {
+  :root { --header-h:64px; --viewer-step:0px; }
+  html[data-viewer-text-scale="large"] { --viewer-step:2px; }
+  html[data-viewer-text-scale="larger"] { --viewer-step:4px; }
+  html[data-viewer-appearance="light"] .ai-project-header { --shell:#faf9f5; --shell-text:#1e2e37; --shell-muted:#626a6a; --shell-line:#e1e2db; }
+  html[data-viewer-appearance="dark"] .ai-project-header { --shell:#111c23; --shell-text:#f0eee7; --shell-muted:#a0adb1; --shell-line:#34414a; }
+  .global-view .ai-project-header { grid-template-columns:160px minmax(0,1fr) auto; gap:24px; padding-inline:28px; }
+  .ai-project-return { gap:10px; font-size:calc(15px + var(--viewer-step)); }
+  .ai-project-return img { width:36px; height:36px; }
+  .ai-project-header .location-readout strong { font-size:calc(15px + var(--viewer-step)); }
+  .ai-project-header .location-readout small,.ai-project-edition { font-size:calc(12px + var(--viewer-step)); }
+  .ai-project-header > * { animation:none; }
+  #main-content .sourcing-header-actions { grid-template-columns:repeat(3,calc(72px + var(--viewer-step)*6)); grid-template-rows:repeat(2,calc(72px + var(--viewer-step)*6)); width:calc(236px + var(--viewer-step)*18); height:auto; }
+  #main-content .sourcing-header-actions::after { left:calc(251px + var(--viewer-step)*18); }
+  /* The copied square navigation has fixed !important tracks; resize only its controls. */
+  #main-content .sourcing-tabs { grid-template-columns:repeat(3,calc(72px + var(--viewer-step)*6))!important; grid-template-rows:repeat(2,calc(72px + var(--viewer-step)*6))!important; }
+  #main-content .sourcing-tabs button { width:calc(72px + var(--viewer-step)*6); height:calc(72px + var(--viewer-step)*6); min-height:72px; font-family:var(--sans); line-height:1.3; letter-spacing:0; text-transform:none; padding:5px 2px; }
+  #main-content .sourcing-header-byline { grid-template-columns:repeat(4,minmax(0,1fr)) auto; }
+  #main-content .sourcing-header-byline>.sourcing-download { grid-column:5; gap:12px; width:auto; }
+  #main-content .sourcing-download .sourcing-button { flex:0 0 auto; width:auto; padding-inline:4px; }
+  #main-content :is(.sourcing-tabs button,.sourcing-download .sourcing-button),
+  #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-contents a { font-size:calc(12px + var(--viewer-step))!important; min-height:27px!important; }
+  #main-content .sourcing-tabs button :is(strong,span) { font-size:inherit; letter-spacing:0; text-transform:none; overflow-wrap:anywhere; }
+  #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-index-heading { font-size:calc(13px + var(--viewer-step))!important; }
+  .reduced-motion .sourcing-workspace * { scroll-behavior:auto!important; transition:none!important; }
+}

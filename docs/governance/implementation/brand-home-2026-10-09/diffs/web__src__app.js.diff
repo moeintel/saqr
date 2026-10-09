@@ -1,0 +1,17 @@
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -968,7 +968,14 @@
+ function openProjectDocuments() {
+   if (canNavigate()) location.assign(projectEntryPath(location.pathname + location.search + location.hash));
+ }
++function handleBrandHome(event) {
++  const link = event.target.closest("[data-brand-home]");
++  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++  event.preventDefault();
++  openDesk();
++}
+ function bindEvents() {
++  document.addEventListener("click", handleBrandHome);
+   bindRequestForm({
+     dialog: $("request-dialog"),
+     form: $("request-form"),

@@ -1,0 +1,57 @@
+{
+  "web/src/styles.css": {
+    "removed_width_variants": [
+      "(min-width: 1450px)",
+      "(max-width: 1150px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(max-width: 620px)",
+      "(max-width: 620px)",
+      "(max-width: 1150px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(max-width: 1050px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(max-width: 1180px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(max-width: 1100px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(max-width: 1100px)",
+      "(max-width: 820px)",
+      "(max-width: 620px)",
+      "(min-width: 1800px)",
+      "(min-width: 821px) and (max-width: 1300px)",
+      "(min-width:1500px)",
+      "(max-width:1250px)",
+      "(max-width:1050px)",
+      "(max-width: 1250px)",
+      "(max-width: 1000px)"
+    ],
+    "desktop_rules_now_unconditional_on_screen": [
+      "(min-width: 621px)",
+      "(min-width: 1280px)",
+      "(min-width: 821px)",
+      "(min-width: 821px)",
+      "(min-width: 1041px)",
+      "(min-width: 821px)",
+      "(min-width: 821px)"
+    ]
+  },
+  "web/src/workspace-appearance.css": {
+    "removed_width_variants": [
+      "(min-width:821px) and (max-width:1250px)"
+    ],
+    "desktop_rules_now_unconditional_on_screen": [
+      "(min-width:821px)"
+    ]
+  },
+  "web/src/ai-project/host.css": {
+    "removed_width_variants": [],
+    "desktop_rules_now_unconditional_on_screen": [
+      "screen and (min-width:821px)"
+    ]
+  }
+}

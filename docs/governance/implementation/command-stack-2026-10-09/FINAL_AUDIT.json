@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-09",
+  "status": "verified",
+  "approvedScope": "APPROVED_SCOPE.json",
+  "after_sha256": {
+    "web/src/cases/desk.js": "41138745e37927fda533414c03e95513d7c2c7d47394f4d3f8dbf77f00bee0e1",
+    "web/src/workspace-appearance.css": "36101e603a3da6d47c0f6e5b47130cedbaae3c76e0341fc64ab8dd196b3b2272",
+    "web/src/settings-center.js": "f0cca76a27e762c5f9a2909ebbc40836c3e4eeaf7a5f96e368630ecb19a0ced8",
+    "web/src/app.js": "3a86440b464c0618a7d08cde8379046fcd40dd7528d66da3600dfaa5927d5721",
+    "web/src/index.html": "c15f865679ee2814f27c619b66502ad0e75b43d978f30ca7e5cbef6295027c36",
+    "brand/BRAND_LOCK.json": "b1fa8ef5a9d89ef075fbab304e14a738cedb1a2129b69b7c7440e0d961537ead",
+    "web/tests/command-refinement.test.js": "bed80f78d0cc574d8e3b27807ac1158c9cd10c447117793767a49e2264e25eca"
+  },
+  "validation": {
+    "frontendTestsPassed": 87,
+    "frontendTestsFailed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "layout": "Map left; current work over activity right at 1440, 1280 and 760px viewport widths. Minimum canvas remains 1200px.",
+    "activity": "Three recorded events, single-row labels and dates; full case context and original timestamps retained. UAE time explicit. Missing/malformed timestamps remain unknown.",
+    "styles": "All three appearance styles retain same geometry, tested with Larger text. Settings miniatures place map left and work/activity stacked right.",
+    "firstVisit": "No invented activity; all five specialists remain available.",
+    "actions": "Activity opens exact recorded case. Expanded map retains seven regions.",
+    "proposalBytesVerified": true,
+    "activeCopyHashesVerified": 19,
+    "brandPredecessorBytesVerified": true
+  },
+  "screenshot": "docs/reviews/2026-10-09-command-stack/command-desktop.png",
+  "exclusionsVerified": [
+    "Sourcing behavior, queue ordering, evidence, case destinations and backend",
+    "Current compact text scale, sidebar width, five agent roles, desktop-only policy and minimal motion",
+    "Saved preferences, academic document content, viewer styling and exports",
+    "Commit, push, deployment and external messages"
+  ],
+  "notes": "Prior work preserved. Test preference changes and workflow navigation used isolated temporary fixtures; both fixture servers stopped and tabs closed. Viewport override reset. No backend edits or case data changes."
+}

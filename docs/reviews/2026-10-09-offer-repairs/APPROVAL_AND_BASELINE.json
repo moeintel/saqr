@@ -1,0 +1,85 @@
+{
+  "authorization": "User: fix all, following the supplied-offer full test and its concrete four-item before/after repair table",
+  "prior_review": "docs/reviews/2026-10-09-supplied-offer-full-test/FULL_TEST.md",
+  "scope": [
+    "Bind supplier facts to their actual source fields and preserve clauses",
+    "Correct clipped term references and duplicate/signature boundaries",
+    "Bound the existing K2 request and retain failed model attempts",
+    "Separate recorded work from completed work in progress indicators"
+  ],
+  "required_synchronization": [
+    "Commercial extraction/validation and record controls",
+    "PDF parser and focused tests",
+    "Shared model provider/service and call ledger",
+    "Journey/workflow rendering and frontend regression tests",
+    "Runtime entrypoint cache version and architecture implementation wording if affected",
+    "Recheck stored quotation facts when rebuilding a decision; mark unsupported facts HOLD without rewriting quotations",
+    "Both journey module importers receive the repaired cache version"
+  ],
+  "optional_deferred": [
+    "Larger offer evaluation set",
+    "New model routing or training",
+    "Live search or supplier sending",
+    "Mobile design"
+  ],
+  "excluded": [
+    "Locked proposal/brand/research scope changes",
+    "User quotation rewriting",
+    "Purchasing or supplier approval",
+    "New services or frameworks",
+    "Commit/push"
+  ],
+  "before_sha256": {
+    "backend/src/saqr/language/extraction/commercial.py": "71e654770c08cf015013d18673074fbdc457ead98b4ec881c3abb5ffdd83c95a",
+    "backend/src/saqr/contracts/commercial.py": "4b275ee1126326c276be192e7d1bed5c1b3fcae65ed9c16d49c1bc2b51f5d12b",
+    "backend/src/saqr/integrations/documents/parser.py": "bcb662565e1540984bd572d15ea3c718b98f6880eeba532307e1eba649662848",
+    "backend/src/saqr/model_service/service.py": "8479e6992a8db75e8db3d60e9dc0a4eae28571f12fda95f587173936abe2718f",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "a964f71722870ddd57194bab3d0b05007a48e71307accae22d8b378e3e99e14f",
+    "backend/src/saqr/workflows/agent_documents.py": "f1e06c93ce9fc9d40d23f4f6020bc51c39d3d2dbaf4146c291b2f5721ae3821c",
+    "backend/src/saqr/storage/repository.py": "223d563e4011e635543e66fcf238f0898456e659509eb91da6c1f52a6c8682a4",
+    "web/src/components/workflow-view.js": "72813735605bb033cb2d01676b2c7493e1a513c2fbf5efebe407eb237ae0b4e6",
+    "web/src/app.js": "9b3dc0e31fa53a2ef95324ab8131cfcb5947b46a0f4170b2d34b1a524d4dd150",
+    "web/src/index.html": "a08097bdc4ee712f3ffbeb62de9f8308b502a27e8a7c215e2fb94570d805972a",
+    "web/src/agents/workspace.js": "d2a7853542aa6dce41675ba718f71ad5994230b4b22603b2d12c72c64650c209",
+    "web/src/styles.css": "e5d6434ff69161cb4fa1e2d95a69c8a0df8b97aa029991729e79eb556d3c2772",
+    "tests/integration/test_commercial_intelligence.py": "9c0d8ee0af2c4e5b4db7ac9aa6b678a7f461b9c1de30f8d6ec4fb69775528444",
+    "tests/unit/test_document_pages.py": "d8243f1d6cb50eb4f8a885bd8bdcd11fbc48339f21c010b7d348f0a3a0a5e0db",
+    "tests/unit/test_model_service.py": "93f2fefc647492dee2bb41693621b2701b1fefee234c6e5451ab81fa43d467fb",
+    "web/tests/buyer-workspace.test.js": "8a07baec0daecd2a55903ca16729c17f64d1db2e9047ac8754b78f8a0950710d",
+    "docs/architecture.md": "cfc63a7cc681fa16c0b7ffd30e425cb0a825a588dca2b4e248649ef14b0de835",
+    "backend/src/saqr/agents/commercial_comparison.py": "f8a449950ba9827f7474f92c336417d26c809acc136e2354ea22e8f9f4e17985",
+    "backend/src/saqr/workflows/case_flow.py": "6c2663d0ada9deb01ad24404be5bfa63464c5f0f25fcc804ca101864f17e0889",
+    "web/src/cases/workspace.js": "e2b9685b7fa29f42e8e8b3b1e085ef8b8dd4011685bd1e3bc55d38ab69948f27"
+  },
+  "user_source_records": {
+    "cases": {
+      "count": 4,
+      "sha256": "2160bb249acac4acff02d79a813eabe969f9b976ee5fda237c0d670ef7889e55"
+    },
+    "requirement_versions": {
+      "count": 6,
+      "sha256": "9e14c9f91bb5d1040e7ad4c80c74562a191a28e3fc99a56ffd3ab0cd9365037c"
+    },
+    "suppliers": {
+      "count": 3,
+      "sha256": "5e39ce133d80106a34c489f1b06ceb3546bde0f79b6802e816ee79d4429b9a31"
+    },
+    "evidence": {
+      "count": 8,
+      "sha256": "b4aaec142851ed2caa1ecacbd66a3521d1c9e9b80807772ff75f0440fa851c71"
+    },
+    "quotations": {
+      "count": 5,
+      "sha256": "22c82e5007fb08a2eb902d986b48385990acd10cf99d3e0e23421c50531dc828"
+    },
+    "messages": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "documents": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "head": "23365294c51c13158371d17da4608766cebf9730"
+}

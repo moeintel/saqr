@@ -218,14 +218,14 @@ test("regional command presents recorded cases and the next real action", () => 
     execution: { case_processing: false, confirmed_executing_role: null, state: "not_started" },
   });
   const html = renderSourcingDesk([item]);
-  assert.match(html, /See the sourcing field before opening a case\./);
-  assert.match(html, /Where Saqr is working now\./);
-  assert.match(html, /Five specialists\./);
+  assert.match(html, /Your sourcing work, in focus\./);
+  assert.match(html, /Needs your attention/);
+  assert.match(html, /Use a specialist directly/);
   assert.match(html, /Sourcing Brief Agent/);
   assert.match(html, /Market Research Agent/);
   assert.match(html, /Qualification Agent/);
   assert.match(html, /Outreach &amp; Negotiation Agent/);
-  assert.match(html, /Commercial Comparison Agent/);
+  assert.match(html, /Commercial Intelligence Agent/);
   assert.match(html, /UAE-wide · emirate not specified/);
   assert.match(html, /brief needs your judgment/i);
   assert.match(html, /Commercial authority remains with the buyer/);
@@ -249,7 +249,7 @@ test("recorded command does not turn a processing case into a live specialist cl
   assert.match(html, /executing specialist role is not confirmed/i);
   assert.doesNotMatch(html, /Working now/);
   assert.match(html, /Processing cases/);
-  assert.match(html, /Roles assigned/);
+  assert.match(html, /1 assignment/);
 });
 
 test("portfolio workspaces preserve source context and controlled empty states", () => {
@@ -338,13 +338,8 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /Temperature-controlled courier contract/);
   assert.match(html, /Explore illustrative scenario/);
   assert.match(html, /Recorded cases/);
-  assert.match(html, /class="regional-map-scan"/);
-  assert.match(html, /class="regional-falcon-presence is-entering"/);
-  assert.match(html, /regional-map-panel"[^>]*>\s*<div class="regional-falcon-presence is-entering"[\s\S]*?<\/div>\s*<header>/);
-  assert.equal((html.match(/class="regional-falcon-frame/g) || []).length, 28);
-  for (let frame = 1; frame <= 28; frame += 1) {
-    assert.match(html, new RegExp(`al-hurr-v13-frame-${String(frame).padStart(2, "0")}\\.webp`));
-  }
+  assert.match(html, /class="regional-map-scan" aria-hidden="true"/);
+  assert.match(html, /regional-falcon-presence"/);
   assert.doesNotMatch(html, /al-hurr-v12-frame-/);
   assert.doesNotMatch(html, /al-hurr-wing-(?:up|upper-mid|mid|lower-mid|down)-v11\.png/);
   assert.doesNotMatch(html, /Replay flight/);
@@ -359,7 +354,8 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /data-focus-agent="all"/);
 
   const refreshedHtml = renderSourcingDesk([], { mode: "scenario" });
-  assert.match(refreshedHtml, /class="regional-falcon-presence"/);
+  assert.doesNotMatch(refreshedHtml, /regional-falcon-presence|class="regional-falcon-frame /);
+  assert.doesNotMatch(refreshedHtml, /class="regional-falcon-still"/);
   assert.doesNotMatch(refreshedHtml, /regional-falcon-presence is-entering/);
 });
 
@@ -519,12 +515,47 @@ test("a current decision package activates the recorded Decide stage", () => {
   assert.match(renderCaseJourney(item), /aria-current="step"[^>]*><span class="journey-index">05/);
 });
 
+test("a manually uploaded offer does not complete other agents", () => {
+  const item = caseRecord({
+    questions: [{status: "open", supplier_id: null, question: "Confirm buyer scope"}],
+    latest_decision_package: {
+      is_stale: false, status: "incomplete",
+      comparison: [{ supplier_id: "supplier-1", eligible: false,
+        gates: [{status: "unknown"}], unknowns: ["Currency unstated"] }],
+    },
+  });
+  assert.deepEqual(recordedJourney(item).completed, [false, false, false, false, false]);
+  const rail = renderCaseJourney(item);
+  const roles = renderWorkflow(item);
+  assert.doesNotMatch(rail + roles, /✓/);
+  assert.match(rail + roles, /Recorded · incomplete/);
+  assert.match(roles, /Uploading an offer does not complete the other agents/);
+});
+
+test("completion requires actual search, resolved checks and communication", () => {
+  const item = caseRecord({
+    run: { steps: { research: { status: "complete" } } },
+    messages: [{ direction: "outbound", status: "draft" }],
+    latest_decision_package: {
+      is_stale: false, status: "incomplete",
+      comparison: [{supplier_id: "supplier-1", gates: [{status: "unknown"}]}],
+    },
+  });
+  assert.deepEqual(recordedJourney(item).completed, [true, true, false, false, false]);
+  item.messages[0].status = "sent";
+  item.latest_decision_package.comparison[0].gates[0].status = "pass";
+  assert.deepEqual(recordedJourney(item).completed, [true, true, true, true, false]);
+  item.latest_decision_package.is_stale = true;
+  assert.equal(recordedJourney(item).completed[2], false);
+});
+
 test("case motion connects buyer outcome, supplier field and commercial outcome", () => {
   const html = renderWorkflow(caseRecord());
   assert.match(html, /BUYER OUTCOME/);
   assert.match(html, /SUPPLIER FIELD/);
   assert.match(html, /COMMERCIAL OUTCOME/);
-  assert.match(html, /Replay recorded journey/);
+  assert.match(html, /Show detail/);
+  assert.doesNotMatch(html, /replay-journey|Replay recorded journey/);
   assert.match(html, /does not expose hidden reasoning/);
 });
 

@@ -80,15 +80,15 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md',
-  sha256: '60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',
+  sha256: '7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],
     ['Market Research Agent', 'Search beyond familiar suppliers and verify relevant claims.'],
     ['Qualification Agent', 'Check eligibility, suitability and relevant risks.'],
     ['Outreach & Negotiation Agent', 'Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers.'],
-    ['Commercial Comparison Agent', 'Normalize offers, explain supported options and prepare the recommendation package.'],
+    ['Commercial Intelligence Agent', 'Read and structure offers, check costs and conditions, question unsupported scope or overlaps, use comparable price evidence when available, and prepare the commercial recommendation.'],
   ],
   responses:['continue','retrieve or re-ground','reconstruct context','revise the action','clarify','escalate','stop'],
   variants:['Strong fixed workflow','General tool-using agent with strong state and retrieval','Full context refresh','Same general agent with ACC'],

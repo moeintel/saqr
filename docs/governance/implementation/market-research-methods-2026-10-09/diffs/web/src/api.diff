@@ -1,0 +1,10 @@
+--- approval-baseline/web/src/api.js
++++ web/src/api.js
+@@ -111,6 +111,7 @@
+   startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
+   controlResearch: (id, body) => send(`${casePath(id)}/agents/research/control`, body),
+   saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),
++  answerResearchQuestion: (id, questionId, evidenceId) => send(`${casePath(id)}/agents/research/questions/${encodeURIComponent(questionId)}/answer`, {evidence_id:evidenceId}),
+   researchSearch: (id, query) => send(`${casePath(id)}/agents/research/search`, { query }),
+   recordOffer: (id, analysis, body) => send(`${casePath(id)}/agent-analyses/${encodeURIComponent(analysis)}/record`, body),
+   uploadDocument: (id, file, options = {}) => {

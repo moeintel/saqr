@@ -1,0 +1,27 @@
+--- a/backend/src/saqr/agents/commercial_comparison.py
++++ b/backend/src/saqr/agents/commercial_comparison.py
+@@ -148,7 +148,7 @@
+ 
+     eligible_rows = [row for row in rows if row.eligible and row.total is not None]
+     mixed_currencies = len({row.currency for row in eligible_rows}) > 1
+-    eligible_rows.sort(key=lambda row: row.total or Decimal("Infinity"))
++    eligible_rows.sort(key=lambda row: row.total)
+     if len(eligible_rows) >= minimum_comparable_quotes and not mixed_currencies:
+         selected = eligible_rows[0]
+         status = "decision_ready"
+--- a/backend/src/saqr/language/matching/gates.py
++++ b/backend/src/saqr/language/matching/gates.py
+@@ -24,7 +24,12 @@
+     elif operator == "contains":
+         passed = str(expected).casefold() in str(actual).casefold()
+     elif operator == "true":
+-        passed = bool(actual)
++        confirmed = actual if isinstance(actual, bool) else None
++        if isinstance(actual, str):
++            confirmed = {"true": True, "yes": True, "false": False, "no": False}.get(actual.strip().casefold())
++        if confirmed is None:
++            return GateResult(requirement["key"], label, GateStatus.UNKNOWN, expected, actual, "A confirmed yes/no answer is required", evidence_id)
++        passed = confirmed
+ 
+     status = GateStatus.PASS if passed else GateStatus.FAIL
+     explanation = f"Actual value {actual!r} {'meets' if passed else 'does not meet'} {operator} {expected!r}"

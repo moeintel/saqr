@@ -1,0 +1,276 @@
+# Saqr: Commercial Intelligence Agent
+
+## 1. Purpose
+
+Rename the existing **Commercial Comparison Agent** to:
+
+**Commercial Intelligence Agent**
+
+This agent is the final commercial reasoning layer within Saqr. It should not simply compare supplier quotations. Its role is to read supplier offers, structure commercial information, validate pricing, benchmark costs, detect risks and overlaps, and produce an evidence-based commercial recommendation.
+
+### Saqr Agent Architecture
+
+1. **Sourcing Brief Agent**  
+   Converts business requirements into a clear sourcing brief, specifications, commercial assumptions and evaluation criteria.
+
+2. **Market Research Agent**  
+   Identifies credible suppliers, market options, indicative pricing and relevant market intelligence.
+
+3. **Qualification Agent**  
+   Evaluates supplier eligibility, capability, risk, experience and compliance with mandatory requirements.
+
+4. **Outreach & Negotiation Agent**  
+   Manages supplier communication, RFQs, clarifications, negotiation rounds and revised offers.
+
+5. **Commercial Intelligence Agent**  
+   Reads and evaluates commercial proposals, benchmarks pricing, identifies issues and recommends the commercial action.
+
+---
+
+## 2. Commercial Intelligence Agent: Core Workflow
+
+### Inputs
+
+The agent should accept:
+
+- PDF quotations
+- Excel commercial offers
+- Word proposals
+- email content
+- multiple supplier offers
+- SOW / specification
+- internal historical PO and quotation data
+- procurement rules and thresholds
+- optional external market benchmarks
+
+### Processing Pipeline
+
+**Step 1: Document Understanding**
+
+Extract:
+
+- supplier name
+- currency
+- categories
+- line items
+- description
+- quantity
+- duration
+- unit
+- unit price
+- total price
+- discounts
+- taxes
+- management fees
+- payment terms
+- exclusions
+- assumptions
+- validity
+- cancellation terms
+- commercial conditions
+
+The original source text and page reference must remain linked to every extracted field.
+
+**Step 2: Normalization**
+
+Convert different supplier formats into a standard commercial schema:
+
+`Category | Item | Description | Quantity | Duration | Unit | Unit Rate | Total | Currency | Source | Confidence`
+
+Never compare raw supplier tables directly.
+
+**Step 3: Deterministic Validation**
+
+Use code, not the LLM, for:
+
+- multiplication
+- subtotal checks
+- VAT/tax calculations
+- discounts
+- percentage fees
+- currency normalization
+- category totals
+- price-per-unit calculations
+
+Example:
+
+`170 people × 2 days × AED 180 = AED 61,200`
+
+Flag any arithmetic inconsistency.
+
+**Step 4: Commercial Reasoning**
+
+Evaluate every line against five dimensions:
+
+1. **Need**: Is the item required?
+2. **Quantity**: Is the volume reasonable?
+3. **Rate**: Is the unit price competitive?
+4. **Structure**: Is there overlap or duplicate charging?
+5. **Terms**: Are the commercial conditions acceptable?
+
+The agent must also reason across lines.
+
+Example:
+
+If a supplier charges separately for:
+
+- project director
+- production manager
+- event manager
+- technical director
+
+and also charges a percentage **management fee**, flag potential overlapping management charges.
+
+**Step 5: Benchmarking**
+
+Use evidence in the following priority:
+
+1. MBZUAI historical purchases
+2. Previous quotations and tenders
+3. Framework agreements
+4. Comparable institutional purchases
+5. Supplier/catalogue pricing
+6. External UAE market data
+7. LLM estimate only as the lowest-confidence fallback
+
+Every benchmark must include:
+
+- source
+- date
+- benchmark value/range
+- comparison basis
+- confidence level
+
+Do not present unsupported market prices as facts.
+
+**Step 6: Risk and Opportunity Detection**
+
+Identify:
+
+- excessive pricing
+- unusually low pricing
+- vague "lot" pricing
+- duplicated scope
+- excessive management fees
+- abnormal payment terms
+- high advance payments
+- cancellation exposure
+- missing specifications
+- unsupported allowances
+- inconsistent units
+- commercial exclusions
+- hidden recurring costs
+- price escalation risk
+
+**Step 7: Recommendation**
+
+Output one clear decision:
+
+**APPROVE / NEGOTIATE / HOLD / REJECT**
+
+Each decision must include:
+
+- rationale
+- key issues
+- required clarification
+- negotiation actions
+- potential saving range
+- confidence level
+
+---
+
+## 3. Commercial Health Score
+
+Generate a score from 0–100 using:
+
+- Price competitiveness
+- Pricing transparency
+- Scope clarity
+- Commercial terms
+- Benchmark confidence
+- Duplication risk
+
+Example:
+
+**Commercial Health Score: 62/100 | HOLD**
+
+The score must be explainable. It should never replace the detailed analysis.
+
+---
+
+## 4. Required Output
+
+The agent should return:
+
+### Executive Summary
+Supplier, total price, major commercial observations and decision.
+
+### Normalized Commercial Table
+Structured version of the full offer.
+
+### Commercial Flags
+Ranked as:
+
+- Critical
+- High
+- Medium
+- Low
+
+### Benchmark Analysis
+Quoted price versus internal/external benchmarks.
+
+### Negotiation Opportunities
+Example:
+
+**Management cost structure**  
+Potential saving: AED 60k–100k  
+Action: Request consolidation of management resources within agency fee.
+
+### Supplier Clarification Questions
+Automatically generate targeted commercial questions.
+
+### Recommendation
+**HOLD**
+
+Reason: Management structure requires clarification, several material cost items lack adequate breakdown, and selected rates require competitive validation.
+
+---
+
+## 5. Technical Design Principles
+
+- LLM handles language understanding and commercial reasoning.
+- Python/business rules handle calculations.
+- Retrieval layer provides internal procurement history.
+- Structured JSON outputs should sit behind the user interface.
+- Every conclusion must link back to evidence.
+- Use confidence scoring for extracted and inferred information.
+- Never fabricate missing information.
+- Mark missing information as `UNKNOWN`.
+- Human approval is mandatory before supplier communication or award recommendation is actioned.
+- Maintain a full audit trail of extracted data, benchmarks, reasoning, user overrides and final decisions.
+
+---
+
+## 6. Product Positioning
+
+The Commercial Intelligence Agent is **not a quotation comparison tool**.
+
+Its purpose is to build institutional commercial intelligence.
+
+Over time, Saqr should learn:
+
+- what MBZUAI historically paid
+- normal pricing by category
+- supplier pricing behaviour
+- typical negotiation ranges
+- final negotiated versus initial pricing
+- recurring commercial risks
+- supplier performance after award
+
+This creates a procurement intelligence layer that improves with every sourcing event.
+
+### Primary V1 User Journey
+
+**Upload commercial proposal → extract → normalize → validate → benchmark → identify risks → recommend negotiation → human review**
+
+This should be the first implementation target for the Commercial Intelligence Agent.

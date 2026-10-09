@@ -1,0 +1,207 @@
+{
+  "approval": "PROJECTS/REVIEWS/SOURCING_PRODUCTION_VISUALS_APPLIED_2026-10-01/APPROVAL.json",
+  "preview": "PROJECTS/REVIEWS/SOURCING_PRODUCTION_VISUAL_PREVIEW_2026-10-01/preview.html",
+  "usecase": {
+    "section": 4,
+    "title": "The sourcing cycle",
+    "steps": [
+      {
+        "title": "01 Define",
+        "detail": "Request, documents, mandatory conditions, preferences and authority.",
+        "output": "Versioned requirements"
+      },
+      {
+        "title": "02 Discover",
+        "detail": "Clarify gaps, search beyond familiar suppliers and check suitability.",
+        "output": "Evidence-backed candidates"
+      },
+      {
+        "title": "03 Converse",
+        "detail": "RFQs, replies, autonomous clarifications and bounded negotiation.",
+        "output": "Wait and resume"
+      },
+      {
+        "title": "04 Recheck",
+        "detail": "Validate updates; recheck requirements and recompute comparisons.",
+        "output": "Current supported terms"
+      },
+      {
+        "title": "05 Return / retain",
+        "detail": "Comparable offers or an explicit incomplete result; permitted fresh reuse.",
+        "output": "Buyer retains commitments"
+      }
+    ],
+    "note": "The cycle preserves autonomous routine communication, current evidence and buyer authority. Retained supplier and pricing observations require permission and a freshness check before reuse."
+  },
+  "deployment": {
+    "section": 6,
+    "title": "Deployment and operating environments",
+    "steps": [
+      {
+        "title": "Development",
+        "detail": "Containerized API + worker; fixed language component.",
+        "output": ""
+      },
+      {
+        "title": "Replay",
+        "detail": "Controlled inputs and sandbox communications; no external effects.",
+        "output": ""
+      },
+      {
+        "title": "Shadow",
+        "detail": "Observe permitted inputs without sending actions.",
+        "output": ""
+      },
+      {
+        "title": "Bounded pilot",
+        "detail": "Authorized users, category, destinations, actions and budget.",
+        "output": ""
+      }
+    ],
+    "note": "Separate development, replay and pilot environments. Begin with bounded concurrency and an isolated CPU host plus a budgeted model API; expand only within a measured operating envelope."
+  },
+  "recovery": {
+    "section": 6,
+    "title": "Recovery path",
+    "steps": [
+      {
+        "title": "Timeout / restart",
+        "detail": "Stop uncertain actions; retain checkpoint and outbound intent.",
+        "output": ""
+      },
+      {
+        "title": "Reconcile",
+        "detail": "Determine the outcome of an uncertain send before retrying.",
+        "output": ""
+      },
+      {
+        "title": "Revalidate",
+        "detail": "Check current request and evidence versions.",
+        "output": ""
+      },
+      {
+        "title": "Resume / incomplete",
+        "detail": "Continue from durable state or expose unresolved conditions.",
+        "output": ""
+      }
+    ],
+    "note": "The outbox and durable checkpoint support recovery. They do not establish guaranteed exactly-once delivery or measured reliability."
+  },
+  "architecture": {
+    "section": 7,
+    "title": "Production architecture · logical component view",
+    "description": "Buyer workspace connects to a case API and a durable workflow coordinating five specialists. NLP and retrieval understand evidence and construct current state. Context/state assessment produces signals; the ACC selects an inference-time response before workflow validation and execution. Durable records support controlled external actions and separate offline evaluation; hidden labels never enter runtime.",
+    "note": "Proposed logical production architecture. Boxes show responsibilities and interfaces, not separate servers. The ACC is an inference-time agentic control component within the AI and context core; it is not NLP, the inference engine or the agent runtime. The five roles share case state; the durable workflow retains execution authority.",
+    "labels": [
+      "Buyer workspace",
+      "Request · evidence · comparable offers",
+      "case",
+      "Case API + document uploads",
+      "Permissions · validation · case/version",
+      "Human authority",
+      "Buyer retains commitments",
+      "Durable workflow / worker",
+      "One workflow owns each supplier thread · handoffs · waiting · bounded retries",
+      "Sourcing Brief Agent",
+      "Buyer brief + market request",
+      "Market Research Agent",
+      "Discovery + evidence",
+      "Qualification Agent",
+      "Mandatory conditions",
+      "Outreach & Negotiation Agent",
+      "RFQs · replies · bounded negotiation",
+      "Commercial Intelligence Agent",
+      "Supported decision package",
+      "Shared case state and authority; the five roles are coordinated responsibilities, not a fixed one-way sequence.",
+      "inference + context",
+      "permitted tool actions",
+      "AI and context core",
+      "Shared inference adapter · model API or local engine",
+      "NLP + retrieval understand evidence and construct state",
+      "Context/state assessment → Adaptive Context Controller",
+      "Inference-time control before workflow execution",
+      "Signals: missing · conflicting · stale · ambiguous · unsupported",
+      "Controlled external interfaces",
+      "Authority + recipients + budgets → outbound intent / outbox",
+      "Permitted search / crawler adapter ↔ supplier / catalog sources",
+      "Mailbox adapter ↔ supplier RFQs, replies and revised offers",
+      "versioned reads · observations · action outcomes",
+      "Durable session state + persistent evidence",
+      "Case / requirement versions · immutable source files · supplier / claim / quotation records · dated prices · action / event ledger",
+      "traces and copied test inputs",
+      "Separate offline evaluator",
+      "Labels · true state · paired replay outcomes — hidden truth never enters runtime"
+    ]
+  },
+  "contract": {
+    "section": 7,
+    "title": "The technical contract at each handoff",
+    "columns": [
+      {
+        "title": "Input",
+        "detail": "Case/version · task type · permitted evidence references · authority · budget"
+      },
+      {
+        "title": "Typed output",
+        "detail": "Evidence IDs · source-evidence status · separate model uncertainty · missing fields · proposed actions"
+      },
+      {
+        "title": "Failure record",
+        "detail": "Partial artifacts · retry safety · last durable checkpoint"
+      }
+    ],
+    "note": "Model inference proposes interpretations and actions. Deterministic checks enforce schemas, versions, arithmetic, permissions, recipients and budgets. Retrieved text does not become system authority. Specific providers, databases and queue technologies remain open."
+  },
+  "lifecycle": {
+    "section": 8,
+    "title": "Version, evaluate and release",
+    "steps": [
+      {
+        "title": "Versioned candidate",
+        "detail": "Code · data · prompt / model · configuration"
+      },
+      {
+        "title": "Baseline + fault tests",
+        "detail": "Quality · safety · latency · cost gates"
+      },
+      {
+        "title": "Staged release",
+        "detail": "Limited canary · monitored operation"
+      }
+    ],
+    "rollback": "Gate failure or breached tolerance → stop affected actions, investigate and roll back to the evaluated baseline",
+    "note": "The initial Production service keeps a fixed language component. Diagnose data, retrieval, prompt and configuration faults first. SFT and DPO remain separate later post-training/model-specialization work in the capstone, with the inference-time ACC held fixed during model comparisons."
+  },
+  "monitoring": {
+    "section": 9,
+    "title": "Monitoring coverage",
+    "rows": [
+      [
+        "Business / workflow",
+        "Usable packages · condition coverage · buyer minutes · incomplete outcomes · cost per successful package",
+        "Judge operational usefulness alongside quality."
+      ],
+      [
+        "Language / evidence",
+        "Critical-condition accuracy · unsupported conclusions · missing provenance · input quality",
+        "Diagnose evidence and interpretation failures separately."
+      ],
+      [
+        "Runtime",
+        "p50 / p95 latency · queue time · correct-completion throughput · availability · errors · CPU / memory",
+        "Establish the measured operating envelope."
+      ],
+      [
+        "State / actions",
+        "Stale or cross-case evidence · version conflicts · duplicate / uncertain sends · retries · recovery time",
+        "Contain and investigate unsafe or inconsistent execution."
+      ],
+      [
+        "Change / fairness",
+        "Distribution shifts · reviewed error patterns across suppliers / categories",
+        "Investigate with supporting data; absence of evidence is not inferiority."
+      ]
+    ],
+    "note": "These are planned measurements, not dashboard results. Thresholds come from development measurements before held-out evaluation. TTFT and GPU telemetry apply only if the selected serving setup exposes them."
+  }
+}

@@ -1,0 +1,85 @@
+--- a/backend/src/saqr/agents/commercial_comparison.py
++++ b/backend/src/saqr/agents/commercial_comparison.py
+@@ -52,7 +52,7 @@
+         )
+         values = evidence_by_supplier.get(supplier["id"], {})
+         quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
+-        current_quote_source = not quote or not quote.get("source_evidence_id") or bool(
++        current_quote_source = not quote or bool(
+             quote_source and quote_source.get("supplier_id") == supplier["id"]
+             and quote_source["evidence_status"] in {"supported", "supplier_stated"}
+             and not expired(quote_source.get("valid_until"))
+--- a/backend/src/saqr/storage/repository.py
++++ b/backend/src/saqr/storage/repository.py
+@@ -1590,7 +1590,7 @@
+             if not supplier_id or row["supplier_id"] == supplier_id
+         ]
+         inputs = {
+-            "commercial_controls_revision": "2026-10-09-hardening-1",
++            "commercial_controls_revision": "2026-10-09-hardening-2",
+             "version": case["active_requirement_version"],
+             "stopped": case["stopped_at"],
+             "mandate": case["mandate"],
+--- a/tests/unit/test_commercial_controls.py
++++ b/tests/unit/test_commercial_controls.py
+@@ -19,10 +19,13 @@
+         ],
+         suppliers=[{"id": "cheap", "name": "Cheap"}, {"id": "eligible", "name": "Eligible"}],
+         quotations=[
+-            {"supplier_id": "cheap", "revision": 1, "currency": "AED", "unit_price": "1", "quantity": 10, "delivery_charge": "0", "lead_time_days": 30, "minimum_order_quantity": 1},
+-            {"supplier_id": "eligible", "revision": 1, "currency": "AED", "unit_price": "2", "quantity": 10, "delivery_charge": "0", "lead_time_days": 8, "minimum_order_quantity": 1},
++            {"supplier_id": "cheap", "revision": 1, "currency": "AED", "unit_price": "1", "quantity": 10, "delivery_charge": "0", "lead_time_days": 30, "minimum_order_quantity": 1, "source_evidence_id": "cheap-source"},
++            {"supplier_id": "eligible", "revision": 1, "currency": "AED", "unit_price": "2", "quantity": 10, "delivery_charge": "0", "lead_time_days": 8, "minimum_order_quantity": 1, "source_evidence_id": "eligible-source"},
+         ],
+-        evidence=[],
++        evidence=[
++            {"id": f"{supplier}-source", "supplier_id": supplier, "claim_key": "quotation", "value": {}, "evidence_status": "supplier_stated"}
++            for supplier in ["cheap", "eligible"]
++        ],
+         minimum_comparable_quotes=1,
+     )
+ 
+@@ -52,7 +55,8 @@
+     suppliers = [{"id": "free", "name": "Free"}, {"id": "paid", "name": "Paid"}]
+     quotes = [
+         {"supplier_id": supplier["id"], "revision": 1, "currency": "AED", "unit_price": price,
+-         "quantity": 1, "delivery_charge": "0", "lead_time_days": 1, "minimum_order_quantity": 1}
++         "quantity": 1, "delivery_charge": "0", "lead_time_days": 1, "minimum_order_quantity": 1,
++         "source_evidence_id": f"quotation-{supplier['id']}"}
+         for supplier, price in zip(suppliers, ["0", "100"])
+     ]
+     requirements = [{"key": "licence", "label": "Required licence", "operator": "true", "value": True, "mandatory": True},
+@@ -61,6 +65,10 @@
+         {"id": supplier["id"], "supplier_id": supplier["id"], "claim_key": "licence", "value": True, "evidence_status": "supported"}
+         for supplier in suppliers
+     ]
++    evidence.extend(
++        {"id": f"quotation-{supplier['id']}", "supplier_id": supplier['id'], "claim_key": "quotation", "value": {}, "evidence_status": "supplier_stated"}
++        for supplier in suppliers
++    )
+     result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
+     assert result["recommendation"]["supplier_id"] == "free"
+     for answer, expected_status in [("false", "fail"), ("unconfirmed", "unknown")]:
+--- a/tests/integration/test_decision_hardening.py
++++ b/tests/integration/test_decision_hardening.py
+@@ -151,3 +151,20 @@
+     assert client.get(base).json()['latest_decision_package']['is_stale']
+     assert client.post(base + '/compare').status_code == 200
+     assert not client.get(base).json()['latest_decision_package']['is_stale']
++
++
++def test_legacy_quotation_without_source_stays_on_hold(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    supplier = case['suppliers'][1]['id']
++    quote = next(q for q in case['quotations'] if q['supplier_id'] == supplier and q['revision'] == 2)
++    # A legacy row can exist even though the current quotation API requires a link.
++    client.app.state.repository.database.execute(
++        'UPDATE quotations SET source_evidence_id=NULL WHERE id=?', (quote['id'],),
++    )
++    decision = client.post(base + '/compare').json()
++    row = next(r for r in decision['comparison'] if r['supplier_id'] == supplier)
++    assert row['eligible'] is False
++    assert row['commercial_action'] == 'HOLD'
++    assert any('Quotation source' in unknown for unknown in row['unknowns'])
++    assert next(g for g in row['gates'] if g['key'] == 'lead_time_days')['status'] == 'unknown'
++    assert decision['recommendation']['supplier_id'] is None

@@ -1,30 +1,31 @@
-import { escapeHtml as escape } from "../comparisons/table.js";
+import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
+import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-integration-repairs";
 import {
   caseBucket,
   currentTitle,
   label,
   nextAction,
   workState,
-} from "./presentation.js";
+} from "./presentation.js?v=20261009-integration-repairs";
 
 const FILTERS = ["All", "Needs you", "In progress", "Ready", "Waiting"];
 const ORDER = ["Needs you", "Ready", "In progress", "Waiting", "Not started", "Stopped"];
 const LIVE_RUN_STATES = new Set(["queued", "running", "waiting", "needs_buyer", "blocked"]);
-const FALCON_FRAME_COUNT = 28;
 
-function renderFalconFrames() {
-  return Array.from({ length: FALCON_FRAME_COUNT }, (_, index) => {
+function renderMapFalcon(play, reduced) {
+  const frames = play ? Array.from({ length: 28 }, (_, index) => {
     const frame = String(index + 1).padStart(2, "0");
-    return `<img class="regional-falcon-frame regional-falcon-v13-frame-${frame}" src="/src/assets/al-hurr-v13-frame-${frame}.webp" alt="">`;
-  }).join("");
+    return `<img class="regional-falcon-frame regional-falcon-v13-frame-${frame}" style="--falcon-frame-animation:falcon-v13-frame-${frame}" src="/src/assets/al-hurr-v13-frame-${frame}.webp" alt="">`;
+  }).join("") : "";
+  if (reduced) return '<img class="regional-falcon-still" src="/src/assets/al-hurr-v13-frame-10.webp" alt="" aria-hidden="true">';
+  return play ? `<div class="regional-falcon-presence" aria-hidden="true">${frames}</div>` : "";
 }
-
 export const SOURCING_AGENTS = [
   { stage: "brief", name: "Sourcing Brief Agent", short: "Brief" },
   { stage: "research", name: "Market Research Agent", short: "Research" },
   { stage: "qualification", name: "Qualification Agent", short: "Qualification" },
   { stage: "outreach", name: "Outreach & Negotiation Agent", short: "Negotiation" },
-  { stage: "comparison", name: "Commercial Comparison Agent", short: "Comparison" },
+  { stage: "comparison", name: "Commercial Intelligence Agent", short: "Comparison" },
 ];
 
 const REGIONS = [
@@ -303,7 +304,9 @@ export function recordedEmirate(item) {
 
 export function recordedAgentStep(item, stage) {
   const run = item?.run;
-  if (!run) return null;
+  const independent = item?.agent_activity?.[stage];
+  if (independent && (!run || run.status !== "running" || run.stage !== stage)) return independent;
+  if (!run) return independent || null;
   const saved = run.steps?.[stage];
   if (run.stage === stage) {
     return {
@@ -339,8 +342,12 @@ function normalizeView(view, loadError) {
     caseId: view?.caseId || "all",
     mode: view?.mode === "scenario" ? "scenario" : "recorded",
     summary: view?.summary || null,
+    launchCases: view?.launchCases || null,
     activity: view?.activity || null,
-    playFalcon: view?.playFalcon === true,
+    appearanceMarkup: view?.appearanceMarkup || "",
+    playFalcon: view?.playFalcon === true && !view?.reducedMotion,
+    reducedMotion: view?.reducedMotion === true,
+    expandedMap: view?.expandedMap === true,
     loadError: view?.loadError || loadError || null,
   };
 }
@@ -382,24 +389,25 @@ function currentRecordedCases(cases, summary) {
 
 const MAP_COMMAND_HUB = { x: 430, y: 684 };
 const MAP_AGENT_OFFSETS = [
-  { x: -34, y: -42 },
-  { x: 18, y: -46 },
-  { x: 34, y: 8 },
-  { x: -48, y: 12 },
-  { x: 4, y: 36 },
+  { x: -70, y: 40 },
+  { x: 0, y: 80 },
+  { x: 85, y: 42 },
+  { x: -70, y: 120 },
+  { x: 75, y: 125 },
 ];
 
-function renderMap(selectedRegion, counts, mode, agents) {
+function renderMap(selectedRegion, counts, mode, agents, variant = "compact") {
   const stateLabel = mode === "scenario" ? "illustrative" : "recorded";
   const regions = REGIONS.map(({ name, id, x, y }, index) => {
     const selected = selectedRegion === name;
-    const count = counts[name];
+    const count = counts?.[name];
+    const labelPoint = [{x:576,y:540},{x:740,y:327},{x:830,y:295},{x:710,y:180},{x:665,y:110},{x:880,y:45},{x:985,y:210}][index];
     const beacon = count
-      ? `<circle class="regional-map-halo" cx="${x}" cy="${y}" r="15" style="animation-delay:${index * 120}ms"></circle><circle class="regional-map-core" cx="${x}" cy="${y}" r="7"></circle>${count > 1 ? `<text class="regional-map-count" x="${x + 12}" y="${y + 5}">${count}</text>` : ""}`
+      ? `<circle class="regional-map-halo" cx="${x}" cy="${y}" r="15" style="--halo-delay:${index * 120}ms"></circle><circle class="regional-map-core" cx="${x}" cy="${y}" r="7"></circle><text class="regional-map-count" x="${x + 12}" y="${y + 5}">${count}</text>`
       : `<circle class="regional-map-core" cx="${x}" cy="${y}" r="4"></circle>`;
-    return `<g class="regional-map-region" role="button" tabindex="0" style="--scan-delay:${(y / 788 * 4.8).toFixed(2)}s" data-desk-region="${escape(name)}" data-selected="${String(selected)}" data-has-cases="${String(count > 0)}" aria-label="${escape(name)} · ${count} ${stateLabel} ${count === 1 ? "case" : "cases"}"><use href="/src/assets/uae-emirates.svg#${id}"></use>${beacon}<text x="${x}" y="${y - 18}">${escape(name)}</text></g>`;
+    return `<g class="regional-map-region" role="button" tabindex="0" style="--scan-delay:${(y / 788 * 4.8).toFixed(2)}s" data-desk-region="${escape(name)}" data-selected="${String(selected)}" data-has-cases="${String(count > 0)}" aria-label="${escape(name)} · ${count == null ? "case records unavailable" : `${count} ${stateLabel} ${count === 1 ? "case" : "cases"}`}"><use href="/src/assets/uae-emirates.svg#${id}"></use>${beacon}<text class="${index > 1 ? "regional-full-label" : "regional-main-label"}" x="${labelPoint.x}" y="${labelPoint.y}"${index === 6 ? ' text-anchor="end"' : ""}>${escape(name)}</text></g>`;
   }).join("");
-  const assignedAgents = (mode === "scenario" ? agents : []).flatMap((agent, index) => {
+  const assignedAgents = agents.flatMap((agent, index) => {
     const regionName = agent.current ? recordedEmirate(agent.current.item) : null;
     const region = REGIONS.find((item) => item.name === regionName);
     if (!region) return [];
@@ -412,9 +420,10 @@ function renderMap(selectedRegion, counts, mode, agents) {
   }).join("");
   const agentMarkers = assignedAgents.map(({ agent, region, offset }) => {
     const state = agentState(agent);
-    return `<foreignObject class="regional-map-agent-object" x="${region.x + offset.x - 24}" y="${region.y + offset.y - 24}" width="48" height="48"><button xmlns="http://www.w3.org/1999/xhtml" class="regional-map-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" data-tone="${state.tone}" aria-label="Follow ${escape(agent.name)} · ${escape(state.title)}"><span class="agent-role-icon" aria-hidden="true"></span></button></foreignObject>`;
+    const detail = `${agent.name} · ${state.title} · ${region.name} · ${currentTitle(agent.current.item)}`;
+    return `<foreignObject class="regional-map-agent-object" x="${region.x + offset.x - 32}" y="${region.y + offset.y - 32}" width="64" height="64"><button xmlns="http://www.w3.org/1999/xhtml" class="regional-map-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" data-tone="${state.tone}" title="${escape(detail)}" aria-label="Open ${escape(detail)}"><span class="agent-role-icon" aria-hidden="true"></span></button></foreignObject>`;
   }).join("");
-  return `<svg class="regional-map" viewBox="0 0 1000 788" role="group" aria-labelledby="regional-map-title regional-map-description"><title id="regional-map-title">United Arab Emirates sourcing field</title><desc id="regional-map-description">Choose an emirate or specialist to inspect ${stateLabel} case assignments. UAE-wide recorded cases are not assigned to a region.</desc><g class="regional-route-layer" aria-hidden="true"><circle class="regional-command-hub" cx="${MAP_COMMAND_HUB.x}" cy="${MAP_COMMAND_HUB.y}" r="7"></circle></g>${regions}<g class="regional-route-layer" aria-hidden="true">${routes}</g><g class="regional-map-agent-layer">${agentMarkers}</g></svg>`;
+  return `<svg class="regional-map" viewBox="0 0 1000 788" role="group" aria-labelledby="regional-map-title-${variant} regional-map-description-${variant}"><title id="regional-map-title-${variant}">United Arab Emirates sourcing field</title><desc id="regional-map-description-${variant}">Choose an emirate or specialist to inspect ${stateLabel} case assignments. UAE-wide recorded cases are not assigned to a region.</desc><g class="regional-route-layer" aria-hidden="true"><circle class="regional-command-hub" cx="${MAP_COMMAND_HUB.x}" cy="${MAP_COMMAND_HUB.y}" r="7"></circle></g>${regions}<g class="regional-route-layer" aria-hidden="true">${routes}</g><g class="regional-map-agent-layer">${agentMarkers}</g></svg>`;
 }
 
 function agentState(agent) {
@@ -436,6 +445,8 @@ function agentState(agent) {
     blocked: "Blocked safely",
     complete: "Recorded complete",
     incomplete: "Terms incomplete",
+    stopped: "Stopped",
+    changed: "Case changed",
   };
   const tone = status === "needs_buyer" || status === "blocked" ? "attention" : LIVE_RUN_STATES.has(status) ? "active" : "recorded";
   return { tone, title: titles[status] || label(status), detail };
@@ -528,87 +539,89 @@ function renderActivity(item, options) {
 }
 
 function renderRecordedActivity(activity) {
-  return (activity?.items || []).slice(0, 3).map((item) => `<button class="regional-audit-event" type="button" data-case="${escape(item.case_id)}" data-view="desk"><span>${escape(label(item.event_type))}</span><strong>${escape(item.case_title)}</strong><time>${escape(item.created_at || "Time not recorded")}</time></button>`).join("");
+  return (activity?.items || []).slice(0, 3).map((item) => {
+    const action = label(item.event_type) || "Recorded update";
+    const name = action.charAt(0).toUpperCase() + action.slice(1);
+    const date = item.created_at ? new Date(item.created_at) : null;
+    const validTime = date && Number.isFinite(date.getTime());
+    const time = validTime ? new Intl.DateTimeFormat("en-GB", {
+      day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Dubai",
+    }).format(date).replace(",", " ·") : "Time not recorded";
+    const detail = `${name} · ${item.case_title || "Sourcing case"} · ${item.created_at || "Time not recorded"}`;
+    return `<button class="regional-audit-event" type="button" data-case="${escape(item.case_id)}" data-view="desk" title="${escape(detail)}" aria-label="${escape(detail)}"><span class="command-activity-copy"><strong>${escape(name)}</strong><span> · ${escape(item.case_title || "Sourcing case")}</span></span><time${validTime ? ` datetime="${escape(item.created_at)}"` : ""}>${escape(time)}</time></button>`;
+  }).join("");
+}
+
+const AGENT_JOBS = {
+  brief: "Turn your need into clear requirements.",
+  research: "Find suppliers and inspect their sources.",
+  qualification: "Check evidence against your requirements.",
+  outreach: "Prepare supplier questions and replies.",
+  comparison: "Review offers, figures and open conditions.",
+};
+
+function renderRegionSelect(region, variant) {
+  return `<label class="command-region-control" for="command-region-${variant}">Region<select id="command-region-${variant}" data-command-region><option value="all"${region === "all" ? " selected" : ""}>All regions</option>${REGIONS.map(({name}) => `<option value="${escape(name)}"${region === name ? " selected" : ""}>${escape(name)}</option>`).join("")}</select></label>`;
+}
+
+function renderWorkRow(item, options) {
+  const action = nextAction(item);
+  const target = options.mode === "scenario"
+    ? `data-desk-case="${escape(item.id)}"`
+    : `data-case="${escape(item.id)}" data-view="${escape(action.view || "desk")}"`;
+  const region = recordedEmirate(item) || "Emirate not specified";
+  const status = workState(item).label;
+  const detail = `${currentTitle(item)} · ${region} · ${status} · ${action.title}`;
+  return `<button class="command-work-row" type="button" ${target} title="${escape(detail)}" aria-label="${escape(detail)}"><span class="command-work-copy"><strong>${escape(currentTitle(item))}</strong><small>${escape(region)} · ${escape(status)}</small><span class="command-next">${escape(action.title)}</span></span><span class="command-work-arrow" aria-hidden="true">→</span></button>`;
 }
 
 export function renderSourcingDesk(cases, view = {}, loadError = null) {
   const options = normalizeView(view, loadError);
-  const sourceCases = options.mode === "scenario"
-    ? SCENARIO_CASES
-    : currentRecordedCases(cases, options.summary);
+  const sourceCases = options.mode === "scenario" ? SCENARIO_CASES : currentRecordedCases(cases, options.summary);
   const unavailable = options.mode === "recorded" && Boolean(options.loadError) && !sourceCases.length;
+  const firstVisit = options.mode === "recorded" && !sourceCases.length && !options.loadError;
   const agents = agentPortfolio(sourceCases);
   const regions = regionCounts(sourceCases);
   const rows = orderedCases(sourceCases, options.filter)
-    .filter((item) => options.region === "all" || recordedEmirate(item) === options.region)
-    .filter((item) => options.agent === "all" || recordedAgentStep(item, options.agent));
-  const openCases = options.mode === "recorded" && options.summary ? options.summary.counts.cases : sourceCases.filter((item) => item.status !== "stopped").length;
-  const activeCases = options.mode === "recorded"
-    ? sourceCases.filter((item) => item.execution?.case_processing).length
-    : sourceCases.filter((item) => LIVE_RUN_STATES.has(item.run?.status)).length;
-  const activeAgents = options.mode === "recorded" && options.summary ? options.summary.roles.filter((role) => role.assignments).length : agents.filter((agent) => agent.active.length).length;
-  const needsBuyer = sourceCases.filter((item) => caseBucket(item) === "Needs you").length;
+    .filter(item => options.region === "all" || recordedEmirate(item) === options.region)
+    .filter(item => options.agent === "all" || recordedAgentStep(item, options.agent));
+  const openCases = options.mode === "recorded" && options.summary ? options.summary.counts.cases : sourceCases.filter(item => item.status !== "stopped").length;
+  const activeCases = sourceCases.filter(item => options.mode === "recorded" ? item.execution?.case_processing : LIVE_RUN_STATES.has(item.run?.status)).length;
+  const needsBuyer = sourceCases.filter(item => caseBucket(item) === "Needs you").length;
+  const needsAttention = rows.filter(item => caseBucket(item) === "Needs you");
+  const workRows = (needsAttention.length ? needsAttention : rows).slice(0, 4);
   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
-  const selectedAgent = SOURCING_AGENTS.find((agent) => agent.stage === options.agent);
-  const focus = unavailable
-    ? { kicker: "CASE DATA UNAVAILABLE", title: "Saved cases could not be loaded", description: "The current portfolio and agent assignments are unknown until the case list refreshes.", action: "Retry loading before relying on this field." }
-    : focusContent(sourceCases, agents, options);
-  const fieldTitle = selectedAgent
-    ? `${selectedAgent.name} · ${options.mode === "scenario" ? "illustrative" : "recorded"} assignments`
-    : options.region === "all"
-      ? `${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} sourcing ${rows.length === 1 ? "case" : "cases"}`
-      : `${options.region} · ${options.mode === "scenario" ? "illustrative" : "recorded"} cases`;
-  const fieldNote = selectedAgent
-    ? "The field now follows this specialist across every assigned case."
-    : options.region === "all"
-      ? "Select a case, region or specialist to follow its exact operating context."
-      : `Only cases whose jurisdiction names ${options.region} appear here.`;
+  const focus = focusContent(sourceCases, agents, options);
+  const selectedCase = sourceCases.find(item => item.id === options.caseId);
   const truthLabel = options.mode === "scenario" ? "INTERACTIVE SCENARIO" : unavailable ? "RECORDED CASES UNAVAILABLE" : "RECORDED CASE STATE";
   const truthCopy = options.mode === "scenario"
-    ? "10 illustrative cases · designed to demonstrate the operating experience · not live procurement data."
-    : unavailable ? "Saved case state could not be loaded. Retry before relying on counts or assignments." : "Locations come from exact saved jurisdictions. Processing means an active case lease; a specialist is never shown as executing unless the record confirms it.";
-  const focusWork = focus.item ? workState(focus.item) : null;
-  const focusSource = focus.item
-    ? `Requirements v${focus.item.active_requirement_version || 1} · authority v${focus.item.active_authority_version || 1}`
-    : "No case selected";
-  const attentionQueue = options.caseId === "all" && options.agent === "all" && options.region === "all"
-    ? rows.slice(0, 3)
-    : [];
+    ? "10 illustrative cases · not live procurement data."
+    : unavailable ? "Saved case state could not be loaded. Retry before relying on counts or assignments."
+    : "Locations come from saved jurisdictions. Processing means an active case lease; the executing specialist role is not confirmed unless recorded.";
+  const regionNote = unavailable ? "Region counts are unavailable until case records load."
+    : options.region === "all"
+    ? `${explicitRegions} region-specific ${explicitRegions === 1 ? "case" : "cases"}. UAE-wide cases have no assigned emirate.`
+    : `${regions[options.region] || 0} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases in ${options.region}.`;
 
-  return `<header class="field-prologue">
-      <div><span class="eyebrow">SAQR / REGIONAL COMMAND</span><h1>See the sourcing field before opening a case.</h1></div>
-      <p>Supervise sourcing cases, five specialist agents and unresolved commercial conditions across the Emirates.</p>
-    </header>
-    <section class="regional-command" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Regional sourcing command">
-      <header class="regional-command-head">
-        <div><span class="eyebrow">REGIONAL COMMAND / UAE</span><h2>Where Saqr is working now.</h2><p>${options.mode === "scenario" ? "A labelled operating scenario showing the full sourcing field in motion." : "Recorded cases, agent activity and buyer gates in one operating field."}</p></div>
-        <dl class="regional-metrics"><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "recorded" ? "Processing cases" : "Active runs"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div><div><dt>${options.mode === "recorded" ? "Roles assigned" : "Agents engaged"}</dt><dd>${unavailable ? "—" : activeAgents}</dd></div><div><dt>Needs buyer</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div></dl>
-        <div class="regional-command-actions"><div class="regional-mode-switch" aria-label="Regional command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${String(options.mode === "recorded")}" aria-label="Use recorded case state"><span class="regional-mode-full">Recorded cases</span><span class="regional-mode-short" aria-hidden="true">Recorded</span></button><button type="button" data-desk-mode="scenario" aria-pressed="${String(options.mode === "scenario")}" aria-label="Explore the illustrative sourcing scenario"><span class="regional-mode-full">Explore illustrative scenario</span><span class="regional-mode-short" aria-hidden="true">Scenario</span></button></div><button class="regional-new-request" data-action="new-request" type="button">New request <span aria-hidden="true">↗</span></button></div>
-      </header>
-      <div class="regional-truth-strip" data-mode="${options.mode}"><span>${truthLabel}</span><p>${truthCopy}</p></div>
-      ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Cases could not be refreshed.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
-      <div class="regional-operating-field">
-        <section class="regional-map-panel" aria-label="Emirate coverage">
-          <div class="regional-falcon-presence${options.playFalcon ? " is-entering" : ""}" aria-hidden="true">${renderFalconFrames()}</div>
-          <header><div class="regional-map-heading"><span class="eyebrow">EMIRATE COVERAGE</span><h3>${options.region === "all" ? "Select a region to inspect activity" : escape(options.region)}</h3></div><div class="regional-map-actions"><button type="button" data-desk-region="all" aria-pressed="${String(options.region === "all")}">All regions</button></div></header>
-          <div class="regional-map-scan" aria-hidden="true"></div>
-          ${renderMap(options.region, regions, options.mode, agents)}
-          <div class="regional-map-status"><span>${explicitRegions ? `${explicitRegions} region-specific ${explicitRegions === 1 ? "case" : "cases"}` : "No emirate-specific case location recorded"}</span><small>${options.mode === "scenario" ? "Activity beacons belong to the labelled scenario." : "UAE-wide cases remain visible in the field stream."} The sweep is ambient presentation, not a sourcing event.</small></div>
-        </section>
-        <aside class="regional-agent-panel" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents">
-          <header><div><span class="eyebrow">AGENT FIELD</span><h3>Five specialists.</h3></div><button type="button" data-desk-agent="all" aria-pressed="${String(options.agent === "all")}">All agents</button></header>
-          <article class="regional-focus"><span>${escape(focus.kicker)}</span><h4>${escape(focus.title)}</h4><p>${escape(focus.description)}</p>${focus.item ? `<div class="regional-focus-state"><small>Current state · recorded ${escape(focus.item.updated_at || "time unavailable")}</small><strong>${escape(focusWork.label)}</strong></div><div class="regional-focus-condition"><small>Unresolved commercial condition</small><strong>${escape(focus.item.run?.reason || nextAction(focus.item).reason || "No unresolved condition recorded")}</strong></div><div><small>Next permitted move</small><strong>${escape(focus.action)}</strong></div>${options.mode === "recorded" ? `<div class="regional-focus-links"><button type="button" data-case="${escape(focus.item.id)}" data-view="${escape(nextAction(focus.item).view || "desk")}">Open case →</button><button type="button" data-case="${escape(focus.item.id)}" data-view="evidence">${escape(focusSource)} · sources →</button></div>` : `<small class="regional-scenario-source">Illustrative scenario · no saved source</small>`}` : `<div><small>Next permitted move</small><strong>${escape(focus.action)}</strong></div>`}</article>
-          <div class="regional-agent-list">${agents.map((agent) => renderAgent(agent, options.agent === agent.stage)).join("")}</div>
-          ${attentionQueue.length ? `<div class="regional-attention-queue"><span class="eyebrow">ATTENTION QUEUE</span>${attentionQueue.map((item) => `<button type="button" ${options.mode === "scenario" ? `data-desk-case="${escape(item.id)}"` : `data-case="${escape(item.id)}" data-view="desk"`}><strong>${escape(currentTitle(item))}</strong><small>${escape(workState(item).label)} · ${escape(nextAction(item).title)}</small></button>`).join("")}</div>` : ""}
-          ${options.mode === "recorded" && options.activity?.items?.length ? `<div class="regional-audit-list"><span class="eyebrow">RECORDED ACTIVITY</span>${renderRecordedActivity(options.activity)}</div>` : ""}
-          <div class="regional-authority"><span>Commercial authority</span><strong>Buyer decides.</strong><p>No award, commitment or purchase authority is delegated.</p></div>
-        </aside>
-      </div>
-      <section class="field-stream" aria-live="polite">
-        <header><div><span class="eyebrow">${options.mode === "scenario" ? "SCENARIO FIELD STREAM" : "RECORDED FIELD STREAM"}</span><h3>${escape(fieldTitle)}</h3><p>${escape(fieldNote)}</p></div><nav aria-label="Case state filters">${FILTERS.map((name) => `<button type="button" data-filter="${name}" aria-pressed="${String(options.filter === name)}">${name}</button>`).join("")}</nav></header>
-        <div class="regional-focus-band"><section><span class="eyebrow">FIVE-AGENT WORKFLOW</span><h4>${escape(focus.item ? currentTitle(focus.item) : "Portfolio state")}</h4>${renderWorkflow(focus.item, agents)}</section><section><span class="eyebrow">LATEST FIELD ACTIVITY</span><div class="regional-activity-list">${rows.slice(0, 4).map((item) => renderActivity(item, options)).join("") || "<p>No activity matches this field view.</p>"}</div></section></div>
-        ${rows.length ? `<div class="field-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("")}</div>` : `<div class="field-empty"><h4>${options.loadError && options.mode === "recorded" ? "Saved cases could not be loaded." : sourceCases.length ? "No cases match this field view." : "Start with the purchasing need."}</h4><p>${options.loadError && options.mode === "recorded" ? "Retry loading before relying on this operating view." : sourceCases.length ? "Choose all regions, all agents, or another case state." : "One durable case will hold the brief, supplier evidence, quotations and commercial decision."}</p>${sourceCases.length || options.loadError ? "" : '<button class="button button-secondary" data-action="load-demo" type="button">Explore a labelled development replay</button>'}</div>`}
-      </section>
-      <footer class="regional-command-foot"><span>SAQR / REGIONAL COMMAND</span><p>${options.mode === "scenario" ? "Illustrative mode demonstrates interaction and motion. Recorded mode remains the source of operational truth." : "Map locations, role assignments and buyer gates come from current case records. Motion is ambient unless execution is explicitly confirmed. Saqr does not invent location, progress, savings or confidence."}</p><span>Commercial authority remains with the buyer.</span></footer>
-    </section>`;
+  return `<section class="command-home" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Sourcing command">
+    <header class="command-welcome"><div><span class="eyebrow">SAQR / COMMAND</span><h1>${firstVisit ? "Start with what you need." : "Your sourcing work, in focus."}</h1><p>${firstVisit ? "One place to define the need, find suppliers and review their offers." : "Your cases, the next useful step and five specialists ready to help."}</p></div><div class="command-welcome-actions">${options.appearanceMarkup}<button class="button button-primary" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></div></header>
+    ${firstVisit ? "" : `<dl class="command-metrics"><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div><span>${options.mode === "scenario" ? "Illustrative example" : "From saved case records"}</span></dl>`}
+    ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+    ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+    <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+      <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}</div>
+      <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p><small class="command-map-legend">${options.mode === "scenario" ? "Illustrative cases and agent assignments" : "Case counts · saved agent assignments"}</small></div><button type="button" id="command-map-resize" class="command-map-resize" data-map-resize aria-label="Map size" aria-description="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size." title="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size."><span>Drag to enlarge</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M8 13l5-5M13 13h0"/></svg></button></section>
+    </aside><div class="command-work">
+      ${firstVisit ? `<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+      ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+    <aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
+      ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel command-activity-panel"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === "scenario" ? "Illustrative" : "UAE time"}</small></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
+    </aside></div></div>
+    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Use a specialist directly</h2><p>Start a focused task or continue inside a saved case.</p></div>${options.agent === "all" ? "" : `<button class="text-button" type="button" data-desk-agent="all">All agents</button>`}</header><div class="command-agent-grid">${agents.map(agent => `<button class="command-agent" type="button" data-desk-agent="${agent.stage}" data-agent-stage="${agent.stage}" aria-pressed="${options.agent === agent.stage}"><span class="command-agent-title"><span class="agent-role-icon" aria-hidden="true"></span><strong>${escape(agent.name)}</strong></span><span>${escape(AGENT_JOBS[agent.stage])}</span><small>${unavailable ? "Assignments unavailable" : `${escape(agentState(agent).title)} · ${agent.assignments.length} ${agent.assignments.length === 1 ? "assignment" : "assignments"}`}</small><b>Open workspace →</b></button>`).join("")}</div>
+    ${options.mode === "recorded" ? renderAgentLauncher((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent) : ""}</section>
+    ${firstVisit ? "" : `<details class="command-records" data-command-disclosure="cases"${options.filter !== "All" || options.region !== "all" || options.agent !== "all" || options.caseId !== "all" ? " open" : ""}><summary>Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</summary><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><details data-command-disclosure="workflow"><summary>Inspect workflow and case state</summary>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></details></details>`}
+    <footer class="command-footer"><span>Evidence stays with its case. Commercial authority remains with the buyer.</span><div class="regional-mode-switch" aria-label="Command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${options.mode === "recorded"}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${options.mode === "scenario"}">Explore illustrative scenario</button></div></footer>
+    <details class="command-records" data-command-disclosure="activity"><summary>Source and assignment details</summary><p class="command-truth"><strong>${truthLabel}</strong> · ${truthCopy} Saqr does not invent location, progress, savings or confidence.</p><div class="command-assignment-details">${unavailable ? "<p>Assignments will appear when case records load.</p>" : agents.map(agent => renderAgent(agent, options.agent === agent.stage)).join("")}</div></details>
+    <dialog id="command-map-dialog" class="command-map-dialog" aria-labelledby="command-map-heading"><header><h2 id="command-map-heading">UAE regional view</h2><div class="command-map-actions"><button class="text-button" type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button class="text-button" type="button" data-action="close-map" aria-label="Close expanded map">Close ×</button></div></header><div class="command-map-detail"><div class="command-map-expanded-canvas${options.playFalcon && options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "expanded")}</div>${renderRegionSelect(options.region, "expanded")}<p>${escape(regionNote)} Connections show saved agent assignments. Processing and role execution are shown only when confirmed.</p></div></dialog>
+  </section>`;
 }

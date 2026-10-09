@@ -1,0 +1,81 @@
+{
+  "focused_tests": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_commercial_controls.py ../tests/integration/test_case_api.py ../tests/security/test_knowledge_reuse.py",
+    "result": "passed",
+    "count": 13,
+    "seconds": 1.68,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "synthetic_in_memory_probes": {
+    "arbitrary_terms_not_evaluated": {
+      "inputs": {
+        "unit_price": "10",
+        "quantity": 10,
+        "delivery_charge": "0",
+        "terms": {
+          "quoted_total": "999",
+          "tax_rate": "5",
+          "payment_terms": "100 percent advance"
+        }
+      },
+      "output": {
+        "total": "100",
+        "status": "decision_ready",
+        "unknowns": []
+      }
+    },
+    "nonmandatory_preferences_not_ranked": {
+      "inputs": "A: price 10/warranty 1 year; B: price 11/warranty 5 years; preferred warranty 5 years is nonmandatory. Both otherwise comparable.",
+      "output": {
+        "recommended_supplier": "a",
+        "reason": "Lowest supported comparable total among suppliers that pass every mandatory gate."
+      }
+    },
+    "mixed_currency_ranking_blocked": {
+      "inputs": "Eligible AED and USD offers",
+      "output": {
+        "status": "incomplete",
+        "reason": "Eligible offers use different currencies. Obtain comparable terms before ranking their totals."
+      }
+    }
+  },
+  "verification_scope": "Current local comparison baseline only; no full commercial intelligence, authentic market results or production readiness claimed.",
+  "tracked_files_checked": 487,
+  "tracked_files_changed": [],
+  "locked_source_matches": true,
+  "source_links_checked": 13,
+  "review_markdown_readback": {
+    "RECONCILIATION.md": {
+      "lines": 144,
+      "headings": [
+        "# Commercial Agent Reconciliation",
+        "## 1 Authority and evidence",
+        "## 2 Requirement comparison",
+        "### Role and inputs",
+        "### Extraction and normalization",
+        "### Calculations and commercial reasoning",
+        "### Benchmarks and risks",
+        "### Recommendations and learning",
+        "## 3 Concrete reconciliation choices",
+        "## 4 Code priorities and affected representations",
+        "### Required synchronization if agent behavior is approved",
+        "### Conditional synchronization for wording or naming changes",
+        "## 5 Verification and practical conclusion"
+      ]
+    },
+    "RECONCILED_AGENT_SPEC.md": {
+      "lines": 83,
+      "headings": [
+        "# Commercial Comparison Agent Reconciled Draft",
+        "## 1 Purpose and authority",
+        "## 2 Inputs and extraction",
+        "## 3 Normalization and calculations",
+        "## 4 Commercial reasoning and methods",
+        "## 5 Benchmark evidence",
+        "## 6 Output and recommendation",
+        "## 7 Technical boundary and reusable knowledge",
+        "## 8 Comparison agent subworkflow"
+      ]
+    }
+  }
+}

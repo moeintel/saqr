@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-09",
+  "status": "review_complete_fix_awaits_explicit_approval",
+  "current_code_unchanged": true,
+  "current_code_sha256": {
+    "backend/src/saqr/agents/commercial_comparison.py": "cc70d37d210490d20220bb1729f06200faea9276650a8b9ed4238f20b41c0af6",
+    "backend/src/saqr/language/matching/gates.py": "5b69ff429877cf0475a4ca9182bbb9355f309658b12b49d9dd8c1ea86973c648"
+  },
+  "checks": {
+    "backend": "88 passed",
+    "web": "42 passed; syntax and build passed",
+    "source_and_export_hashes": "passed",
+    "saved_records": "unchanged",
+    "sqlite_integrity": "ok; no foreign-key violations",
+    "runtime": "API and worker healthy",
+    "private_benchmark": "67 priced lines, 30 included components; checks passed"
+  },
+  "findings": [
+    "Zero-total eligible offer ranked behind positive total",
+    "Negative or uncertain text passed a mandatory true condition"
+  ],
+  "affected_representations": [
+    "Two backend files",
+    "Focused regression tests",
+    "Audit and verification records",
+    "Reload of existing local API and worker after checks"
+  ],
+  "unchanged_representations": [
+    "Locked SoT and research methods",
+    "Five agent roles and names",
+    "UI design and navigation",
+    "Brand and exports",
+    "Source connections and communication authority"
+  ],
+  "approval_rule": "AGENTS.md: preserve the previous version and wait for explicit approval of that bounded change.",
+  "proposed_candidate_checks": {
+    "execution": "In-memory copies only; running product code unchanged",
+    "explicit_yes_no_values": "passed",
+    "ambiguous_values_unknown": "passed",
+    "zero_total_ordering": "passed",
+    "false_mandatory_condition_rejected": "passed",
+    "unknown_condition_held": "passed",
+    "mixed_currency_boundary": "passed",
+    "patch_applies_to_current_code": "passed"
+  }
+}

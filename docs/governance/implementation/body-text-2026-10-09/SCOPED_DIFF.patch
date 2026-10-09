@@ -1,0 +1,110 @@
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1,8 +1,8 @@
+ /* Shared desktop presentation scale: Command, records, agents and Settings. */
+ :root {
+   --reading-step:0px;
+-  --workspace-body-size:calc(13px + var(--reading-step));
+-  --workspace-support-size:calc(12px + var(--reading-step));
++  --workspace-body-size:calc(12px + var(--reading-step));
++  --workspace-support-size:calc(11px + var(--reading-step));
+   --workspace-section-size:calc(15px + var(--reading-step));
+   --workspace-heading-face:Inter,Arial,sans-serif;
+   --workspace-heading-weight:600;
+@@ -31,6 +31,12 @@
+   --reading-step:4px;
+ }
+ @media screen {
++  /* Keep navigation at its existing scale while main content is one notch smaller. */
++  html[data-visual-style] :is(.navigation,.settings-v2 .sidebar) {
++    --workspace-body-size:calc(13px + var(--reading-step));
++    --workspace-support-size:calc(12px + var(--reading-step));
++    font-size:var(--workspace-body-size);
++  }
+   html[data-visual-style] .editorial-v2 {
+     --panel:var(--white);
+     --editorial-sheet:var(--white);
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261009-centered-command"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261009-wordmark" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-fixed-desktop" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261009-body-text" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,28 +1,27 @@
+ {
+-  "version": "13.11",
++  "version": "13.12",
+   "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "One practical desktop layout across Command, records, cases, specialist workspaces and Settings. Minimum 1200px canvas, centred map and stable panel columns; visual styles change typography, not structure. Decorative motion and animated replay are retired. Only colour feedback up to 120ms remains, with reduced-motion preferences taking priority. Existing sourcing responsibilities, buyer authority and original static brand assets remain.",
++  "scope": "Main workspace body/support text is one notch smaller at 12/11px. Navigation retains 13/12px. Existing reading-size increments, headings, one desktop layout, centred map, minimal motion and sourcing responsibilities remain.",
+   "approval": {
+-    "source": "User explicitly requested on 9 October 2026: the app should have only one interface layout, disregard tablet or mobile as much as u can and miinimal transitions.",
++    "source": "User explicitly requested on 9 October 2026: ok , now a bit more notch smaller body layout text compared to side bars.",
+     "approvedChanges": [
+-      "One canonical desktop structure with horizontal scrolling below the 1200px minimum, replacing width-based alternate app layouts.",
+-      "Visual style choices share panel geometry; light/dark and text preferences remain connected to the same personal settings.",
+-      "Retire decorative entrances, flight, scanning loops and animated workflow replay. Retain brief colour feedback only, removable by reduced-motion preferences.",
+-      "Synchronize Settings copy, viewer controls, presentation records and focused tests."
++      "Reduce shared main body/support baselines by 1px, preserving navigation baselines.",
++      "Retain reading-size preferences, headings, spacing and desktop panel arrangement.",
++      "Refresh style cache and synchronize design record and integrity test."
+     ],
+     "exclusions": [
+-      "Sourcing logic, agent capabilities, Model Service, provider configuration and commercial authority.",
+-      "Locked proposal semantics, academic document layouts and PDF exports.",
+-      "Logo artwork, wordmark font, falcon assets, phone/tablet work and automatic commit/push."
++      "Sidebar typography, headings, geometry, appearance choices and saved preferences.",
++      "Backend, sourcing behavior, academic documents, viewer styles and exports.",
++      "Commit, push, external messages or deployment."
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.10",
+-    "file": "history/BRAND_LOCK.v13.10.json",
+-    "sha256": "af171fa43297e336415afe1337157fd06fc64b14cdf879858f19b216aa4321d9"
++    "version": "13.11",
++    "file": "history/BRAND_LOCK.v13.11.json",
++    "sha256": "79696769a4a597e00e59fa9fcfe62342f11af5effb08706ece13ea46c70f2e19"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -382,7 +381,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.11 establishes one desktop layout and minimal motion. Command keeps cases left, map centre, recorded activity right and specialists below. Narrow windows scroll instead of rearranging. Animated falcon frames are retained historically but not loaded by Command. Version 13.10 is byte-preserved in brand/history/BRAND_LOCK.v13.10.json. Record: docs/governance/implementation/fixed-desktop-2026-10-09/APPROVED_SCOPE.json."
++    "currentInterfaceReview": "Version 13.12 reduces main workspace body/support text by one pixel while retaining sidebar text and headings. The fixed desktop layout and minimal motion from 13.11 remain. Version 13.11 is byte-preserved in brand/history/BRAND_LOCK.v13.11.json. Record: docs/governance/implementation/body-text-2026-10-09/APPROVED_SCOPE.json."
+   },
+   "researchSources": [
+     {
+@@ -432,7 +431,8 @@
+       "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 shared 16px panel padding and 7px corners",
+       "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
+       "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
+-      "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b."
++      "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
++      "Body text": "Main workspace 12px body / 11px support; navigation remains 13px / 12px. Standard / Large / Larger retain 0 / 2 / 4px increments."
+     }
+   },
+   "currentAgentNames": [
+--- before/web/tests/command-refinement.test.js
++++ after/web/tests/command-refinement.test.js
+@@ -56,7 +56,7 @@
+   const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+   const predecessor=readFileSync(new URL('../../brand/'+brand.previousVersion.file,import.meta.url));
+   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
+-  assert.equal(JSON.parse(predecessor).version,'13.10');
++  assert.equal(JSON.parse(predecessor).version,'13.11');
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));

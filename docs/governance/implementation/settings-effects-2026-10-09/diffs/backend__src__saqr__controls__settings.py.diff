@@ -1,0 +1,62 @@
+--- before/backend/src/saqr/controls/settings.py
++++ backend/src/saqr/controls/settings.py
+@@ -45,30 +45,35 @@
+     def update_preferences(
+         self, principal_id: str, payload: PersonalPreferencesInput
+     ) -> dict[str, Any]:
+-        current = self.database.fetch_one(
+-            "SELECT * FROM personal_preferences WHERE principal_id=?",
+-            (principal_id,),
+-        )
+-        if payload.legacy_import and current and current["legacy_imported_at"]:
+-            return self.preferences(principal_id)
+-        values = dict(DEFAULT_PREFERENCES)
+-        if current:
+-            values.update(read_json(current["preferences_json"], {}))
+-        values.update(payload.model_dump(exclude_none=True, exclude={"legacy_import"}))
+-        now = utc_now()
+-        imported_at = (
+-            now if payload.legacy_import else current["legacy_imported_at"] if current else None
+-        )
+-        self.database.execute(
+-            """INSERT INTO personal_preferences(
+-                principal_id,preferences_json,legacy_imported_at,created_at,updated_at
+-            ) VALUES (?,?,?,?,?)
+-            ON CONFLICT(principal_id) DO UPDATE SET
+-                preferences_json=excluded.preferences_json,
+-                legacy_imported_at=excluded.legacy_imported_at,
+-                updated_at=excluded.updated_at""",
+-            (principal_id, json_text(values), imported_at, now, now),
+-        )
++        with self.database.transaction() as connection:
++            current = connection.execute(
++                "SELECT * FROM personal_preferences WHERE principal_id=?",
++                (principal_id,),
++            ).fetchone()
++            if payload.legacy_import and current and current["legacy_imported_at"]:
++                return {
++                    "values": {**DEFAULT_PREFERENCES, **read_json(current["preferences_json"], {})},
++                    "legacy_imported": True,
++                    "updated_at": current["updated_at"],
++                }
++            values = dict(DEFAULT_PREFERENCES)
++            if current:
++                values.update(read_json(current["preferences_json"], {}))
++            values.update(payload.model_dump(exclude_none=True, exclude={"legacy_import"}))
++            now = utc_now()
++            imported_at = (
++                now if payload.legacy_import else current["legacy_imported_at"] if current else None
++            )
++            connection.execute(
++                """INSERT INTO personal_preferences(
++                    principal_id,preferences_json,legacy_imported_at,created_at,updated_at
++                ) VALUES (?,?,?,?,?)
++                ON CONFLICT(principal_id) DO UPDATE SET
++                    preferences_json=excluded.preferences_json,
++                    legacy_imported_at=excluded.legacy_imported_at,
++                    updated_at=excluded.updated_at""",
++                (principal_id, json_text(values), imported_at, now, now),
++            )
+         return self.preferences(principal_id)
+ 
+     def reset_preferences(self, principal_id: str) -> dict[str, Any]:

@@ -44,3 +44,19 @@ def test_uncertain_send_is_reconciled_before_any_retry(repository, app_paths) ->
     row = repository.database.fetch_one("SELECT * FROM outbox WHERE intent_key=?", (intent_key,))
     assert row["status"] == "sent"
     assert row["attempt_count"] == 1
+
+
+def test_old_development_cleanup_preserves_a_new_runs_pid_files(tmp_path):
+    """Reproduce the real delayed-cleanup race, without killing any services."""
+    from pathlib import Path
+    import subprocess
+    import re
+    text = (Path(__file__).parents[2]/'justfile').read_text()
+    helper = re.search(r'    remove_owned_pid\(\) \{.*?\n    \}', text, re.S).group()
+    for filename in ['api.pid','worker.pid','stop.requested']:
+        path = tmp_path/filename
+        path.write_text('2002\n')
+        subprocess.run(['bash','-c',helper+'\nremove_owned_pid "$1" "$2"','cleanup',str(path),'1001'],check=True)
+        assert path.read_text() == '2002\n'
+        subprocess.run(['bash','-c',helper+'\nremove_owned_pid "$1" "$2"','cleanup',str(path),'2002'],check=True)
+        assert not path.exists()

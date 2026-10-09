@@ -1,0 +1,11 @@
+# Saqr supplied offer acceptance test
+
+**Result: FAIL for complete AI commercial offer acceptance.** The supplied three-page PDF passes its original price/component extraction and arithmetic checks, but newly exercised source-integrity and live-model paths fail. The earlier structural benchmark was a useful limited check; it did not establish faithful condition citations or rejection of altered facts.
+
+1. All 67 priced entries, 30 included components and 11 category totals match the independent source check. The 41 basic controls pass, including invented amount/currency rejection, idempotency, backend persistence and no supplier recommendation.
+2. Three negative record tests fail: swapped quantity/rate values, reversed exclusion wording and deleted conditions are accepted and persisted. The remaining open questions still prevent a supplier recommendation.
+3. The normal configured model call times out at 60.317 seconds. A single diagnostic request with a test-only 180-second limit returns after 164.315 seconds with unparseable structured content. Both use the correctly labelled local fallback. No validated live model extraction exists. The application's failed-call ledger also loses the attempted configured model identity.
+4. Thirteen term/tax references point to hidden page-2 copies instead of the visible page-3 source. A duplicated advance clause includes signature text. The journey also marks earlier stages complete despite an incomplete case with no agent run or supplier messages.
+5. Full regression checks pass: 124 backend tests, 49 frontend tests, syntax checking and build. All 101 audited implementation/test files and both locked proposal files retain their expected hashes. Existing source records are unchanged. UI upload, review, quotation recording and a blocked decision were observed; final UI reload was not performed after browser permission was declined.
+
+No product source changed, no proposal was revised, no supplier message was sent, and no supplier was approved. The concrete before/after repair scope, line-by-line price audit and private evidence are in the user-owned report linked by `TEST_RECEIPT.json`. No supplier offer contents, prices, private database or API key are included in this repository review.

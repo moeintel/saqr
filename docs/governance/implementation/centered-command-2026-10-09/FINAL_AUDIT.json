@@ -1,0 +1,61 @@
+{
+  "status": "verified locally",
+  "change": "Restore map centrality in the desktop Command view and editable preview.",
+  "changed_files_against_preserved_before": [
+    {
+      "file": "brand/BRAND_LOCK.json",
+      "before_sha256": "1868dcfc074a32cd53db84dc4cd571345c6d19beb81ac68a3ac90b41060ba465",
+      "after_sha256": "061a907dcc813748a4c9f0e382b1a94899a95fdd5c50a8cd1eaa192378e3c344"
+    },
+    {
+      "file": "web/src/cases/desk.js",
+      "before_sha256": "16567db3130566c4bca4e33c5d66a6961de1d28e1c1b457f8bfa7926d2be5ce0",
+      "after_sha256": "8ba6b35e1e936c36fbbe7372ce08749741bcc20e778f577cd5397605969d0b0f"
+    },
+    {
+      "file": "web/src/workspace-appearance.css",
+      "before_sha256": "28c6ed8257945796049476f9b2d13019750b87c7345ab0f689fde5acc20a2731",
+      "after_sha256": "f6b88714d6481f645f09b988da1198df60eed32676704d8d9a542cda214f9e68"
+    },
+    {
+      "file": "web/src/settings-center.js",
+      "before_sha256": "1b3c5bfc447bc7551f94a015f35317fa9237716d5fc606c342b11b4bd2dafad8",
+      "after_sha256": "4d3ea70f840b22df854164493ed9f1284a1206aea3101cb7ade4e19ccea59ba1"
+    },
+    {
+      "file": "web/src/app.js",
+      "before_sha256": "f1d64ef12002617955c421302ffc9a7e5cbfa0e8d2ca0b3b1adc1c98fbc64600",
+      "after_sha256": "c4858217f80b9015de904628637c32de2bcdddac938745026642472f7c32cab5"
+    },
+    {
+      "file": "web/src/index.html",
+      "before_sha256": "4148a223ad56ddaca31ff8d6840f5817086af198b4737546f91345078c2254c0",
+      "after_sha256": "c4c773619de187e7d6808515069ff5299fb56f9e27d51618f346c6a82a3be390"
+    },
+    {
+      "file": "web/tests/command-refinement.test.js",
+      "before_sha256": "0928d26ddf7960a4f9184ff7faf787cb436e3f3015df2fe860f5c547679a0f89",
+      "after_sha256": "f7f91fd48f19cd379b83c01cdfda3d42a4d7c594719d27393425c05abbf89035"
+    },
+    {
+      "file": "docs/reviews/2026-10-09-command-refinement/preview.html",
+      "before_sha256": "5f8cfa792982cb0aeb23b66d527623a58819ba7d290715f7936932144d824fac",
+      "after_sha256": "31b497e7ee39c4de9de51671ee628fbe4a679fb39b91b52ddb6c49eca9b40144"
+    }
+  ],
+  "verification": {
+    "frontend_syntax_check": "passed",
+    "frontend_tests": {
+      "passed": 84,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "source_lock": "unchanged and verified",
+    "active_copy_hashes_verified": 19,
+    "brand_asset_and_predecessor_hashes_verified": 41,
+    "browser": "docs/reviews/2026-10-09-centered-command/BROWSER_VERIFICATION.json"
+  },
+  "scope_audit": "Only centred Command composition, existing activity placement, associated sizing, Settings samples, cache references, brand presentation record and focused verification changed. Earlier work is preserved.",
+  "backend": "Unchanged; backend suite was not repeated for this presentation-only revision.",
+  "commit_and_push": "Not performed."
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-08",
+  "timezone": "Asia/Dubai",
+  "scope": "Reconcile the supplied commercial-agent specification with the locked proposal and current implementation in separate review artifacts.",
+  "application_status": "review_only_not_applied",
+  "git_head": "23365294c51c13158371d17da4608766cebf9730",
+  "original_pasted_sha256": "7fccea05f8143102cab45fa093baf42bc27d68ec19ea148898929c15368b2e44",
+  "locked_source_sha256": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+  "tracked_files_preserved": 487,
+  "baseline_git_status": [
+    "?? docs/reviews/2026-10-08-ai-project-copy/",
+    "?? docs/reviews/2026-10-08-commercial-agent-reconciliation/",
+    "?? docs/reviews/2026-10-08-migration-verification/",
+    "?? docs/reviews/2026-10-08-settings-redesign/"
+  ],
+  "verification": {
+    "focused_tests_passed": 13,
+    "tracked_files_unchanged": 487,
+    "locked_source_matches": true,
+    "source_links_checked": 13
+  },
+  "scope_exclusions": [
+    "No canonical proposal or source-lock change",
+    "No product code, architecture, brand, navigation or export change",
+    "No other specialist responsibility change",
+    "No live supplier activation or institutional connector",
+    "No health-score adoption, agent renaming or capstone training"
+  ],
+  "artifacts_sha256": {
+    "TRACKED_BASELINE.json": "7d82139713cbb60e72f5bdced94831127faf846bd475618473c7421d0b7e818a",
+    "RECONCILED_AGENT_SPEC.md": "047521ceaae87c0591ea38c073ae7e56f3b58761b0d1d6d798678c926f502d22",
+    "RECONCILIATION.md": "545acc94b8708822e951911c54ed5d509e0ecf9804459794d2043bdd7d4ede40",
+    "VERIFICATION.json": "449f61b6bda845f0e96e73686b4c54b1c2a1d35cb0de31d23881b2a570589227",
+    "ORIGINAL_PASTED_TEXT.txt": "7fccea05f8143102cab45fa093baf42bc27d68ec19ea148898929c15368b2e44",
+    "SOURCE_LOCK_V1_1.json": "9e43c3fc7e4d1058778fb8724c39dcccba7cdceb58d8388fc7e003e8693b71a1",
+    "LOCKED_SOURCE_V1_1.md": "60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a",
+    "PASTED_TO_RECONCILED.diff": "73966a1ecb6936c85d433407d73d26e0b61d292fbba0e1f7ae8a468ea2a9dfb7"
+  },
+  "clarity_revision": {
+    "user_request": "Add a column showing which version is more advanced to the reconciled specification.",
+    "scope": [
+      "Five-row comparison table and direct explanation in RECONCILED_AGENT_SPEC.md",
+      "Which is more advanced? column for all 34 detailed reconciliation rows",
+      "Regenerated wording diff and refreshed review metadata"
+    ],
+    "previous_review": "previous-before-advanced-column/SNAPSHOT.json",
+    "product_changes": false
+  }
+}

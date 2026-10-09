@@ -1,0 +1,79 @@
+--- before/brand/BRAND_LOCK.json
++++ brand/BRAND_LOCK.json
+@@ -1,30 +1,28 @@
+ {
+-  "version": "13.4",
+-  "lockedAt": "2026-10-08",
++  "version": "13.5",
++  "lockedAt": "2026-10-09",
+   "product": "Saqr",
+   "relationship": "Saqr — Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large twenty-eight-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
++  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 Semibold wordmark with the approved pale Al-Hurr emblem in a navy medallion; the complete desktop sidebar and Settings Center brand blocks link to Command home, one large twenty-eight-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+   "approval": {
+-    "source": "On 8 October 2026 the user directly requested more Falcon frames so the wings continue moving while Al-Hurr flies out.",
++    "source": "On 9 October 2026 the user requested: make SAQR LOGO AND IMAGE MORE PREMOU AND CLICABLE TO GO HOME",
+     "approvedChanges": [
+-      "Preserve the existing twenty-frame approach, bank and climb unchanged.",
+-      "Add eight transparent Al-Hurr departure frames derived from the locked master and preceding production pose.",
+-      "Use frames 21 through 28 for a complete exit wingbeat during the existing final movement window.",
+-      "Keep the 3.8-second duration, 220-millisecond delay, 354 by 378 pixel layer, upper-left placement and one-shot trigger unchanged.",
+-      "Keep background polling from restarting the animation and preserve the existing single-frame reduced-motion alternative."
++      "Present the existing approved falcon at 48 pixels inside a 58-pixel navy medallion.",
++      "Use the existing Source Serif 4 Semibold font for a stronger 41-pixel live Saqr wordmark.",
++      "Make the complete brand lockup in the desktop sourcing sidebar and Settings Center a semantic Home link with keyboard focus and a quiet hover affordance.",
++      "Use existing Command navigation, busy and unsaved-edit safeguards; preserve standard modified-click link behavior."
+     ],
+     "exclusions": [
+-      "No mobile or tablet redesign; responsive expansion remains deferred.",
+-      "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
+-      "No people portraits or agent avatars in the regional command experience.",
+-      "No invented geographies, supplier activity, savings or confidence.",
+-      "No continuous loop, replay control, sound or animation triggered by background polling."
++      "No new or edited falcon artwork, formal signature, animation, proposal, research, sourcing behavior or exports.",
++      "No broader navigation or desktop layout redesign; mobile and tablet redesign remain deferred.",
++      "No reset or replacement of other agents’ UI work."
+     ]
+   },
+   "previousVersion": {
+-    "version": "13.3",
+-    "gitCommit": "4ef9cb4a95915174413a71eabd615a077d072b0a"
++    "version": "13.4",
++    "file": "history/BRAND_LOCK.v13.4.json",
++    "sha256": "f90b7b006c77835286fad3e8629feb4b40f2fa65118c2991b567a49fa7b0f979"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -355,7 +353,7 @@
+       "floating or misaligned buildings",
+       "generic warehouse clip art"
+     ],
+-    "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
++    "applicationLockup": "Approved pale Al-Hurr emblem within a 58-pixel navy medallion, followed by the exact live 41-pixel Source Serif 4 Semibold Saqr wordmark. The full desktop sidebar and Settings Center lockups link to Command home.",
+     "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence integrated into the upper-left behind the operating content."
+   },
+   "wordmark": {
+@@ -364,7 +362,12 @@
+       "Keep the exact spelling Saqr and use Source Serif 4 Semibold for the product wordmark.",
+       "Use navy #142A3B on warm paper or ivory #F3F0E8 on navy; falcon uses ivory, slate #AEB4B4 and navy contours.",
+       "Use Inter Semibold for the separate Autonomous Sourcing Intelligence descriptor; no subtitle inside the logo artwork."
+-    ]
++    ],
++    "applicationFont": {
++      "file": "../web/src/assets/fonts/SourceSerif4-Semibold.ttf",
++      "sha256": "36db62940cb5728b12b1802476dc7fcf4c6c519a7bdd476ba23a4e555fc4655f",
++      "source": "Existing bundled proposal font reused without alteration."
++    }
+   },
+   "workspacePolicy": {
+     "activeFalconImageCount": 33,
+@@ -406,7 +409,7 @@
+     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+-    "currentInterfaceReview": "Version 13.4 uses twenty-eight transparent Al-Hurr frames at the approved 354×378 display size. The unchanged first twenty poses form the approach, bank and climb; eight new poses keep the wings moving through a complete exit beat before the upper-right departure finishes. The one-shot 3.8-second timing, polling boundary and reduced-motion alternative remain unchanged. Version 13.3 is preserved in brand/history/BRAND_LOCK.v13.3.json and Git commit 4ef9cb4a95915174413a71eabd615a077d072b0a."
++    "currentInterfaceReview": "Version 13.5 strengthens the desktop sidebar and Settings Center brand presentation with the existing falcon in a navy medallion and a true Semibold live wordmark. Both full lockups are Home links with the existing navigation safeguards. The approved twenty-eight-frame regional falcon animation remains intact. Version 13.4 is preserved byte-for-byte in brand/history/BRAND_LOCK.v13.4.json. Implementation record: docs/governance/implementation/brand-home-2026-10-09/APPROVAL_AND_BASELINE.json."
+   },
+   "researchSources": [
+     {

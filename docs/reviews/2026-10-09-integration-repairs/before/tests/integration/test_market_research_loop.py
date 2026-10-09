@@ -1,0 +1,231 @@
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+import pytest
+from conftest import create_case
+from saqr.model_service.service import ModelResponse, ReplayModelService
+from saqr.storage.database import json_text, read_json
+from saqr.workflows.market_research import ResearchFlow, research_view
+
+
+class Tools:
+    provider = 'replay'
+    def __init__(self): self.calls = []
+    def execute(self, kind, **kwargs):
+        self.calls.append((kind, kwargs))
+        return {'sources':[{'url':'https://example.com/services', 'title':'Example services', 'text':'Example Studio provides photography in Abu Dhabi.', 'type':'page' if kind == 'read' else 'search_excerpt'}], 'links':[], 'credits':1}
+
+
+class Planner:
+    def __init__(self): self.calls = []
+    def complete(self, request):
+        import json
+        self.calls.append(request)
+        state=json.loads(request.prompt.split('\n',1)[1])
+        base={'plan':['Supplier capabilities'], 'rationale':'Inspect the scope behind relevant suppliers.'}
+        if not state['sources']: body={**base,'action':'search','query':'photography Abu Dhabi'}
+        elif state['sources'][-1]['type'] != 'page': body={**base,'action':'read','url':state['sources'][-1]['url']}
+        else:
+            source=state['sources'][-1]
+            body={**base,'action':'finish','outcome':'ready_for_qualification','coverage':[{'area':'Supplier capabilities','status':'investigated','source_ids':[source['id']]}], 'candidates':[{'name':'Example Studio','website':source['url'],'source_id':source['id'],'passage':'Example Studio provides photography in Abu Dhabi.','summary':'Photography services stated; capacity and availability need checking.','fit':'potential'}], 'gaps':['Confirm date and capacity with the supplier.']}
+        return ModelResponse(body,'development_replay','fixture','1',1,100,50)
+
+
+def start(repository, **changes):
+    case_id=create_case(repository)
+    tool, model=Tools(), Planner()
+    flow=ResearchFlow(repository, model, tool)
+    payload={'goal':'Find photography suppliers for a corporate event','location':'Abu Dhabi','depth':'standard','request_key':'request-1','max_requests':12,'minutes':5,'max_cost_aed':None,**changes}
+    flow.start(case_id,payload)
+    return case_id,flow,tool,model,payload
+
+
+def test_investigation_adapts_reads_sources_and_has_supported_finish(repository):
+    case,flow,tool,model,payload=start(repository)
+    result=flow.drive(case)
+    assert result['status']=='ready_for_qualification'
+    assert [call[0] for call in tool.calls]==['search','read']
+    assert len(model.calls)==3
+    assert result['state']['candidates'][0]['evidence_state']=='supplier_stated'
+    assert result['usage']['requests']==5
+    assert result['usage']['model_units']==450
+    assert result['usage']['cost_aed'] is None
+    assert repository.suppliers(case)==[] # discovery does not silently qualify or add a supplier
+
+
+def test_request_limit_is_case_lifetime_and_restart_does_not_reset(repository):
+    case,flow,tool,model,payload=start(repository,max_requests=4)
+    assert flow.drive(case)['status']=='limit'
+    assert research_view(repository,case)['usage']['requests']==4
+    flow.start(case,{**payload,'request_key':'request-2'})
+    assert flow.drive(case)['status']=='limit'
+    assert len(model.calls)==2
+    with pytest.raises(ValueError,match='explicitly increase'): flow.start(case,{**payload,'request_key':'request-3','max_requests':12})
+    flow.control(case,{'action':'increase','reason':'Investigate the remaining page evidence','max_requests':8,'additional_minutes':1})
+    flow.control(case,{'action':'resume'})
+    assert flow.drive(case)['usage']['requests']==8
+
+
+def test_pause_before_execution_prevents_calls_and_resume_retains_usage(repository):
+    case,flow,tool,model,_=start(repository)
+    flow.step(case)
+    before=research_view(repository,case)['usage']
+    flow.control(case,{'action':'pause'})
+    flow.step(case)
+    assert tool.calls==[]
+    assert research_view(repository,case)['usage']==before
+    flow.control(case,{'action':'resume'})
+    flow.step(case)
+    assert len(tool.calls)==1
+
+
+def test_changed_brief_and_stopped_case_prevent_remote_execution(repository):
+    case,flow,tool,model,_=start(repository)
+    repository.database.execute('UPDATE cases SET active_requirement_version=2 WHERE id=?',(case,))
+    flow.step(case)
+    assert not model.calls
+    assert research_view(repository,case)['status']=='changed'
+    repository.stop_case(case,'Buyer stopped')
+    assert flow.step(case) is None
+    assert research_view(repository,case)['status']=='stopped'
+
+
+def test_lost_response_keeps_reservation_and_is_not_retried(repository):
+    case,flow,tool,model,_=start(repository)
+    state=research_view(repository,case)['state']
+    repository.database.execute("UPDATE market_research SET status='running',lease_until=?,lease_token='lost' WHERE case_id=?",((datetime.now(UTC)-timedelta(seconds=1)).isoformat(),case))
+    repository.database.execute("INSERT INTO research_actions(id,case_id,request_key,kind,status,input_json,reserved_units,charged_units,started_at) VALUES ('lost',?,'request-1','model','running','{}',1000,1000,?)",(case,datetime.now(UTC).isoformat()))
+    flow.step(case)
+    view=research_view(repository,case)
+    assert view['status']=='paused'
+    assert view['usage']['model_units']==1000
+    assert view['usage']['estimated'] is True
+    assert model.calls==[]
+
+
+def test_concurrent_workers_do_not_duplicate_paid_calls(repository):
+    case,flow,tool,model,_=start(repository)
+    with ThreadPoolExecutor(max_workers=2) as pool: list(pool.map(lambda _:flow.step(case),range(2)))
+    view=research_view(repository,case)
+    assert len(model.calls)==1
+    assert view['usage']['requests'] in {1,2} # second worker may execute the next checkpoint
+    assert len(tool.calls)<=1
+
+
+def test_finish_without_read_pages_is_rejected_and_usage_is_retained(repository):
+    case,flow,tool,model,_=start(repository)
+    flow.model=ReplayModelService({'research_plan':{'action':'finish','rationale':'Enough companies found','plan':['Supplier capabilities'],'outcome':'ready_for_qualification'}})
+    result=flow.drive(case)
+    assert result['status']=='failed'
+    assert result['usage']['requests']==1
+    assert result['usage']['model_units']>0
+    assert result['usage']['estimated'] is True
+
+
+def test_money_limits_require_prices_and_reserve_before_call(repository,monkeypatch):
+    for key in ['SAQR_SEARCH_CREDIT_AED','SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.delenv(key,raising=False)
+    with pytest.raises(ValueError,match='configured AED prices'): start(repository,max_cost_aed='1')
+    for key in ['SAQR_SEARCH_CREDIT_AED','SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.setenv(key,'100')
+    case,flow,tool,model,_=start(repository,max_cost_aed='0.01')
+    assert flow.drive(case)['status']=='limit'
+    assert model.calls==[] and tool.calls==[]
+
+
+def test_candidate_citation_must_be_exact_and_saved_with_identity_only(repository):
+    case,flow,tool,model,_=start(repository)
+    result=flow.drive(case)
+    candidate=result['state']['candidates'][0]
+    with pytest.raises(ValueError,match='exact source'): flow.save_candidate(case,**{key:candidate[key] for key in ['source_id','name','website']},passage='Invented passage')
+    saved=flow.save_candidate(case,**{key:candidate[key] for key in ['source_id','name','website','passage']})
+    evidence=repository.evidence(case)[0]
+    assert evidence['supplier_id']==saved['id']
+    assert evidence['scope']=='candidate_only' and evidence['evidence_status']=='unresolved'
+    assert repository.suppliers(case)[0]['qualification_status']=='unknown'
+
+
+def test_pause_during_request_keeps_result_without_starting_next_call(repository):
+    case,flow,tool,model,_=start(repository)
+    original = model.complete
+    def pause_in_flight(request):
+        flow.control(case, {'action':'pause'})
+        return original(request)
+    model.complete = pause_in_flight
+    result=flow.drive(case)
+    assert result['status']=='paused'
+    assert len(model.calls)==1 and tool.calls==[]
+    assert result['usage']['requests']==1
+
+
+def test_invalid_candidate_records_existing_acc_intervention(repository):
+    case,flow,tool,model,_=start(repository)
+    flow.model=ReplayModelService({'research_plan':{'action':'finish','rationale':'Claim unsupported capability','plan':['Capability'],'outcome':'ready_for_qualification'}})
+    flow.drive(case)
+    interventions=repository.get_case_view(case)['interventions']
+    assert interventions[0]['response']=='revise_action'
+    assert interventions[0]['assessment']['flags'][0]['type']=='unsupported_action'
+
+
+def test_api_unconfigured_research_is_saved_without_model_calls(client):
+    case=client.post('/api/demo').json()
+    base=f"/api/cases/{case['id']}"
+    response=client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers for a corporate event','location':'Abu Dhabi','request_key':'ui-start','max_requests':12,'minutes':5})
+    assert response.status_code==200
+    saved=client.get(base).json()['research']
+    assert saved['status']=='unavailable' and saved['usage']['requests']==0
+    assert saved['actions']==[]
+    assert client.post(base+'/agents/research/control',json={'action':'resume'}).status_code==409
+    assert client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers','location':'Unconfirmed','request_key':'bad-area'}).status_code==409
+    assert client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers','location':'Buyer location requires confirmation','request_key':'missing-area'}).status_code==409
+
+
+def test_coordinated_flow_does_not_skip_research_when_candidates_exist(client):
+    case=client.post('/api/demo').json()
+    flow=client.app.state.flow
+    flow.search=Tools(); flow.model=Planner()
+    result=client.post(f"/api/cases/{case['id']}/continue")
+    assert result.status_code==202
+    saved=client.get(f"/api/cases/{case['id']}").json()
+    assert saved['research']['usage']['requests']==1
+    assert saved['run']['stage']=='research'
+
+
+def test_fresh_plan_preserves_explicit_large_allowance_and_waits_for_inflight(repository):
+    from saqr.contracts.research import ResearchStart
+    case,flow,tool,model,payload=start(repository)
+    flow.control(case,{'action':'pause'})
+    flow.control(case,{'action':'increase','reason':'Buyer approved additional investigation','max_requests':64,'additional_minutes':2})
+    parsed=ResearchStart.model_validate({**payload,'max_requests':64,'request_key':'new-large-plan'})
+    assert flow.start(case,parsed.model_dump())['state']['limits']['max_requests']==64
+    flow.control(case,{'action':'pause'})
+    repository.database.execute('UPDATE market_research SET lease_until=? WHERE case_id=?',((datetime.now(UTC)+timedelta(seconds=60)).isoformat(),case))
+    with pytest.raises(ValueError,match='in-flight'):
+        flow.start(case,{**payload,'request_key':'too-soon'})
+
+
+def test_excess_reported_usage_pauses_and_retains_actual_charge(repository):
+    case,flow,tool,model,payload=start(repository)
+    class Excess(Planner):
+        def complete(self,request):
+            reply=super().complete(request)
+            return ModelResponse(reply.content,'development_replay','fixture','1',1,1000000,50)
+    flow.model=Excess()
+    result=flow.step(case)
+    assert result['status']=='failed'
+    assert result['usage']['model_units']==1000050
+    assert 'exceeded' in result['reason']
+    assert tool.calls==[]
+
+
+def test_stopped_investigation_blocks_manual_search_and_handoff_until_fresh_plan(repository):
+    case,flow,tool,model,payload=start(repository)
+    completed=flow.drive(case)
+    candidate=completed["state"]["candidates"][0]
+    flow.control(case,{"action":"stop"})
+    calls=len(tool.calls)
+    with pytest.raises(ValueError,match="fresh investigation"):
+        flow.manual_search(case,"photography Abu Dhabi")
+    with pytest.raises(ValueError,match="current brief"):
+        flow.save_candidate(case,**{key:candidate[key] for key in ["source_id","name","website","passage"]})
+    assert len(tool.calls)==calls
+    restarted=flow.start(case,{**payload,"request_key":"fresh-after-stop"})
+    assert restarted["usage"]["requests"]==completed["usage"]["requests"]
+    assert restarted["status"]=="queued"

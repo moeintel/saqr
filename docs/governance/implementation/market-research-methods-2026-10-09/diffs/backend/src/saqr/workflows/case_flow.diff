@@ -1,0 +1,30 @@
+--- approval-baseline/backend/src/saqr/workflows/case_flow.py
++++ backend/src/saqr/workflows/case_flow.py
+@@ -669,7 +669,7 @@
+             for row in rows:
+                 supplier_status = (
+                     "qualified"
+-                    if all(gate["status"] == "pass" for gate in row["gates"])
++                    if row["gates"] and all(gate["status"] == "pass" for gate in row["gates"])
+                     else (
+                         "failed"
+                         if any(gate["status"] == "fail" for gate in row["gates"])
+@@ -889,9 +889,17 @@
+                 view = self.repository.get_case_view(case_id)
+                 steps['research'] = {'status': 'complete', 'detail': 'The saved investigation established source-linked candidates and documented coverage and open questions. Qualification remains separate.'}
+             else:
++                investigation = research_view(self.repository, case_id)
++                if not investigation or investigation['is_stale']:
++                    investigation = self.research.start(case_id, {
++                        'goal': view['description'], 'location': view['jurisdiction'], 'depth': 'standard',
++                        'request_key': f"flow-records-v{view['active_requirement_version']}",
++                        'max_requests': investigation['state']['limits']['max_requests'] if investigation else 12,
++                        'minutes': 5,
++                    })
+                 if not view['suppliers']:
+                     return progress('research', 'blocked', 'Live search is not connected. Add permitted supplier candidates and their sources, or connect research, to continue.')
+-                steps['research'] = {'status': 'skipped', 'detail': 'Live search is not connected. Continuing with supplied candidates; wider market coverage has not been established.'}
++                steps['research'] = {'status': 'complete', 'detail': 'Internal record review only. Continuing with supplied candidates; external research, wider market coverage and current suitability remain unconfirmed.'}
+             progress(
+                 "qualification",
+                 "running",

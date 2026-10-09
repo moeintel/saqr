@@ -1,0 +1,61 @@
+{
+  "status": "Complete map animation retention audited and corrected",
+  "brandVersion": "13.18",
+  "scopeRecord": "APPROVED_SCOPE.json",
+  "diff": "SCOPED_DIFF.patch",
+  "inventory": [
+    {
+      "effect": "Scanner sweep",
+      "status": "Foreground layer and original 9s eased rhythm restored"
+    },
+    {
+      "effect": "Map entry reveal",
+      "status": "720ms +120ms delay retained; refresh does not restart"
+    },
+    {
+      "effect": "Falcon flight and 28 wing poses",
+      "status": "3.8s +220ms delay retained; decoded, transient, no normal still"
+    },
+    {
+      "effect": "Regional halo rings",
+      "status": "2.4s ease-out retained; 0\u2013720ms stagger restored"
+    },
+    {
+      "effect": "Case beacons",
+      "status": "6s ease-in-out with per-region delay retained"
+    },
+    {
+      "effect": "Assignment connections",
+      "status": "4.6s linear with per-agent delay retained"
+    },
+    {
+      "effect": "Agent marker breathing",
+      "status": "2.8s ease-in-out retained only in scenario or confirmed execution"
+    }
+  ],
+  "checks": {
+    "frontend": "102 tests passed; npm run check and npm run build passed",
+    "originalDefinitions": "All 35 map/falcon keyframes match Git HEAD byte-for-byte",
+    "browser": "Actual map above-geography sweep screenshot; scenario all-region stagger and motion; compact/expanded/enlarged layering; region click works through scanner; personal reduced motion disables all effects; no browser errors",
+    "canonicalSha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "activeCopyFilesVerified": 19,
+    "brandAssetsVerified": 41,
+    "falconResizeModule": "Unchanged from 13.17"
+  },
+  "evidence": "docs/reviews/2026-10-10-map-animation-retention/browser-audit.json",
+  "scopeExclusionsVerified": [
+    "New animations or artwork",
+    "Falcon lifecycle, resize mechanics, global chrome movement, navigation and layouts",
+    "Backend, real case writes, messages, academic sources and exports",
+    "Commit, push and deployment"
+  ],
+  "finalSha256": {
+    "web/src/workspace-appearance.css": "3c394182767688dd970e255f4caaabb04f9f39cd4a67a948a952c19421495cd5",
+    "web/src/cases/desk.js": "33282fb13ea28884996e32ac3005ef6751df9ab6519d81d4d83874167af1d797",
+    "web/src/index.html": "548418ec22079b6ca351f4a9f04a4034819ac63a9f11139c7723a416e7904320",
+    "web/src/app.js": "74098eeb2f6067306c0e3099800a6730305ba92bd031d9fa27e95bee70b9f457",
+    "web/tests/command-refinement.test.js": "96fe459087f9c17dfaa162b01cd769162a85cc741881d429b96ab05725bb30c7",
+    "brand/BRAND_LOCK.json": "0c7aa14569fd62e1eb41824607e27203d4fb7c617de25955f6fd74f31ec8d465",
+    "brand/history/BRAND_LOCK.v13.17.json": "e8b09ef250f487f4c4dff00bbf61c8b8aaa66e7c82e5ae0e0a2a96fd77b3e250"
+  }
+}

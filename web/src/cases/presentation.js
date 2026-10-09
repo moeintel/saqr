@@ -1,4 +1,4 @@
-import { decisionIsStale, escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
+import { decisionIsStale, escapeHtml as escape } from "../comparisons/table.js?v=20261009-buyer-context-2";
 
 export const label = (value) =>
   String(value || "").replaceAll("_", " ").replaceAll("-", " ");
@@ -15,6 +15,10 @@ export function valueText(value) {
   if (value == null || value === "") return "Unknown";
   if (Array.isArray(value)) return value.map(valueText).join(", ");
   if (typeof value !== "object") return String(value);
+  if (Array.isArray(value.lines) && Array.isArray(value.charges)) {
+    const priced = value.lines.filter((line) => line.rate_basis !== "component").length;
+    return `${priced} priced service entries · ${value.lines.length - priced} included components · ${value.charges.length} charges · ${value.conditions?.length || 0} conditions · ${value.currency || "Currency unstated"}`;
+  }
   const fields = {
     currency: "Currency",
     unit_price: "Unit price",
@@ -206,6 +210,11 @@ export function workState(caseData) {
     return { key: "stopped", label: "Work stopped", tone: "historical" };
   if (Number(caseData.replies_needing_review || 0) > 0)
     return { key: "needs_buyer", label: "Reply needs review", tone: "warning" };
+  const research = caseData.agent_activity?.research;
+  if (research && run?.status !== "running") {
+    const names = {queued:"Research queued",running:"Research in progress",paused:"Research paused",changed:"Research needs review",needs_detail:"Research needs your input",failed:"Research needs attention",ready_for_qualification:"Research saved for qualification"};
+    return {key:research.status,label:names[research.status] || `Research · ${label(research.status)}`,tone:["failed","needs_detail","changed"].includes(research.status)?"warning":"neutral"};
+  }
   if (!run) return { key: "not_recorded", label: "No run recorded", tone: "neutral" };
   const labels = {
     queued: "Current check queued",
@@ -272,6 +281,9 @@ export function nextAction(caseData) {
       label: "Review supplier reply",
       view: "suppliers",
     };
+  const research = caseData.agent_activity?.research;
+  if (research && caseData.run?.status !== "running" && ["queued","running","paused","changed","needs_detail","failed","limit","ready_for_qualification"].includes(research.status))
+    return {title: work.label, reason:research.detail, label:"Review market research", view:"agent-research"};
   if (decision.key === "ready")
     return {
       title: "The current evidence supports a decision package.",

@@ -1,0 +1,38 @@
+--- approval-baseline/backend/src/saqr/contracts/research.py
++++ backend/src/saqr/contracts/research.py
+@@ -24,6 +24,26 @@
+     max_cost_aed: Decimal | None = Field(default=None, gt=0, le=500)
+ 
+ 
++class ResearchClaim(BaseModel):
++    model_config = ConfigDict(extra='forbid')
++    claim_key: str = Field(min_length=2, max_length=120)
++    statement: str = Field(min_length=3, max_length=600)
++    source_id: str = Field(max_length=160)
++    passage: str = Field(min_length=10, max_length=1600)
++
++
++class ResearchQuestion(BaseModel):
++    model_config = ConfigDict(extra='forbid')
++    question: str = Field(min_length=10, max_length=600)
++    reason: str = Field(min_length=3, max_length=400)
++    requirement_key: str = Field(default='', max_length=120)
++
++
++class ResearchAnswer(BaseModel):
++    model_config = ConfigDict(extra='forbid')
++    evidence_id: str = Field(min_length=3, max_length=160)
++
++
+ class ResearchCandidate(BaseModel):
+     model_config = ConfigDict(extra='forbid')
+     name: str = Field(min_length=2, max_length=200)
+@@ -32,6 +52,8 @@
+     passage: str = Field(min_length=10, max_length=1600)
+     summary: str = Field(min_length=3, max_length=800)
+     fit: Literal['potential', 'partial'] = 'partial'
++    claims: list[ResearchClaim] = Field(default_factory=list, max_length=8)
++    questions: list[ResearchQuestion] = Field(default_factory=list, max_length=5)
+ 
+ 
+ class ResearchCoverage(BaseModel):

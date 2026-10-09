@@ -1,0 +1,11 @@
+--- approval-baseline/web/tests/settings-experience.test.js
++++ web/tests/settings-experience.test.js
+@@ -88,7 +88,7 @@
+   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
+ });
+ test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
+-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_3_2026-10-09.md',import.meta.url));
++  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',import.meta.url));
+   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
+   const text=master.toString();
+   assert.ok(text.includes(architecture.question));

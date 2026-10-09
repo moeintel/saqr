@@ -1,4 +1,4 @@
-import { escapeHtml as e } from "./comparisons/table.js";
+import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 const titles = {
   cases: ["CASE COMMAND", "All sourcing cases", "Attention, stage and commercial readiness across the recorded portfolio."],
@@ -80,7 +80,7 @@ function supplierRows(items) {
       <span class="portfolio-state-mark" data-tone="${item.pending_replies ? "attention" : "recorded"}" aria-hidden="true"></span>
       <span><small>${e(item.case_title)}</small><strong>${e(item.name)}</strong><em>${e(item.website || "Website not recorded")}</em></span>
       <span><small>Case qualification</small><strong>${e(String(item.qualification_status || "not assessed").replaceAll("_", " "))}</strong><em>Case-linked supplier record</em></span>
-      <span><small>Latest quotation</small><strong>${quote ? `${e(quote.currency)} ${e(quote.unit_price ?? "terms captured")}` : "No quotation captured"}</strong><em>${item.pending_replies} ${item.pending_replies === 1 ? "reply" : "replies"} need review</em></span>
+      <span><small>Latest quotation</small><strong>${quote ? `${e(quote.currency)} ${e(quote.commercial?.quoted_grand_total ?? quote.unit_price ?? "terms captured")}${quote.commercial ? ({before_tax:" · before tax",including_tax:" · includes tax",unknown:" · tax basis unconfirmed"}[quote.commercial.quoted_total_basis || "unknown"]) : ""}` : "No quotation captured"}</strong>${buyerPlanningText(quote) ? `<em class="buyer-planning-context">${e(buyerPlanningText(quote))}</em>` : ""}<em>${item.pending_replies} ${item.pending_replies === 1 ? "reply" : "replies"} need review</em></span>
       <i aria-hidden="true">→</i>
     </button>`;
   }).join("");
@@ -95,7 +95,7 @@ function quotationRows(items) {
     return `<button class="portfolio-row quotation-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="${reply ? "suppliers" : "decision"}" ${item.supplier_id ? `data-supplier="${e(item.supplier_id)}"` : ""}>
       <span class="portfolio-state-mark" data-tone="${reply ? "attention" : "recorded"}" aria-hidden="true"></span>
       <span><small>${reply ? "SUPPLIER REPLY" : `QUOTATION · REVISION ${item.revision}`}</small><strong>${e(item.supplier_name)}</strong><em>${e(item.case_title)}</em></span>
-      <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.unit_price ?? "price not supplied")}`}</strong><em>${e(conditions)}</em></span>
+      <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.commercial?.quoted_grand_total ?? item.unit_price ?? "price not supplied")}${item.commercial ? ({before_tax:" · before tax",including_tax:" · includes tax",unknown:" · tax basis unconfirmed"}[item.commercial.quoted_total_basis || "unknown"]) : ""}`}</strong>${buyerPlanningText(item) ? `<em class="buyer-planning-context">${e(buyerPlanningText(item))}</em>` : ""}<em>${e(conditions)}</em></span>
       <span><small>Recorded</small><strong>${e(dateTime(item.sort_time || item.created_at))}</strong><em>${reply ? "Original message retained" : item.valid_until ? `Valid until ${e(item.valid_until)}` : "Validity not supplied"}</em></span>
       <i aria-hidden="true">→</i>
     </button>`;

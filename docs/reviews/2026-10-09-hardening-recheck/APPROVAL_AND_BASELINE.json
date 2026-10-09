@@ -1,0 +1,29 @@
+{
+  "authorization": "Prior request to fix reproducible backend/frontend correctness defects; current request: double check",
+  "scope": "Block existing or legacy quotations with no retained evidence link; invalidate packages from the earlier control revision; focused regression only",
+  "before_sha256": {
+    "backend/src/saqr/agents/commercial_comparison.py": "817c37aa5facefa01ecd7ac3985a5cb779cd8fdbda5b53d88fc7bfa844e34843",
+    "backend/src/saqr/storage/repository.py": "20ac55ed054faf6d79faf8540f77adb2e5126d9c0adf1e0e971dd9736fe65d1e",
+    "tests/unit/test_commercial_controls.py": "65f3d81fb2bbf80b7c9ce09cd1335bddb5fdb59e7d6f075a929e33ae5ebbef6a",
+    "tests/integration/test_decision_hardening.py": "c4487c7aad6a92cfe908a33f5e604ce05327dc4daccba0cd1d8ee5613da90465"
+  },
+  "reproduction": {
+    "unlinked_quotation_eligible": true,
+    "recommendation": "synthetic",
+    "status": "decision_ready"
+  },
+  "required_synchronization": [
+    "Comparison source check",
+    "Controls revision in context fingerprint",
+    "Regression fixtures and tests",
+    "Final review receipt",
+    "Local backend reload"
+  ],
+  "exclusions": [
+    "Locked source or branding edits",
+    "New architecture or feature",
+    "User case mutations",
+    "External model calls",
+    "Commit or push"
+  ]
+}

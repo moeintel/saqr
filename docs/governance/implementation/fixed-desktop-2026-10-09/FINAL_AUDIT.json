@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-09",
+  "status": "verified",
+  "approvedScope": "docs/governance/implementation/fixed-desktop-2026-10-09/APPROVED_SCOPE.json",
+  "changedThisTurn": [
+    "web/src/styles.css",
+    "web/src/workspace-appearance.css",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workflow-view.js",
+    "web/src/settings-center.js",
+    "web/src/index.html",
+    "web/src/ai-project/host.css",
+    "web/src/ai-project/index.html",
+    "web/tests/command-refinement.test.js",
+    "brand/BRAND_LOCK.json",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json",
+    "web/tests/buyer-workspace.test.js"
+  ],
+  "preservedBeforeFiles": 14,
+  "sourceLock": "v1.4 bytes verified",
+  "activeCopyHashesVerified": 19,
+  "brandVersion": "13.11",
+  "brandFileHashesVerified": 41,
+  "frontendChecks": {
+    "syntax": "passed",
+    "tests": 86,
+    "failed": 0,
+    "build": "passed"
+  },
+  "backend": "Unchanged; no backend run required for this layout and motion change.",
+  "browserEvidence": "docs/reviews/2026-10-09-fixed-desktop/BROWSER_AUDIT.json",
+  "screenshot": "docs/reviews/2026-10-09-fixed-desktop/command-desktop.png",
+  "scopeAudit": {
+    "desktopCanvas": 1200,
+    "widthVariantsRemoved": true,
+    "minimalFeedbackMs": 120,
+    "appearanceStyles": "Retained with identical layout; optional fixed-style question unanswered.",
+    "academicContent": "Unchanged; viewer controls only.",
+    "priorUncommittedWork": "Preserved before this turn; changes compared to those snapshots.",
+    "externalSends": 0,
+    "commits": 0,
+    "pushes": 0,
+    "runtimeFilesAdded": false
+  },
+  "browserConsoleErrors": {
+    "live": 0,
+    "fixture": 0
+  },
+  "fixtureStopped": true,
+  "viewportOverrideReset": true,
+  "caseProgressWordingVerified": true
+}

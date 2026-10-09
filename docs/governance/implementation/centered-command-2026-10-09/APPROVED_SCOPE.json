@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-09",
+  "approval": "return the centriciy of the map in the middle,",
+  "before": "Compact regional map on the right of a wide case panel.",
+  "after": "Moderate regional map centred between cases and existing recorded activity; five specialist cards remain below.",
+  "required_sync": [
+    "brand/BRAND_LOCK.json",
+    "web/src/cases/desk.js",
+    "web/src/workspace-appearance.css",
+    "web/src/settings-center.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/command-refinement.test.js",
+    "docs/reviews/2026-10-09-command-refinement/preview.html",
+    "brand/history/BRAND_LOCK.v13.8.json"
+  ],
+  "excluded": [
+    "Backend and case semantics",
+    "Source proposal and academic content",
+    "Brand artwork and animation",
+    "Mobile and tablet",
+    "External messages, deployment, commit and push"
+  ],
+  "before_sha256": {
+    "brand/BRAND_LOCK.json": "1868dcfc074a32cd53db84dc4cd571345c6d19beb81ac68a3ac90b41060ba465",
+    "web/src/cases/desk.js": "16567db3130566c4bca4e33c5d66a6961de1d28e1c1b457f8bfa7926d2be5ce0",
+    "web/src/workspace-appearance.css": "28c6ed8257945796049476f9b2d13019750b87c7345ab0f689fde5acc20a2731",
+    "web/src/settings-center.js": "1b3c5bfc447bc7551f94a015f35317fa9237716d5fc606c342b11b4bd2dafad8",
+    "web/src/app.js": "f1d64ef12002617955c421302ffc9a7e5cbfa0e8d2ca0b3b1adc1c98fbc64600",
+    "web/src/index.html": "4148a223ad56ddaca31ff8d6840f5817086af198b4737546f91345078c2254c0",
+    "web/tests/command-refinement.test.js": "0928d26ddf7960a4f9184ff7faf787cb436e3f3015df2fe860f5c547679a0f89",
+    "docs/reviews/2026-10-09-command-refinement/preview.html": "5f8cfa792982cb0aeb23b66d527623a58819ba7d290715f7936932144d824fac"
+  }
+}

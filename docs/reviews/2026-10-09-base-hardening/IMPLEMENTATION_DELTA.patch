@@ -1,0 +1,1086 @@
+--- a/backend/src/saqr/contracts/schemas.py
++++ b/backend/src/saqr/contracts/schemas.py
+@@ -265,7 +265,7 @@
+ class QuotationInput(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+     supplier_id: str
+-    currency: str | None = Field(default=None, min_length=3, max_length=3)
++    currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
+     unit_price: str | None = None
+     quantity: int | None = Field(default=None, ge=1)
+     delivery_charge: str | None = None
+@@ -276,6 +276,11 @@
+     source_evidence_id: str | None = None
+     commercial: CommercialOffer | None = None
+ 
++    @field_validator("currency")
++    @classmethod
++    def normalize_currency(cls, value: str | None) -> str | None:
++        return value.upper() if value else None
++
+     @field_validator("valid_until")
+     @classmethod
+     def normalize_quote_date(cls, value: str | None) -> str | None:
+--- a/backend/src/saqr/contracts/commercial.py
++++ b/backend/src/saqr/contracts/commercial.py
+@@ -80,7 +80,7 @@
+ 
+ class CommercialOffer(CommercialRecord):
+     supplier_name: str | None = None
+-    currency: str | None = Field(default=None, min_length=3, max_length=3)
++    currency: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
+     currency_source: SourceLocation | None = None
+     quoted_subtotal: str | None = None
+     quoted_grand_total: str | None = None
+--- a/backend/src/saqr/workflows/agent_documents.py
++++ b/backend/src/saqr/workflows/agent_documents.py
+@@ -52,9 +52,21 @@
+         raise ValueError('Document exceeds this analysis budget. Split it into coherent sections with their conditions.')
+     fingerprint = repository.context_fingerprint(case_id)
+     requirements = repository.get_case_view(case_id)['requirements']['requirements']
+-    offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,buyer_instruction=payload.get('instruction',''))
++    try:
++        offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,buyer_instruction=payload.get('instruction',''))
++    except (ValueError, TypeError) as exc:
++        repository.database.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,error,created_at)
++        VALUES (?,?,?,?,'commercial-extraction-v1','failed',?,?)''',
++        (new_id('model'),case_id,type(model).__name__,getattr(model,'model_id','unknown'),str(exc)[:800],utc_now()))
++        raise
+     body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id))}
+     now, analysis_id = utc_now(),new_id('analysis')
++    # Retain observed usage even if the case changes before the proposal can be saved.
++    repository.database.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at)
++        VALUES (?,?,?,?,?,'commercial-extraction-v1',?,?,?,?,?,?)''',
++        (new_id('model'),case_id,attribution['provider'],attribution.get('model_id') or 'not_configured',attribution.get('model_version'),
++         'fallback' if attribution['provider'] == 'deterministic_table_extraction' else 'succeeded',
++         attribution.get('latency_ms'),attribution.get('input_units'),attribution.get('output_units'),attribution.get('cost'),now))
+     with repository.database.transaction() as connection:
+         if connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped' or fingerprint != repository.context_fingerprint(case_id):
+             raise ValueError('Case changed during analysis. Run the agent with current inputs.')
+--- a/backend/src/saqr/workflows/case_flow.py
++++ b/backend/src/saqr/workflows/case_flow.py
+@@ -591,6 +591,9 @@
+         view = self.repository.get_case_view(case_id)
+         if view["status"] == "stopped":
+             raise ValueError("Stopped cases cannot be compared")
++        authority = validate_action(action_type="compare_offers", mandate=view["mandate"])
++        if not authority.allowed:
++            raise PermissionError(authority.reason)
+         requirement_record = view["requirements"]
+         if not requirement_record or not requirement_record["requirements"]:
+             raise ValueError("The case has no requirement version")
+@@ -600,6 +603,14 @@
+             suppliers=view["suppliers"],
+             quotations=latest_quotes,
+             evidence=view["evidence"],
++            unreviewed_supplier_ids={
++                message["supplier_id"] for message in view["messages"]
++                if message["direction"] == "inbound" and message["status"] == "needs_review"
++            },
++            buyer_questions=[
++                question["question"] for question in view["questions"]
++                if question["status"] == "open" and not question["supplier_id"]
++            ],
+             minimum_comparable_quotes=max(
+                 int(view["completion"].get("minimum_comparable_quotes", 2)),
+                 int(view["completion"].get("minimum_qualified_suppliers", 1)),
+@@ -632,7 +643,7 @@
+             for row in rows:
+                 supplier_status = (
+                     "qualified"
+-                    if row["eligible"]
++                    if all(gate["status"] == "pass" for gate in row["gates"])
+                     else (
+                         "failed"
+                         if any(gate["status"] == "fail" for gate in row["gates"])
+--- a/backend/src/saqr/agents/commercial_comparison.py
++++ b/backend/src/saqr/agents/commercial_comparison.py
+@@ -33,6 +33,8 @@
+     quotations: list[dict[str, Any]],
+     evidence: list[dict[str, Any]],
+     minimum_comparable_quotes: int,
++    unreviewed_supplier_ids: set[str] | None = None,
++    buyer_questions: list[str] | None = None,
+ ) -> dict[str, Any]:
+     evidence_by_supplier: dict[str, dict[str, dict[str, Any]]] = {}
+     for item in reversed(evidence):
+@@ -49,6 +51,13 @@
+             (item for item in quotations if item["supplier_id"] == supplier["id"]), None
+         )
+         values = evidence_by_supplier.get(supplier["id"], {})
++        quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
++        current_quote_source = not quote or not quote.get("source_evidence_id") or bool(
++            quote_source and quote_source.get("supplier_id") == supplier["id"]
++            and quote_source["evidence_status"] in {"supported", "supplier_stated"}
++            and not expired(quote_source.get("valid_until"))
++        )
++        current_quote = current_quote_source and not expired(quote.get("valid_until") if quote else None)
+         supported: dict[str, Any] = {
+             key: item["value"]
+             if item["evidence_status"] in {"supported", "supplier_stated"}
+@@ -59,9 +68,9 @@
+         if quote:
+             supported.update(
+                 {
+-                    "quantity": quote.get("quantity"),
+-                    "lead_time_days": quote.get("lead_time_days"),
+-                    "minimum_order_quantity": quote.get("minimum_order_quantity"),
++                    "quantity": quote.get("quantity") if current_quote else None,
++                    "lead_time_days": quote.get("lead_time_days") if current_quote else None,
++                    "minimum_order_quantity": quote.get("minimum_order_quantity") if current_quote else None,
+                 }
+             )
+         gates = []
+@@ -70,10 +79,18 @@
+                 continue
+             actual = supported.get(requirement["key"])
+             evidence_id = values.get(requirement["key"], {}).get("id")
++            if quote and requirement["key"] in {"quantity", "lead_time_days", "minimum_order_quantity"}:
++                evidence_id = quote.get("source_evidence_id")
+             gate = evaluate_gate(requirement, actual, evidence_id)
+             gates.append(gate)
+ 
+         unknowns: list[str] = []
++        if supplier["id"] in (unreviewed_supplier_ids or set()):
++            unknowns.append("A supplier reply needs buyer review before relying on the recorded quotation")
++        if buyer_questions:
++            unknowns.append("Resolve the open buyer questions before treating the brief as confirmed")
++        if not current_quote_source:
++            unknowns.append("Quotation source is missing, expired or no longer supported; confirm current terms")
+         quote_value: QuoteValue | None = None
+         if quote and quote.get("commercial"):
+             analysis = analyse_offer(CommercialOffer.model_validate(quote["commercial"]), evidence)
+@@ -97,7 +114,7 @@
+                 (item["value"] for item in requirements if item["key"] == "quantity"),
+                 None,
+             )
+-            if requested is not None and str(quote.get("quantity")) != str(requested):
++            if requested is not None and (_decimal(requested) is None or _decimal(quote.get("quantity")) != _decimal(requested)):
+                 unknowns.append(
+                     "Quotation quantity does not match the current requested quantity"
+                 )
+@@ -148,7 +165,7 @@
+ 
+     eligible_rows = [row for row in rows if row.eligible and row.total is not None]
+     mixed_currencies = len({row.currency for row in eligible_rows}) > 1
+-    eligible_rows.sort(key=lambda row: row.total or Decimal("Infinity"))
++    eligible_rows.sort(key=lambda row: row.total)
+     if len(eligible_rows) >= minimum_comparable_quotes and not mixed_currencies:
+         selected = eligible_rows[0]
+         status = "decision_ready"
+--- a/backend/src/saqr/agents/commercial_analysis.py
++++ b/backend/src/saqr/agents/commercial_analysis.py
+@@ -135,7 +135,7 @@
+         if observation.get('evidence_status') != 'supported' or observation.get('claim_type') != 'commercial_benchmark':
+             continue
+         value = observation.get('value') or {}
+-        if not isinstance(value,dict) or not value.get('equivalent_scope_confirmed') or not value.get('observed_at'):
++        if not isinstance(value,dict) or value.get('equivalent_scope_confirmed') is not True or not value.get('observed_at'):
+             continue
+         try:
+             observed = datetime.fromisoformat(value['observed_at'])
+--- a/backend/src/saqr/storage/database.py
++++ b/backend/src/saqr/storage/database.py
+@@ -4,7 +4,7 @@
+ 
+ import json
+ import sqlite3
+-from contextlib import contextmanager
++from contextlib import contextmanager, closing
+ from contextvars import ContextVar
+ from datetime import UTC, datetime
+ from pathlib import Path
+@@ -83,10 +83,12 @@
+                 version = migration.stem
+                 if version in applied:
+                     continue
+-                connection.executescript(migration.read_text(encoding="utf-8"))
+-                connection.execute(
+-                    "INSERT INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+-                    (version, utc_now()),
++                # executescript commits an existing transaction before running.
++                # Put the schema change and its marker in the same explicit transaction.
++                version_literal = version.replace("'", "''")
++                connection.executescript(
++                    "BEGIN IMMEDIATE;\n" + migration.read_text(encoding="utf-8")
++                    + f"\nINSERT INTO schema_migrations(version,applied_at) VALUES ('{version_literal}','{utc_now()}');\nCOMMIT;"
+                 )
+ 
+     def execute(self, sql: str, parameters: Sequence[Any] = ()) -> None:
+@@ -98,7 +100,7 @@
+         if active is not None:
+             row = active.execute(sql, parameters).fetchone()
+             return dict(row) if row else None
+-        with self.connect() as connection:
++        with closing(self.connect()) as connection:
+             row = connection.execute(sql, parameters).fetchone()
+         return dict(row) if row else None
+ 
+@@ -107,6 +109,6 @@
+         if active is not None:
+             rows = active.execute(sql, parameters).fetchall()
+             return [dict(row) for row in rows]
+-        with self.connect() as connection:
++        with closing(self.connect()) as connection:
+             rows = connection.execute(sql, parameters).fetchall()
+         return [dict(row) for row in rows]
+--- a/backend/src/saqr/storage/repository.py
++++ b/backend/src/saqr/storage/repository.py
+@@ -838,7 +838,7 @@
+         case["activity"] = [
+             self._decode_json_fields(row, "detail_json")
+             for row in self.database.fetch_all(
+-                "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC LIMIT 100",
++                "SELECT * FROM audit_log WHERE case_id=? ORDER BY created_at DESC,rowid DESC LIMIT 100",
+                 (case_id,),
+             )
+         ]
+@@ -1149,6 +1149,12 @@
+                 ).fetchone()
+             ):
+                 raise PermissionError("Document is outside this case")
++            if record.get("document_id"):
++                document = connection.execute(
++                    "SELECT supplier_id FROM documents WHERE id=? AND case_id=?", (record["document_id"], case_id),
++                ).fetchone()
++                if document["supplier_id"] and document["supplier_id"] != supplier_id:
++                    raise PermissionError("Document belongs to another supplier")
+             if record.get("supersedes_id"):
+                 old = connection.execute(
+                     "SELECT id,supplier_id,claim_key FROM evidence WHERE id=? AND case_id=?",
+@@ -1211,12 +1217,12 @@
+         if supplier_id:
+             self.require_supplier(case_id, supplier_id)
+             rows = self.database.fetch_all(
+-                "SELECT * FROM evidence WHERE case_id=? AND supplier_id=? ORDER BY created_at DESC",
++                "SELECT * FROM evidence WHERE case_id=? AND supplier_id=? ORDER BY created_at DESC,rowid DESC",
+                 (case_id, supplier_id),
+             )
+         else:
+             rows = self.database.fetch_all(
+-                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC",
++                "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC,rowid DESC",
+                 (case_id,),
+             )
+         return [self._decode_json_fields(row, "value_json") for row in rows]
+@@ -1584,6 +1590,7 @@
+             if not supplier_id or row["supplier_id"] == supplier_id
+         ]
+         inputs = {
++            "commercial_controls_revision": "2026-10-09-hardening-1",
+             "version": case["active_requirement_version"],
+             "stopped": case["stopped_at"],
+             "mandate": case["mandate"],
+@@ -1607,12 +1614,11 @@
+                 (case_id,),
+             ),
+             "replies": self.database.fetch_all(
+-                "SELECT id FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
++                "SELECT id,status FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
+                 (case_id, supplier_id, supplier_id),
+             ),
+         }
+-        # Keep original v1 fingerprints compatible, but never revive old work
+-        # when a later amendment restores the same mandate/completion values.
++        # Never revive old work when an amendment restores the same authority values.
+         if case["active_authority_version"] > 1:
+             inputs["authority_version"] = case["active_authority_version"]
+         return hashlib.sha256(json_text(inputs).encode()).hexdigest()
+@@ -1684,7 +1690,7 @@
+     def _decode_json_fields(row: dict[str, Any], *fields: str) -> dict[str, Any]:
+         decoded = dict(row)
+         for field in fields:
+-            decoded[field.removesuffix("_json")] = read_json(decoded.pop(field), {})
++            decoded[field.removesuffix("_json")] = read_json(decoded.pop(field), None if field == "commercial_json" else {})
+         if decoded.get('currency') == 'UNKNOWN':
+             decoded['currency'] = None
+         return decoded
+--- a/backend/src/saqr/api/app.py
++++ b/backend/src/saqr/api/app.py
+@@ -48,6 +48,7 @@
+ from saqr.controls.access import AccessService, Principal
+ from saqr.controls.identity import AuthSettings, IdentityService
+ from saqr.controls.settings import SettingsService
++from saqr.controls.mandate import validate_action
+ from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
+ from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
+ from saqr.workflows.agent_documents import analyse_document, get_analysis
+@@ -988,7 +989,7 @@
+             text = ""
+             pages = []
+             status = f"unsupported: {exc}"
+-        except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError) as exc:
++        except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError, KeyError, IndexError) as exc:
+             text, pages = '', []
+             status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
+         now = utc_now()
+@@ -1058,7 +1059,7 @@
+             raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
+         quote_id,revision = repository.add_quotation(case_id,{'supplier_id':analysis['supplier_id'],'currency':payload.offer.currency,'commercial':payload.offer.model_dump()},analysis_id=analysis_id,review_note=payload.review_note)
+         view = repository.get_case_view(case_id)
+-        if view['requirements'] and view['requirements']['requirements']:
++        if view['requirements'] and view['requirements']['requirements'] and validate_action(action_type='compare_offers', mandate=view['mandate']).allowed:
+             workflow.compare_case(case_id)
+         return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id)}
+ 
+@@ -1225,9 +1226,3 @@
+     import uvicorn
+ 
+     uvicorn.run("saqr.api.app:app", host="127.0.0.1", port=4310, reload=False)
+-
+-
+-def run() -> None:
+-    import uvicorn
+-
+-    uvicorn.run("saqr.api.app:app", host="127.0.0.1", port=4310, reload=False)
+--- a/backend/src/saqr/integrations/documents/parser.py
++++ b/backend/src/saqr/integrations/documents/parser.py
+@@ -16,6 +16,11 @@
+     pass
+ 
+ 
++def _check_archive_budget(archive: zipfile.ZipFile) -> None:
++    if sum(member.file_size for member in archive.infolist()) > 25 * 1024 * 1024:
++        raise UnsupportedDocument("Office document expands beyond the 25 MB read limit")
++
++
+ def extract_text(path: str | Path, media_type: str) -> str:
+     file_path = Path(path)
+     suffix = file_path.suffix.lower()
+@@ -31,6 +36,7 @@
+         return "\n\n".join((page.extract_text() or "") for page in reader.pages)
+     if suffix == ".docx" or media_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+         with zipfile.ZipFile(file_path) as archive:
++            _check_archive_budget(archive)
+             root = ElementTree.fromstring(archive.read("word/document.xml"))
+         return "\n".join(node.text or "" for node in root.iter() if node.tag.endswith("}t"))
+     raise UnsupportedDocument(f"Unsupported document type: {media_type or suffix}")
+@@ -76,6 +82,7 @@
+     ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+     rel_ns = "http://schemas.openxmlformats.org/package/2006/relationships"
+     with zipfile.ZipFile(path) as archive:
++        _check_archive_budget(archive)
+         shared = []
+         if "xl/sharedStrings.xml" in archive.namelist():
+             shared = ["".join(t.text or "" for t in si.iter() if t.tag.endswith("}t")) for si in ElementTree.fromstring(archive.read("xl/sharedStrings.xml"))]
+--- a/backend/src/saqr/language/matching/gates.py
++++ b/backend/src/saqr/language/matching/gates.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from typing import Any
++from decimal import Decimal, InvalidOperation
+ 
+ from saqr.domain.models import GateResult, GateStatus
+ 
+@@ -17,14 +18,23 @@
+     passed = False
+     if operator == "equals":
+         passed = str(actual).casefold() == str(expected).casefold()
+-    elif operator == "lte":
+-        passed = float(actual) <= float(expected)
+-    elif operator == "gte":
+-        passed = float(actual) >= float(expected)
++    elif operator in {"lte", "gte"}:
++        try:
++            actual_number, expected_number = Decimal(str(actual)), Decimal(str(expected))
++            if not actual_number.is_finite() or not expected_number.is_finite():
++                raise InvalidOperation
++        except (InvalidOperation, ValueError):
++            return GateResult(requirement["key"], label, GateStatus.UNKNOWN, expected, actual, "Supported numeric values are required for this comparison", evidence_id)
++        passed = actual_number <= expected_number if operator == "lte" else actual_number >= expected_number
+     elif operator == "contains":
+         passed = str(expected).casefold() in str(actual).casefold()
+     elif operator == "true":
+-        passed = bool(actual)
++        confirmed = actual if isinstance(actual, bool) else None
++        if isinstance(actual, str):
++            confirmed = {"true": True, "yes": True, "false": False, "no": False}.get(actual.strip().casefold())
++        if confirmed is None:
++            return GateResult(requirement["key"], label, GateStatus.UNKNOWN, expected, actual, "A confirmed yes/no answer is required", evidence_id)
++        passed = confirmed
+ 
+     status = GateStatus.PASS if passed else GateStatus.FAIL
+     explanation = f"Actual value {actual!r} {'meets' if passed else 'does not meet'} {operator} {expected!r}"
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -1,23 +1,23 @@
+ import { api } from "./api.js";
+-import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-agents-3";
+-import { renderSourcingDesk } from "./cases/desk.js?v=20261009-agents-3";
+-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-agents-3";
++import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-agents-4";
++import { renderSourcingDesk } from "./cases/desk.js?v=20261009-agents-4";
++import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261009-agents-4";
+ import {
+   decisionState,
+   importantRequirements,
+   label,
+   requirementText,
+   workState,
+-} from "./cases/presentation.js?v=20261009-agents-3";
+-import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-agents-3";
+-import { renderCaseJourney } from "./components/workflow-view.js?v=20261009-agents-3";
++} from "./cases/presentation.js?v=20261009-agents-4";
++import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-agents-4";
++import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-agents-4";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js";
+ import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261008-project-copy";
+ import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261008-settings-v2";
+ import {projectEntryPath} from "./ai-project/navigation.js?v=20261008-project-copy";
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261008-5";
+-import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-agents-3";
++import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-agents-4";
+ 
+ const $ = (id) => document.getElementById(id);
+ const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
+@@ -52,7 +52,7 @@
+   lastPortfolioSuccess: null, pollFailures: 0, nextPollAt: 0,
+   person: readPreference("saqr.assistantAppearance") === "rami" ? "rami" : "mira",
+   reducedMotion: readPreference("saqr.reducedMotion") === "true",
+-  motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0,
++  motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0, editEpoch: 0,
+ };
+ const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
+ let toastTimer;
+@@ -320,6 +320,7 @@
+ }
+ function openDesk(navigate = true) {
+   if (navigate && !canNavigate()) return;
++  ++state.openEpoch;
+   state.current = null; state.supplier = null; state.workflowExpanded = false;
+   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
+   window.scrollTo(0, 0);
+@@ -619,8 +620,10 @@
+ async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
+   if (navigate && !canNavigate()) return;
+   const epoch = ++state.openEpoch;
++  const editEpoch = state.editEpoch;
+   const [data, knowledge] = await Promise.all([api.getCase(id), api.getKnowledge(id)]);
+   if (epoch !== state.openEpoch) return;
++  if (editEpoch !== state.editEpoch) { toast("Navigation paused because you started editing. Your edits are still here."); return; }
+   const sameCase = state.current?.id === id;
+   state.current = { ...data, reusable_knowledge: knowledge.candidates };
+   state.tab = aliases[requested] || requested;
+@@ -656,19 +659,32 @@
+ }
+ async function refreshCurrent({ preserve = true } = {}) {
+   if (!state.current) return;
++  const caseId = state.current.id, epoch = state.openEpoch;
+   const view = preserve ? captureView() : null;
+-  const [data, knowledge] = await Promise.all([api.getCase(state.current.id), api.getKnowledge(state.current.id)]);
++  const [data, knowledge] = await Promise.all([api.getCase(caseId), api.getKnowledge(caseId)]);
++  if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
+   state.current = { ...data, reusable_knowledge: knowledge.candidates };
+   renderCase(); restoreView(view); updateUrl("replace"); await refreshCases({ silent: true });
+ }
+ async function mutation(button, container, operation) {
+   if (state.busy) return;
++  const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
++  if (state.page === "case" && unsaved.some((node) => node !== container && !container?.contains(node))) {
++    toast("Save your other edits before this action. Your unsaved wording is still here.");
++    return;
++  }
+   state.busy = true;
++  const controls = [...$("tab-content").querySelectorAll("button,input,select,textarea")].map((node) => [node, node.disabled]);
++  controls.forEach(([node]) => { node.disabled = true; });
+   const old = button?.textContent;
+   if (button) { button.disabled = true; button.textContent = "Working…"; }
+   container?.querySelectorAll(".form-error,.generation-error").forEach((node) => (node.hidden = true));
+   try { await operation(); } catch (error) { showError(error, container); }
+-  finally { state.busy = false; if (button?.isConnected) { button.disabled = false; button.textContent = old; } }
++  finally {
++    state.busy = false;
++    controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
++    if (button?.isConnected) { button.disabled = false; button.textContent = old; }
++  }
+ }
+ async function createCase(payload, file) {
+   const created = await api.createCase(payload);
+@@ -712,7 +728,7 @@
+ }
+ async function contentClick(event) {
+   const button = event.target.closest("button");
+-  if (!button || !state.current) return;
++  if (!button || !state.current || state.busy) return;
+   if (button.dataset.analysisSource) {
+     const analysis = state.current.agent_analyses.find((item) => item.id === button.dataset.analysisSource);
+     const doc = await api.document(state.current.id, analysis.document_id);
+@@ -750,7 +766,9 @@
+   const action = button.dataset.action;
+   if (action === "qualify") { await mutation(button, null, async () => { await api.compare(state.current.id); await refreshCurrent(); toast("Supplier conditions checked against the current brief."); }); return; }
+   if (action === "toggle-workflow") {
+-    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded; renderCase(); window.scrollTo(0, y); return;
++    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded;
++    $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
++    window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
+   }
+   if (action === "replay-journey") { replayJourney(button); return; }
+   if (action === "open-workflow") {
+@@ -775,8 +793,8 @@
+       toast(action === "apply-draft" ? "Wording applied. No requirement was changed and no message was sent." : "Draft saved state updated.");
+     }); return;
+   }
+-  if (action === "add-requirement") { $("requirement-rows").insertAdjacentHTML("beforeend", requirementRow()); state.dirty = true; return; }
+-  if (action === "remove-requirement") { button.closest(".requirement-row").remove(); state.dirty = true; return; }
++  if (action === "add-requirement") { $("requirement-rows").insertAdjacentHTML("beforeend", requirementRow()); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
++  if (action === "remove-requirement") { button.closest(".requirement-row").remove(); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
+   if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
+   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
+   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
+@@ -806,6 +824,10 @@
+ async function contentSubmit(event) {
+   event.preventDefault();
+   const form = event.target; const data = new FormData(form); const id = state.current.id;
++  // Capture editable values before the request locks the controls.
++  const offerReview = form.classList.contains("record-offer-form")
++    ? reviewedOffer(form, state.current.agent_analyses.find((item) => item.id === form.dataset.analysis)) : null;
++  const authorityReview = form.id === "authority-form" ? authorityPayload(form, state.current) : null;
+   await mutation(event.submitter, form, async () => {
+     if (form.id === "agent-brief-form") {
+       const proposal = await api.interpretIntake({ description: data.get("description"), language: state.current.language || "en" });
+@@ -813,6 +835,8 @@
+       const editor = $("requirements-form");
+       editor.elements.unresolved_questions.value = proposal.unresolved_questions.map((item) => item.question).join("\n");
+       editor.elements.correction_note.value = "Reviewed a proposed brief from the updated purchasing need";
++      delete form.dataset.unsaved;
++      editor.dataset.unsaved = "true";
+       $("brief-proposal-notice").textContent = `${proposal.attribution?.label || "Brief proposal"}: review the proposed requirements below, then save to confirm. ${(proposal.notice || "").replaceAll("before creating the case", "before saving the brief").replaceAll("before a case exists", "before the brief changes")}`;
+       state.dirty = true; return;
+     } else if (form.id === "agent-research-form") {
+@@ -839,7 +863,7 @@
+       state.supplier = supplierId;
+     } else if (form.classList.contains("record-offer-form")) {
+       const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
+-      await api.recordOffer(id, analysis.id, { offer: reviewedOffer(form, analysis), review_note: data.get("review_note") });
++      await api.recordOffer(id, analysis.id, { offer: offerReview, review_note: data.get("review_note") });
+     } else if (form.id === "requirements-form") {
+       const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
+         const get = (key) => row.querySelector(`[data-field="${key}"]`);
+@@ -849,7 +873,7 @@
+       if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
+       await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
+     } else if (form.id === "authority-form") {
+-      await api.reviseAuthority(id, authorityPayload(form, state.current));
++      await api.reviseAuthority(id, authorityReview);
+     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
+     else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
+     else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
+@@ -990,11 +1014,22 @@
+   });
+   $("tab-content").addEventListener("click", (event) => {
+     const person = event.target.closest("[data-person]");
+-    if (person) { state.person = person.dataset.person; savePreference("saqr.assistantAppearance", state.person); const view = captureView(); renderCase(); restoreView(view); return; }
++    if (person) {
++      if (state.busy || state.dirty) { toast("Finish your edits before changing the companion appearance."); return; }
++      state.person = person.dataset.person; savePreference("saqr.assistantAppearance", state.person); const view = captureView(); renderCase(); restoreView(view); return;
++    }
+     contentClick(event).catch(showError);
+   });
+   $("tab-content").addEventListener("submit", (event) => contentSubmit(event).catch(showError));
+-  $("tab-content").addEventListener("input", (event) => { if (!event.target.readOnly) state.dirty = true; });
++  const markUnsaved = (event) => {
++    if (event.target.readOnly) return;
++    const editor = event.target.closest("form,[data-draft],[data-generation]");
++    if (editor) editor.dataset.unsaved = "true";
++    state.editEpoch += 1;
++    state.dirty = true;
++  };
++  $("tab-content").addEventListener("input", markUnsaved);
++  $("tab-content").addEventListener("change", markUnsaved);
+   $("tab-content").addEventListener("change", (event) => { if (event.target.name === "include_quote") event.target.closest("form").querySelector(".quote-inputs").hidden = !event.target.checked; });
+   $("tab-content").addEventListener("change", (event) => {
+     if (event.target.name !== "supplier_id" || event.target.form?.id !== "agent-document-form") return;
+@@ -1101,6 +1136,7 @@
+     const epoch = state.openEpoch;
+     const fresh = await api.getCase(caseId);
+     if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
++    if (state.busy) return;
+     const changed = fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+     if (!changed) return;
+     if (state.dirty) { $("refresh-notice").hidden = false; return; }
+--- a/web/src/comparisons/table.js
++++ b/web/src/comparisons/table.js
+@@ -1,7 +1,7 @@
+ const money = (value, currency) =>
+   value == null
+     ? "Unknown"
+-    : !currency || currency === "UNKNOWN" ? `${Number(value).toLocaleString("en-AE")} · currency unknown` : new Intl.NumberFormat("en-AE", {
++    : !/^[A-Za-z]{3}$/.test(currency || "") ? `${Number(value).toLocaleString("en-AE")} · currency unknown` : new Intl.NumberFormat("en-AE", {
+         style: "currency",
+         currency: currency,
+         maximumFractionDigits: 2,
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -1,5 +1,5 @@
+ import { escapeHtml as escape } from "../comparisons/table.js";
+-import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-agents-3";
++import { renderAgentLauncher } from "../agents/workspace.js?v=20261009-agents-4";
+ import {
+   caseBucket,
+   currentTitle,
+--- a/web/src/cases/workspace.js
++++ b/web/src/cases/workspace.js
+@@ -2,13 +2,13 @@
+   decisionIsStale,
+   escapeHtml as e,
+   renderComparison,
+-} from "../comparisons/table.js?v=20261009-agents-3";
+-import { renderAssistant } from "../components/assistant-presence.js?v=20261009-agents-3";
+-import { renderK2Field } from "../components/k2-action.js?v=20261009-agents-3";
+-import { humanClaim } from "../components/source-inspector.js?v=20261009-agents-3";
+-import { renderWorkflow } from "../components/workflow-view.js?v=20261009-agents-3";
++} from "../comparisons/table.js?v=20261009-agents-4";
++import { renderAssistant } from "../components/assistant-presence.js?v=20261009-agents-4";
++import { renderK2Field } from "../components/k2-action.js?v=20261009-agents-4";
++import { humanClaim } from "../components/source-inspector.js?v=20261009-agents-4";
++import { renderWorkflow } from "../components/workflow-view.js?v=20261009-agents-4";
+ import { renderAuthority } from "./authority.js";
+-import { AGENTS, renderAgentWorkspace } from "../agents/workspace.js?v=20261009-agents-3";
++import { AGENTS, renderAgentWorkspace } from "../agents/workspace.js?v=20261009-agents-4";
+ import {
+   currentTitle,
+   date,
+@@ -25,9 +25,9 @@
+   supplierFocus,
+   valueText,
+   workState,
+-} from "./presentation.js?v=20261009-agents-3";
+-
+-export { currentTitle, date, label, valueText } from "./presentation.js?v=20261009-agents-3";
++} from "./presentation.js?v=20261009-agents-4";
++
++export { currentTitle, date, label, valueText } from "./presentation.js?v=20261009-agents-4";
+ 
+ export function renderTab(caseData, tab, supplierId, options = {}) {
+   const context = { caseData, options };
+@@ -56,7 +56,7 @@
+   let work = "";
+   if (stage === "brief") work = `<form id="agent-brief-form" class="editor-section"><h3>1. Describe what you need</h3><label>Your purchasing need<textarea name="description" minlength="10" maxlength="10000" required rows="4">${e(data.description)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Help me build the brief</button><p class="form-error" role="alert" hidden></p></form><p id="brief-proposal-notice" role="status"></p><section class="editor-section"><h3>2. Check and confirm the requirements</h3><p>Drafting does not change the saved brief. Review quantities, dates and mandatory conditions, then save a new version below.</p>${renderRequirements(data)}${renderQuestionForms(data)}</section>${renderK2Field(data, { surface: "brief", title: "Supplier-ready brief wording", text: data.description, hint: "Prepare clearer wording from the confirmed requirements." })}`;
+   if (stage === "research") work = renderResearch(data, options.health);
+-  if (stage === "qualification") work = `<section class="editor-section"><h3>Check suppliers against the brief</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" ? "disabled" : ""}>Check current suppliers</button>${data.latest_decision_package?.is_stale ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(data.latest_decision_package?.comparison || []).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gate.evidence_id ? `<button class="text-button" type="button" data-evidence="${e(gate.evidence_id)}">Check source ↗</button>` : ""}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || "<p>No supplier assessment yet. Add candidates in Market Research, then check them here.</p>"}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
++  if (stage === "qualification") work = `<section class="editor-section"><h3>Check suppliers against the brief</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" ? "disabled" : ""}>Check current suppliers</button>${data.latest_decision_package?.is_stale ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(decisionIsStale(data) ? [] : data.latest_decision_package?.comparison || []).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gate.evidence_id ? `<button class="text-button" type="button" data-evidence="${e(gate.evidence_id)}">Check source ↗</button>` : ""}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || (decisionIsStale(data) ? "<p>Earlier checks remain in the saved decision history. Use Check current suppliers above to assess the confirmed brief.</p>" : "<p>No supplier assessment yet. Add candidates in Market Research, then check them here.</p>")}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
+   if (stage === "outreach") work = `<p>Choose a supplier to prepare its request, ask about missing terms, review replies, or request a revision. Messages currently go to the local test mailbox.</p>${renderSuppliers(data, supplierId)}`;
+   return `<div class="content-limit agent-workspace">${heading}${work}</div>`;
+ }
+@@ -70,7 +70,7 @@
+ }
+ 
+ function renderResearch(data, health = {}) {
+-  const query = `${data.title} suppliers ${data.jurisdiction}`;
++  const query = `${currentTitle(data)} suppliers ${data.jurisdiction}`;
+   const connected = health.search?.provider && health.search.provider !== "unconfigured";
+   const searches = data.activity.filter((item) => item.event_type === "market_search_completed");
+   return `<section class="editor-section"><h3>1. Choose what to look for</h3><p>Find suppliers for ${e(data.category)} in ${e(data.jurisdiction)}. Refine the search with a required service, deliverable or capability from your brief.</p><p><strong>Where it looks:</strong> ${connected ? e(health.search.provider) : "Live web search is not connected. The search tool will return no web results until a search source is connected."}</p><p>Supplier websites and registries can identify candidates. Certificates and supplier replies must still be checked before qualification. Saved case suppliers are shown separately below.</p><form id="agent-research-form"><label>Search terms<textarea name="query" required minlength="3" maxlength="2000" rows="2">${e(query)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Search available source</button><p class="form-error" role="alert" hidden></p></form></section><section class="editor-section"><h3>2. Inspect search results</h3>${searches.map((search) => `<article><h4>${e(search.detail.query)}</h4><p>${e(search.detail.provider === "unconfigured" ? "Search source not connected" : search.detail.provider)} · ${e(search.detail.limitation || "Candidates found; they still need checking.")}</p>${(search.detail.candidates || []).map((candidate, index) => `<article class="editor-section"><strong>${e(candidate.name)}</strong><p>${e(candidate.passage || "Source passage unavailable")}</p><p>${e(candidate.source_uri || candidate.website || "Source address unavailable")}</p><button class="button button-secondary" type="button" data-research-result="${e(search.id)}" data-candidate-index="${index}" ${!candidate.passage || !candidate.source_label || data.status === "stopped" ? "disabled" : ""}>Add candidate with source</button></article>`).join("")}</article>`).join("") || "<p>No search recorded yet.</p>"}</section><section class="editor-section"><h3>3. Keep candidates for checking</h3>${data.suppliers.map((item) => `<p><strong>${e(item.name)}</strong> · ${e(item.website || "Website not recorded")} <button class="text-button" type="button" data-view="agent-qualification" data-supplier="${e(item.id)}">Check supplier →</button></p>`).join("") || "<p>No candidates saved.</p>"}<form id="supplier-form"><h4>Add a supplier you already know</h4><label>Supplier name<input name="name" required minlength="2"></label><label>Website<input name="website" type="url"></label><button class="button button-secondary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Add candidate</button><p class="form-error" role="alert" hidden></p></form><button class="text-button" type="button" data-view="evidence">Record its supporting sources →</button></section>`;
+@@ -322,7 +322,7 @@
+ 
+ function money(value, currency) {
+   if (value == null) return "Unknown";
+-  if (!currency || currency === "UNKNOWN") return `${Number(value).toLocaleString("en-AE")} · currency unknown`;
++  if (!/^[A-Za-z]{3}$/.test(currency || "")) return `${Number(value).toLocaleString("en-AE")} · currency unknown`;
+   return new Intl.NumberFormat("en-AE", {
+     style: "currency",
+     currency: currency,
+--- a/tests/unit/test_commercial_controls.py
++++ b/tests/unit/test_commercial_controls.py
+@@ -1,8 +1,10 @@
+ from decimal import Decimal
++import pytest
+ 
+ from saqr.agents.commercial_comparison import compare
+ from saqr.controls.mandate import validate_action
+ from saqr.domain.models import QuoteValue
++from saqr.language.matching.gates import evaluate_gate
+ 
+ 
+ def test_unknown_delivery_charge_never_becomes_zero() -> None:
+@@ -34,3 +36,48 @@
+     decision = validate_action(action_type="purchase", mandate={"allowed_actions": ["purchase"]})
+     assert decision.allowed is False
+     assert "buyer authority" in decision.reason
++
++
++@pytest.mark.parametrize("answer,status", [
++    (True, "pass"), (False, "fail"), (" yes ", "pass"), ("TRUE", "pass"),
++    ("no", "fail"), (" false ", "fail"), ("unconfirmed", "unknown"),
++    (1, "unknown"), (None, "unknown"),
++])
++def test_mandatory_confirmation_requires_an_explicit_answer(answer, status) -> None:
++    requirement = {"key": "licence", "label": "Required licence", "operator": "true", "value": True}
++    assert evaluate_gate(requirement, answer, "source").status.value == status
++
++
++def test_zero_total_is_cheapest_and_unconfirmed_licence_blocks_selection() -> None:
++    suppliers = [{"id": "free", "name": "Free"}, {"id": "paid", "name": "Paid"}]
++    quotes = [
++        {"supplier_id": supplier["id"], "revision": 1, "currency": "AED", "unit_price": price,
++         "quantity": 1, "delivery_charge": "0", "lead_time_days": 1, "minimum_order_quantity": 1}
++        for supplier, price in zip(suppliers, ["0", "100"])
++    ]
++    requirements = [{"key": "licence", "label": "Required licence", "operator": "true", "value": True, "mandatory": True},
++                    {"key": "quantity", "label": "Quantity", "operator": "gte", "value": 1.0, "mandatory": True}]
++    evidence = [
++        {"id": supplier["id"], "supplier_id": supplier["id"], "claim_key": "licence", "value": True, "evidence_status": "supported"}
++        for supplier in suppliers
++    ]
++    result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
++    assert result["recommendation"]["supplier_id"] == "free"
++    for answer, expected_status in [("false", "fail"), ("unconfirmed", "unknown")]:
++        evidence[0]["value"] = answer
++        result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
++        assert result["recommendation"]["supplier_id"] == "paid"
++        blocked = next(row for row in result["comparison"] if row["supplier_id"] == "free")
++        assert blocked["eligible"] is False
++        assert blocked["gates"][0]["status"] == expected_status
++
++
++@pytest.mark.parametrize("answer", ["unconfirmed", {}, "NaN", "Infinity", True])
++def test_non_numeric_answers_remain_unknown_without_crashing(answer) -> None:
++    result = evaluate_gate({"key": "lead", "value": 10, "operator": "lte"}, answer)
++    assert result.status.value == "unknown"
++
++
++def test_numeric_gate_does_not_round_an_exceeding_value_down() -> None:
++    result = evaluate_gate({"key": "max", "value": "9007199254740992", "operator": "lte"}, "9007199254740993")
++    assert result.status.value == "fail"
+--- a/tests/integration/test_commercial_intelligence.py
++++ b/tests/integration/test_commercial_intelligence.py
+@@ -86,7 +86,7 @@
+     result = analyse_offer(data,[benchmark])['benchmarks'][0]
+     assert result['conditional_opportunity'] == '6800.00'
+     assert 'not a supplier commitment or realized saving' in result['outcome']
+-    for key,value in [('currency','USD'),('equivalent_scope_confirmed',False),('duration','1'),('observed_at','2999-01-01T00:00:00+00:00')]:
++    for key,value in [('currency','USD'),('equivalent_scope_confirmed',False),('equivalent_scope_confirmed','false'),('equivalent_scope_confirmed','unconfirmed'),('duration','1'),('observed_at','2999-01-01T00:00:00+00:00')]:
+         invalid=deepcopy(benchmark); invalid['value'][key]=value
+         assert analyse_offer(data,[invalid])['benchmarks'] == []
+ 
+@@ -96,7 +96,10 @@
+     first=client.post(base+'/agents/comparison/analyses',json=payload)
+     assert first.status_code == 201,first.text
+     analysis=first.json()
++    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))
++    assert len(calls) == 1 and calls[0]['status'] == 'succeeded'
+     assert client.post(base+'/agents/comparison/analyses',json=payload).json()['id'] == analysis['id']
++    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))) == 1
+     record={'offer':analysis['body']['offer'],'review_note':'Reviewed quantities and unresolved conditions'}
+     response=client.post(base+f"/agent-analyses/{analysis['id']}/record",json=record)
+     assert response.status_code == 201,response.text
+@@ -154,6 +157,8 @@
+     client=make_client(tmp_path,raw);base,payload=prepare(client)
+     assert client.post(base+'/agents/comparison/analyses',json=payload).status_code == 409
+     assert client.get(base).json()['agent_analyses'] == []
++    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))
++    assert len(calls) == 1 and calls[0]['status'] == 'failed'
+ 
+ def test_research_records_exact_search_and_preserves_discovery_boundary(tmp_path):
+     replay=ReplaySearchAdapter([{'name':'Synthetic candidate','website':'https://example.test','passage':'Supplier offers photography','source_label':'Synthetic directory'}])
+--- a/web/tests/agent-workspaces.test.js
++++ b/web/tests/agent-workspaces.test.js
+@@ -44,3 +44,11 @@
+   assert.equal(hash(lock.previousReference.path),lock.previousReference.sha256);
+   assert.equal(lock.previousReference.sha256,'60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a');
+ });
++
++test('qualification never presents earlier passed gates as a current assessment', () => {
++  const html = renderTab({ ...data, latest_decision_package: { is_stale: true, comparison: [
++    { supplier_name: 'Synthetic supplier', supplier_id: 's', gates: [{ label: 'Quantity', expected: 200, actual: 200, status: 'pass' }] },
++  ] } }, 'agent-qualification');
++  assert.doesNotMatch(html, /Meets requirement/);
++  assert.match(html, /Earlier checks remain in the saved decision history/);
++});
+--- /dev/null
++++ b/tests/integration/test_decision_hardening.py
+@@ -0,0 +1,153 @@
++"""Failure probes use isolated cases and synthetic supplier evidence."""
++import pytest
++import io
++import zipfile
++
++
++def test_new_failed_evidence_wins_even_in_the_same_second(client):
++    case = client.post('/api/demo').json()
++    base = f"/api/cases/{case['id']}"
++    supplier = case['suppliers'][1]['id']
++    requirements = case['requirements']['requirements'] + [
++        {'key': 'licence', 'label': 'Required licence', 'value': True, 'mandatory': True, 'operator': 'true'},
++    ]
++    client.put(base + '/requirements', json={'requirements': requirements, 'correction_note': 'Require a supported licence'})
++    for answer in [True, False]:
++        response = client.post(base + '/evidence', json={
++            'supplier_id': supplier, 'claim_key': 'licence', 'claim_type': 'licence',
++            'value': answer, 'evidence_status': 'supported', 'source_label': 'Synthetic licence source', 'passage': str(answer),
++        })
++        assert response.status_code == 201
++    # Force identical timestamps so the regression is independent of machine speed.
++    client.app.state.repository.database.execute(
++        "UPDATE evidence SET created_at='2026-10-09T00:00:00+00:00' WHERE case_id=? AND claim_key='licence'", (case['id'],),
++    )
++    evidence = [r for r in client.get(base).json()['evidence'] if r['claim_key'] == 'licence']
++    assert [r['value'] for r in evidence] == [False, True]
++    row = next(r for r in client.post(base + '/compare').json()['comparison'] if r['supplier_id'] == supplier)
++    assert row['gates'][-1]['status'] == 'fail'
++    assert not row['eligible']
++
++
++def test_open_buyer_question_prevents_a_ready_package(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    client.put(base + '/requirements', json={
++        'requirements': case['requirements']['requirements'],
++        'unresolved_questions': ['Confirm which event date is correct.'], 'correction_note': 'Buyer date remains unresolved',
++    })
++    decision = client.post(base + '/compare').json()
++    assert decision['status'] == 'incomplete'
++    assert decision['recommendation']['supplier_id'] is None
++    assert all(not row['eligible'] for row in decision['comparison'])
++
++
++def test_unreviewed_reply_blocks_its_supplier_and_review_invalidates_package(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    supplier = case['suppliers'][1]['id']
++    client.post(base + '/events', json={
++        'event_id': 'price-withdrawal', 'event_type': 'supplier_reply',
++        'payload': {'supplier_id': supplier, 'body': 'The previous price is withdrawn. Review the revised terms.'},
++    })
++    decision = client.post(base + '/compare').json()
++    assert decision['status'] == 'incomplete'
++    blocked = next(row for row in decision['comparison'] if row['supplier_id'] == supplier)
++    assert not blocked['eligible']
++    assert any('reply needs buyer review' in unknown for unknown in blocked['unknowns'])
++    before = client.get(base).json()
++    message = next(m for m in before['messages'] if m['status'] == 'needs_review')
++    reviewed = client.post(base + f"/messages/{message['id']}/review", json={
++        'note': 'Read the reply; buyer must separately record any revised quotation.',
++    })
++    assert reviewed.status_code == 200
++    after = reviewed.json()
++    assert after['context_fingerprint'] != before['context_fingerprint']
++    assert after['latest_decision_package']['is_stale']
++
++
++@pytest.mark.parametrize('currency', ['$$$', 'a1d', 'ßßß'])
++def test_malformed_currency_cannot_enter_a_quotation(client, currency):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    supplier = case['suppliers'][0]['id']
++    source = next(e['id'] for e in case['evidence'] if e['supplier_id'] == supplier)
++    response = client.post(base + '/quotations', json={'supplier_id': supplier, 'currency': currency, 'source_evidence_id': source})
++    assert response.status_code == 422
++    assert len(client.get(base).json()['quotations']) == 5
++
++
++def test_flat_quotes_remain_goods_and_currency_is_normalized(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    assert all(q['commercial'] is None for q in case['quotations'])
++    supplier = case['suppliers'][0]['id']
++    source = next(e['id'] for e in case['evidence'] if e['supplier_id'] == supplier)
++    result = client.post(base + '/quotations', json={'supplier_id': supplier, 'currency': 'aed', 'source_evidence_id': source})
++    assert result.status_code == 201
++    assert next(q for q in result.json()['case']['quotations'] if q['id'] == result.json()['id'])['currency'] == 'AED'
++
++
++def test_comparison_obeys_the_current_buyer_mandate(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    response = client.put(base + '/authority', json={
++        'mandate': {**case['mandate'], 'allowed_actions': []}, 'completion': case['completion'],
++        'reason': 'Pause all delegated actions', 'expected_version': case['active_authority_version'],
++    })
++    assert response.status_code == 200
++    assert client.post(base + '/compare').status_code == 403
++    assert len(client.get(base).json()['decision_packages']) == 1
++
++
++def test_document_cannot_be_used_as_evidence_for_another_supplier(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    owner, other = [s['id'] for s in case['suppliers'][:2]]
++    doc = client.post(base + '/documents', params={'supplier_id': owner}, files={'file': ('terms.txt', b'Owner terms', 'text/plain')}).json()
++    response = client.post(base + '/evidence', json={
++        'supplier_id': other, 'document_id': doc['id'], 'claim_key': 'licence', 'claim_type': 'licence',
++        'value': True, 'evidence_status': 'supported', 'source_label': 'Wrong owner', 'passage': 'Owner terms',
++    })
++    assert response.status_code == 403
++    assert len(client.get(base).json()['evidence']) == 8
++
++
++@pytest.mark.parametrize('extension', ['docx', 'xlsx'])
++def test_incomplete_office_archive_is_retained_as_unreadable(client, extension):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    data = io.BytesIO()
++    with zipfile.ZipFile(data, 'w') as archive:
++        archive.writestr('unrelated.xml', '<example/>')
++    response = client.post(base + '/documents', files={'file': (f'broken.{extension}', data.getvalue(), 'application/octet-stream')})
++    assert response.status_code == 201
++    assert response.json()['extraction_status'].startswith('unreadable:')
++    assert client.get(base + '/documents/' + response.json()['id']).json()['pages'] == []
++
++
++def test_qualification_does_not_require_a_complete_commercial_total(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    # Supplier C passes the three mandatory gates but delivery charge is missing.
++    supplier = case['suppliers'][2]['id']
++    client.post(base + '/compare')
++    view = client.get(base).json()
++    assert next(s for s in view['suppliers'] if s['id'] == supplier)['qualification_status'] == 'qualified'
++    assert not next(r for r in view['latest_decision_package']['comparison'] if r['supplier_id'] == supplier)['eligible']
++
++
++@pytest.mark.parametrize('status,expiry', [('superseded', None), ('contradicted', None), ('supported', '2020-01-01T00:00:00+00:00')])
++def test_invalidated_quotation_source_cannot_support_a_recommendation(client, status, expiry):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    supplier = case['suppliers'][1]['id']
++    quote = next(q for q in case['quotations'] if q['supplier_id'] == supplier and q['revision'] == 2)
++    client.app.state.repository.database.execute(
++        'UPDATE evidence SET evidence_status=?,valid_until=? WHERE id=?', (status, expiry, quote['source_evidence_id']),
++    )
++    row = next(r for r in client.post(base + '/compare').json()['comparison'] if r['supplier_id'] == supplier)
++    assert not row['eligible']
++    assert any('Quotation source' in u for u in row['unknowns'])
++    assert next(g for g in row['gates'] if g['key'] == 'lead_time_days')['status'] == 'unknown'
++    assert next(g for g in row['gates'] if g['key'] == 'lead_time_days')['evidence_id'] == quote['source_evidence_id']
++
++
++def test_saved_package_from_older_controls_requires_refresh(client):
++    case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
++    repository = client.app.state.repository
++    repository.database.execute('UPDATE decision_packages SET context_fingerprint=? WHERE case_id=?', ('older-commercial-controls', case['id']))
++    assert client.get(base).json()['latest_decision_package']['is_stale']
++    assert client.post(base + '/compare').status_code == 200
++    assert not client.get(base).json()['latest_decision_package']['is_stale']
+--- /dev/null
++++ b/tests/unit/test_storage_hardening.py
+@@ -0,0 +1,46 @@
++import sqlite3
++import zipfile
++import pytest
++from saqr.storage.database import Database
++from saqr.integrations.documents.parser import extract_pages, UnsupportedDocument
++
++
++def test_failed_migration_leaves_no_partial_schema_and_can_retry(tmp_path):
++    migrations = tmp_path / 'migrations'; migrations.mkdir()
++    migration = migrations / '001_change.sql'
++    migration.write_text('CREATE TABLE durable(id INTEGER); INVALID SQL;')
++    database = Database(tmp_path / 'db.sqlite', migrations)
++    with pytest.raises(sqlite3.OperationalError):
++        database.migrate()
++    assert database.fetch_one("SELECT name FROM sqlite_master WHERE name='durable'") is None
++    assert database.fetch_all('SELECT * FROM schema_migrations') == []
++    migration.write_text('CREATE TABLE durable(id INTEGER);')
++    database.migrate(); database.migrate()
++    assert len(database.fetch_all('SELECT * FROM schema_migrations')) == 1
++
++
++def test_read_connections_close_after_repeated_case_reads(tmp_path):
++    closed = []
++    class TrackedConnection(sqlite3.Connection):
++        def close(self):
++            closed.append(True)
++            super().close()
++    database = Database(tmp_path / 'db.sqlite')
++    def connect():
++        connection = sqlite3.connect(':memory:', factory=TrackedConnection)
++        connection.row_factory = sqlite3.Row
++        return connection
++    database.connect = connect
++    for _ in range(5):
++        assert database.fetch_one('SELECT 1 AS value')['value'] == 1
++        assert database.fetch_all('SELECT 1 AS value')[0]['value'] == 1
++    assert len(closed) == 10
++
++
++def test_compressed_office_document_cannot_bypass_the_read_budget(tmp_path):
++    path = tmp_path / 'oversized.docx'
++    with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
++        archive.writestr('word/document.xml', b'<root>' + b' ' * (26 * 1024 * 1024) + b'</root>')
++    assert path.stat().st_size < 100000
++    with pytest.raises(UnsupportedDocument, match='25 MB'):
++        extract_pages(path, 'application/octet-stream')
+--- /dev/null
++++ b/web/tests/edit-safety.test.js
+@@ -0,0 +1,87 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import vm from 'node:vm';
++import { renderComparison } from '../src/comparisons/table.js';
++
++// Execute the real handlers with small DOM doubles; no browser boot or network.
++function handlers({ unsaved = [], controls = [], api = {} } = {}) {
++  const nodes = {
++    'tab-content': { querySelectorAll: (selector) => selector.includes('data-unsaved') ? unsaved : controls },
++    'toast': {}, 'case-workflow': { querySelector: () => ({ focus() {} }) },
++  };
++  const context = vm.createContext({
++    document: { getElementById: (id) => nodes[id] },
++    window: { matchMedia: () => ({ matches: false }), scrollY: 0, scrollTo() {} },
++    history: { state: {} }, localStorage: { getItem: () => null },
++    AGENTS: [], api, setTimeout: () => 1, clearTimeout() {},
++    renderWorkflow: (_case, options) => `expanded=${options.expanded}`,
++  });
++  const source = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8')
++    .replace(/^import[\s\S]*?;\n/gm, '')
++    .replace(/^boot\(\)\.catch[\s\S]*$/m, '');
++  vm.runInContext(source + '\nthis.handlers = { state, mutation, contentClick, refreshCurrent, openCase };', context);
++  return { ...context.handlers, nodes };
++}
++
++test('expanding work details retains unsaved requirements and dirty state', async () => {
++  const h = handlers();
++  h.state.current = { id: 'case' }; h.state.dirty = true;
++  const button = { dataset: { action: 'toggle-workflow' } };
++  await h.contentClick({ target: { closest: () => button } });
++  assert.equal(h.state.dirty, true);
++  assert.equal(h.nodes['case-workflow'].outerHTML, 'expanded=true');
++  // The handler never replaces the tab containing the requirement editor.
++  assert.equal(h.nodes['tab-content'].innerHTML, undefined);
++});
++
++test('an unrelated action cannot refresh away another unsaved form', async () => {
++  const editor = { value: '250', dataset: { unsaved: 'true' } };
++  const h = handlers({ unsaved: [editor] }); h.state.page = 'case';
++  let called = false;
++  await h.mutation({}, null, async () => { called = true; });
++  assert.equal(called, false);
++  assert.equal(editor.value, '250');
++  assert.match(h.nodes.toast.textContent, /Save your other edits/);
++});
++
++test('a submitted editor is locked while saving and its previous disabled states return', async () => {
++  const editor = { contains: () => false, querySelectorAll: () => [] };
++  const active = { disabled: false, isConnected: true }, readonly = { disabled: true, isConnected: true };
++  const h = handlers({ unsaved: [editor], controls: [active, readonly] }); h.state.page = 'case';
++  let finish;
++  const pending = h.mutation(null, editor, () => new Promise((resolve) => { finish = resolve; }));
++  assert.equal(active.disabled, true); assert.equal(h.state.busy, true);
++  finish(); await pending;
++  assert.equal(active.disabled, false); assert.equal(readonly.disabled, true); assert.equal(h.state.busy, false);
++});
++
++test('a late refresh cannot replace the case opened after it started', async () => {
++  let finish;
++  const h = handlers({ api: { getCase: () => new Promise((resolve) => { finish = resolve; }), getKnowledge: async () => ({ candidates: [] }) } });
++  h.state.current = { id: 'first' };
++  const pending = h.refreshCurrent({ preserve: false });
++  h.state.current = { id: 'second' }; h.state.openEpoch += 1;
++  finish({ id: 'first' }); await pending;
++  assert.equal(h.state.current.id, 'second');
++});
++
++test('an old malformed currency cannot crash the comparison view', () => {
++  const html = renderComparison({ status: 'active', quotations: [], latest_decision_package: {
++    is_stale: false, status: 'incomplete', requirement_version: 1,
++    recommendation: { reason: 'Review source', buyer_authority: 'Buyer decides' },
++    comparison: [{ supplier_id: 's', supplier_name: 'Synthetic', total: '10', currency: '$$$', gates: [], unknowns: [], eligible: false }],
++  } });
++  assert.match(html, /currency unknown/);
++});
++
++test('editing while a case loads cancels navigation and retains the current case', async () => {
++  let finish;
++  const h = handlers({ api: { getCase: () => new Promise((resolve) => { finish = resolve; }), getKnowledge: async () => ({ candidates: [] }) } });
++  h.state.current = { id: 'first' };
++  const pending = h.openCase('second', 'desk', false);
++  h.state.editEpoch += 1; h.state.dirty = true;
++  finish({ id: 'second' }); await pending;
++  assert.equal(h.state.current.id, 'first'); assert.equal(h.state.dirty, true);
++  assert.match(h.nodes.toast.textContent, /Navigation paused/);
++});

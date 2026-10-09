@@ -1,8 +1,8 @@
 # Saqr implementation status
 
 Updated: 8 October 2026<br>
-Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md`<br>
-Verified SHA-256: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`
+Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md`<br>
+Verified SHA-256: `7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836`
 
 ## Three states that must remain separate
 
@@ -145,7 +145,7 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 | Browser journey | Isolated local API/database plus Codex in-app browser inspection | Unit A passed at 1280×800, 1440×900 and 1920×1080: exact Command geometry, all five roles, map keyboard selection, saved search/filter state, supplier and quotation drill-down, Back/Forward, six appearance pairs, reduced motion, polling recovery and honest recorded/fixture empty states. Phone and tablet verification is deferred by instruction. |
 | P3 desktop browser | Isolated local API/database plus Codex in-app browser inspection | Dataset request, Data Owner permission, Reviewer assignment, draft, freeze, queue and immutable negative result completed at 1707×960 with zero horizontal overflow and zero console warnings/errors. |
 | Historical parent preservation | Pre-migration StudyBook checks | Passed before separation, including the locked Saqr v1.1 diff, project exports and 5,238 release assertions. |
-| Source lock | SHA-256 against `SOURCE_LOCK.json` | Passed after implementation: `60db9f3c802be73ececc0089ff2c5b404ad3e1ce73fcc0bdc6521ab1e9eeef2a`. |
+| Source lock | SHA-256 against `SOURCE_LOCK.json` | Passed after implementation: `7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836`. |
 
 ## Exact external inputs still needed
 
@@ -196,3 +196,7 @@ Two isolated end-to-end calls through `/api/intake/interpret` then returned `Pow
 The active product moved from the `AIBrain_2026_Fall/SAQR` subtree to the private `MoeIntel/saqr` repository. The tracked subtree history, local `.env`, runtime case state, controlled proposal copies, governance records, official exports and locked brand assets were preserved. Secrets and runtime data remain ignored.
 
 The standalone checkout passed 44 backend tests, 17 web tests, the static web build, API health and a live K2 intake call that created no case before confirmation. The NLP development-fixture runner completed. The system evaluation runner currently stops because its fixture passes no `subject` to the newer staged-message contract; this is an existing evaluation-fixture defect and was not changed during the repository-only migration.
+
+## Market Research methods — 9 October 2026
+
+Locked reference v1.4 adds the approved five research activities, permitted prior-case leads, distinct claim sources, saved supplier questions and explicitly sourced recorded answers. The architecture UI stores both approved explanations and reserves the other four specialist slots. External search and live delivery remain subject to their existing release controls. See `governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` and the final audit for this bounded change.

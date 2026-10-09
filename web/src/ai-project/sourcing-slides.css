@@ -501,3 +501,6 @@ main{width:min(1440px,calc(100% - 56px));margin:16px auto;flex:1}.slide{backgrou
 .prior-slide-detail .cover-route li::after,.prior-slide-detail .workflow::before,.prior-slide-detail .runtime-list::before,.prior-slide-detail .development-phases::before{display:none}
 .prior-slide-detail .cover-route strong,.prior-slide-detail .cover-route span,.prior-slide-detail .workflow strong,.prior-slide-detail .workflow span{display:inline;font-size:15px}
 .prior-slide-detail .cover-value>div,.prior-slide-detail .two-columns>section,.prior-slide-detail .research-columns>section,.prior-slide-detail .evaluation-measures>section,.prior-slide-detail .delivery-facts>section{padding:8px 0;border:0}
+
+/* Approved specialist and bounded-research additions; existing deck scale. */
+.slide-seven table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.05vw,17px);line-height:1.35}.slide-seven th,.slide-seven td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}.slide-seven th{color:var(--teal);font-weight:600}.slide-seven>p,.slide-eight>p,.slide-eight li{font-size:clamp(13px,1.15vw,18px);line-height:1.4}.slide-seven,.slide-eight{gap:clamp(10px,1.3vw,20px)}.slide-eight ol{display:grid;gap:12px;padding-left:24px}.slide-seven .slide-caveat,.slide-eight .slide-caveat{font-size:clamp(11px,.95vw,14px)}

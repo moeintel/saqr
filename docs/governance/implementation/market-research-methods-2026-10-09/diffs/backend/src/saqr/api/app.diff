@@ -1,0 +1,23 @@
+--- approval-baseline/backend/src/saqr/api/app.py
++++ backend/src/saqr/api/app.py
+@@ -52,7 +52,7 @@
+ from saqr.controls.mandate import validate_action
+ from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
+ from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
+-from saqr.contracts.research import ResearchStart, ResearchControl, ResearchCandidate
++from saqr.contracts.research import ResearchStart, ResearchControl, ResearchCandidate, ResearchAnswer
+ from fastapi import BackgroundTasks
+ from saqr.workflows.agent_documents import analyse_document, get_analysis
+ from saqr.integrations.mailbox.sandbox import SandboxMailbox
+@@ -1088,6 +1088,11 @@
+     def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):
+         return workflow.research_search(case_id, payload.query)
+ 
++    @app.post('/api/cases/{case_id}/agents/research/questions/{question_id}/answer')
++    def record_research_answer(case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
++        from saqr.workflows.research_methods import record_answer
++        return record_answer(repository, case_id, question_id, payload.evidence_id)
++
+     @app.get('/api/cases/{case_id}/agent-analyses/{analysis_id}')
+     def read_agent_analysis(case_id: str, analysis_id: str, repository: Repo):
+         return get_analysis(repository,case_id,analysis_id)

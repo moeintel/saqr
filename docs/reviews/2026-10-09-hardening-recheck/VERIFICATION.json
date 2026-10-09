@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-09",
+  "new_defect": "A legacy quotation with no source_evidence_id remained eligible and could be recommended",
+  "before": {
+    "unit_probe_status": "decision_ready",
+    "unlinked_quotation_eligible": true,
+    "integration_regression": "failed: row eligible was True"
+  },
+  "after": {
+    "source_link_required": true,
+    "missing_source_results_in": "HOLD",
+    "quote_based_gates": "unknown",
+    "no_unsupported_recommendation": true,
+    "controls_revision": "2026-10-09-hardening-2",
+    "focused_tests_passed": 36
+  },
+  "backend": {
+    "passed": 124,
+    "failed": 0,
+    "duration_seconds": 19.76,
+    "warning": "Upstream TestClient/httpx deprecation"
+  },
+  "frontend": {
+    "passed": 49,
+    "failed": 0,
+    "syntax_check": "passed",
+    "build": "passed",
+    "no_frontend_changes_in_recheck": true
+  },
+  "private_benchmark": "PRIVATE_BENCHMARK_RESULT.json",
+  "runtime": "LOCAL_RELOAD_VERIFICATION.json",
+  "locked_sources_verified": true,
+  "active_copy_files_verified": 14,
+  "implementation_files_hash_checked": 101,
+  "unexpected_implementation_drift": [],
+  "delta": [
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "before_sha256": "817c37aa5facefa01ecd7ac3985a5cb779cd8fdbda5b53d88fc7bfa844e34843",
+      "after_sha256": "f8a449950ba9827f7474f92c336417d26c809acc136e2354ea22e8f9f4e17985"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "before_sha256": "20ac55ed054faf6d79faf8540f77adb2e5126d9c0adf1e0e971dd9736fe65d1e",
+      "after_sha256": "223d563e4011e635543e66fcf238f0898456e659509eb91da6c1f52a6c8682a4"
+    },
+    {
+      "path": "tests/unit/test_commercial_controls.py",
+      "before_sha256": "65f3d81fb2bbf80b7c9ce09cd1335bddb5fdb59e7d6f075a929e33ae5ebbef6a",
+      "after_sha256": "95d9f1d40e0cb329957cfe5374e830d59c575ea0bd0124575987dc2b5a586028"
+    },
+    {
+      "path": "tests/integration/test_decision_hardening.py",
+      "before_sha256": "c4487c7aad6a92cfe908a33f5e604ce05327dc4daccba0cd1d8ee5613da90465",
+      "after_sha256": "4f5897f3938b533b1fca5b8865233c7405fb8e5f71d751a21c389ada32c94056"
+    }
+  ],
+  "prior_audit": "docs/reviews/2026-10-09-base-hardening/AUDIT.md",
+  "production_readiness_claim": false,
+  "external_model_accuracy_tested": false,
+  "live_search_connected": false,
+  "external_supplier_sends_tested": false,
+  "user_cases_mutated": false,
+  "commit_or_push": false,
+  "repository_diff_check": "Only existing locked Markdown hard-line-break warning remains",
+  "final_delta_reverse_check": "passed"
+}

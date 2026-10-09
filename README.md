@@ -74,3 +74,12 @@ PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py
 ```
 
 See [implementation-status.md](docs/implementation-status.md), [architecture.md](docs/architecture.md), [runbook.md](docs/runbook.md), and [repository authority](docs/REPOSITORY_AUTHORITY.md) for the requirement map, mental model, recovery steps and controlled sources.
+
+
+## Approved direct specialist and research experience — 9 October 2026
+
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md` (locked v1.4). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+
+The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
+
+The approved Market Research method now uses permitted earlier records as dated leads, exact sources per claim and saved supplier questions with explicit answer-evidence links. Read the written concept and text visual in **Settings Center → Research & evidence → Architecture & agents → Market Research Agent**. The other four roles have reserved explanation slots.

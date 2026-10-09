@@ -127,11 +127,11 @@ def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
     assert proposal["interpretation_mode"] == "model"
     assert proposal["attribution"]["label"] == "Development replay"
     assert proposal["requirements"][0]["value"] == 2
+    assert requests[0].max_output_tokens == 4096
     assert requests[0].timeout_seconds == 30
     assert requests[0].reasoning_effort == "low"
-    assert requests[0].response_schema["properties"]["requirements"] == {
-        "type": "array"
-    }
+    assert requests[0].response_schema["properties"]["requirements"]["items"]["$ref"] == "#/$defs/RequirementInput"
+    assert requests[0].prompt_version == "sourcing-intake-v2"
     assert client.get("/api/cases").json() == []
 
     created = client.post(
@@ -562,3 +562,26 @@ def test_date_only_evidence_is_normalized_before_acc(client):
         ).status_code
         == 422
     )
+
+
+def test_intake_rejects_unknown_values_and_action_strings_as_known_facts(client):
+    for value,operator in [('unconfirmed','equals'),('Review the offer','true')]:
+        client.app.state.flow.model = ReplayModelService({'intake':{
+            'title':'Synthetic offer review','category':'service review','jurisdiction':'Unconfirmed',
+            'requirements':[{'key':'scope','label':'Required scope','value':value,'mandatory':True,'operator':operator,'unit':None}],
+            'unresolved_questions':[],
+        }})
+        response=client.post('/api/intake/interpret',json={'description':'Review a service offer; required scope is unconfirmed.'})
+        assert response.status_code == 200
+        assert response.json()['interpretation_mode'] == 'deterministic_fallback'
+        assert client.get('/api/cases').json() == []
+
+
+def test_intake_fallback_never_infers_supplier_location_from_currency(client):
+    response=client.post('/api/intake/interpret',json={'description':'Review an event offer. Use AED for planning; event location is unconfirmed.'})
+    proposal=response.json()
+    assert proposal['interpretation_mode']=='deterministic_fallback'
+    assert proposal['jurisdiction']=='Unconfirmed'
+    assert not any(r['key']=='jurisdiction' for r in proposal['requirements'])
+    assert any(q['key']=='jurisdiction' and q['mandatory'] for q in proposal['unresolved_questions'])
+    assert client.get('/api/cases').json()==[]

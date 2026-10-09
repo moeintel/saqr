@@ -1,30 +1,28 @@
 {
-  "version": "13.4",
-  "lockedAt": "2026-10-08",
+  "version": "13.19",
+  "lockedAt": "2026-10-10",
   "product": "Saqr",
-  "relationship": "Saqr — Autonomous Sourcing Intelligence",
+  "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "The formal Version 9 signature and sole literal Al-Hurr master remain authoritative. The Saqr desktop application uses an exact live Source Serif 4 wordmark with a compact pale Al-Hurr emblem, one large twenty-eight-frame Al-Hurr arrival and departure integrated into the upper-left of the regional operating field behind its heading and controls, five non-human specialist role medallions, a permanently deep-navy regional field, and saved Precision, Editorial, Command, Light and Dark presentation choices. Sourcing truth, five agent names and responsibilities, K2 boundary, proposal, research scope and PDFs are unchanged.",
+  "scope": "Compact, consistent Command work tiles and two desktop sidebar modes shared by the application and Settings: 72px icons-only or 224px expanded. Original map composition, motion, enlargement and sourcing behavior remain.",
   "approval": {
-    "source": "On 8 October 2026 the user directly requested more Falcon frames so the wings continue moving while Al-Hurr flies out.",
+    "source": "User requested: more elegant right side tiles and more compact listing, left sidebar icons-only and slightly wider expanded mode; reinforced no shortcuts and established UI/UX standards.",
     "approvedChanges": [
-      "Preserve the existing twenty-frame approach, bank and climb unchanged.",
-      "Add eight transparent Al-Hurr departure frames derived from the locked master and preceding production pose.",
-      "Use frames 21 through 28 for a complete exit wingbeat during the existing final movement window.",
-      "Keep the 3.8-second duration, 220-millisecond delay, 354 by 378 pixel layer, upper-left placement and one-shot trigger unchanged.",
-      "Keep background polling from restarting the animation and preserve the existing single-frame reduced-motion alternative."
+      "Shared accessible sidebar switch with browser-local persistence, instant layout change and draft preservation across Command and Settings.",
+      "Compact work tile headers and case rows with full accessible context; quieter compact timestamped activity tile.",
+      "Synchronize active markup, styles, interaction, initial preference, tests, brand record and local review artifacts.",
+      "Honor existing end-aligned map label attributes to prevent Fujairah clipping at tall desktop map sizes; retain coordinates and motion."
     ],
     "exclusions": [
-      "No mobile or tablet redesign; responsive expansion remains deferred.",
-      "No proposal, research question, model boundary, sourcing workflow, supplier data, commercial logic or PDF change.",
-      "No people portraits or agent avatars in the regional command experience.",
-      "No invented geographies, supplier activity, savings or confidence.",
-      "No continuous loop, replay control, sound or animation triggered by background polling."
+      "Backend, sourcing behavior, cases, evidence, permissions and messages.",
+      "Map composition, animation lifecycle, animation definitions and enlargement mechanics.",
+      "Academic content, viewer layout, exports, mobile/tablet redesign, commit, push and deployment."
     ]
   },
   "previousVersion": {
-    "version": "13.3",
-    "gitCommit": "4ef9cb4a95915174413a71eabd615a077d072b0a"
+    "version": "13.18",
+    "file": "history/BRAND_LOCK.v13.18.json",
+    "sha256": "0c7aa14569fd62e1eb41824607e27203d4fb7c617de25955f6fd74f31ec8d465"
   },
   "character": {
     "name": "Al-Hurr",
@@ -37,7 +35,7 @@
     },
     "invariants": [
       "For illustrated uses, follow the approved master: mature, lean falcon proportions; near-white/ivory head, body, tail and wings; sparse delicate charcoal-gray speckles, mainly on the wing coverts and back.",
-      "Keep the master’s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
+      "Keep the master\u2019s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
       "The current Saqr signature is an abstract product emblem, not an anatomical or plumage reference for Al-Hurr.",
       "The university-to-market artwork must show the approved white Al-Hurr flying through the central air corridor with open wings and extended talons.",
       "Use only the master benchmark for generating or checking new literal full-character or head-detail falcon imagery.",
@@ -74,7 +72,7 @@
       "sha256": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356",
       "dimensions": "1312x1199",
       "mode": "RGBA",
-      "use": "Compact pale Al-Hurr-derived emblem beside the exact live Source Serif 4 Saqr wordmark in the desktop application."
+      "use": "Original approved Al-Hurr emblem beside the live DM Serif Display Saqr wordmark in the desktop application."
     },
     "agentRoleMedallions": {
       "file": "../web/src/assets/sourcing-agent-icons.png",
@@ -282,14 +280,14 @@
           "mode": "RGBA"
         }
       ],
-      "use": "Large Al-Hurr arrival and departure integrated into the upper-left of the regional operating field beneath the heading. Its twenty-eight normalized poses preserve the original twenty-frame arrival and add a complete eight-pose exit wingbeat before disappearing behind text, controls and map objects.",
+      "use": "Complete approved twenty-eight-frame cycle for one fly-in/fly-out on entry or explicit Replay in either map view. Frames decode before flight. Elapsed flight time survives desk updates. The transient layer is removed on completion; only reduced motion shows the static pose.",
       "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record.",
       "display": {
-        "previousPixels": "354x378",
-        "currentPixels": "354x378",
-        "scale": "Retains the approved 300% display size",
-        "layer": "upper-left of the map panel, above the regional field background and below the Emirate coverage text, controls and operating objects; softened with tonal blending and a diagonal fade",
-        "timing": "220-millisecond landing delay followed by one 3.8-second approach, bank and upper-right departure; all twenty-eight frames play once during the pass, including one complete eight-pose exit wingbeat; no continuous loop or polling replay"
+        "previousPixels": "270x296",
+        "currentPixels": "Map height minus 24px, capped at 380px; original 1199:1312 aspect ratio",
+        "scale": "Bound to the actual map height so the complete downstroke fits; original flight path stays in upper-left airspace.",
+        "layer": "upper-left map airspace, within the map canvas; behind geography, labels and controls",
+        "timing": "3.8 seconds after a 220ms delay, beginning after all 28 frames decode. One iteration, no flight loop. Personal or system reduced motion prevents all map animation."
       }
     }
   },
@@ -355,16 +353,22 @@
       "floating or misaligned buildings",
       "generic warehouse clip art"
     ],
-    "applicationLockup": "Exact live Source Serif 4 Saqr wordmark followed by the compact pale falcon emblem; the product name is text, so letterforms cannot drift.",
-    "regionalCommand": "Warm professional application frame around a permanently deep-navy UAE operating field with restrained luminous routes, role medallions and one large one-shot Al-Hurr presence integrated into the upper-left behind the operating content."
+    "applicationLockup": "Original approved Al-Hurr emblem at 60 pixels beside a live 44-pixel DM Serif Display Regular Saqr wordmark in the expanded 224px sidebar. Icons-only mode uses the same emblem at 36px, with a complete accessible home label. The logo links to Command in both desktop sidebars.",
+    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The 340px map canvas shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
   },
   "wordmark": {
     "text": "Saqr",
     "invariants": [
-      "Keep the exact spelling Saqr and use Source Serif 4 Semibold for the product wordmark.",
+      "Keep the exact spelling Saqr. Use DM Serif Display Regular for the live application wordmark; formal Version 9 signatures retain Source Serif 4 Semibold.",
       "Use navy #142A3B on warm paper or ivory #F3F0E8 on navy; falcon uses ivory, slate #AEB4B4 and navy contours.",
       "Use Inter Semibold for the separate Autonomous Sourcing Intelligence descriptor; no subtitle inside the logo artwork."
-    ]
+    ],
+    "applicationFont": {
+      "file": "../web/src/assets/fonts/DMSerifDisplay-Regular.ttf",
+      "sha256": "8cc3643535edf039aa5d95440a8542735e9197e4f4b8d9303e980fefbf5ab616",
+      "source": "Existing bundled proposal font reused without alteration.",
+      "license": "../web/src/assets/fonts/DMSerifDisplay-OFL.txt"
+    }
   },
   "workspacePolicy": {
     "activeFalconImageCount": 33,
@@ -406,16 +410,16 @@
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 13.4 uses twenty-eight transparent Al-Hurr frames at the approved 354×378 display size. The unchanged first twenty poses form the approach, bank and climb; eight new poses keep the wings moving through a complete exit beat before the upper-right departure finishes. The one-shot 3.8-second timing, polling boundary and reduced-motion alternative remain unchanged. Version 13.3 is preserved in brand/history/BRAND_LOCK.v13.3.json and Git commit 4ef9cb4a95915174413a71eabd615a077d072b0a."
+    "currentInterfaceReview": "Version 13.19: shared 72px icons-only and 224px expanded desktop sidebar, accessible persistent switch, tighter right-side work headers and rows, and quiet compact activity tile. Switching does not replace workspace content or drafts. Map artwork, animations, lifecycle and enlargement mechanics remain unchanged. Version 13.18 byte-preserved in brand/history/BRAND_LOCK.v13.18.json. Scope: docs/governance/implementation/sidebar-compact-tiles-2026-10-10/APPROVED_SCOPE.json. Tall-map audit also corrected CSS overriding the existing Fujairah end anchor; full label fits without changing coordinates or motion."
   },
   "researchSources": [
     {
       "title": "Saker Falcon",
-      "publisher": "Environment Agency – Abu Dhabi",
+      "publisher": "Environment Agency \u2013 Abu Dhabi",
       "url": "https://www.ead.gov.ae/en/Discover-Our-Biodiversity/Birds/Saker-Falcon"
     },
     {
-      "title": "MBZUAI Media Center — Knowledge Center photograph",
+      "title": "MBZUAI Media Center \u2014 Knowledge Center photograph",
       "publisher": "Mohamed bin Zayed University of Artificial Intelligence",
       "url": "https://mbzuai.ac.ae/news-events/media-center"
     }
@@ -433,7 +437,7 @@
       "dimensions": "1672x941",
       "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
     },
-    "defaultProfile": "Precision · Light",
+    "defaultProfile": "Precision \u00b7 Light",
     "visualGrammars": [
       "Precision",
       "Editorial",
@@ -447,8 +451,26 @@
       "The regional map remains deep navy under every profile.",
       "Agent symbols represent business roles and never use people portraits.",
       "Saved appearance choices persist across refresh.",
-      "Reduced motion holds the regional falcon on one quiet mid-wing frame and stops route/icon animation.",
-      "Presentation choices do not alter data, permissions or sourcing behavior."
-    ]
-  }
+      "Presentation choices do not alter data, permissions or sourcing behavior.",
+      "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
+      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions.",
+      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles."
+    ],
+    "profileEffects": {
+      "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
+      "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 shared 16px panel padding and 7px corners",
+      "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
+      "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
+      "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
+      "Body text": "Main workspace and left navigation share 12px body / 11px support. Standard / Large / Larger retain 0 / 2 / 4px increments."
+    }
+  },
+  "currentAgentNames": [
+    "Sourcing Brief Agent",
+    "Market Research Agent",
+    "Qualification Agent",
+    "Outreach & Negotiation Agent",
+    "Commercial Intelligence Agent"
+  ],
+  "roleNamingAuthority": "docs/governance/reference-v1.2/SOURCE_LOCK.json"
 }

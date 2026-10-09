@@ -1,0 +1,263 @@
+{
+  "approved_scope": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+  ],
+  "preserved_baseline_files": 170,
+  "repair_files": [
+    {
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "before_sha256": "4fcf7ff434642e8583161bd04f1f1638158d825e7723f5a2d4af14f50441494f",
+      "repair_projection_sha256": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0",
+      "workspace_sha256": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "before_sha256": "b57be757185f37f926291bb0ad2cec45668626334941a4b803e8d29df023f0b0",
+      "repair_projection_sha256": "a06726ec86afbbfdce1050ab4094b928f6992aac8937199253b892f8186b0ca0",
+      "workspace_sha256": "a06726ec86afbbfdce1050ab4094b928f6992aac8937199253b892f8186b0ca0"
+    },
+    {
+      "path": "backend/src/saqr/agents/qualification.py",
+      "before_sha256": "ee4e3548cde1ae6821225ad425555197f84fc6c9fbdd51ea9c859aab943bdbeb",
+      "repair_projection_sha256": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b",
+      "workspace_sha256": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "before_sha256": "40612a4c958142a91901fe0777364b47118ce9ebffd6c199895b483b57181e0d",
+      "repair_projection_sha256": "5224533c29be28925ea8d7b6f8576ad578fe38e18ac756c493cc0aef2cda393f",
+      "workspace_sha256": "915268d8f599fa538de29e7960b71870540893faee6629402affd901278dfd73"
+    },
+    {
+      "path": "backend/src/saqr/context/builder.py",
+      "before_sha256": "f297c34d2baaf6e2cc9e40736bbe389e469a20349c44a35939e2747c7dd61b4f",
+      "repair_projection_sha256": "3ba4e7faf32b54417cfcc4a6cee9cfd56d1c26bd22cdd72b1a76abcfe66336c2",
+      "workspace_sha256": "3ba4e7faf32b54417cfcc4a6cee9cfd56d1c26bd22cdd72b1a76abcfe66336c2"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "before_sha256": "fe798b67856b3aefe6eb9cbd893e6907c42bf19ff5301cf710ac54c7f73ebc4e",
+      "repair_projection_sha256": "c0751db1ce273ce006da666d1509f3ae0e6e14240604d8bf9a620a1c3e1596e6",
+      "workspace_sha256": "c0751db1ce273ce006da666d1509f3ae0e6e14240604d8bf9a620a1c3e1596e6"
+    },
+    {
+      "path": "backend/src/saqr/controls/settings.py",
+      "before_sha256": "c85bca210c2c86f0373ff515264e1c28695e803d5e6613aabaaf79ba3f89b431",
+      "repair_projection_sha256": "0aa88b0738f7753b82354237528bd421f21befe029b9357d63c2a13d4f852822",
+      "workspace_sha256": "0aa88b0738f7753b82354237528bd421f21befe029b9357d63c2a13d4f852822"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "before_sha256": "2dfa5a7f0cd8398d6f60edc8540dfb513fe356d3fe59c3a7cd24ca30270da00d",
+      "repair_projection_sha256": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+      "workspace_sha256": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "before_sha256": "71c715ad5a3da6fdc5a45c3de64ca0f35aabc224d099cada0dd777b31af7f554",
+      "repair_projection_sha256": "9c9d4f5439f108c65ba413c86cc9e81441b049ef70165291c99d782bc7867066",
+      "workspace_sha256": "9c9d4f5439f108c65ba413c86cc9e81441b049ef70165291c99d782bc7867066"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "before_sha256": "5ae496219fb3ae21c23018ad8a4ee6b6d0f58c3c2e44550c680b3fa56120611e",
+      "repair_projection_sha256": "0dede13490ebabacfe54f39c1cbed03a40a6bfdd3acd263438c182767a5c6f3a",
+      "workspace_sha256": "0dede13490ebabacfe54f39c1cbed03a40a6bfdd3acd263438c182767a5c6f3a"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "before_sha256": "c9ba6df17ca80f863e874628b72e17016565590cc9cec08359a2c87ea0dc4054",
+      "repair_projection_sha256": "b58865d088a73feacfa055cdd6f6321f5452cf179056c216034074e72db394af",
+      "workspace_sha256": "88662c7c1f32913d0719e057ca999550457ffb37e6b5bcba16cfd7a77cc59770"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "before_sha256": "5e285960953713790fa9c071051462f37d34b1aecbd0aa47b3a229c07affa042",
+      "repair_projection_sha256": "3657119d62a4ba8d0a8ce529f88f6ced345453310621f5937f4d12caf404761a",
+      "workspace_sha256": "4e2ba414e1d4a7a8b5c8d99a9f1adab2cfbdc86935fc47d7a6cc4372d9c2e7b4"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "before_sha256": "3fe5c147a0b47388545236fed4f458e10e2fffdda865f93e979ccf11c0abf6e3",
+      "repair_projection_sha256": "eb46b03cfd524820d80ada45d89c10156ebeda2ef92687a3ea9573f9d585987d",
+      "workspace_sha256": "eb46b03cfd524820d80ada45d89c10156ebeda2ef92687a3ea9573f9d585987d"
+    },
+    {
+      "path": "web/src/api.js",
+      "before_sha256": "5123e05384038ac198ff24d655490d50b6ffff393ba427ca8a449ffdfb63bac1",
+      "repair_projection_sha256": "ba65c8958fb3181846ae10b8702a24e972a47063f9beb931e434e02688f26460",
+      "workspace_sha256": "61370b4c562e8fe22d59a1600a7aab83e8f8edf58fbc9d3c4cf9659bf8bd9f20"
+    },
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "78cd5165031d936f9dea125c78b2a9ba09f6ff2a543f9181f1c8a261abaefa7c",
+      "repair_projection_sha256": "73ff852c3b0756c014de13c0a821d760e60fa4b84ed4a08e8ad369f2d71f5813",
+      "workspace_sha256": "700a23a96b3a9956869c3bb82a5238245681b864567151ba52d412a518775a23"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "before_sha256": "f33778937dd7050b067b30148c407bbac66cdde175ec1537bffb6ea9445d1431",
+      "repair_projection_sha256": "ec149a65313bab7051e4145869a258da4229be9417ecc054629b9f24d55b944c",
+      "workspace_sha256": "ec149a65313bab7051e4145869a258da4229be9417ecc054629b9f24d55b944c"
+    },
+    {
+      "path": "web/src/cases/presentation.js",
+      "before_sha256": "3ef9fa9b61d9f54aaf5cc80b99040dc2c334aaff77b119f1a5700643c61a5ece",
+      "repair_projection_sha256": "f41b3d0f1150019a69ebb6aebcbcfa38f931a74695e8d6591344a74a61991867",
+      "workspace_sha256": "f41b3d0f1150019a69ebb6aebcbcfa38f931a74695e8d6591344a74a61991867"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "before_sha256": "acb95a0625652e2b03f833ace5361c029341d7c7e7991b91a55639f5b45ac87b",
+      "repair_projection_sha256": "1d6f516cb97e491169b58d76c4711ec4f7205710ac606e0d60bca4c0042c447d",
+      "workspace_sha256": "b8dd63ebf5333750fb3df38782ce0b855ed117aebf71cef48ebb80f2ba6894b3"
+    },
+    {
+      "path": "web/src/components/workflow-view.js",
+      "before_sha256": "81dc94e5662516b52eac2906d509daf750284803b1a2d5e2c4400be2e1e953a0",
+      "repair_projection_sha256": "d935f8ea3d1b3b78a5b37d541eb615909bf2b0eba0882369f9a3d658a3ea5114",
+      "workspace_sha256": "d935f8ea3d1b3b78a5b37d541eb615909bf2b0eba0882369f9a3d658a3ea5114"
+    },
+    {
+      "path": "web/src/index.html",
+      "before_sha256": "4f942792355afb8ff64002da4e98ddf19c32d444fc399ab6fa9f97a2708e8fdf",
+      "repair_projection_sha256": "a94eebc55537df565ff53c8ac036ad8c5e8059931e6cfb38145efed003aa66ad",
+      "workspace_sha256": "a94eebc55537df565ff53c8ac036ad8c5e8059931e6cfb38145efed003aa66ad"
+    },
+    {
+      "path": "web/src/portfolio.js",
+      "before_sha256": "bfc0536059e8bfd630f02c605be9e26260c69392505947e665510fd75cfccb23",
+      "repair_projection_sha256": "7032a39d86f72d07be1607ea8f6c9a3a96437e096bacc8d80adc0ee8d23ac49b",
+      "workspace_sha256": "7032a39d86f72d07be1607ea8f6c9a3a96437e096bacc8d80adc0ee8d23ac49b"
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "before_sha256": "91f1bff10bc151701a5023828ec2870d6c87a4ea51753d0485f81697b01f1a62",
+      "repair_projection_sha256": "21e3b5aa129ed24dab604766fa324d87e12da7e3f194e5c927455cf509e7f2bd",
+      "workspace_sha256": "5f705bd684a0215de236d6fc41d553d18ec61ba6914ab26c09c379b8f0e8e718"
+    },
+    {
+      "path": "web/src/styles.css",
+      "before_sha256": "7a47a417fe0a1c361489dfa1d972cbd4f8ffe2cd268de2b2d18760f7161eac19",
+      "repair_projection_sha256": "e781c06195eba7259a9becadbfd6bd29001f1fd0a2dfd2ee5185768074bddeef",
+      "workspace_sha256": "e781c06195eba7259a9becadbfd6bd29001f1fd0a2dfd2ee5185768074bddeef"
+    },
+    {
+      "path": "tests/security/test_settings_center.py",
+      "before_sha256": "76078bdb1bb6f32424af18b67fd8d4c57afa12241a72bbdc08dcf4f73888ef08",
+      "repair_projection_sha256": "cdc5408848fe0f99bbf46188ff82bcc3f8d6873ee24d068ab66997c2d4c744e6",
+      "workspace_sha256": "cdc5408848fe0f99bbf46188ff82bcc3f8d6873ee24d068ab66997c2d4c744e6"
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "before_sha256": "41429540b8a9cdbad871a3e3e64239242756f3ecd23faab64c77ddd53d309e77",
+      "repair_projection_sha256": "2ae1a20929ca565de839010dcb145e6683f47f525332475fd26ba6be02895fea",
+      "workspace_sha256": "2ae1a20929ca565de839010dcb145e6683f47f525332475fd26ba6be02895fea"
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "before_sha256": "2bdf466c0eeaf7f9c06ec721ab42160d716bff56337714291dcbe84313e770aa",
+      "repair_projection_sha256": "844b187b5bbbe40cc20365f15e271d721e83424b6d5179369cdaf1cf2c956a5a",
+      "workspace_sha256": "844b187b5bbbe40cc20365f15e271d721e83424b6d5179369cdaf1cf2c956a5a"
+    },
+    {
+      "path": "backend/README.md",
+      "before_sha256": "fa101e0325c15253f2b096f6a3e256e5db634b37a5a732ec2ab1260bcdac2b09",
+      "repair_projection_sha256": "74f9bc6546f0a08eeb83e62698c8e555acdd51b1e017670780c53d0dc893c481",
+      "workspace_sha256": "74f9bc6546f0a08eeb83e62698c8e555acdd51b1e017670780c53d0dc893c481"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "74ed18606f26b3267075b0a37781da73fd2198f9e3c5ab9390d7f32dfb7d71d2",
+      "repair_projection_sha256": "e45ad7c9531346b376397b273b383149df0b687099071213e51f6edfe029d608",
+      "workspace_sha256": "e45ad7c9531346b376397b273b383149df0b687099071213e51f6edfe029d608"
+    },
+    {
+      "path": "backend/migrations/010_answers_and_qualification.sql",
+      "before_sha256": null,
+      "repair_projection_sha256": "b046f1b020dd15fe483eb5d05db5ce3563bbdfa3c4feb6a0d1b15ce00b2e667b",
+      "workspace_sha256": "b046f1b020dd15fe483eb5d05db5ce3563bbdfa3c4feb6a0d1b15ce00b2e667b"
+    },
+    {
+      "path": "tests/integration/test_integration_repairs.py",
+      "before_sha256": null,
+      "repair_projection_sha256": "e0497dfd066b47f448416f893dd5fe077c660f60bd5e03ed02d67b4835d4f95d",
+      "workspace_sha256": "e0497dfd066b47f448416f893dd5fe077c660f60bd5e03ed02d67b4835d4f95d"
+    },
+    {
+      "path": "web/tests/integration-repairs.test.js",
+      "before_sha256": null,
+      "repair_projection_sha256": "c6d4cbb1575fa90d1279037e4758dba67136be9d6cfbf6c062260bfbcd1a213f",
+      "workspace_sha256": "c6d4cbb1575fa90d1279037e4758dba67136be9d6cfbf6c062260bfbcd1a213f"
+    }
+  ],
+  "concurrent_changes_excluded_from_repair_patch": [
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/contracts/research.py",
+    "backend/src/saqr/workflows/case_flow.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "web/src/agents/research.js",
+    "web/src/api.js",
+    "web/src/app.js",
+    "web/src/cases/workspace.js",
+    "web/src/settings-center.js",
+    "tests/integration/test_market_research_loop.py"
+  ],
+  "concurrent_authority": "docs/governance/implementation/market-research-methods-2026-10-09/APPROVAL_AND_BASELINE.json",
+  "two_patch_reconstruction_verified": true,
+  "repair_patch_new_whitespace_checked": true,
+  "unchanged_locks": {
+    "brand/BRAND_LOCK.json": true,
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_3_2026-10-09.md": true,
+    "docs/governance/reference-v1.3/SOURCE_LOCK.json": true
+  },
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 211,
+    "failed": 0,
+    "warning": "Existing Starlette/httpx deprecation warning"
+  },
+  "frontend": {
+    "check_exit_code": 0,
+    "passed": 62,
+    "failed": 0,
+    "build_exit_code": 0,
+    "evidence": "Successful check/test/build tool result; build output in frontend-build.log"
+  },
+  "browser": {
+    "checks": 20,
+    "profile_canvas_combinations": 6,
+    "text_scales": 3,
+    "horizontal_overflow": false,
+    "console_errors_or_warnings": 0,
+    "original_user_preferences_untouched": true
+  },
+  "offer_benchmark": {
+    "passed": 16,
+    "total": 16,
+    "model_calls": 0,
+    "source": "OFFER_BENCHMARK.json"
+  },
+  "runtime": {
+    "api_and_worker_healthy": true,
+    "migration_010_applied": true,
+    "all_previous_values_preserved": true,
+    "source": "RUNTIME_PRESERVATION.json"
+  },
+  "external_supplier_messages_sent": 0,
+  "live_provider_enablement": false,
+  "commit_or_push": false,
+  "claim_limit": "Local regression and desktop verification of audit A\u2013M in a checkout with concurrent approved Market Research work; no production-readiness or live supplier-quality claim."
+}

@@ -49,7 +49,7 @@ Agents call one replaceable interface when language reasoning is needed. Provide
 | Market Research Agent | Brief and permitted sources | Candidate suppliers and source records | Cannot treat discovery as qualification. |
 | Qualification Agent | Requirements and evidence | Gate results and qualified/unknown state | Cannot turn unknown into pass. |
 | Outreach & Negotiation Agent | Authorized mandate and supplier thread | RFQs, clarifications and bounded revisions | Cannot commit, purchase or exceed limits. |
-| Commercial Comparison Agent | Current requirements, quotes and evidence | Comparable table and recommendation/incomplete package | Cannot let price override a mandatory gate or make the award. |
+| Commercial Intelligence Agent | Current requirements, quotes and evidence | Comparable table and recommendation/incomplete package | Cannot let price override a mandatory gate or make the award. |
 
 ## Approved experience upgrade — 6 October 2026
 
@@ -68,6 +68,14 @@ Saqr uses OIDC authorization code with PKCE, state and nonce for shared identity
 Workspace roles grant responsibilities; a separate case grant limits records. The repository is scoped before portfolio counts, suppliers, quotations, evidence, activity and case documents are assembled. The unrestricted repository remains an internal worker/workflow boundary, while API calls pass both the role check and case grant. Workspace administration alone grants neither case visibility nor commercial authority.
 
 ## Settings and operating configuration boundary
+
+The 9 October integration repairs enforce source-case grants during evidence reuse. Migration `010_answers_and_qualification.sql` retains buyer answers outside the audit log and recovers earlier answers where an exact question-linked audit record exists. Agent context includes these answers and the current open questions; saved requirement versions remain immutable. A changed purchasing criterion still requires a buyer-confirmed requirement version. Supplier matching preserves Unicode names and conflicting websites instead of silently merging companies.
+
+`POST /api/cases/{case_id}/qualify` evaluates current mandatory conditions independently of commercial comparison. Both paths use the same evidence freshness rules. Saved qualification carries its input fingerprint and gates; changed inputs make it historical across the supplier portfolio, agent workspace and case journey. No mandatory checks means unknown fit. Commercial totals carry an explicit before-tax, including-tax or unknown basis, grounded in retained source wording.
+
+Command and case views project independent specialist activity from the existing records. Running research requires a current worker lease; queued, paused, changed, stopped and completed states remain distinct. The Settings trace includes research model activity without creating another charge ledger. Writing assistance selects current relevant evidence and quotation revisions, abbreviates passages visibly and rejects input exceeding 48,000 UTF-8 bytes before a model request. This writing limit is separate from the research allowance.
+
+Appearance controls and case shortcuts save through the same personal preference endpoint. Settings inherits the workspace appearance tokens. The source title derives its version from the current reference metadata; development source assets require browser revalidation. Operating configuration exposes running values separately from recorded policy. Supported session duration applies to new sign-ins and survives restart; existing sessions retain their expiry. Category, jurisdiction and language remain fixed by the released scope, while retention remains recorded policy without automated deletion. These repairs do not activate search or mailbox providers, change the locked proposal or establish live production readiness.
 
 Migration `005_settings.sql` separates personal display preferences from shared operating configuration. Personal preferences belong to one authenticated principal. The browser imports legacy local preferences once, then uses the server record; signed-out local state remains only a fallback. Resetting preferences never deletes a sourcing case, evidence, authority or research record.
 
@@ -89,7 +97,7 @@ Mira and Rami are compact contextual companions embedded beside work. All genera
 
 ## Integrated case experience — 6 October 2026
 
-The case workspace now keeps one visible sourcing journey: Define, Explore, Qualify, Engage and Decide. A stage appears complete or current only when saved requirements, suppliers, qualification results, communications, quotations, run steps or a current decision package support it. Opening a view does not advance the journey.
+The case workspace now keeps one visible sourcing journey: Define, Explore, Qualify, Engage and Decide. A saved artifact activates its stage; it does not establish completion. Completion ticks require a brief without open buyer questions, a recorded completed research step, current resolved mandatory checks, actual supplier communication, or a current ready decision package. A manually uploaded quotation cannot complete research, qualification or outreach. Opening a view does not advance the journey.
 
 The Case desk presents one connected case-in-motion surface. It links the buyer outcome, the supplier field and the commercial outcome while preserving the existing supplier, evidence and decision views. The buyer station holds one next commercial action, separate work and decision states, comparable-offer and unresolved-condition counts, and the existing Mira/Rami companion. It does not add a score, hidden workflow state or commercial authority.
 
@@ -102,3 +110,47 @@ The buyer now starts with the desired outcome in natural language and may attach
 Model output is validated against the intake contract before it reaches the review screen. Duplicate keys and empty known requirements are rejected. The intake call has a 15-second request limit; an unavailable, slow or malformed model produces a clearly labelled deterministic baseline with general sourcing questions. No case exists at this stage.
 
 The buyer edits the proposed brief and chooses which questions to answer. An answer becomes a structured requirement using the question's saved key, label, operator and unit. An unanswered question stays explicit. Only **Confirm brief & create case** writes requirement version 1 and opens the existing case desk. The intake never adds a supplier, sends a message, creates an outbox intent or grants commercial authority.
+
+
+## Supplied-offer repair — 9 October 2026
+
+For an explicit grouped PDF table, code copies service fields, priced parents, included components, totals and supplier clauses. The shared Model Service reviews the current requirements and open buyer questions, selecting saved source passages for up to four commercial questions with a bounded response; it does not regenerate the full price table. Other text offers retain the source-validated model extraction path. Missing facts and implied tax bases remain unresolved.
+
+Source validation binds quantities, durations, units, rates and totals to their respective table cells, retains the supplier clause wording and requires complete rows, charges and conditions. Buyer charging interpretations remain reviewable, with their original extraction preserved. Recording and rebuilding a comparison both check retained source evidence. The commercial-control revision invalidates packages built under earlier controls without rewriting quotations.
+
+The PDF reader honours the crop box, rectangular clipping state and invisible-text rendering mode. It excludes this offer's clipped duplicate terms and stops condition capture before signature fields. This is a text-bearing PDF parser, not a general visual/OCR solution for arbitrary PDF graphics.
+
+Configured model failures retain their actual model identity, latency, available token usage and error separately from any labelled local-table fallback. A truncated or malformed answer cannot be presented as a successful model result. Unknown measurements remain null.
+
+
+## Approved direct specialist and research experience — 9 October 2026
+
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md` (locked v1.4). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+
+The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
+
+## Market Research methods — approved 9 October 2026
+
+
+The approved research concept uses five activities within the existing saved investigation loop. They may repeat as evidence changes and do not add five services or five compulsory tool calls.
+
+| Research activity | Method and implementation boundary | Saved result |
+|---|---|---|
+| 1. Review the request and relevant history | Read the current brief and case evidence. Select earlier records by category, jurisdiction, source-case access and reuse permission. Keep original dates; prior conditions require rechecking. | Current requirements, starting leads and material gaps. |
+| 2. Discover additional suppliers | Search by request, service/product alternatives, location and useful supplier relationships. Use available supplier, manufacturer, directory, association, procurement and official sources for the question they can answer. | New discovery leads and original source material. |
+| 3. Investigate promising candidates | Bind the candidate to its own domain or a named saved supplier record. Keep exact supporting passages per claim, including distinct claim sources. A page or register result does not automatically establish independent support. | Candidate relevance, claim evidence, dates and unresolved identity or suitability conditions. |
+| 4. Investigate important gaps | Inspect appropriate sources where accessible. Prepare specific supplier questions for current availability, capacity or other supplier-only facts. Save these for Outreach in the same case. Explicitly link a recorded, current evidence passage for the same supplier before treating a reply as sourced. | Open questions, source-linked answers and updated findings when research explicitly continues. |
+| 5. Return the findings | Report potential suppliers, relevance, supporting evidence and remaining questions. Stop when the plan is adequately covered, useful searches are exhausted, clarification is needed or an allowance is reached. | Supported findings or an explicitly incomplete result, with a recommended next action. |
+
+Prior-case retrieval uses category and jurisdiction together with source-case access and reusable evidence permission. Earlier records retain their original dates and remain leads requiring freshness and request-condition checks. Volatile facts such as availability and capacity need current evidence. Superseded, contradicted, expired or inaccessible material cannot establish current coverage. The local implementation selects a bounded record set; it does not perform semantic retrieval across a complete supplier database.
+
+Each candidate can retain distinct sources for its material claims. Exact source passages remain separate from the model's interpretation. Official registers, issuing bodies and manufacturers are appropriate only for the facts within their authority; finding or reading such a page does not automatically make a claim independently verified. The current build uses the released search/read connection and saved documents, without dedicated registry connectors.
+
+Supplier-only questions are saved with the candidate and current brief version, then shown to Outreach for that supplier. No message is dispatched by this handoff. The buyer can explicitly link current supported or supplier-stated evidence for the same case and supplier to a saved question, then continue research within the remaining allowance. Unlinked recorded answers stay unverified. Answers and their evidence links survive restart; a changed brief requires review. This implementation does not add automatic mailbox-triggered research resumption.
+
+When external search is unavailable, research returns dated current-case records and permitted historical starting leads labelled internal-only, without paid requests or a claim of wider market coverage. Suitable supplied candidates may proceed to the existing qualification checks, with that limitation visible. Adaptive planning still requires the shared Model Service and a released source connection.
+
+The architecture UI retains the approved written concept and text visual under Market Research and reserves explanation slots for the other four existing roles. Those slots introduce no new responsibilities. Benchmark collection, qualification rule changes, new providers, vector databases, general crawling, model routing and training remain outside this change.
+
+
+UI location: Settings Center → Research & evidence → Architecture & agents → Market Research Agent. The written concept and text visual are retained together. Other roles have reserved explanation slots.

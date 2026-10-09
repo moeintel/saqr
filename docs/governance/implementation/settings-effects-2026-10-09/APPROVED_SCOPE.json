@@ -1,0 +1,31 @@
+{
+  "approval": "User: therefore, re check everything and fix all, following the Settings and Command impact audit.",
+  "before_after": {
+    "appearance": "Only Settings styling and minor Command details changed \u2192 shared profile typography, density, spacing and corners on actual desktop workspaces.",
+    "text_scale": "Fixed operating labels ignored size \u2192 readable operating labels and controls respond.",
+    "preferences": "Background navigation saves could race foreground choices \u2192 serialized browser writes and atomic server merge.",
+    "service_status": "Replay could read Active and Setup required together \u2192 truthful replay, sandbox and service availability labels."
+  },
+  "required": [
+    "Desktop application styles, settings wording and preference persistence",
+    "Focused tests and full repository checks",
+    "Brand presentation record and implementation verification"
+  ],
+  "excluded": [
+    "New integrations or live supplier sends",
+    "Automatic retention deletion",
+    "New evaluation executor",
+    "Proposal, architecture, sourcing methods, PDFs and exports",
+    "Logo and animation assets",
+    "Phone and tablet design"
+  ],
+  "baseline_sha256": {
+    "web/src/app.js": "434848d30306282a95532fecd4cf13f4b597629b8e224d51a13795416b3db80b",
+    "web/src/settings-center.js": "ea4ff6ed26d63d2befc71e7a7b4ca60debefb4e272c38307293a58390fea87a2",
+    "web/src/startup.js": "50920ece31089040b5fef982e8c0fb313499ba462292002b0cb5cc18282d5943",
+    "web/src/index.html": "84be7687d28b4664861c93231751cfffa653142d955f708c49659b0634c9e5e5",
+    "backend/src/saqr/controls/settings.py": "0aa88b0738f7753b82354237528bd421f21befe029b9357d63c2a13d4f852822",
+    "tests/security/test_settings_center.py": "cdc5408848fe0f99bbf46188ff82bcc3f8d6873ee24d068ab66997c2d4c744e6",
+    "brand/BRAND_LOCK.json": "59aea28696e6942b6458d7879ce939857db9ce65176070b44d6f8a351f5a8242"
+  }
+}
