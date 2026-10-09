@@ -1,0 +1,21 @@
+/* Main workspace uses the same reference dialog as CRISP. */
+@media screen {
+  html[data-visual-style] dialog.workspace-appearance {
+    width:min(760px,calc(100vw - 48px));max-width:760px;
+    --color-surface:var(--white);--color-canvas:var(--paper);--color-ink:var(--ink);--color-muted:var(--muted);--color-line:var(--line);--color-track:color-mix(in srgb,var(--white) 90%,var(--ink));
+    --crisp-palette-accent-raw:var(--workspace-brand-accent);--crisp-palette-accent:var(--workspace-brand-accent);
+  }
+  html[data-visual-style] dialog.workspace-appearance h2 { font:600 30px/1.2 Inter,Arial,sans-serif; }
+  html[data-visual-style] dialog.workspace-appearance .pa-header p { font-size:13px;line-height:1.5; }
+  .workspace-appearance [data-theme-style='editorial'] .pa-type-sample { font-family:SourceSerif,Georgia,serif; }
+  html[data-appearance='dark'] dialog.workspace-appearance { --crisp-palette-accent:color-mix(in srgb,white 50%,var(--workspace-brand-accent)); }
+  html[data-appearance='dark'] .workspace-appearance :is([data-project-save],.pa-segmented button[aria-pressed='true']) { border-color:var(--crisp-palette-accent); }
+  html[data-workspace-palette] :is(.button-primary,.settings-v2 .btn.primary) { background:var(--workspace-brand-accent);border-color:var(--workspace-brand-accent);color:white; }
+  html[data-workspace-palette] .command-home .regional-map-panel { border-color:var(--workspace-brand-ink); }
+  html[data-workspace-palette] .command-home .regional-map-panel>header { background:var(--workspace-brand-ink);color:#f3f0e8;padding-block:10px; }
+  html[data-workspace-palette] :is(.navigation .desk-nav,.navigation .portfolio-nav button)[aria-current='page'] { border-left-color:var(--workspace-brand-accent); }
+  html[data-workspace-density='comfortable'] { --workspace-row-padding:16px; }
+  html[data-workspace-density='comfortable'] .navigation .case-list button { padding-block:9px; }
+  html[data-workspace-density='comfortable'] .settings-v2 .row { padding-block:16px; }
+  .workspace-appearance button:disabled { cursor:wait;opacity:.6; }
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-10",
+  "baseCommit": "290784e8904b87485dbfc2b2a2bd4961955881e0",
+  "branch": "codex/appearance-reference",
+  "checks": {
+    "web npm run check": "passed",
+    "web npm test": {
+      "passed": 119,
+      "failed": 0
+    },
+    "web npm run build": "passed",
+    "backend uv run pytest": {
+      "passed": 221,
+      "failed": 0,
+      "warning": "Existing Starlette/httpx TestClient deprecation"
+    },
+    "git diff --check": "passed"
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4327",
+    "viewport": "1265 x 713 desktop",
+    "dialogWidth": 760,
+    "verified": [
+      "All three style cards apply their font profile",
+      "Exactly three palettes apply hero heading and button colours",
+      "Swap reverses hero/button colours",
+      "Light, Dark and System apply; Settings Light/Dark overrides locally selected System",
+      "Quiet/Signature respect OS reduced motion",
+      "Default/Large/Larger retain the supported standard/large/larger API values",
+      "Dense/Comfortable change row spacing",
+      "Defaults remain preview-only until Save",
+      "Save survives reload",
+      "Cancel, Escape and close restore the saved view and trigger focus",
+      "Save disables controls; failed Save restores previous choices and permits retry",
+      "Storage failure retains supported profile changes and reports session-only extras",
+      "Account routes to existing Profile & defaults",
+      "Settings profile selections stay synchronized",
+      "CRISP project dialog still has its original Compact/Default/Large labels and all three approved palettes",
+      "Main user-owned tab was not reloaded"
+    ],
+    "currentCases": "24px additional separation and a divider; navigation buttons retain their positions",
+    "proof": "palette-proof.jpg",
+    "initialChoicesRestored": true
+  },
+  "preservation": {
+    "checkout": "isolated managed worktree",
+    "primaryCodeOrIndexTouched": false,
+    "primaryWrite": "Own entry in shared CHAT_COORDINATION.json only, preserving the other chat entry",
+    "excluded": [
+      "All backend and Market Research work",
+      "Core falcon geometry/assets",
+      "Map composition/animation",
+      "Academic content/exports",
+      "PDF generation",
+      "Authentication",
+      "Mobile/tablet"
+    ]
+  },
+  "ownedSourceSHA256": {
+    "brand/BRAND_LOCK.json": "8e7fed23b5505d727bd44b3b7c2188909b1fc8013c16585cb91da72c8366752a",
+    "brand/history/BRAND_LOCK.v14.0.json": "7df6b714b1c4e24b363c885b41468887edde8139799cc8b6d0cad0054d44521c",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json": "8b7d5bc221a108ed9ae8253c69b3707a5f935900bd46b1673bd07ef8c9c38164",
+    "web/package.json": "0b1af462cb1f4d5ec76028738a857c42b6338d419832a87559d345c9b075e652",
+    "web/src/ai-project/project-appearance.js": "a18685bfc090878c01b068659168d0405985de8fdc98156e981f6ba46a26a557",
+    "web/src/app.js": "b8c1f2c26748bc8183976e04fe7fbf75c9ddbcc9c1084d95473b0ef26b006bc1",
+    "web/src/index.html": "2f6884e5069d6aa20da87d1ba340c4137c99aaaaa484d1e7fe26ad1182d0ea33",
+    "web/src/settings-center.js": "8f67ca16bbd4f365848d627cf2f5ed33bf7671e1f9d48317ec32cbecacb3ee7e",
+    "web/src/workspace-appearance.css": "28669e86c8eee28446cd536f614b8f144ea8573535afc40520e23ed19529efbc",
+    "web/src/appearance-reference.css": "87befaa3cf67b9335d6cad9050a4bf1e1812617691d4e2c61cb7ac9ac0dee6ca",
+    "web/src/components/workspace-appearance.js": "6ef54ffbc0d8daef912c2a7169e790b9b64c316b3b7f4620d15cdc7085fde2c4",
+    "web/tests/settings-effects.test.js": "dbf32aa38895563800ac0c3d35607b74f3dbb004ffb8bac72a1eb495f3a558ba",
+    "web/tests/workspace-appearance.test.js": "35a01d4d380f37cced66151e2573d909eaa2f64d5b2f2dd3abfd4d0a8479db04"
+  }
+}

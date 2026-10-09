@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-10",
+  "userRequest": "push current cases a bit down not with out buttons, and also appearance experience when I click should look like the CRISP reference I gave you",
+  "before": "Current cases follows primary navigation closely; Command Appearance opens a small instant-save popover.",
+  "after": "24px additional separation and a rule above Current cases; Appearance opens the centered reference-style personal dialog with style cards, exactly three palettes, canvas, motion, reading size, density, swap, defaults, Cancel and Save.",
+  "requiredSynchronization": [
+    "web/src/app.js",
+    "web/src/settings-center.js",
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "web/src/ai-project/project-appearance.js",
+    "web/tests/settings-effects.test.js",
+    "web/package.json",
+    "brand/BRAND_LOCK.json",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json",
+    "web/src/components/workspace-appearance.js",
+    "web/src/appearance-reference.css",
+    "web/tests/workspace-appearance.test.js"
+  ],
+  "exclusions": [
+    "Other chat working tree",
+    "Backend/schema",
+    "Sourcing behavior",
+    "Core icon geometry",
+    "Map composition/animation",
+    "Academic wording/exports",
+    "PDFs",
+    "Mobile/tablet",
+    "Authentication"
+  ],
+  "authorization": "Current direct revision request; prior push/merge authorization continues for this design work."
+}

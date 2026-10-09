@@ -1,33 +1,34 @@
 {
-  "version": "14.0",
+  "version": "14.1",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved Elegant Newsreader and exact locked core, independent centered relief signature, CRISP personal appearance, compact secondary cases and consistent Settings presentation.",
+  "scope": "Main Appearance opens the approved centered CRISP reference dialog; Current cases gains 24px separation and a divider below primary navigation.",
   "approval": {
-    "source": "User selected 02 Elegant and explicitly requested application, the attached personal appearance concept, audit, push and merge on 10 October 2026.",
+    "source": "User directly requested on 10 October 2026: move Current cases down away from the buttons and make clicked Appearance look like the CRISP reference; reinforced complete controls and preservation of the other chat.",
     "approvedChanges": [
-      "Exact locked core with Newsreader Medium 500, optical size 60; smaller closer compact lettering and falcon-only collapsed branding.",
-      "Centered wordmark over complete independent falcon paper relief and open half-ring; secondary right-aligned descriptor beneath.",
-      "CRISP project personal appearance dialog with exactly Prussian Oxblood, Slate Mandarin and Obsidian Copper; character, canvas, motion, text size, density, swap, defaults, Cancel and Save; browser-local viewer preferences.",
-      "Compact secondary case rows; consistent Settings body/support roles and panel/control shapes.",
-      "Preserve other chats and unsaved work; self audit, push and merge this bounded change."
+      "Use the existing CRISP dialog renderer in the main app, with style cards, exactly three palettes, canvas, motion, existing profile reading scales, density, swap, defaults, Cancel and Save.",
+      "Keep supported style/canvas/reading/motion fields in the existing profile; save colour, density, swap and System selection locally.",
+      "Add 24px separation and a divider above Current cases; preserve navigation buttons.",
+      "Verify interactions and merge only the isolated branch, preserving ongoing Market Research work."
     ],
     "exclusions": [
-      "Other chat Market Research changes",
-      "Backend and sourcing logic",
-      "Al-Hurr character/map motion",
-      "Academic source contents/research",
-      "Mobile/tablet",
+      "Other chat code/uncommitted work",
+      "Backend/schema",
+      "Sourcing behavior",
+      "Core icon geometry",
+      "Map composition/animation",
+      "Academic wording/exports",
       "PDFs",
-      "New Account/PIN authentication"
+      "Mobile/tablet",
+      "Authentication"
     ]
   },
   "previousVersion": {
-    "version": "13.19",
-    "file": "history/BRAND_LOCK.v13.19.json",
-    "sha256": "6e04d8bad4da8aad68d090ce2f71a2bbc6f8bac815ea947212b0da014265dd7c"
+    "version": "14.0",
+    "file": "history/BRAND_LOCK.v14.0.json",
+    "sha256": "7df6b714b1c4e24b363c885b41468887edde8139799cc8b6d0cad0054d44521c"
   },
   "character": {
     "name": "Al-Hurr",
@@ -501,6 +502,24 @@
       "Obsidian Copper"
     ],
     "storage": "saqr.projectAppearance.v1",
-    "scope": "Browser-local personal viewer; live preview, rollback on Cancel/Escape, explicit Save. No fine-tuning hierarchy or new authentication."
+    "scope": "Browser-local personal viewer; live preview, rollback on Cancel/Escape, explicit Save. No fine-tuning hierarchy or new authentication.",
+    "sharedDialog": "Existing reference dialog markup and styles reused by the main Appearance control."
+  },
+  "mainWorkspaceAppearance": {
+    "trigger": "Command Appearance button",
+    "palettes": [
+      "Prussian Oxblood",
+      "Slate Mandarin",
+      "Obsidian Copper"
+    ],
+    "profileFields": [
+      "visual_style",
+      "appearance",
+      "text_scale",
+      "reduced_motion"
+    ],
+    "browserStorage": "saqr.workspaceAppearance.v1",
+    "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
+    "scope": "Centered native dialog; live preview, Save, Cancel/Escape rollback, honest failed-save/session-only feedback. Hero heading band and primary buttons use palette colours; map field/geometry/motion preserved."
   }
 }

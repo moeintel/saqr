@@ -31,11 +31,11 @@ export function applyProjectAppearance(input, root = document.documentElement, s
   return value;
 }
 const group = (key,items) => `<div class="pa-segmented" role="group" aria-label="${({appearance:"Appearance",motion:"Motion",textSize:"Text size",density:"Information density"})[key]}">${items.map(([value,name])=>`<button type="button" data-project-choice="${key}" data-value="${value}" aria-pressed="false">${name}</button>`).join('')}</div>`;
-function dialogContent() {
-  return `<header class="pa-header"><div><span>PERSONAL WORKSPACE</span><h2 id="project-appearance-title">Make it yours</h2><p>Preview instantly. Save your project view in this browser.</p></div><span class="pa-personal">Personal view</span><button type="button" data-project-close aria-label="Close appearance">×</button></header>
+export function renderAppearanceDialog({titleId='project-appearance-title',description='Preview instantly. Save your project view in this browser.',textSizes=[['compact','Compact'],['default','Default'],['large','Large']]} = {}) {
+  return `<header class="pa-header"><div><span>PERSONAL WORKSPACE</span><h2 id="${titleId}">Make it yours</h2><p>${description}</p></div><span class="pa-personal">Personal view</span><button type="button" data-project-close aria-label="Close appearance">×</button></header>
   <div class="pa-content"><section class="pa-section"><h3>Interface character</h3><div class="pa-characters" role="group" aria-label="Interface character">${[['precision','Aa','Precision','Structured and exact'],['editorial','Ag','Editorial','Calm editorial hierarchy'],['command','01','Command','Technical and direct']].map(([value,sample,title,note])=>`<button type="button" data-project-choice="style" data-value="${value}" data-theme-style="${value}" aria-pressed="false"><span class="pa-type-sample">${sample}</span><strong>${title}</strong><small>${note}</small></button>`).join('')}</div></section>
   <section class="pa-section"><div class="pa-section-heading"><h3>Colour signal</h3><button type="button" data-project-swap aria-pressed="false">⇄ Swap hero &amp; buttons</button></div><div class="pa-palettes" role="group" aria-label="Colour signal">${Object.entries(projectPalettes).map(([value,p])=>`<button type="button" data-project-choice="palette" data-value="${value}" aria-pressed="false"><span class="pa-swatch" style="--swatch-ink:${p.ink};--swatch-accent:${p.accent};--swatch-deep:${p.deep}"><i></i><i></i><i></i></span><strong>${p.name}</strong></button>`).join('')}</div></section>
-  <section class="pa-section pa-options"><div><h3>Appearance</h3>${group('appearance',[['light','☀ Light'],['dark','☾ Dark'],['system','▣ System']])}</div><div><h3>Motion</h3>${group('motion',[['quiet','Quiet'],['signature','Signature']])}</div><div><h3>Text size</h3>${group('textSize',[['compact','Compact'],['default','Default'],['large','Large']])}</div><div><h3>Information density</h3>${group('density',[['dense','Dense'],['comfortable','Comfortable']])}</div></section>
+  <section class="pa-section pa-options"><div><h3>Appearance</h3>${group('appearance',[['light','☀ Light'],['dark','☾ Dark'],['system','▣ System']])}</div><div><h3>Motion</h3>${group('motion',[['quiet','Quiet'],['signature','Signature']])}</div><div><h3>Text size</h3>${group('textSize',textSizes)}</div><div><h3>Information density</h3>${group('density',[['dense','Dense'],['comfortable','Comfortable']])}</div></section>
   <p class="pa-status" role="status">Preview only until you save.</p></div><footer class="pa-footer"><a href="/?view=settings&amp;workspace=personal&amp;section=profile">Account</a><button type="button" data-project-reset>Use workspace default</button><span></span><button type="button" data-project-close>Cancel</button><button type="button" data-project-save>Save for me</button></footer>`;
 }
 export function mountProjectAppearance(trigger) {
@@ -47,7 +47,7 @@ export function mountProjectAppearance(trigger) {
   dialog.id = 'project-appearance';
   dialog.className = 'project-appearance';
   dialog.setAttribute('aria-labelledby','project-appearance-title');
-  dialog.innerHTML = dialogContent();
+  dialog.innerHTML = renderAppearanceDialog();
   document.body.append(dialog);
   const status = dialog.querySelector('[role="status"]');
   function preview() {

@@ -53,8 +53,8 @@ const visualProfiles = [['precision','Precision','Sans serif · balanced type'],
 const canvases = [['light','Light'],['dark','Dark']];
 const textScales = [['standard','Standard'],['large','Large'],['larger','Larger']];
 
-export function renderAppearanceShortcut(values={}) {
-  return `<button type="button" class="button button-secondary command-appearance-trigger" popovertarget="command-appearance-panel">${icon('comfort')}Appearance <span aria-hidden="true">⌄</span></button><section id="command-appearance-panel" class="command-appearance-panel" popover="auto" aria-label="Appearance" data-appearance-panel><header><div><h2>Appearance</h2><p>Make this workspace feel right.</p></div><button type="button" class="text-button" popovertarget="command-appearance-panel" popovertargetaction="hide" aria-label="Close appearance">×</button></header><fieldset><legend>Style</legend>${segment(values,'visual_style',visualProfiles)}</fieldset><fieldset><legend>Canvas</legend>${segment(values,'appearance',canvases)}</fieldset><fieldset><legend>Text size</legend>${segment(values,'text_scale',textScales)}</fieldset><p class="command-appearance-feedback" role="status">Saved to your profile. Applies across Saqr.</p><button type="button" class="text-button" data-action="appearance-settings">All appearance settings →</button></section>`;
+export function renderAppearanceShortcut() {
+  return `<button type="button" class="button button-secondary command-appearance-trigger" data-workspace-appearance aria-haspopup="dialog" aria-controls="workspace-appearance">${icon('comfort')}Appearance <span aria-hidden="true">⌄</span></button>`;
 }
 
 export function renderSettingsNavigation(page='appearance',query='',roles=[]) {

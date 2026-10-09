@@ -1,3 +1,4 @@
+import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-reference';
 import { api } from "./api.js?v=20261009-integration-repairs";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261009-integration-repairs";
 import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261009-integration-repairs";
@@ -15,7 +16,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-sidebar-tiles";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-reference";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261009-integration-repairs";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -62,6 +63,7 @@ let sourceReturnFocus;
 let portfolioSearchTimer;
 let deskLeaseTimer;
 let mapExperience;
+let workspaceAppearance;
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let portfolioRequests = 0;
@@ -155,6 +157,7 @@ function applyPersonalSettings() {
   savePreference("saqr.textScale", values.text_scale);
   savePreference("saqr.startDestination", values.start_destination);
   applyMotionPreference();
+  workspaceAppearance?.refresh();
   document.querySelectorAll('button[data-setting-key][aria-pressed]').forEach(button => {
     button.setAttribute('aria-pressed', String(String(values[button.dataset.settingKey]) === button.dataset.settingValue));
   });
@@ -187,6 +190,7 @@ function persistPreferences(changes, { reset = false } = {}) {
   const pending = preferenceSave.catch(() => {}).then(async () => {
     const saved = reset ? await api.resetPreferences() : await api.updatePreferences(changes);
     state.preferences = saved;
+    if (reset) workspaceAppearance?.reset();
     applyPersonalSettings();
     return saved;
   });
@@ -233,6 +237,7 @@ async function savePersonalSetting(key, rawValue) {
   feedback.hidden=false;feedback.textContent='Saving preference…';
   try {
     await persistPersonalSetting(key, value);
+    if (key === 'appearance') workspaceAppearance?.setAppearanceMode(value);
     state.settingsNotice='Preference saved to your profile.';
     renderSettings(true,{key,value:rawValue});
   } catch(error) { feedback.textContent='Preference was not saved. Your previous choice is retained.';showError(error,$('secondary-workspace')); }
@@ -263,7 +268,6 @@ function renderDesk({ playFalcon = false } = {}) {
   const flightPlaying = mapExperience.prepareFlight(playFalcon, motionIsReduced());
   const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
   const mapOpen = Boolean($("command-map-dialog")?.open);
-  const appearanceOpen = Boolean($('command-appearance-panel')?.matches(':popover-open'));
   const active = desk.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
   const launcher = desk.querySelector(".agent-launcher");
@@ -297,7 +301,6 @@ function renderDesk({ playFalcon = false } = {}) {
     if (draftOpen) desk.querySelector(".agent-launcher details")?.setAttribute("open", "");
   }
   if (mapOpen) $("command-map-dialog")?.showModal();
-  else if (appearanceOpen) $('command-appearance-panel')?.showPopover();
   mapExperience.connect(desk);
   const focusScope = mapOpen ? $("command-map-dialog") : desk;
   if (focusKey) focusScope?.querySelector(focusKey)?.focus({preventScroll:true});
@@ -1103,6 +1106,7 @@ function bindEvents() {
   });
   $("desk-workspace").addEventListener("click", (event) => {
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
+    if (control.hasAttribute('data-workspace-appearance')) { workspaceAppearance.open(control); return; }
     if (control.dataset.settingKey) { saveShortcutPreference(control.dataset.settingKey, control.dataset.settingValue, control); return; }
     if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
     if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
@@ -1338,6 +1342,12 @@ async function boot() {
   bindEvents();
   applySidebarMode();
   await hydratePreferences();
+  workspaceAppearance = createWorkspaceAppearance({
+    readProfile:()=>state.preferences?.values,
+    saveProfile:async changes=>{ state.busy=true;try { await persistPreferences(changes); } finally { state.busy=false; } },
+    canOpen:()=>{ if (state.busy || state.dirty) { toast('Finish your edits before changing appearance.');return false; } return true; },
+    onSaved:toast,
+  });
   const principal = state.session.principal;
   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
   try { state.health = await api.health(); } catch { state.health = {}; }
