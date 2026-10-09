@@ -1,0 +1,69 @@
+/* The application logo: original falcon and live wordmark only. */
+@font-face {
+  font-family: SaqrWordmark;
+  src: url("/src/assets/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 4px 3px;
+  color: #142a3b;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  text-transform: none;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-emblem {
+  display: block;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home .saqr-home-emblem img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home strong {
+  color: inherit;
+  font: 400 44px/1 SaqrWordmark, Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:hover { opacity: .8; }
+:is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home:focus-visible { outline: 2px solid #8e6028; outline-offset: 3px; }
+html[data-appearance="dark"] :is(.editorial-v2 .navigation, .settings-v2 .sidebar) .saqr-home { color: #f3f0e8; }

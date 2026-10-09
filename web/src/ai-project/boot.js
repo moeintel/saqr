@@ -1,9 +1,11 @@
+import {mountProjectAppearance} from './project-appearance.js';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
 document.getElementById('return-to-saqr').href = returnPath;
+mountProjectAppearance(document.getElementById('project-appearance-trigger'));
 
 function currentSection() {
   return workspace.sectionId(new URLSearchParams(location.hash.slice(1)).get('project') || 'implementation');
