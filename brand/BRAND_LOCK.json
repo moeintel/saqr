@@ -1,18 +1,18 @@
 {
-  "version": "14.19",
+  "version": "14.20",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved revision 13: centered agent figures, distinct state cues, selected badge, 30px row insets and one borderless shared workspace with a larger transparent portrait.",
+  "scope": "Approved Command overview: smaller sharp transparent falcon with portfolio counts above attention; shared full-map zoom/pan; ten new in-between flight poses, with unchanged 3.8s motion and 220ms delay.",
   "approval": {
-    "source": "User approved the bounded revision-13 badge and workspace preview on 2026-10-11.",
-    "record": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User approved the Command overview preview on 2026-10-11: approved but smaller falcon and make it feel hd.",
+    "record": "docs/governance/implementation/command-overview-map-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.18",
-    "file": "history/BRAND_LOCK.v14.18.json",
-    "sha256": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44"
+    "version": "14.19",
+    "file": "history/BRAND_LOCK.v14.19.json",
+    "sha256": "1737bc53e200f47b856d5f99e275fc8f9276edea8a4e46aa5c4351283733b346"
   },
   "character": {
     "name": "Al-Hurr",
@@ -93,6 +93,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 03 and 04",
+          "file": "../web/src/assets/al-hurr-v14-between-01.webp",
+          "sha256": "526cdec739b63e3d272fd127eaace4c138ed5a358f47286d375b5336dac985f4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "raised",
           "file": "../web/src/assets/al-hurr-v13-frame-04.webp",
           "sha256": "ecb96ea1909e494f350ef511c8b712b783531a78a0e3ee63e060750571910636",
@@ -103,6 +110,13 @@
           "pose": "angled rise",
           "file": "../web/src/assets/al-hurr-v13-frame-05.webp",
           "sha256": "343a9942853f114e02b60781f0b76602a74114fd82db7faed0361aec2283fc41",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 05 and 06",
+          "file": "../web/src/assets/al-hurr-v14-between-02.webp",
+          "sha256": "4f0cda4c7ed69f37079aa731f8e84d80fe3bc743bcc15b5e56aa4a686ebcacbb",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -121,6 +135,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 07 and 08",
+          "file": "../web/src/assets/al-hurr-v14-between-03.webp",
+          "sha256": "456131c25c7c0236dd3c9d5fd600e525bae82ace77d5acaf685c5aebb7fabb6f",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "shallow raise",
           "file": "../web/src/assets/al-hurr-v13-frame-08.webp",
           "sha256": "d26277e817634999b877c3881742d67129f8c759ceb137df33fb6978d444464c",
@@ -131,6 +152,13 @@
           "pose": "raised level",
           "file": "../web/src/assets/al-hurr-v13-frame-09.webp",
           "sha256": "657da143dadd543010622bde257673fe6cd0c0ef630b02aaeb62124a85ef28eb",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 09 and 10",
+          "file": "../web/src/assets/al-hurr-v14-between-04.webp",
+          "sha256": "e1ea6164162ce453ce2028d8357ca670063b650b52e74a88efdaa0912433cba9",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -149,6 +177,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 11 and 12",
+          "file": "../web/src/assets/al-hurr-v14-between-05.webp",
+          "sha256": "c1030b1ab1daefa2ee14e80762262ed18e47ac7558991e047d2ae4378173e4a7",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "lower transition one",
           "file": "../web/src/assets/al-hurr-v13-frame-12.webp",
           "sha256": "3539c9beb623ab46d1f8192c82e32cb1c74d3808b59782297000315b101f89ec",
@@ -159,6 +194,13 @@
           "pose": "lower transition two",
           "file": "../web/src/assets/al-hurr-v13-frame-13.webp",
           "sha256": "fa5ba585cf8959c7daf6cf177108aacf9ecd3840dc9fc3713094a4455f722fda",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 13 and 14",
+          "file": "../web/src/assets/al-hurr-v14-between-06.webp",
+          "sha256": "6c7d40c6f5ce2974cdb5e167eb883af1031de39aa9036be5bf00733ec417c00b",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -177,6 +219,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 15 and 16",
+          "file": "../web/src/assets/al-hurr-v14-between-07.webp",
+          "sha256": "a257d9b391fb1db78999cef31442ad202043d3bd724adeef1056ea2faa1fdb9a",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "folded recovery low",
           "file": "../web/src/assets/al-hurr-v13-frame-16.webp",
           "sha256": "04799f4ca9aed3a40b646cd97a9c31433e65602c70dc28b1b4d2d2f02706218a",
@@ -187,6 +236,13 @@
           "pose": "folded recovery middle",
           "file": "../web/src/assets/al-hurr-v13-frame-17.webp",
           "sha256": "f358607cfa03427b3935d626af5ce2bd0e2c6c8fa989d107a194646d465f9aa3",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 17 and 18",
+          "file": "../web/src/assets/al-hurr-v14-between-08.webp",
+          "sha256": "489aa8917962c74d0eda921acc6dff67325439be0a43fde14f02d7fccb55ad68",
           "dimensions": "1199x1312",
           "mode": "RGBA"
         },
@@ -226,6 +282,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 22 and 23",
+          "file": "../web/src/assets/al-hurr-v14-between-09.webp",
+          "sha256": "1e04fe01ecb7950a4d3945f2e405f1f34b781bd1aae5e757fb019ad8df976bee",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "departure early downstroke",
           "file": "../web/src/assets/al-hurr-v13-frame-23.webp",
           "sha256": "9134c89bc51cc02298a7753e70c2ab82939ef0fbda2449b98dfb7680ee534c35",
@@ -254,6 +317,13 @@
           "mode": "RGBA"
         },
         {
+          "pose": "in-between original 26 and 27",
+          "file": "../web/src/assets/al-hurr-v14-between-10.webp",
+          "sha256": "d846a72f6086b84a3c8a2e432dabdc6fc47dca104080e6be09bf1c571fa18bd2",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
           "pose": "departure recovery",
           "file": "../web/src/assets/al-hurr-v13-frame-27.webp",
           "sha256": "ad495b799cfcf8fd5832e09642e9ac9af25e06645e893a0f1756963998faa29c",
@@ -268,14 +338,14 @@
           "mode": "RGBA"
         }
       ],
-      "use": "Complete approved twenty-eight-frame cycle for one fly-in/fly-out on entry or explicit Replay in either map view. Frames decode before flight. Elapsed flight time survives desk updates. The transient layer is removed on completion; only reduced motion shows the static pose.",
-      "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record.",
+      "use": "Thirty-eight real poses for one fly-in/fly-out on entry or explicit Replay in either map view. All poses decode before flight. Elapsed time survives desk updates. The transient layer is removed on completion; reduced motion shows the original static glide.",
+      "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record. Version 14.20 preserves all 28 original assets byte-for-byte and inserts ten new built-in image_gen poses, each generated against the approved master and its neighboring original poses. Outputs are exact 1199x1312 RGBA; lossless WebP conversion preserves every pixel. Prompt set: docs/governance/implementation/command-overview-map-2026-10-11/GENERATION_PROMPTS.json.",
       "display": {
         "previousPixels": "270x296",
         "currentPixels": "Map height minus 24px, capped at 380px; original 1199:1312 aspect ratio",
         "scale": "Bound to the actual map height so the complete downstroke fits; original flight path stays in upper-left airspace.",
         "layer": "upper-left map airspace, within the map canvas; behind geography, labels and controls",
-        "timing": "3.8 seconds after a 220ms delay, beginning after all 28 frames decode. One iteration, no flight loop. Personal or system reduced motion prevents all map animation."
+        "timing": "38 poses, 100ms each: 3.8 seconds after a 220ms delay, beginning after all 38 poses decode. One iteration, no flight loop. Personal or system reduced motion prevents all map animation."
       }
     },
     "paperRelief": {
@@ -400,36 +470,46 @@
     }
   },
   "workspacePolicy": {
-    "activeFalconImageCount": 36,
+    "activeFalconImageCount": 46,
     "activeFalconImages": [
       "reference/al-hurr-master-benchmark.png",
       "saqr-university-to-market-al-hurr.png",
       "../web/src/assets/al-hurr-v13-frame-01.webp",
       "../web/src/assets/al-hurr-v13-frame-02.webp",
       "../web/src/assets/al-hurr-v13-frame-03.webp",
+      "../web/src/assets/al-hurr-v14-between-01.webp",
       "../web/src/assets/al-hurr-v13-frame-04.webp",
       "../web/src/assets/al-hurr-v13-frame-05.webp",
+      "../web/src/assets/al-hurr-v14-between-02.webp",
       "../web/src/assets/al-hurr-v13-frame-06.webp",
       "../web/src/assets/al-hurr-v13-frame-07.webp",
+      "../web/src/assets/al-hurr-v14-between-03.webp",
       "../web/src/assets/al-hurr-v13-frame-08.webp",
       "../web/src/assets/al-hurr-v13-frame-09.webp",
+      "../web/src/assets/al-hurr-v14-between-04.webp",
       "../web/src/assets/al-hurr-v13-frame-10.webp",
       "../web/src/assets/al-hurr-v13-frame-11.webp",
+      "../web/src/assets/al-hurr-v14-between-05.webp",
       "../web/src/assets/al-hurr-v13-frame-12.webp",
       "../web/src/assets/al-hurr-v13-frame-13.webp",
+      "../web/src/assets/al-hurr-v14-between-06.webp",
       "../web/src/assets/al-hurr-v13-frame-14.webp",
       "../web/src/assets/al-hurr-v13-frame-15.webp",
+      "../web/src/assets/al-hurr-v14-between-07.webp",
       "../web/src/assets/al-hurr-v13-frame-16.webp",
       "../web/src/assets/al-hurr-v13-frame-17.webp",
+      "../web/src/assets/al-hurr-v14-between-08.webp",
       "../web/src/assets/al-hurr-v13-frame-18.webp",
       "../web/src/assets/al-hurr-v13-frame-19.webp",
       "../web/src/assets/al-hurr-v13-frame-20.webp",
       "../web/src/assets/al-hurr-v13-frame-21.webp",
       "../web/src/assets/al-hurr-v13-frame-22.webp",
+      "../web/src/assets/al-hurr-v14-between-09.webp",
       "../web/src/assets/al-hurr-v13-frame-23.webp",
       "../web/src/assets/al-hurr-v13-frame-24.webp",
       "../web/src/assets/al-hurr-v13-frame-25.webp",
       "../web/src/assets/al-hurr-v13-frame-26.webp",
+      "../web/src/assets/al-hurr-v14-between-10.webp",
       "../web/src/assets/al-hurr-v13-frame-27.webp",
       "../web/src/assets/al-hurr-v13-frame-28.webp",
       "saqr-signature.svg",
@@ -442,7 +522,7 @@
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 13.19: shared 72px icons-only and 224px expanded desktop sidebar, accessible persistent switch, tighter right-side work headers and rows, and quiet compact activity tile. Switching does not replace workspace content or drafts. Map artwork, animations, lifecycle and enlargement mechanics remain unchanged. Version 13.18 byte-preserved in brand/history/BRAND_LOCK.v13.18.json. Scope: docs/governance/implementation/sidebar-compact-tiles-2026-10-10/APPROVED_SCOPE.json. Tall-map audit also corrected CSS overriding the existing Fujairah end anchor; full label fits without changing coordinates or motion."
+    "currentInterfaceReview": "Version 14.20: portfolio overview above attention, duplicate count strip removed, 170px transparent theme-coloured falcon from the original 1254px icon with no blur. Existing figures and unknown states preserved. Shared 100\u2013300% SVG zoom/pan, keyboard and Full map reset in compact and expanded views; full-fit initial geography; existing enlargement, scanner, halos, labels and routes retained. 38 real flight poses retain the original 3.8s cycle and 220ms delay. Pending specialist badge revision 14 is excluded. Previous brand 14.19 preserved exactly. Scope: docs/governance/implementation/command-overview-map-2026-10-11/APPROVED_SCOPE.json."
   },
   "researchSources": [
     {
