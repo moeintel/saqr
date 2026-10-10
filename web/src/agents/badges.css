@@ -11,8 +11,7 @@
 .badge-identity{background:transparent;color:var(--ink);border:0;padding:2px 12px 0;display:flex;align-items:center;flex-direction:column;text-align:center;cursor:pointer}
 .badge-photo{height:98px;width:100%;display:flex;justify-content:center;align-items:center}
 .badge-photo img{height:98px;max-width:100%;object-fit:contain}
-.badge-name{color:var(--muted);font:400 calc(11px + var(--reading-step,0px))/1.4 Inter,sans-serif;margin-top:4px}
-.badge-identity>strong{font:600 calc(13px + var(--reading-step,0px))/1.4 Inter,sans-serif;min-height:38px;margin-top:2px;display:flex;align-items:center;justify-content:center;max-width:165px}
+.badge-identity>strong{font:600 calc(13px + var(--reading-step,0px))/1.4 Inter,sans-serif;min-height:38px;margin-top:4px;display:flex;align-items:center;justify-content:center;max-width:165px}
 .badge-job{margin:6px 11px 9px;color:var(--muted);font:400 calc(11px + var(--reading-step,0px))/1.5 Inter,sans-serif;min-height:30px;text-align:center;padding:0 6px}
 .badge-work{display:flex;align-items:center;gap:5px;margin:0 11px;padding:7px 0;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;color:var(--body);font:400 calc(10px + var(--reading-step,0px))/1.4 Inter,sans-serif;cursor:pointer}
 .badge-work>small{margin-left:auto;color:var(--muted);font:inherit;white-space:nowrap}

@@ -47,10 +47,11 @@ test('five staff badges retain the role name, purpose and recorded status',()=>{
  const html=renderSourcingDesk([]);
  for(const persona of PERSONAS.filter(item=>item.stage)){
   assert.equal(personaFor(persona.stage).name,persona.name);
-  assert.match(html,new RegExp(`data-agent-persona-name="${persona.stage}">${persona.name}`));
+  assert.doesNotMatch(html,new RegExp(`>${persona.name}<`));
   assert.match(html,new RegExp(persona.src));
  }
  assert.equal((html.match(/class="specialist-avatar badge-photo"/g)||[]).length,5);
+ for(const agent of AGENTS)assert.ok(html.includes(`<strong>${agent.name.replaceAll('&','&amp;')}</strong>`));
  assert.equal((html.match(/class="badge-job"/g)||[]).length,5);
  assert.match(html,/No recorded work/);
  assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
@@ -75,6 +76,10 @@ test('15 portrait choices include Emirati and Levantine men and women',()=>{
  for(const detail of ['Emirati man','Emirati woman','Levantine man','Levantine woman'])assert.match(html,new RegExp(detail));
  assert.equal((html.match(/<img /g)||[]).length,15);
  assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
+ for(const [index,persona] of PERSONAS.entries()){
+  assert.ok(html.includes(`<strong>Avatar ${String(index+1).padStart(2,'0')}</strong>`));
+  assert.doesNotMatch(html.replace(/<[^>]*>/g,' '),new RegExp(`\\b${persona.name}\\b`));
+ }
 });
 
 test('every selectable portrait resolves to a local transparent WebP asset',()=>{

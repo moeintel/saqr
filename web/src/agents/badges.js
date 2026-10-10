@@ -1,5 +1,5 @@
 import { escapeHtml as e } from '../comparisons/table.js';
-import { agentAvatar, personaFor } from './personas.js?v=20261010-saqr-personas-v2';
+import { agentAvatar } from './personas.js?v=20261010-role-labels';
 import { currentTitle, label } from '../cases/presentation.js';
 import { AUTHORITY_ACTIONS } from '../cases/authority.js';
 
@@ -25,13 +25,12 @@ export function badgeConnections(health = {}) {
 
 export function renderAgentBadge(agent, { preferences = {}, health = {}, selected = false, unavailable = false, status = 'No recorded work', detail = null } = {}, job = '') {
   const connections = badgeConnections(health);
-  const name = personaFor(agent.stage, preferences)?.name || 'Role symbol';
   const info = kind => `data-agent-info="${kind}" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.stage === agent.stage && detail.kind === kind}"`;
   const open = `data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-expanded="${selected}"`;
   const count = agent.assignments.length;
   return `<article class="staff-badge" data-agent-stage="${agent.stage}">
-    <div class="badge-top"><span class="badge-brand"><i aria-hidden="true"></i>SAQR</span><button type="button" class="edit-avatar" data-agent-persona="${agent.stage}" aria-haspopup="dialog" aria-controls="agent-persona-dialog" aria-label="Edit ${e(name)}'s avatar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 7-7 3 3-7 7-4 1zM9 4l3 3"/></svg>Avatar</button></div>
-    <button type="button" class="badge-identity" ${open} aria-label="Open ${e(agent.name)} workspace">${agentAvatar(agent.stage, preferences, 'badge-photo')}<span class="badge-name" data-agent-persona-name="${agent.stage}">${e(name)}</span><strong>${e(agent.name)}</strong></button>
+    <div class="badge-top"><span class="badge-brand"><i aria-hidden="true"></i>SAQR</span><button type="button" class="edit-avatar" data-agent-persona="${agent.stage}" aria-haspopup="dialog" aria-controls="agent-persona-dialog" aria-label="Edit ${e(agent.name)} avatar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 7-7 3 3-7 7-4 1zM9 4l3 3"/></svg>Avatar</button></div>
+    <button type="button" class="badge-identity" ${open} aria-label="Open ${e(agent.name)} workspace">${agentAvatar(agent.stage, preferences, 'badge-photo')}<strong>${e(agent.name)}</strong></button>
     <p class="badge-job">${e(job)}</p>
     <button type="button" class="badge-work" ${info('work')} aria-label="Inspect ${e(agent.name)} recorded work"><span class="work-dot ${agent.current?.step.status === 'stopped' ? 'stopped' : ''}" aria-hidden="true"></span><span>${e(unavailable ? 'Assignments unavailable' : status)}</span><small>${unavailable ? '—' : `${count} ${count === 1 ? 'case' : 'cases'}`} ›</small></button>
     <button type="button" class="badge-autonomy" ${info('autonomy')}><span>Autonomy</span><strong>Set per case <span aria-hidden="true">›</span></strong></button>
@@ -67,11 +66,10 @@ function authorityContent(stage, cases, caseId) {
   return `<div class="detail-columns"><div class="detail-copy"><p>${scope.can}</p><div class="callout">${scope.buyer}</div><p class="muted">Autonomy means permitted actions within a saved case. This screen explains the current limits; it does not grant new permission.</p></div><div class="detail-copy"><div class="case-context-label"><label for="badge-authority-case">Inspect a case</label><select id="badge-authority-case"><option value="">Choose a saved case</option>${cases.map(c => `<option value="${e(c.id)}" ${c.id === caseId ? 'selected' : ''}>${e(currentTitle(c))}${c.status === 'stopped' ? ' · stopped' : ''}</option>`).join('')}</select></div><div class="permission-lines">${permissions}</div>${item ? `<button type="button" class="inline-link" data-badge-authority="${e(item.id)}">Review existing case controls →</button>` : ''}</div></div>`;
 }
 
-export function renderAgentBadgeDetails(detail, { agents = [], cases = [], preferences = {}, health = {}, healthAt = null, error = null, unavailable = false } = {}) {
+export function renderAgentBadgeDetails(detail, { agents = [], cases = [], health = {}, healthAt = null, error = null, unavailable = false } = {}) {
   const agent = agents.find(a => a.stage === detail?.stage);
   if (!agent || !['autonomy', 'connections', 'work'].includes(detail.kind)) return '';
-  const name = personaFor(agent.stage, preferences)?.name || 'This agent';
-  const subject = { autonomy: 'working limits', connections: 'connections', work: 'recorded work' }[detail.kind];
+  const subject = { autonomy: 'Working limits', connections: 'Connections', work: 'Recorded work' }[detail.kind];
   let body;
   if (detail.kind === 'autonomy') body = authorityContent(agent.stage, cases, detail.caseId);
   if (detail.kind === 'connections') {
@@ -79,5 +77,5 @@ export function renderAgentBadgeDetails(detail, { agents = [], cases = [], prefe
     body = `<div class="connection-list">${tools[agent.stage].map(key => { const c = connections[key]; return `<article class="connection-item"><h4>${c.title}</h4><strong>${c.state}</strong><p>${c.text}</p></article>`; }).join('')}<article class="connection-item"><h4>Case evidence</h4><strong>Saved with the case</strong><p>${agent.stage === 'comparison' ? 'Upload a supplier offer inside the Commercial Intelligence workspace.' : 'Uses the relevant requirements, documents and sources already saved in the case.'}</p></article></div><div class="connection-foot"><span>${error ? e(error) : `Setup snapshot · ${e(savedTime(healthAt))} UAE time · not a connectivity test`}</span><button type="button" class="inline-link" data-badge-settings>Open connection settings →</button><button type="button" class="inline-link" id="badge-status-refresh" data-badge-refresh>Refresh status</button></div>`;
   }
   if (detail.kind === 'work') body = `<div class="work-list">${unavailable ? '<p class="work-empty">Assignments could not be loaded. Retry loading saved cases before relying on this view.</p>' : agent.assignments.length ? agent.assignments.map(({ item, step }) => `<button type="button" class="work-row" ${item.data_label === 'development_fixture' ? `data-desk-case="${e(item.id)}"` : `data-case="${e(item.id)}" data-view="agent-${agent.stage}"`}><span>${e(currentTitle(item))}<br><small>${e(step.detail || 'Recorded assignment')}</small></span><small>${e(label(step.status))}<br>${e(savedTime(step.updated_at || item.updated_at))}</small></button>`).join('') : '<p class="work-empty">No recorded assignment. Open the workspace to start a focused task.</p>'}</div><p class="badge-note">${agent.assignments.some(({item}) => item.data_label === 'development_fixture') ? 'Illustrative scenario assignments. ' : ''}Dates are the last saved update, in UAE time. A saved state does not mean the agent is currently running.</p>`;
-  return `<header class="detail-head"><div><span class="detail-kicker">${e(agent.name)}</span><h3 id="badge-details-heading" tabindex="-1">${e(name)}’s ${subject}</h3></div><button type="button" id="badge-details-close" data-close-agent-info aria-label="Close agent details">Close ×</button></header>${body}`;
+  return `<header class="detail-head"><div><span class="detail-kicker">${e(agent.name)}</span><h3 id="badge-details-heading" tabindex="-1">${subject}</h3></div><button type="button" id="badge-details-close" data-close-agent-info aria-label="Close agent details">Close ×</button></header>${body}`;
 }

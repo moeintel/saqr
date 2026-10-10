@@ -1,0 +1,35 @@
+{
+  "status": "Approved scope implemented and verified",
+  "date": "2026-10-10",
+  "approval": "no need to surface the agents human name",
+  "before": "Command badges, detail headings, avatar edit labels and picker surface human persona names. Workspace headers already use specialist titles.",
+  "after": "Specialist titles identify agents; detail headings describe the function; avatar options use numbered labels. Portraits, saved selection IDs and same-page workspace behavior retained.",
+  "required_sync": [
+    "Command badges, detail headings and accessibility labels",
+    "Avatar picker and in-place avatar refresh",
+    "Focused frontend tests and cache versions",
+    "Versioned brand lock and verification record"
+  ],
+  "excluded": [
+    "Image regeneration or asset renaming",
+    "Stored profile migration or backend changes",
+    "Research scope/methods or locked proposal changes",
+    "Other chat typography work, map and primary logo redesign"
+  ],
+  "baseline": {
+    "web/src/agents/badges.js": "44cef97043b4b4a6595abb12d7964a5df620c1254d65f00e4d2ea78987388368",
+    "web/src/agents/badges.css": "cc30910d9f467aa4565208b33895b9b3dc48558ee22770056e7b822543b7b03c",
+    "web/src/agents/personas.js": "e9a5d9b3a1d26b4fa44630ee5b7610613fd0b186fac688174b5e4e9b15703bde",
+    "web/src/agents/workspace.js": "df418f7e3dd4255609ad10c44b36e5150002dc9d51789be110350e1c12094ac1",
+    "web/src/app.js": "6e2808a7c28728397dc202b8569abe27218ae2f5942967997bec992788776774",
+    "web/src/cases/desk.js": "2b4d0c7d8f0369f1fdc8a176998a42be04f7403256315675707a5e284a35a34e",
+    "web/src/cases/workspace.js": "d73373819a70fe07770100ed7fb0fb26897c096c85d18a84083838d680a42b99",
+    "web/src/settings-center.js": "3d069e9adef16623b0c456695a592b3fa12ea4d078ef933098a24aaf791d2e75",
+    "web/src/index.html": "67f6b8ca99dcec558866869df5d3990cc907e8ba7b36bb706f729aaac64e5950",
+    "web/tests/agent-badges.test.js": "1988131238b8952de3c12d896c13a6ae62f50a696af806d65a97f76f186c7024",
+    "web/tests/agent-conversations.test.js": "8a1edbfe108e822755c050b978f071d4ce03e2ac182375c77de2e4702dabc41c",
+    "brand/BRAND_LOCK.json": "0dd5283a757b627a0c36ae3b5b00da2a15fedf6538ae51aa785e09e8ad3fa4e7",
+    "web/tests/brand-core.test.js": "4a190d66eae8e81552df1fc4d6ce0b2ed5f12fff883cf98876ad169740853432"
+  },
+  "base_commit": "f1642923d80ed7f84e3ad3e474fd324a6a1afad8"
+}

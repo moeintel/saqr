@@ -1,12 +1,12 @@
-import { personaDialog, avatarContent, personaFor } from './agents/personas.js?v=20261010-saqr-personas-v2';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-role-labels';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-saqr-personas-v2";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-role-labels";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-command-badges";
-import { badgeConnections, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-command-badges";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-saqr-personas-v2";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-role-labels";
+import { badgeConnections, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-role-labels";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-role-labels";
 import {
   decisionState,
   importantRequirements,
@@ -18,7 +18,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-saqr-personas-v2";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-role-labels";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -282,8 +282,6 @@ function bindAgentPersonas() {
     try {
       await persistPreferences({agent_personas:{...state.preferences?.values.agent_personas,[choice.dataset.personaStage]:choice.dataset.personaChoice}});
       document.querySelectorAll('[data-agent-avatar]').forEach(node=>node.innerHTML=avatarContent(node.dataset.agentAvatar,state.preferences?.values));
-      document.querySelectorAll('[data-agent-persona-name]').forEach(node=>node.textContent=personaFor(node.dataset.agentPersonaName,state.preferences?.values)?.name || 'Role symbol');
-      document.querySelectorAll('.staff-badge [data-agent-persona]').forEach(node=>node.setAttribute('aria-label',`Edit ${personaFor(node.dataset.agentPersona,state.preferences?.values)?.name || 'agent'}'s avatar`));
       renderBadgeDetails();
       dialog.querySelectorAll('[data-persona-choice]').forEach(node=>node.setAttribute('aria-pressed',String(node===choice)));
       status.textContent='Saved to your profile.';

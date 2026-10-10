@@ -1,4 +1,4 @@
-import { agentAvatar } from './personas.js?v=20261010-saqr-personas-v2';
+import { agentAvatar } from './personas.js?v=20261010-role-labels';
 import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
 
 export const AGENTS = [
