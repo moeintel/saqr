@@ -7,18 +7,16 @@ import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-workspace-support";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-support";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-case-desk";
 import {
   decisionState,
-  importantRequirements,
   label,
-  requirementText,
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-case-desk";
 import { bindRequestForm } from "./requests/form.js";
-import { authorityPayload } from "./cases/authority.js";
+import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-about";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
@@ -595,21 +593,18 @@ function renderHeader() {
   const decision = decisionState(data);
   $("case-title").textContent = currentTitle(data);
   $("case-reference").textContent = data.id.slice(-8).toUpperCase();
-  $("data-label").textContent = data.data_label === "development_fixture" ? "DEVELOPMENT REPLAY · ILLUSTRATIVE DATA" : `${data.category} · ${data.jurisdiction}`;
   $("case-work-status").textContent = work.label;
   $("case-work-status").className = `state-badge ${work.tone}`;
   $("case-decision-status").textContent = decision.label;
   $("case-decision-status").className = `state-badge ${decision.tone}`;
-  const requirements = importantRequirements(data, 3);
-  const mandatoryCount = data.requirements.requirements.filter(
-    (item) => item.mandatory,
-  ).length;
-  $("case-facts").innerHTML = `<div><span>Current request</span><strong>${requirements.length ? requirements.map((item) => escape(requirementText(item, { includeLabel: false }))).join(" · ") : "Not recorded"}</strong><small>${escape(label(data.category))} · ${escape(data.jurisdiction)}</small></div><div><span>Requirement set</span><strong>Version ${data.active_requirement_version}</strong><small>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}</small></div><div><span>Supplier position</span><strong>${data.suppliers.length} ${data.suppliers.length === 1 ? "candidate" : "candidates"}</strong><small>${escape(decision.label)}</small></div><div><span>Commercial authority</span><strong>Buyer decides</strong><small>No purchase authority delegated</small></div>`;
+  $("data-label").textContent = `${label(data.category)} · ${data.jurisdiction} · Brief v${data.active_requirement_version}${data.data_label === "development_fixture" ? " · ILLUSTRATIVE DATA" : ""}`;
+  $("case-facts").innerHTML = renderCaseFacts(data);
 }
 function renderCase() {
   $("case-workspace").classList.toggle("agent-mode", state.tab.startsWith("agent-"));
+  $("case-workspace").classList.toggle("case-refresh", !state.tab.startsWith("agent-"));
   renderHeader();
-  $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion);
+  $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion, state.preferences?.values);
   $("case-tabs").querySelectorAll("[data-tab]").forEach((button) => {
     const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && state.tab.startsWith("agent-"));
     button.setAttribute("aria-selected", String(selected));
@@ -1016,8 +1011,17 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   if (inlineAgentCase()) focusAgentWorkspace(); else window.scrollTo(0, 0);
   await refreshCases({ silent: true });
   const target = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
-  if (target && $(target)) { if ($(target).tagName === "DETAILS") $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
+  if (target) revealCaseSection(target);
 }
+function revealCaseSection(id) {
+  const target = $(id);
+  if (!target) return;
+  for (let node = target; node && node !== $("case-workspace"); node = node.parentElement) {
+    if (node.tagName === "DETAILS") node.open = true;
+  }
+  target.scrollIntoView({ block: "start" });
+}
+
 function captureView() {
   const active = document.activeElement;
   return {
@@ -1186,19 +1190,20 @@ async function contentClick(event) {
   if (action === "toggle-workflow") {
     const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded;
     $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
+    if ($("case-workflow-detail")) $("case-workflow-detail").open = true;
     window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
   }
   if (action === "open-workflow") {
     if (!canNavigate()) return;
     state.workflowExpanded = true;
     renderCase();
-    $("case-workflow").scrollIntoView({ block: "start" });
+    revealCaseSection("case-workflow");
     return;
   }
-  if (action === "open-acc") { $("acc-interventions").open = true; $("acc-interventions").scrollIntoView({ block: "start" }); return; }
-  if (action === "open-authority") { $("case-authority").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-acc") { revealCaseSection("acc-interventions"); return; }
+  if (action === "open-authority") { revealCaseSection("case-authority"); return; }
   if (action === "open-system-record") { await openSettings("administration", true, state.current.id,"operations"); return; }
-  if (action === "open-activity") { $("case-activity").open = true; $("case-activity").scrollIntoView({ block: "start" }); return; }
+  if (action === "open-activity") { revealCaseSection("case-activity"); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
     const panel = button.closest("[data-draft]"); const field = button.closest("[data-generation]");
@@ -1534,6 +1539,7 @@ function bindEvents() {
     const button = event.target.closest("[data-view]");
     if (button && state.current) openCase(state.current.id, button.dataset.view).catch(showError);
   });
+  $("case-facts").addEventListener("click", (event) => contentClick(event).catch(showError));
   $("tab-content").addEventListener("click", (event) => {
     const person = event.target.closest("[data-person]");
     if (person) {

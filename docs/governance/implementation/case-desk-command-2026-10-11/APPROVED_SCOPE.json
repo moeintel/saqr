@@ -1,0 +1,113 @@
+{
+  "status": "Approved",
+  "date": "2026-10-11",
+  "baseline_commit": "f54b171da53c13f6e4c12cc1a5d971b83a0b774f",
+  "request": "Bring the Case desk into Command\u2019s visual language, with icons, role colours, animations, approved artwork and no loss of core.",
+  "preview_url": "http://127.0.0.1:4344/case-desk/",
+  "before_after": [
+    {
+      "before": "Large dark case hero; four verbose fact blocks.",
+      "after": "Paper surface, About typography, compact saved-state chips and three factual counts. Buyer authority stays visible."
+    },
+    {
+      "before": "Plain five-stage rail.",
+      "after": "Existing stages and destinations with approved transparent portraits, role colours and confirmed-work cues. No estimated completion percentages."
+    },
+    {
+      "before": "Next action in a tall dark sidebar. Repeated status blocks.",
+      "after": "Next step beside the brief, with actual question/reason and the existing action. Compact comparison status and on-demand case assistance."
+    },
+    {
+      "before": "Authority and full workflow dominate the overview.",
+      "after": "Working limits and recorded agent work remain intact in clearly labelled disclosures beneath suppliers and latest activity."
+    },
+    {
+      "before": "ACC interventions; Case Authority; Brief narrative and K2 wording.",
+      "after": "System checks; Working limits; Writing help. Detailed technical meaning remains available."
+    }
+  ],
+  "required_synchronization": [
+    {
+      "file": "web/src/app.js",
+      "change": "Render compact counts and header; open enclosing disclosures for existing case actions; retain existing routes, focus handling, refresh behavior and expanded state."
+    },
+    {
+      "file": "web/src/index.html",
+      "change": "Compact Case header structure; Command breadcrumb; preserve IDs and actions; asset cache versions."
+    },
+    {
+      "file": "web/src/cases/workspace.js",
+      "change": "Overview composition; supplier table and brief controls reused; next action still from nextAction; plain labels; companion in disclosure; all forms, generation controls and history retained."
+    },
+    {
+      "file": "web/src/cases/authority.js",
+      "change": "Visible wording only. Replace misleading always-active sentence with saved-limit wording; all authority payloads, field values, versioning and disabled rules unchanged."
+    },
+    {
+      "file": "web/src/components/workflow-view.js",
+      "change": "Add chosen portraits and role colours to the compact case journey; keep recordedJourney state semantics, stage labels and destination data-view values. Full workflow remains available."
+    },
+    {
+      "file": "web/src/workspace-appearance.css",
+      "change": "Scoped Case frame and overview styles; shared theme, text size and reduced-motion preferences; only bounded motion exceptions."
+    },
+    {
+      "file": "web/tests/buyer-workspace.test.js and relevant existing UI tests",
+      "change": "Focused assertions for retained controls and case statuses, scoped presentation, disclosure action targets and truthful animation conditions."
+    },
+    {
+      "file": "brand/BRAND_LOCK.json and brand/history/BRAND_LOCK.v14.24.json",
+      "change": "Preserve current lock then record approved Case desk presentation only."
+    },
+    {
+      "file": "docs/governance/implementation/<case-desk approval record>",
+      "change": "Record approval, exclusions, final diff, verification and screenshots."
+    },
+    {
+      "file": "web/src/components/assistant-presence.js",
+      "change": "Optional generic title for the already-approved Case companion label; no behavior or other surface change."
+    }
+  ],
+  "optional_not_included": [
+    "Redesigning the supplier, evidence or decision pane bodies beyond the shared case frame and typography.",
+    "New persona or falcon generation. The already-approved assets are reused.",
+    "New features, analytics or workflow policy."
+  ],
+  "exclusions": [
+    "Command map, its height and its animations",
+    "Command specialist badges and inline agent workspace redesigns",
+    "Sidebar/logo/navigation structure",
+    "Backend/API/database/models/search/connectors/permissions",
+    "Locked proposal, Market Research scope and research methods",
+    "Phone/tablet layouts, PDF exports"
+  ],
+  "preserved_core": [
+    "One durable sourcing case",
+    "Five existing specialist roles",
+    "Evidence and current-versus-historical source/quotation context",
+    "Shared Model Service and existing writing controls",
+    "ACC checks/interventions and saved history",
+    "Versioned deterministic working limits and buyer authority"
+  ],
+  "preview_limitations": [
+    "Illustrative records only, including a sample mirroring the shown stopped case.",
+    "Forms and live-generation/send/continue actions are intentionally non-persistent in this separate review.",
+    "Production integration and full repository checks follow approval."
+  ],
+  "preservation": {
+    "before/index.html": "27a57235d3a2c788b64493d737b9e99b2b8ebdd7905a80a9f79f7349741f143b",
+    "before/workspace-appearance.css": "489bd05e61a7f08c1a77625f3732b6db1beb0f0b1dfa960c2c53af9e4e67c092",
+    "before/app.js": "f3abbcba052a37dd0e72a24a41e580906efc732ab6471fa86ec3619a87395893",
+    "before/cases/workspace.js": "6e03827e5c237ac552179fff4e2430f0c410e8f08d0bcf3498cf116b6cae7ac0",
+    "before/cases/authority.js": "03a89c217f95986ce7154fa14da7651db82e993c0886606d31525b26b8fffa48",
+    "before/components/workflow-view.js": "4f64e02f9d75bec9145bf4ac1f9e09c245a4800a34cf739179187e7bf4241e74"
+  },
+  "approval": "make sure all ok and imepelemtnt",
+  "production_integration_notes": [
+    "The existing companion renderer accepts an optional generic title for the Case companion heading shown in the approved preview. Other surfaces keep their current labels.",
+    "Confirmed work reuses Command badgeWork rather than trusting running or queued strings.",
+    "Existing captureView/restoreView retain disclosure state across case refreshes.",
+    "Case-only presentation is removed for agent-mode so the approved inline agent workspace retains its current typography and layout."
+  ],
+  "previous_implementation": "Preserved in baseline commit f54b171da53c13f6e4c12cc1a5d971b83a0b774f, the external approved review before/ copies, and brand/history/BRAND_LOCK.v14.24.json."
+}

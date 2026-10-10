@@ -4,11 +4,11 @@ import {
   escapeHtml as e,
   renderComparison,
 } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAssistant } from "../components/assistant-presence.js?v=20261009-integration-repairs";
+import { renderAssistant } from "../components/assistant-presence.js?v=20261011-case-desk";
 import { renderK2Field } from "../components/k2-action.js?v=20261009-integration-repairs";
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
-import { renderWorkflow } from "../components/workflow-view.js?v=20261009-integration-repairs";
-import { renderAuthority } from "./authority.js";
+import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-case-desk";
+import { renderAuthority } from "./authority.js?v=20261011-case-desk";
 import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261011-workspace-support";
 import { renderResearch } from "../agents/research.js?v=20261010-agents";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
@@ -91,19 +91,15 @@ function qualificationExplanation(data, gate) {
 
 
 function renderDesk(data, options) {
-  const changed = requirementChange(data);
-  return `${renderCapabilityLinks(data)}<div class="case-command-grid case-editorial-layout">
-      <div class="case-operating-sheet">
-      ${renderCurrentRequest(data)}
-      ${renderAuthority(data)}
-      ${renderWorkflow(data, { expanded: options.workflowExpanded, motion: options.motion })}
-      <section class="supplier-position ${options.motion?.quote ? "observed-panel" : ""}"><div class="section-heading"><div><span class="eyebrow">CURRENT REQUEST</span><h2>Supplier position</h2></div><button class="text-button" type="button" data-view="suppliers">Open suppliers →</button></div>${renderSupplierPosition(data)}<p class="small-note">Mandatory conditions come first. A quoted amount is not comparable until its current scope and required terms are supported.</p></section>
-      <div class="desk-lower"><section class="${options.motion?.inbound ? "observed-panel" : ""}"><div class="section-heading"><h2>Recorded changes</h2><button class="text-button" type="button" data-action="open-activity">View case record →</button></div><div class="change-list">${changed || quotationChanges(data) || '<p class="muted">No material revision is recorded yet.</p>'}</div></section></div>
-      </div>
-      ${renderBuyerStation(data, options)}
-    </div>
-    <details id="requirements-editor" class="editor-section"><summary>Current brief and version history</summary><div class="section-heading"><div><h2>The current instruction</h2><p>Requirements v${data.active_requirement_version}</p></div>${statusBadge(workState(data).label, workState(data).tone)}</div><dl class="brief-facts">${(data.requirements?.requirements || []).map((item) => `<div><dt>${e(item.label)} <span>${item.mandatory ? "Mandatory" : "Preference"}</span></dt><dd>${e(valueText(item.value))}${item.unit ? ` ${e(item.unit)}` : ""}</dd></div>`).join("")}</dl>${renderQuestionForms(data)}${renderRequirements(data)}<h3>Original request and version history</h3><p>${e(data.description)}</p><div class="table-wrap"><table class="record-table"><thead><tr><th>Version</th><th>Reason</th><th>Created</th></tr></thead><tbody>${data.requirement_versions.map((version) => `<tr><td>v${version.version}</td><td>${e(version.correction_note || "Original extraction")}</td><td>${date(version.created_at)}</td></tr>`).join("")}</tbody></table></div></details>
-    <details class="editor-section"><summary>Brief narrative and K2 wording</summary>${renderK2Field(data, { surface: "brief", title: "Brief narrative", text: data.active_requirement_version > 1 ? `Current requirements (v${data.active_requirement_version}):\n${data.requirements.requirements.map((item) => `${item.label}: ${valueText(item.value)} ${item.unit || ""}`).join("\n")}` : data.description, hint: "Improve wording against current requirements. Structured facts change only in the correction form." })}</details>
+ const changed = requirementChange(data);
+ return `<div class="case-focus-grid">${renderCurrentRequest(data)}${renderBuyerStation(data,options)}</div>
+ <div class="case-record-grid"><section class="supplier-position"><div class="section-heading"><div><span class="eyebrow">CANDIDATES &amp; OFFERS</span><h2>Supplier position</h2></div><button class="text-button" type="button" data-view="suppliers">Manage suppliers →</button></div>${renderSupplierPosition(data)}<p class="small-note">A quoted price becomes comparable only when scope and required terms are supported.</p></section>
+ <section class="case-recent"><div class="section-heading"><h2>Latest activity</h2><button class="text-button" type="button" data-action="open-activity">All history →</button></div>${data.activity.length?`<ol>${data.activity.slice(0,4).map(item=>`<li><i aria-hidden="true"></i><span><strong>${e(label(item.event_type))}</strong><small>${e(item.actor)} · ${date(item.created_at)}</small></span></li>`).join('')}</ol>`:'<p class="muted">No activity recorded yet.</p>'}<div class="case-revisions"><h3>What changed</h3>${changed||quotationChanges(data)||'<p class="muted">No requirement or quotation revision recorded.</p>'}</div></section></div>
+ <div class="case-detail-grid"><details id="working-limits" class="case-record-detail"><summary><span class="case-detail-icon">${caseIcon('shield')}</span><span><strong>Working limits</strong><small>Permitted actions, recipients and version history</small></span><span aria-hidden="true">+</span></summary>${renderAuthority(data)}</details>
+ <details id="case-workflow-detail" class="case-record-detail"><summary><span class="case-detail-icon">${caseIcon('route')}</span><span><strong>Agent work</strong><small>Saved stages, supplier waits and recovery</small></span><span aria-hidden="true">+</span></summary>${renderWorkflow(data,{expanded:options.workflowExpanded,motion:options.motion})}</details></div>
+ ${renderCapabilityLinks(data)}
+    <details id="requirements-editor" class="editor-section"><summary>Edit brief &amp; version history</summary><div class="section-heading"><div><h2>The current instruction</h2><p>Requirements v${data.active_requirement_version}</p></div>${statusBadge(workState(data).label, workState(data).tone)}</div><dl class="brief-facts">${(data.requirements?.requirements || []).map((item) => `<div><dt>${e(item.label)} <span>${item.mandatory ? "Mandatory" : "Preference"}</span></dt><dd>${e(valueText(item.value))}${item.unit ? ` ${e(item.unit)}` : ""}</dd></div>`).join("")}</dl>${renderQuestionForms(data)}${renderRequirements(data)}<h3>Original request and version history</h3><p>${e(data.description)}</p><div class="table-wrap"><table class="record-table"><thead><tr><th>Version</th><th>Reason</th><th>Created</th></tr></thead><tbody>${data.requirement_versions.map((version) => `<tr><td>v${version.version}</td><td>${e(version.correction_note || "Original extraction")}</td><td>${date(version.created_at)}</td></tr>`).join("")}</tbody></table></div></details>
+    <details class="editor-section"><summary>Writing help · improve the brief</summary>${renderK2Field(data, { surface: "brief", title: "Brief narrative", text: data.active_requirement_version > 1 ? `Current requirements (v${data.active_requirement_version}):\n${data.requirements.requirements.map((item) => `${item.label}: ${valueText(item.value)} ${item.unit || ""}`).join("\n")}` : data.description, hint: "Improve wording against current requirements. Structured facts change only in the correction form." })}</details>
     ${renderActivity(data)}`;
 }
 
@@ -112,29 +108,25 @@ function renderCapabilityLinks(data) {
   const knowledge = data.reusable_knowledge || [];
   const activity = data.activity || [];
   return `<nav class="case-capability-links" aria-label="Inspect case records">
-    <button type="button" data-action="open-workflow"><strong>Agent work</strong><span>${e(workState(data).label)}</span><small>Inspect recorded stages →</small></button>
-    <button type="button" data-action="open-acc"><strong>ACC interventions</strong><span>${interventions.length} recorded</span><small>${interventions[0] ? `Latest ${date(interventions[0].created_at)}` : "No intervention yet"} →</small></button>
-    <button type="button" data-action="open-activity"><strong>Case activity &amp; recovery</strong><span>${activity.length} events</span><small>${activity[0] ? `Latest ${date(activity[0].created_at)}` : "No activity yet"} →</small></button>
-    <button type="button" data-view="knowledge"><strong>Reusable knowledge</strong><span>${knowledge.length} permitted candidates</span><small>${knowledge[0] ? `Latest ${date(knowledge[0].observed_at)}` : "No candidates yet"} →</small></button>
+    <button type="button" data-action="open-acc">${caseIcon('evidence')}<strong>System checks</strong><span>${interventions.length} recorded</span><small>${interventions[0] ? `Latest ${date(interventions[0].created_at)}` : "No intervention yet"} →</small></button>
+    <button type="button" data-action="open-activity">${caseIcon('offer')}<strong>Case history</strong><span>${activity.length} events</span><small>${activity[0] ? `Latest ${date(activity[0].created_at)}` : "No activity yet"} →</small></button>
+    <button type="button" data-view="knowledge">${caseIcon('evidence')}<strong>Reusable findings</strong><span>${knowledge.length} permitted records</span><small>${knowledge[0] ? `Latest ${date(knowledge[0].observed_at)}` : "No candidates yet"} →</small></button>
   </nav>`;
 }
 
-function renderBuyerStation(data, options) {
-  const action = nextAction(data);
-  const work = workState(data);
-  const decision = decisionState(data);
-  const rows = data.latest_decision_package?.comparison || [];
-  const comparable = data.latest_decision_package?.is_stale
-    ? 0
-    : rows.filter((row) => row.eligible).length;
-  const unresolved = rows.reduce(
-    (total, row) => total + (row.gates || []).filter((gate) => gate.status !== "pass").length,
-    0,
-  );
-  const actionAttribute = action.view
-    ? `data-view="${action.view}"`
-    : `data-action="${action.action}"`;
-  return `<aside class="buyer-station ${decision.key === "historical" || data.status === "stopped" ? "exception" : ""}" aria-label="Buyer station"><span class="eyebrow">BUYER STATION</span><h2>Your next commercial move</h2><div class="buyer-next"><strong>${e(action.title)}</strong><p>${e(action.reason)}</p><button class="button button-primary" type="button" ${actionAttribute} ${action.supplierId ? `data-supplier="${action.supplierId}"` : ""}>${e(action.label)} <span aria-hidden="true">→</span></button></div><dl class="buyer-state"><div><dt>Work</dt><dd>${statusBadge(work.label, work.tone)}</dd></div><div><dt>Decision</dt><dd>${statusBadge(decision.label, decision.tone)}</dd></div><div><dt>Comparable</dt><dd><strong>${comparable}</strong> current offers</dd></div><div><dt>Conditions</dt><dd><strong>${unresolved}</strong> unresolved</dd></div></dl><div class="buyer-companion">${renderAssistant(data, options.person, options.health, "Buyer station")}</div></aside>`;
+export function renderCaseFacts(data) {
+  return `<button type="button" data-view="suppliers">${caseIcon('supplier')}<strong>${data.suppliers.length}</strong><span>suppliers<small>Candidates, not yet qualified</small></span></button><button type="button" data-view="suppliers">${caseIcon('offer')}<strong>${latestQuotes(data).size}</strong><span>offers<small>Latest per supplier</small></span></button><button type="button" data-view="evidence">${caseIcon('evidence')}<strong>${data.evidence.length}</strong><span>sources<small>Attached evidence</small></span></button><div class="case-header-authority"><span class="authority-seal">✓</span><span>You choose the supplier.<small>Purchases and commitments stay with you.</small></span></div>`;
+}
+
+function caseIcon(name) {
+ const paths={supplier:'<path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a6 6 0 0 1 12 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5v1"/>',offer:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/>',evidence:'<path d="M4 4h6v16H4zM14 4h6v16h-6zM10 7h4M10 17h4"/>',shield:'<path d="m12 3 7 3v6c0 4-4 7-7 9-3-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',route:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v6a6 6 0 0 0 6 6h6M7 5h6a6 6 0 0 1 6 6v6"/>',pause:'<path d="M9 6v12M15 6v12"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>'};
+ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.arrow}</svg>`;
+}
+function renderBuyerStation(data,options) {
+ const action=nextAction(data),work=workState(data),decision=decisionState(data);
+ const state=data.status==='stopped'?'stopped':decision.key==='historical'||['needs_buyer','blocked','needs_detail'].includes(work.key)||(data.open_question_count||0)>0?'attention':AGENTS.some(agent=>caseRoleIsWorking(data,agent.stage))?'working':work.key==='waiting'?'waiting':'saved';
+ const attr=action.view?`data-view="${action.view}"`:`data-action="${action.action}"`;
+ return `<aside class="case-next" data-case-state="${state}" aria-label="Your next step"><span class="case-next-watermark" aria-hidden="true"></span><div class="case-next-top"><span class="case-state-icon">${caseIcon(state==='stopped'?'pause':'arrow')}</span><span class="eyebrow">YOUR NEXT STEP</span><span class="case-next-status">${e(work.label)}</span></div><h2>${e(action.title)}</h2><p>${e(action.reason)}</p><div class="case-next-action"><button type="button" class="button button-primary" ${attr} ${action.supplierId?`data-supplier="${action.supplierId}"`:''}>${e(action.label)} →</button><span>You decide.<small>No purchase authority delegated.</small></span></div><div class="case-decision-line"><span>${caseIcon('shield')}</span><strong>${e(decision.label)}</strong></div><details class="case-assistance"><summary>Case assistance &amp; connection details</summary>${renderAssistant(data,options.person,options.health,'Buyer station',{title:'Case companion'})}</details></aside>`;
 }
 
 function renderCurrentRequest(data) {
@@ -143,7 +135,7 @@ function renderCurrentRequest(data) {
   const openQuestions = (data.questions || []).filter(
     (question) => question.status === "open" && !question.supplier_id,
   ).length;
-  return `<section class="request-command" aria-label="Current sourcing request"><div class="request-command-heading"><div><span class="eyebrow">CURRENT INSTRUCTION · VERSION ${data.active_requirement_version}</span><h2>What the market must satisfy</h2><p>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}${openQuestions ? ` · ${openQuestions} buyer ${openQuestions === 1 ? "question" : "questions"} unresolved` : " · no buyer question recorded"}</p></div><div><button class="text-button" type="button" data-action="open-authority">Review authority →</button><button class="text-button" type="button" data-view="requirements">Review brief →</button></div></div><div class="request-facts">${requirements.length ? requirements.map((item) => `<div><span>${e(item.label)}</span><strong>${e(requirementText(item, { includeLabel: false }))}</strong><small>${item.mandatory ? "Mandatory" : "Preference"}</small></div>`).join("") : '<p class="muted">No structured requirement is recorded.</p>'}</div></section>`;
+  return `<section class="request-command" aria-label="Current sourcing request"><div class="request-command-heading"><div><span class="eyebrow">CURRENT BRIEF · VERSION ${data.active_requirement_version}</span><h2>What you need</h2><p>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}${openQuestions ? ` · ${openQuestions} buyer ${openQuestions === 1 ? "question" : "questions"} unresolved` : " · no buyer question recorded"}</p></div><div><button class="text-button" type="button" data-action="open-authority">Working limits →</button><button class="text-button" type="button" data-view="requirements">Edit brief →</button></div></div><div class="request-facts">${requirements.length ? requirements.map((item) => `<div><span>${e(item.label)}</span><strong>${e(requirementText(item, { includeLabel: false }))}</strong><small>${item.mandatory ? "Mandatory" : "Preference"}</small></div>`).join("") : '<p class="muted">No requirements have been saved. Review the original request in the brief editor below.</p>'}</div></section>`;
 }
 
 function renderSupplierPosition(data) {
@@ -309,7 +301,7 @@ export function requirementRow(item = { key: "", label: "", value: "", mandatory
 
 function renderActivity(data) {
   const interventions = data.interventions || [];
-  return `<div class="section-rule"></div><div class="section-heading"><h2>Case activity</h2><button type="button" class="text-button" data-action="controller" ${data.status === "stopped" ? "disabled" : ""}>Inspect context with ACC</button></div><details id="acc-interventions" class="editor-section"><summary>ACC interventions · ${interventions.length} recorded</summary>${interventions.length ? `<ol class="activity">${interventions.map((item) => `<li><span class="event-dot"></span><div><strong>${e(label(item.response))}</strong><p>${date(item.created_at)} · ${e(item.reason)}</p></div></li>`).join("")}</ol>` : '<p class="muted">No controller intervention is recorded for this case.</p>'}</details><details id="case-activity" class="editor-section"><summary>Actions, interventions and recovery history</summary><ol class="activity">${data.activity.map((item) => `<li><span class="event-dot"></span><div><strong>${e(label(item.event_type))}</strong><p>${e(item.actor)} · ${date(item.created_at)}</p><p>${e(Object.entries(item.detail || {}).map(([key, value]) => `${label(key)}: ${valueText(value)}`).join(" · "))}</p></div></li>`).join("")}</ol></details>`;
+  return `<div class="section-rule"></div><div class="section-heading"><h2>Case activity</h2><button type="button" class="text-button" data-action="controller" ${data.status === "stopped" ? "disabled" : ""}>Check current case context</button></div><details id="acc-interventions" class="editor-section"><summary>System checks (ACC) · ${interventions.length} recorded</summary>${interventions.length ? `<ol class="activity">${interventions.map((item) => `<li><span class="event-dot"></span><div><strong>${e(label(item.response))}</strong><p>${date(item.created_at)} · ${e(item.reason)}</p></div></li>`).join("")}</ol>` : '<p class="muted">No system intervention is recorded for this case.</p>'}</details><details id="case-activity" class="editor-section"><summary>Actions, interventions and recovery history</summary><ol class="activity">${data.activity.map((item) => `<li><span class="event-dot"></span><div><strong>${e(label(item.event_type))}</strong><p>${e(item.actor)} · ${date(item.created_at)}</p><p>${e(Object.entries(item.detail || {}).map(([key, value]) => `${label(key)}: ${valueText(value)}`).join(" · "))}</p></div></li>`).join("")}</ol></details>`;
 }
 
 function companion({ caseData, options }, surface) {
