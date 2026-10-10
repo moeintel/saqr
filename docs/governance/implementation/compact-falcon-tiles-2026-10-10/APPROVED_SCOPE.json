@@ -1,0 +1,31 @@
+{
+  "approval": "User: ok now smaller tiles and padding for falcon designs inside the appearance setting.",
+  "base_commit": "b0394aadf19f636c2e20943eb0ea1f18383fd940",
+  "before": {
+    "tile_height_px": 127.3984375,
+    "padding": "7px 8px",
+    "preview_height_px": 94
+  },
+  "after": {
+    "estimated_tile_height_px": 95.4,
+    "padding": "4px 6px",
+    "preview_height_px": 68,
+    "chooser_thumbnail_scale": 0.75
+  },
+  "required_sync": [
+    "Shared Appearance chooser CSS used by Command and Settings",
+    "Stylesheet cache URL in main and AI project entries",
+    "Controlled viewer manifest for changed CSS and entry file",
+    "Focused browser and repository verification"
+  ],
+  "scope": "Only the four Falcon design choice tiles become shorter, with less padding and proportionally scaled thumbnails. Preserve two columns, four labels and choice/persistence behaviour.",
+  "excluded": [
+    "App sidebar and Command logo size",
+    "Settings Branding reference/download",
+    "Brand artwork, wordmark identity and brand lock",
+    "Other Appearance sections and panel behaviour",
+    "Research documents, backend and data"
+  ],
+  "preserved_before_css_sha256": "faf80174fcd289951ae17d91688e6f2031705ad3f405a92582a48da07952704c",
+  "publish_authorization": "Persistent user instruction to push and merge approved work."
+}

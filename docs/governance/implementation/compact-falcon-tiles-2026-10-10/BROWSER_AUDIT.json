@@ -1,0 +1,122 @@
+{
+  "before": {
+    "logo": "relief-left",
+    "sidebar": {
+      "emblemWidth": 86,
+      "font": "500 20px / 20px SaqrWordmark, Georgia, serif"
+    },
+    "tiles": [
+      {
+        "height": 127.3984375,
+        "name": "Compact",
+        "padding": "7px 8px",
+        "previewHeight": 94,
+        "width": 192.5
+      },
+      {
+        "height": 127.3984375,
+        "name": "Soft falcon",
+        "padding": "7px 8px",
+        "previewHeight": 94,
+        "width": 192.5
+      },
+      {
+        "height": 127.3984375,
+        "name": "Paper relief · Center",
+        "padding": "7px 8px",
+        "previewHeight": 94,
+        "width": 192.5
+      },
+      {
+        "height": 127.3984375,
+        "name": "Paper relief · Left",
+        "padding": "7px 8px",
+        "previewHeight": 94,
+        "width": 192.5
+      }
+    ]
+  },
+  "after": {
+    "tileHeight": 95.3984375,
+    "padding": "4px 6px",
+    "previewHeight": 68,
+    "twoColumns": true,
+    "reductionPercent": 25.118047464279147
+  },
+  "cases": [
+    {
+      "canvas": "light",
+      "selectedLogo": "compact",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "light",
+      "selectedLogo": "watermark",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "light",
+      "selectedLogo": "relief",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "light",
+      "selectedLogo": "relief-left",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "dark",
+      "selectedLogo": "compact",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "dark",
+      "selectedLogo": "watermark",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "dark",
+      "selectedLogo": "relief",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    },
+    {
+      "canvas": "dark",
+      "selectedLogo": "relief-left",
+      "allFourThumbnailsFit": true,
+      "sidebarFontSize": "20px",
+      "sidebarColour": "rgb(0, 0, 0)"
+    }
+  ],
+  "settings": {
+    "padding": "4px 6px",
+    "sidebarFont": "20px",
+    "tileHeights": [
+      95.3984375,
+      95.3984375,
+      95.3984375,
+      95.3984375
+    ]
+  },
+  "brandingUnchanged": {
+    "previewHeight": 94,
+    "reliefSize": 86,
+    "wordmarkSize": "20px"
+  },
+  "cancelRestoredOriginal": true,
+  "preferenceWrites": "No test preferences saved.",
+  "previewNote": "Port 4334 permits API reads only; last-workspace writes are rejected by the temporary proxy, unrelated to this CSS change."
+}

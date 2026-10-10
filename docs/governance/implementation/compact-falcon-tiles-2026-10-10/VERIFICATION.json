@@ -1,0 +1,26 @@
+{
+  "focused_tests": {
+    "command": "node --test web/tests/workspace-appearance.test.js web/tests/settings-experience.test.js web/tests/ai-project-copy.test.js",
+    "passed": 31,
+    "failed": 0
+  },
+  "repository_checks": [
+    {
+      "command": "npm run check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "passed": 136,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0
+    }
+  ],
+  "browser": "Eight light/dark and logo combinations checked; all thumbnails fit. Settings chooser dimensions match Command. Cancel restores the original choice. Sidebar and Branding font/artwork sizes unchanged.",
+  "backend": "No backend changes; backend tests not applicable.",
+  "final_scope_audit": "Only the approved chooser sizing and required CSS cache/manifest synchronization changed. No new product or brand design."
+}
