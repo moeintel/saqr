@@ -1,18 +1,18 @@
 {
-  "version": "14.10",
+  "version": "14.11",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Four transparent theme-driven treatments of the exact original core: Compact, Soft falcon, Large falcon and Reversed colors. Paper relief choices retired from active UI; fixed Cinzel 20px preserved.",
+  "scope": "Four transparent original-core treatments: Reversed soft falcon, Soft falcon, Large falcon and Reversed colors. Reversed colors shares the exact Large falcon size; Compact replaced by Reversed soft falcon.",
   "approval": {
-    "source": "Direct user instruction to retain Compact and Soft falcon and replace paper relief with a larger core and reversed logo colors, 10 October 2026",
-    "record": "docs/governance/implementation/core-falcon-variants-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user instruction to enlarge Reversed colors to match Large falcon and replace Compact with Reversed soft falcon, 10 October 2026",
+    "record": "docs/governance/implementation/soft-large-logo-pairs-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.9",
-    "file": "history/BRAND_LOCK.v14.9.json",
-    "sha256": "eedbab3f9a8338109efca6364b7cd5bc690315065c62dd07267671360f9d35e2"
+    "version": "14.10",
+    "file": "history/BRAND_LOCK.v14.10.json",
+    "sha256": "2d2039530f307520acf31f92e56e820603670954b3aa0738b8d8364e0bc0705b"
   },
   "character": {
     "name": "Al-Hurr",
@@ -381,7 +381,7 @@
       "floating or misaligned buildings",
       "generic warehouse clip art"
     ],
-    "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four treatments use the exact locked core pixels. Compact uses a 37.886x32px core beside the name. Soft falcon enlarges and fades it behind the name. Large falcon uses the same core at 63.9326x54px beside the name, with a 6px gap. Reversed colors retains compact geometry and exchanges only the logo pair, independently of global palette Swap. Theme-derived light tints keep dark mode legible. All wrappers transparent. Collapsed navigation retains the original core without a name. Command decorative mark uses the original core; no paper relief remains active.",
+    "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four choices use the exact locked core pixels. Soft falcon and Reversed soft falcon share the same 74x62px faint centered mark behind the name. Large falcon and Reversed colors share the same 63.9326x54px mark beside the name, with a 6px gap and 64px minimum lockup height. Each reversed choice exchanges only the logo color pair independently of global palette Swap. Theme-derived light tints remain readable in dark mode. Wrappers remain transparent. Collapsed navigation retains the original 32px core without a name. Command decorative mark follows the reversed color role when chosen.",
     "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The 340px map canvas shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
   },
   "wordmark": {
@@ -536,12 +536,12 @@
     "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
     "scope": "Shared compact no-scroll opening list; four original-core choices. Desktop placement, live preview, explicit Save and rollback retained. App, Settings and AI outer frame share the same transparent theme-colored logo. Backend profile fields unchanged.",
     "localLogoStyles": {
-      "compact": "Exact original core at 32px tall, theme accent beside fixed 20px theme-ink name.",
-      "watermark": "Same core enlarged and pale behind the name.",
-      "large": "Exact original core at 54px tall beside fixed 20px name; unchanged proportions, 6px gap.",
-      "reversed": "Compact geometry, exchanging the theme-derived falcon/name colors. Applies independently of global palette Swap."
+      "watermark-reversed": "Same 74x62px faint centered core as Soft falcon, with the logo color pair reversed. Replaces Compact.",
+      "watermark": "Original core enlarged and pale behind the name; unchanged.",
+      "large": "Exact original core at 54px tall beside fixed 20px name; 6px gap.",
+      "reversed": "Exact Large falcon geometry, exchanging the theme-derived falcon/name colors independently of global palette Swap."
     },
-    "legacyLogoMigration": "Prior relief and relief-left preferences normalize to large. Other appearance values retained. Earlier elegant/modern/unknown values still normalize to compact."
+    "legacyLogoMigration": "Prior compact normalizes to watermark-reversed. Prior relief/relief-left still normalize to large. Other appearance values are retained. Earlier elegant/modern/unknown values normalize to the first choice, watermark-reversed."
   },
   "selectedConceptCopy": {
     "route": "/?view=settings&workspace=personal&section=branding",

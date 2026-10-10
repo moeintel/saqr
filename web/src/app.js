@@ -1,10 +1,10 @@
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-agents';
-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-core-falcon-variants';
+import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
 import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261010-agents";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-core-falcon-variants";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261010-soft-large-pairs";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-agents";
 import {
   decisionState,
@@ -17,7 +17,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-core-falcon-variants";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-soft-large-pairs";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
