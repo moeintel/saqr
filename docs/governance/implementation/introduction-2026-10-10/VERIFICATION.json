@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-10",
+  "scope": "Approved introduction plus user-requested moon, logo top spacing and main sidebar tool placement",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": {
+      "passed": 159,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "git_diff_check": "passed",
+    "backend": "not run; no backend files or API contracts changed"
+  },
+  "browser": [
+    "Bare root resolves to introduction; explicit Command, agent and Settings routes retain their destination",
+    "Go enters Command in the same document; browser back and forward restore the corresponding page",
+    "Moon saves the shared appearance preference; dark survives reload; light restored after verification",
+    "Main expanded sidebar remains 224px; icons-only remains 72px; tools stay at the bottom and labels remain accessible",
+    "Actual AgentCTRL content font files load under isolated family names; Command remains Inter and logo remains Cinzel",
+    "Agent workspace opens inline; draft preservation checked without starting a sourcing conversation",
+    "Settings shows Introduction and Last workspace; AI project retains all five document tabs and shared 12px logo top margin",
+    "No browser warnings or errors observed"
+  ],
+  "local_browser_proof": {
+    "introduction-final.png": "/Users/moe/.codex/visualizations/2026/10/10/saqr-introduction/implementation/introduction-final.png",
+    "introduction-dark.png": "/Users/moe/.codex/visualizations/2026/10/10/saqr-introduction/implementation/introduction-dark.png",
+    "introduction-icons.png": "/Users/moe/.codex/visualizations/2026/10/10/saqr-introduction/implementation/introduction-icons.png"
+  },
+  "font_assets": {
+    "web/src/assets/fonts/Introduction-Inter.woff2": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+    "web/src/assets/fonts/Introduction-SourceSerif4.woff2": "8e38e3fbd74dea20aabe0831ffef04c9f30bf6fc5b99b7a2649be0dd8c6d859c"
+  },
+  "source_lock": {
+    "file": "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "unchanged": true
+  },
+  "limits": "UI and routing validation only; no supplier research, model call, outreach, purchase or production-readiness claim.",
+  "scope_audit": "All changes belong to approved introduction, placement refinement, required cache/hash/wording synchronization, focused tests or previous-version preservation. No map, agent methodology, backend or academic document content edits."
+}

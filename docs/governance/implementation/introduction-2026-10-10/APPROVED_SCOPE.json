@@ -1,0 +1,41 @@
+{
+  "status": "Approved implementation verified",
+  "date": "2026-10-10",
+  "approval": "User: ok approved, following the AgentCTRL-token Saqr introduction preview",
+  "before": "Normal entry opens Command directly. No introduction route.",
+  "after": "Approved landing content inside the Saqr shell, using the AgentCTRL content fonts and spacing with Saqr colors. Normal entry introduces Saqr; Go enters Command in the same document. User-refined placement: shared sidebar logo 12px lower, Settings and AI project grouped below sidebar notes, and a small moon at the introduction top right using the existing saved appearance preference.",
+  "required_sync": [
+    "Introduction view, default entry, same-page navigation and browser history",
+    "View-only AgentCTRL font assets and content layout; shared Saqr palette, existing logo treatment and saved appearance preference",
+    "Shared brand-row 12px top margin across app, Settings and AI project; main sidebar Settings / AI project group below workspace notes",
+    "Starting point wording, brand version, asset cache versions and focused routing / theme tests",
+    "Active-copy manifest hash for the AI project entry CSS cache version; academic content and exports unchanged"
+  ],
+  "excluded": [
+    "Product-wide recoloring or typography changes",
+    "Command, map, agent, backend, research methodology or locked proposal changes",
+    "Mobile/tablet layouts, one-time onboarding, new profile fields and persistence infrastructure",
+    "AgentCTRL shell, olive palette, sidebar resizing or hidden case navigation",
+    "Independent theme state, extra page texture and new footer branding"
+  ],
+  "baseline": {
+    "web/src/app.js": "09b3fc91463d11d1d8fb4ada575c6ac9ed3572039303a57a1d59df08edd8f42e",
+    "web/src/index.html": "c041a83470b5efb0962a0ee27e35bac298e5c6f6507b5d0a344c9c816f854377",
+    "web/src/settings-center.js": "fa844351ebfd939b209357ad2dac4d91648d11b369b99bba1860ad1fc448b5ba",
+    "web/src/startup.js": "4a1ed45c8fcf7355c97939c7da3e048e5054d2351532336618341f6282dea5a3",
+    "web/package.json": "c1b06110ce84b80f6b91d431a15853ea75359ec831f58a699846e42416b2bb9e",
+    "brand/BRAND_LOCK.json": "5b616c0df973633c92144826ced548560ba4bd132a620076ce15fd9a4ce41d4d",
+    "web/tests/brand-core.test.js": "727bc58fffb104355f24f358de5a3f155c9f36995161396c22eb376f98248dc7",
+    "web/src/brand-home.css": "1eaa0f6a2a25e87a941e82f7cb8b20572468240536c256e428bd806866fe0bb1",
+    "web/src/workspace-appearance.css": "fa5e9301860f3adfde2631ed10a43d1da11506d309e2f9a0dac9ba9ddfa0fc8a",
+    "web/src/ai-project/index.html": "619051335d925bfe2e757e1b01610ba872f57981d98bfedcef8ab3b461f15cfe",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json": "42c6b659090d07be67518fea9f605049adfb935bada4fb39ba6d778bcd9e6a98"
+  },
+  "base_commit": "6934770ef401e3e3ee137bd71eba91f1a6b1759d",
+  "approved_preview_sha256": "69a442fcb5ad28ed4a43ceb8043bd30cde46f75e2179c6c12fd227a2eb484904",
+  "steering": [
+    "User: just put the landing content, but the whole app is still Saqr side bar, logo and controls.",
+    "User: but overall inspire from how we copied it and take the moon on corner, put the logo a bit down and setting and AI project placement."
+  ],
+  "proof_policy": "Browser screenshots stay in local visualization storage because they display live case labels; no runtime records are committed."
+}

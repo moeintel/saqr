@@ -1,0 +1,86 @@
+{
+  "request": "Use the fonts and actual design tokens of the open AgentCTRL project in the separate Saqr introduction preview",
+  "source_project": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend",
+  "sources": [
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/page.tsx",
+      "sha256": "35cc725a20ba8ed2e3436911d6e9d06735c43579cb3e722fcd3a028f8c576ba5"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/globals.css",
+      "sha256": "541abf443fbd842f6e9041912b37df8fe8b08469e76583d50ef87f20ed86831d"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/layout.tsx",
+      "sha256": "f7e287bbc24d92c24a592752ec9b3c51d32398f4e3ccb62ee24f90129d765ffb"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/components/layout/Sidebar.tsx",
+      "sha256": "d8c9831c6686ed755cc8161e1a2b5f2b60c16e65b9c2c82bddb84aca44066abf"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/components/layout/TopBar.tsx",
+      "sha256": "9eaee5fd097ca81fbf79d94d4f269ac90deeb4e31748aa437f9c8b6dbc1dadf9"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/tailwind.config.ts",
+      "sha256": "9e5715a88a702876b94eb6f34e7a34e7f204b9c93ff1b4e7ce8020986b6ebbf0"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": "400",
+      "file": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/.next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "family": "Inter",
+      "weight": "500",
+      "file": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/.next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "family": "Inter",
+      "weight": "600",
+      "file": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/.next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "family": "Inter",
+      "weight": "700",
+      "file": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/.next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "family": "\"Source Serif 4\"",
+      "weight": "700",
+      "file": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/.next/static/media/68d403cf9f2c68c5-s.p.fe21a1cd.woff2",
+      "sha256": "8e38e3fbd74dea20aabe0831ffef04c9f30bf6fc5b99b7a2649be0dd8c6d859c"
+    }
+  ],
+  "copied_values": {
+    "headline": "Source Serif 4 700, 30px / 36px, -0.025em",
+    "body": "Inter 400, 14px / 1.625",
+    "content_max_width_px": 672,
+    "copy_max_width_px": 512,
+    "flow_max_width_px": 448,
+    "feature_gap_px": 40,
+    "section_margins_px": [
+      48,
+      56
+    ],
+    "button": "12px 600; 8px 16px padding; 8px radius; 0 6px 22px olive 30% shadow",
+    "palette": "Exact AgentCTRL light and dark role tokens from globals.css",
+    "paper_grain": "Exact AgentCTRL light/dark radial-dot texture"
+  },
+  "saqr_adaptations": [
+    "Saqr logo retains Cinzel 20px and its existing falcon artwork; colors mapped to AgentCTRL role tokens in this preview only",
+    "Five sourcing steps replace four governance steps; last step uses primary accent rather than ALLOW semantics",
+    "Existing Saqr wording, navigation labels and Go to Command destination retained",
+    "Saqr-only palette controls removed from this preview; light/dark switch retained",
+    "Dark-mode selected navigation uses source surface tokens rather than literal translucent white; step and CTA text use dark-paper ink for readable contrast"
+  ],
+  "previous_preview": "history/before-agentctrl-tokens/index.html",
+  "product_changes": false
+}
