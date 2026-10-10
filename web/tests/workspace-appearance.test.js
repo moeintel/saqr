@@ -20,13 +20,20 @@ test('falcon choices migrate obsolete lettering preferences and keep the fixed S
     assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).palette,'slate-mandarin');
     assert.equal(normalizeLogoTreatment(legacy),'compact');
   }
-  for (const logo of ['compact','watermark','relief','relief-left']) assert.equal(normalizeWorkspaceAppearance({logo}).logo,logo);
+  for (const logo of ['compact','watermark','large','reversed']) assert.equal(normalizeWorkspaceAppearance({logo}).logo,logo);
+  for (const logo of ['relief','relief-left']) {
+    const migrated=normalizeWorkspaceAppearance({logo,palette:'slate-mandarin',swapped:true,density:'comfortable'});
+    assert.equal(migrated.logo,'large');
+    assert.equal(migrated.palette,'slate-mandarin');
+    assert.equal(migrated.swapped,true);
+    assert.equal(migrated.density,'comfortable');
+  }
   const html=renderAppearanceDialog({logoOptions:true});
   assert.equal((html.match(/data-project-choice="logo"/g)||[]).length,4);
   assert.equal((html.match(/<strong>Saqr<\/strong>/g)||[]).length,4);
   assert.match(html,/Falcon and lettering use the two theme colours/);
-  assert.match(html,/Paper relief · Center/);assert.match(html,/Paper relief · Left/);
-  assert.doesNotMatch(html,/Choose the lettering|Clean sans serif|data-value="modern"/);
+  assert.match(html,/Large falcon/);assert.match(html,/Reversed colors/);
+  assert.doesNotMatch(html,/Paper relief|Choose the lettering|Clean sans serif|data-value="modern"/);
 });
 test('palette, density, System and OS reduced motion apply without changing sidebar state',()=>{
   const r=root();

@@ -1396,11 +1396,10 @@ html[data-sidebar-mode="icons"] { --sidebar-width:72px; }
   .command-work-panel { flex:0 1 auto;min-height:72px;max-height:55%;overflow:auto; }
   .command-work>.command-selected { flex:0 1 auto;min-height:64px;max-height:22%;overflow:auto; }
   .command-work>.command-updates { flex:0 0 auto;display:block;margin-top:auto; }
-  .command-brand-hero { position:relative;display:grid;place-items:center;flex:1 1 100px;min-height:44px;overflow:hidden;border:0;background:transparent;color:var(--saqr-wordmark-ink); }
-  .command-brand-hero::before { content:'';position:absolute;inset:0;background:var(--saqr-logo-mark);mask:url('/src/assets/saqr-detailed-relief-ring-free.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-detailed-relief-ring-free.png') center/contain no-repeat;opacity:var(--saqr-relief-tint); }
-  .command-brand-hero>img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.55; }
+  .command-brand-hero { position:relative;display:grid;place-items:center;flex:1 1 100px;min-height:44px;overflow:hidden;border:0;background:transparent;color:var(--saqr-name-ink); }
+  .command-brand-hero::before { content:'';position:absolute;inset:0;background:var(--saqr-mark-ink);mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;opacity:.22; }
   .command-brand-hero>div { position:relative;display:grid;justify-items:center;gap:5px;padding:10px; }
-  .command-brand-hero strong { color:var(--saqr-wordmark-ink);font:500 20px/1 SaqrWordmark,Georgia,serif;letter-spacing:-.02em; }
+  .command-brand-hero strong { color:var(--saqr-name-ink);font:500 20px/1 SaqrWordmark,Georgia,serif;letter-spacing:-.02em; }
   .command-brand-hero span { font:500 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center; }
   html[data-visual-style] .navigation .case-list button strong { font-size:calc(10px + var(--reading-step));font-weight:500;color:var(--body); }
   html[data-visual-style] .navigation .case-list button small { font-size:calc(9px + var(--reading-step)); }
