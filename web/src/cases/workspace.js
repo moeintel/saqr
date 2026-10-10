@@ -9,7 +9,7 @@ import { renderK2Field } from "../components/k2-action.js?v=20261009-integration
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
 import { renderWorkflow } from "../components/workflow-view.js?v=20261009-integration-repairs";
 import { renderAuthority } from "./authority.js";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261010-role-labels";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261011-workspace-refinement";
 import { renderResearch } from "../agents/research.js?v=20261010-agents";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {

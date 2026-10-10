@@ -1,18 +1,18 @@
 {
-  "version": "14.17",
-  "lockedAt": "2026-10-10",
+  "version": "14.19",
+  "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved compact printed specialist cards and About font assets within cards and agent workspaces.",
+  "scope": "Approved revision 13: centered agent figures, distinct state cues, selected badge, 30px row insets and one borderless shared workspace with a larger transparent portrait.",
   "approval": {
-    "source": "User approval of v4 printed card preview, with instruction to use workspace formatted text like About.",
-    "record": "docs/governance/implementation/printed-agent-cards-2026-10-10/APPROVED_SCOPE.json"
+    "source": "User approved the bounded revision-13 badge and workspace preview on 2026-10-11.",
+    "record": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.16",
-    "file": "history/BRAND_LOCK.v14.16.json",
-    "sha256": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d"
+    "version": "14.18",
+    "file": "history/BRAND_LOCK.v14.18.json",
+    "sha256": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44"
   },
   "character": {
     "name": "Al-Hurr",
@@ -567,7 +567,7 @@
     "reference": "User-supplied AgentCTRL starter-agent screenshot and local AgentCTRL originals; selected Alex sample 2 as the style master.",
     "invariants": [
       "Professional stylized 3D human/robot characters share the selected Alex finish, proportions and lighting. Robotic anatomy varies coherently across half faces, optical eyes/ears, jaws/necks, hands and forearms. Every character has visible robotic anatomy, true transparent alpha and a Saqr falcon/Cinzel chest badge.",
-      "Printed compact cards place transparent portrait above specialist role and actual recorded work; purpose remains available as title help. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
+      "Printed compact cards place transparent portrait beside specialist role and actual recorded work; purpose remains available as title help. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
       "Use shared theme surfaces. Portrait selection never changes agent authority or sourcing logic.",
       "Five role portraits are the defaults; an explicit role-symbol choice remains available."
     ],
@@ -581,22 +581,36 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five compact printed cards in one desktop row: transparent portrait directly on the shared surface, no circle, coloured portrait panel, shadow or halo. Falcon plus 01\u201305, full specialist role, purpose in help text, one current-work line and one workspace action.",
+      "layout": "Five borderless compact desk badges in one desktop row with 30px side insets and 18px gaps: 56\u00d764px transparent portrait beside uppercase role, translucent falcon and matching step, two centered current-case figures, role/state/time line above the full-width task, labelled autonomy and Connections plug, one workspace action. The open workspace selects its badge through existing aria-expanded, a faint tint, 2px underline and dot.",
       "controls": [
-        "Direct existing 15-avatar or role-symbol picker",
-        "Saved work with case destinations and saved timestamps",
-        "Inline per-case autonomy explanation and existing case controls",
-        "Role-relevant AI / Web / Email setup status and Settings link",
-        "Existing same-page workspace; drafts survive avatar and inspector changes"
+        "Existing 15-avatar or role-symbol picker",
+        "Current-case figure explanation, saved work and timestamps",
+        "Existing per-case limits inspector and case controls",
+        "Grouped connection setup inspector with Settings and refresh",
+        "Existing same-page workspace; edits survive badge inspections and avatar changes"
       ],
-      "authority": "Per case and action, not a global L1/L2/L3 score. Badge inspectors never grant permissions.",
-      "connections": "Setup signals from the existing runtime endpoint. Missing or denied status is unknown; configured is not a connectivity test; sandbox email is test-only.",
-      "appearance": "Three shared palettes, Light/Dark and reading-size increments. About\u2019s existing Source Serif bold heading and Inter supporting assets in cards and agent workspaces, at compact sizes. Main map, logo, sidebar and global fonts remain unchanged.",
-      "work": "Working status requires the matching confirmed role, active case processing and an unexpired lease; labelled development fixtures may demonstrate it. Waiting, saved, stopped, unknown and stale states are still. Existing backend only confirms independent Market Research execution; other roles remain still unless confirmed data exists.",
-      "scopeDots": "Preparation / permitted routine work / commercial commitments. Only the first two may fill from saved case scope. Commitments remain with the buyer. Work status and setup signals do not grant permission.",
-      "motion": "Only the small confirmed-work status dot pulses. Portraits and card chrome stay still. Quiet and OS reduced motion suppress the pulse."
+      "authority": "L0 Paused, L1 Assist, L2 Case limits and unknown describe the existing per-case mode. These are display labels, not a global autonomy policy. Commercial commitments remain buyer-only.",
+      "connections": "Grouped Connections plug with count of listed connection types. Setup is distinct from live health and permission; unknown, not-set and test-only states remain explicit and inspectable.",
+      "appearance": "Approved local Lilita One 400 for badge role names, top step numbers and metric figures only. Other card text uses existing About Inter. Shared three palettes, Light/Dark and reading scale. Map, logo, sidebar and global fonts unchanged. Workspace presentation follows the sharedWorkspaceExperience below; role tools retain their behavior.",
+      "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
+      "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
+      "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues.",
+      "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
+      "approval": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json",
+      "font": {
+        "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
+        "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+        "license": "../web/src/assets/fonts/LilitaOne-OFL.txt"
+      }
     },
-    "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged."
+    "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged.",
+    "sharedWorkspaceExperience": {
+      "layout": "Borderless inline workspace below the badges. A 132\u00d7148px transparent portrait sits in a 140px column beside the role heading and conversation; 28px column gap, up to 760px conversation width. Saved cases use the same frame with existing case context and real role tools.",
+      "entry": "One role-specific question and natural-language composer. Task name and delivery area remain optional, examples remain available, and active saved cases can be continued. No automatic research, model requests or commercial actions are introduced.",
+      "controls": "Existing form IDs, validation, action handlers, source links, avatar preferences, draft preservation, stop/availability/message limits and role-specific tools remain authoritative.",
+      "appearance": "Existing About serif headings and Inter supporting text, shared three palettes, Light/Dark and reading scale. No enclosing white card and no inner conversation scroll region.",
+      "approval": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json"
+    }
   },
   "introduction": {
     "route": "/?view=about",

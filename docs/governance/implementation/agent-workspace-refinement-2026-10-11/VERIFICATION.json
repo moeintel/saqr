@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-11",
+  "scope": "Approved revision 13 only. Later revision-14 proposal is outside this commit and remains a separate editable preview pending approval.",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": "170 passed",
+    "frontend_build": "passed",
+    "backend_tests": "247 passed; one existing Starlette TestClient/httpx deprecation warning",
+    "browser": "See ui-checks.json; five launchers and saved role workspaces, 20 inspectors, 15 portrait choices, draft preservation, 18 appearance combinations, 980px-content fit, distinct states and Quiet suppression",
+    "console": "No errors or warnings in verification tab"
+  },
+  "audit": {
+    "preserved": "Approval record contains exact baseline hashes and before files. Brand 14.18 byte-preserved in history; current presentation record 14.19.",
+    "functional_diff": "Conversation and all commercial functions are byte-identical from renderAgentConversation onward. app.js and cases/workspace.js changes are cache versions only. Badge renderer and metric/status logic unchanged.",
+    "fixed_during_audit": "Saved-case conversation could auto-place before the header in the initial CSS grid. Replaced that layout with normal document flow and a separate positioned portrait; all five saved roles verified in order.",
+    "required_test_sync": "Updated old Change persona assertion to approved Edit avatar wording; brand previous-version assertion updated.",
+    "locked_hashes": {
+      "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+    },
+    "runtime_data": "No runtime data, model requests, new cases, mailbox content or live-case screenshots committed."
+  },
+  "limits": [
+    "Presentation checks do not establish production readiness or live provider connectivity.",
+    "Browser viewport override was ineffective; compact layout tested with an explicit 980px-content synthetic harness instead."
+  ]
+}

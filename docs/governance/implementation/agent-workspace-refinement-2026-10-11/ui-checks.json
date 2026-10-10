@@ -1,0 +1,686 @@
+{
+  "date": "2026-10-11",
+  "launchers": [
+    {
+      "formCount": 1,
+      "heading": "What do you need to buy?",
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "selected": [
+        "brief"
+      ],
+      "stage": "brief"
+    },
+    {
+      "formCount": 1,
+      "heading": "What would you like to find?",
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "selected": [
+        "research"
+      ],
+      "stage": "research"
+    },
+    {
+      "formCount": 1,
+      "heading": "What should we check?",
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "selected": [
+        "qualification"
+      ],
+      "stage": "qualification"
+    },
+    {
+      "formCount": 1,
+      "heading": "What should we ask the supplier?",
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "selected": [
+        "outreach"
+      ],
+      "stage": "outreach"
+    },
+    {
+      "formCount": 1,
+      "heading": "What would you like to understand?",
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "selected": [
+        "comparison"
+      ],
+      "stage": "comparison"
+    }
+  ],
+  "savedWorkspaces": [
+    {
+      "caseHost": 1,
+      "conversationTop": 905.390625,
+      "headingTop": 775.95703125,
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "role": "Sourcing Brief Agent",
+      "selected": [
+        "brief"
+      ],
+      "toolForms": [
+        "agent-conversation-form",
+        "agent-brief-form",
+        "requirements-form"
+      ]
+    },
+    {
+      "caseHost": 1,
+      "conversationTop": 649.365234375,
+      "headingTop": 403.45703125,
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "role": "Market Research Agent",
+      "selected": [
+        "research"
+      ],
+      "toolForms": [
+        "research-prepare-form",
+        "research-start-form",
+        "supplier-form",
+        "agent-research-form"
+      ]
+    },
+    {
+      "caseHost": 1,
+      "conversationTop": 639.765625,
+      "headingTop": 510.33203125,
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "role": "Qualification Agent",
+      "selected": [
+        "qualification"
+      ],
+      "toolForms": [
+        "agent-conversation-form",
+        "supplier-form"
+      ]
+    },
+    {
+      "caseHost": 1,
+      "conversationTop": 905.390625,
+      "headingTop": 775.95703125,
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "role": "Outreach & Negotiation Agent",
+      "selected": [
+        "outreach"
+      ],
+      "toolForms": [
+        "agent-conversation-form",
+        "reply-form",
+        "message-form",
+        "supplier-form"
+      ]
+    },
+    {
+      "caseHost": 1,
+      "conversationTop": 270.390625,
+      "headingTop": 140.95703125,
+      "overflow": false,
+      "portrait": [
+        131.9921875,
+        147.998046875
+      ],
+      "role": "Commercial Intelligence Agent",
+      "selected": [
+        "comparison"
+      ],
+      "toolForms": [
+        "agent-conversation-form",
+        "agent-document-form"
+      ]
+    }
+  ],
+  "inspectors": [
+    {
+      "stage": "brief",
+      "kind": "metrics",
+      "visible": true
+    },
+    {
+      "stage": "brief",
+      "kind": "work",
+      "visible": true
+    },
+    {
+      "stage": "brief",
+      "kind": "connections",
+      "visible": true
+    },
+    {
+      "stage": "research",
+      "kind": "metrics",
+      "visible": true
+    },
+    {
+      "stage": "research",
+      "kind": "work",
+      "visible": true
+    },
+    {
+      "stage": "research",
+      "kind": "connections",
+      "visible": true
+    },
+    {
+      "stage": "qualification",
+      "kind": "metrics",
+      "visible": true
+    },
+    {
+      "stage": "qualification",
+      "kind": "work",
+      "visible": true
+    },
+    {
+      "stage": "qualification",
+      "kind": "connections",
+      "visible": true
+    },
+    {
+      "stage": "outreach",
+      "kind": "metrics",
+      "visible": true
+    },
+    {
+      "stage": "outreach",
+      "kind": "work",
+      "visible": true
+    },
+    {
+      "stage": "outreach",
+      "kind": "connections",
+      "visible": true
+    },
+    {
+      "stage": "comparison",
+      "kind": "metrics",
+      "visible": true
+    },
+    {
+      "stage": "comparison",
+      "kind": "work",
+      "visible": true
+    },
+    {
+      "stage": "comparison",
+      "kind": "connections",
+      "visible": true
+    },
+    {
+      "stage": "brief",
+      "kind": "autonomy",
+      "visible": true
+    },
+    {
+      "stage": "research",
+      "kind": "autonomy",
+      "visible": true
+    },
+    {
+      "stage": "qualification",
+      "kind": "autonomy",
+      "visible": true
+    },
+    {
+      "stage": "outreach",
+      "kind": "autonomy",
+      "visible": true
+    },
+    {
+      "stage": "comparison",
+      "kind": "autonomy",
+      "visible": true
+    }
+  ],
+  "themes": [
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Larger"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Prussian Oxblood",
+      "textSize": "Larger"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Larger"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Slate Mandarin",
+      "textSize": "Larger"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "light",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Larger"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Default"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Large"
+    },
+    {
+      "avatar": "rgba(0, 0, 0, 0)",
+      "centered": true,
+      "mode": "dark",
+      "overflow": false,
+      "utilityOverlap": false,
+      "workOverlap": false,
+      "palette": "Obsidian Copper",
+      "textSize": "Larger"
+    }
+  ],
+  "compactProduction": [
+    {
+      "centered": true,
+      "mainWidth": 980,
+      "overlaps": [
+        {
+          "agent": "brief",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "research",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "qualification",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "outreach",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "comparison",
+          "title": false,
+          "utility": false,
+          "work": false
+        }
+      ],
+      "portraitWidth": 131.9921875,
+      "rowWidth": 920,
+      "size": "standard"
+    },
+    {
+      "centered": true,
+      "mainWidth": 980,
+      "overlaps": [
+        {
+          "agent": "brief",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "research",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "qualification",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "outreach",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "comparison",
+          "title": false,
+          "utility": false,
+          "work": false
+        }
+      ],
+      "portraitWidth": 131.9921875,
+      "rowWidth": 920,
+      "size": "large"
+    },
+    {
+      "centered": true,
+      "mainWidth": 980,
+      "overlaps": [
+        {
+          "agent": "brief",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "research",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "qualification",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "outreach",
+          "title": false,
+          "utility": false,
+          "work": false
+        },
+        {
+          "agent": "comparison",
+          "title": false,
+          "utility": false,
+          "work": false
+        }
+      ],
+      "portraitWidth": 131.9921875,
+      "rowWidth": 920,
+      "size": "larger"
+    }
+  ],
+  "stateMotion": [
+    {
+      "mark": [
+        "badge-working-status",
+        "badge-working-status",
+        "badge-working-status"
+      ],
+      "ring": "none",
+      "role": [
+        "badge-writing"
+      ],
+      "state": "Working",
+      "requested": "Working"
+    },
+    {
+      "mark": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ring": "badge-attention-status",
+      "role": [
+        "none"
+      ],
+      "state": "Needs you",
+      "requested": "Needs you"
+    },
+    {
+      "mark": [
+        "none",
+        "none",
+        "badge-waiting-status"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Waiting",
+      "requested": "Waiting"
+    },
+    {
+      "mark": [
+        "none",
+        "badge-saved-status"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Saved",
+      "requested": "Saved"
+    },
+    {
+      "mark": [
+        "none",
+        "badge-stopped-status",
+        "none"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Stopped",
+      "requested": "Stopped"
+    },
+    {
+      "mark": [
+        "none",
+        "badge-ready-status"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Ready",
+      "requested": "Ready"
+    },
+    {
+      "mark": [
+        "none",
+        "badge-queued-status",
+        "none"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Queued",
+      "requested": "Queued"
+    },
+    {
+      "mark": [
+        "none",
+        "badge-stopped-status"
+      ],
+      "ring": "none",
+      "role": [
+        "none"
+      ],
+      "state": "Unavailable",
+      "requested": "Unavailable"
+    }
+  ],
+  "quiet": {
+    "quiet": true,
+    "stateAnimation": false
+  },
+  "draftPreservation": {
+    "message": true,
+    "title": true,
+    "area": true,
+    "optionalDetails": true,
+    "clearedAfterTest": true
+  },
+  "avatarChoices": 15,
+  "viewportNote": "The browser viewport override did not change the observed width; compact fit was verified separately in a 980px content harness with unmodified production styles and renderers."
+}

@@ -1,0 +1,136 @@
+{
+  "status": "Approved by user: approved",
+  "baseline_commit": "468d34fbfdbd7ba77f30552ab76c10dc42817929",
+  "baseline_pr": {
+    "url": "https://github.com/moeintel/saqr/pull/33",
+    "state": "OPEN; pushed and not merged"
+  },
+  "preview_url": "http://127.0.0.1:4344/badge-journey/revision-13/#top",
+  "before_after": [
+    {
+      "before": "Left-aligned figures; small state mark; task and time compete in one narrow region.",
+      "after": "Centered number/caption pairs; larger distinct state cues; role icon, state and saved time share one line; task gets the full width below."
+    },
+    {
+      "before": "Selected badge changes mainly its title and launch text colour.",
+      "after": "Exactly one expanded workspace badge gains a faint theme tint, a 2px underline and selected dot; close removes selection. Existing aria-expanded drives this."
+    },
+    {
+      "before": "Agent row reaches the section edges.",
+      "after": "Agent row has exactly 30px left/right insets; 18px card gaps; 56px portrait width preserves room for full role names at narrower desktop widths."
+    },
+    {
+      "before": "Inline launcher has a 40px detached avatar and a large white enclosing panel.",
+      "after": "Borderless shared workspace; 132\u00d7148px transparent portrait beside role heading and conversation; one natural-language input, optional task fields, examples and saved-case continuation."
+    },
+    {
+      "before": "A generic start heading is used for every agent.",
+      "after": {
+        "brief": "What do you need to buy?",
+        "research": "What would you like to find?",
+        "qualification": "What should we check?",
+        "outreach": "What should we ask the supplier?",
+        "comparison": "What would you like to understand?"
+      }
+    }
+  ],
+  "required_representations": [
+    {
+      "path": "web/src/agents/badges.css",
+      "change": "Metrics, state sizing/motion, selection, insets, control fit and local spacing. Existing metric definitions and status semantics stay."
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "change": "Launcher/shared heading markup and wording; preserve form IDs, fields, validation and actions."
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "change": "Shared inline start/conversation frame and transparent portrait size. Agent-specific tools retain their functionality."
+    },
+    {
+      "path": "web/src/index.html",
+      "change": "Asset cache versions for approved stylesheet changes."
+    },
+    {
+      "path": "web/src/app.js",
+      "change": "Asset cache version for approved workspace module only; preserve existing selection and draft handling."
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "change": "Focused assertions for selection, metrics arrangement and motion controls."
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "change": "Focused assertions for retained launcher controls and new frame."
+    },
+    {
+      "path": "brand/BRAND_LOCK.json and brand/history/",
+      "change": "Update Command/shared workspace design record and preserve prior version; no logo/font/avatar asset redesign."
+    },
+    {
+      "path": "docs/governance/implementation/",
+      "change": "Record bounded approval, previous files, final diff and verification; sync relevant brand/UI assertions as required by the exact approved metadata."
+    }
+  ],
+  "optional_representations": [],
+  "excluded": [
+    "Locked proposal and Market Research core",
+    "Research methodology or scope",
+    "Backend/API/model/search/mailbox logic",
+    "Case, requirement, evidence and authority semantics",
+    "Metric definitions",
+    "Live permission or connection claims",
+    "Agent-specific role tools and commercial controls",
+    "Logo, avatar assets, sidebar, map, About, global theme tokens and navigation",
+    "Mobile/tablet layouts",
+    "New live actions or features"
+  ],
+  "behavior_retained": [
+    "One durable case and five official specialist roles",
+    "Same-page opening, closing and switching",
+    "Existing personal avatar selection and outfit-coloured autonomy dots",
+    "Unfinished drafts survive switching",
+    "Visible autonomy, connections, case count, work task and saved time",
+    "Quiet and OS reduced-motion preferences",
+    "Only confirmed execution receives Working cues; saved/stopped settle once"
+  ],
+  "preview_limitations": [
+    "Figures and conversations are synthetic fixtures.",
+    "Role-tool links demonstrate their place in the shared frame; they do not execute tools.",
+    "No case, profile, model, search or mailbox writes.",
+    "Approval covers presentation only; existing role-specific controls must be retained during implementation."
+  ],
+  "preserved_production_sha256": {
+    "web/src/agents/badges.js": "e90404279ece49f611e3a8bc183c4718016c19cd94e4a048a8ff8f94d63de24f",
+    "web/src/agents/badges.css": "0629ca36732b98824ae48d15c8a7e9cab1461c84507183a0ad591e14a029b763",
+    "web/src/agents/workspace.js": "705ed2046a42382ef3a0d2fc0a4cd7f4c0bb9128fe81c13519812661ebff45cc",
+    "web/src/agents/workspace.css": "6bdad735d1f01c0559be2741e3b9b419680b75e9ba7a0bab961e120b0209087c",
+    "web/src/app.js": "ae342d08c780c0f0efcf50218ec30e2f20e322c4d254e03e686ec62d61ea9701",
+    "web/src/index.html": "de72b0a379007693abf241d8a5042e8a991ea5b1dee84ba1b9c90766ccb44ddf",
+    "brand/BRAND_LOCK.json": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44"
+  },
+  "previous_approved_preview": "../index.html",
+  "date": "2026-10-11",
+  "preview_revision": 13,
+  "approval": "Latest user message explicitly approves the bounded revision-13 preview, following requested centered metrics, clearer states, selected badge, 30px row insets and inline workspace redesign.",
+  "preserved_files": {
+    "web/src/agents/badges.js": "e90404279ece49f611e3a8bc183c4718016c19cd94e4a048a8ff8f94d63de24f",
+    "web/src/agents/badges.css": "0629ca36732b98824ae48d15c8a7e9cab1461c84507183a0ad591e14a029b763",
+    "web/src/agents/workspace.js": "705ed2046a42382ef3a0d2fc0a4cd7f4c0bb9128fe81c13519812661ebff45cc",
+    "web/src/agents/workspace.css": "6bdad735d1f01c0559be2741e3b9b419680b75e9ba7a0bab961e120b0209087c",
+    "web/src/app.js": "ae342d08c780c0f0efcf50218ec30e2f20e322c4d254e03e686ec62d61ea9701",
+    "web/src/index.html": "de72b0a379007693abf241d8a5042e8a991ea5b1dee84ba1b9c90766ccb44ddf",
+    "brand/BRAND_LOCK.json": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44",
+    "web/src/cases/workspace.js": "d9676b32caa02e01fd7fe017b86152d46413623753cc69c79f3b7459f2ee1e4a",
+    "web/tests/agent-badges.test.js": "1f70e90809421ee19d50ee618b6b7f202dc934bdc015043a5ac6398202b5e43c",
+    "web/tests/agent-workspaces.test.js": "58af47296bd3b99b8698f80552d16a5bc9e0985b043fd7d95e17c04b1de91f50",
+    "web/tests/brand-core.test.js": "5306e5a6a474dd8f6a52326882d27b2cf62b25571ff4220306533da7f2a6e83e",
+    "web/tests/agent-conversations.test.js": "a2ecb96a33e4484b0a5683a3f83aad0a8b2e93acbca1312981c4acad19f61bda"
+  },
+  "required_cache_synchronization": [
+    "web/src/cases/workspace.js: version of the changed shared workspace import",
+    "web/src/app.js: matching version of cases/workspace import"
+  ],
+  "matching_brand_assertion": "web/tests/brand-core.test.js: preserved brand version path only",
+  "matching_wording_assertion": "web/tests/agent-conversations.test.js: Change persona becomes the approved Edit avatar label"
+}

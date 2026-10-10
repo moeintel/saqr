@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTS, renderAgentLauncher, renderAgentWorkspace } from '../src/agents/workspace.js';
+import { AGENTS, renderAgentLauncher, renderAgentWorkspace, renderAgentPanel, renderAgentConversation } from '../src/agents/workspace.js';
 import { renderTab } from '../src/cases/workspace.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -31,6 +31,52 @@ test('agents can start a direct task or continue a saved case; stopped cases sta
   assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
   assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
   assert.match(renderAgentLauncher([],'research'),/exploratory brief/);
+});
+
+test('each redesigned launcher retains its task controls, examples and active saved-case continuation', () => {
+  const questions=['What do you need to buy?','What would you like to find?','What should we check?','What should we ask the supplier?','What would you like to understand?'];
+  const cases=[{...data,title:'Photography <brief>'},{...data,id:'stopped',status:'stopped'},{...data,id:'illustrative',data_label:'illustrative_scenario'}];
+  for(const [index,agent] of AGENTS.entries()) for(const inline of [true,false]) {
+    const html=renderAgentLauncher(cases,agent.stage,{agent_personas:{[agent.stage]:'gen-5'}},inline);
+    assert.ok(html.includes(questions[index]));
+    assert.match(html,/specialist-avatar workspace-photo/);
+    assert.match(html,/id="agent-start-heading" tabindex="-1"/);
+    assert.ok(html.includes(`data-agent-persona="${agent.stage}"`));
+    assert.match(html,/id="agent-direct-form"/);
+    assert.match(html,/name="description" required minlength="10" maxlength="4000"/);
+    assert.match(html,/<details class="agent-task-details"><summary>Task details · optional/);
+    assert.match(html,/name="title" maxlength="180"/);
+    assert.match(html,/name="jurisdiction" maxlength="120"/);
+    assert.equal((html.match(/data-agent-example=/g)||[]).length,2);
+    assert.match(html,/id="agent-launch-form"/);
+    assert.match(html,/id="agent-saved-case" name="case_id" required/);
+    assert.match(html,/Photography &lt;brief&gt;/);
+    assert.doesNotMatch(html,/option value="(?:stopped|illustrative)"/);
+  }
+  assert.match(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
+  assert.match(renderAgentPanel([],'research',{},true),/Workspace<\/b> · Saved case/);
+  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Close agent workspace"/);
+});
+
+test('the saved shared frame retains every role tool and conversation controls', () => {
+  for(const agent of AGENTS) {
+    const html=renderTab(data,`agent-${agent.stage}`);
+    assert.match(html,/specialist-avatar workspace-photo/);
+    assert.ok(html.includes(`Edit ${agent.name.replaceAll('&','&amp;')} workspace avatar`));
+    assert.match(html,/id="agent-heading" tabindex="-1"/);
+    assert.match(html,/Case overview →/);
+    assert.match(html,agent.stage==='research'?/id="research-prepare-form"/:/id="agent-conversation-form"/);
+  }
+  const turn={agent:'brief',message:'Need <photography>',reply:'Check <date>',status:'completed',source_ids:['source'],is_stale:true,model:{label:'Recorded model'},created_at:'2026-10-10T10:30:00Z'};
+  const html=renderAgentConversation({...data,evidence:[{id:'source'}],agent_conversations:[turn]},'brief',{model_configured:true});
+  assert.match(html,/Need &lt;photography&gt;/);assert.match(html,/Check &lt;date&gt;/);
+  assert.match(html,/data-evidence="source"/);assert.match(html,/Earlier context/);
+  assert.match(html,/Recorded model · 10 Oct, 14:30/);
+  for(const caseData of [{...data,status:'stopped'},{...data,agent_conversations:[{...turn,status:'pending',created_at:new Date().toISOString()}]},{...data,agent_conversations:Array(20).fill(turn)}]) {
+    assert.match(renderAgentConversation(caseData,'brief',{model_configured:true}),/type="submit" disabled/);
+  }
+  assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/AI is not connected/);
+  assert.match(renderAgentConversation({...data,agent_conversations:[{...turn,status:'failed',error:'Unavailable <retry>'}]},'brief'),/Unavailable &lt;retry&gt; Your message is saved/);
 });
 
 test('research shows retained query and source while candidate claims remain unqualified', () => {

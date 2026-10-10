@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-10",
+  "status": "approved_scope_implemented_and_verified",
+  "approval": "APPROVED_SCOPE.json",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": {
+      "passed": 167,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "backend_tests": {
+      "passed": 247,
+      "failed": 0,
+      "seconds": 51.05,
+      "warning": "Existing Starlette/httpx deprecation warning."
+    },
+    "git_diff_check": "passed"
+  },
+  "ui": {
+    "production_url": "http://127.0.0.1:4310/?view=desk",
+    "all_role_inspectors": 20,
+    "theme_appearance_text_size_combinations": 18,
+    "title_or_control_overflows": 0,
+    "work_alignment_max_delta_px": 0.796875,
+    "state_variants": 9,
+    "quiet_variants": 9,
+    "role_motion": "All five confirmed-working role animations found; other roles do not loop. Search and waiting transform matrices visibly advanced.",
+    "once_only_motion": "Saved and stopped motion suppressed when unchanged records render again. Full saved timestamp is used.",
+    "connections": "Grouped plugs retained after status refresh. Unknown/not set/test remain explicit.",
+    "avatar": "15 options available. Oxblood selection updated dot family; original profile choice restored.",
+    "workspace": "Same-page opening and draft preservation across brief/research/brief verified. Unsubmitted verification draft cleared.",
+    "console_warnings_or_errors": 0,
+    "fixtures": "State/theme matrix uses synthetic local-only records; no case was created and no model or external action started."
+  },
+  "scope_audit": {
+    "source_locks": {
+      "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+    },
+    "locked_proposal_and_market_research_core": "hashes_match",
+    "brand_changes": "Version, approval, scope, history chain and Command badge metadata only. All other brand fields compare equal.",
+    "backend_changes": false,
+    "retained": "Existing avatar preferences, case authority, inspector destinations, map, sidebar, main logo, About/global fonts and workspace content.",
+    "licences": "Trailing whitespace normalized; copyright and OFL wording unchanged. Upstream hashes retained in approved-preview/fonts/SOURCES.json."
+  },
+  "integration_fixes": [
+    "Reuse grouped connection renderer after refresh; remove obsolete launch-arrow assumption.",
+    "Keep figure reads within existing API, deduplicated across at most five current case IDs. Missing/stale/error values are unknown.",
+    "Preserve previous known figures through a refresh so only actual numeric changes animate.",
+    "Fit full role words and align metrics at largest reading size; retain desktop five-column layout.",
+    "Unchanged figure reads leave existing DOM and animation untouched."
+  ],
+  "files_sha256": {
+    "web/src/agents/badges.js": "e90404279ece49f611e3a8bc183c4718016c19cd94e4a048a8ff8f94d63de24f",
+    "web/src/agents/badges.css": "0629ca36732b98824ae48d15c8a7e9cab1461c84507183a0ad591e14a029b763",
+    "web/src/app.js": "ae342d08c780c0f0efcf50218ec30e2f20e322c4d254e03e686ec62d61ea9701",
+    "web/src/cases/desk.js": "4c74bfc3d3962ae6e62cbb092179a62f0589868364f44c30a4aabad41d87f2d9",
+    "web/src/index.html": "de72b0a379007693abf241d8a5042e8a991ea5b1dee84ba1b9c90766ccb44ddf",
+    "web/src/assets/fonts/LilitaOne-Regular.ttf": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+    "web/src/assets/fonts/LilitaOne-OFL.txt": "9c14147639ea90cfa41b0645c77b4fa642494d11696e2a9f5cd2d9b5843c1a6e",
+    "web/tests/agent-badges.test.js": "1f70e90809421ee19d50ee618b6b7f202dc934bdc015043a5ac6398202b5e43c",
+    "web/tests/brand-core.test.js": "5306e5a6a474dd8f6a52326882d27b2cf62b25571ff4220306533da7f2a6e83e",
+    "brand/BRAND_LOCK.json": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44"
+  },
+  "evidence": [
+    "ui-checks.json",
+    "synthetic-dark-larger.png",
+    "synthetic-qa/index.html",
+    "frontend-check.log",
+    "frontend-tests.log",
+    "build.log"
+  ],
+  "local_only_live_screenshot": "/Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/command-badges.png"
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeConnections, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
+import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
 import { PERSONAS } from '../src/agents/personas.js';
 
@@ -27,13 +27,26 @@ test('Command badges show role-relevant tools and direct avatar access without n
   const html = renderSourcingDesk(cases, { health:{model_configured:true, search:{configured:false}, mailbox:'sandbox'} });
   assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
   assert.equal((html.match(/class="edit-avatar"/g)||[]).length, 5);
-  assert.equal((html.match(/data-connection="model"/g)||[]).length, 5);
-  assert.equal((html.match(/data-connection="search"/g)||[]).length, 1);
-  assert.equal((html.match(/data-connection="mailbox"/g)||[]).length, 1);
+  assert.equal((html.match(/class="connection-plug"/g)||[]).length, 5);
+  assert.equal((html.match(/class="badge-metrics"/g)||[]).length, 5);
+  assert.match(html,/Web search: Not set up/);
+  assert.match(html,/Supplier email: Test only/);
   assert.match(html, /<article class="staff-badge"/);
   assert.doesNotMatch(html, /<button class="command-agent"/);
   assert.match(html, /Last recorded stage/);
   assert.match(html, /aria-label="Edit Market Research Agent avatar"/);
+});
+
+test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
+  const agents=agentPortfolio(cases);
+  for(const selected of agents) {
+    const html=agents.map(agent=>renderAgentBadge(agent,{selected:agent.stage===selected.stage,record:cases[0]})).join('');
+    assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"/g)||[]).length,1);
+    const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
+    const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
+    assert.equal(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('Workspace open','Open workspace'),closed);
+    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','edit-avatar']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+  }
 });
 
 test('autonomy reads the selected case version, action permissions, recipient scope and limits', () => {
@@ -122,7 +135,7 @@ test('working badge requires a matching role and unexpired execution lease',()=>
   agent.current.item.data_label='development_fixture';
   assert.equal(badgeWork(agent,false,workNow).working,true);
 });
-test('waiting, saved, human decisions, stopped and unavailable cards never animate',()=>{
+test('waiting, saved, human decisions, stopped and unavailable cards never claim execution',()=>{
   for(const status of ['waiting','needs_buyer','needs_detail','blocked','answer_ready','stopped'])
     assert.equal(badgeWork(workExample('research',status),false,workNow).working,false);
   assert.equal(badgeWork(workExample(),true,workNow).working,false);
@@ -152,4 +165,56 @@ test('printed cards have one workspace action, ordered identity and escaped curr
   assert.match(html,/Check &lt;offer&gt; &amp; terms/);
   assert.match(html,/Last saved 10 Oct, 14:30 UAE time/);
   assert.doesNotMatch(html,/>SAQR<|class="badge-job"|<offer>/);
+});
+
+test('figures use current saved records, exclude failed reads, duplicates, revisions and stale checks',()=>{
+ const item={current_requirements:[{},{}],open_question_count:1,supplier_count:3,
+  research:{is_stale:false,actions:[
+   {kind:'read',status:'completed',result:{sources:[{url:'https://a.example/page'}]}},
+   {kind:'read',status:'completed',result:{sources:[{url:'https://a.example/page'}]}},
+   {kind:'read',status:'failed',result:{sources:[{url:'https://a.example/failed'}]}},
+   {kind:'search',status:'completed',result:{sources:[{url:'https://a.example/excerpt'}]}}]},
+  qualifications:[{supplier_id:'a',is_stale:false,gates:[{status:'pass'}]},{supplier_id:'b',is_stale:false,gates:[{status:'unknown'},{status:'fail'}]},{supplier_id:'c',is_stale:true,gates:[{status:'pass'}]}],
+  messages:[{direction:'outbound',status:'draft'},{direction:'outbound',status:'sent'},{direction:'inbound',status:'needs_review'}],
+  quotations:[{supplier_id:'a',revision:1},{supplier_id:'a',revision:2},{supplier_id:'b',revision:1}],
+  conditions:[{status:'pass'},{status:'unknown'},{status:'fail'}]};
+ const values=stage=>badgeMetrics(stage,item).map(m=>m.value);
+ assert.deepEqual(values('brief'),[2,1]);assert.deepEqual(values('research'),[3,1]);
+ assert.deepEqual(values('qualification'),[2,1]);assert.deepEqual(values('outreach'),[1,1]);
+ assert.deepEqual(values('comparison'),[2,null],'stale checks cannot support current condition counts');
+ item.qualifications.pop();assert.deepEqual(values('comparison'),[2,2]);
+ item.research.is_stale=true;assert.deepEqual(values('research'),[3,null]);
+ for(const stage of ['brief','research','qualification','outreach','comparison'])assert.deepEqual(badgeMetrics(stage,undefined).map(m=>m.value),[null,null]);
+ assert.deepEqual(badgeMetrics('research',{supplier_count:0,research:null}).map(m=>m.value),[0,0]);
+ assert.deepEqual(badgeMetrics('brief',item,true).map(m=>m.value),[null,null]);
+});
+test('avatar colour follows selection without affecting case-specific authority',()=>{
+ assert.equal(badgeAvatarTheme('research',{agent_personas:{research:'gen-10'}}),'oxblood');
+ assert.equal(badgeAvatarTheme('research',{agent_personas:{research:'gen-14'}}),'copper');
+ assert.equal(badgeAvatarTheme('research',{agent_personas:{research:'role'}}),'role');
+ const agent=workExample('comparison','needs_buyer');
+ for(const selection of PERSONAS.map(p=>p.id)){
+  const html=renderAgentBadge(agent,{preferences:{agent_personas:{comparison:selection}}});
+  assert.match(html,/Autonomy level/);assert.match(html,/L2 · Case limits/);
+  assert.equal((html.match(/<i class="on"><\/i>/g)||[]).length,2);
+ }
+});
+test('grouped connections retain setup uncertainty and test-only mailbox after refresh',()=>{
+ assert.match(badgeConnectionSummary('research').html,/unknown/);
+ assert.match(badgeConnectionSummary('research',{model_configured:true,search:{configured:false}}).html,/not set/);
+ const mailbox=badgeConnectionSummary('outreach',{model_configured:true,mailbox:'sandbox'});
+ assert.match(mailbox.html,/connection-plug/);assert.match(mailbox.html,/test/);
+ assert.match(mailbox.title,/Test only/);assert.match(mailbox.title,/not a live connectivity test/);
+});
+test('each saved state has its own cue without granting execution or commitments',()=>{
+ for(const [status,cue] of [['waiting','clock-hand'],['answer_ready','saved-check'],['stopped','pause-bars'],['needs_buyer','state-mark']]){
+  const agent=workExample('research',status),html=renderAgentBadge(agent);
+  assert.match(html,new RegExp(cue));assert.doesNotMatch(html,/staff-badge is-working/);
+ }
+ const current=workExample('research','needs_buyer');
+ const html=renderAgentBadgeDetails({kind:'metrics',stage:'research'},{agents:[current],cases:[]});
+ assert.match(html,/What these figures mean/);assert.match(html,/missing or outdated/);
+ const item={id:'one',updated_at:'old',context_fingerprint:'a',agent_activity:{research:{updated_at:'first'}}};
+ assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,agent_activity:{research:{updated_at:'second'}}}));
+ assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,context_fingerprint:'changed'}));
 });

@@ -6,7 +6,7 @@ import {renderAgentConversation,renderAgentHeader,renderAgentPanel,AGENTS} from 
 import {PERSONAS,personaFor,personaDialog} from '../src/agents/personas.js';
 const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
 test('each agent expands a natural-language workspace inside Command with one roster',()=>{
- for(const agent of AGENTS){const html=renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-start-message/);assert.match(html,/Task details · optional/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/Change persona/);}
+ for(const agent of AGENTS){const html=renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-start-message/);assert.match(html,/Task details · optional/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/Edit avatar/);}
  assert.match(renderSourcingDesk([]),/command-map-canvas/);
 });
 test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
