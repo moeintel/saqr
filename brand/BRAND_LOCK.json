@@ -1,18 +1,18 @@
 {
-  "version": "14.13",
+  "version": "14.14",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved Command employee badges: direct avatar editing, saved work, per-case autonomy explanation, relevant connection status and the existing same-page workspace. Fifteen approved personas and existing themes retained.",
+  "scope": "Approved role-only agent identity: specialist titles on Command badges and workspace headers; function headings and role-based accessibility labels; numbered avatar options. Fifteen portraits, saved selections and existing badge controls retained.",
   "approval": {
-    "source": "Direct user reply: approved, after the concrete employee badge preview and bounded controls/synchronization scope on 10 October 2026.",
-    "record": "docs/governance/implementation/command-employee-badges-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user instruction: no need to surface the agents human name, on 10 October 2026.",
+    "record": "docs/governance/implementation/role-only-agent-labels-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.12",
-    "file": "history/BRAND_LOCK.v14.12.json",
-    "sha256": "48a27588711b198a135c405a1c41c631762d3dea52c52369290c1bb4108a5188"
+    "version": "14.13",
+    "file": "history/BRAND_LOCK.v14.13.json",
+    "sha256": "0dd5283a757b627a0c36ae3b5b00da2a15fedf6538ae51aa785e09e8ad3fa4e7"
   },
   "character": {
     "name": "Al-Hurr",
@@ -567,7 +567,7 @@
     "reference": "User-supplied AgentCTRL starter-agent screenshot and local AgentCTRL originals; selected Alex sample 2 as the style master.",
     "invariants": [
       "Professional stylized 3D human/robot characters share the selected Alex finish, proportions and lighting. Robotic anatomy varies coherently across half faces, optical eyes/ears, jaws/necks, hands and forearms. Every character has visible robotic anatomy, true transparent alpha and a Saqr falcon/Cinzel chest badge.",
-      "Employee-badge cards place portrait above name, specialist role, purpose and actual recorded work status.",
+      "Employee-badge cards place portrait above specialist role, purpose and actual recorded work status. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
       "Use shared theme surfaces. Portrait selection never changes agent authority or sourcing logic.",
       "Five role portraits are the defaults; an explicit role-symbol choice remains available."
     ],
@@ -581,7 +581,7 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five compact employee badges in one desktop row; transparent portrait, Saqr mark, persona name and full specialist role.",
+      "layout": "Five compact employee badges in one desktop row; transparent portrait, Saqr mark and full specialist role, without human persona names.",
       "controls": [
         "Direct existing 15-avatar or role-symbol picker",
         "Saved work with case destinations and saved timestamps",
@@ -592,6 +592,7 @@
       "authority": "Per case and action, not a global L1/L2/L3 score. Badge inspectors never grant permissions.",
       "connections": "Setup signals from the existing runtime endpoint. Missing or denied status is unknown; configured is not a connectivity test; sandbox email is test-only.",
       "appearance": "Shared three palettes, Light/Dark, three visual styles and reading-size increments. The map, primary logo and global typography are outside this change."
-    }
+    },
+    "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged."
   }
 }

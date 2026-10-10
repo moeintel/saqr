@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-10",
+  "result": "Approved role-only label change implemented; portraits and profile identifiers unchanged",
+  "tests": {
+    "frontend": 151,
+    "syntax": "passed",
+    "build": "passed",
+    "backend": "Not rerun: no backend files or behavior changed"
+  },
+  "browser": {
+    "isolated_url": "http://127.0.0.1:4341/?view=desk&agent=research",
+    "checks": [
+      "All five cards show specialist titles only",
+      "Avatar picker uses Avatar 01\u201315 and retained descriptive captions",
+      "Changing Market Research portrait to gen-7 saves successfully without surfacing its human name",
+      "Research draft survives avatar save and opening connection details",
+      "Connections heading and avatar edit accessibility label use role/function labels",
+      "All images loaded; no horizontal overflow; browser error log empty"
+    ]
+  },
+  "preservation": {
+    "prior_files_byte_preserved": true,
+    "brand_v14_13_sha256": "0dd5283a757b627a0c36ae3b5b00da2a15fedf6538ae51aa785e09e8ad3fa4e7",
+    "assets_changed": false,
+    "profile_ids_changed": false,
+    "locked_proposals_changed": false
+  },
+  "approval_diff_audit": "Only approved labels, removal of name-row spacing, cache versions, focused tests and governance synchronization changed."
+}

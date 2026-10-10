@@ -1,6 +1,6 @@
-import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261010-command-badges';
+import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261010-role-labels';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAgentPanel } from "../agents/workspace.js?v=20261010-saqr-personas-v2";
+import { renderAgentPanel } from "../agents/workspace.js?v=20261010-role-labels";
 import {
   caseBucket,
   currentTitle,

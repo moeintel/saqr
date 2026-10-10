@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { badgeConnections, renderAgentBadgeDetails } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
+import { PERSONAS } from '../src/agents/personas.js';
 
 const cases = [{
   id: 'saved-case', title: 'Photography <brief>', status: 'active', category: 'marketing-media',
@@ -32,7 +33,7 @@ test('Command badges show role-relevant tools and direct avatar access without n
   assert.match(html, /<article class="staff-badge"/);
   assert.doesNotMatch(html, /<button class="command-agent"/);
   assert.match(html, /Last recorded stage/);
-  assert.match(html, /aria-label="Edit Emma's avatar"/);
+  assert.match(html, /aria-label="Edit Market Research Agent avatar"/);
 });
 
 test('autonomy reads the selected case version, action permissions, recipient scope and limits', () => {
@@ -44,6 +45,24 @@ test('autonomy reads the selected case version, action permissions, recipient sc
   assert.match(html, /Only: Supplier &lt;A&gt;/);
   assert.match(html, /does not grant new permission/);
   assert.doesNotMatch(html, /type="checkbox"|type="range"/);
+});
+
+test('agent identity stays role-based for custom portraits, role symbols and every inspector', () => {
+  const agents = agentPortfolio(cases);
+  for (const selection of ['gen-7', 'role']) {
+    const preferences = {agent_personas:Object.fromEntries(agents.map(agent => [agent.stage,selection]))};
+    const html = renderSourcingDesk(cases, {preferences});
+    const captions = html.replace(/<[^>]*>/g, ' ');
+    for (const persona of PERSONAS) assert.doesNotMatch(captions, new RegExp(`\\b${persona.name}\\b`));
+    for (const agent of agents) {
+      assert.ok(html.includes(`aria-label="Edit ${agent.name.replaceAll('&','&amp;')} avatar"`));
+      for (const [kind,heading] of [['work','Recorded work'],['connections','Connections'],['autonomy','Working limits']]) {
+        const detail = renderAgentBadgeDetails({kind,stage:agent.stage}, {...context(),preferences});
+        assert.ok(detail.includes(`id="badge-details-heading" tabindex="-1">${heading}</h3>`));
+        for (const persona of PERSONAS) assert.doesNotMatch(detail.replace(/<[^>]*>/g, ' '), new RegExp(`\\b${persona.name}\\b`));
+      }
+    }
+  }
 });
 
 test('stopped and unknown case permissions do not become effective authority', () => {
