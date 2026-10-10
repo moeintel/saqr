@@ -46,6 +46,8 @@ test('opening one workspace selects exactly its badge without changing figures, 
     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
     assert.equal(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('Workspace open','Open workspace'),closed);
     for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','edit-avatar']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+    assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Open ${selected.name.replace('&','&amp;')} workspace"`));
+    assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
   }
 });
 

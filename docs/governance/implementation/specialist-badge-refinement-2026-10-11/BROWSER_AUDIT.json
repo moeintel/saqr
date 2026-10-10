@@ -1,0 +1,442 @@
+{
+  "actualApplication": "http://127.0.0.1:4310/?view=desk&agent=research",
+  "titleClicks": [
+    {
+      "clickedTitle": "brief",
+      "heading": "What do you need to buy?",
+      "selected": [
+        "brief"
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&agent=brief",
+      "draftRestored": false
+    },
+    {
+      "clickedTitle": "qualification",
+      "heading": "What should we check?",
+      "selected": [
+        "qualification"
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&agent=qualification",
+      "draftRestored": false
+    },
+    {
+      "clickedTitle": "outreach",
+      "heading": "What should we ask the supplier?",
+      "selected": [
+        "outreach"
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&agent=outreach",
+      "draftRestored": false
+    },
+    {
+      "clickedTitle": "comparison",
+      "heading": "What would you like to understand?",
+      "selected": [
+        "comparison"
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&agent=comparison",
+      "draftRestored": false
+    },
+    {
+      "clickedTitle": "research",
+      "heading": "What would you like to find?",
+      "selected": [
+        "research"
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&agent=research",
+      "draftRestored": true
+    }
+  ],
+  "hitTargets": [
+    {
+      "stage": "brief",
+      "targets": {
+        ".badge-autonomy": {
+          "avatar": null,
+          "inspect": "autonomy",
+          "workspace": null
+        },
+        ".badge-metrics": {
+          "avatar": null,
+          "inspect": "metrics",
+          "workspace": null
+        },
+        ".badge-tools>button": {
+          "avatar": null,
+          "inspect": "connections",
+          "workspace": null
+        },
+        ".badge-work": {
+          "avatar": null,
+          "inspect": "work",
+          "workspace": null
+        },
+        ".compact-count": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "brief"
+        },
+        ".compact-id b": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "brief"
+        },
+        ".compact-title": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "brief"
+        },
+        ".edit-avatar": {
+          "avatar": "brief",
+          "inspect": null,
+          "workspace": null
+        }
+      }
+    },
+    {
+      "stage": "research",
+      "targets": {
+        ".badge-autonomy": {
+          "avatar": null,
+          "inspect": "autonomy",
+          "workspace": null
+        },
+        ".badge-metrics": {
+          "avatar": null,
+          "inspect": "metrics",
+          "workspace": null
+        },
+        ".badge-tools>button": {
+          "avatar": null,
+          "inspect": "connections",
+          "workspace": null
+        },
+        ".badge-work": {
+          "avatar": null,
+          "inspect": "work",
+          "workspace": null
+        },
+        ".compact-count": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "research"
+        },
+        ".compact-id b": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "research"
+        },
+        ".compact-title": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "research"
+        },
+        ".edit-avatar": {
+          "avatar": "research",
+          "inspect": null,
+          "workspace": null
+        }
+      }
+    },
+    {
+      "stage": "qualification",
+      "targets": {
+        ".badge-autonomy": {
+          "avatar": null,
+          "inspect": "autonomy",
+          "workspace": null
+        },
+        ".badge-metrics": {
+          "avatar": null,
+          "inspect": "metrics",
+          "workspace": null
+        },
+        ".badge-tools>button": {
+          "avatar": null,
+          "inspect": "connections",
+          "workspace": null
+        },
+        ".badge-work": {
+          "avatar": null,
+          "inspect": "work",
+          "workspace": null
+        },
+        ".compact-count": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "qualification"
+        },
+        ".compact-id b": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "qualification"
+        },
+        ".compact-title": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "qualification"
+        },
+        ".edit-avatar": {
+          "avatar": "qualification",
+          "inspect": null,
+          "workspace": null
+        }
+      }
+    },
+    {
+      "stage": "outreach",
+      "targets": {
+        ".badge-autonomy": {
+          "avatar": null,
+          "inspect": "autonomy",
+          "workspace": null
+        },
+        ".badge-metrics": {
+          "avatar": null,
+          "inspect": "metrics",
+          "workspace": null
+        },
+        ".badge-tools>button": {
+          "avatar": null,
+          "inspect": "connections",
+          "workspace": null
+        },
+        ".badge-work": {
+          "avatar": null,
+          "inspect": "work",
+          "workspace": null
+        },
+        ".compact-count": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "outreach"
+        },
+        ".compact-id b": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "outreach"
+        },
+        ".compact-title": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "outreach"
+        },
+        ".edit-avatar": {
+          "avatar": "outreach",
+          "inspect": null,
+          "workspace": null
+        }
+      }
+    },
+    {
+      "stage": "comparison",
+      "targets": {
+        ".badge-autonomy": {
+          "avatar": null,
+          "inspect": "autonomy",
+          "workspace": null
+        },
+        ".badge-metrics": {
+          "avatar": null,
+          "inspect": "metrics",
+          "workspace": null
+        },
+        ".badge-tools>button": {
+          "avatar": null,
+          "inspect": "connections",
+          "workspace": null
+        },
+        ".badge-work": {
+          "avatar": null,
+          "inspect": "work",
+          "workspace": null
+        },
+        ".compact-count": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "comparison"
+        },
+        ".compact-id b": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "comparison"
+        },
+        ".compact-title": {
+          "avatar": null,
+          "inspect": null,
+          "workspace": "comparison"
+        },
+        ".edit-avatar": {
+          "avatar": "comparison",
+          "inspect": null,
+          "workspace": null
+        }
+      }
+    }
+  ],
+  "themes": [
+    {
+      "palette": "Prussian Oxblood",
+      "canvas": "☀ Light",
+      "overflow": false,
+      "step": "color(srgb 0.163137 0.220392 0.321569)",
+      "title": "color(srgb 0.163137 0.220392 0.321569)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.163137 0.220392 0.321569)"
+    },
+    {
+      "palette": "Prussian Oxblood",
+      "canvas": "☾ Dark",
+      "overflow": false,
+      "step": "color(srgb 0.639373 0.652863 0.669804)",
+      "title": "color(srgb 0.639373 0.652863 0.669804)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.639373 0.652863 0.669804)"
+    },
+    {
+      "palette": "Slate Mandarin",
+      "canvas": "☀ Light",
+      "overflow": false,
+      "step": "color(srgb 0.318431 0.287843 0.294118)",
+      "title": "color(srgb 0.318431 0.287843 0.294118)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.318431 0.287843 0.294118)"
+    },
+    {
+      "palette": "Slate Mandarin",
+      "canvas": "☾ Dark",
+      "overflow": false,
+      "step": "color(srgb 0.70149 0.679843 0.658824)",
+      "title": "color(srgb 0.70149 0.679843 0.658824)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.70149 0.679843 0.658824)"
+    },
+    {
+      "palette": "Obsidian Copper",
+      "canvas": "☀ Light",
+      "overflow": false,
+      "step": "color(srgb 0.210196 0.168627 0.159216)",
+      "title": "color(srgb 0.210196 0.168627 0.159216)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.210196 0.168627 0.159216)"
+    },
+    {
+      "palette": "Obsidian Copper",
+      "canvas": "☾ Dark",
+      "overflow": false,
+      "step": "color(srgb 0.658196 0.632157 0.604863)",
+      "title": "color(srgb 0.658196 0.632157 0.604863)",
+      "titleSize": "15px",
+      "underline": "color(srgb 0.658196 0.632157 0.604863)"
+    }
+  ],
+  "minimumDesktop": {
+    "overflow": false,
+    "titles": [
+      {
+        "available": 83,
+        "height": 34,
+        "hyphens": "auto",
+        "role": "Sourcing Brief Agent",
+        "scroll": 98,
+        "size": "15px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 52,
+        "hyphens": "auto",
+        "role": "Market Research Agent",
+        "scroll": 98,
+        "size": "15px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 34,
+        "hyphens": "auto",
+        "role": "Qualification Agent",
+        "scroll": 98,
+        "size": "15px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 52,
+        "hyphens": "auto",
+        "role": "Outreach & Negotiation Agent",
+        "scroll": 98,
+        "size": "15px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 52,
+        "hyphens": "auto",
+        "role": "Commercial Intelligence Agent",
+        "scroll": 98,
+        "size": "15px",
+        "width": 98
+      }
+    ],
+    "viewport": [
+      1200,
+      900
+    ]
+  },
+  "minimumDesktopLargerText": {
+    "overflow": false,
+    "titles": [
+      {
+        "available": 83,
+        "height": 39,
+        "role": "Sourcing Brief Agent",
+        "scroll": 98,
+        "size": "17px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 59,
+        "role": "Market Research Agent",
+        "scroll": 98,
+        "size": "17px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 39,
+        "role": "Qualification Agent",
+        "scroll": 98,
+        "size": "17px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 59,
+        "role": "Outreach & Negotiation Agent",
+        "scroll": 98,
+        "size": "17px",
+        "width": 98
+      },
+      {
+        "available": 83,
+        "height": 78,
+        "role": "Commercial Intelligence Agent",
+        "scroll": 98,
+        "size": "17px",
+        "width": 98
+      }
+    ],
+    "viewport": [
+      1200,
+      900
+    ]
+  },
+  "keyboard": "Native workspace button focused with Tab; badge focus outline shown; Return opened Qualification workspace.",
+  "inspectors": "Figures and avatar dialog opened independently without switching workspace; avatar dialog cancelled.",
+  "additionalClicks": "Brief step number and Research free count surface opened their corresponding workspaces.",
+  "testDraft": "Switching back restored the temporary unsent draft; cleared afterwards. No conversation submitted.",
+  "preferences": "All theme/reading previews cancelled; temporary viewport reset.",
+  "console": []
+}

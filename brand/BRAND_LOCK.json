@@ -1,18 +1,18 @@
 {
-  "version": "14.20",
+  "version": "14.21",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved Command overview: smaller sharp transparent falcon with portfolio counts above attention; shared full-map zoom/pan; ten new in-between flight poses, with unchanged 3.8s motion and 220ms delay.",
+  "scope": "Approved specialist badge revision 14: 15px role names, per-role step and selection colours, and free-surface workspace opening through the existing native button.",
   "approval": {
-    "source": "User approved the Command overview preview on 2026-10-11: approved but smaller falcon and make it feel hd.",
-    "record": "docs/governance/implementation/command-overview-map-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User approved the linked pending revision-14 badge refinement on 2026-10-11: approved.",
+    "record": "docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.19",
-    "file": "history/BRAND_LOCK.v14.19.json",
-    "sha256": "1737bc53e200f47b856d5f99e275fc8f9276edea8a4e46aa5c4351283733b346"
+    "version": "14.20",
+    "file": "history/BRAND_LOCK.v14.20.json",
+    "sha256": "e0e69448b371ee8899cc57f6e53e0ee0edf5bc311af0cf3e1bdef54f74e34938"
   },
   "character": {
     "name": "Al-Hurr",
@@ -522,7 +522,7 @@
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 14.20: portfolio overview above attention, duplicate count strip removed, 170px transparent theme-coloured falcon from the original 1254px icon with no blur. Existing figures and unknown states preserved. Shared 100\u2013300% SVG zoom/pan, keyboard and Full map reset in compact and expanded views; full-fit initial geography; existing enlargement, scanner, halos, labels and routes retained. 38 real flight poses retain the original 3.8s cycle and 220ms delay. Pending specialist badge revision 14 is excluded. Previous brand 14.19 preserved exactly. Scope: docs/governance/implementation/command-overview-map-2026-10-11/APPROVED_SCOPE.json."
+    "currentInterfaceReview": "Version 14.21: approved specialist badge revision 14 adds 15px Lilita role names, role-coloured steps and matching selected title, underline and tint. One existing native workspace button covers the free badge surface; avatar and inspectors remain independent. Keyboard focus outlines the badge. Prior Command overview, full-map controls and 38-pose animation remain unchanged. Previous brand 14.20 preserved exactly. Scope: docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json."
   },
   "researchSources": [
     {
@@ -661,13 +661,13 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five borderless compact desk badges in one desktop row with 30px side insets and 18px gaps: 56\u00d764px transparent portrait beside uppercase role, translucent falcon and matching step, two centered current-case figures, role/state/time line above the full-width task, labelled autonomy and Connections plug, one workspace action. The open workspace selects its badge through existing aria-expanded, a faint tint, 2px underline and dot.",
+      "layout": "Five borderless compact desk badges in one desktop row with 30px side insets and 18px gaps: 56\u00d764px transparent portrait beside 15px uppercase role, faint neutral falcon and 40%-opacity role-coloured step, two centered current-case figures, role/state/time line above the full-width task, labelled autonomy and Connections plug, one workspace action. The selected role, number, dot and underline share its theme-derived accent with a 7% tint. The existing workspace button covers the free badge surface; avatar and inspectors remain independent above it. Keyboard focus outlines the badge. Full role names hyphenate or wrap within their own column at the minimum desktop width, including Larger text.",
       "controls": [
         "Existing 15-avatar or role-symbol picker",
         "Current-case figure explanation, saved work and timestamps",
         "Existing per-case limits inspector and case controls",
         "Grouped connection setup inspector with Settings and refresh",
-        "Existing same-page workspace; edits survive badge inspections and avatar changes"
+        "Existing same-page workspace opens from its role, number or free badge surface through one labelled native button; independent inspectors and avatar controls remain accessible; edits survive switching and inspections"
       ],
       "authority": "L0 Paused, L1 Assist, L2 Case limits and unknown describe the existing per-case mode. These are display labels, not a global autonomy policy. Commercial commitments remain buyer-only.",
       "connections": "Grouped Connections plug with count of listed connection types. Setup is distinct from live health and permission; unknown, not-set and test-only states remain explicit and inspectable.",
@@ -676,7 +676,7 @@
       "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
       "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues.",
       "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
-      "approval": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json",
+      "approval": "docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json",
       "font": {
         "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
         "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",

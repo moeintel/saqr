@@ -1,0 +1,27 @@
+{
+  "status": "Awaiting explicit approval; separate preview only",
+  "date": "2026-10-11",
+  "request": "Matching unique subtle selection and step colours, larger agent names, open from badge surface.",
+  "before_after": {
+    "number": "Black at 12% \u2192 role palette colour at 40%; faint neutral falcon at 8%",
+    "selected": "Global accent title \u2192 matching role accent for number/title/underline and 7% tint",
+    "name": "13px \u2192 15px, existing approved Lilita font and full role names",
+    "click": "Workspace label only \u2192 same existing workspace action stretched over free badge surface; inspector and avatar buttons stay separate"
+  },
+  "required_representations": [
+    "web/src/agents/badges.css",
+    "web/src/agents/badges.js: descriptive workspace action accessible label",
+    "web/src/index.html and web/src/app.js: required import/cache version synchronization only",
+    "web/tests/agent-badges.test.js and existing wording assertions if affected",
+    "brand/BRAND_LOCK.json with preserved prior version",
+    "docs/governance/implementation approval and verification"
+  ],
+  "excluded": [
+    "Case/metric/state/authority behavior",
+    "New routes or actions",
+    "Avatar and logo assets",
+    "Sidebar/map/global tokens",
+    "Backend and agent methods"
+  ],
+  "preview_url": "http://127.0.0.1:4344/badge-journey/revision-14/#top"
+}
