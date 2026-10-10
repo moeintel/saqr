@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-11",
+  "result": "Passed local implementation verification",
+  "baseline_commit": "f54b171da53c13f6e4c12cc1a5d971b83a0b774f",
+  "checks": {
+    "frontend_syntax": "npm run check: passed",
+    "frontend_tests": "npm test: 185 passed",
+    "frontend_build": "npm run build: passed",
+    "backend_tests": "uv run pytest: 247 passed, 1 existing dependency warning",
+    "focused_tests": "42 passed, included in frontend total",
+    "diff_whitespace": "git diff --check: passed"
+  },
+  "browser": {
+    "method": "CUA, integrated application at loopback port 4345, isolated temporary database and mailbox; no live provider keys or real supplier sends",
+    "viewport": "1280 \u00d7 720 desktop",
+    "verified": [
+      "All five chosen transparent portraits load; stage destinations and recorded-stage semantics retained.",
+      "Brief and working-limit edits save as new versions; prior comparison becomes historical.",
+      "Expanding workflow details retains unsaved quantity and dirty state; disclosures remain open after save.",
+      "Missing event date: next step opens the existing question form; answer saves and remains visible.",
+      "Supplier-count navigation opens the existing supplier workbench; source inspection and historical Decision remain available.",
+      "System checks, case history, Writing help and nested Working limits open correctly.",
+      "Stopped cases have no live role cue; requirement, limit and generation saves remain disabled.",
+      "Quiet mode suppresses the attention animation. Live working gates are covered by focused tests; no live model/search execution claimed.",
+      "Three palettes checked; Dark with Larger text checked; no horizontal overflow.",
+      "Inline agent-mode is excluded from case presentation; existing same-page agent workspace remains.",
+      "No browser console errors observed."
+    ]
+  },
+  "retained_controls": {
+    "comparison": "Rendered baseline from git and current implementation against identical saved case data; exact form control attributes match.",
+    "forms": [
+      "authority-form",
+      "requirements-form"
+    ],
+    "control_count": 39,
+    "writing_fields": 1,
+    "buyer_question": "Additional question form verified separately through an actual UI save."
+  },
+  "unchanged_locks": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "scope_audit": "Final product diff is limited to the approved Case desk frame, composition, labels, portrait/state presentation, disclosure navigation, tests and approval/brand records. No backend, map, agent workspace, logo, supplier/evidence/decision body policy or locked research changes.",
+  "limitations": [
+    "Local verification does not establish production readiness, live supplier authority or model quality. Writing controls were retained and inspected; no real provider generation was requested."
+  ],
+  "screenshots": {
+    "case-desk.png": {
+      "sha256": "a2cea698c494c7573c7a858cfaeb746bbad696bf1256d5e3d1a6850c0341974e",
+      "data": "Temporary local test records only"
+    },
+    "dark-larger.png": {
+      "sha256": "dcffa3147586be1082c4fd466b1f195ee76be997563d76137dacd371e9bf708e",
+      "data": "Temporary local test records only"
+    },
+    "stopped.png": {
+      "sha256": "092c67efb5797efd8f0956ea1c710dc4c532b3b98efd2b715f84baf80c47575b",
+      "data": "Temporary local test records only"
+    }
+  }
+}

@@ -19,8 +19,9 @@ import {
   workState,
 } from "../src/cases/presentation.js";
 import { renderComparison } from "../src/comparisons/table.js";
-import { renderTab } from "../src/cases/workspace.js";
+import { renderCaseFacts, renderTab } from "../src/cases/workspace.js";
 import {
+  caseRoleIsWorking,
   recordedJourney,
   renderCaseJourney,
   renderWorkflow,
@@ -107,7 +108,7 @@ test("case authority shows effective limits, version and sandbox recipient bound
     mandate: { allowed_actions: ["compare_offers"], allowed_recipients: [], max_follow_ups: 0, max_negotiation_rounds: 0, operating_budget: "0", purchase_authority: false },
     completion: { minimum_qualified_suppliers: 2, minimum_comparable_quotes: 2, require_all_mandatory_supported: true },
   }));
-  assert.match(html, /Case Authority/);
+  assert.match(html, /Working limits/);
   assert.match(html, /Any supplier added to this case/);
   assert.match(html, /Local sandbox only/);
   assert.match(html, /Buyer removed follow-up permission/);
@@ -559,19 +560,19 @@ test("case motion connects buyer outcome, supplier field and commercial outcome"
   assert.match(html, /does not expose hidden reasoning/);
 });
 
-test("case desk presents one persistent buyer station beside the case motion", () => {
+test("case desk presents one next step beside the current brief", () => {
   const html = renderTab(caseRecord(), "desk", null, {
     workflowExpanded: false,
     motion: {},
     person: "mira",
     health: {},
   });
-  assert.match(html, /class="case-command-grid case-editorial-layout"/);
-  assert.match(html, /class="case-operating-sheet"/);
-  assert.match(html, /What the market must satisfy/);
-  assert.match(html, /BUYER STATION/);
-  assert.match(html, /Your next commercial move/);
-  assert.equal((html.match(/BUYER STATION/g) || []).length, 1);
+  assert.match(html, /class="case-focus-grid"/);
+  assert.match(html, /class="request-command"/);
+  assert.match(html, /What you need/);
+  assert.match(html, /class="case-next"/);
+  assert.match(html, /Your next step/);
+  assert.equal((html.match(/class="case-next"/g) || []).length, 1);
 });
 
 test("case records expose direct paths to ACC, activity, agents and permitted knowledge", () => {
@@ -579,10 +580,64 @@ test("case records expose direct paths to ACC, activity, agents and permitted kn
     interventions: [{ response: "retrieve", reason: "Missing current terms", created_at: "2026-10-06T12:00:00Z" }],
     reusable_knowledge: [{ supplier_name: "Northstar", claim_key: "lead_time", value: 9, observed_at: "2026-10-06T11:00:00Z", fresh: true }],
   }), "desk", null, { workflowExpanded: false, motion: {}, person: "mira", health: {} });
-  assert.match(html, /data-action="open-workflow"/);
+  assert.match(html, /<details[^>]*id="case-workflow-detail"/);
+  assert.match(html, /id="case-workflow"/);
   assert.match(html, /data-action="open-acc"/);
   assert.match(html, /data-action="open-activity"/);
   assert.match(html, /data-view="knowledge"/);
   assert.match(html, /id="acc-interventions"/);
   assert.match(html, /Missing current terms/);
+});
+
+test('case counts use latest offers per supplier, not quotation revisions', () => {
+  const html = renderCaseFacts(caseRecord({ quotations: [
+    { id: 'q1', supplier_id: 'supplier-1', revision: 1 },
+    { id: 'q2', supplier_id: 'supplier-1', revision: 2 },
+  ], evidence: [{ id: 'e1' }, { id: 'e2' }] }));
+  assert.match(html, /<strong>1<\/strong><span>offers<small>Latest per supplier/);
+  assert.match(html, /data-view="evidence"[^]*<strong>2<\/strong>/);
+  assert.match(html, /Purchases and commitments stay with you/);
+});
+
+test('case animation requires confirmed role, processing and a fresh execution lease', () => {
+  const live = caseRecord({
+    agent_activity: { research: { status: 'running' } },
+    execution: { case_processing: true, confirmed_executing_role: 'Market Research Agent', lease_until: new Date(Date.now() + 60000).toISOString() },
+  });
+  assert.equal(caseRoleIsWorking(live, 'research'), true);
+  assert.equal(caseRoleIsWorking(live, 'brief'), false);
+  for (const change of [
+    { execution: undefined },
+    { execution: { ...live.execution, case_processing: false } },
+    { execution: { ...live.execution, confirmed_executing_role: 'Qualification Agent' } },
+    { execution: { ...live.execution, lease_until: '2000-01-01T00:00:00Z' } },
+    { status: 'stopped' },
+    { agent_activity: { research: { status: 'queued' } } },
+  ]) assert.equal(caseRoleIsWorking({ ...live, ...change }, 'research'), false);
+  const html = renderCaseJourney(live);
+  assert.equal((html.match(/is-live/g) || []).length, 1);
+  assert.match(html, /aria-label="Explore: Working · incomplete"/);
+  assert.doesNotMatch(renderCaseJourney({ ...live, status: 'stopped' }), /is-live|case-live-dots/);
+});
+
+test('case journey respects the chosen portraits and role-symbol preference', () => {
+  const html = renderCaseJourney(caseRecord(), {}, { agent_personas: { brief: 'gen-7', research: 'role' } });
+  assert.match(html, /saqr-maryam.webp/);
+  assert.doesNotMatch(html, /saqr-reem.webp|saqr-emma.webp/);
+  assert.match(html, /title="Market Research Agent"/);
+  assert.equal((html.match(/class="journey-stage/g) || []).length, 5);
+});
+
+test('case overview retains editable brief, limits, writing and history controls', () => {
+  const html = renderTab(caseRecord(), 'desk', null, { person: 'mira', health: {} });
+  for (const id of ['requirements-editor', 'requirements-form', 'authority-form', 'case-activity', 'acc-interventions', 'case-authority', 'case-workflow']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
+  assert.match(html, /data-generation="brief-case"/);
+  assert.match(html, /Working limits/);
+  assert.match(html, /Case companion/);
+  assert.match(html, /No purchase authority delegated/);
+  const stopped = renderTab(caseRecord({ status: 'stopped' }), 'desk', null, { person: 'mira', health: {} });
+  assert.match(stopped, /data-case-state="stopped"/);
+  assert.doesNotMatch(stopped, /data-case-state="working"/);
 });

@@ -85,3 +85,27 @@ test('editing while a case loads cancels navigation and retains the current case
   assert.equal(h.state.current.id, 'first'); assert.equal(h.state.dirty, true);
   assert.match(h.nodes.toast.textContent, /Navigation paused/);
 });
+
+test('opening working limits reveals enclosing disclosures without replacing unsaved inputs', async () => {
+  const editor = { value: 'Buyer edit', dataset: { unsaved: 'true' } };
+  const h = handlers({ unsaved: [editor] });
+  const outer = { tagName: 'DETAILS', open: false };
+  const inner = { tagName: 'DETAILS', open: false, parentElement: outer };
+  let scrolled = false;
+  h.nodes['case-authority'] = { parentElement: inner, scrollIntoView() { scrolled = true; } };
+  h.state.current = { id: 'case' }; h.state.dirty = true;
+  await h.contentClick({ target: { closest: () => ({ dataset: { action: 'open-authority' } }) } });
+  assert.equal(outer.open, true); assert.equal(inner.open, true); assert.equal(scrolled, true);
+  assert.equal(editor.value, 'Buyer edit'); assert.equal(h.state.dirty, true);
+  assert.equal(h.nodes['tab-content'].innerHTML, undefined);
+});
+
+test('expanding recorded work opens its disclosure and leaves the brief untouched', async () => {
+  const h = handlers();
+  h.nodes['case-workflow-detail'] = { open: false };
+  h.state.current = { id: 'case' }; h.state.dirty = true;
+  await h.contentClick({ target: { closest: () => ({ dataset: { action: 'toggle-workflow' } }) } });
+  assert.equal(h.nodes['case-workflow-detail'].open, true);
+  assert.equal(h.nodes['tab-content'].innerHTML, undefined);
+  assert.equal(h.state.dirty, true);
+});

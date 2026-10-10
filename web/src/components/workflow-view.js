@@ -1,3 +1,5 @@
+import {agentAvatar} from "../agents/personas.js?v=20261010-role-labels";
+import {badgeWork} from "../agents/badges.js?v=20261011-workspace-support";
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
 import {
   date,
@@ -63,7 +65,16 @@ export function recordedJourney(caseData) {
   return { recorded, completed, current: Math.max(0, lastRecorded) };
 }
 
-export function renderCaseJourney(caseData, motion = {}) {
+// Reuse Command's execution/role/lease checks. A saved running label is not live work.
+export function caseRoleIsWorking(caseData, key) {
+  const role = ROLES.find(([stage]) => stage === key);
+  if (!role) return false;
+  const step = caseData.agent_activity?.[key] || caseData.run?.steps?.[key]
+    || (caseData.run?.status === "running" && caseData.run?.stage === key ? {status:"running"} : {});
+  return badgeWork({stage:key,name:role[1],current:{item:caseData,step}}).working;
+}
+
+export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
   const journey = recordedJourney(caseData);
   return `<nav class="case-journey-rail" aria-label="Sourcing journey">${STAGES.map(([key, name, output, view], index) => {
     const state = index === journey.current ? "current"
@@ -72,7 +83,8 @@ export function renderCaseJourney(caseData, motion = {}) {
     const status = journey.completed[index] ? "Complete"
       : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded";
     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
-    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""}" data-view="${view}" aria-label="${name}: ${status}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span><span><strong>${name}</strong><small>${output} · ${status}</small></span><i aria-hidden="true">${journey.completed[index] ? "✓" : state === "current" ? "●" : "○"}</i></button>`;
+    const live = caseRoleIsWorking(caseData, ROLES[index][0]);
+    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${view}" aria-label="${name}: ${live ? "Working · incomplete" : status}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span>${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
   }).join("")}</nav>`;
 }
 
