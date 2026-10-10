@@ -1,0 +1,48 @@
+{
+  "status": "Approved scope implemented and verified",
+  "request": "Employee badge feel in Command, useful autonomy/connection/avatar controls",
+  "base": "ee266a92995524bc9cd14f62fec7edf24aca2562",
+  "before": "Portrait, name, role, purpose, recorded state and one workspace button. Persona edit only after opening workspace. No connections or authority summary in cards.",
+  "after": "Compact staff cards; direct avatar edit; recorded-work inspector; per-case autonomy explanation; role-relevant connection status; unchanged same-page workspace entry.",
+  "required_sync": [
+    "Command card markup and role-specific detail panels",
+    "Existing avatar picker/profile flow; workspace draft preservation",
+    "Read-only runtime/connection status, with unavailable/permission-denied fallbacks",
+    "Existing case authority links and scope-aware wording; no new authority field",
+    "Focused tests, appearance checks, updated versioned brand lock and approval record"
+  ],
+  "excluded": [
+    "New global autonomy levels or permission-changing slider",
+    "New search/mailbox provider setup or credential handling",
+    "Purchasing, awards, payments, contract signatures or broader agent authority",
+    "New model routing, backend workflow changes, locked research-method changes",
+    "Other chat typography changes, main logo design, map geometry/animations or mobile layouts"
+  ],
+  "preservation": "Product version remains unchanged in Git; before-command.html retains original rendered markup.",
+  "review_checks": [
+    "Preview JavaScript syntax check passed.",
+    "All five cards fit at 1264 x 720 with no horizontal overflow; equal card sizes; images and fonts loaded.",
+    "Light and dark appearance inspected; all three palette selections exercised.",
+    "Existing 15-avatar picker opened; changing Emma to Maryam updated the card while preserving the same-page draft.",
+    "Opening connection details preserved the workspace draft.",
+    "Per-case autonomy inspected against saved HPP case authority; connection summaries match read-only local setup status.",
+    "Original/proposed comparison works; repeated detail control closes the panel and clears expanded state.",
+    "No nested buttons; labelled case selector and expandable controls inspected.",
+    "Primary repository tracked files remain unchanged. Product test suites not run for this separate design preview."
+  ],
+  "approval_required": "Approve the Command employee badge layout and existing avatar, saved work, case authority and connection inspectors; no authority expansion or provider setup.",
+  "approval_date": "2026-10-10",
+  "preview": "Separate interactive HTML review at localhost:4339, presented before approval",
+  "preserved_files": {
+    "brand/BRAND_LOCK.json": "48a27588711b198a135c405a1c41c631762d3dea52c52369290c1bb4108a5188",
+    "web/package.json": "1b1c5966605e7c7aa18bd24b32fa9dce53e1e87bf75990fd65f68be38ed49c9e",
+    "web/src/agents/workspace.css": "62e896b77a8fff836563a8cb30eb0eb18127af453a7d963b0264999a1af5175a",
+    "web/src/app.js": "0dd8f18eaeb5a6dd65962f0dad033e58278f460541cdee171e8567b9da47b8fd",
+    "web/src/cases/desk.js": "5fd32620ff57af726dcb22d2248fd5db3fcc62837226ecb3a0dfba8b45630c34",
+    "web/src/index.html": "a613db5603dad084f5fe630969c4355c574c19e2763ec33f38fec5bad1a3f072",
+    "web/tests/agent-conversations.test.js": "1d89cbff7f4923c4079495d6e27d5d15935baab021c8d85855f650d0da338f63",
+    "web/tests/brand-core.test.js": "f3a558a4e186ee2b8a081818af27b544b2c982bee8043b77f02f1a5a8c17fa6e",
+    "web/tests/buyer-workspace.test.js": "64e7ee9fd6ed1117e79e2e5edf58bec8334110998493e774bc23a9bd929d827c",
+    "web/tests/command-refinement.test.js": "ca692917cbf013b3dac67f89f0ed979e844e072090179b0515cc801832663e6d"
+  }
+}

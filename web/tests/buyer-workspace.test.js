@@ -220,7 +220,7 @@ test("regional command presents recorded cases and the next real action", () => 
   const html = renderSourcingDesk([item]);
   assert.match(html, /Your sourcing work, in focus\./);
   assert.match(html, /Needs your attention/);
-  assert.match(html, /Use a specialist directly/);
+  assert.match(html, /Your sourcing specialists/);
   assert.match(html, /Sourcing Brief Agent/);
   assert.match(html, /Market Research Agent/);
   assert.match(html, /Qualification Agent/);

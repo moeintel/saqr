@@ -1,18 +1,18 @@
 {
-  "version": "14.12",
+  "version": "14.13",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "15 professional transparent Saqr human/robot personas in the selected Alex / AgentCTRL style, with varied coherent robotic placement and clothing from the three existing palettes. Five recommended mappings in compact employee-badge cards. Original four falcon treatments retained.",
+  "scope": "Approved Command employee badges: direct avatar editing, saved work, per-case autonomy explanation, relevant connection status and the existing same-page workspace. Fifteen approved personas and existing themes retained.",
   "approval": {
-    "source": "Direct user requests for 15 personas, compact employee badges, Saqr falcon/Cinzel chest badges, transparency and three-theme clothing; selected Alex sample 2, then requested mixed robotic placement, 10 October 2026.",
-    "record": "docs/governance/implementation/saqr-persona-badges-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user reply: approved, after the concrete employee badge preview and bounded controls/synchronization scope on 10 October 2026.",
+    "record": "docs/governance/implementation/command-employee-badges-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.11",
-    "file": "history/BRAND_LOCK.v14.11.json",
-    "sha256": "14b67c5162bdd898666741fc2263f60fb0a8e5809fdb3c251ad45426aeb67395"
+    "version": "14.12",
+    "file": "history/BRAND_LOCK.v14.12.json",
+    "sha256": "48a27588711b198a135c405a1c41c631762d3dea52c52369290c1bb4108a5188"
   },
   "character": {
     "name": "Al-Hurr",
@@ -579,6 +579,19 @@
       "Karim \u2014 Levantine man",
       "Dima \u2014 Levantine woman"
     ],
-    "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring."
+    "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
+    "commandBadgeExperience": {
+      "layout": "Five compact employee badges in one desktop row; transparent portrait, Saqr mark, persona name and full specialist role.",
+      "controls": [
+        "Direct existing 15-avatar or role-symbol picker",
+        "Saved work with case destinations and saved timestamps",
+        "Inline per-case autonomy explanation and existing case controls",
+        "Role-relevant AI / Web / Email setup status and Settings link",
+        "Existing same-page workspace; drafts survive avatar and inspector changes"
+      ],
+      "authority": "Per case and action, not a global L1/L2/L3 score. Badge inspectors never grant permissions.",
+      "connections": "Setup signals from the existing runtime endpoint. Missing or denied status is unknown; configured is not a connectivity test; sandbox email is test-only.",
+      "appearance": "Shared three palettes, Light/Dark, three visual styles and reading-size increments. The map, primary logo and global typography are outside this change."
+    }
   }
 }

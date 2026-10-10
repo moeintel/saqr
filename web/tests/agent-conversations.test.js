@@ -50,9 +50,9 @@ test('five staff badges retain the role name, purpose and recorded status',()=>{
   assert.match(html,new RegExp(`data-agent-persona-name="${persona.stage}">${persona.name}`));
   assert.match(html,new RegExp(persona.src));
  }
- assert.equal((html.match(/class="command-agent-portrait"/g)||[]).length,5);
- assert.equal((html.match(/class="command-agent-job"/g)||[]).length,5);
- assert.match(html,/Standby · 0 assignments/);
+ assert.equal((html.match(/class="specialist-avatar badge-photo"/g)||[]).length,5);
+ assert.equal((html.match(/class="badge-job"/g)||[]).length,5);
+ assert.match(html,/No recorded work/);
  assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
 });
 

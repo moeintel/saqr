@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-10",
+  "frontend": {
+    "syntax": "passed",
+    "tests": 150,
+    "passed": 150,
+    "build": "passed"
+  },
+  "backend": {
+    "tests": 247,
+    "exit_code": 0,
+    "result": "passed; no backend code changes"
+  },
+  "browser": {
+    "isolated_origin": "http://127.0.0.1:4340",
+    "data": "Temporary isolated database; synthetic cases only; no supplier contact or model requests",
+    "checks": [
+      "All five cards fit in one row without horizontal overflow",
+      "Direct 15-avatar picker; Maryam persists across reload",
+      "Role symbol and restored Emma both retain the research draft",
+      "Opening and refreshing connections preserves draft and keyboard focus",
+      "Case-specific permissions/version/recipient/limits match saved records",
+      "Stopped cases show paused actions, not grants",
+      "Existing case controls and Settings connections open correctly",
+      "Three palettes, three visual styles, light/dark and larger reading scale checked",
+      "Workspace opens within the current page and comes into view",
+      "Illustrative work remains labelled and uses scenario destinations"
+    ],
+    "fixed_during_audit": [
+      "Connection heading inherited a low-contrast global colour; explicitly uses shared ink",
+      "Status refresh preserves focused heading/control",
+      "Larger reading scale wraps connection chips without overflow"
+    ]
+  },
+  "scope_audit": "No backend, provider, permission, map, main logo, global typography, research method or proposal changes.",
+  "preservation": "Before-source copies and byte-identical BRAND_LOCK.v14.12.json retained.",
+  "proof": "command-badges-tested.png"
+}
