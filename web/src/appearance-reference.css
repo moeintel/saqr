@@ -1,12 +1,37 @@
 /* Main workspace uses the shared anchored Appearance list. */
 @media screen {
   html[data-visual-style] dialog.workspace-appearance {
-    width:440px;max-width:calc(100vw - 24px);
+    width:308px;height:544px;max-width:calc(100vw - 24px);
     --color-surface:var(--white);--color-canvas:var(--paper);--color-ink:var(--ink);--color-muted:var(--muted);--color-line:var(--line);--color-track:color-mix(in srgb,var(--white) 90%,var(--ink));
     --crisp-palette-accent-raw:var(--workspace-brand-accent);--crisp-palette-accent:var(--workspace-brand-accent);
   }
-  html[data-visual-style] dialog.workspace-appearance h2 { font:600 18px/1.2 Inter,Arial,sans-serif; }
-  html[data-visual-style] dialog.workspace-appearance .pa-header p { font-size:11px;line-height:1.4; }
+  html[data-visual-style] dialog.workspace-appearance h2 { font:600 16px/1.2 Inter,Arial,sans-serif;margin-bottom:2px; }
+  html[data-visual-style] dialog.workspace-appearance .pa-header p { font-size:10px;line-height:1.4; }
+  /* Compact the shared workspace panel without scaling the page or changing preference behavior. */
+  .workspace-appearance .pa-header { gap:8px;padding:9px 10px 8px; }
+  .workspace-appearance .pa-section { padding:7px 10px; }
+  .workspace-appearance h3 { margin-bottom:5px; }
+  .workspace-appearance :is(.pa-characters,.pa-palettes,.pa-logo-options) { gap:4px; }
+  .workspace-appearance .pa-characters button { display:flex;align-items:center;gap:4px;padding:5px 4px; }
+  .workspace-appearance .pa-type-sample { flex:none;font-size:15px;margin:0; }
+  .workspace-appearance .pa-characters strong { font-size:10px; }
+  .workspace-appearance .pa-section-heading { gap:6px;margin-bottom:5px; }
+  .workspace-appearance .pa-section-heading h3 { margin:0; }
+  .workspace-appearance .pa-section-heading button { padding:2px 4px; }
+  .workspace-appearance .pa-palettes button { padding:3px; }
+  .workspace-appearance .pa-swatch { height:12px;margin-bottom:3px; }
+  .workspace-appearance .pa-logo-note { font-size:10px;margin-bottom:5px; }
+  .workspace-appearance .pa-logo-options>button { padding:3px 4px;gap:1px; }
+  .workspace-appearance .pa-logo-options b { font-size:10px; }
+  .workspace-appearance .pa-logo-options .pa-logo-preview { height:46px; }
+  .workspace-appearance .pa-logo-options .saqr-home-lockup { transform:scale(.5); }
+  .workspace-appearance .pa-options { gap:7px; }
+  .workspace-appearance .pa-options>div { min-width:0; }
+  .workspace-appearance .pa-segmented button { flex:1 1 auto;padding:4px 2px; }
+  .workspace-appearance .pa-status { font-size:10px;margin:6px 10px; }
+  .workspace-appearance .pa-footer { gap:5px;padding:7px 10px; }
+  .workspace-appearance .pa-footer button { padding:5px 7px; }
+
   .workspace-appearance [data-theme-style='editorial'] .pa-type-sample { font-family:SourceSerif,Georgia,serif; }
   html[data-appearance='dark'] dialog.workspace-appearance { --crisp-palette-accent:color-mix(in srgb,white 50%,var(--workspace-brand-accent)); }
   html[data-appearance='dark'] .workspace-appearance :is([data-project-save],.pa-segmented button[aria-pressed='true']) { border-color:var(--crisp-palette-accent); }
