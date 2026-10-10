@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-10",
+  "environment": "Isolated desktop frontend using read-only API proxy; no sourcing mutations or model calls.",
+  "checks": {
+    "five_starters_expand_beneath_existing_roster": true,
+    "one_selected_card_and_one_panel": true,
+    "command_map_and_dashboard_retained": true,
+    "starter_draft_retained_across_role_switching": true,
+    "five_saved_case_roles_reuse_one_case_host": true,
+    "commercial_offer_tools_remain_available": true,
+    "back_research_forward_commercial": true,
+    "deep_link_reload_retains_case_and_region": true,
+    "unsaved_edit_cancel_preserves_draft_and_role": true,
+    "unsaved_edit_accept_changes_role_in_same_case": true,
+    "close_returns_to_roster_and_unmounts_case_safely": true,
+    "dark_theme_uses_shared_surface_colour": true,
+    "console_warnings_and_errors": 0,
+    "starter_region_change_keeps_workspace_open": true,
+    "accepted_close_clears_unsaved_flag_for_next_workspace": true
+  },
+  "scope_limits": "Navigation, presentation and state preservation verified. Existing sourcing operations are reused; no live research, supplier contact, file upload or model-result validation is claimed."
+}

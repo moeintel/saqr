@@ -1,0 +1,17 @@
+{
+  "approval": "Direct user request: when opening an agent workspace, open elegantly within the same page instead of a new HTML experience. Prior push/merge authorization persists.",
+  "previous_version": "f31a8b7b5027db899d1ea632236a89a0aacb6c46 (preserved in Git)",
+  "before": "An agent starter replaces the entire Command area; saved-case tools switch to the separate case presentation.",
+  "after": "One inline workspace expands beneath the five existing cards within Command. The same existing case node, tools and listeners are mounted there for saved cases and new tasks. Close, role switching, drafts, region and browser history are retained.",
+  "required_sync": [
+    "Command rendering and card expanded state",
+    "Shared agent launcher and case mounting/navigation",
+    "Theme-based desktop CSS and module cache references",
+    "Focused frontend tests and browser audit"
+  ],
+  "excluded": [
+    "Backend, agent responsibilities, AI/search methods, model/mailbox actions, sourcing permissions",
+    "Locked research source, academic views and formal exports",
+    "Branding, sidebar layout, map artwork/animation, mobile/tablet work"
+  ]
+}

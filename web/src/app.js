@@ -2,10 +2,10 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-ag
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261010-agents";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-inline-agents";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-soft-large-pairs";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-agents";
+import { renderSourcingDesk } from "./cases/desk.js?v=20261010-inline-agents";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-inline-agents";
 import {
   decisionState,
   importantRequirements,
@@ -248,12 +248,12 @@ async function savePersonalSetting(key, rawValue) {
 }
 function renderNavigation() {
   $("case-count").textContent = state.cases.length;
-  $("sourcing-desk").setAttribute("aria-current", state.page === "desk" ? "page" : "false");
+  $("sourcing-desk").setAttribute("aria-current", state.page === "desk" || inlineAgentCase() ? "page" : "false");
   for (const page of PORTFOLIO_PAGES) {
     $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
   }
   $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
-  $("new-request").hidden = state.page === "desk";
+  $("new-request").hidden = state.page === "desk" || inlineAgentCase();
   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
   $("case-list").innerHTML = state.cases.map((item) => {
     const work = workState(item);
@@ -285,6 +285,48 @@ function bindAgentPersonas() {
   },true);
 }
 
+function inlineAgentCase() {
+  return state.page === "case" && state.tab.startsWith("agent-");
+}
+function saveAgentStartDraft() {
+  const launcher = $("desk-workspace").querySelector(".agent-launcher");
+  const stage = launcher?.querySelector("form")?.dataset.agent;
+  if (stage) state.agentStartDrafts[stage] = {
+    fields: [...launcher.querySelectorAll("input,textarea,select")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
+    open: Boolean(launcher.querySelector(".agent-task-details[open]")),
+  };
+}
+function restoreAgentStartDraft() {
+  const saved = state.agentStartDrafts[state.deskAgent];
+  if (!saved) return;
+  for (const field of saved.fields) {
+    const node = $("desk-workspace").querySelector(`#${CSS.escape(field.form)} [name="${CSS.escape(field.name)}"]`);
+    if (node) node.value = field.value;
+  }
+  if (saved.open) $("desk-workspace").querySelector(".agent-task-details")?.setAttribute("open", "");
+}
+function mountAgentCase() {
+  if (inlineAgentCase()) $("command-agent-content").append($("case-workspace"));
+}
+function focusAgentWorkspace() {
+  $("desk-workspace").querySelector(".command-specialists")?.scrollIntoView({block:"start"});
+  $(inlineAgentCase() ? "agent-heading" : "agent-start-heading")?.focus({preventScroll:true});
+}
+function renderDeskAgent() {
+  saveAgentStartDraft();
+  // Move the existing case node before replacing the panel so its listeners survive.
+  $("workspace").append($("case-workspace"));
+  $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase());
+  for (const button of $("desk-workspace").querySelectorAll(".command-agent")) {
+    const selected = button.dataset.deskAgent === state.deskAgent;
+    button.setAttribute("aria-pressed", String(selected));
+    button.setAttribute("aria-expanded", String(selected));
+    button.querySelector("b").textContent = selected ? "Workspace open ↓" : "Open workspace →";
+  }
+  $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
+  $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
+  restoreAgentStartDraft(); mountAgentCase();
+}
 function renderDesk({ playFalcon = false } = {}) {
   const desk = $("desk-workspace");
   mapExperience ||= createMapExperience({
@@ -296,11 +338,8 @@ function renderDesk({ playFalcon = false } = {}) {
   const mapOpen = Boolean($("command-map-dialog")?.open);
   const active = desk.contains(document.activeElement) ? document.activeElement : null;
   const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
-  const launcher = desk.querySelector(".agent-launcher");
-  const launcherStage = launcher?.querySelector("form")?.dataset.agent;
-  const drafts = [...(launcher?.querySelectorAll("input,textarea,select") || [])].map(node => ({name:node.name, form:node.form?.id, value:node.value}));
-  const draftOpen = Boolean(launcher?.querySelector(".agent-task-details[open]"));
-  if(launcherStage) state.agentStartDrafts[launcherStage]={fields:drafts,open:draftOpen};
+  saveAgentStartDraft();
+  $("workspace").append($("case-workspace"));
   const cases = state.deskMode === "recorded" && state.portfolioSummary
     ? state.portfolioSummary.items
     : state.cases;
@@ -308,6 +347,7 @@ function renderDesk({ playFalcon = false } = {}) {
     filter: state.filter,
     region: state.deskRegion,
     agent: state.deskAgent,
+    agentCase: inlineAgentCase(),
     caseId: state.deskCase,
     mode: state.deskMode,
     loadError: state.loadError || state.portfolioError,
@@ -321,14 +361,7 @@ function renderDesk({ playFalcon = false } = {}) {
     expandedMap: mapOpen,
   });
   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
-  const savedStart=state.agentStartDrafts[state.deskAgent];
-  if (savedStart) {
-    for (const field of savedStart.fields) {
-      const node = desk.querySelector(`#${CSS.escape(field.form)} [name="${CSS.escape(field.name)}"]`);
-      if (node) node.value = field.value;
-    }
-    if (savedStart.open) desk.querySelector(".agent-task-details")?.setAttribute("open", "");
-  }
+  restoreAgentStartDraft(); mountAgentCase();
   if (mapOpen) $("command-map-dialog")?.showModal();
   mapExperience.connect(desk);
   const focusScope = mapOpen ? $("command-map-dialog") : desk;
@@ -367,7 +400,7 @@ async function refreshCases({ silent = false } = {}) {
     const errorChanged = previousPortfolioError !== state.portfolioError || previousLoadError !== null;
     state.loadError = null;
     if (changed || !state.hydrated) renderNavigation();
-    if (state.page === "desk" && (changed || portfolioChanged || errorChanged || !state.hydrated)) renderDesk();
+    if ((state.page === "desk" || inlineAgentCase()) && (changed || portfolioChanged || errorChanged || !state.hydrated)) renderDesk();
     return true;
   } catch (error) {
     state.loadError = error.message;
@@ -408,10 +441,16 @@ function renderCase() {
   $("refresh-notice").hidden = true;
 }
 function showPage(page) {
-  if (page !== "desk") mapExperience?.stop();
+  if (page !== "desk" && !(page === "case" && state.tab.startsWith("agent-"))) mapExperience?.stop();
   state.page = page;
   $("app").dataset.settingsOpen = String(page === "settings");
-  $("desk-workspace").hidden = page !== "desk";
+  const embedded = inlineAgentCase();
+  if (embedded) {
+    state.deskMode = "recorded";
+    state.deskAgent = state.tab.slice(6);
+    if ($("command-agent-panel")) renderDeskAgent(); else renderDesk();
+  } else if ($("desk-workspace").contains($("case-workspace"))) $("workspace").append($("case-workspace"));
+  $("desk-workspace").hidden = page !== "desk" && !embedded;
   $("case-workspace").hidden = page !== "case";
   $("secondary-workspace").hidden = !["settings", ...PORTFOLIO_PAGES].includes(page);
   renderNavigation();
@@ -425,6 +464,7 @@ function updateUrl(mode = "replace") {
   if (state.page === "case" && state.current) {
     params.set("case", state.current.id); params.set("view", state.tab);
     if ((state.tab === "suppliers" || state.tab.startsWith("agent-")) && state.supplier) params.set("supplier", state.supplier);
+    if (inlineAgentCase() && state.deskRegion !== "all") params.set("region", state.deskRegion);
   } else {
     params.set("view", state.page);
     if (state.page === "settings") {
@@ -452,10 +492,12 @@ function updateUrl(mode = "replace") {
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   ++state.openEpoch;
-  state.current = null; state.supplier = null; state.workflowExpanded = false;
+  if (navigate) state.deskAgent = "all";
+  state.current = null; state.supplier = null; state.workflowExpanded = false; state.dirty = false;
   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
   window.scrollTo(0, 0);
-  $("workspace").focus({ preventScroll: true });
+  if (state.deskAgent !== "all") focusAgentWorkspace();
+  else $("workspace").focus({ preventScroll: true });
 }
 function applyDeskParams(params) {
   state.deskMode = params.get("mode") === "scenario" ? "scenario" : "recorded";
@@ -772,7 +814,7 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   state.supplier = supplierId || (sameCase ? state.supplier : null);
   state.workflowExpanded = sameCase ? state.workflowExpanded : false;
   showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
-  window.scrollTo(0, 0);
+  if (inlineAgentCase()) focusAgentWorkspace(); else window.scrollTo(0, 0);
   await refreshCases({ silent: true });
   const target = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
   if (target && $(target)) { if ($(target).tagName === "DETAILS") $(target).open = true; $(target).scrollIntoView({ block: "start" }); }
@@ -1159,6 +1201,7 @@ function bindEvents() {
   });
   bindAgentPersonas();
   $("desk-workspace").addEventListener("click", (event) => {
+    if (event.target.closest("#case-workspace")) return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
     if(control.dataset.agentExample) { const field=$("agent-start-message");if(field){field.value=control.dataset.agentExample;field.focus();}return; }
     if (control.hasAttribute('data-workspace-appearance')) { workspaceAppearance.open(control); return; }
@@ -1166,17 +1209,35 @@ function bindEvents() {
     if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
     if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
     else if (control.dataset.deskMode) {
+      if (!canNavigate()) return;
+      if (inlineAgentCase()) { ++state.openEpoch; state.current = null; state.dirty = false; showPage("desk"); }
       state.deskMode = control.dataset.deskMode;
       state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all"; state.deskCase = "all";
       renderDesk(); updateUrl("replace");
     }
-    else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; state.deskAgent = "all"; renderDesk(); updateUrl("replace"); }
-    else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskAgent = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; renderDesk(); updateUrl("replace"); }
+    else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.deskAgent) {
       if (control.closest("#command-map-dialog")) $("command-map-dialog").close();
-      state.deskAgent = control.dataset.deskAgent; state.deskRegion = "all"; state.deskCase = "all"; renderDesk(); updateUrl("replace");
-      const launcher = $("desk-workspace").querySelector(".agent-launcher");
-      if (launcher) { launcher.scrollIntoView({block:"nearest"}); launcher.querySelector("textarea")?.focus({preventScroll:true}); }
+      if (inlineAgentCase()) {
+        if (control.dataset.deskAgent === "all") {
+          const stage = state.deskAgent;
+          openDesk();
+          if (state.page === "desk") {
+            $("desk-workspace").querySelector(".command-specialists")?.scrollIntoView({block:"start"});
+            $("desk-workspace").querySelector(`.command-agent[data-desk-agent="${stage}"]`)?.focus({preventScroll:true});
+          }
+        }
+        else openCase(state.current.id, `agent-${control.dataset.deskAgent}`).catch(showError);
+        return;
+      }
+      if (!canNavigate()) return;
+      ++state.openEpoch;
+      state.deskAgent = control.dataset.deskAgent;
+      if (state.deskMode === "recorded") renderDeskAgent(); else renderDesk();
+      updateUrl("push");
+      if (state.deskAgent !== "all") focusAgentWorkspace();
+      else $("desk-workspace").querySelector(".command-agent")?.focus({preventScroll:true});
     }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
@@ -1189,7 +1250,7 @@ function bindEvents() {
   });
   $("desk-workspace").addEventListener("change", (event) => {
     if (!event.target.matches("[data-command-region]")) return;
-    state.deskRegion = event.target.value; state.deskAgent = "all"; state.deskCase = "all";
+    state.deskRegion = event.target.value; state.deskCase = "all";
     renderDesk(); updateUrl("replace");
   });
   $("desk-workspace").addEventListener("cancel", (event) => {
@@ -1203,6 +1264,7 @@ function bindEvents() {
     event.preventDefault(); region.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
   $("desk-workspace").addEventListener("submit", (event) => {
+    if (event.target.closest("#case-workspace")) return;
     if(event.target.id==='agent-direct-form') {
       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
       if(state.busy)return;state.busy=true;button.disabled=true;
@@ -1318,7 +1380,7 @@ function bindEvents() {
     }
     navigationIndex=event.state?.saqrIndex ?? navigationIndex;
     const params = new URL(location.href).searchParams; const id = params.get("case");
-    if (id) openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError);
+    if (id) { applyDeskParams(params); openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError); }
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
       query: params.get("q") || "", dataClass: params.get("data_class"),
       region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
@@ -1421,7 +1483,7 @@ async function boot() {
   $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
   await refreshCases();
   const params = new URL(location.href).searchParams; const id = params.get("case");
-  if (id && state.cases.some((item) => item.id === id)) await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier"));
+  if (id && state.cases.some((item) => item.id === id)) { applyDeskParams(params); await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier")); }
   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
     query: params.get("q") || "", dataClass: params.get("data_class"),
     region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
