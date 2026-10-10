@@ -1,18 +1,18 @@
 {
-  "version": "14.11",
+  "version": "14.12",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Four transparent original-core treatments: Reversed soft falcon, Soft falcon, Large falcon and Reversed colors. Reversed colors shares the exact Large falcon size; Compact replaced by Reversed soft falcon.",
+  "scope": "15 professional transparent Saqr human/robot personas in the selected Alex / AgentCTRL style, with varied coherent robotic placement and clothing from the three existing palettes. Five recommended mappings in compact employee-badge cards. Original four falcon treatments retained.",
   "approval": {
-    "source": "Direct user instruction to enlarge Reversed colors to match Large falcon and replace Compact with Reversed soft falcon, 10 October 2026",
-    "record": "docs/governance/implementation/soft-large-logo-pairs-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user requests for 15 personas, compact employee badges, Saqr falcon/Cinzel chest badges, transparency and three-theme clothing; selected Alex sample 2, then requested mixed robotic placement, 10 October 2026.",
+    "record": "docs/governance/implementation/saqr-persona-badges-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.10",
-    "file": "history/BRAND_LOCK.v14.10.json",
-    "sha256": "2d2039530f307520acf31f92e56e820603670954b3aa0738b8d8364e0bc0705b"
+    "version": "14.11",
+    "file": "history/BRAND_LOCK.v14.11.json",
+    "sha256": "14b67c5162bdd898666741fc2263f60fb0a8e5809fdb3c251ad45426aeb67395"
   },
   "character": {
     "name": "Al-Hurr",
@@ -481,7 +481,7 @@
     ],
     "invariants": [
       "The regional map remains deep navy under every profile.",
-      "Agent symbols remain the default. Users may opt into an original AgentCTRL portrait per role; role names, responsibilities and authority remain unchanged.",
+      "Five recommended Saqr portraits map to the five specialist roles. Users may choose any of 15 portraits or a role symbol; role names, responsibilities and authority remain unchanged.",
       "Saved appearance choices persist across refresh.",
       "Presentation choices do not alter data, permissions or sourcing behavior.",
       "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
@@ -553,5 +553,32 @@
       "file": "web/src/branding/original-paper-relief-concept.html",
       "sha256": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
     }
+  },
+  "agentPersonas": {
+    "mapping": {
+      "Reem": "Sourcing Brief Agent",
+      "Emma": "Market Research Agent",
+      "Alex": "Qualification Agent",
+      "Moe": "Outreach & Negotiation Agent",
+      "Ethan": "Commercial Intelligence Agent"
+    },
+    "generation": "docs/governance/implementation/saqr-persona-badges-2026-10-10/GENERATION_PROMPTS.json",
+    "assetManifest": "docs/governance/implementation/saqr-persona-badges-2026-10-10/PERSONA_ASSETS.json",
+    "reference": "User-supplied AgentCTRL starter-agent screenshot and local AgentCTRL originals; selected Alex sample 2 as the style master.",
+    "invariants": [
+      "Professional stylized 3D human/robot characters share the selected Alex finish, proportions and lighting. Robotic anatomy varies coherently across half faces, optical eyes/ears, jaws/necks, hands and forearms. Every character has visible robotic anatomy, true transparent alpha and a Saqr falcon/Cinzel chest badge.",
+      "Employee-badge cards place portrait above name, specialist role, purpose and actual recorded work status.",
+      "Use shared theme surfaces. Portrait selection never changes agent authority or sourcing logic.",
+      "Five role portraits are the defaults; an explicit role-symbol choice remains available."
+    ],
+    "compatibility": "Reuse accepted gen-1 through gen-15 preference IDs, with gen-2 retaining the Brief/Reem slot. Retired gen-16 through gen-20 display the new recommended face for that role without rewriting stored profile data. Explicit role-symbol selection remains authoritative.",
+    "optionCount": 15,
+    "regionalOptions": [
+      "Rashid \u2014 Emirati man",
+      "Maryam \u2014 Emirati woman",
+      "Karim \u2014 Levantine man",
+      "Dima \u2014 Levantine woman"
+    ],
+    "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring."
   }
 }

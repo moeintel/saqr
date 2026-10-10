@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-10",
+  "base_commit": "5c865aa4500c6b94aa0d5b4368eaf65eec555a55",
+  "checks": {
+    "frontend_syntax": "passed npm run check",
+    "frontend_tests": "144 passed; 0 failed",
+    "frontend_build": "passed npm run build",
+    "diff_whitespace": "git diff --check passed"
+  },
+  "browser": {
+    "environment": "Isolated static preview; GET APIs read from local app, preference PUT stored in memory, all other writes refused. Live sourcing data/profile not changed.",
+    "desktop_viewport": [
+      1264,
+      720
+    ],
+    "all_15_assets_loaded": true,
+    "light_and_dark": "visually checked on shared theme surfaces",
+    "chooser_layout": {
+      "width": 620,
+      "height": 601.1875,
+      "client_height": 599,
+      "scroll_height": 599,
+      "result": "No internal scrolling at standard reading size"
+    },
+    "settings": "Same 15 options, selected persona and suggested role mapping confirmed",
+    "save_retry": "Injected one 503; previous choice retained, retry succeeded and cleared error",
+    "draft": "Unsent brief retained after persona change",
+    "persistence": "Reload restored isolated-preview selection; role symbol also verified"
+  },
+  "assets": {
+    "count": 15,
+    "runtime_bytes": 341472,
+    "format": "WebP with alpha, 320px tall",
+    "masters": "Full PNG originals preserved at manifest paths",
+    "palette_distribution": {
+      "Prussian Oxblood": 5,
+      "Slate Mandarin": 5,
+      "Obsidian Copper": 5
+    },
+    "alpha": "All files decoded RGBA; transparent corners and nonempty alpha range confirmed"
+  },
+  "scope": "No backend, search, sourcing logic, responsibilities, main logo geometry, application typography, research proposal or mobile changes. Backend tests not rerun for this frontend-only change.",
+  "limits": "Frontend checks validate this UI change; they do not establish production readiness or live supplier authority."
+}

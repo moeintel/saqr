@@ -1,6 +1,7 @@
 /* One desktop specialist workspace. Theme, reading scale and navigation are shared. */
 .specialist-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:500 22px/1 Inter,sans-serif}
-.specialist-avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
+.specialist-avatar img{width:100%;height:100%;object-fit:contain;object-position:center}
+.specialist-avatar:has(img){border-color:transparent;border-radius:0;background:transparent}
 .specialist-avatar.avatar-small{width:25px;height:25px;border-radius:7px;font-size:16px}
 .specialist-avatar.avatar-hero{width:60px;height:60px;border-radius:17px;font-size:30px;margin:0 auto 18px}
 html[data-visual-style] .editorial-v2 .agent-landing{display:block;max-width:1080px;margin:0 auto;padding:20px 28px 40px;min-height:calc(100vh - 45px);border:0;background:none}
@@ -59,12 +60,14 @@ html[data-visual-style] .editorial-v2 .command-agent>b{font-size:calc(10px + var
 .agent-persona-dialog header{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .agent-persona-dialog h2{font:500 23px/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:7px 0}
 .agent-persona-dialog p{line-height:1.6;color:var(--muted);font-size:calc(12px + var(--reading-step,0px))}
-.persona-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
-.persona-options button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.persona-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.persona-options button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .persona-options button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px;background:var(--white)}
-.persona-options img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.persona-options img{width:70px;height:70px;object-fit:contain}
 .persona-options strong{font:500 calc(10px + var(--reading-step,0px))/1.4 Inter,sans-serif}
-.persona-options .specialist-avatar{width:64px;height:64px}
+.persona-options .specialist-avatar{width:80px;height:88px;border:0;background:transparent}
+.persona-options small{min-height:13px;font-size:calc(9px + var(--reading-step,0px));line-height:1.4;color:var(--muted);text-align:center}
+.persona-recommended{font-size:calc(9px + var(--reading-step,0px));line-height:1.4;color:var(--ink);margin-top:auto;text-align:center}
 .settings-persona-roster{display:grid;gap:7px}
 .settings-persona-roster button{display:flex;align-items:center;gap:12px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:7px;cursor:pointer;text-align:left}
 .settings-persona-roster button small{margin-left:auto;color:var(--muted)}
@@ -122,3 +125,24 @@ html[data-visual-style] .editorial-v2 .command-agent-panel #case-workspace .case
 .command-agent-panel #case-workspace :is(.breadcrumb,.case-tabs,.agent-workspace-nav){display:none}
 html[data-visual-style] .editorial-v2 .command-agent-panel #case-workspace .case-layout{padding:0 24px 24px;background:transparent}
 html[data-visual-style] .editorial-v2 .command-agent-panel .agent-workspace{padding-top:16px}
+
+/* Compact staff badges: the portrait is separate from the live role and work state. */
+html[data-visual-style] .editorial-v2 .command-agent{padding:12px;gap:5px}
+.command-agent-portrait{display:flex;align-items:center;justify-content:center;align-self:stretch;height:106px;margin:-12px -12px 2px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,var(--paper)),var(--paper));border-bottom:1px solid var(--line)}
+.command-agent-portrait .specialist-avatar.avatar-badge{width:96px;height:100px;border:0;border-radius:0;background:transparent}
+.command-agent-persona{font-size:calc(10px + var(--reading-step,0px));color:var(--muted)}
+html[data-visual-style] .editorial-v2 .command-agent-title{min-height:38px;align-items:start}
+html[data-visual-style] .editorial-v2 .command-agent-title strong{font-size:calc(13px + var(--reading-step,0px));line-height:1.4}
+.command-agent-job{min-height:32px;font-size:calc(10px + var(--reading-step,0px));line-height:1.5}
+html[data-visual-style] .editorial-v2 .command-agent>small{border:0;padding:5px 0 0;font-size:calc(9px + var(--reading-step,0px))}
+html[data-visual-style] .editorial-v2 .command-agent>b{align-self:stretch;border-top:1px solid var(--line);padding-top:8px;margin-top:5px}
+
+.persona-role-choice{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font-size:calc(10px + var(--reading-step,0px))}
+.persona-role-choice .specialist-avatar{width:22px;height:22px;font-size:15px;border:0;background:transparent}
+.persona-role-choice small{color:var(--muted);font-size:inherit}
+.persona-role-choice[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+.persona-options button{position:relative}
+.persona-recommended{position:absolute;top:5px;right:5px;padding:2px 4px;border-radius:3px;background:var(--white);font-size:8px}
+.agent-persona-dialog{padding:18px 22px}
+.agent-persona-dialog h2{font-size:20px}
+.agent-persona-dialog p{margin:8px 0;font-size:calc(11px + var(--reading-step,0px))}
