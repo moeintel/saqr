@@ -1,0 +1,109 @@
+{
+  "revision": 12,
+  "date": "2026-10-10",
+  "status": "compact_direction_selected_refinement_preview_awaiting_approval",
+  "latest_request": "Use the same agent-name font for the metric numbers under the portraits.",
+  "before": "Agent names and top specialist numbers use local Lilita One; card metric figures use SaqrIntroSans.",
+  "after": "Agent names, top specialist numbers and the ten card metric figures all use local Lilita One 400. Metric size, theme colours, counting rules, labels and saved-update animation remain unchanged.",
+  "selected_layout": "compact_desk_badges",
+  "font": {
+    "default": "Lilita One 400",
+    "scope": "Local Lilita One for the five role names, top specialist numbers and card metric figures only. Body text, About typography, detail text and Cinzel wordmark remain unchanged.",
+    "source": "https://github.com/google/fonts/tree/main/ofl/lilitaone",
+    "local_licence": "fonts/LilitaOne-OFL.txt"
+  },
+  "figures": {
+    "brief": {
+      "requirements": "Saved requirements in current brief; not a confirmation count.",
+      "to clarify": "Open buyer questions; resolved and supplier-specific questions excluded."
+    },
+    "research": {
+      "suppliers": "Distinct retained supplier IDs; no availability or qualification claim.",
+      "pages read": "Distinct successfully read page URLs; failed reads and duplicates excluded."
+    },
+    "qualification": {
+      "checked": "Distinct suppliers with a current saved assessment; excludes stale checks and does not mean passed.",
+      "evidence gap": "Assessed suppliers with one or more unsupported requirements; one supplier counts once."
+    },
+    "outreach": {
+      "drafts": "Saved outbound drafts; not sent messages.",
+      "to review": "Inbound replies awaiting review."
+    },
+    "comparison": {
+      "offers": "Suppliers with an offer; revisions count once, no suitability claim.",
+      "open term": "Unresolved commercial conditions in current case; no decision readiness or savings inferred."
+    },
+    "basis": "Sample current case, not lifetime performance. Missing underlying collections display an em dash; zero means a known empty collection. Production field mapping and freshness handling remain unimplemented."
+  },
+  "animation": {
+    "working": "The confirmed executing role loops its own work icon. The sample role selector changes only illustrative state and never starts an agent or calls a connector.",
+    "saved_update": "One sample saved update per role per reload: requirements 3→4, read pages 9→10, assessed suppliers 3→4, draft messages 2→3, offers 2→3. Each adds an illustrative saved record, updates only the corresponding figure, and changes that role’s saved time to 14:31. No timer-driven counters.",
+    "reduced_motion": "Quiet disables all role and status animations. CSS also gates every animation on prefers-reduced-motion:no-preference.",
+    "interaction": "Inactive role icons play one brief cycle on hover or keyboard focus as interaction feedback. Status cues follow their own state-specific motion. Neither grants permission or implies execution. Quiet and the CSS OS reduced-motion guard stop both.",
+    "status": "Working: staggered three-dot movement only during confirmed execution. Needs you: a slow attention ring; it does not indicate background execution. Text stays still and legible. Quiet and OS reduced motion stop both.",
+    "all_states": {
+      "Working": "Staggered dots loop only while execution is confirmed.",
+      "Needs you": "Slow attention ring; no background-execution claim.",
+      "Waiting": "Slow clock hand; no progress percentage or execution claim.",
+      "Saved": "Check draws in once when rendered. Saved does not mean supplier approved or all questions resolved.",
+      "Stopped": "Pause bars settle once and remain still. No ongoing work animation.",
+      "Ready": "Quiet opacity breath.",
+      "Queued": "Subtle line-stack movement.",
+      "Unavailable / Saved state": "Single settling cue; not an execution claim."
+    }
+  },
+  "required_sync_before_production": [
+    "Approved role-icon SVGs and scoped movement styles, Compact badge layout, local Lilita asset and licence. Preserve semantic labels, focus, full task detail and printed avatar edit target.",
+    "Deterministic figure summaries from authoritative saved case records. Validate actual research, qualification, drafts/replies and offer schemas; distinguish missing data, stale values and known zero. Sample fixtures are not a production API contract.",
+    "Connections plug summary must preserve setup, health, test/unknown/unconfigured states and permission distinctions. Keep all existing work, autonomy and connection inspectors.",
+    "Use the existing confirmed execution state to select continuous work animation; keep cosmetic focus/hover feedback separate. Quiet and OS reduced motion, three palettes and desktop reading sizes require production verification.",
+    "Existing same-page workspace launch and 15 portraits plus role symbol; approved branding record and focused production checks. Any necessary case-summary API change needs a concrete bounded diff before applying.",
+    "Approved status markers, avatar colour metadata and Autonomy level/Connections presentation must be synchronized with the production badge renderer, scoped CSS and focused interaction/motion tests. No policy or connector changes.",
+    "Use the same local Lilita One font for top specialist numbers and role names; retain number size and opacity.",
+    "Apply the same local Lilita One font to card metric figures only; preserve theme colour, reading scale, labels, count semantics and saved-update movement."
+  ],
+  "optional_not_required": [
+    "The sample-agent/state/update controls are review tools only; they are not proposed product settings.",
+    "Historic trends, lifetime totals and performance reporting remain outside these badges."
+  ],
+  "preserved": [
+    "Five official role names; no human persona names surfaced.",
+    "128px decorative falcon and 32px step number in a shared 12% opacity group; no pointer interception.",
+    "15 existing avatars plus role symbol; job and permissions unaffected by avatar.",
+    "Case-specific autonomy modes with explicit level labels; buyer-only commitments and empty third dot.",
+    "Connection setup distinct from connection health and permission; any specialist can be used independently.",
+    "All figure, work, autonomy and connection inspectors; full work description in tooltip and accessible label. Short task phrases are fixture-specific preview copy, not a production summarization method."
+  ],
+  "excluded": [
+    "Production changes, commit, push or merge at this preview stage.",
+    "Workspace content, tools beneath the badges, sidebar, map and main logo.",
+    "Agent methods, model configuration, autonomy policy and buyer authority.",
+    "Avatar regeneration, mobile/tablet layout and global typography.",
+    "Guessed savings, accuracy, success scores, progress percentages, automatically ticking counters and unconfirmed working states."
+  ],
+  "preview_limitations": "All case records, execution states and connector setup are illustrative. No API calls, research, supplier messages, connector activation or profile writes. Each saved-update demonstration inserts one local sample record. Workspace buttons open same-page explanatory notes, not actual agent workflows.",
+  "previous_preview": "history/v11-matching-step-font/index.html",
+  "production_unchanged": true,
+  "production_head": "bce5424350242bca165aa94698eb7892288bfd91",
+  "avatar_editing": "The portrait is the existing avatar edit button target; a short Edit label appears on hover and keyboard focus. No separate pencil icon.",
+  "role_icons": {
+    "brief": "Document with writing lines",
+    "research": "Search lens with rotating inner search arc",
+    "qualification": "Evidence shield with a drawn check; decorative work cue, not a supplier pass verdict",
+    "outreach": "Message with staggered typing dots; no claim that a message was sent",
+    "comparison": "Offer balance with a gentle weighing motion; no values or award inferred"
+  },
+  "tools_summary": "Connections caption above a plug and count of listed connection types. Test email stays visibly marked test. No green connected cue or claim of live connectivity. Full setup states, service limitations and case permission details remain in the inspector.",
+  "avatar_colours": {
+    "basis": "Approved portrait outfit family; presentation only. Selection updates the colour. Role symbol uses current UI palette. Dark mode lightens the family for contrast.",
+    "families": [
+      "prussian",
+      "slate",
+      "oxblood",
+      "obsidian",
+      "copper"
+    ],
+    "scope": "Autonomy dot fill only; not agent permissions, progress or connection status."
+  },
+  "autonomy_label": "Autonomy level / dots + L0 Paused, L1 Assist, L2 Case limits, or em dash By case. Numeric labels present existing badgeWork mode; no new authority level or permission is introduced. Third dot remains empty."
+}

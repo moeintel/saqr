@@ -1,18 +1,18 @@
 {
-  "version": "14.17",
+  "version": "14.18",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved compact printed specialist cards and About font assets within cards and agent workspaces.",
+  "scope": "Approved compact desk badges: printed portraits, role and number typography, current-case figures, state motion, autonomy and grouped connections within Command.",
   "approval": {
-    "source": "User approval of v4 printed card preview, with instruction to use workspace formatted text like About.",
-    "record": "docs/governance/implementation/printed-agent-cards-2026-10-10/APPROVED_SCOPE.json"
+    "source": "User approved badge-journey revision 12 after matching top and metric numbers to the agent-name font.",
+    "record": "docs/governance/implementation/agent-badge-journey-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.16",
-    "file": "history/BRAND_LOCK.v14.16.json",
-    "sha256": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d"
+    "version": "14.17",
+    "file": "history/BRAND_LOCK.v14.17.json",
+    "sha256": "9d0b07d2308f9cd7252c9245573ec6688addafe71fc9da366430c6d26bade369"
   },
   "character": {
     "name": "Al-Hurr",
@@ -581,20 +581,27 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five compact printed cards in one desktop row: transparent portrait directly on the shared surface, no circle, coloured portrait panel, shadow or halo. Falcon plus 01\u201305, full specialist role, purpose in help text, one current-work line and one workspace action.",
+      "layout": "Five borderless compact desk badges in one desktop row: transparent portrait beside uppercase role, 128px falcon and matching step number in a shared 12% opacity group, two current-case figures, one work area, labelled autonomy and Connections plug, one workspace action.",
       "controls": [
-        "Direct existing 15-avatar or role-symbol picker",
-        "Saved work with case destinations and saved timestamps",
-        "Inline per-case autonomy explanation and existing case controls",
-        "Role-relevant AI / Web / Email setup status and Settings link",
-        "Existing same-page workspace; drafts survive avatar and inspector changes"
+        "Existing 15-avatar or role-symbol picker",
+        "Current-case figure explanation, saved work and timestamps",
+        "Existing per-case limits inspector and case controls",
+        "Grouped connection setup inspector with Settings and refresh",
+        "Existing same-page workspace; edits survive badge inspections and avatar changes"
       ],
-      "authority": "Per case and action, not a global L1/L2/L3 score. Badge inspectors never grant permissions.",
-      "connections": "Setup signals from the existing runtime endpoint. Missing or denied status is unknown; configured is not a connectivity test; sandbox email is test-only.",
-      "appearance": "Three shared palettes, Light/Dark and reading-size increments. About\u2019s existing Source Serif bold heading and Inter supporting assets in cards and agent workspaces, at compact sizes. Main map, logo, sidebar and global fonts remain unchanged.",
-      "work": "Working status requires the matching confirmed role, active case processing and an unexpired lease; labelled development fixtures may demonstrate it. Waiting, saved, stopped, unknown and stale states are still. Existing backend only confirms independent Market Research execution; other roles remain still unless confirmed data exists.",
-      "scopeDots": "Preparation / permitted routine work / commercial commitments. Only the first two may fill from saved case scope. Commitments remain with the buyer. Work status and setup signals do not grant permission.",
-      "motion": "Only the small confirmed-work status dot pulses. Portraits and card chrome stay still. Quiet and OS reduced motion suppress the pulse."
+      "authority": "L0 Paused, L1 Assist, L2 Case limits and unknown describe the existing per-case mode. These are display labels, not a global autonomy policy. Commercial commitments remain buyer-only.",
+      "connections": "Grouped Connections plug with count of listed connection types. Setup is distinct from live health and permission; unknown, not-set and test-only states remain explicit and inspectable.",
+      "appearance": "Approved local Lilita One 400 for badge role names, top step numbers and metric figures only. Other card text uses existing About Inter. Shared three palettes, Light/Dark and reading scale. Map, logo, sidebar, global fonts and workspace content unchanged.",
+      "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
+      "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
+      "motion": "Confirmed work loops its role icon and working dots. Needs you pulses gently; Waiting uses a slow clock; Saved draws a check once; Stopped settles pause bars once. Other role icons have brief hover/focus feedback. Recorded figure changes animate once. Portraits and chrome stay still. Quiet and OS reduced motion suppress all cues.",
+      "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
+      "approval": "docs/governance/implementation/agent-badge-journey-2026-10-10/APPROVED_SCOPE.json",
+      "font": {
+        "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
+        "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+        "license": "../web/src/assets/fonts/LilitaOne-OFL.txt"
+      }
     },
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged."
   },
