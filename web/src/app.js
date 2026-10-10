@@ -3,11 +3,11 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-ro
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-compact-workspace";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-workspace-support";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-command-overview";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-compact-workspace";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-compact-workspace";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-compact-workspace";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-workspace-support";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-support";
 import {
   decisionState,
   importantRequirements,
@@ -415,11 +415,16 @@ function renderBadgeContext() {
   if(!host)return;
   const cases=state.portfolioSummary?.items||state.cases;
   const agent=agentPortfolio(cases).find(a=>a.stage===state.deskAgent);
-  const html=renderAgentContext(agent,{health:state.health,unavailable:Boolean(state.loadError||state.portfolioError),detail:state.agentBadgeDetail});
+  const savedCases=inlineAgentCase()?'':renderAgentSavedCases(state.cases.map(c=>({...c,title:currentTitle(c)})),state.deskAgent);
+  const html=renderAgentContext(agent,{health:state.health,unavailable:Boolean(state.loadError||state.portfolioError),detail:state.agentBadgeDetail,savedCases});
   if(host.innerHTML!==html) {
     const focused=host.contains(document.activeElement)?document.activeElement.dataset.agentInfo:null;
+    const focusedId=host.contains(document.activeElement)?document.activeElement.id:null;
+    if(host.querySelector('.workspace-context'))saveAgentStartDraft();
     host.innerHTML=html;
+    restoreAgentStartDraft();
     if(focused)host.querySelector(`[data-agent-info="${focused}"]`)?.focus({preventScroll:true});
+    else if(focusedId)$(focusedId)?.focus({preventScroll:true});
   }
 }
 
@@ -457,12 +462,15 @@ function inlineAgentCase() {
 function saveAgentStartDraft() {
   const launcher = $("desk-workspace").querySelector(".agent-launcher");
   const stage = launcher?.querySelector("form")?.dataset.agent;
+  const scope=launcher?.closest('#command-agent-panel')||launcher;
   if (stage) state.agentStartDrafts[stage] = {
-    fields: [...launcher.querySelectorAll("input,textarea,select")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
+    fields: [...scope.querySelectorAll("#agent-direct-form input,#agent-direct-form textarea,#agent-launch-form select")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
     open: Boolean(launcher.querySelector(".agent-task-details[open]")),
+    savedOpen: Boolean(scope.querySelector('.agent-saved-cases[open]')),
   };
 }
 function restoreAgentStartDraft() {
+  if(!$("desk-workspace").querySelector('.agent-launcher'))return;
   const saved = state.agentStartDrafts[state.deskAgent];
   if (!saved) return;
   for (const field of saved.fields) {
@@ -470,6 +478,7 @@ function restoreAgentStartDraft() {
     if (node) node.value = field.value;
   }
   if (saved.open) $("desk-workspace").querySelector(".agent-task-details")?.setAttribute("open", "");
+  if (saved.savedOpen) $("desk-workspace").querySelector(".agent-saved-cases")?.setAttribute("open", "");
 }
 function mountAgentCase() {
   if (inlineAgentCase()) $("command-agent-content").append($("case-workspace"));

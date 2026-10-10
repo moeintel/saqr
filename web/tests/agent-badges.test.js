@@ -239,3 +239,17 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
  const email=renderAgentContext({...agent,stage:'outreach'},{health:{mailbox:'sandbox'}});
  assert.match(email,/test only/);
 });
+
+test('inline continuation is grouped with saved work and keeps one existing case form',()=>{
+ const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
+ const input=html.indexOf('id="agent-direct-form"');
+ const support=html.indexOf('id="command-agent-context"');
+ const saved=html.indexOf('id="agent-launch-form"');
+ const limits=html.indexOf('Working limits</h3>',support);
+ assert.ok(input>0&&support>input&&saved>support&&limits>saved);
+ assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
+ assert.match(html.slice(saved),/data-agent="research"/);
+ assert.match(html,/Try a starting point/);
+ const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
+ assert.doesNotMatch(inCase,/id="agent-launch-form"/);
+});

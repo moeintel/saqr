@@ -1,0 +1,56 @@
+{
+  "status": "Passed",
+  "date": "2026-10-11",
+  "approval_record": "APPROVED_SCOPE.json",
+  "checks": {
+    "frontend": {
+      "syntax": "passed",
+      "tests": 178,
+      "failures": 0,
+      "build": "passed"
+    },
+    "backend": {
+      "tests": 247,
+      "failures": 0,
+      "warnings": 1
+    },
+    "diff_whitespace": "passed",
+    "total_tests": 425
+  },
+  "browser": {
+    "app": "http://127.0.0.1:4310/?view=desk&agent=research",
+    "headings": [
+      "Saved work",
+      "Working limits",
+      "Connection setup"
+    ],
+    "inspector_actions_aligned": true,
+    "saved_case_form_inside_saved_work": true,
+    "saved_case_form_count": 1,
+    "saved_case_menu_selection_and_open_state_survive_agent_switch": true,
+    "new_task_draft_survives_agent_switch": true,
+    "setup_refresh_preserves_menu_and_draft": true,
+    "continue_opens_selected_case_same_page": true,
+    "saved_case_view_does_not_show_new_task_continuation": true,
+    "new_task_screenshot": "workspace-support.png",
+    "dark_larger_obsidian_copper": {
+      "group_titles_fit": true,
+      "support_columns_fit": true,
+      "actions_aligned": true,
+      "badge_titles_fit": true,
+      "cancel_restores_saved_appearance": true
+    },
+    "console_errors": [],
+    "new_task_restore_scoped_to_launcher": true
+  },
+  "preserved": [
+    "Revision-15 badges, figures and animations",
+    "All existing agent roles, avatars and role tools",
+    "Permissions, connectors and source records",
+    "Map, About, sidebar, logos and navigation"
+  ],
+  "locked_source_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  }
+}

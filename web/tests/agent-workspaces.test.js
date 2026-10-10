@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTS, renderAgentLauncher, renderAgentWorkspace, renderAgentPanel, renderAgentConversation } from '../src/agents/workspace.js';
+import { AGENTS, renderAgentLauncher, renderAgentWorkspace, renderAgentPanel, renderAgentSavedCases, renderAgentConversation } from '../src/agents/workspace.js';
 import { renderTab } from '../src/cases/workspace.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -48,10 +48,12 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(html,/name="title" maxlength="180"/);
     assert.match(html,/name="jurisdiction" maxlength="120"/);
     assert.equal((html.match(/data-agent-example=/g)||[]).length,2);
-    assert.match(html,/id="agent-launch-form"/);
-    assert.match(html,/id="agent-saved-case" name="case_id" required/);
-    assert.match(html,/Photography &lt;brief&gt;/);
-    assert.doesNotMatch(html,/option value="(?:stopped|illustrative)"/);
+    const continuation=inline?renderAgentSavedCases(cases,agent.stage):html;
+    assert.match(continuation,/id="agent-launch-form"/);
+    assert.match(continuation,/id="agent-saved-case" name="case_id" required/);
+    assert.match(continuation,/Photography &lt;brief&gt;/);
+    assert.doesNotMatch(continuation,/option value="(?:stopped|illustrative)"/);
+    if(inline)assert.doesNotMatch(html,/id="agent-launch-form"/);
   }
   assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
