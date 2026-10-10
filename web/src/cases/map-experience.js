@@ -146,7 +146,7 @@ export function mapGeometry(gridWidth, size = {}) {
   const maximumWidth = Math.max(minimumWidth, available - WORK_MIN_WIDTH);
   const width = Math.min(maximumWidth, minimumWidth + positive(size.width));
   // Extra height stops when the SVG fills its width; do not add empty navy space.
-  const minimumHeight = Math.max(MIN_HEIGHT, Math.min(520, (minimumWidth - 26) * 788 / 1000 + 4));
+  const minimumHeight = .8 * Math.max(MIN_HEIGHT, Math.min(520, (minimumWidth - 26) * 788 / 1000 + 4));
   const maximumHeight = Math.max(MIN_HEIGHT, Math.min(760, (width - 26) * 788 / 1000 + 4));
   const height = Math.min(maximumHeight, minimumHeight + positive(size.height));
   return { width, height, minimumWidth, maximumWidth, maximumHeight, minimumHeight };

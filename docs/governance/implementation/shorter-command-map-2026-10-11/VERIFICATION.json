@@ -1,0 +1,70 @@
+{
+  "status": "Passed",
+  "date": "2026-10-11",
+  "approval_record": "APPROVED_SCOPE.json",
+  "checks": {
+    "focused_tests": 18,
+    "frontend": {
+      "syntax": "passed",
+      "tests": 179,
+      "failures": 0,
+      "build": "passed"
+    },
+    "backend": {
+      "tests": 247,
+      "failures": 0,
+      "warnings": 1,
+      "warning": "Existing Starlette TestClient/httpx deprecation"
+    },
+    "total_tests": 426,
+    "diff_whitespace": "passed",
+    "approved_preview_controller_exact_match": true,
+    "css_and_cache_edits_exactly_scoped": true
+  },
+  "browser": {
+    "app": "http://127.0.0.1:4310/?view=desk&agent=research",
+    "reviewed_viewport": [
+      1280,
+      720
+    ],
+    "canvas_before": 474.375,
+    "canvas_after": 379.5,
+    "panel_width_unchanged": 622.921875,
+    "resize_enlargement_height": 403.5,
+    "resize_survives_reload": true,
+    "Home_restores_shorter_start": true,
+    "compact_and_expanded_zoom_shared": [
+      "125%",
+      "100%"
+    ],
+    "expanded_view_retained": true,
+    "full_map_viewBox": "0 0 1000 788",
+    "regions": 7,
+    "Replay_frame_count": 38,
+    "Replay_transient_layer_removed_after_completion": true,
+    "scanner_animation": "regional-map-scan",
+    "recent_activity_bottom_aligned": true,
+    "final_window": {
+      "viewport": [
+        1354,
+        1100
+      ],
+      "dashboard_width": 1059,
+      "panel_width": 670.5,
+      "canvas_height": 409.4921875,
+      "note": "Starting height adapts to window width and remains 20% below the prior rule."
+    },
+    "console_errors": [],
+    "screenshot": "command-map.png"
+  },
+  "preserved": [
+    "Map width ratio and maximum enlargement",
+    "Full geography and map details",
+    "38 frame assets and 4020ms total flight timing",
+    "All unrelated application behavior and existing untracked work"
+  ],
+  "locked_source_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  }
+}

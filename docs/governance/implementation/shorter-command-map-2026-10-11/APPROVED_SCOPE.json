@@ -1,0 +1,41 @@
+{
+  "status": "Approved",
+  "date": "2026-10-11",
+  "baseline_commit": "9c13f5c374b09b0fa6f5c677be4157cffb5abab7",
+  "approval": "User selected: **20% shorter map**\u2014474 \u2192 380 px\u2014with the same width, full details and animations.",
+  "before": "Width-based starting canvas 340\u2013520px; approximately 474px in the reviewed 1280px window.",
+  "after": "Same width; starting height multiplied by 0.8 (272\u2013416px), approximately 380px in the same window.",
+  "preview": "http://127.0.0.1:4344/smaller-map/",
+  "required": [
+    "web/src/cases/map-experience.js",
+    "web/src/workspace-appearance.css",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/map-experience.test.js",
+    "web/tests/brand-core.test.js",
+    "brand/BRAND_LOCK.json",
+    "brand/history/BRAND_LOCK.v14.23.json",
+    "docs/governance/implementation/shorter-command-map-2026-10-11/VERIFICATION.json",
+    "docs/governance/implementation/shorter-command-map-2026-10-11/command-map.png"
+  ],
+  "required_synchronization_note": "Brand-core predecessor assertion advances to the byte-preserved 14.23 authority. Cache tags use the actual source entry at web/src/index.html.",
+  "excluded": [
+    "Narrower 52%-width alternative and 320px fixed-height preview",
+    "Changing map column width or maximum enlargement",
+    "Map geography, labels, zoom/pan, expanded view, scanner, frame assets or animation timing",
+    "Agent workspaces, About, sidebar, appearance behavior, navigation",
+    "Backend and sourcing/research methods",
+    "Locked master proposal and Market Research core",
+    "Unrelated untracked artifacts and runtime data"
+  ],
+  "preserved_files": {
+    "web/src/cases/map-experience.js": "3a310af04275e5d7bb3aa45f950093064d1bd7653f8b87028347e7dc328b5448",
+    "web/src/workspace-appearance.css": "b59a694d57e2a67edd3c0873b90b7b7dba7195655b4a5f6b24e58c65c766ecee",
+    "web/src/app.js": "aa4e1036c16b4ca6b203759e08b4e1ff9e7f0dc8b90996f52d0e267c6675fef7",
+    "web/src/index.html": "9649c35dff064ca141de9fafecd078e0efae5429205d9137d6371320e8e5e023",
+    "web/tests/map-experience.test.js": "5d24f606d9180407da0002ef08c875990a1647d00f4bb049ada0f4be7eebe937",
+    "web/tests/brand-core.test.js": "e29b46f019861d046be8f6a433ca5d04db21cc135463b36caa3811855ed89461",
+    "brand/BRAND_LOCK.json": "75f8c611392081a1924aac5649a35a0243845c2936b9fdca056b61448aa443e0"
+  },
+  "saved_size_policy": "The controller preserves stored extra width/height. The reviewed account view was reset using the existing Home control to display the user-selected shorter starting size. Browser enlargement verification ended at that approved starting size."
+}
