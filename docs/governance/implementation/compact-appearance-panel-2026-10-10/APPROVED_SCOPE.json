@@ -1,0 +1,29 @@
+{
+  "approval": "User: the whole appearance setting when I click on the button on Command is just big compared to the UI spaces, reduce by 30%.",
+  "base_commit": "c212842eefea3882fd959bb46a75e69dad14590f",
+  "before": {
+    "width_px": 440,
+    "natural_height_px_approx": 777,
+    "viewport_clamped_height_px_at_1280_720": 619
+  },
+  "after": {
+    "width_px": 308,
+    "height_cap_px": 544,
+    "spacing": "Smaller header/section/footer padding, type samples, swatches and falcon previews; retain 10px minimum choice labels."
+  },
+  "required_sync": [
+    "Main workspace Appearance panel styles (Command and personal Settings share the same dialog)",
+    "Main stylesheet cache URL",
+    "Focused tests and browser verification"
+  ],
+  "scope": "Reduce the entire workspace Appearance panel, with a 30% smaller width and approximately 30% smaller unclamped height. Keep all choices, anchored opening, internal scrolling and fixed actions. Narrower controls retain readable labels rather than scaling the entire interface.",
+  "excluded": [
+    "Standalone academic viewer Appearance panel",
+    "Logo identity, app/sidebar logo dimensions, Settings Branding and brand lock",
+    "Preference saving and preview behavior",
+    "Backend, research scope, proposals and exports",
+    "Mobile/tablet layout work"
+  ],
+  "preserved_before_css_sha256": "cf3748e0f5abe36efcf27fbb3bde87c87f3f7d99468b769089bf351870c17caf",
+  "publish_authorization": "Persistent user instruction to push and merge approved changes."
+}

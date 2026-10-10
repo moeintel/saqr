@@ -1,0 +1,177 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "before": {
+    "width_px": 440,
+    "clamped_height_px": 619,
+    "content_scroll_height_px": 655
+  },
+  "checks": [
+    {
+      "check": "1280x720 label fit",
+      "clipped": [],
+      "content": {
+        "clientHeight": 446,
+        "clientWidth": 291,
+        "scrollHeight": 504,
+        "scrollWidth": 291
+      },
+      "panel": {
+        "bottom": 633,
+        "height": 544,
+        "left": 779.640625,
+        "right": 1087.640625,
+        "top": 89,
+        "width": 308,
+        "x": 779.640625,
+        "y": 89
+      }
+    },
+    {
+      "appearance": "light",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "precision"
+    },
+    {
+      "appearance": "dark",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "precision"
+    },
+    {
+      "appearance": "light",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "editorial"
+    },
+    {
+      "appearance": "dark",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "editorial"
+    },
+    {
+      "appearance": "light",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "command"
+    },
+    {
+      "appearance": "dark",
+      "check": "theme fit",
+      "clipped": [],
+      "horizontalOverflow": false,
+      "panel": [
+        308,
+        544
+      ],
+      "style": "command"
+    },
+    {
+      "check": "falcon preview",
+      "logo": "compact",
+      "selected": "compact"
+    },
+    {
+      "check": "falcon preview",
+      "logo": "watermark",
+      "selected": "watermark"
+    },
+    {
+      "check": "falcon preview",
+      "logo": "relief",
+      "selected": "relief"
+    },
+    {
+      "check": "falcon preview",
+      "logo": "relief-left",
+      "selected": "relief-left"
+    },
+    {
+      "check": "Cancel rollback",
+      "open": false,
+      "root": {
+        "appearance": "light",
+        "sidebarMode": "expanded",
+        "textScale": "standard",
+        "visualStyle": "command",
+        "workspaceAppearance": "light",
+        "workspaceDensity": "dense",
+        "workspaceLogo": "compact",
+        "workspacePalette": "prussian-oxblood"
+      }
+    },
+    {
+      "check": "larger text and comfortable density",
+      "clipped": [],
+      "contentOverflowX": false,
+      "footerInViewport": true,
+      "panel": {
+        "bottom": 645.5,
+        "height": 544,
+        "left": 737.71875,
+        "right": 1045.71875,
+        "top": 101.5,
+        "width": 308,
+        "x": 737.71875,
+        "y": 101.5
+      },
+      "saveVisible": true
+    },
+    {
+      "check": "Escape rollback and focus",
+      "density": "dense",
+      "focus": "Appearance \u2304",
+      "open": false,
+      "textScale": "standard"
+    },
+    {
+      "check": "same compact panel in Settings",
+      "clipped": [],
+      "direction": "down",
+      "height": 382.8515625,
+      "overflowX": false,
+      "width": 308,
+      "withinViewport": true
+    },
+    {
+      "check": "outside dismissal rolls back",
+      "open": false,
+      "palette": "prussian-oxblood"
+    }
+  ],
+  "notes": [
+    "Preview used an isolated origin with read-only API forwarding; no preference Save or case mutations performed.",
+    "System label clipped in first pass; content-based flex widths fixed it before final verification.",
+    "Settings panel height is further clamped by available room at its button.",
+    "All nondecorative choice labels retain at least 10px type; logo artwork is a scaled decorative thumbnail."
+  ]
+}
