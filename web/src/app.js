@@ -1,4 +1,4 @@
-import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-introduction';
+import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-role-labels';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
@@ -19,7 +19,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-introduction";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-about";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -45,7 +45,7 @@ const savePreference = (key, value) => {
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
 const state = {
-  agentStartDrafts: {}, agentBadgeDetail: null, healthAt: null, healthError: null, cases: [], current: null, page: "introduction", tab: "desk", supplier: null,
+  agentStartDrafts: {}, agentBadgeDetail: null, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
   preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
@@ -279,7 +279,7 @@ async function savePersonalSetting(key, rawValue) {
 }
 function renderNavigation() {
   $("case-count").textContent = state.cases.length;
-  $("introduction-nav")?.setAttribute("aria-current", state.page === "introduction" ? "page" : "false");
+  $("introduction-nav")?.setAttribute("aria-current", state.page === "about" ? "page" : "false");
   $("sourcing-desk").setAttribute("aria-current", state.page === "desk" || inlineAgentCase() ? "page" : "false");
   for (const page of PORTFOLIO_PAGES) {
     $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
@@ -531,7 +531,7 @@ function showPage(page) {
   if (page !== "desk" && !(page === "case" && state.tab.startsWith("agent-"))) mapExperience?.stop();
   state.page = page;
   document.documentElement.dataset.page = page;
-  $("introduction-workspace").hidden = page !== "introduction";
+  $("introduction-workspace").hidden = page !== "about";
   $("app").dataset.settingsOpen = String(page === "settings");
   const embedded = inlineAgentCase();
   if (embedded) {
@@ -593,7 +593,7 @@ function openIntroduction(navigate = true) {
   ++state.openEpoch;
   saveAgentStartDraft();
   state.current = null; state.supplier = null; state.dirty = false;
-  showPage('introduction');
+  showPage('about');
   $('introduction-workspace').innerHTML = renderIntroduction();
   syncIntroductionAppearance();
   updateUrl(navigate ? 'push' : 'replace');
@@ -1556,7 +1556,7 @@ function observedMotion(previous, fresh) {
   };
 }
 async function poll() {
-  if (state.page === "introduction" || state.busy || document.hidden || pollInFlight || portfolioRequests) return;
+  if (state.page === "about" || state.busy || document.hidden || pollInFlight || portfolioRequests) return;
   if (Date.now() < state.nextPollAt) return;
   pollInFlight = true;
   try {

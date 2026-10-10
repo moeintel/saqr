@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-10",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": {
+      "passed": 159,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "diff_check": "passed",
+    "backend": "not applicable; no backend changes"
+  },
+  "browser": [
+    "Bare root opens ?view=about; legacy ?view=introduction also opens About and normalizes the URL",
+    "Main sidebar order is Settings, About, AI project; About also follows Settings in AI project navigation",
+    "About / Go round trip remains in the same app; icons-only mode retains accessible About label",
+    "Settings Profile & defaults displays About with the existing default preference selected",
+    "At 720px desktop height, footer text and details summary are both 9px; sidebar scrollHeight equals clientHeight (720px) and footer bottom is 706px",
+    "Existing 64px pre-case gap remains on desktop heights of 900px and above; short windows use the same layout with less vertical gap",
+    "No console warnings or errors observed"
+  ],
+  "local_proof": "/Users/moe/.codex/visualizations/2026/10/10/saqr-about/preview.png",
+  "source_lock_unchanged": {
+    "file": "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3"
+  },
+  "scope_audit": "Only About naming/placement, route alias compatibility, small bottom footer and its required desktop fit, tests/cache/hash/brand synchronization. Landing hero, map, agent work, backend and academic document content unchanged.",
+  "limits": "UI checks; no live research or external supplier action. Browser screenshots stay local because they contain case labels."
+}
