@@ -103,3 +103,22 @@ html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header h1
 .research-region-suggestion{margin:0 18px 10px}
 
 .agent-composer textarea::placeholder{color:var(--muted);opacity:1}
+
+/* The selected specialist opens within Command, beneath its existing roster. */
+.command-specialists{scroll-margin-top:20px}
+.command-agent-panel{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:clip}
+.command-agent-panel[hidden]{display:none}
+.command-agent-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:calc(11px + var(--reading-step,0px));color:var(--muted)}
+html[data-visual-style] .editorial-v2 .agent-inline-launcher{max-width:none;min-height:0;padding:16px 24px 22px;background:transparent}
+.agent-inline-launcher .agent-landing-top{margin-bottom:0}
+html[data-visual-style] .editorial-v2 .agent-inline-launcher .agent-start{margin:0 auto;width:min(100%,700px)}
+.agent-inline-launcher .agent-welcome{margin-bottom:18px}
+.agent-inline-launcher .agent-welcome h2{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 8px;letter-spacing:-.015em}
+.agent-inline-launcher .agent-welcome p{font-size:calc(11px + var(--reading-step,0px))}
+.agent-inline-launcher .agent-start-note{margin-bottom:16px}
+html[data-visual-style] .editorial-v2 .command-agent[aria-expanded="true"]{border-color:var(--ink);background:var(--paper)}
+html[data-visual-style] .editorial-v2 .command-agent-panel #case-workspace{min-height:0;background:transparent}
+html[data-visual-style] .editorial-v2 .command-agent-panel #case-workspace .case-header{padding:12px 24px;background:transparent}
+.command-agent-panel #case-workspace :is(.breadcrumb,.case-tabs,.agent-workspace-nav){display:none}
+html[data-visual-style] .editorial-v2 .command-agent-panel #case-workspace .case-layout{padding:0 24px 24px;background:transparent}
+html[data-visual-style] .editorial-v2 .command-agent-panel .agent-workspace{padding-top:16px}
