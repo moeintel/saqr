@@ -1,0 +1,73 @@
+{
+  "approval": [
+    "Direct user request to use five reference personas, regenerate with Saqr badges and transparent backgrounds.",
+    "User direction to use the employee-badge container with details below and map personas to roles.",
+    "User direction that every avatar retain a robotic part and use the Saqr logo and font on the badge.",
+    "Prior explicit push/merge authority remains active.",
+    "User requested 15 total avatar options, explicitly including Emirati and Levantine men and women.",
+    "User clarified: robot characters with a human touch, not human faces with metal masks.",
+    "User requested regeneration of all 15 consistently, choosing clothing colors from the three existing themes, after reviewing the robot-first Reem prototype.",
+    "User corrected the robot-first generation to a 50/50 human/robot balance; three-theme clothing requirement remains active.",
+    "User selected sample 2 \u2014 Alex \u2014 as the visual direction for all 15 after the three-sample comparison.",
+    "User requested mixing the robotic feel after selecting Alex: vary coherent robotic placement across the collection."
+  ],
+  "previous_version": "5c865aa4500c6b94aa0d5b4368eaf65eec555a55 (preserved in Git)",
+  "before": "Twenty old AgentCTRL portraits, role-symbol defaults, small side-by-side card icons.",
+  "after": "15 professional AgentCTRL-style human/robot portraits based on selected Alex, with varied coherent robotic anatomy, clothing from three themes, genuine transparency and Saqr badges. Compact employee-badge cards and five recommended role mappings retained.",
+  "mapping": {
+    "Reem": "Sourcing Brief Agent",
+    "Emma": "Market Research Agent",
+    "Alex": "Qualification Agent",
+    "Moe": "Outreach & Negotiation Agent",
+    "Ethan": "Commercial Intelligence Agent"
+  },
+  "mapping_reason": {
+    "Reem": "Clarifies incoming buyer needs.",
+    "Emma": "Existing web-research persona.",
+    "Alex": "Existing critical document-review persona.",
+    "Moe": "Client-facing communication persona.",
+    "Ethan": "Existing financial-review persona."
+  },
+  "required_sync": [
+    "15 generated image assets, badge artwork and generation provenance",
+    "Persona catalogue, role mappings and chooser",
+    "Command cards, workspace portraits and Settings copy",
+    "Existing preference display updates, module cache references, focused frontend verification",
+    "Versioned brand lock"
+  ],
+  "excluded": [
+    "Backend contracts, role responsibilities, buyer authority, sourcing/AI/search behaviour",
+    "Autonomy scores, invented performance or fabricated run information",
+    "Falcon logo geometry and application-wide typography",
+    "Locked research proposal, academic exports and mobile/tablet work"
+  ],
+  "compatibility": "Reuse accepted gen-1 through gen-15 preference IDs, with gen-2 retaining the Brief/Reem slot. Retired gen-16 through gen-20 display the new recommended face for that role without rewriting stored profile data. Explicit role-symbol selection remains authoritative.",
+  "artwork_status": "15 final transparent portraits installed and verified. Exact selected Alex master retained; runtime encodings preserve its design.",
+  "latest_user_direction": [
+    "Be creative about the robotic clue: not necessarily always the face.",
+    "I do not want it to look like a human wearing a metal mask.",
+    "These are not genuinely humans, just a human touch.",
+    "More professional; the 50/50 blend must be intentional rather than random.",
+    "I dont like it, show me another samples rememver what we have in agentctrl",
+    "Mix the robotic feel a bit: vary robotic placement across face, eye/ear, jaw/neck and hand designs."
+  ],
+  "wardrobe_palettes": {
+    "Prussian Oxblood": [
+      "#173b57",
+      "#742d3e",
+      "#572330"
+    ],
+    "Slate Mandarin": [
+      "#3c4852",
+      "#a64f2f",
+      "#793b26"
+    ],
+    "Obsidian Copper": [
+      "#1d2026",
+      "#985733",
+      "#653921"
+    ]
+  },
+  "wardrobe_rule": "Five portraits use each existing palette, with neutral ivory/white and black permitted for shirts, headwear and small details. Clothing is painted into the artwork; no new dynamic wardrobe setting is introduced.",
+  "approved_diff_audit": "Only approved persona assets, catalogue/default mappings, employee-badge cards, shared portrait rendering, Settings description, cache references, focused tests and brand/provenance records changed."
+}

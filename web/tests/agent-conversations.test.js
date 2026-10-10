@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentConversation,renderAgentHeader,renderAgentPanel,AGENTS} from '../src/agents/workspace.js';
 import {PERSONAS,personaFor,personaDialog} from '../src/agents/personas.js';
@@ -14,10 +15,11 @@ test('saved conversation escapes content, retains failed turns and identifies ea
  assert.match(renderAgentConversation({...data,status:'stopped'},'brief'),/disabled/);
 });
 test('personas remain optional and never replace a specialist role name',()=>{
- assert.equal(PERSONAS.length,20);assert.equal(personaFor('brief'),null);
+ assert.equal(PERSONAS.length,15);assert.equal(personaFor('brief').name,'Reem');
+ assert.equal(personaFor('brief',{agent_personas:{brief:'role'}}),null);
  const values={agent_personas:{brief:'gen-2'}};
- assert.equal(personaFor('brief',values).name,'Aria');
- assert.match(renderAgentHeader(data,'brief',values),/av-gen-02.png/);
+ assert.equal(personaFor('brief',values).name,'Reem');
+ assert.match(renderAgentHeader(data,'brief',values),/saqr-reem.webp/);
  assert.match(renderAgentHeader(data,'brief',values),/Sourcing Brief Agent/);
  assert.match(personaDialog(AGENTS[0],values),/data-persona-choice="gen-2"[^>]+aria-pressed="true"/);
 });
@@ -29,7 +31,7 @@ test('inline agent panel reuses the saved case host without a second launcher',(
  assert.match(html,/Close agent workspace/);
  assert.match(renderAgentPanel([],'all'),/hidden/);
  const themed=renderAgentPanel([],'brief',{agent_personas:{brief:'gen-2'}});
- assert.match(themed,/av-gen-02.png/);
+ assert.match(themed,/saqr-reem.webp/);
  assert.match(themed,/id="agent-start-heading" tabindex="-1"/);
 });
 
@@ -38,4 +40,48 @@ test('opening a specialist retains unrelated recorded cases in the Command dashb
  assert.match(html,/Browse 1 recorded cases/);
  assert.match(html,/Photography/);
  assert.match(html,/command-map-canvas/);
+});
+
+
+test('five staff badges retain the role name, purpose and recorded status',()=>{
+ const html=renderSourcingDesk([]);
+ for(const persona of PERSONAS.filter(item=>item.stage)){
+  assert.equal(personaFor(persona.stage).name,persona.name);
+  assert.match(html,new RegExp(`data-agent-persona-name="${persona.stage}">${persona.name}`));
+  assert.match(html,new RegExp(persona.src));
+ }
+ assert.equal((html.match(/class="command-agent-portrait"/g)||[]).length,5);
+ assert.equal((html.match(/class="command-agent-job"/g)||[]).length,5);
+ assert.match(html,/Standby · 0 assignments/);
+ assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
+});
+
+test('persona choices can cross roles, and discontinued choices use the mapped portrait',()=>{
+ assert.equal(personaFor('comparison',{agent_personas:{comparison:'gen-2'}}).name,'Reem');
+ assert.equal(personaFor('research',{agent_personas:{research:'gen-20'}}).name,'Emma');
+ assert.equal(personaFor('unknown'),null);
+ const html=personaDialog(AGENTS[1],{agent_personas:{research:'role'}});
+ assert.equal((html.match(/data-persona-choice=/g)||[]).length,16);
+ assert.match(html,/data-persona-choice="role"[^>]*aria-pressed="true"/);
+ assert.match(html,/Suggested/);
+ assert.doesNotMatch(html,/av-gen-/);
+});
+
+
+test('15 portrait choices include Emirati and Levantine men and women',()=>{
+ assert.equal(new Set(PERSONAS.map(item=>item.id)).size,15);
+ assert.equal(new Set(PERSONAS.map(item=>item.src)).size,15);
+ const html=personaDialog(AGENTS[0]);
+ for(const detail of ['Emirati man','Emirati woman','Levantine man','Levantine woman'])assert.match(html,new RegExp(detail));
+ assert.equal((html.match(/<img /g)||[]).length,15);
+ assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
+});
+
+test('every selectable portrait resolves to a local transparent WebP asset',()=>{
+ for(const persona of PERSONAS){
+  const image=readFileSync(new URL('../'+persona.src.slice(1),import.meta.url));
+  assert.equal(image.subarray(0,4).toString(),'RIFF',persona.name);
+  assert.equal(image.subarray(8,16).toString(),'WEBPVP8X',persona.name);
+  assert.ok(image[20]&0x10,`${persona.name} needs transparent alpha`);
+ }
 });
