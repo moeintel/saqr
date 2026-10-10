@@ -11,10 +11,11 @@ test('normal entry shows introduction, with an explicit last-workspace opt-out',
   assert.equal(shouldShowIntroduction(params(''), {start_destination:'last_workspace', last_workspace:'desk'}), false);
   assert.equal(shouldShowIntroduction(params(''), {start_destination:'last_workspace', last_workspace:'settings'}), false);
   assert.equal(shouldShowIntroduction(params('view=introduction'), {start_destination:'last_workspace'}), true);
+  assert.equal(shouldShowIntroduction(params('view=about'), {start_destination:'last_workspace'}), true);
 });
 
 test('direct workspaces, agent tasks and cases keep their requested destinations', () => {
-  for (const query of ['view=desk','view=desk&agent=research','view=cases','view=settings&section=appearance','case=saved','case=saved&view=agent-brief','case=saved&view=introduction','view=unknown']) {
+  for (const query of ['view=desk','view=desk&agent=research','view=cases','view=settings&section=appearance','case=saved','case=saved&view=agent-brief','case=saved&view=introduction','case=saved&view=about','view=unknown']) {
     assert.equal(shouldShowIntroduction(params(query)), false, query);
   }
 });
@@ -48,7 +49,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
 }
 
 test('Go enters Command in the same application, retaining cases and browser history', () => {
-  const h=navigation();h.state.page='introduction';h.state.cases=[{id:'saved-case'}];
+  const h=navigation();h.state.page='about';h.state.cases=[{id:'saved-case'}];
   const event=h.event();h.handleIntroductionGo(event);
   assert.equal(event.defaultPrevented,true);
   assert.equal(h.state.page,'desk');assert.equal(h.state.cases[0].id,'saved-case');
@@ -65,12 +66,13 @@ test('opening introduction respects busy work and unsaved case guards', () => {
     h.openIntroduction();assert.equal(h.state.page,'case');assert.equal(h.state.current.id,'saved');assert.deepEqual(h.calls,[]);
   }
   const h=navigation({confirm:true});h.state.page='case';h.state.current={id:'saved'};h.state.dirty=true;h.state.cases=[{id:'saved'}];
-  h.openIntroduction();assert.equal(h.state.page,'introduction');assert.equal(h.state.current,null);assert.equal(h.state.cases[0].id,'saved');assert.equal(h.state.dirty,false);
-  assert.deepEqual(h.calls,['introduction','push']);assert.match(h.nodes['introduction-workspace'].innerHTML,/Go to Command/);
+  h.openIntroduction();assert.equal(h.state.page,'about');assert.equal(h.state.current,null);assert.equal(h.state.cases[0].id,'saved');assert.equal(h.state.dirty,false);
+  assert.deepEqual(h.calls,['about','push']);assert.match(h.nodes['introduction-workspace'].innerHTML,/Go to Command/);
 });
 
 test('introduction offers the approved overview and a native same-origin Go link', () => {
   const html=renderIntroduction();
+  assert.match(html,/Saqr \/ About/);assert.doesNotMatch(html,/Saqr \/ Introduction/);
   assert.match(html,/You define what you need\./);assert.match(html,/Saqr brings the market into focus\./);
   assert.match(html,/href="\/\?view=desk" data-introduction-go/);
   assert.match(html,/Define the need/);assert.match(html,/Research the market/);assert.match(html,/Check suppliers/);assert.match(html,/Discuss terms/);assert.match(html,/Compare offers/);

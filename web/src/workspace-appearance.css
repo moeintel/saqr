@@ -87,14 +87,14 @@ html[data-text-scale="larger"] {
   html[data-visual-style] .navigation :is(.desk-nav,.portfolio-nav) small {
     display:none;
   }
-  html[data-visual-style] .navigation :is(.nav-label,.case-list small,.utility-nav small,.nav-foot) {
+  html[data-visual-style] .navigation :is(.nav-label,.case-list small,.utility-nav small) {
     font-size:var(--workspace-support-size);
     color:var(--muted);
   }
-  html[data-visual-style] .navigation>.nav-label { margin-top:64px;padding-top:8px;border-top:1px solid var(--line);font-size:calc(9px + var(--reading-step));font-weight:500;letter-spacing:.09em;color:var(--muted); }
+  html[data-visual-style] .navigation>.nav-label { margin-top:clamp(16px,calc(100vh - 836px),64px);padding-top:8px;border-top:1px solid var(--line);font-size:calc(9px + var(--reading-step));font-weight:500;letter-spacing:.09em;color:var(--muted); }
   html[data-visual-style] .navigation .case-list {
     flex:1 1 auto;
-    min-height:80px;
+    min-height:40px;
     max-height:36vh;
     margin-left:12px;padding-left:6px;border-left:1px solid var(--line);
   }
@@ -106,7 +106,7 @@ html[data-text-scale="larger"] {
   }
   html[data-visual-style] .navigation .case-list small { font-size:calc(10px + var(--reading-step)); }
   html[data-visual-style] .navigation .utility-nav {
-    margin-top:0;
+    margin-top:auto;
     gap:4px;
     padding-block:12px 0;
   }
@@ -118,17 +118,22 @@ html[data-text-scale="larger"] {
     display:none;
   }
   html[data-visual-style] .navigation .nav-foot {
-    margin-top:auto;
-    padding-top:12px;
+    margin-top:6px;
+    padding-top:8px;
+    font-size:calc(9px + var(--reading-step));
+    line-height:1.45;
+    color:var(--muted);
   }
   html[data-visual-style] .navigation .nav-foot>strong {
-    font-size:var(--workspace-support-size);
+    font-size:inherit;
+    font-weight:500;
     color:var(--muted);
   }
   .workspace-details {
-    margin-top:8px;
+    margin-top:4px;
   }
-  .workspace-details summary {
+  html[data-visual-style] .navigation .workspace-details summary {
+    font-size:inherit;
     cursor:pointer;
     color:var(--muted);
   }
@@ -1412,8 +1417,4 @@ html[data-sidebar-mode="icons"] { --sidebar-width:72px; }
   .branding-details { flex-basis:100%;font-size:var(--workspace-body-size);color:var(--body); }
   .branding-details summary { cursor:pointer;color:var(--muted); }
   .branding-details p { margin-top:10px; }
-}
-
-@media screen {
-  html[data-sidebar-mode="icons"][data-visual-style] .navigation .utility-nav { margin-top:auto; }
 }

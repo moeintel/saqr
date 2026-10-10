@@ -1,18 +1,18 @@
 {
-  "version": "14.15",
+  "version": "14.16",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved introductory landing content within the Saqr shell; AgentCTRL content fonts/spacing with Saqr colors. User-approved layout refinements: small shared-preference moon at introduction top right, sidebar logo 12px lower, Settings and AI project grouped at the main sidebar bottom.",
+  "scope": "User-approved About landing rename and navigation placement below Settings; smaller commercial-authority and workspace-details footer at the sidebar bottom.",
   "approval": {
-    "source": "User: ok approved, on 10 October 2026, after reviewing the AgentCTRL-token Saqr introduction preview. Refined by user to retain the whole Saqr shell, logo and controls. Further user refinement: moon at the corner, logo slightly lower, and Settings / AI project placement.",
-    "record": "docs/governance/implementation/introduction-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user instruction on 10 October 2026: call Introduction About, keep it as the landing under Settings, and make commercial authority / workspace details smaller at the bottom.",
+    "record": "docs/governance/implementation/about-navigation-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.14",
-    "file": "history/BRAND_LOCK.v14.14.json",
-    "sha256": "5b616c0df973633c92144826ced548560ba4bd132a620076ce15fd9a4ce41d4d"
+    "version": "14.15",
+    "file": "history/BRAND_LOCK.v14.15.json",
+    "sha256": "52858babeb70f2e31917c545575c150ecef6be4a407a8e70441e3434cda10fc7"
   },
   "character": {
     "name": "Al-Hurr",
@@ -596,11 +596,13 @@
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged."
   },
   "introduction": {
-    "route": "/?view=introduction",
-    "entry": "Bare entry shows introduction unless the person selected Last workspace. Direct workspace/case links keep their destination. Go to Command uses existing same-page navigation.",
+    "route": "/?view=about",
+    "entry": "Bare entry shows About unless Last workspace is selected. Direct workspace/case links retain their destination; Go to Command uses existing same-page navigation.",
     "design": "Source Serif 4 700 30px/36px; Inter body 14px; 672px content, 448px flow and 40px highlight gap. Typography and layout apply only inside landing content.",
     "appearance": "Uses the shared saved Saqr palette, light/dark, reading scale and falcon treatment. The top-right moon changes the existing saved appearance preference; no independent theme state.",
     "provenance": "docs/governance/implementation/introduction-2026-10-10/approved-preview/TOKEN_PROVENANCE.json",
-    "shellPlacement": "Shared logo row adds 12px top margin in app, Settings and AI project. Settings and AI project remain together below workspace notes at the main sidebar bottom, including icons-only mode."
+    "shellPlacement": "Shared logo row retains its 12px top margin. Settings, About and AI project form the main sidebar tool group, followed by smaller commercial-authority and workspace-details notes. About follows Settings in the AI project navigation too.",
+    "label": "About",
+    "legacyRoute": "/?view=introduction remains accepted and is normalized to About"
   }
 }

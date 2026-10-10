@@ -9,7 +9,7 @@
     <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
     <link rel="stylesheet" href="/src/brand-home.css?v=20261010-introduction-layout" />
-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-introduction-layout" />
+    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-about" />
     <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-compact-falcon-tiles" />
     <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-soft-large-pairs" />
     <link rel="stylesheet" href="/src/agents/workspace.css?v=20261010-saqr-personas-v2" />
@@ -26,7 +26,6 @@
             <strong>Saqr</strong>
           </span>
         </a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div>
-        <button id="introduction-nav" class="desk-nav" type="button" aria-label="Introduction" title="Introduction"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span class="nav-copy"><strong>Introduction</strong></span></button>
         <button id="sourcing-desk" class="desk-nav" type="button" aria-label="Command" title="Command">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span class="nav-copy"><strong>Command</strong><small>Your sourcing work</small></span>
         </button>
@@ -54,6 +53,11 @@
           class="case-list"
           aria-label="Saved sourcing cases"
         ></nav>
+        <nav class="utility-nav" aria-label="Saqr tools">
+          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4"/></svg><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
+          <button id="introduction-nav" type="button" aria-label="About" title="About"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span class="nav-copy">About</span></button>
+          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
+        </nav>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
           <details class="workspace-details"><summary>Workspace details</summary><p>
@@ -66,10 +70,6 @@
             Load labelled development replay
           </button></details>
         </div>
-        <nav class="utility-nav" aria-label="Saqr tools">
-          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4"/></svg><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
-          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
-        </nav>
       </aside>
       <main id="workspace" tabindex="-1">
         <div id="global-error" class="global-error" role="alert" hidden>
@@ -84,7 +84,7 @@
             Refresh saved state
           </button>
         </div>
-        <section id="introduction-workspace" aria-label="Saqr introduction" hidden></section>
+        <section id="introduction-workspace" aria-label="About Saqr" hidden></section>
         <section id="desk-workspace" class="desk-workspace">
           <div class="desk-loading" role="status">Opening your Saqr workspace…</div>
         </section>
@@ -294,6 +294,6 @@
     </dialog>
     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261010-introduction"></script>
+    <script type="module" src="/src/app.js?v=20261010-about"></script>
   </body>
 </html>

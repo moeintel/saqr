@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-10",
+  "approval": "Direct user instruction: Introduction should be called About, still be the landing, but under Settings; commercial authority and workspace details at the bottom and smaller.",
+  "before": "Introduction at the top of the main sidebar; workspace notes above the tool group.",
+  "after": "About directly below Settings in the shared workspace navigation. About remains the landing, uses ?view=about, and accepts the old Introduction URL. Smaller workspace notes sit below the tool group at the bottom.",
+  "required_sync": [
+    "Main and AI project sidebar About labels/destinations",
+    "Landing breadcrumb, region label, entry route and Settings starting-point wording",
+    "Footer order and typography with reading-size preferences retained",
+    "Focused route/label tests, brand history and controlled AI viewer hash",
+    "Keep the footer visible at short desktop heights by allowing the existing case list to shrink to one row and reducing only its preceding gap when vertical space is scarce; retain 64px gap on taller screens"
+  ],
+  "excluded": [
+    "Landing hero content, typography, logo artwork and moon behavior",
+    "Backend, research methods, case/evidence workflows and locked proposal",
+    "New Settings subpages, mobile/tablet layouts and unrelated navigation"
+  ],
+  "previous_version": {
+    "git_commit": "89e308f4667297a83da83a0da7e11b491059f4f2",
+    "preservation": "Prior implementation remains byte-recoverable from this commit; brand authority is also preserved in brand/history/BRAND_LOCK.v14.15.json"
+  },
+  "baseline": {
+    "web/src/index.html": "4e5329bb03438e2cd7f894e29e7308c19e5e09df889d6aa5482f47020145e7d3",
+    "web/src/app.js": "39d1c2a566e19bc89e37a6a846adf54005917cd3a5b6a400860c35df93cbe8d8",
+    "web/src/introduction.js": "6620d6d88e028202d8a5bc9b3023e72cf93d26376a81b4ac3c6ed4ab7d3db614",
+    "web/src/settings-center.js": "5836322aa65c1b277d5e59d92d55d9770677969b32e5df08e1067a340cbdd06d",
+    "web/src/workspace-appearance.css": "5ac9df27b541cde971ab1a9f79d69730e51c22af896b17ae47599c2b86900d40",
+    "web/src/ai-project/index.html": "05f50cfcaa07bc9138d9e33c0495bf3685ca29bb5d0009af922a120d6b8abfbf",
+    "web/tests/introduction.test.js": "bbb4e2f327623fe7bc8e5d9a497be4d93288ca853416f8d266680e0d66996668",
+    "web/tests/brand-core.test.js": "8000370500983eb73687eee00240ab4f8c6576d738ef2a08a130c2d79022e02d",
+    "brand/BRAND_LOCK.json": "52858babeb70f2e31917c545575c150ecef6be4a407a8e70441e3434cda10fc7",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json": "913014ed1744d45345a54e38bcca1a3d02ed99b9570bfab9f8363c9c9dcdd533",
+    "web/tests/sidebar-layout.test.js": "673e14d5adfcd9f789ecc2f3a980deb243e599624cc1e17c114a760b9ca8221c"
+  },
+  "status": "Approved implementation verified"
+}
