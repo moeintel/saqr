@@ -135,7 +135,7 @@ test('the list fits above a low trigger, stays inside the viewport, and Escape r
     h.trigger.getBoundingClientRect=()=>({left:1210,right:1260,top:850,bottom:880});
     h.controller.open(h.trigger);
     assert.equal(h.dialog.dataset.direction,'up');assert.equal(h.dialog.style.left,'820px');
-    assert.equal(h.dialog.style.top,'162px');assert.equal(h.dialog.style.maxHeight,'830px');
+    assert.equal(h.dialog.style.top,'162px');assert.equal(h.dialog.style.maxHeight,'876px');
     h.documentListeners.keydown({key:'Escape',preventDefault(){}});
     assert.equal(h.dialog.open,false);assert.equal(h.trigger.focused,true);
     assert.equal(h.writes.length,0);
@@ -160,6 +160,23 @@ test('scrolling the trigger out of view closes and rolls back the preview',async
     h.trigger.getBoundingClientRect=()=>({left:1000,right:1100,top:-80,bottom:-40});
     h.documentListeners.scroll();
     assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspaceLogo,'compact');
+    assert.equal(h.writes.length,0);
+  } finally {h.cleanup();}
+});
+
+test('a mid-page Settings trigger retains the complete panel beside its button',()=>{
+  const h=harness(async()=>{});
+  try {
+    h.trigger.getBoundingClientRect=()=>({left:300,right:470,top:420,bottom:450});
+    h.controller.open(h.trigger);
+    assert.equal(h.dialog.style.maxHeight,'876px');
+    assert.equal(h.dialog.style.left,'478px');
+    assert.equal(h.dialog.style.top,'208px');
+    h.trigger.getBoundingClientRect=()=>({left:1000,right:1170,top:420,bottom:450});
+    h.windowListeners.resize();
+    assert.equal(h.dialog.style.left,'552px');
+    assert.equal(h.dialog.style.top,'208px');
+    assert.equal(h.dialog.open,true);
     assert.equal(h.writes.length,0);
   } finally {h.cleanup();}
 });

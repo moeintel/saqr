@@ -1,18 +1,18 @@
 {
-  "version": "14.7",
+  "version": "14.8",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
-  "relationship": "Saqr — Autonomous Sourcing Intelligence",
+  "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved Cinzel Medium 20px black application wordmark, closer 86px left paper relief, synchronized live app, Appearance, Branding and AI outer frame.",
+  "scope": "Approved no-scroll workspace Appearance panel, more prominent falcon previews and restored text-free ivory paper relief from user reference. Cinzel 20px black application name preserved.",
   "approval": {
-    "source": "Direct user font selection and live-app correction, 10 October 2026",
-    "record": "docs/governance/implementation/cinzel-wordmark-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user correction and supplied paper-relief reference, 10 October 2026",
+    "record": "docs/governance/implementation/appearance-no-scroll-relief-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.6",
-    "file": "history/BRAND_LOCK.v14.6.json",
-    "sha256": "9353fa25547f1a21ed7a28920db90822cff6067c4c79a925019fa280a0209d0c"
+    "version": "14.7",
+    "file": "history/BRAND_LOCK.v14.7.json",
+    "sha256": "e47babb8154008a3a5864320e15d4d8cd4a8bb8f2dbd6a34ab835b2e33a05f78"
   },
   "character": {
     "name": "Al-Hurr",
@@ -25,7 +25,7 @@
     },
     "invariants": [
       "For illustrated uses, follow the approved master: mature, lean falcon proportions; near-white/ivory head, body, tail and wings; sparse delicate charcoal-gray speckles, mainly on the wing coverts and back.",
-      "Keep the master’s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
+      "Keep the master\u2019s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
       "The current Saqr signature is an abstract product emblem, not an anatomical or plumage reference for Al-Hurr.",
       "The university-to-market artwork must show the approved white Al-Hurr flying through the central air corridor with open wings and extended talons.",
       "Use only the master benchmark for generating or checking new literal full-character or head-detail falcon imagery.",
@@ -298,12 +298,16 @@
       "use": "Preserved historical simplified relief arc from version 14.5; no longer rendered by the application."
     },
     "applicationDetailedRelief": {
-      "file": "../web/src/assets/saqr-detailed-relief-v1.png",
-      "sha256": "ca3ea8d07141d0d27fa3a177fabbe0437041bc3de856bf8af67dbb9365401d03",
-      "dimensions": "1254x1254",
-      "mode": "RGBA",
-      "use": "Approved detailed ivory paper-relief falcon and open ring; centered or left personal workspace treatments. Actual texture/shading and transparent alpha preserved byte-for-byte.",
-      "provenance": "Built-in image_gen edit of the preserved original relief poster; first original-style cutout selected and approved. Generation prompt retained with implementation approval. Lettering remains separately rendered Newsreader."
+      "file": "../web/src/assets/saqr-detailed-relief-v2.png",
+      "sha256": "38fb7ddb4474cb4444f6d9e817fc8939b796ad32a4cdd0ee67012eec236e60ad",
+      "dimensions": "1369x1149",
+      "mode": "RGB",
+      "use": "Text-free, softly sculpted ivory paper-relief falcon and open ring for both centered and left workspace treatments. Complete artwork on its warm ivory paper backdrop; no rough transparent cutout. The opaque reference is tone-blended into light surfaces, with the existing ivory plate on dark surfaces.",
+      "provenance": "Built-in image_gen restoration of the supplied reference, removing lettering and retaining soft paper shading. Two transparent extraction trials rejected for rough alpha edges. Cinzel name remains separately rendered.",
+      "reference": "reference/paper-relief-user-reference-2026-10-10.png",
+      "prompt": "../docs/governance/implementation/appearance-no-scroll-relief-2026-10-10/RELIEF_ARTWORK_PROMPT.json",
+      "previousAsset": "../web/src/assets/saqr-detailed-relief-v1.png",
+      "referenceNote": "Only the ivory artwork is authoritative in the supplied reference; its embedded lettering is ignored."
     }
   },
   "poseLibrary": {
@@ -434,11 +438,11 @@
   "researchSources": [
     {
       "title": "Saker Falcon",
-      "publisher": "Environment Agency – Abu Dhabi",
+      "publisher": "Environment Agency \u2013 Abu Dhabi",
       "url": "https://www.ead.gov.ae/en/Discover-Our-Biodiversity/Birds/Saker-Falcon"
     },
     {
-      "title": "MBZUAI Media Center — Knowledge Center photograph",
+      "title": "MBZUAI Media Center \u2014 Knowledge Center photograph",
       "publisher": "Mohamed bin Zayed University of Artificial Intelligence",
       "url": "https://mbzuai.ac.ae/news-events/media-center"
     }
@@ -456,7 +460,7 @@
       "dimensions": "1672x941",
       "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
     },
-    "defaultProfile": "Precision · Light",
+    "defaultProfile": "Precision \u00b7 Light",
     "visualGrammars": [
       "Precision",
       "Editorial",
@@ -477,9 +481,9 @@
       "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
     ],
     "profileEffects": {
-      "Precision": "Inter headings · 24px page baseline · 16px panel padding · 7px corners",
-      "Editorial": "Source Serif headings · 26px page baseline · shared 16px panel padding and 7px corners",
-      "Command": "Inter headings · 22px page baseline · shared 16px panel padding and 7px corners",
+      "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
+      "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 shared 16px panel padding and 7px corners",
+      "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
       "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
       "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
       "Body text": "Main workspace and left navigation share 12px body / 11px support. Standard / Large / Larger retain 0 / 2 / 4px increments.",
@@ -507,7 +511,7 @@
     "outerShell": "Saqr sidebar, logo style, palette and canvas follow main workspace browser preferences. Academic document appearance remains independent."
   },
   "mainWorkspaceAppearance": {
-    "trigger": "Command Appearance and Settings → Appearance → Personalize appearance",
+    "trigger": "Command Appearance and Settings \u2192 Appearance \u2192 Personalize appearance",
     "palettes": [
       "Prussian Oxblood",
       "Slate Mandarin",
@@ -521,12 +525,12 @@
     ],
     "browserStorage": "saqr.workspaceAppearance.v1",
     "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
-    "scope": "Shared compact nonmodal anchored opening list with four falcon treatments, live preview, explicit Save and Cancel/Escape/outside rollback. Logo/palette/density/System extras remain browser-local; supported profile fields unchanged. App, Settings and AI-project outer frame share the saved falcon treatment and fixed 20px black Cinzel wordmark. Map art and motion retained.",
+    "scope": "Shared compact no-scroll nonmodal opening list with all controls visible, larger falcon previews and quiet captions. Entire panel fits within the desktop viewport, opening beside mid-page Settings triggers when needed. Four treatments, live preview, explicit Save and Cancel/Escape/outside rollback remain. Logo/palette/density/System extras stay browser-local; supported profile fields unchanged. App, Settings and AI outer frame share the restored relief and fixed 20px black Cinzel name.",
     "localLogoStyles": {
       "compact": "Exact original core beside fixed black Cinzel lettering; palette accent for falcon.",
       "watermark": "Same exact core enlarged, centered and pale behind the fixed name.",
-      "relief": "Approved detailed transparent paper-relief falcon and open ring at 86px centered behind the black name; ivory backing on dark surfaces.",
-      "relief-left": "Same approved detailed transparent 86px relief to the left, with -24px Closer overlap and +6px baseline; black name and ivory backing on dark surfaces."
+      "relief": "Restored user-reference ivory paper relief and open ring at 86px centered behind the fixed black name; ivory backing on dark surfaces.",
+      "relief-left": "Same restored reference relief at 86px to the left with existing -24px Closer overlap and +6px baseline. Fixed black name and ivory backing on dark surfaces."
     },
     "legacyLogoMigration": "Previous elegant/modern lettering preferences normalize to compact; other saved appearance fields are retained. Existing relief remains the centered option; relief-left is additive."
   },
@@ -534,8 +538,8 @@
     "route": "/?view=settings&workspace=personal&section=branding",
     "file": "web/src/branding/selected-concept.html",
     "original": "brand/saqr-relief-signature.html",
-    "preview": "Inline approved Cinzel 20px Closer left relief. Portable HTML embeds exact detailed artwork and approved font, without external dependencies.",
-    "sha256": "1f196613fc019921a210feea11111282916442326a5cef1bfcd56aafc2b9fce3",
+    "preview": "Inline Cinzel 20px Closer left relief, restored from the user reference. Portable HTML embeds the same exact v2 artwork bytes and approved font without external dependencies.",
+    "sha256": "a4ddb285228e9f8b5e3f80dbe880a961916c29b87b638a5b0f8f4b228b828d9c",
     "previous": {
       "file": "web/src/branding/original-paper-relief-concept.html",
       "sha256": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
