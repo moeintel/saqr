@@ -13,7 +13,7 @@ test('first visit explains the case and five direct agents without invented work
   const html=renderSourcingDesk([]);
   assert.match(html,/Start with what you need/);
   assert.match(html,/100 guests, with dinner, AV and a stage/);
-  assert.equal((html.match(/class="command-agent"/g)||[]).length,5);
+  assert.equal((html.match(/class="staff-badge"/g)||[]).length,5);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);
   assert.match(html,/Create your first case/);
 });
@@ -49,7 +49,7 @@ test('failed loading cannot masquerade as a successful first visit',()=>{
   assert.match(html,/<dt>Open cases<\/dt><dd>—<\/dd>/);
   assert.match(html,/Region counts are unavailable until case records load/);
   assert.match(html,/Abu Dhabi · case records unavailable/);
-  assert.doesNotMatch(html,/Standby · 0 assignments/);
+  assert.doesNotMatch(html,/No recorded work/);
 });
 
 test('brand predecessor is preserved and viewer changes retain controlled source integrity',()=>{

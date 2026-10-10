@@ -4,7 +4,8 @@ import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
 import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-saqr-personas-v2";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
-import { renderSourcingDesk } from "./cases/desk.js?v=20261010-saqr-personas-v2";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-command-badges";
+import { badgeConnections, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-command-badges";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-saqr-personas-v2";
 import {
   decisionState,
@@ -43,7 +44,7 @@ const savePreference = (key, value) => {
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
 const state = {
-  agentStartDrafts: {}, cases: [], current: null, page: "desk", tab: "desk", supplier: null,
+  agentStartDrafts: {}, agentBadgeDetail: null, healthAt: null, healthError: null, cases: [], current: null, page: "desk", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
   preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
@@ -69,6 +70,8 @@ let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let portfolioRequests = 0;
 let preferenceSave = Promise.resolve();
+let badgeStatusRequest = 0;
+let badgeReturnFocus;
 const systemMotionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 const motionIsReduced = () => state.reducedMotion || Boolean(systemMotionPreference?.matches);
 
@@ -280,11 +283,61 @@ function bindAgentPersonas() {
       await persistPreferences({agent_personas:{...state.preferences?.values.agent_personas,[choice.dataset.personaStage]:choice.dataset.personaChoice}});
       document.querySelectorAll('[data-agent-avatar]').forEach(node=>node.innerHTML=avatarContent(node.dataset.agentAvatar,state.preferences?.values));
       document.querySelectorAll('[data-agent-persona-name]').forEach(node=>node.textContent=personaFor(node.dataset.agentPersonaName,state.preferences?.values)?.name || 'Role symbol');
+      document.querySelectorAll('.staff-badge [data-agent-persona]').forEach(node=>node.setAttribute('aria-label',`Edit ${personaFor(node.dataset.agentPersona,state.preferences?.values)?.name || 'agent'}'s avatar`));
+      renderBadgeDetails();
       dialog.querySelectorAll('[data-persona-choice]').forEach(node=>node.setAttribute('aria-pressed',String(node===choice)));
       status.textContent='Saved to your profile.';
     } catch(error) {const notice=dialog.querySelector('.form-error');notice.hidden=false;notice.textContent=error.message;status.textContent='Previous choice retained.';}
     finally {state.busy=false;controls.forEach(node=>node.disabled=false);}
   },true);
+}
+
+function renderBadgeDetails({ focus = false } = {}) {
+  const panel = $('command-agent-details');
+  if (!panel) return;
+  const activeId = panel.contains(document.activeElement) ? document.activeElement.id : null;
+  const detail = state.agentBadgeDetail;
+  const cases = state.deskMode === 'recorded' ? state.portfolioSummary?.items || state.cases : SCENARIO_CASES;
+  const caseRecords = state.current ? state.cases.map(c => c.id === state.current.id ? state.current : c) : state.cases;
+  panel.hidden = !detail;
+  panel.innerHTML = renderAgentBadgeDetails(detail, {
+    agents: agentPortfolio(cases), cases: state.deskMode === 'recorded' ? caseRecords : [],
+    preferences: state.preferences?.values, health: state.health, healthAt: state.healthAt,
+    error: state.healthError, unavailable: Boolean(state.loadError || state.portfolioError) && !cases.length,
+  });
+  $('desk-workspace').querySelectorAll('[data-agent-info]').forEach(button => button.setAttribute('aria-expanded', String(button.dataset.agentInfo === detail?.kind && button.dataset.infoAgent === detail?.stage)));
+  if (activeId) $(activeId)?.focus({preventScroll:true});
+  if (focus && detail) {
+    panel.scrollIntoView({block:'nearest'});
+    panel.querySelector('h3')?.focus({preventScroll:true});
+  }
+}
+
+async function refreshBadgeConnections() {
+  const request = ++badgeStatusRequest;
+  try {
+    const health = await api.health();
+    if (request !== badgeStatusRequest) return;
+    state.health = health; state.healthAt = new Date().toISOString(); state.healthError = null;
+  } catch {
+    if (request !== badgeStatusRequest) return;
+    state.health = {}; state.healthAt = null;
+    state.healthError = 'Setup status could not be checked. Access may be restricted or the service unavailable.';
+  }
+  const connections = badgeConnections(state.health);
+  $('desk-workspace').querySelectorAll('.badge-tools button').forEach(button => {
+    const c = connections[button.dataset.connection];
+    if (!c) return;
+    button.title = `${c.title}: ${c.state}`;
+    button.setAttribute('aria-label', button.title);
+    button.innerHTML = `<i class="${c.tone}" aria-hidden="true"></i>${c.short}${c.state !== 'Configured' ? `<small>${c.state === 'Test only' ? 'test only' : c.state === 'Not set up' ? 'not set' : 'unknown'}</small>` : ''}`;
+  });
+  if (state.agentBadgeDetail?.kind === 'connections') renderBadgeDetails();
+}
+
+async function openBadgeAuthority(id) {
+  await openCase(id, 'desk');
+  if (state.current?.id === id && state.tab === 'desk') $('case-authority')?.scrollIntoView({block:'start'});
 }
 
 function inlineAgentCase() {
@@ -311,7 +364,7 @@ function mountAgentCase() {
   if (inlineAgentCase()) $("command-agent-content").append($("case-workspace"));
 }
 function focusAgentWorkspace() {
-  $("desk-workspace").querySelector(".command-specialists")?.scrollIntoView({block:"start"});
+  $('command-agent-panel')?.scrollIntoView({block:'nearest'});
   $(inlineAgentCase() ? "agent-heading" : "agent-start-heading")?.focus({preventScroll:true});
 }
 function renderDeskAgent() {
@@ -319,11 +372,13 @@ function renderDeskAgent() {
   // Move the existing case node before replacing the panel so its listeners survive.
   $("workspace").append($("case-workspace"));
   $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase());
-  for (const button of $("desk-workspace").querySelectorAll(".command-agent")) {
+  for (const button of $("desk-workspace").querySelectorAll(".staff-badge [data-desk-agent]")) {
     const selected = button.dataset.deskAgent === state.deskAgent;
-    button.setAttribute("aria-pressed", String(selected));
     button.setAttribute("aria-expanded", String(selected));
-    button.querySelector("b").textContent = selected ? "Workspace open ↓" : "Open workspace →";
+    if (button.querySelector('[data-workspace-label]')) {
+      button.querySelector('[data-workspace-label]').textContent = selected ? 'Workspace open' : 'Open workspace';
+      button.querySelector('[aria-hidden]').textContent = selected ? '↓' : '↗';
+    }
   }
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
@@ -358,12 +413,15 @@ function renderDesk({ playFalcon = false } = {}) {
     activity: state.portfolioActivity,
     appearanceMarkup: renderAppearanceShortcut(state.preferences?.values),
     preferences: state.preferences?.values,
+    health: state.health, healthAt: state.healthAt, healthError: state.healthError,
+    agentDetail: state.agentBadgeDetail,
     playFalcon: flightPlaying,
     reducedMotion: motionIsReduced(),
     expandedMap: mapOpen,
   });
   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
   restoreAgentStartDraft(); mountAgentCase();
+  renderBadgeDetails();
   if (mapOpen) $("command-map-dialog")?.showModal();
   mapExperience.connect(desk);
   const focusScope = mapOpen ? $("command-map-dialog") : desk;
@@ -1205,6 +1263,21 @@ function bindEvents() {
   $("desk-workspace").addEventListener("click", (event) => {
     if (event.target.closest("#case-workspace")) return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
+    if (control.dataset.agentInfo) {
+      const same = state.agentBadgeDetail?.kind === control.dataset.agentInfo && state.agentBadgeDetail?.stage === control.dataset.infoAgent;
+      state.agentBadgeDetail = same ? null : {kind:control.dataset.agentInfo, stage:control.dataset.infoAgent, caseId:state.current?.id || ''};
+      badgeReturnFocus = `[data-agent-info="${control.dataset.agentInfo}"][data-info-agent="${control.dataset.infoAgent}"]`;
+      renderBadgeDetails({focus:!same});
+      if (!same && control.dataset.agentInfo === 'connections') refreshBadgeConnections();
+      return;
+    }
+    if (control.hasAttribute('data-close-agent-info')) {
+      state.agentBadgeDetail = null; renderBadgeDetails();
+      $('desk-workspace').querySelector(badgeReturnFocus)?.focus({preventScroll:true}); return;
+    }
+    if (control.hasAttribute('data-badge-refresh')) {refreshBadgeConnections();return;}
+    if (control.hasAttribute('data-badge-settings')) {openSettings('administration',true,null,'integrations');return;}
+    if (control.dataset.badgeAuthority) {openBadgeAuthority(control.dataset.badgeAuthority).catch(showError);return;}
     if(control.dataset.agentExample) { const field=$("agent-start-message");if(field){field.value=control.dataset.agentExample;field.focus();}return; }
     if (control.hasAttribute('data-workspace-appearance')) { workspaceAppearance.open(control); return; }
     if (control.dataset.settingKey) { saveShortcutPreference(control.dataset.settingKey, control.dataset.settingValue, control); return; }
@@ -1227,7 +1300,7 @@ function bindEvents() {
           openDesk();
           if (state.page === "desk") {
             $("desk-workspace").querySelector(".command-specialists")?.scrollIntoView({block:"start"});
-            $("desk-workspace").querySelector(`.command-agent[data-desk-agent="${stage}"]`)?.focus({preventScroll:true});
+            $("desk-workspace").querySelector(`.badge-launch[data-desk-agent="${stage}"]`)?.focus({preventScroll:true});
           }
         }
         else openCase(state.current.id, `agent-${control.dataset.deskAgent}`).catch(showError);
@@ -1239,7 +1312,7 @@ function bindEvents() {
       if (state.deskMode === "recorded") renderDeskAgent(); else renderDesk();
       updateUrl("push");
       if (state.deskAgent !== "all") focusAgentWorkspace();
-      else $("desk-workspace").querySelector(".command-agent")?.focus({preventScroll:true});
+      else $("desk-workspace").querySelector(".badge-launch")?.focus({preventScroll:true});
     }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
@@ -1251,6 +1324,10 @@ function bindEvents() {
     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
   });
   $("desk-workspace").addEventListener("change", (event) => {
+    if (event.target.id === 'badge-authority-case' && state.agentBadgeDetail) {
+      state.agentBadgeDetail.caseId = event.target.value; renderBadgeDetails();
+      $('badge-authority-case')?.focus({preventScroll:true}); return;
+    }
     if (!event.target.matches("[data-command-region]")) return;
     state.deskRegion = event.target.value; state.deskCase = "all";
     renderDesk(); updateUrl("replace");
@@ -1481,7 +1558,7 @@ async function boot() {
   });
   const principal = state.session.principal;
   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
-  try { state.health = await api.health(); } catch { state.health = {}; }
+  try { state.health = await api.health(); state.healthAt = new Date().toISOString(); } catch { state.health = {}; }
   $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
   await refreshCases();
   const params = new URL(location.href).searchParams; const id = params.get("case");
