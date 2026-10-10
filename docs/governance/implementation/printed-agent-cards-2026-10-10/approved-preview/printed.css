@@ -1,0 +1,21 @@
+/* Review only: transparent portraits and quieter, printed card surfaces. */
+.printed .staff-badge{border-color:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:7px;background:color-mix(in srgb,var(--white) 20%,transparent);box-shadow:none}
+.printed .staff-badge::before{height:1px;opacity:.32}
+.printed .compact-portrait{background:transparent;border:0;padding-bottom:0}
+.printed .compact-face{width:96px;height:96px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.printed .staff-badge .specialist-avatar.compact-photo{width:96px;height:96px;background:transparent}
+.printed .compact-photo img{width:96px;height:96px;object-fit:contain;filter:none;box-shadow:none}
+.printed .compact-photo>span{border-radius:0;background:transparent}
+.printed .compact-id{color:#000}
+.printed .compact-id i{background:currentColor}
+.printed .edit-avatar{color:var(--muted)}
+.printed .edit-avatar:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.printed .badge-tools>button{background:transparent;border-color:color-mix(in srgb,var(--line) 65%,transparent)}
+.printed .badge-launch{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 0;min-height:30px}
+.printed .badge-launch:hover{background:color-mix(in srgb,var(--workspace-brand-ink) 5%,transparent)}
+.printed .badge-launch[aria-expanded=true]{background:transparent;color:var(--workspace-brand-accent);border-top-color:var(--workspace-brand-accent)}
+.printed .staff-badge:has(.badge-launch[aria-expanded=true]){background:color-mix(in srgb,var(--workspace-brand-accent) 4%,transparent)}
+.printed .badge-launch:focus-visible{outline-color:var(--ink);outline-offset:2px}
+html[data-visual-style][data-appearance] .editorial-v2 .compact.printed .staff-badge.is-working .compact-face{animation:none!important}
+html[data-appearance=dark] .printed .compact-id{color:var(--saqr-wordmark-ink)}
+/* The avatar stays still. Only the small working-status dot pulses. */

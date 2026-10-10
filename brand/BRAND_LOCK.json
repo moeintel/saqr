@@ -1,18 +1,18 @@
 {
-  "version": "14.16",
+  "version": "14.17",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "User-approved About landing rename and navigation placement below Settings; smaller commercial-authority and workspace-details footer at the sidebar bottom.",
+  "scope": "Approved compact printed specialist cards and About font assets within cards and agent workspaces.",
   "approval": {
-    "source": "Direct user instruction on 10 October 2026: call Introduction About, keep it as the landing under Settings, and make commercial authority / workspace details smaller at the bottom.",
-    "record": "docs/governance/implementation/about-navigation-2026-10-10/APPROVED_SCOPE.json"
+    "source": "User approval of v4 printed card preview, with instruction to use workspace formatted text like About.",
+    "record": "docs/governance/implementation/printed-agent-cards-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.15",
-    "file": "history/BRAND_LOCK.v14.15.json",
-    "sha256": "52858babeb70f2e31917c545575c150ecef6be4a407a8e70441e3434cda10fc7"
+    "version": "14.16",
+    "file": "history/BRAND_LOCK.v14.16.json",
+    "sha256": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d"
   },
   "character": {
     "name": "Al-Hurr",
@@ -485,7 +485,7 @@
       "Saved appearance choices persist across refresh.",
       "Presentation choices do not alter data, permissions or sourcing behavior.",
       "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
-      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions.",
+      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still except the small confirmed-work status dot on approved specialist cards. Personal or system reduced motion disables all map movement and colour transitions.",
       "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles.",
       "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
     ],
@@ -567,7 +567,7 @@
     "reference": "User-supplied AgentCTRL starter-agent screenshot and local AgentCTRL originals; selected Alex sample 2 as the style master.",
     "invariants": [
       "Professional stylized 3D human/robot characters share the selected Alex finish, proportions and lighting. Robotic anatomy varies coherently across half faces, optical eyes/ears, jaws/necks, hands and forearms. Every character has visible robotic anatomy, true transparent alpha and a Saqr falcon/Cinzel chest badge.",
-      "Employee-badge cards place portrait above specialist role, purpose and actual recorded work status. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
+      "Printed compact cards place transparent portrait above specialist role and actual recorded work; purpose remains available as title help. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
       "Use shared theme surfaces. Portrait selection never changes agent authority or sourcing logic.",
       "Five role portraits are the defaults; an explicit role-symbol choice remains available."
     ],
@@ -581,7 +581,7 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five compact employee badges in one desktop row; transparent portrait, Saqr mark and full specialist role, without human persona names.",
+      "layout": "Five compact printed cards in one desktop row: transparent portrait directly on the shared surface, no circle, coloured portrait panel, shadow or halo. Falcon plus 01\u201305, full specialist role, purpose in help text, one current-work line and one workspace action.",
       "controls": [
         "Direct existing 15-avatar or role-symbol picker",
         "Saved work with case destinations and saved timestamps",
@@ -591,7 +591,10 @@
       ],
       "authority": "Per case and action, not a global L1/L2/L3 score. Badge inspectors never grant permissions.",
       "connections": "Setup signals from the existing runtime endpoint. Missing or denied status is unknown; configured is not a connectivity test; sandbox email is test-only.",
-      "appearance": "Shared three palettes, Light/Dark, three visual styles and reading-size increments. The map, primary logo and global typography are outside this change."
+      "appearance": "Three shared palettes, Light/Dark and reading-size increments. About\u2019s existing Source Serif bold heading and Inter supporting assets in cards and agent workspaces, at compact sizes. Main map, logo, sidebar and global fonts remain unchanged.",
+      "work": "Working status requires the matching confirmed role, active case processing and an unexpired lease; labelled development fixtures may demonstrate it. Waiting, saved, stopped, unknown and stale states are still. Existing backend only confirms independent Market Research execution; other roles remain still unless confirmed data exists.",
+      "scopeDots": "Preparation / permitted routine work / commercial commitments. Only the first two may fill from saved case scope. Commitments remain with the buyer. Work status and setup signals do not grant permission.",
+      "motion": "Only the small confirmed-work status dot pulses. Portraits and card chrome stay still. Quiet and OS reduced motion suppress the pulse."
     },
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged."
   },

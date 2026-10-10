@@ -43,17 +43,17 @@ test('opening a specialist retains unrelated recorded cases in the Command dashb
 });
 
 
-test('five staff badges retain the role name, purpose and recorded status',()=>{
+test('five printed badges retain role identity, purpose help and recorded status',()=>{
  const html=renderSourcingDesk([]);
  for(const persona of PERSONAS.filter(item=>item.stage)){
   assert.equal(personaFor(persona.stage).name,persona.name);
   assert.doesNotMatch(html,new RegExp(`>${persona.name}<`));
   assert.match(html,new RegExp(persona.src));
  }
- assert.equal((html.match(/class="specialist-avatar badge-photo"/g)||[]).length,5);
- for(const agent of AGENTS)assert.ok(html.includes(`<strong>${agent.name.replaceAll('&','&amp;')}</strong>`));
- assert.equal((html.match(/class="badge-job"/g)||[]).length,5);
- assert.match(html,/No recorded work/);
+ assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,5);
+ for(const agent of AGENTS)assert.ok(html.includes(`${agent.name.replaceAll('&','&amp;')}</h2>`));
+ assert.equal((html.match(/class="compact-title" title=/g)||[]).length,5);
+ assert.match(html,/Open a workspace to start/);
  assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
 });
 

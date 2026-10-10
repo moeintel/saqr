@@ -5,8 +5,8 @@ import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
 import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-role-labels";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-role-labels";
-import { badgeConnections, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-role-labels";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-printed-cards";
+import { badgeConnections, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-printed-cards";
 import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-role-labels";
 import {
   decisionState,
