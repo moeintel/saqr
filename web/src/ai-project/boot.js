@@ -1,4 +1,4 @@
-import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-engraved-branding';
+import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-core-falcon-variants';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');

@@ -5,8 +5,9 @@ export const projectPalettes = {
 };
 export const projectAppearanceDefaults = {style:'editorial',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'default',density:'dense',swapped:false};
 export const projectAppearanceKey = 'saqr.projectAppearance.v1';
-export const logoTreatments = [['compact','Compact','Falcon beside the name'],['watermark','Soft falcon','Larger falcon behind the name'],['relief','Paper relief · Center','Detailed relief behind the name'],['relief-left','Paper relief · Left','Detailed relief beside the name']];
+export const logoTreatments = [['compact','Compact','Falcon beside the name'],['watermark','Soft falcon','Larger falcon behind the name'],['large','Large falcon','Original falcon enlarged beside the name'],['reversed','Reversed colors','Compact with the two logo colours reversed']];
 export function normalizeLogoTreatment(value) {
+  if (value === 'relief' || value === 'relief-left') return 'large';
   return logoTreatments.some(([key])=>key === value) ? value : 'compact';
 }
 // One nonmodal panel for both personal appearance controls. Keep preview rollback

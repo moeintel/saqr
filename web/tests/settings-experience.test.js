@@ -148,15 +148,13 @@ test('Branding is available as a personal page and preserves the selected concep
   assert.equal(canReadSettings('branding',[]),true);
   assert.deepEqual(resolveSettingsRoute('academic','branding'),{workspace:'personal',section:'branding'});
   const html=render('branding',{roles:[]});
-  assert.match(html,/Selected Saqr Cinzel paper-relief signature/);
+  assert.match(html,/Selected Saqr Cinzel large-falcon signature/);
   assert.match(html,/href="\/src\/branding\/selected-concept.html" download="saqr-selected-concept.html"/);
   assert.doesNotMatch(html,/<iframe/);
   const portable=readFileSync(new URL('../src/branding/selected-concept.html',import.meta.url),'utf8');
-  const embeddedArt=[...portable.matchAll(/data:image\/(?:svg\+xml|png);base64,([A-Za-z0-9+/=]+)/g)].map(match=>Buffer.from(match[1],'base64'));
-  for (const file of ['saqr-detailed-relief-v3.svg','saqr-detailed-relief-ring-free.png']) {
-    const asset=readFileSync(new URL('../src/assets/'+file,import.meta.url));
-    assert.ok(embeddedArt.some(bytes=>bytes.equals(asset)),file);
-  }
+  const embeddedArt=[...portable.matchAll(/data:image\/png;base64,([A-Za-z0-9+/=]+)/g)].map(match=>Buffer.from(match[1],'base64'));
+  assert.equal(embeddedArt.length,2);
+  for(const bytes of embeddedArt) assert.deepEqual(bytes,readFileSync(new URL('../src/assets/saqr-core-icon.png',import.meta.url)));
   const embeddedFont=portable.match(/data:font\/ttf;base64,([A-Za-z0-9+/=]+)/)[1];
   assert.deepEqual(Buffer.from(embeddedFont,'base64'),readFileSync(new URL('../src/assets/fonts/Cinzel-Variable.ttf',import.meta.url)));
   assert.match(html,/href="\/src\/branding\/original-paper-relief-concept.html"/);
