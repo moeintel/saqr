@@ -115,14 +115,26 @@ test("completion fallback and expired refresh remove transient layers", async ()
   assert.equal(next.removed, true);
 });
 
-test("resize rejects corrupt storage and preserves current layout as minimum", () => {
+test("resize rejects corrupt storage and uses the approved shorter starting height", () => {
   for (const raw of [null, "bad", "null", '{"width":-99,"height":"400"}', '{"width":1e999}']) {
     assert.deepEqual(readMapSize(raw), { width: 0, height: 0 });
   }
   const base = mapGeometry(1100, { width: -900, height: NaN });
   assert.equal(base.width, (1100 - 16) * 9 / 14);
-  assert.equal(base.height, 520);
-  assert.equal(base.minimumHeight, 520);
+  assert.equal(base.height, 416);
+  assert.equal(base.minimumHeight, 416);
+});
+
+test("the shorter map keeps its width and restores saved enlargement above the new starting height", () => {
+  const minimum = mapGeometry(400);
+  assert.equal(minimum.height, 272);
+  assert.equal(minimum.width, 384 * 9 / 14);
+  const baseline = mapGeometry(1100);
+  const saved = readMapSize('{"width":48,"height":48}');
+  const restored = mapGeometry(1100, saved);
+  assert.equal(restored.width, baseline.width + 48);
+  assert.equal(restored.height, 464);
+  assert.deepEqual(saved, { width: 48, height: 48 });
 });
 
 test("maximum map preserves usable work width and has no empty added height", () => {
@@ -164,7 +176,7 @@ test("pointer resize captures drag, clamps minima and maxima, and saves on cance
     events.pointerdown(event);
     events.pointermove({ ...event, clientX: -900, clientY: -900 });
     assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "520px");
+    assert.equal(styles.get("--command-map-height"), "416px");
     events.pointermove({ ...event, clientX: 9000, clientY: 9000 });
     assert.equal(styles.get("--command-map-width"), "804px");
     events.pointercancel(event);
@@ -174,7 +186,7 @@ test("pointer resize captures drag, clamps minima and maxima, and saves on cance
   } finally { globalThis.ResizeObserver = previous; }
 });
 
-test("keyboard resize persists through rebuild; Home cannot shrink below the original", () => {
+test("keyboard resize persists through rebuild; Home restores the shorter starting size", () => {
   const previous = globalThis.ResizeObserver;
   globalThis.ResizeObserver = class { observe() {} disconnect() {} };
   try {
@@ -183,14 +195,14 @@ test("keyboard resize persists through rebuild; Home cannot shrink below the ori
     const press = key => events.keydown({ key, preventDefault() {} });
     press("ArrowRight"); press("ArrowDown");
     const width = styles.get("--command-map-width");
-    assert.equal(styles.get("--command-map-height"), "544px");
+    assert.equal(styles.get("--command-map-height"), "440px");
     experience.connect(root);
     assert.equal(styles.get("--command-map-width"), width);
     press("End");
     assert.equal(styles.get("--command-map-width"), "804px");
     press("Home"); press("ArrowLeft"); press("ArrowUp");
     assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "520px");
+    assert.equal(styles.get("--command-map-height"), "416px");
     assert.deepEqual(saved.at(-1), { width: 0, height: 0 });
     experience.stop();
     assert.equal(Object.keys(events).length, 0);
