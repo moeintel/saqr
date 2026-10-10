@@ -5,7 +5,7 @@ export const projectPalettes = {
 };
 export const projectAppearanceDefaults = {style:'editorial',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'default',density:'dense',swapped:false};
 export const projectAppearanceKey = 'saqr.projectAppearance.v1';
-export const logoTreatments = [['compact','Compact','Falcon beside the name'],['watermark','Soft falcon','Larger falcon behind the name'],['relief','Paper relief','White falcon with an open half-ring']];
+export const logoTreatments = [['compact','Compact','Falcon beside the name'],['watermark','Soft falcon','Larger falcon behind the name'],['relief','Paper relief','White falcon with an open half-ring behind the name']];
 export function normalizeLogoTreatment(value) {
   return logoTreatments.some(([key])=>key === value) ? value : 'compact';
 }
