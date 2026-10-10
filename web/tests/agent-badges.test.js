@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeConnections, renderAgentBadgeDetails } from '../src/agents/badges.js';
+import { badgeConnections, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
 import { PERSONAS } from '../src/agents/personas.js';
 
@@ -25,7 +25,7 @@ test('badge setup signals distinguish configured, not configured and unknown; sa
 
 test('Command badges show role-relevant tools and direct avatar access without nested button cards', () => {
   const html = renderSourcingDesk(cases, { health:{model_configured:true, search:{configured:false}, mailbox:'sandbox'} });
-  assert.equal((html.match(/class="staff-badge"/g)||[]).length, 5);
+  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
   assert.equal((html.match(/class="edit-avatar"/g)||[]).length, 5);
   assert.equal((html.match(/data-connection="model"/g)||[]).length, 5);
   assert.equal((html.match(/data-connection="search"/g)||[]).length, 1);
@@ -97,4 +97,59 @@ test('recorded work uses saved timestamps, escapes case content and links to the
   assert.match(html, /does not mean the agent is currently running/);
   assert.match(renderAgentBadgeDetails({kind:'work',stage:'outreach'}, {...context(),unavailable:true}), /Assignments could not be loaded/);
   assert.equal(renderAgentBadgeDetails({kind:'invalid',stage:'research'}, context()), '');
+});
+
+const workNow = Date.parse('2026-10-10T10:30:00Z');
+function workExample(stage = 'research', status = 'running') {
+  const name = {brief:'Sourcing Brief Agent',research:'Market Research Agent',comparison:'Commercial Intelligence Agent'}[stage];
+  const item = {status:'active',updated_at:'2026-10-10T10:30:00Z',active_authority_version:1,
+    mandate:{allowed_actions:stage==='comparison'?['compare_offers']:[]},
+    execution:{case_processing:true,confirmed_executing_role:name,lease_until:'2026-10-10T10:31:00Z'}};
+  const current = {item,step:{status,detail:'Checking saved sources.'}};
+  return {stage,name,current,assignments:[current]};
+}
+test('working badge requires a matching role and unexpired execution lease',()=>{
+  const agent=workExample();
+  assert.equal(badgeWork(agent,false,workNow).working,true);
+  agent.current.item.execution.confirmed_executing_role=null;
+  assert.equal(badgeWork(agent,false,workNow).working,false);
+  agent.current.item.execution.confirmed_executing_role=agent.name;
+  agent.current.item.execution.lease_until='2026-10-10T10:29:00Z';
+  assert.equal(badgeWork(agent,false,workNow).working,false);
+  assert.equal(badgeWork(agent,false,workNow).label,'Saved state');
+  delete agent.current.item.execution.lease_until;
+  assert.equal(badgeWork(agent,false,workNow).working,false);
+  agent.current.item.data_label='development_fixture';
+  assert.equal(badgeWork(agent,false,workNow).working,true);
+});
+test('waiting, saved, human decisions, stopped and unavailable cards never animate',()=>{
+  for(const status of ['waiting','needs_buyer','needs_detail','blocked','answer_ready','stopped'])
+    assert.equal(badgeWork(workExample('research',status),false,workNow).working,false);
+  assert.equal(badgeWork(workExample(),true,workNow).working,false);
+  const agent=workExample();agent.current.item.status='stopped';
+  assert.equal(badgeWork(agent,false,workNow).working,false);
+  assert.equal(badgeWork(agent,false,workNow).mode,0);
+});
+test('scope dots remain separate from work state and never include commercial commitments',()=>{
+  for(const status of ['waiting','needs_buyer','answer_ready']){
+    const agent=workExample('comparison',status);
+    assert.equal(badgeWork(agent,false,workNow).mode,2);
+    const html=renderAgentBadge(agent);
+    assert.equal((html.match(/<i class="on"><\/i>/g)||[]).length,2);
+    assert.match(html,/Commercial commitments stay with you/);
+  }
+  const agent=workExample('comparison','needs_buyer');agent.current.item.mandate.allowed_actions=[];
+  assert.equal(badgeWork(agent,false,workNow).mode,1);
+  delete agent.current.item.mandate;assert.equal(badgeWork(agent,false,workNow).mode,null);
+  assert.equal(badgeWork(workExample('brief'),false,workNow).mode,1,'brief preparation is not routine supplier work');
+});
+test('printed cards have one workspace action, ordered identity and escaped current work',()=>{
+  const agent=workExample('comparison','needs_buyer');agent.current.step.detail='Check <offer> & terms';
+  const html=renderAgentBadge(agent,{},'Compare costs');
+  assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
+  assert.match(html,/<b>05<\/b>/);
+  assert.match(html,/title="Compare costs"/);
+  assert.match(html,/Check &lt;offer&gt; &amp; terms/);
+  assert.match(html,/Last saved 10 Oct, 14:30 UAE time/);
+  assert.doesNotMatch(html,/>SAQR<|class="badge-job"|<offer>/);
 });

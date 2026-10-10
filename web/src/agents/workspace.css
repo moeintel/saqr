@@ -1,5 +1,5 @@
 /* One desktop specialist workspace. Theme, reading scale and navigation are shared. */
-.specialist-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:500 22px/1 Inter,sans-serif}
+.specialist-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:500 22px/1 SaqrIntroSans,Arial,sans-serif}
 .specialist-avatar img{width:100%;height:100%;object-fit:contain;object-position:center}
 .specialist-avatar:has(img){border-color:transparent;border-radius:0;background:transparent}
 .specialist-avatar.avatar-small{width:25px;height:25px;border-radius:7px;font-size:16px}
@@ -7,14 +7,14 @@
 html[data-visual-style] .editorial-v2 .agent-landing{display:block;max-width:1080px;margin:0 auto;padding:20px 28px 40px;min-height:calc(100vh - 45px);border:0;background:none}
 .agent-landing-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 html[data-visual-style] .editorial-v2 .agent-workspace-nav{display:flex;align-items:center;justify-content:center;gap:5px;border:0;padding:5px;margin:0 auto 22px;max-width:800px;background:var(--white);border:1px solid var(--line);border-radius:10px}
-html[data-visual-style] .editorial-v2 .agent-workspace-nav button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;padding:7px 9px;border:0;border-radius:6px;color:var(--muted);font:500 calc(11px + var(--reading-step,0px))/1.4 Inter,sans-serif;background:transparent;white-space:nowrap}
+html[data-visual-style] .editorial-v2 .agent-workspace-nav button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;padding:7px 9px;border:0;border-radius:6px;color:var(--muted);font:500 calc(11px + var(--reading-step,0px))/1.4 SaqrIntroSans,Arial,sans-serif;background:transparent;white-space:nowrap}
 html[data-visual-style] .editorial-v2 .agent-workspace-nav button[aria-current="page"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #00000008}
 html[data-visual-style] .editorial-v2 .agent-start{width:min(100%,700px);margin:46px auto 0}
 .agent-welcome{text-align:center;margin-bottom:25px}
-html[data-visual-style] .editorial-v2 .agent-welcome h1{font:400 calc(30px + var(--reading-step,0px))/1.25 var(--workspace-heading-face,Inter),Georgia,serif;letter-spacing:-.02em;margin:10px 0}
+html[data-visual-style] .editorial-v2 .agent-welcome h1{font:700 calc(30px + var(--reading-step,0px))/1.25 SaqrIntroSerif,Georgia,serif;letter-spacing:-.02em;margin:10px 0}
 .agent-welcome p{max-width:510px;margin:0 auto;color:var(--muted);line-height:1.65}
 html[data-visual-style] .editorial-v2 .agent-composer{padding:0;border:1px solid var(--line);background:var(--white);border-radius:12px;box-shadow:0 3px 12px #142a3b05;overflow:hidden;margin:0}
-html[data-visual-style] .editorial-v2 .agent-composer textarea{display:block;width:100%;border:0;background:transparent;color:var(--ink);padding:18px 18px 10px;min-height:90px;resize:vertical;box-shadow:none;font:400 calc(13px + var(--reading-step,0px))/1.7 Inter,sans-serif;border-radius:0}
+html[data-visual-style] .editorial-v2 .agent-composer textarea{display:block;width:100%;border:0;background:transparent;color:var(--ink);padding:18px 18px 10px;min-height:90px;resize:vertical;box-shadow:none;font:400 calc(13px + var(--reading-step,0px))/1.7 SaqrIntroSans,Arial,sans-serif;border-radius:0}
 html[data-visual-style] .editorial-v2 .agent-composer:focus-within{outline:2px solid var(--muted);outline-offset:2px}
 .agent-composer-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 12px 12px 18px}
 .agent-composer-footer>span{font-size:calc(10px + var(--reading-step,0px));color:var(--muted)}
@@ -31,13 +31,13 @@ html[data-visual-style] .editorial-v2 .agent-starters button{padding:8px 11px;bo
 .agent-saved-cases select{flex:1;min-width:0}
 html[data-visual-style] .editorial-v2 .agent-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 15px}
 .agent-heading>div{display:flex;align-items:center;gap:12px}
-html[data-visual-style] .editorial-v2 .agent-heading h2{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+html[data-visual-style] .editorial-v2 .agent-heading h2{font:700 calc(22px + var(--reading-step,0px))/1.3 SaqrIntroSerif,Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
 html[data-visual-style] .editorial-v2 .agent-heading p{max-width:670px;margin:0;font-size:calc(11px + var(--reading-step,0px));line-height:1.6;color:var(--muted)}
 html[data-visual-style] .editorial-v2 .agent-workspace{max-width:1120px;margin:0 auto;padding-top:18px}
 html[data-visual-style] .editorial-v2 .agent-brief-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:calc(10px + var(--reading-step,0px));border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 22px;background:none;color:var(--muted)}
 .specialist-conversation{max-width:800px;margin:0 auto 25px}
 .conversation-empty{padding:15px 4px 24px}
-.conversation-empty h3{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 12px}
+.conversation-empty h3{font:700 calc(22px + var(--reading-step,0px))/1.3 SaqrIntroSerif,Georgia,serif;margin:0 0 12px}
 .conversation-empty p{max-width:680px;margin:0 0 6px;line-height:1.7}
 .conversation-empty small{color:var(--muted)}
 .conversation-messages{max-height:520px;overflow-y:auto;scrollbar-width:thin;padding:0 4px}
@@ -64,7 +64,7 @@ html[data-visual-style] .editorial-v2 .command-agent>b{font-size:calc(10px + var
 .persona-options button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .persona-options button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px;background:var(--white)}
 .persona-options img{width:70px;height:70px;object-fit:contain}
-.persona-options strong{font:500 calc(10px + var(--reading-step,0px))/1.4 Inter,sans-serif}
+.persona-options strong{font:500 calc(10px + var(--reading-step,0px))/1.4 SaqrIntroSans,Arial,sans-serif}
 .persona-options .specialist-avatar{width:80px;height:88px;border:0;background:transparent}
 .persona-options small{min-height:13px;font-size:calc(9px + var(--reading-step,0px));line-height:1.4;color:var(--muted);text-align:center}
 .persona-recommended{font-size:calc(9px + var(--reading-step,0px));line-height:1.4;color:var(--ink);margin-top:auto;text-align:center}
@@ -116,7 +116,7 @@ html[data-visual-style] .editorial-v2 .agent-inline-launcher{max-width:none;min-
 .agent-inline-launcher .agent-landing-top{margin-bottom:0}
 html[data-visual-style] .editorial-v2 .agent-inline-launcher .agent-start{margin:0 auto;width:min(100%,700px)}
 .agent-inline-launcher .agent-welcome{margin-bottom:18px}
-.agent-inline-launcher .agent-welcome h2{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 8px;letter-spacing:-.015em}
+.agent-inline-launcher .agent-welcome h2{font:700 calc(22px + var(--reading-step,0px))/1.3 SaqrIntroSerif,Georgia,serif;margin:0 0 8px;letter-spacing:-.015em}
 .agent-inline-launcher .agent-welcome p{font-size:calc(11px + var(--reading-step,0px))}
 .agent-inline-launcher .agent-start-note{margin-bottom:16px}
 html[data-visual-style] .editorial-v2 .command-agent[aria-expanded="true"]{border-color:var(--ink);background:var(--paper)}
@@ -146,3 +146,6 @@ html[data-visual-style] .editorial-v2 .command-agent>b{align-self:stretch;border
 .agent-persona-dialog{padding:18px 22px}
 .agent-persona-dialog h2{font-size:20px}
 .agent-persona-dialog p{margin:8px 0;font-size:calc(11px + var(--reading-step,0px))}
+
+/* About typography, sized to the existing agent workspace rather than the landing hero. */
+html[data-visual-style] .editorial-v2 :is(.agent-landing,.agent-workspace,.command-agent-panel){font-family:SaqrIntroSans,Arial,sans-serif}

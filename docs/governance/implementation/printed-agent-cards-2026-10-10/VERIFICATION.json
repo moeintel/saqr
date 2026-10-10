@@ -1,0 +1,51 @@
+{
+  "status": "Verified",
+  "approval": "APPROVED_SCOPE.json",
+  "frontend": {
+    "syntax": "passed",
+    "tests": "163 passed",
+    "build": "passed"
+  },
+  "backend": {
+    "tests": "247 passed",
+    "warnings": "Existing Starlette TestClient/httpx deprecation warning; no failures"
+  },
+  "focused_tests": "23 passed, included in full frontend suite",
+  "browser": {
+    "actual_app": "http://127.0.0.1:4310/?view=desk&agent=brief",
+    "cards": 5,
+    "default_card_height_px": 290.09375,
+    "title_font": "SaqrIntroSerif, weight 700, 14px",
+    "workspace_heading": "SaqrIntroSerif, weight 700, 22px",
+    "support_font": "SaqrIntroSans",
+    "same_page_workspaces": "All five verified; one roster retained",
+    "drafts": "Preserved through inspector, avatar chooser and role switch; test draft removed without submission",
+    "avatar_options": "15 portraits plus role symbol; no persisted avatar change",
+    "console_errors": 0,
+    "themes": "All three palettes in Light/Dark at 1200px and Larger, equal card/footer positions, no horizontal overflow",
+    "larger_card_height_px": 384.46875,
+    "motion": "Confirmed working status dot only; real execution freshness and stopped/waiting/saved/unknown cases covered by tests; Quiet behaviour retained"
+  },
+  "review_only_controls": "Not copied to app; no sample playback, sample work or preview controls in product",
+  "core_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+  "brand_version": "14.17",
+  "brand_previous_sha256": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d",
+  "preserved_approval_preview": "approved-preview/",
+  "proof_files_local_only": [
+    "/Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/implemented-preview.png",
+    "/Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/implemented-workspaces.png"
+  ],
+  "runtime_data_committed": false,
+  "changed_source_sha256": {
+    "web/src/agents/badges.js": "80e8c4ecb793b2dcae2b62cb44969e5cbe53561ecba6e634ad1835af38ab51d0",
+    "web/src/agents/badges.css": "05aa96a1261e21fb8dfb1e33bf2e5278935dc3b6709150eddc1bb6bc91a0e662",
+    "web/src/agents/workspace.css": "6bdad735d1f01c0559be2741e3b9b419680b75e9ba7a0bab961e120b0209087c",
+    "web/src/cases/desk.js": "c418ce5cc59852524b432f3a9ffb52a843427addba15353110c0ef02324e8483",
+    "web/src/app.js": "1309855cee3b7204dede7a93e1d51e2ace0364206b99e60ad2a49d6a6b2eefe5",
+    "web/src/index.html": "6477d2e8565d2892bef3e4dd6d714c8eede94aaebf0d66c6d4e7ff735e226e0c",
+    "web/tests/agent-badges.test.js": "e5b79f70fbdc58ed353ca2e77747fc639a1a2a770b57fbad955e7eb8e23182c0",
+    "web/tests/agent-conversations.test.js": "a2ecb96a33e4484b0a5683a3f83aad0a8b2e93acbca1312981c4acad19f61bda",
+    "brand/BRAND_LOCK.json": "9d0b07d2308f9cd7252c9245573ec6688addafe71fc9da366430c6d26bade369",
+    "web/tests/brand-core.test.js": "6e0b00b7284d2b395b3ccc77abc2a469bd8315bff8d22c8a30f920c171e70a5a"
+  }
+}

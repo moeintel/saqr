@@ -1,0 +1,55 @@
+{
+  "revision": "v4 \u2014 transparent printed specialist cards",
+  "status": "Separate preview verified; product unchanged",
+  "syntax": "node --check review.js passed",
+  "focused_tests": "5/5 compact-badges.test.mjs passed",
+  "printed_surface": {
+    "portrait_background": "transparent",
+    "portrait_ring": "0px",
+    "card_shadow": "none",
+    "portrait_animation": "none",
+    "avatar_image_files": "unchanged"
+  },
+  "desktop": {
+    "minimum_width_px": 1200,
+    "default_height_px": 290.09375,
+    "larger_height_px": 384.46875,
+    "equal_card_heights": true,
+    "equal_footer_positions": true,
+    "horizontal_overflow": false
+  },
+  "themes": "All three palettes in Light/Dark at 1200px and Larger checked. Portraits remain transparent; no ring or horizontal overflow. Identity is black in Light and uses existing theme-derived light ink in Dark.",
+  "motion": {
+    "working_status_dot": "work-dot",
+    "portrait": "none",
+    "waiting": "none, zero working cards",
+    "quiet": "none on portrait and status"
+  },
+  "interactions": [
+    "Previous compact version selectable and preserves original ring",
+    "Research workspace opens in the same page",
+    "Avatar chooser opens with 15 portraits plus role symbol",
+    "No browser console errors"
+  ],
+  "preservation": [
+    "before/ original product files",
+    "history/v1-flat",
+    "history/v2-employee",
+    "history/v3-compact"
+  ],
+  "product_tests": "Not run; no product code changed. Existing external focused tests passed.",
+  "core_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+  "brand_sha256": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d",
+  "preview_sha256": {
+    "index.html": "cbb90c767953082b36742b828b09985733dbd6db00d19cd4fcbec6114281c5a0",
+    "review.js": "88f4d91b502324fe302cfae073ee91c4ebdb6b9062f8adaba23e881204e1f1e9",
+    "compact-badges.js": "daef36dd2961c6fab2702c55e46b6a0ae9547675bd616735e4f01e2f53b67b9e",
+    "compact.css": "81cd421e96fde688f4b4678b422fde1d10e20b181440eaaa803dc8e5de978175",
+    "printed.css": "fcabe1bceb4cf0aed3f9c139412bbdfa954dbfebca00ce81766c65c9894315cb"
+  },
+  "screenshots": [
+    "printed-preview.png",
+    "printed-dark-preview.png"
+  ],
+  "review_url": "http://127.0.0.1:4344/"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-10",
+  "approval": "User: approved, but use the workspace formatted text like the About. Approval follows v4 transparent printed preview at 4344.",
+  "before": "Current product has taller staff cards with repeated SAQR text, purpose paragraphs and no current-work permission dots; workspace headings follow the appearance font.",
+  "after": "Approved v4 compact printed cards: transparent avatars, falcon/01\u201305, one current-work line, existing setup controls, case-scope dots, one same-page workspace action. Use About\u2019s existing Source Serif bold headings and Inter supporting text in cards and agent workspaces, preserving compact sizes and reading-scale increments.",
+  "required_sync": [
+    "web/src/agents/badges.js",
+    "web/src/agents/badges.css",
+    "web/src/agents/workspace.css",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/agent-badges.test.js",
+    "web/tests/agent-conversations.test.js",
+    "brand/BRAND_LOCK.json",
+    "brand/history/BRAND_LOCK.v14.16.json",
+    "This approved scope, preserved preview and verification record",
+    "web/tests/brand-core.test.js"
+  ],
+  "excluded": [
+    "Backend APIs, execution instrumentation, live connectors, model/search behaviour",
+    "Global autonomy ranks or new permissions; buyer commitments remain with buyer",
+    "New avatars, human persona labels, map/sidebar/main logo/About content and global fonts",
+    "Locked proposal, research scope, academic exports and mobile/tablet layout",
+    "Preview sample selector and playback controls are review-only and are not added to the product"
+  ],
+  "previous_version": {
+    "git_commit": "89587529381c99fb19278fd2eaeabeed3e6b9589",
+    "preservation": "before/ and prior Git commit; v14.16 brand history"
+  },
+  "baseline": {
+    "web/src/agents/badges.js": "d624492e9b4359a442b23ccad8158c4a98f31b421491d46af2351e2f5703c1a5",
+    "web/src/agents/badges.css": "b7726314a7e16938b78c57585067e2e578696ab79949e0575731e1629de90cb7",
+    "web/src/agents/workspace.css": "62e896b77a8fff836563a8cb30eb0eb18127af453a7d963b0264999a1af5175a",
+    "web/src/cases/desk.js": "f76625479d88608eef56c19010cbb5776a85d11a53c0703e946dd7c80a72875c",
+    "web/src/app.js": "edb7f163512638d3738623a3319bfa7f45f16736cfafd83b25b7c1d1d3f0cc3d",
+    "web/src/index.html": "ad32e8cba920cca55535987d403f739d3cd838562cadfeb9ba07a1d0f77c04ae",
+    "web/tests/agent-badges.test.js": "aa0844223e85d448ca5a258361182f959550dd37b5dd37c693cb0af75827577a",
+    "web/tests/agent-conversations.test.js": "4117c47c23f2985007db573f590589bf671b0baee34e75b74f7bce41a3879e1d",
+    "brand/BRAND_LOCK.json": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d",
+    "web/tests/brand-core.test.js": "904c5b806cab0aebf5cd458b3c9bdf41ca3fdb72d0e4c26f16e174fcd9e1da2c"
+  },
+  "core_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+  "status": "Approved implementation verified",
+  "implementation_notes": [
+    "About typography reuses the existing SaqrIntroSerif 700 and SaqrIntroSans font assets; no new font downloads or global typography changes.",
+    "Confirmed Brief preparation fills only the preparation dot, not the routine-work dot.",
+    "Command heading specificity verified against the real shell; source styles and actual computed fonts match."
+  ]
+}

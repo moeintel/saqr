@@ -1,0 +1,66 @@
+{
+  "status": "Separate review preview; awaiting bounded design approval before product changes",
+  "base": "89587529381c99fb19278fd2eaeabeed3e6b9589",
+  "request": "More transparent, printed feel for the agents; retain compact current-work cards and useful controls",
+  "before": "v3 compact badge: coloured portrait header, circular frame and halo, gradient card surface and filled workspace button.",
+  "after": "Same compact geometry and controls; transparent portrait directly on a lightly tinted card, no coloured header/ring/shadow/halo, fine border and transparent workspace action. Small status dot pulses only during confirmed work.",
+  "required_synchronization": [
+    "web/src/agents/badges.js: compact markup; scope summary from current case permissions; work text and animation state from existing confirmed/fresh execution and recorded updates",
+    "web/src/agents/badges.css: printed compact appearance, transparent portraits, theme-legible icon/number and working-status-only motion; respect Quiet and system reduced motion",
+    "web/src/cases/desk.js: supply existing portfolio and recorded activity; update purpose lines only if the title help text uses the previewed wording",
+    "web/src/app.js: preserve same-page launch, drafts and inspector focus; reuse existing runtime refresh; cache versions as needed",
+    "web/src/index.html: cache version only if required",
+    "web/tests/agent-badges.test.js and web/tests/agent-conversations.test.js: new markup plus focused scope, stale-state and animation eligibility checks",
+    "brand/BRAND_LOCK.json: approved compact-card appearance and motion exception, with predecessor and bounded approval record"
+  ],
+  "optional_excluded": [
+    "Global autonomy levels or permission editors inside cards; no new permission grants",
+    "New images, persona names or regenerated portraits",
+    "Backend execution instrumentation, new APIs, model calls or live provider setup",
+    "Map, sidebar, About, main logo, global typography, appearance controls or agent workspace redesign",
+    "Locked proposal, research methods, academic exports, mobile/tablet work"
+  ],
+  "core_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+  "preserved_files": {
+    "web/src/agents/badges.js": "d624492e9b4359a442b23ccad8158c4a98f31b421491d46af2351e2f5703c1a5",
+    "web/src/agents/badges.css": "b7726314a7e16938b78c57585067e2e578696ab79949e0575731e1629de90cb7",
+    "web/src/cases/desk.js": "f76625479d88608eef56c19010cbb5776a85d11a53c0703e946dd7c80a72875c",
+    "brand/BRAND_LOCK.json": "5280e1de5fe0a421becef86381d950d720e2888f3657f4775564fe2f04bdb06d"
+  },
+  "revision": "v4 \u2014 transparent printed specialist cards",
+  "inspiration": [
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/layout.tsx",
+      "details": "Inter supporting text; Source Serif 4 editorial headings. Use Saqr\u2019s existing font assets; Cinzel branding stays.",
+      "sha256": "f7e287bbc24d92c24a592752ec9b3c51d32398f4e3ccb62ee24f90129d765ffb"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/agents/page.tsx",
+      "details": "Thin gradient top rail, subtle border/shadow and colour wash. Current Fleet card is simpler than the supplied earlier employee-badge screenshot.",
+      "sha256": "723c6e99f41157aaf091f5c70ab8a3af8206abe96d0372000c147765df43ae0a"
+    },
+    {
+      "path": "/Users/moe/Desktop/MoeIntel/01 COMPANY/Products/AgentCTRL/Platform - Private/frontend/src/app/marketplace/page.tsx",
+      "details": "Portrait header, serif title, body wash and separated primary action.",
+      "sha256": "b7a1b51c07118f3ecb92fccf73988173effe0b7996aa4d373010a15a4db917e6"
+    },
+    {
+      "path": "/Users/moe/Desktop/Screenshot 2026-10-10 at 3.31.33\u202fPM.png",
+      "details": "User-provided employee-badge visual: circular portrait ring, corner pills and labelled metadata. The exact attachment path contains a narrow no-break space before PM."
+    }
+  ],
+  "adaptations": {
+    "identity": "Falcon plus 01\u201305, black in Light; theme-derived light ink in Dark so it remains legible on the transparent surface. No repeated SAQR lettering in card chrome; portrait chest badges retained.",
+    "height": "Default card approximately 290px, about 27% shorter than v2. Larger text grows naturally; all five stay in one desktop row.",
+    "autonomy": "Three dots summarise preparation / permitted routine work / commercial commitments. Only the first two can fill; commitments remain with the buyer. Unknown data shows no filled dots. Work status is separate; clicks inspect existing per-case controls.",
+    "truthfulness": "Real animation requires the matching confirmed executing role and a fresh lease; stopped/unavailable states never animate. Explicitly labelled review fixtures can demonstrate animation.",
+    "runtime_coverage": "The present backend confirms executing-role identity for independent Market Research. Other roles remain static unless a current confirmed-role signal exists; extending that backend coverage is outside this visual change.",
+    "motion": "Portrait stays still without a frame or halo. Only the small working-status dot pulses; waiting/saved/stopped/Quiet remain still.",
+    "demo": "Sample selector and finite Play example sequence exist only in this separate review. No model, API, search, profile save or supplier message is sent.",
+    "scope_logic": "Prepare/Assist is distinct from permitted routine work. Routine dots use existing role-relevant action permissions or confirmed research work, and do not bypass connection/action checks.",
+    "surface": "Avatar alpha remains unchanged. Card has a 20% shared-surface tint, fine border, no drop shadow, no coloured portrait rectangle and no opaque workspace button."
+  },
+  "previous_preview": "history/v3-compact",
+  "product_changed": false,
+  "review_url": "http://127.0.0.1:4344/"
+}
