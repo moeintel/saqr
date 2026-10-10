@@ -1,0 +1,31 @@
+{
+  "settings": {
+    "transparent": true,
+    "colors": "palette accent / palette ink",
+    "artwork": "saqr-detailed-relief-ring-free.png",
+    "copy": "ring-free engraved falcon"
+  },
+  "portable": {
+    "transparentBodyAndMain": true,
+    "maskAndDetailEmbedded": true,
+    "tint": ".18",
+    "detailOpacity": ".65",
+    "defaultPair": "Prussian Oxblood"
+  },
+  "aiOuterFrame": {
+    "transparent": true,
+    "pairedColors": true
+  },
+  "iconsOnly": {
+    "originalCoreMask": true,
+    "detailHidden": true,
+    "nameHidden": true
+  },
+  "rollback": {
+    "afterCancel": {
+      "appearance": "light",
+      "logo": "compact"
+    },
+    "savedPreferencesChanged": false
+  }
+}

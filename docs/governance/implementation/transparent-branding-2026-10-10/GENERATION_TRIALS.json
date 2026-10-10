@@ -1,0 +1,16 @@
+{
+  "mode": "built-in image_gen",
+  "trials": [
+    {
+      "prompt": "Use case: background-extraction. Edit target: the attached approved Saqr ivory paper relief falcon artwork. Produce a production PNG with genuine RGBA transparency for printing the relief directly on a software interface. Remove ONLY the flat rectangular paper backdrop around the sculpted falcon and open crescent ring, and the backdrop showing through the open negative spaces. Keep the falcon and ring as fully opaque neutral ivory objects with all original fine sculpted paper layers, graceful contours, eye, hooked beak, neck folds, delicate beveled highlights and soft internal relief shadows. Preserve the exact composition, silhouette, orientation, proportions and subtle premium paper relief look of the input. Do not redesign, sharpen into a different bird, simplify, flatten, tint yellow, introduce gold, or add outlines. The object surface should be warm white/neutral ivory rather than yellow cream. Edges must be exceptionally smooth with accurate antialiasing and clean alpha, no white rectangular plate, no checkerboard baked into pixels, no ragged fringes, no broad translucent haze or leftover patch. Only a very tight soft shadow immediately along relief edges is allowed. All canvas corners and exterior area fully transparent. No lettering, words, watermark, frames or background. Keep comfortable transparent margin around the entire ring and falcon; do not crop it.",
+      "output": "exec-707ab06d-fbf3-43a9-b5f8-1dba8820d41c.png",
+      "selected": false
+    },
+    {
+      "prompt": "Create a clean production cutout of exactly this ivory falcon and crescent-ring paper relief logo. Keep the same falcon silhouette, hooked beak, eye, inner layered-paper curves, large graceful open ring, proportions and pale neutral ivory shading. Re-render the same object cleanly as a single isolated physical cut-paper emblem on a genuinely transparent RGBA canvas. The cut edges must be smooth continuous precise curves, like a meticulously die-cut paper object. The interior paper sculpture stays opaque with its relief highlights and internal shadows. Everything outside those precisely defined object edges, including the gap between ring and falcon and all four corners, must have alpha zero. Absolutely no exterior shadow, halo, fuzz, scraps, spray, speckling, residual paper background, white glow or semi-transparent fringe. No background plane, no text. Do not make a flat silhouette: retain the elegant three-dimensional paper detail inside the exact boundary. Neutral ivory-white, no yellow tint. Complete uncropped logo with 8 percent transparent padding.",
+      "output": "exec-08c2e9c4-41c5-4504-9600-78ac32bb2d3d.png",
+      "selected": false
+    }
+  ],
+  "selection": "Earlier raster cutouts and the manual SVG outline were superseded before publication. The user then supplied the original selected-concept HTML and requested regeneration without the ring. SELECTED_REGENERATION.json records the selected built-in image_gen edit from that exact embedded source."
+}
