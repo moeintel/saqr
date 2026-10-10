@@ -30,7 +30,7 @@ test('agents can start a direct task or continue a saved case; stopped cases sta
   assert.match(renderAgentLauncher([data],'research'),/agent-launch-form/);
   assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
   assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
-  assert.match(renderAgentLauncher([],'research'),/exploratory brief/);
+  assert.match(renderAgentLauncher([],'research'),/Your request is saved as a case/);
 });
 
 test('each redesigned launcher retains its task controls, examples and active saved-case continuation', () => {
@@ -53,8 +53,9 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(html,/Photography &lt;brief&gt;/);
     assert.doesNotMatch(html,/option value="(?:stopped|illustrative)"/);
   }
-  assert.match(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
-  assert.match(renderAgentPanel([],'research',{},true),/Workspace<\/b> · Saved case/);
+  assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
+  assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
+  assert.match(renderAgentPanel([],'research',{},true),/command-agent-context/);
   assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Close agent workspace"/);
 });
 

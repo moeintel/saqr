@@ -18,7 +18,7 @@ test('the current brand authority agrees with the application font and preserved
   assert.equal(hash(font),'f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34');
   assert.equal(lock.wordmark.applicationFont.sha256,hash(font));
   assert.equal(lock.wordmark.applicationFont.file,'../web/src/assets/fonts/Cinzel-Variable.ttf');
-  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.20.json');
+  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.21.json');
   assert.equal(lock.previousVersion.sha256,hash(readFileSync(new URL('../../brand/'+lock.previousVersion.file,import.meta.url))));
   assert.equal(lock.officialAssets.applicationEmblem.sha256,hash(core));
   const relief=readFileSync(new URL('../../brand/'+lock.officialAssets.applicationDetailedRelief.file,import.meta.url));

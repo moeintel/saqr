@@ -107,10 +107,9 @@ html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header h1
 .agent-composer textarea::placeholder{color:var(--muted);opacity:1}
 /* The selected specialist opens within Command, beneath its existing roster. */
 .command-specialists{scroll-margin-top:20px}
-.command-agent-panel{margin:28px 7px 0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.command-agent-panel{margin:24px 7px 0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
 .command-agent-panel[hidden]{display:none}
-.command-agent-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 22px;border-top:1px solid var(--line);font-size:calc(10px + var(--reading-step,0px)*.5);color:var(--muted)}
-.command-agent-panel-head b{font-weight:500;color:var(--ink)}
+.command-agent-panel-head{display:flex;align-items:start;justify-content:flex-end;height:26px;margin-bottom:5px;padding:0;border:0;color:var(--muted)}
 html[data-visual-style] .editorial-v2 .agent-inline-launcher{max-width:none;min-height:0;padding:0;background:transparent}
 .agent-inline-launcher .agent-landing-top{margin-bottom:0}
 .agent-inline-launcher .agent-welcome p{font-size:calc(11px + var(--reading-step,0px))}
@@ -159,3 +158,16 @@ html[data-visual-style] .editorial-v2 .agent-workspace>.agent-workspace-nav{widt
 html[data-appearance=dark] :is(.agent-launcher,.agent-workspace){--workspace-link:color-mix(in srgb,var(--workspace-brand-ink) 40%,var(--ink));--workspace-accent:color-mix(in srgb,var(--workspace-brand-accent) 50%,var(--ink))}
 /* About typography, sized to the existing agent workspace rather than the landing hero. */
 html[data-visual-style] .editorial-v2 :is(.agent-landing,.agent-workspace,.command-agent-panel){font-family:SaqrIntroSans,Arial,sans-serif}
+
+/* Saved work, limits and setup stay below the conversation. */
+.workspace-support{display:grid;grid-template-columns:140px minmax(0,760px);gap:0 28px;justify-content:center}
+.workspace-support>div,.workspace-support>section{grid-column:2;min-width:0}
+.workspace-context{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px;margin-top:28px;align-items:start;padding-bottom:4px}
+.workspace-context article{min-width:0}.workspace-context h3{font:500 calc(10px + var(--reading-step)*.5)/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted);margin:0 0 8px}
+.workspace-context strong{display:block;font:500 calc(11px + var(--reading-step)*.5)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--ink)}.workspace-context strong small{font:inherit;font-size:calc(9px + var(--reading-step)*.5);font-weight:400;color:var(--muted)}
+.workspace-context p{font:400 calc(10px + var(--reading-step)*.5)/1.6 SaqrIntroSans,Arial,sans-serif;color:var(--muted);margin:7px 0 9px}.workspace-context button{border:0;background:transparent;color:var(--badge-stat-ink);padding:2px 0;font:500 calc(10px + var(--reading-step)*.5)/1.4 SaqrIntroSans,Arial,sans-serif}
+.workspace-context button:hover{text-decoration:underline;text-underline-offset:4px}.connection-state.limited{color:var(--workspace-brand-accent)}
+.command-specialists .workspace-inspector.badge-details{padding:18px 0 0;margin-top:22px;border-top:1px solid var(--line)!important}
+.workspace-inspector .detail-head h3{font-size:20px}.workspace-inspector .detail-head .detail-kicker{display:none}.workspace-inspector .detail-head button{font-size:10px}
+
+.command-agent-panel .workspace-role{color:var(--badge-stat-ink)}

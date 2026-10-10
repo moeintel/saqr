@@ -3,11 +3,11 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-ro
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-workspace-refinement";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-compact-workspace";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-command-overview";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-badge-refinement";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails } from "./agents/badges.js?v=20261011-badge-refinement";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-refinement";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-compact-workspace";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-compact-workspace";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-compact-workspace";
 import {
   decisionState,
   importantRequirements,
@@ -364,6 +364,7 @@ function refreshBadgeFigures() {
     if(focused)card.querySelector('.badge-metrics').focus({preventScroll:true});
   }
   syncBadgeMotion();
+  renderBadgeContext();
   if(state.agentBadgeDetail?.kind==='metrics')renderBadgeDetails();
 }
 async function loadBadgeRecords() {
@@ -387,6 +388,8 @@ async function loadBadgeRecords() {
   }));
 }
 function renderBadgeDetails({ focus = false } = {}) {
+  if(state.deskMode==='recorded'&&state.agentBadgeDetail?.stage!==state.deskAgent)state.agentBadgeDetail=null;
+  renderBadgeContext();
   const panel = $('command-agent-details');
   if (!panel) return;
   const activeId = panel.contains(document.activeElement) ? document.activeElement.id : null;
@@ -404,6 +407,19 @@ function renderBadgeDetails({ focus = false } = {}) {
   if (focus && detail) {
     panel.scrollIntoView({block:'nearest'});
     panel.querySelector('h3')?.focus({preventScroll:true});
+  }
+}
+
+function renderBadgeContext() {
+  const host=$('command-agent-context');
+  if(!host)return;
+  const cases=state.portfolioSummary?.items||state.cases;
+  const agent=agentPortfolio(cases).find(a=>a.stage===state.deskAgent);
+  const html=renderAgentContext(agent,{health:state.health,unavailable:Boolean(state.loadError||state.portfolioError),detail:state.agentBadgeDetail});
+  if(host.innerHTML!==html) {
+    const focused=host.contains(document.activeElement)?document.activeElement.dataset.agentInfo:null;
+    host.innerHTML=html;
+    if(focused)host.querySelector(`[data-agent-info="${focused}"]`)?.focus({preventScroll:true});
   }
 }
 
@@ -426,6 +442,7 @@ async function refreshBadgeConnections() {
     button.setAttribute('aria-label', `Inspect ${AGENTS.find(agent=>agent.stage===stage)?.name || 'agent'} connections: ${c.title}`);
     button.innerHTML = c.html;
   });
+  renderBadgeContext();
   if (state.agentBadgeDetail?.kind === 'connections') renderBadgeDetails();
 }
 
@@ -469,13 +486,10 @@ function renderDeskAgent() {
   for (const button of $("desk-workspace").querySelectorAll(".staff-badge [data-desk-agent]")) {
     const selected = button.dataset.deskAgent === state.deskAgent;
     button.setAttribute("aria-expanded", String(selected));
-    if (button.querySelector('[data-workspace-label]')) {
-      button.querySelector('[data-workspace-label]').textContent = selected ? 'Workspace open' : 'Open workspace';
-    }
   }
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
-  restoreAgentStartDraft(); mountAgentCase();
+  restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails();
 }
 function renderDesk({ playFalcon = false } = {}) {
   const desk = $("desk-workspace");
@@ -1383,12 +1397,21 @@ function bindEvents() {
     refreshPortfolio({ preserve: false }).catch(() => {});
   });
   bindAgentPersonas();
-  $("desk-workspace").addEventListener("click", (event) => {
+  $("desk-workspace").addEventListener("click", async (event) => {
     if (event.target.closest("#case-workspace")) return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
     if (control.dataset.agentInfo) {
+      const stage=control.dataset.infoAgent;
+      if(state.deskMode==='recorded'&&state.deskAgent!==stage) {
+        if(!canNavigate())return;
+        if(inlineAgentCase()) {
+          try { await openCase(state.current.id,`agent-${stage}`); } catch(error) { showError(error); return; }
+        } else { state.deskAgent=stage; renderDeskAgent(); updateUrl('push'); }
+      }
       const same = state.agentBadgeDetail?.kind === control.dataset.agentInfo && state.agentBadgeDetail?.stage === control.dataset.infoAgent;
-      state.agentBadgeDetail = same ? null : {kind:control.dataset.agentInfo, stage:control.dataset.infoAgent, caseId:state.current?.id || ''};
+      const cases=state.portfolioSummary?.items||state.cases;
+      const caseId=control.dataset.infoCase||state.current?.id||agentPortfolio(cases).find(a=>a.stage===stage)?.current?.item.id||'';
+      state.agentBadgeDetail = same ? null : {kind:control.dataset.agentInfo, stage, caseId};
       badgeReturnFocus = `[data-agent-info="${control.dataset.agentInfo}"][data-info-agent="${control.dataset.infoAgent}"]`;
       renderBadgeDetails({focus:!same});
       if (!same && control.dataset.agentInfo === 'connections') refreshBadgeConnections();
