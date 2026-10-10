@@ -1,18 +1,18 @@
 {
-  "version": "14.4",
+  "version": "14.5",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Fixed Saqr lettering, three original falcon treatments, distinct theme colours and a padded centered shared sidebar logo.",
+  "scope": "Centered transparent white relief falcon and decorative open ring behind the fixed Saqr wordmark; other treatments retained.",
   "approval": {
-    "source": "Direct user correction and continued autonomous implementation authorization, 10 October 2026",
-    "record": "docs/governance/implementation/falcon-appearance-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct approval with centered-behind placement correction, 10 October 2026",
+    "record": "docs/governance/implementation/centered-relief-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.3",
-    "file": "history/BRAND_LOCK.v14.3.json",
-    "sha256": "0102d257f009092f75b76bac3579d275569c871a4d2564fccedef3f6e87646b0"
+    "version": "14.4",
+    "file": "history/BRAND_LOCK.v14.4.json",
+    "sha256": "f245855366a7175a686b0d6329fe09b540a5b709d8b396ef8e9e2f7adc48e667"
   },
   "character": {
     "name": "Al-Hurr",
@@ -290,6 +290,12 @@
       "file": "../web/src/assets/saqr-favicon.svg",
       "sha256": "2ab904138ea60224422e157c7a8f222b425bd6aa58538baaffca552730632f2b",
       "use": "Exact core embedded unchanged on navy for browser-tab legibility."
+    },
+    "applicationReliefRing": {
+      "file": "../web/src/assets/saqr-relief-ring.svg",
+      "sha256": "20d1e47c26e6fdd4c6439f16dc8f7374bca42953832a56326cd23dffbed56440",
+      "format": "SVG",
+      "use": "Decorative open arc for the personal Paper relief treatment; independent of the unchanged core silhouette and original relief poster."
     }
   },
   "poseLibrary": {
@@ -354,16 +360,16 @@
       "floating or misaligned buildings",
       "generic warehouse clip art"
     ],
-    "applicationLockup": "Fixed Newsreader Medium 500 at 26.8017px, optical size 60 and -.035em tracking. Expanded sidebar logos are centered with 10px vertical and 34px horizontal padding; the toggle has its own grid cell. Compact uses the exact core at 37.886x32px beside the name. Soft falcon enlarges and lightens the same core behind the name. Paper relief uses the original complete white falcon and open half-ring. Collapsed navigation always uses the exact compact core and accessible Home label.",
+    "applicationLockup": "Fixed Newsreader Medium 500 at 26.8017px, optical size 60 and -.035em tracking. Expanded sidebar logos are centered with 10px vertical and 34px horizontal padding; the toggle has its own grid cell. Compact uses the exact core at 37.886x32px beside the name. Soft falcon enlarges and lightens the same core behind the name. Paper relief renders the exact existing core silhouette with a white relief finish and a separate decorative open ring, centered behind the name on a transparent surface. In dark mode the mark is subdued so the name remains readable. Collapsed navigation always uses the exact compact core and accessible Home label.",
     "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The 340px map canvas shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
   },
   "wordmark": {
     "text": "Saqr",
     "invariants": [
       "Exact Saqr spelling and exact locked core contour and negative spaces; no regeneration or stretching.",
-      "Newsreader Medium 500, optical size 60, -.035em tracking stays fixed across all personal falcon treatments. The name uses the selected palette ink; the core uses its separate accent. Dark mode lightens both for readability; the white paper treatment retains its ivory surface and dark palette ink.",
+      "Newsreader Medium 500, optical size 60, -.035em tracking stays fixed across all personal falcon treatments. The name uses the selected palette ink; the core uses its separate accent. Dark mode lightens the lettering and accent for readability. Paper relief uses a white core with a separate open ring on the workspace surface; dark mode reduces its opacity behind the name.",
       "Autonomous Sourcing Intelligence is a secondary Inter Semibold descriptor, separate from compact logos.",
-      "The paper-relief falcon and open half-ring remain independent decorative artwork, also available as a personal sidebar treatment. They do not replace the official core, favicon or portable master signatures."
+      "The original paper-relief poster and open half-ring remain preserved independent decorative artwork. The application Paper relief treatment instead uses the exact existing core and a separate ornamental arc; it does not replace the official core, favicon or portable master signatures."
     ],
     "applicationFont": {
       "file": "../web/src/assets/fonts/Newsreader-Variable.ttf",
@@ -510,7 +516,7 @@
     "localLogoStyles": {
       "compact": "Exact original core beside fixed Saqr lettering; accent for falcon, ink for name.",
       "watermark": "Same exact core enlarged, centered and pale behind the fixed name.",
-      "relief": "Original white paper-relief falcon and complete open half-ring behind the fixed name."
+      "relief": "Exact existing core silhouette in white relief with a separate decorative open ring, centered behind fixed lettering on a transparent surface; subdued in dark mode."
     },
     "legacyLogoMigration": "Previous elegant/modern lettering preferences normalize to compact; other saved appearance fields are retained."
   },

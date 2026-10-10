@@ -1,4 +1,4 @@
-import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment} from '../ai-project/project-appearance.js?v=20261010-falcon';
+import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment} from '../ai-project/project-appearance.js?v=20261010-relief';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
 export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'compact',swapped:false};

@@ -1,0 +1,31 @@
+{
+  "authorization": "User approved replacement of Paper relief with existing white core silhouette and a separate decorative open ring, then corrected placement to centered behind Saqr like the flat version. Prior autonomous push/merge authorization continues.",
+  "user_correction": "yes but its on left of centered behind it liek what we have for the flat image",
+  "before": "Original RGB paper artwork behind the name on a fixed ivory rectangle.",
+  "after": "Exact existing core silhouette rendered in white relief, plus a decorative open arc, centered behind fixed Saqr lettering on a transparent surface. Dark mode reduces mark opacity for lettering contrast.",
+  "required_sync": [
+    "Shared Paper relief CSS for Command, agent workspaces, Settings and AI-project header",
+    "Shared Appearance choice explanation and Settings branding explanation",
+    "Brand lock/history and viewer active-copy hash records",
+    "Cache references for changed presentation modules and CSS"
+  ],
+  "exclusions": [
+    "Compact and Soft falcon treatments",
+    "Collapsed exact core and fixed wordmark typography",
+    "Original bitmap art and selected-concept HTML",
+    "Backend, data, agent behavior, map and source-of-truth scope",
+    "Mobile/tablet layouts"
+  ],
+  "before_sha256": {
+    "web/src/brand-home.css": "9ff19c9f8b27d539b63c2013dd94f0b9fb9d55ce9270ffa15e28283adc8c45d5",
+    "web/src/ai-project/project-appearance.js": "6fab822d315a5646756ebd15bab17b3e9b4f1fdea6084cb96e8bcdb300ac5409",
+    "web/src/components/workspace-appearance.js": "7881231e261c08c27dae0bb5ce9b43d86d397d1ad748d9a981fbbf50b6d52fe9",
+    "web/src/ai-project/boot.js": "77bd290ac98d49052adf00d6c3f17be568d79b0480a0f0ef3c77fb69e8fc99ee",
+    "web/src/ai-project/index.html": "8852f060cfe41ce37609e4e58783858ddf8428d0abbbd74861aeb0bf13c80224",
+    "web/src/index.html": "f3b4a38fc1f74f2c75ff10b0f709b2e7dce928f990313d3b745d3a2a61b18068",
+    "web/src/app.js": "ee9bcda44ec72592cecc27ee10191a0e18b2b57cad9fb41b46bcf6c931850f2e",
+    "web/src/settings-center.js": "3d65e69ed843476f8e0c7dcd5197bad461386f5d0dea975a658f53089b92cc3c",
+    "brand/BRAND_LOCK.json": "f245855366a7175a686b0d6329fe09b540a5b709d8b396ef8e9e2f7adc48e667",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json": "e00370c6bce9226d92cf79053b9fa3ec8accf95fc47125bb3299b9eeb30ed1e8"
+  }
+}

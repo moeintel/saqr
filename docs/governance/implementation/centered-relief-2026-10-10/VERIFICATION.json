@@ -1,0 +1,27 @@
+{
+  "approved_result": "White relief falcon with separate open half-ring centered behind the fixed Saqr lettering, matching the flat version placement.",
+  "checks": {
+    "frontend_tests": "132 passed",
+    "javascript_syntax": "passed",
+    "build": "passed",
+    "whitespace": "passed",
+    "backend": "not changed; not rerun"
+  },
+  "browser": {
+    "canvas_and_palette_combinations": 6,
+    "center_delta_px": 0,
+    "fixed_font_px": 26.8017,
+    "transparent_background": true,
+    "collapsed_light_and_dark": "Exact compact core, opacity 1, no relief filter or ring",
+    "shared_frames": "Command, Sourcing Brief workspace, Settings and AI-project verified",
+    "preferences_restored": "Existing Command/Light/Prussian Oxblood/Paper relief/Standard/Signature/Dense/Expanded choices retained"
+  },
+  "scope_audit": "Only the approved Paper relief presentation, shared explanations, cache references, brand history and viewer manifest changed. Original poster, core bitmap, font, other treatments, domain data and source locks preserved.",
+  "unchanged_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "web/src/assets/saqr-core-icon.png": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+    "web/src/branding/selected-concept.html": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
+  },
+  "test_notes": "Two initial test failures were stale descriptive copy; required archive-preservation wording and the half-ring label retained, then all 132 tests passed."
+}

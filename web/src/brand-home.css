@@ -1,4 +1,4 @@
-/* Fixed Newsreader wordmark; original core and independent paper relief. */
+/* Fixed Newsreader wordmark; exact core with personal finish treatments. */
 @font-face { font-family:SaqrWordmark;src:url('/src/assets/fonts/Newsreader-Variable.ttf') format('truetype');font-weight:200 800;font-display:swap; }
 :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .sidebar-brand-row { display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:0;margin-bottom:10px;flex-shrink:0; }
 :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home { display:grid;place-items:center;grid-column:1/-1;grid-row:1;min-width:0;width:100%;margin:0;padding:10px 34px;border:0;border-radius:4px;background:transparent;text-decoration:none;cursor:pointer; }
@@ -11,24 +11,23 @@
 .saqr-home:hover .saqr-home-lockup { opacity:.85; }
 .saqr-home:focus-visible { outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:2px; }
 .sidebar-brand-row>.sidebar-toggle { position:relative;z-index:1;grid-column:3;grid-row:1;align-self:start;margin-top:12px; }
-html[data-appearance='dark']:not([data-shell-appearance]) :is(.saqr-home,.pa-logo-preview),html[data-shell-appearance='dark'] :is(.saqr-home,.pa-logo-preview) { --saqr-name-ink:color-mix(in srgb,#f3f0e8 86%,var(--workspace-brand-ink,#173b57));--saqr-mark-ink:color-mix(in srgb,var(--workspace-brand-accent,#742d3e) 55%,#f3f0e8); }
+html[data-appearance='dark']:not([data-shell-appearance]) :is(.saqr-home,.pa-logo-preview),html[data-shell-appearance='dark'] :is(.saqr-home,.pa-logo-preview) { --saqr-name-ink:color-mix(in srgb,#f3f0e8 86%,var(--workspace-brand-ink,#173b57));--saqr-mark-ink:color-mix(in srgb,var(--workspace-brand-accent,#742d3e) 55%,#f3f0e8);--saqr-relief-opacity:.32;--saqr-relief-shadow:.7px 1px 1px #0b0e13bb; }
 
 /* A larger, quiet version of the exact core sits behind the fixed name. */
 :is(html[data-workspace-logo='watermark'] .saqr-home,.pa-logo-watermark) .saqr-home-emblem { position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%);opacity:.22; }
 :is(html[data-workspace-logo='watermark'] .saqr-home,.pa-logo-watermark) .saqr-home-emblem::before { left:-8.6px;top:-16.4px;width:91.2px;height:91.2px; }
 
-/* Keep the original white paper artwork and complete half-ring intact. */
-:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) { --saqr-name-ink:var(--workspace-brand-ink,#173b57); }
-:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-lockup { background:#f3efe7;border-radius:4px; }
-:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-lockup strong { color:var(--workspace-brand-ink,#173b57); }
-:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-lockup::after { content:'';position:absolute;inset:0;z-index:-1;background:url('/src/assets/saqr-paper-relief.png') center/contain no-repeat; }
-:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-emblem { display:none; }
+/* White relief sits behind the name, without a rectangular paper image. */
+:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-emblem { position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%);opacity:var(--saqr-relief-opacity,1);filter:drop-shadow(var(--saqr-relief-shadow,.7px 1px .9px #827b6b88)); }
+:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-emblem::before { left:-8.6px;top:-16.4px;width:91.2px;height:91.2px;background:linear-gradient(150deg,#fffefa 16%,#f6f3ec 66%,#e8e3d9); }
+:is(html[data-workspace-logo='relief'] .saqr-home,.pa-logo-relief) .saqr-home-emblem::after { content:'';position:absolute;left:-10px;top:-10px;width:82px;height:82px;background:#fffefa;mask:url('/src/assets/saqr-relief-ring.svg') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-relief-ring.svg') center/contain no-repeat; }
 
 /* Every collapsed treatment retains the same legible, exact Home symbol. */
 html[data-sidebar-mode='icons'] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .sidebar-brand-row { grid-template-columns:1fr;gap:8px;justify-items:center; }
 html[data-sidebar-mode='icons'] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home { padding:6px; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup { width:37.886px;min-height:40px;background:transparent; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup::after,html[data-sidebar-mode='icons'] .saqr-home strong { display:none; }
-html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem { position:relative;display:block;left:auto;top:auto;flex-basis:37.886px;width:37.886px;height:32px;transform:none;opacity:1; }
-html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::before { left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px; }
+html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem { position:relative;display:block;left:auto;top:auto;flex-basis:37.886px;width:37.886px;height:32px;transform:none;opacity:1;filter:none; }
+html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::before { left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor; }
+html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::after { display:none; }
 html[data-sidebar-mode='icons'] .sidebar-brand-row>.sidebar-toggle { grid-column:1;grid-row:2;align-self:center;margin-top:0; }
