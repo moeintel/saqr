@@ -1,4 +1,4 @@
-import {mountProjectAppearance,projectPalettes} from './project-appearance.js?v=20261010-branding';
+import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-falcon';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');
@@ -17,7 +17,7 @@ function refreshShell() {
     shellRoot.dataset.sidebarMode = localStorage.getItem('saqr.sidebarMode') === 'icons' ? 'icons' : 'expanded';
   } catch { /* The frame remains usable without browser storage. */ }
   const palette = Object.hasOwn(projectPalettes,extra.palette) ? projectPalettes[extra.palette] : projectPalettes['prussian-oxblood'];
-  shellRoot.dataset.workspaceLogo = extra.logo === 'modern' ? 'modern' : 'elegant';
+  shellRoot.dataset.workspaceLogo = normalizeLogoTreatment(extra.logo);
   shellRoot.dataset.shellAppearance = extra.appearance === 'system' ? (systemDark.matches ? 'dark' : 'light') : profile.appearance === 'dark' ? 'dark' : 'light';
   shellRoot.style.setProperty('--workspace-brand-ink',extra.swapped === true ? palette.accent : palette.ink);
   shellRoot.style.setProperty('--workspace-brand-accent',extra.swapped === true ? palette.ink : palette.accent);

@@ -1,0 +1,93 @@
+{
+  "matrix": [
+    {
+      "appearance": "light",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "compact",
+      "mark": "rgb(116, 45, 62)",
+      "markDisplay": "block",
+      "markOpacity": "1",
+      "name": "rgb(23, 59, 87)",
+      "overflow": false
+    },
+    {
+      "appearance": "light",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "watermark",
+      "mark": "rgb(116, 45, 62)",
+      "markDisplay": "block",
+      "markOpacity": "0.22",
+      "name": "rgb(23, 59, 87)",
+      "overflow": false
+    },
+    {
+      "appearance": "light",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "relief",
+      "mark": "rgb(116, 45, 62)",
+      "markDisplay": "none",
+      "markOpacity": "1",
+      "name": "rgb(23, 59, 87)",
+      "overflow": false
+    },
+    {
+      "appearance": "dark",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "compact",
+      "mark": "color(srgb 0.67902 0.520588 0.543137)",
+      "markDisplay": "block",
+      "markOpacity": "1",
+      "name": "color(srgb 0.832157 0.841804 0.830196)",
+      "overflow": false
+    },
+    {
+      "appearance": "dark",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "watermark",
+      "mark": "color(srgb 0.67902 0.520588 0.543137)",
+      "markDisplay": "block",
+      "markOpacity": "0.22",
+      "name": "color(srgb 0.832157 0.841804 0.830196)",
+      "overflow": false
+    },
+    {
+      "appearance": "dark",
+      "case": "none",
+      "font": "SaqrWordmark, Georgia, serif",
+      "logo": "relief",
+      "mark": "color(srgb 0.67902 0.520588 0.543137)",
+      "markDisplay": "none",
+      "markOpacity": "1",
+      "name": "rgb(23, 59, 87)",
+      "overflow": false
+    },
+    {
+      "font": "SaqrWordmark, Georgia, serif",
+      "name": "rgb(23, 59, 87)",
+      "palette": "prussian-oxblood"
+    },
+    {
+      "font": "SaqrWordmark, Georgia, serif",
+      "name": "rgb(60, 72, 82)",
+      "palette": "slate-mandarin"
+    },
+    {
+      "font": "SaqrWordmark, Georgia, serif",
+      "name": "rgb(29, 32, 38)",
+      "palette": "obsidian-copper"
+    }
+  ],
+  "additionalChecks": [
+    "Soft falcon save and refresh persistence",
+    "Cancel restores prior palette, colours and treatment",
+    "Collapsed relief shows exact core at 72px sidebar width",
+    "App and Settings use identical fixed lettering",
+    "AI project frame retains saved relief and shell mode while all five document tabs remain available",
+    "Original white artwork uses contain sizing; no crop or substituted half-ring"
+  ]
+}

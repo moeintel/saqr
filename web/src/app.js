@@ -1,5 +1,5 @@
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-agents';
-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-branding';
+import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-falcon';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
 import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261010-agents";
@@ -17,8 +17,8 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261009-fixed-desktop";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-branding";
-import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-branding";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-falcon";
+import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";

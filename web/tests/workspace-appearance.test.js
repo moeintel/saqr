@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeWorkspaceAppearance,workspaceAppearanceDefaults,workspaceAppearanceFromProfile,workspaceProfileChanges,applyWorkspaceAppearance,createWorkspaceAppearance,workspaceAppearanceKey} from '../src/components/workspace-appearance.js';
+import {renderAppearanceDialog,normalizeLogoTreatment} from '../src/ai-project/project-appearance.js';
 
 const profile = {visual_style:'editorial',appearance:'light',text_scale:'larger',reduced_motion:false,assistant:'rami',last_workspace:'cases'};
 function root() {
@@ -12,6 +13,20 @@ test('the dialog adapter retains profile reading scales and sends only supported
   assert.equal(value.style,'editorial');assert.equal(value.textSize,'larger');assert.equal(value.appearance,'system');
   assert.deepEqual(workspaceProfileChanges(value,true),{visual_style:'editorial',appearance:'dark',reduced_motion:false,text_scale:'larger'});
   assert.equal(workspaceProfileChanges(value,false).appearance,'light');
+});
+test('falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark',()=>{
+  for (const legacy of ['elegant','modern',undefined,'injected']) {
+    assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).logo,'compact');
+    assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).palette,'slate-mandarin');
+    assert.equal(normalizeLogoTreatment(legacy),'compact');
+  }
+  for (const logo of ['compact','watermark','relief']) assert.equal(normalizeWorkspaceAppearance({logo}).logo,logo);
+  const html=renderAppearanceDialog({logoOptions:true});
+  assert.equal((html.match(/data-project-choice="logo"/g)||[]).length,3);
+  assert.equal((html.match(/<strong>Saqr<\/strong>/g)||[]).length,3);
+  assert.match(html,/The Saqr lettering stays the same/);
+  assert.match(html,/White falcon with an open half-ring/);
+  assert.doesNotMatch(html,/Choose the lettering|Clean sans serif|data-value="modern"/);
 });
 test('palette, density, System and OS reduced motion apply without changing sidebar state',()=>{
   const r=root();
@@ -33,7 +48,7 @@ function harness(save) {
   const saveButton=button({'data-project-save':true});
   const reset=button({'data-project-reset':true});
   const palette=button({}, {projectChoice:'palette',value:'slate-mandarin'});
-  const logo=button({}, {projectChoice:'logo',value:'modern'});
+  const logo=button({}, {projectChoice:'logo',value:'watermark'});
   const dialog={open:false,querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},showModal(){this.open=true;},close(){this.open=false;}};
   globalThis.document={documentElement:r,createElement:()=>dialog,body:{append(){}},querySelector:()=>cancel};
   globalThis.window={matchMedia:()=>({matches:false,addEventListener(){}})};
@@ -87,12 +102,12 @@ test('logo preview cancels, saves locally, and survives a canvas change without 
   const h=harness(async()=>{});
   try {
     h.controller.open(h.cancel);await h.click(h.logo);
-    assert.equal(h.r.dataset.workspaceLogo,'modern');assert.equal(h.writes.length,0);
-    h.escape();assert.equal(h.r.dataset.workspaceLogo,'elegant');
+    assert.equal(h.r.dataset.workspaceLogo,'watermark');assert.equal(h.writes.length,0);
+    h.escape();assert.equal(h.r.dataset.workspaceLogo,'compact');
     h.controller.open(h.cancel);await h.click(h.logo);await h.click(h.saveButton);
-    assert.equal(h.writes[0][1].logo,'modern');assert.equal(h.r.dataset.workspaceLogo,'modern');
-    h.controller.setAppearanceMode('dark');assert.equal(h.writes.at(-1)[1].logo,'modern');
-    h.controller.reset();assert.equal(h.r.dataset.workspaceLogo,'elegant');
-    assert.equal(normalizeWorkspaceAppearance({logo:'injected'}).logo,'elegant');
+    assert.equal(h.writes[0][1].logo,'watermark');assert.equal(h.r.dataset.workspaceLogo,'watermark');
+    h.controller.setAppearanceMode('dark');assert.equal(h.writes.at(-1)[1].logo,'watermark');
+    h.controller.reset();assert.equal(h.r.dataset.workspaceLogo,'compact');
+    assert.equal(normalizeWorkspaceAppearance({logo:'injected'}).logo,'compact');
   } finally {h.cleanup();}
 });
