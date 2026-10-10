@@ -125,7 +125,7 @@ Configured model failures retain their actual model identity, latency, available
 
 ## Approved direct specialist and research experience — 9 October 2026
 
-Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md` (locked v1.4). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md` (locked v1.6). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
 
 The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
 
@@ -154,3 +154,16 @@ The architecture UI retains the approved written concept and text visual under M
 
 
 UI location: Settings Center → Research & evidence → Architecture & agents → Market Research Agent. The written concept and text visual are retained together. Other roles have reserved explanation slots.
+
+### Market Research core · 10 October 2026
+
+Master v1.6 and `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md` lock the approved component design: adaptive research, relevant saved-passage retrieval, controlled selected-source reading, evidence-based findings, finite usage, the 14-group menu and Marketing & Media first pilot. The approved local component is implemented and tested with hypothetical sources; live search quality and category coverage remain unvalidated. The inline Settings explanation and research-page guide match this boundary. Operating scope, old case labels and external activation are preserved. Conversation-led area review and location-independent overviews are implemented. Prior exports retain their approved versions pending design approval for re-export.
+
+
+## Direct specialist workspaces
+
+Choosing one of the five roles opens its focused workspace immediately. One natural-language request creates a durable exploratory case and receives role-specific language help. Existing cases can be continued in the same workspace. Optional AgentCTRL portraits are personal presentation preferences; role names and authority remain explicit.
+
+Market Research retains its existing conversation and shared research allowance. Other specialist conversations reserve each request before invoking the shared Model Service, retain failed attempts and enforce 20 messages per role per case, 48 KB input and 1,024 output tokens per reply. Only the latest six matching supplier-context turns enter the prompt. Interrupted requests remain counted. Conversations explain or propose; they cannot change requirements, qualify suppliers, record commercial facts or send correspondence. Those actions remain in the existing reviewed role tools. The selected supplier is validated against the case and saved with each message.
+
+The locked master proposal and Market Research core remain unchanged. This implementation experience is governed by `docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json`.

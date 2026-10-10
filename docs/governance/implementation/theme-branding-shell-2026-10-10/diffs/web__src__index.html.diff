@@ -1,0 +1,21 @@
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -8,8 +8,8 @@
+     <link rel="icon" type="image/svg+xml" href="/src/assets/saqr-favicon.svg?v=20261010-elegant" />
+     <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261009-fixed-desktop" />
+-    <link rel="stylesheet" href="/src/brand-home.css?v=20261010-elegant" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-reference" />
++    <link rel="stylesheet" href="/src/brand-home.css?v=20261010-branding" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261010-branding" />
+     <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-elegant" />
+     <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-reference" />
+   </head>
+@@ -288,6 +288,6 @@
+       </form>
+     </dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261010-reference"></script>
++    <script type="module" src="/src/app.js?v=20261010-branding"></script>
+   </body>
+ </html>

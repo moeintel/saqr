@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import vm from 'node:vm';
 import {settingsGroups,settingsPages,resolveSettingsRoute,searchSettings,canReadSettings,configurationPayload,academicRunPayload,architecture} from '../src/settings-definition.js';
 import {renderSettingsCenter,renderSettingsDialog} from '../src/settings-center.js';
 
@@ -11,8 +12,8 @@ const roles=['workspace_admin','operator','data_owner','release_owner','research
 const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
 const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
 
-test('all 15 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
-  assert.equal(Object.keys(settingsPages).length,15);
+test('all 16 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+  assert.equal(Object.keys(settingsPages).length,16);
   for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
   assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
   assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});
@@ -88,7 +89,7 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
 test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',import.meta.url));
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
@@ -96,4 +97,64 @@ test('source definition matches protected Master bytes, responsibilities, exact 
   for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(text.includes(responsibility));}
   const protocol=JSON.parse(readFileSync(new URL('../../evaluations/acc/variants.json',import.meta.url)));
   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
+});
+
+test('Market Research explanation is inline, access-controlled and separates current behavior from proposals',()=>{
+  const html=render('architecture');
+  assert.match(html,/data-settings-action="research-architecture"[^>]*aria-expanded="false" aria-controls="market-research-architecture"/);
+  assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
+  assert.match(html,/Previous baseline · preserved for comparison/);
+  assert.match(html,/Built locally · live evaluation pending/);
+  assert.equal((html.match(/class="mr-help-marker"/g)||[]).length,3);
+  assert.doesNotMatch(html,/<iframe|<dialog|<details/);
+  assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
+  assert.match(html,/Master Proposal v1.6 locks the approved design/);
+  assert.match(html,/How it works technically/);
+  assert.match(html,/Marketing &amp; Media is the first pilot/);
+  assert.match(html,/Local supplier discovery requires an area/);
+});
+
+test('expanding Market Research preserves navigation and unsaved state without calling the API',async()=>{
+  const panel={hidden:true};
+  const control={dataset:{settingsAction:'research-architecture'},expanded:'false',getAttribute(){return this.expanded;},setAttribute(name,value){assert.equal(name,'aria-expanded');this.expanded=value;}};
+  const context=vm.createContext({document:{getElementById:()=>panel},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
+  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+  vm.runInContext(source+'\nthis.guide={state,handleSettingsAction};',context);
+  const {state,handleSettingsAction}=context.guide;
+  state.page='settings';state.settingsPage='architecture';state.dirty=true;state.settingsDirty=true;
+  for(const expectedHidden of [false,true]){
+    await handleSettingsAction(control);
+    assert.equal(panel.hidden,expectedHidden);
+    assert.equal(control.expanded,String(!expectedHidden));
+    assert.equal(state.page,'settings');assert.equal(state.settingsPage,'architecture');
+    assert.equal(state.dirty,true);assert.equal(state.settingsDirty,true);
+  }
+});
+
+test('standalone research explains the locked design with reviewed location and conversation-led entry',async()=>{
+  const {renderResearch}=await import('../src/agents/research.js');
+  const html=renderResearch({description:'Find media production companies',jurisdiction:'Unconfirmed',category:'Unclassified purchasing need',suppliers:[],activity:[]});
+  assert.match(html,/How Market Research works · approved design/);
+  assert.match(html,/The local component is built and tested with hypothetical responses/);
+  assert.match(html,/The Command map is a suggestion/);
+  assert.match(html,/name="location" minlength="2" maxlength="160" value=""/);
+  assert.match(html,/Live web search is not connected/);
+  assert.equal((html.match(/<td>[1-5]\. /g)||[]).length,5);
+  assert.doesNotMatch(html,/id="market-research-architecture"/);
+});
+
+
+test('Branding is available as a personal page and preserves the selected concept with a portable HTML copy',()=>{
+  assert.equal(canReadSettings('branding',[]),true);
+  assert.deepEqual(resolveSettingsRoute('academic','branding'),{workspace:'personal',section:'branding'});
+  const html=render('branding',{roles:[]});
+  assert.match(html,/Selected Saqr Elegant paper-relief signature/);
+  assert.match(html,/href="\/src\/branding\/selected-concept.html" download="saqr-selected-concept.html"/);
+  assert.doesNotMatch(html,/<iframe/);
+  const portable=readFileSync(new URL('../src/branding/selected-concept.html',import.meta.url),'utf8');
+  const relief=portable.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1];
+  assert.deepEqual(Buffer.from(relief,'base64'),readFileSync(new URL('../src/assets/saqr-paper-relief.png',import.meta.url)));
+  assert.equal((portable.match(/data:font\/ttf;base64,/g)||[]).length,2);
+  assert.doesNotMatch(portable,/src="\/|url\('\//);
+  assert.match(render('appearance'),/data-settings-action="workspace-appearance"/);
 });

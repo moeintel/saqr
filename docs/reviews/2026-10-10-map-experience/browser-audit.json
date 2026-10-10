@@ -1,0 +1,146 @@
+{
+  "actualEntry": {
+    "appearance": "light",
+    "flight": {
+      "animation": "falcon-layer-presence",
+      "decoded": true,
+      "frames": 28,
+      "opacity": "0.413368"
+    },
+    "map": {
+      "height": 340,
+      "width": 636.3515625
+    },
+    "normalStill": 0,
+    "reduced": false,
+    "region": "Dubai",
+    "resizeHandle": true,
+    "style": "command"
+  },
+  "actualAfterFlight": {
+    "flightLayers": 0,
+    "normalStill": 0,
+    "region": "Dubai",
+    "resizeHandle": true,
+    "scan": "regional-map-scan"
+  },
+  "appearanceChecks": [
+    {
+      "appearance": "light",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "precision",
+      "width": 636.3515625
+    },
+    {
+      "appearance": "dark",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "precision",
+      "width": 636.3515625
+    },
+    {
+      "appearance": "light",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "editorial",
+      "width": 636.3515625
+    },
+    {
+      "appearance": "dark",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "editorial",
+      "width": 636.3515625
+    },
+    {
+      "appearance": "light",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "command",
+      "width": 636.3515625
+    },
+    {
+      "appearance": "dark",
+      "background": "rgb(7, 20, 27)",
+      "height": 340,
+      "overflow": false,
+      "scan": "regional-map-scan",
+      "style": "command",
+      "width": 636.3515625
+    }
+  ],
+  "pointerDrag": {
+    "baseline": {
+      "width": 636.3515625,
+      "height": 340
+    },
+    "enlarged": {
+      "width": 711,
+      "height": 365,
+      "workWidth": 280
+    },
+    "reverseDrag": {
+      "width": 636.3515625,
+      "height": 340
+    },
+    "reloadedMaximum": {
+      "width": 711,
+      "height": 545.3515625
+    }
+  },
+  "desktopBounds": [
+    {
+      "viewport": 1200,
+      "contentWidth": 1185,
+      "map": {
+        "width": 646,
+        "height": 494.1328125
+      },
+      "workWidth": 280,
+      "overflow": "15px intentional desktop canvas floor; existing 1200px minimum is preserved"
+    },
+    {
+      "viewport": 1440,
+      "contentWidth": 1425,
+      "map": {
+        "width": 871,
+        "height": 671.4296875
+      },
+      "workWidth": 280,
+      "overflow": false
+    }
+  ],
+  "reducedMotion": {
+    "frames": 0,
+    "staticPoses": 2,
+    "scan": "none",
+    "routes": "none",
+    "replayDisabled": true
+  },
+  "expanded": {
+    "width": 860,
+    "height": 517.3984375,
+    "oneActiveFlight": true,
+    "escapeFocus": "expand-map",
+    "hiddenFlightFrames": 0
+  },
+  "flightContinuity": {
+    "beforeFilter": "frame-06",
+    "afterFilter": "frame-09",
+    "geographyOpacityAfterFilter": 1,
+    "entryClassAfterFilter": false
+  },
+  "browserRecovery": "Original user tab 25 timed out on focus API. Left it intact and verified the actual app in fresh deliverable tab 29.",
+  "errors": []
+}

@@ -9,8 +9,8 @@ import { renderK2Field } from "../components/k2-action.js?v=20261009-integration
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
 import { renderWorkflow } from "../components/workflow-view.js?v=20261009-integration-repairs";
 import { renderAuthority } from "./authority.js";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader } from "../agents/workspace.js?v=20261009-integration-repairs";
-import { renderResearch } from "../agents/research.js?v=20261009-integration-repairs";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261010-agents";
+import { renderResearch } from "../agents/research.js?v=20261010-agents";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {
   currentTitle,
@@ -52,16 +52,16 @@ export function renderTab(caseData, tab, supplierId, options = {}) {
 }
 
 function renderRoleWorkspace(data, stage, supplierId, options) {
-  if (stage === "comparison") return renderAgentWorkspace(data, stage, supplierId);
+  if (stage === "comparison") return renderAgentWorkspace(data, stage, supplierId, options);
   const agent = AGENTS.find((item) => item.stage === stage);
   if (!agent) return "";
-  const heading = renderAgentHeader(data, stage);
+  const heading = renderAgentHeader(data, stage, options.preferences);
   let work = "";
   if (stage === "brief") work = `<form id="agent-brief-form" class="editor-section"><h3>1. Describe what you need</h3><label>Your purchasing need<textarea name="description" minlength="10" maxlength="10000" required rows="4">${e(data.description)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Help me build the brief</button><p class="form-error" role="alert" hidden></p></form><p id="brief-proposal-notice" role="status"></p><section class="editor-section"><h3>2. Check and confirm the requirements</h3><p>Drafting does not change the saved brief. Review quantities, dates and mandatory conditions, then save a new version below.</p>${renderRequirements(data)}${renderQuestionForms(data)}</section>${renderK2Field(data, { surface: "brief", title: "Supplier-ready brief wording", text: data.description, hint: "Prepare clearer wording from the confirmed requirements." })}`;
   if (stage === "research") work = renderResearch(data, options.health);
   if (stage === "qualification") work = `${supplierIntake(data)}<section class="editor-section"><h3>Check suppliers against the brief</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" || !data.requirements?.requirements?.length || !data.suppliers.length ? "disabled" : ""}>Check current suppliers</button>${!data.requirements?.requirements?.length?'<p class="agent-notice">Confirm the purchasing requirements before checking supplier fit.</p>':""}${(data.qualifications || []).some(row => row.is_stale) ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(data.qualifications || []).filter(row => !row.is_stale).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gate.evidence_id ? `<button class="text-button" type="button" data-evidence="${e(gate.evidence_id)}">Check source ↗</button>` : ""}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || ((data.qualifications || []).some(row => row.is_stale) ? "<p>Earlier checks remain in the saved case history. Use Check current suppliers above to assess the confirmed brief.</p>" : "<p>No supplier assessment yet. Add a supplied candidate here or inherit one from Market Research, then check its evidence.</p>")}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
   if (stage === "outreach") work = renderOutreachResearchQuestions(data, supplierId||data.suppliers[0]?.id) + renderOutreach(data, supplierId);
-  return `<div class="content-limit agent-workspace agent-${e(stage)}">${heading}${work}</div>`;
+  return `<div class="content-limit agent-workspace agent-${e(stage)}">${heading}${stage==='research'?work:renderAgentConversation(data,stage,options.health,stage==='brief'?null:(supplierId||data.suppliers[0]?.id))+`<details class="agent-role-tools" ${stage==='qualification'?'open':''}><summary>${({brief:'Review requirements & brief wording',qualification:'Supplier checks & evidence',outreach:'Supplier wording & correspondence'})[stage]}</summary>${work}</details>`}</div>`;
 }
 
 function supplierIntake(data) {

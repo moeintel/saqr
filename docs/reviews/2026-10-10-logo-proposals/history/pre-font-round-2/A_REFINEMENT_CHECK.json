@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "scope": "separate A review only",
+  "browserViewport": [
+    1291,
+    1100
+  ],
+  "visualReview": "Complete crown, beak, eye and neck visible within relief panel; text does not obscure icon; three distinct serif samples and 36px app signatures inspected",
+  "fullIconBoxInsideHero": true,
+  "iconTextOverlap": false,
+  "horizontalOverflow": false,
+  "controlsVerified": {
+    "fonts": [
+      "cormorant",
+      "bodoni",
+      "instrument"
+    ],
+    "finish": [
+      "flat",
+      "relief"
+    ],
+    "presentationSizes": [
+      128,
+      144,
+      160
+    ]
+  },
+  "defaultPreview": {
+    "font": "Cormorant Garamond Semibold",
+    "finish": "paper relief",
+    "namePx": 144,
+    "descriptorPx": 12
+  },
+  "localAssetsPresent": true,
+  "javascriptSyntaxCheck": "node --check creative.js passed",
+  "lockedAssetHashesUnchanged": {
+    "assets/user-locked-icon-reference.png": true,
+    "assets/01-watchful-falcon.png": true
+  },
+  "productionFilesUnchanged": {
+    "brand/BRAND_LOCK.json": true,
+    "web/src/brand-home.css": true,
+    "web/src/index.html": true,
+    "web/src/settings-center.js": true,
+    "web/src/assets/saqr-emblem.png": true
+  },
+  "previousReviewPreserved": "history/pre-a-refinement",
+  "pdfsGenerated": false,
+  "productionAdoption": false
+}

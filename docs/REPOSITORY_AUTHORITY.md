@@ -15,9 +15,9 @@ This repository is the active authority for Saqr application code, tests, evalua
 
 ## Controlled sources
 
-- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md`
+- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`
 - Historical version 1.0: `reference/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md`
-- Proposal source lock: `governance/reference-v1.4/SOURCE_LOCK.json`
+- Proposal source lock: `governance/reference-v1.6/SOURCE_LOCK.json`
 - Brand lock: `../brand/BRAND_LOCK.json`
 - Official exports: `exports/`
 
@@ -32,3 +32,5 @@ The copy is a versioned snapshot. `governance/implementation/ai-project-copy-202
 ## Market Research methods — 9 October 2026
 
 Locked reference v1.4 adds the approved five research activities, permitted prior-case leads, distinct claim sources, saved supplier questions and explicitly sourced recorded answers. The architecture UI stores both approved explanations and reserves the other four specialist slots. External search and live delivery remain subject to their existing release controls. See `governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` and the final audit for this bounded change.
+
+Locked reference v1.6 records the approved Market Research local development in `reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md`: conversation-led entry, controlled page reading, relevant saved passages, recorded plan revisions and evidence-linked findings. The component hash is part of `governance/reference-v1.6/SOURCE_LOCK.json`. Active editable copies and explanations are synchronized. The hypothetical test establishes local workflow behavior, not live search quality or category coverage. Operating scope, old labels and historical exports retain their earlier approved versions.

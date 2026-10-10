@@ -1,0 +1,25 @@
+--- before/web/src/settings-definition.js
++++ after/web/src/settings-definition.js
+@@ -1,11 +1,12 @@
+ // Approved Settings route and source definition. No runtime authority is granted here.
+ export const settingsGroups=[
+- {id:'personal',name:'My workspace',pages:['appearance','comfort','profile']},
++ {id:'personal',name:'My workspace',pages:['appearance','branding','comfort','profile']},
+  {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','release']},
+  {id:'academic',name:'Research & evidence',pages:['research','architecture','datasets','runs','results','sources']},
+ ];
+ export const settingsPages={
+  appearance:{name:'Appearance',desc:'Make Saqr feel right for the way you work.',keywords:'theme light dark precision editorial command visual'},
++ branding:{name:'Branding',desc:'The selected Saqr identity, kept here for reference.',keywords:'logo brand signature elegant modern selected concept html'},
+  comfort:{name:'Reading & companion',desc:'Set your reading comfort, motion and commercial companion.',keywords:'text scale accessibility motion mira rami assistant'},
+  profile:{name:'Profile & defaults',desc:'Your preferences, your starting point, and a simple reset.',keywords:'personal privacy language reset start destination'},
+  overview:{name:'Workspace overview',desc:'The active operating boundary and the connections that support it.',keywords:'admin system readiness status configured environment'},
+@@ -54,7 +55,7 @@
+   })})).filter(group => group.pages.length);
+ }
+ export function canReadSettings(section, roles = []) {
+-  if (['appearance','comfort','profile'].includes(section)) return true;
++  if (settingsGroups[0].pages.includes(section)) return true;
+   if (section === 'operations') return roles.some(r => ['buyer','operator','release_owner'].includes(r));
+   if (settingsGroups[1].pages.includes(section)) return roles.some(r => ['operator','data_owner','release_owner','workspace_admin'].includes(r));
+   return roles.some(r => ['researcher','reviewer','data_owner'].includes(r));

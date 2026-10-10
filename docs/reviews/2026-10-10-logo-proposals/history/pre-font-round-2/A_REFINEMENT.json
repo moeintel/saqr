@@ -1,0 +1,38 @@
+{
+  "request": "A. but the paper relief needs to show the full falcon, not cropped; better font for Saqr",
+  "selectedDirection": "A \u2014 Editorial signature",
+  "coreIcon": "locked unchanged; full silhouette visible; no redraw",
+  "before": "cropped relief behind DM Serif Display",
+  "after": "complete relief beside wordmark; 3 alternative serif fonts; editable finish and size comparisons",
+  "recommendedFont": "Cormorant Garamond Semibold 600",
+  "alternatives": [
+    "Bodoni Moda Medium 500, optical size 48",
+    "Instrument Serif Regular 400"
+  ],
+  "proposedSizes": {
+    "presentationName": 144,
+    "descriptor": 12,
+    "applicationName": 36
+  },
+  "status": "review only; font and final dimensions not approved",
+  "affectedNow": [
+    "creative.html",
+    "creative.css",
+    "creative.js",
+    "README.md",
+    "A_FONT_SOURCES.json",
+    "A_REFINEMENT.json",
+    "A_REFINEMENT_CHECK.json",
+    "review-only font files and OFL licenses"
+  ],
+  "preservation": "history/pre-a-refinement/",
+  "excluded": [
+    "core icon shape or source pixels",
+    "production code/branding/governance",
+    "research/product behavior",
+    "navigation",
+    "PDFs",
+    "mobile/tablet",
+    "commits/deployment"
+  ]
+}

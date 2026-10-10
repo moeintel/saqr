@@ -1,0 +1,168 @@
+{
+  "scope": "Standalone illustrative design preview only; production files unchanged",
+  "appearanceChecks": [
+    {
+      "body": "13px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "24px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "precision",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "28px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "precision",
+      "size": "larger"
+    },
+    {
+      "body": "13px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "24px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "precision",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "28px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "precision",
+      "size": "larger"
+    },
+    {
+      "body": "13px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "26px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "30px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "larger"
+    },
+    {
+      "body": "13px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "26px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "30px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "editorial",
+      "size": "larger"
+    },
+    {
+      "body": "13px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "22px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "command",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "light",
+      "fiveAgents": true,
+      "heading": "26px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "command",
+      "size": "larger"
+    },
+    {
+      "body": "13px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "22px",
+      "nav": "13px",
+      "overflow": false,
+      "profile": "command",
+      "size": "standard"
+    },
+    {
+      "body": "17px",
+      "canvas": "dark",
+      "fiveAgents": true,
+      "heading": "26px",
+      "nav": "17px",
+      "overflow": false,
+      "profile": "command",
+      "size": "larger"
+    }
+  ],
+  "expandedMap": {
+    "open": true,
+    "region": "AEAZ",
+    "sevenRegions": true
+  },
+  "mirroredSelection": {
+    "highlighted": [
+      "AEDU",
+      "AEDU"
+    ],
+    "regions": [
+      "AEDU",
+      "AEDU"
+    ]
+  },
+  "firstVisit": {
+    "fakeActivityHidden": true,
+    "firstVisit": true,
+    "fiveAgents": true,
+    "introVisible": true,
+    "overflow": false,
+    "savedMetricsHidden": true
+  },
+  "newCaseEntry": "Opens a preview explanation of the existing case form; no case created",
+  "prototypeRepair": "Expanded map now retains current region; explicit accessible control labels added",
+  "modelCalls": 0,
+  "supplierMessages": 0,
+  "unchanged_product_files": {
+    "web/src/cases/desk.js": true,
+    "web/src/app.js": true,
+    "web/src/workspace-appearance.css": true,
+    "web/src/styles.css": true,
+    "web/src/settings-center.js": true,
+    "web/src/settings-definition.js": true,
+    "web/src/portfolio.js": true,
+    "web/src/agents/workspace.js": true,
+    "web/src/brand-home.css": true,
+    "web/src/index.html": true,
+    "brand/BRAND_LOCK.json": true
+  },
+  "tracked_product_diff_empty": true,
+  "staged_diff_empty": true,
+  "review_status": "Ready for bounded design approval; application implementation pending."
+}

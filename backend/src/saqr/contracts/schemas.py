@@ -23,6 +23,15 @@ class PersonalPreferencesInput(StrictInput):
     last_workspace: Literal[
         "desk", "cases", "suppliers", "quotations", "knowledge", "settings"
     ] | None = None
+    agent_personas: dict[Literal["brief", "research", "qualification", "outreach", "comparison"], str] | None = None
+
+    @field_validator("agent_personas")
+    @classmethod
+    def valid_personas(cls, value):
+        if value is not None and any(item not in {"role", *(f"gen-{i}" for i in range(1, 21))} for item in value.values()):
+            raise ValueError("Choose a supplied persona or the default role symbol")
+        return value
+
     legacy_import: bool = False
 
 
@@ -337,3 +346,9 @@ class DraftUpdate(BaseModel):
 
 class QuestionResolution(BaseModel):
     answer: str = Field(min_length=3, max_length=1000)
+
+
+class AgentConversationInput(StrictInput):
+    supplier_id: str | None = Field(default=None, max_length=160)
+    message: str = Field(min_length=3, max_length=4000)
+    request_key: str = Field(min_length=8, max_length=160)

@@ -1,0 +1,60 @@
+{
+  "status": "passed for separate review",
+  "round": 4,
+  "composition": "User reference: enlarged relief behind/right; name overlaps its edge; full silhouette inside frame",
+  "sourceIconHashesUnchanged": {
+    "assets/user-locked-icon-reference.png": true,
+    "assets/01-watchful-falcon.png": true
+  },
+  "productionHashesMatchRound4Start": {
+    "brand/BRAND_LOCK.json": true,
+    "web/src/brand-home.css": true,
+    "web/src/index.html": true,
+    "web/src/settings-center.js": true,
+    "web/src/assets/saqr-emblem.png": true,
+    "web/src/app.js": true,
+    "web/src/styles.css": true,
+    "web/tests/settings-experience.test.js": true
+  },
+  "productionScope": "No production file was written by this logo review; existing unrelated app edits preserved",
+  "localAssetsPresent": true,
+  "javascriptSyntax": "node --check creative.js passed",
+  "browserViewport": [
+    1291,
+    1100
+  ],
+  "paperCanvasOuter": [
+    640,
+    450
+  ],
+  "paperCanvasInner": [
+    638,
+    448
+  ],
+  "largestLowerOverlapAllEightFonts": {
+    "fullFalconInside": true,
+    "textInside": true,
+    "textOverlapsBackground": true
+  },
+  "minimumReferenceOverlapPreset": {
+    "font": "Lora",
+    "background": "Large",
+    "nameSize": "Small",
+    "fullFalconInside": true,
+    "textInside": true,
+    "overlapMaintained": true
+  },
+  "compactIconLeftVerified": true,
+  "flatTintVerified": true,
+  "removedNameLeftAndStackedControlsAbsent": true,
+  "horizontalPageOverflow": false,
+  "defaultPreview": {
+    "font": "Lora Medium",
+    "placement": "Reference overlap",
+    "background": "Full",
+    "nameSize": "Medium",
+    "finish": "Paper relief"
+  },
+  "pdfsGenerated": false,
+  "productionAdoption": false
+}

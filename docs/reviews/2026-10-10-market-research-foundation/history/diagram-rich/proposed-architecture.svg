@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 730" role="img" aria-labelledby="proposed-architecture-title proposed-architecture-desc">
+<title id="proposed-architecture-title">Proposed architecture: separate discovery, owned collection and evidence retrieval</title><desc id="proposed-architecture-desc">Keep the workspace, saved research loop, shared Model Service and existing case store. Every tool action passes version, input, access and allowance checks. Broad discovery remains an evaluated external connection. New Saqr-operated reading preserves selected pages in the existing evidence store. Proposed permission-aware BM25 retrieval selects relevant passages for K2. Neural alternatives remain evaluation choices; boxes denote responsibilities, not new deployed services.</desc>
+<defs><marker id="proposed-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#51616b"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#162b3a}.title{font-size:17px;font-weight:650}.body{font-size:15px}.label{font-size:13px;fill:#51616b}.state{font-size:12px;font-weight:650}</style>
+<rect x="350" y="20" width="300" height="54" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="366" y="46" class="title" text-anchor="start" style="fill:white">Research workspace</text>
+<polyline points="500,74 500,118" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<rect x="350" y="118" width="300" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="144" class="title" text-anchor="start">Saved research loop</text>
+<text x="366" y="168" class="body" text-anchor="start">Existing backend + worker</text>
+<text x="366" y="189" class="body" text-anchor="start">Choose the next question and tool</text>
+<text x="366" y="210" class="body" text-anchor="start">Revisit useful gaps; save progress</text>
+<rect x="30" y="118" width="250" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="46" y="144" class="title" text-anchor="start">Same case store · SQLite</text>
+<text x="46" y="168" class="body" text-anchor="start">Brief, suppliers, evidence</text>
+<text x="46" y="189" class="body" text-anchor="start">Checkpoints, questions, usage</text>
+<text x="46" y="236" class="state" text-anchor="start" style="fill:#51616b">Existing · preserve</text>
+<rect x="720" y="118" width="250" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="736" y="144" class="title" text-anchor="start">Model Service → K2</text>
+<text x="736" y="168" class="body" text-anchor="start">Interpret question + evidence</text>
+<text x="736" y="189" class="body" text-anchor="start">Propose a structured next action</text>
+<text x="736" y="236" class="state" text-anchor="start" style="fill:#51616b">Existing · preserve</text>
+<polyline points="280,157 350,157" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="315" y="145" class="label" text-anchor="middle">read</text>
+<polyline points="350,220 280,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="315" y="208" class="label" text-anchor="middle">save</text>
+<polyline points="650,157 720,157" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="685" y="145" class="label" text-anchor="middle">context</text>
+<polyline points="720,220 650,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="685" y="208" class="label" text-anchor="middle">action</text>
+<polyline points="500,248 500,310" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<rect x="350" y="310" width="300" height="60" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="336" class="title" text-anchor="start">Validate + reserve allowance</text>
+<text x="366" y="360" class="body" text-anchor="start">Version · inputs · access · resources</text>
+<polyline points="500,370 500,395 160,395 160,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<polyline points="500,370 500,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<polyline points="500,370 500,395 840,395 840,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="175" y="427" class="label" text-anchor="start">Find URLs</text>
+<text x="515" y="427" class="label" text-anchor="start">Read selected sources</text>
+<text x="855" y="427" class="label" text-anchor="start">Retrieve evidence</text>
+<rect x="30" y="443" width="260" height="108" rx="3" fill="#f1f3f5" stroke="#607685" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="46" y="469" class="title" text-anchor="start">Discovery connection</text>
+<text x="46" y="493" class="body" text-anchor="start">Tavily / alternative, compare</text>
+<text x="46" y="514" class="body" text-anchor="start">URLs + snippets + usage</text>
+<text x="46" y="539" class="state" text-anchor="start" style="fill:#51616b">Evaluate · external dependency</text>
+<rect x="370" y="443" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="386" y="469" class="title" text-anchor="start">Saqr source reader</text>
+<text x="386" y="493" class="body" text-anchor="start">Selected pages + observed links</text>
+<text x="386" y="514" class="body" text-anchor="start">HTTPX + extractor, evaluated</text>
+<text x="386" y="539" class="state" text-anchor="start" style="fill:#9a6d27">Proposed · new capability</text>
+<rect x="710" y="443" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="726" y="469" class="title" text-anchor="start">Saved-passage retrieval</text>
+<text x="726" y="493" class="body" text-anchor="start">Access + freshness checks</text>
+<text x="726" y="514" class="body" text-anchor="start">Start with SQLite FTS5 / BM25</text>
+<text x="726" y="539" class="state" text-anchor="start" style="fill:#9a6d27">Proposed · new capability</text>
+<polyline points="290,480 370,480" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="330" y="468" class="label" text-anchor="middle">URLs</text>
+<polyline points="500,551 500,602" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="512" y="580" class="label" text-anchor="start">preserve</text>
+<rect x="370" y="602" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="386" y="628" class="title" text-anchor="start">Extend the evidence store</text>
+<text x="386" y="652" class="body" text-anchor="start">Source snapshots + passages</text>
+<text x="386" y="673" class="body" text-anchor="start">Versions, conditions, permissions</text>
+<text x="386" y="698" class="state" text-anchor="start" style="fill:#9a6d27">Same case store · proposed extension</text>
+<polyline points="630,656 840,656 840,551" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="737" y="681" class="label" text-anchor="middle">permitted passages</text>
+<polyline points="970,493 990,493 990,280 675,280 675,238 650,238" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="800" y="270" class="label" text-anchor="middle">Selected evidence + source references</text>
+</svg>

@@ -7,12 +7,44 @@ from pydantic import BaseModel, ConfigDict, Field
 class ResearchStart(BaseModel):
     model_config = ConfigDict(extra='forbid')
     goal: str = Field(min_length=10, max_length=4000)
-    location: str = Field(min_length=2, max_length=160)
+    location: str = Field(default='', max_length=160)
+    mode: Literal['suppliers', 'overview', 'company'] = 'suppliers'
+    category_group: str = Field(default='', max_length=120)
+    specific_purchase: str = Field(default='', max_length=240)
+    area_override_confirmed: bool = False
     depth: Literal['quick', 'standard', 'deep'] = 'standard'
     request_key: str = Field(min_length=3, max_length=160)
     max_requests: int = Field(default=12, ge=4, le=200)
     minutes: int = Field(default=5, ge=1, le=15)
     max_cost_aed: Decimal | None = Field(default=None, gt=0, le=100)
+
+
+class ResearchPrepare(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    message: str = Field(min_length=3, max_length=4000)
+    request_key: str = Field(min_length=3, max_length=160)
+    region_suggestion: str = Field(default='', max_length=160)
+    max_requests: int = Field(default=12, ge=4, le=200)
+    minutes: int = Field(default=5, ge=1, le=15)
+
+
+class ResearchDetail(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    label: str = Field(min_length=2, max_length=80)
+    value: str = Field(min_length=1, max_length=240)
+    passage: str = Field(min_length=1, max_length=500)
+
+
+class ResearchIntake(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    goal: str = Field(min_length=10, max_length=4000)
+    mode: Literal['suppliers', 'overview', 'company'] = 'suppliers'
+    category_group: str = Field(default='', max_length=120)
+    specific_purchase: str = Field(default='', max_length=240)
+    location: str = Field(default='', max_length=160)
+    known_details: list[ResearchDetail] = Field(default_factory=list, max_length=12)
+    questions: list[str] = Field(default_factory=list, max_length=2)
+    unknowns: list[str] = Field(default_factory=list, max_length=10)
 
 
 class ResearchControl(BaseModel):
@@ -61,6 +93,22 @@ class ResearchCoverage(BaseModel):
     area: str = Field(min_length=3, max_length=240)
     status: Literal['investigated', 'needs_supplier', 'open']
     source_ids: list[str] = Field(default_factory=list, max_length=8)
+    requirement_keys: list[str] = Field(default_factory=list, max_length=40)
+
+
+class ResearchFinding(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    statement: str = Field(min_length=3, max_length=800)
+    source_id: str = Field(min_length=3, max_length=160)
+    passage: str = Field(min_length=10, max_length=1600)
+
+
+class ResearchOpenPoint(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    question: str = Field(min_length=3, max_length=600)
+    owner: Literal['buyer', 'supplier', 'public_source']
+    next_action: str = Field(min_length=3, max_length=400)
+    material: bool = True
 
 
 class ResearchDecision(BaseModel):
@@ -70,7 +118,10 @@ class ResearchDecision(BaseModel):
     query: str = Field(default='', max_length=2000)
     url: str = Field(default='', max_length=2000)
     plan: list[str] = Field(default_factory=list, max_length=5)
+    revision_reason: str = Field(default='', max_length=600)
+    findings: list[ResearchFinding] = Field(default_factory=list, max_length=10)
+    open_points: list[ResearchOpenPoint] = Field(default_factory=list, max_length=12)
     coverage: list[ResearchCoverage] = Field(default_factory=list, max_length=5)
     candidates: list[ResearchCandidate] = Field(default_factory=list, max_length=8)
     gaps: list[str] = Field(default_factory=list, max_length=12)
-    outcome: Literal['ready_for_qualification', 'diminishing_returns', 'no_candidates'] = 'diminishing_returns'
+    outcome: Literal['ready_for_qualification', 'answer_ready', 'diminishing_returns', 'no_candidates'] = 'diminishing_returns'

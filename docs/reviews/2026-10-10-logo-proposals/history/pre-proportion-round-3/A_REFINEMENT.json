@@ -1,0 +1,40 @@
+{
+  "request": "better fonts",
+  "selectedDirection": "A \u2014 Editorial signature",
+  "coreIcon": "locked unchanged; full silhouette visible; no redraw",
+  "before": "Cormorant Garamond Semibold, Bodoni Moda Medium and Instrument Serif Regular",
+  "after": "Newsreader Medium, Fraunces restrained cut, Literata Medium and Manrope Medium; A layout and full relief core retained",
+  "recommendedFont": "Newsreader Medium 500, optical size 60",
+  "alternatives": [
+    "Fraunces weight 520, optical size 72, SOFT 0, WONK 0",
+    "Literata Medium 500, optical size 60",
+    "Manrope Medium 500"
+  ],
+  "proposedSizes": {
+    "presentationName": 144,
+    "descriptor": 12,
+    "applicationName": 36
+  },
+  "status": "review only; no font or final dimensions approved",
+  "affectedNow": [
+    "creative.html",
+    "creative.css",
+    "creative.js",
+    "README.md",
+    "A_FONT_SOURCES.json",
+    "A_REFINEMENT.json",
+    "A_REFINEMENT_CHECK.json",
+    "review-only font files and OFL licenses"
+  ],
+  "preservation": "history/pre-font-round-2/",
+  "excluded": [
+    "core icon shape or source pixels",
+    "production code/branding/governance",
+    "research/product behavior",
+    "navigation",
+    "PDFs",
+    "mobile/tablet",
+    "commits/deployment"
+  ],
+  "round": 2
+}

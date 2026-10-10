@@ -1,0 +1,207 @@
+{
+  "scenario": {
+    "agents": [
+      {
+        "delay": "0s",
+        "duration": "2.8s",
+        "name": "regional-map-agent-breathe"
+      },
+      {
+        "delay": "0s",
+        "duration": "2.8s",
+        "name": "regional-map-agent-breathe"
+      },
+      {
+        "delay": "0s",
+        "duration": "2.8s",
+        "name": "regional-map-agent-breathe"
+      },
+      {
+        "delay": "0s",
+        "duration": "2.8s",
+        "name": "regional-map-agent-breathe"
+      },
+      {
+        "delay": "0s",
+        "duration": "2.8s",
+        "name": "regional-map-agent-breathe"
+      }
+    ],
+    "beacons": [
+      {
+        "delay": "3.5s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "1.93s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "1.61s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "0.91s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "0.66s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "0.45s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      },
+      {
+        "delay": "1.08s",
+        "duration": "6s",
+        "name": "regional-beacon-scan"
+      }
+    ],
+    "geographyLayer": "2",
+    "halos": [
+      {
+        "delay": "0s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.12s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.24s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.36s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.48s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.6s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      },
+      {
+        "delay": "0.72s",
+        "duration": "2.4s",
+        "name": "regional-map-halo"
+      }
+    ],
+    "routes": [
+      {
+        "delay": "0s",
+        "duration": "4.6s",
+        "name": "regional-route-flow"
+      },
+      {
+        "delay": "0.18s",
+        "duration": "4.6s",
+        "name": "regional-route-flow"
+      },
+      {
+        "delay": "0.36s",
+        "duration": "4.6s",
+        "name": "regional-route-flow"
+      },
+      {
+        "delay": "0.54s",
+        "duration": "4.6s",
+        "name": "regional-route-flow"
+      },
+      {
+        "delay": "0.72s",
+        "duration": "4.6s",
+        "name": "regional-route-flow"
+      }
+    ],
+    "scanner": {
+      "duration": "9s",
+      "easing": "cubic-bezier(0.32, 0.02, 0.4, 1)",
+      "layer": "3",
+      "name": "regional-map-scan",
+      "pointer": "none"
+    }
+  },
+  "expanded": {
+    "easing": "cubic-bezier(0.32, 0.02, 0.4, 1)",
+    "entry": "regional-map-enter",
+    "falcon": {
+      "duration": "3.8s",
+      "frames": 28,
+      "name": "falcon-layer-presence"
+    },
+    "haloDelays": [
+      "0s",
+      "0.12s",
+      "0.24s",
+      "0.36s",
+      "0.48s",
+      "0.6s",
+      "0.72s"
+    ],
+    "mapLayer": "2",
+    "scan": "regional-map-scan",
+    "scanLayer": "3"
+  },
+  "enlarged": {
+    "clip": "hidden",
+    "height": 545.3515625,
+    "mapLayer": "2",
+    "scanLayer": "3",
+    "scanner": "regional-map-scan"
+  },
+  "reducedMotion": {
+    "animations": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ],
+    "flightFrames": 0,
+    "reduced": true,
+    "replayDisabled": true,
+    "scan": "none"
+  },
+  "foregroundCapture": {
+    "height": 324,
+    "top": "198.5px"
+  },
+  "interaction": "Clicked Dubai in expanded map with foreground scanner present; selection changed to Dubai.",
+  "userContext": "Original active case tab left intact; audit performed in separate Command tab.",
+  "errors": []
+}

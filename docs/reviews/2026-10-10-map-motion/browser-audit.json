@@ -1,0 +1,273 @@
+{
+  "reduced": {
+    "animations": [],
+    "frames": 0,
+    "markers": [
+      27.28936767578125,
+      27.28936767578125
+    ],
+    "replayDisabled": true,
+    "scan": "none",
+    "stillOpacity": "0.28"
+  },
+  "normal": {
+    "beacon": "regional-beacon-scan",
+    "flight": {
+      "duration": "3.8s",
+      "iterations": "1",
+      "name": "map-falcon-flight"
+    },
+    "frameNames": [
+      "falcon-v13-frame-01",
+      "falcon-v13-frame-02",
+      "falcon-v13-frame-03",
+      "falcon-v13-frame-04",
+      "falcon-v13-frame-05",
+      "falcon-v13-frame-06",
+      "falcon-v13-frame-07",
+      "falcon-v13-frame-08",
+      "falcon-v13-frame-09",
+      "falcon-v13-frame-10",
+      "falcon-v13-frame-11",
+      "falcon-v13-frame-12",
+      "falcon-v13-frame-13",
+      "falcon-v13-frame-14",
+      "falcon-v13-frame-15",
+      "falcon-v13-frame-16",
+      "falcon-v13-frame-17",
+      "falcon-v13-frame-18",
+      "falcon-v13-frame-19",
+      "falcon-v13-frame-20",
+      "falcon-v13-frame-21",
+      "falcon-v13-frame-22",
+      "falcon-v13-frame-23",
+      "falcon-v13-frame-24",
+      "falcon-v13-frame-25",
+      "falcon-v13-frame-26",
+      "falcon-v13-frame-27",
+      "falcon-v13-frame-28"
+    ],
+    "frames": 28,
+    "halo": "regional-map-halo",
+    "mapEntrance": "regional-map-enter",
+    "outsideMap": [],
+    "recordedMarkers": [
+      {
+        "animation": "none",
+        "status": "active"
+      },
+      {
+        "animation": "none",
+        "status": "recorded"
+      }
+    ],
+    "routes": [
+      "regional-route-flow",
+      "regional-route-flow"
+    ],
+    "scan": "regional-map-scan"
+  },
+  "expanded": {
+    "compactFrames": 0,
+    "frames": 28,
+    "regions": 7,
+    "scan": "regional-map-scan",
+    "width": 860
+  },
+  "expandedReplay": {
+    "allFramesLoaded": true,
+    "focused": true,
+    "frames": 28,
+    "open": true
+  },
+  "expandedAgent": {
+    "focused": true,
+    "launcher": "Market Research Agent",
+    "open": false
+  },
+  "escape": {
+    "flightFrames": 0,
+    "focus": "expand-map",
+    "open": false
+  },
+  "scenario": {
+    "counts": [
+      "3",
+      "2",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "halo": "regional-map-halo",
+    "markers": [
+      {
+        "animation": "regional-map-agent-breathe",
+        "label": "Open Sourcing Brief Agent · Needs buyer · Abu Dhabi · Fleet EV charging installation"
+      },
+      {
+        "animation": "regional-map-agent-breathe",
+        "label": "Open Market Research Agent · Working now · Dubai · 500 USB-C docking stations"
+      },
+      {
+        "animation": "regional-map-agent-breathe",
+        "label": "Open Qualification Agent · Blocked safely · Sharjah · 250 ergonomic task chairs"
+      },
+      {
+        "animation": "regional-map-agent-breathe",
+        "label": "Open Outreach & Negotiation Agent · Needs buyer · Abu Dhabi · Two professional event photographers"
+      },
+      {
+        "animation": "regional-map-agent-breathe",
+        "label": "Open Commercial Intelligence Agent · Needs buyer · Abu Dhabi · Temperature-controlled courier contract"
+      }
+    ],
+    "mode": "scenario",
+    "regions": 7,
+    "route": "regional-route-flow"
+  },
+  "motionSample1": {
+    "flightTransform": "matrix(0.819875, -0.014311, 0.014311, 0.819875, 0, 0)",
+    "haloOpacity": "0.568335",
+    "routeOffset": "-3.39837px",
+    "scanTop": "-7.40625px",
+    "visibleFrames": [
+      "regional-falcon-frame regional-falcon-v13-frame-01"
+    ]
+  },
+  "motionSample2": {
+    "flightOpacity": "0",
+    "flightTransform": "matrix(0.819875, 0.014311, -0.014311, 0.819875, 128, 0)",
+    "haloOpacity": "0.34875",
+    "routeOffset": "-21.5878px",
+    "scanTop": "54.375px",
+    "staticOpacity": "0.28"
+  },
+  "desktop1200": {
+    "canvasHeight": 340,
+    "mapWidth": 596.5703125,
+    "markerWidths": [
+      26.36346435546875,
+      26.36346435546875,
+      26.36346435546875,
+      26.36346435546875,
+      26.36346435546875
+    ],
+    "regionChoices": 8,
+    "width": 1200,
+    "workOverflow": false,
+    "workWidth": 331.4296875
+  },
+  "keyboardRegion": {
+    "compactRegion": "Dubai",
+    "expandedRegion": "Dubai",
+    "open": true,
+    "selected": "true"
+  },
+  "profiles": [
+    {
+      "appearance": "light",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "precision",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    },
+    {
+      "appearance": "dark",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "precision",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    },
+    {
+      "appearance": "light",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "editorial",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    },
+    {
+      "appearance": "dark",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "editorial",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    },
+    {
+      "appearance": "light",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "command",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    },
+    {
+      "appearance": "dark",
+      "canvasHeight": 340,
+      "mapWidth": 741.2109375,
+      "route": "regional-route-flow",
+      "scan": "regional-map-scan",
+      "style": "command",
+      "width": 1440,
+      "workOverflow": false,
+      "workWidth": 411.7890625
+    }
+  ],
+  "settingsPreview": {
+    "columns": [
+      "136.922px 76.0703px",
+      "136.922px 76.0703px",
+      "135.641px 75.3594px"
+    ],
+    "options": 3
+  },
+  "expandedReduced": {
+    "animations": [],
+    "frames": 0,
+    "open": true,
+    "replayDisabled": true,
+    "scan": "none"
+  },
+  "finalLive": {
+    "bodyText": "calc(12px + 0px)",
+    "canvasHeight": 340,
+    "frames": 28,
+    "loadedFrames": 28,
+    "mapWidth": 638.3515625,
+    "markers": [
+      {
+        "label": "Open Market Research Agent · Stopped · Abu Dhabi · UI audit · events research",
+        "width": 26.8800048828125
+      }
+    ],
+    "region": "Dubai",
+    "regions": 7,
+    "route": "regional-route-flow",
+    "scan": "regional-map-scan",
+    "workWidth": 354.640625
+  },
+  "errors": {
+    "live": [],
+    "fixture": []
+  }
+}

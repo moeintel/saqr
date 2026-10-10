@@ -1,0 +1,18 @@
+--- before/web/tests/ai-project-copy.test.js
++++ after/web/tests/ai-project-copy.test.js
+@@ -73,3 +73,15 @@
+   for (const path of ['proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf','proposal-pdfs/autonomous-sourcing-academic-plan.pdf','proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf','proposal-pdfs/harness-executive-control-nlp.pdf','supporting-appendix-business-methods-and-nlp-foundations.pdf']) assert.equal(readFileSync(new URL(path,bundle)).subarray(0,5).toString(),'%PDF-');
+   assert.equal(readFileSync(new URL('autonomous-sourcing-presentation.pptx',bundle)).subarray(0,2).toString(),'PK');
+ });
++
++
++test('AI project frame has the same workspace destinations and current reference without changing documents',()=>{
++  const html=readFileSync(new URL('index.html',bundle),'utf8');
++  for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(html.includes('/?view='+view),view);
++  assert.match(html,/aria-label="Saqr navigation"/);
++  assert.match(html,/data-sidebar-toggle/);
++  assert.match(html,/Reference 1.6/);
++  assert.doesNotMatch(html,/reference-v14|Reference 1.4/);
++  const shell=readFileSync(new URL('viewer-shell.css',bundle),'utf8');
++  assert.match(shell,/@media print \{ \.ai-project-sidebar \{ display:none!important;/);
++});

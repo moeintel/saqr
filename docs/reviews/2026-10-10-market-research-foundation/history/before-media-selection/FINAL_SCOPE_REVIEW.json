@@ -1,0 +1,232 @@
+{
+  "status": "Proposed capability scope; not approved or implemented",
+  "date": "2026-10-10",
+  "request": "Proofread the concept itself and agree final scope before implementation",
+  "review_artifact": "final-scope.html",
+  "wording_diff": "FINAL_SCOPE_WORDING.diff",
+  "five_jobs": [
+    "Question-led research within the current brief",
+    "Discover suppliers beyond familiar names",
+    "Investigate candidates with appropriate source evidence",
+    "Reuse relevant permitted saved passages",
+    "Return a useful research package and route unresolved questions"
+  ],
+  "result_contract": [
+    "Market view",
+    "Candidate-to-requirement evidence table",
+    "Questions with owners and next actions",
+    "Outcome: ready findings, waiting, or partial with reason",
+    "Source/action/plan/usage record"
+  ],
+  "technical_baseline": [
+    "Existing discovery boundary; bounded Tavily-reference versus Brave-candidate comparison with the same owned reader and agreed cases. Select one passing provider before live release; no automatic provider routing.",
+    "Existing HTTPX plus evaluated Trafilatura for controlled selected-source reading",
+    "SQLite FTS5/BM25 over permitted saved passages in the same store",
+    "K2 through existing Model Service; existing assessment, ACC, worker and controls",
+    "Meaning-based search, hybrid search and reranking are evaluation candidates, not default release requirements"
+  ],
+  "release_gates": [
+    "Confirm first-live coverage, authentic specific purchase, category, jurisdiction, primary language and reviewer; explicitly reconcile locked services-second wording with event-photography-first local scope",
+    "Working released discovery provider and source/result retention permissions",
+    "Agreed reviewed test set, quality/effort/time/cost targets and operating limits before final evaluation"
+  ],
+  "exclusions": [
+    "Whole-web index, general bulk crawler, default browser reader",
+    "Unvalidated live coverage across the 14-group menu, wider jurisdiction/language permissions and dedicated government connectors",
+    "Qualification changes, benchmark collection, new message authority and automatic mailbox research resumption",
+    "Extra production models, vector infrastructure, routing, training and learned ACC",
+    "Global redesign, mobile/tablet, ERP, awards, signing and payments"
+  ],
+  "required_synchronization": [
+    "Next authority version, 14-group menu, explicit pilot reconciliation, governance and active-copy manifest",
+    "Category inputs and local scope, reviewed legacy mappings, research backend/contracts/storage/worker and focused tests",
+    "Category names and readiness labels, existing research/source/allowance/handoff UI plus Settings explanation",
+    "Evaluation, operating docs, README and implementation-status records",
+    "Affected active Master/Production/academic explanations and approved-design exports"
+  ],
+  "baseline_head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "docs/governance/reference-v1.4/SOURCE_LOCK.json": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json": "75d5f9b6152a72df1c4a4d5ca76a8a2a51c249264366765815310fb6b899eb7f",
+    "docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md": "9d3617f9bf80f291c162904c777f4ac06a39ec6714eb04285084c3a16a5899a0",
+    "backend/src/saqr/workflows/market_research.py": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+    "backend/src/saqr/workflows/research_methods.py": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+    "backend/src/saqr/evidence/reuse.py": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "web/src/app.js": "af9639b36afd3c15ea51c557cf3b0627c3a594037696f814a505c2fb9bb96185",
+    "web/src/settings-center.js": "2358cd9293d83bc7ef5f586a8354b82e3f9eb2fa000702adcd6fddc42068e26c",
+    "web/src/styles.css": "304f38bbfd00dfb16a781eb554b1791055332760ce862596c9c62fc5a4cd969f",
+    "web/src/agents/market-research-explanation.js": "49f11a050cfadb13eb92ef6882e1d7672d81fb6ea01343a24d4e84b342d1be33",
+    "web/tests/settings-experience.test.js": "0ff68feccbd503ee6298cf75ba8fdf97faf5809230607736c7a9b76b241132f9",
+    "docs/reviews/2026-10-10-market-research-foundation/index.html": "3ca2529d5b49174a6036e310b3ca67b5e1e0192a6ca9154f87a4ae67f3bfd6b3",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "backend/src/saqr/contracts/schemas.py": "e43a0df438a2fa84d3c5683436f7e3227cea9593ab52edad771f4a4b9b1fede6",
+    "backend/src/saqr/controls/settings.py": "96151b648a744e43e695339384ef60f98922beea5f7b3be8125c903ec4e171f9",
+    "backend/src/saqr/api/app.py": "915268d8f599fa538de29e7960b71870540893faee6629402affd901278dfd73",
+    "docs/governance/implementation/SAQR_SETTINGS_PRODUCTION_COMPLETION_2026-10-07.json": "fadb6da69e32d01ee2fb95524d8cb0a2032901830e2752f702443683fbaa4798",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_2_2026-10-09.md": "5121ed8283a7283a5fb4e1929c04048ad0e5fb2001b47a46b34b772962e97a68",
+    "docs/governance/reference-v1.2/SOURCE_LOCK.json": "c40cbda7ce49420f73e94e08773200c397d90c728d5417fe5e4f5f01e3c27c0a"
+  },
+  "existing_tracked_changes": [
+    "web/src/app.js",
+    "web/src/settings-center.js",
+    "web/src/styles.css",
+    "web/tests/settings-experience.test.js"
+  ],
+  "verification": {
+    "product_and_locked_source_unchanged": true,
+    "html_validity_and_browser": "Passed structure, ID/ARIA, SVG and visual checks.",
+    "primary_sources_checked": [
+      "https://www.acquisition.gov/far/10.002",
+      "https://docs.tavily.com/documentation/api-reference/introduction",
+      "https://brave.com/search/api/",
+      "https://www.python-httpx.org/",
+      "https://trafilatura.readthedocs.io/en/latest/",
+      "https://www.sqlite.org/fts5.html#the_bm25_function",
+      "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+    ],
+    "html_unique_ids_and_aria_refs": true,
+    "svg_xml_valid": true,
+    "one_continuous_page": true,
+    "main_sections": 6,
+    "static_diagrams": 3,
+    "help_markers": 1,
+    "nested_disclosures": 0,
+    "product_tests": "Not repeated; this turn changes only separate review artifacts. The previously verified Settings implementation is byte-preserved.",
+    "capability_scope_approval": "Pending",
+    "pilot_category_answer": "User supplied 14-group list; whether End-User IT is first or all 14 must pass before launch remains pending.",
+    "browser_checks": [
+      "Five continuous sections, two static diagrams, no nested disclosures.",
+      "One optional ! definition works with keyboard focus and Escape.",
+      "Tables fit the tested 1280px desktop viewport; document width 1265px.",
+      "Diagram labels fit their nodes without crowding.",
+      "No console warnings or errors."
+    ],
+    "browser_preview": "http://127.0.0.1:4322/final-scope.html#category-scope",
+    "screenshots": [
+      "final-scope-flow.png",
+      "final-scope-table.png",
+      "category-scope-flow.png",
+      "category-scope-menu.png"
+    ],
+    "category_rows": 14,
+    "category_update_checks": "Pending structure, visual and integrity checks"
+  },
+  "plan_and_reuse_guards": [
+    "Preserve replaced plan questions and reasons; do not drop mandatory requirements to declare completion",
+    "Preserve current category/jurisdiction/access/reuse filters before query-relevant ranking"
+  ],
+  "adaptation_boundary": "Five capabilities, not five compulsory steps. Known-supplier gaps and focused questions can skip discovery and return concise supported answers. Broader discovery uses the full relevant result package; avoid empty UI sections.",
+  "read_only_findings": [
+    {
+      "issue": "Brief/research responsibility overlap",
+      "basis": "Master v1.4 Section 5 specialist responsibilities; original review purpose"
+    },
+    {
+      "issue": "Internal-only milestone must not substitute for delivered external discovery",
+      "basis": "Master v1.4 Sections 2 and 4; current review build order"
+    },
+    {
+      "issue": "Completion needs useful answers and honest reasons, not only a next-action list",
+      "basis": "Approved methods and ready_supported/_apply_decision in current workflow"
+    },
+    {
+      "issue": "Current plan is fixed and saved-evidence selection is primarily recent samples",
+      "basis": "market_research.py::_apply_decision and _model_request; research_methods.py::prepare_records; evidence/reuse.py"
+    },
+    {
+      "issue": "First-pilot sequencing conflicts across representations",
+      "basis": "Locked v1.2/v1.4 Section 2 puts services second; recorded 8 October instruction and config/current-scope.json name event photography services first; external actions are disabled."
+    },
+    {
+      "issue": "The supplied catalogue is not configured in inspected active category inputs",
+      "basis": "IntakeProposal.category and CaseCreate.category use free text; OperatingScopeInput has a single text category; supplied names not found in searched active web/backend/docs paths."
+    },
+    {
+      "issue": "Free-text category differences can hide reusable records",
+      "basis": "evidence/reuse.py requires exact c.category and c.jurisdiction matches before access and reuse checks."
+    }
+  ],
+  "artifacts": {
+    "final-scope.html": "4c637a3a0728ec5a57a5e69d08dd6b57f85957b02312cf38cf5d6420f16109d8",
+    "FINAL_SCOPE_WORDING.diff": "e19a4b553b3ebe044769e1979b62337f124f86d0313826b09b28a40d1e5c31a0",
+    "final-scope-flow.png": "a179bcbdc1dc2f7a78bbc0b519dac2366e6acacd80821ff495eee0fd2c204b22",
+    "final-scope-table.png": "f646c17573c7533ab0821e58cd5a025432e004957a1eb020a18340cf6b39c8f4",
+    "CATEGORY_SCOPE_WORDING.diff": "353968973f9b3d737da992926472c43f9c1a4f6f8bedfed8c693d6f8f78de333",
+    "CATEGORY_SCOPE_CHANGES.diff": "6b65888a6a19ee0459de5f4708e2a08dfae38a2a5a1711ecd3d56345e5a1df5a",
+    "category-research-flow.svg": "a97a097d03233e205edcaeae28108325195b30a69e154b372b4aac01e253a74a"
+  },
+  "category_catalogue": [
+    {
+      "number": 1,
+      "name": "End-User IT"
+    },
+    {
+      "number": 2,
+      "name": "Research & Labs"
+    },
+    {
+      "number": 3,
+      "name": "IT Infrastructure & Cloud"
+    },
+    {
+      "number": 4,
+      "name": "Library & Academic Content"
+    },
+    {
+      "number": 5,
+      "name": "Events & Hospitality"
+    },
+    {
+      "number": 6,
+      "name": "Marketing & Media"
+    },
+    {
+      "number": 7,
+      "name": "Travel & Logistics"
+    },
+    {
+      "number": 8,
+      "name": "Furniture & Physical Assets"
+    },
+    {
+      "number": 9,
+      "name": "Recruitment & Development"
+    },
+    {
+      "number": 10,
+      "name": "Legal & Compliance"
+    },
+    {
+      "number": 11,
+      "name": "Consulting Services"
+    },
+    {
+      "number": 12,
+      "name": "Facilities & Maintenance"
+    },
+    {
+      "number": 13,
+      "name": "Health, Safety & Security"
+    },
+    {
+      "number": 14,
+      "name": "Capital Projects"
+    }
+  ],
+  "category_scope": {
+    "status": "User list reconciled in separate proposed scope; no implementation or release approval inferred",
+    "interpretation": "Full proposed product menu; first-live coverage pending clarification",
+    "first_pilot": "End-User IT proposed, not selected; no silent replacement of event photography",
+    "shared_process": "One Market Research Agent within five specialists; relevant guidance adapts questions, sources and evidence checks",
+    "cost": "Load only relevant guidance and selected permitted passages; no 14 separate model calls",
+    "combined_requests": "One case with explicit component requirements; no silent purchase restructuring",
+    "reuse": "Preserve original labels and jurisdiction/access/reuse boundaries; explicit reviewed mappings; parent group alone does not widen retrieval",
+    "wording_diff": "CATEGORY_SCOPE_WORDING.diff",
+    "review_diff": "CATEGORY_SCOPE_CHANGES.diff",
+    "previous_review": "history/before-category-scope",
+    "authority_note": "User instructions name v1.2; on-disk AGENTS and active lock name v1.4. Both share the same first-category/services sequence. No authority or governance record changed."
+  }
+}

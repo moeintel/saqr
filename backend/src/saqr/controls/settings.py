@@ -10,6 +10,7 @@ from saqr.storage.repository import new_id
 
 
 DEFAULT_PREFERENCES: dict[str, Any] = {
+    "agent_personas": {},
     "visual_style": "precision",
     "appearance": "light",
     "reduced_motion": False,

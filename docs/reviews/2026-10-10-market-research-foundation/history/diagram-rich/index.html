@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saqr · Market Research working proposal</title>
+<style>
+:root{--ink:#162b3a;--muted:#51616b;--line:#d8dfe1;--paper:#f4f3ef;--white:#fff;--accent:#076758;--tint:#e8f2ef;--amber:#805710}
+*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:68px}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1180px;margin:auto;padding:28px 32px 60px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:650}h1{font:400 36px/1.18 Georgia,serif;margin:8px 0 12px}h2{font:400 27px/1.25 Georgia,serif;margin:0 0 10px}h3{font-size:16px;margin:20px 0 8px}p{margin:8px 0 12px;max-width:94ch}.lead{font-size:17px;max-width:83ch}.status{display:inline-block;border:1px solid #bfd5ce;background:var(--tint);padding:4px 9px;font-size:12px;border-radius:4px}.notice{border-left:3px solid var(--accent);padding:10px 14px;background:var(--white);margin:18px 0}.muted{color:var(--muted)}nav{position:sticky;top:0;background:var(--ink);z-index:5}nav .links{max-width:1180px;margin:auto;display:flex;gap:3px;padding:8px 26px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:7px 10px;font-size:13px;border-radius:3px}nav a:hover,nav a:focus-visible{background:#294655}section{padding:24px 0 18px;border-bottom:1px solid var(--line)}table{border-collapse:collapse;width:100%;margin:12px 0 16px;background:var(--white);font-size:13px}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#e9edeb;font-size:12px;color:#334b54}td:first-child{font-weight:600;width:17%}tr:last-child td{border-bottom:0}.table-wrap{overflow-x:auto}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.flow div{border:1px solid var(--line);background:var(--white);padding:13px 12px}.flow strong{display:block;font-size:13px}.flow span{font-size:12px;color:var(--muted)}.badge{display:inline-block;padding:2px 6px;font-size:11px;font-weight:650;border-radius:3px;white-space:nowrap;background:var(--tint);color:var(--accent)}.proposed{background:#fff1d9;color:var(--amber)}.later{background:#e9edf2;color:#435969}details{background:var(--white);border:1px solid var(--line);padding:11px 14px;margin:10px 0}summary{cursor:pointer;font-size:14px;font-weight:600}details[open]>summary{margin-bottom:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1ef;padding:14px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}ol,ul{padding-left:22px;max-width:100ch}li{margin:7px 0}.example{background:#eaf0f2;border:1px solid #d0dde1;padding:14px 18px}.number{color:var(--accent);font:600 12px/1 sans-serif;margin-bottom:8px}.sources{font-size:12px;color:var(--muted)}.sources li{margin:8px 0}.footer{font-size:12px;color:var(--muted);padding-top:20px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.columns>div{background:var(--white);padding:14px 18px;border:1px solid var(--line)}@media(max-width:850px){.wrap{padding:20px}.flow,.columns{grid-template-columns:1fr}table{min-width:760px}h1{font-size:30px}}@media print{nav{position:static}details{break-inside:avoid}body{background:#fff}.wrap{max-width:none}}
+</style>
+<link rel="stylesheet" href="diagrams.css">
+</head>
+<body>
+<header class="wrap" style="padding-bottom:20px">
+<div class="eyebrow">Saqr · Working proposal · 10 October 2026</div>
+<h1>Market Research, built around the buying question</h1>
+<p class="lead">Understand the supply options, investigate credible suppliers and show what the buyer can rely on—and what still needs an answer.</p>
+<span class="status">Review draft · Product and locked v1.4 unchanged</span>
+<div class="notice"><strong>The central recommendation:</strong> keep the existing saved research loop. Give Saqr control of reading and retrieving evidence. Treat broad web discovery as a replaceable connection, selected by measured sourcing results. The lectures inform the design; they do not dictate a technology stack.</div>
+</header>
+
+<main class="wrap" style="padding-top:0">
+<section id="business">
+<div class="number">01 / BUSINESS CONCEPT</div><h2>What job does the agent do?</h2>
+<p><strong>Proposed purpose:</strong> investigate a sourcing need, explain the credible ways the market could meet it, identify plausible suppliers with evidence, and prepare the next checks. The result should reduce the buyer’s search and review work.</p>
+<p>A supplier list is one output. The business value also comes from discovering delivery models, resolving misleading claims, exposing missing responsibilities and preserving useful evidence for the next request.</p>
+<figure class="diagram" id="research-flow"><div class="diagram-head"><h3>Research flow · what happens, and when it loops back</h3><span class="diagram-status">Business contract · proposed</span></div><div class="diagram-sheet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 565" role="img" aria-labelledby="research-flow-title research-flow-desc">
+<title id="research-flow-title">Research flow: decisions, evidence and return paths</title><desc id="research-flow-desc">A request frames the investigation. The agent chooses discovery, evidence inspection or a targeted question within its allowance, saves the state, and revisits useful work. It returns supported findings, limitations and next actions when answered, blocked or out of allowance.</desc>
+<defs><marker id="research-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#51616b"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#162b3a}.title{font-size:17px;font-weight:650}.body{font-size:15px}.label{font-size:13px;fill:#51616b}.state{font-size:12px;font-weight:650}</style>
+<rect x="30" y="30" width="230" height="80" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="46" y="56" class="title" text-anchor="start" style="fill:white">Buyer request / brief</text>
+<text x="46" y="80" class="body" text-anchor="start" style="fill:#e6efef">A direct request, or</text>
+<text x="46" y="101" class="body" text-anchor="start" style="fill:#e6efef">the saved sourcing case.</text>
+<polyline points="260,70 300,70" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<rect x="300" y="30" width="300" height="80" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="316" y="56" class="title" text-anchor="start">Frame the investigation</text>
+<text x="316" y="80" class="body" text-anchor="start">Brief + permitted history</text>
+<text x="316" y="101" class="body" text-anchor="start">Requirements, assumptions, questions</text>
+<polyline points="600,70 680,70" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polygon points="805.0,20 930,70.0 805.0,120 680,70.0" fill="#fff" stroke="#076758" stroke-width="1.6"/>
+<text x="805.0" y="65.0" class="title" text-anchor="middle">Next useful action?</text>
+<text x="805.0" y="86.0" class="label" text-anchor="middle">Within allowance</text>
+<polyline points="805,120 805,155 190,155 190,200" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polyline points="805,120 805,155 500,155 500,200" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polyline points="805,120 805,155 810,155 810,200" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<text x="205" y="188" class="label" text-anchor="start">New options</text>
+<text x="515" y="188" class="label" text-anchor="start">Public evidence</text>
+<text x="825" y="188" class="label" text-anchor="start">Missing answer</text>
+<rect x="55" y="200" width="270" height="90" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="71" y="226" class="title" text-anchor="start">Discover suppliers</text>
+<text x="71" y="250" class="body" text-anchor="start">Search suitable sources;</text>
+<text x="71" y="271" class="body" text-anchor="start">consolidate leads and identities.</text>
+<rect x="365" y="200" width="270" height="90" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="381" y="226" class="title" text-anchor="start">Inspect evidence</text>
+<text x="381" y="250" class="body" text-anchor="start">Read services, projects or records;</text>
+<text x="381" y="271" class="body" text-anchor="start">retain passages and conditions.</text>
+<rect x="675" y="200" width="270" height="90" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="691" y="226" class="title" text-anchor="start">Prepare a question</text>
+<text x="691" y="250" class="body" text-anchor="start">Buyer clarification, or a supplier</text>
+<text x="691" y="271" class="body" text-anchor="start">enquiry through Outreach.</text>
+<polyline points="190,290 190,315 500,315 500,340" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polyline points="500,290 500,340" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polyline points="810,290 810,315 500,315" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="275" y="340" width="450" height="70" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="291" y="366" class="title" text-anchor="start">Save the investigation state</text>
+<text x="291" y="390" class="body" text-anchor="start">Leads, claims, source dates, gaps and questions.</text>
+<polyline points="500,410 500,430 805,430 805,445" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<polygon points="805.0,445 930,495.0 805.0,545 680,495.0" fill="#fff" stroke="#076758" stroke-width="1.6"/>
+<text x="805.0" y="490.0" class="title" text-anchor="middle">More useful work?</text>
+<text x="805.0" y="511.0" class="label" text-anchor="middle">Progress + allowance</text>
+<polyline points="930,495 980,495 980,70 930,70" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<text x="963" y="410" class="label" text-anchor="end">Yes · revisit</text>
+<polyline points="680,495 470,495" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#research-flow-arrow)"/>
+<text x="575" y="482" class="label" text-anchor="middle">No · return result / limits</text>
+<rect x="30" y="455" width="440" height="80" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="46" y="481" class="title" text-anchor="start" style="fill:white">Return findings, limits and next actions</text>
+<text x="46" y="505" class="body" text-anchor="start" style="fill:#e6efef">Buyer review → Qualification / Outreach</text>
+<text x="46" y="526" class="body" text-anchor="start" style="fill:#e6efef">as appropriate.</text>
+</svg></div><figcaption>The question determines the next activity; this is not a fixed search checklist. Supplier questions go to the Outreach &amp; Negotiation Agent under the buyer’s mandate. A recorded reply requires explicit continuation. Missing details block only the conclusions that depend on them.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Business question</th><th>How the agent works</th><th>What the buyer receives</th><th>Authority boundary</th></tr></thead><tbody>
+<tr><td>What exactly are we investigating?</td><td>Use the saved brief or a direct research request. Separate confirmed requirements, preferences and exploration assumptions.</td><td>A short, editable statement of the research goal and material open details.</td><td>Research can proceed with visible unknowns. Changed purchasing requirements go back to the buyer.</td></tr>
+<tr><td>What supply options exist?</td><td>Consider useful supplier types and delivery arrangements for this need; search beyond previously known companies.</td><td>Relevant options and their practical implications, with the sources investigated.</td><td>Alternative arrangements are suggestions. A mandatory requirement is never silently relaxed.</td></tr>
+<tr><td>Who appears able to help?</td><td>Inspect underlying capability evidence, establish company identity and distinguish advertised services from demonstrated request-specific facts.</td><td>Candidate companies, reasons for inclusion, supporting passages and gaps.</td><td>Apparent fit is not qualification, availability or a commitment.</td></tr>
+<tr><td>What should happen next?</td><td>Choose further desk research, a targeted supplier enquiry, buyer clarification or a handoff.</td><td>A clear next action for each material uncertainty, with a reason.</td><td>Outreach owns correspondence; Qualification owns suitability checks; Commercial Intelligence owns offer comparison.</td></tr>
+<tr><td>What can we reuse?</td><td>Save permitted evidence with its original date, source, conditions and access boundaries. Recheck volatile facts.</td><td>Less repeated discovery in later cases, without presenting old information as current truth.</td><td>Operational reuse and model training permission remain separate.</td></tr>
+</tbody></table></div>
+<h3>The buyer’s experience</h3>
+<p><strong>Start:</strong> describe the need, confirm the delivery area and known constraints, select depth and see the research allowance. Missing details block only the questions they materially affect.</p>
+<p><strong>During research:</strong> see the short plan, actual searches and sources, companies investigated, useful findings, open questions and remaining allowance. Show saved action summaries rather than hidden reasoning, invented percentages or a stream of generated commentary.</p>
+<p><strong>At the end:</strong> inspect the market options and candidates, open evidence, send selected candidates to Qualification, prepare supplier questions or continue within the remaining allowance. Direct use and the coordinated flow share the same case.</p>
+<div class="detail-block"><h3>Concrete example · 100 people, dinner, AV and a stage</h3>
+<div class="example"><strong>Illustration only:</strong> “Find an events company for 100 people, with dinner, AV and a stage in Abu Dhabi.” No real suppliers or availability are claimed here. This is a separate research illustration; the earlier HPP offer’s date and currency are not imported into it.</div>
+<ol>
+<li><strong>Understand the request:</strong> interpret “AV” as audiovisual equipment as a visible assumption, and treat one coordinating events company as the intended arrangement. Date, venue and purchase budget can remain unknown for discovery; availability and price conclusions remain unavailable. Ask only when an ambiguity would materially change the investigation.</li>
+<li><strong>Choose useful branches:</strong> investigate full-service event companies. Present venues with catering and production partners as alternatives only when useful, with the different coordination responsibility explained. A split delivery arrangement requires the buyer’s agreement before changing the brief.</li>
+<li><strong>Investigate evidence:</strong> inspect services and relevant project pages. “We provide stage production” supports an advertised service; it does not prove capacity for this particular event. A catering partner mention leaves the organiser’s responsibility open.</li>
+<li><strong>Adapt:</strong> if results mostly show weddings, revise to corporate dinners and event production. If promising firms describe production but not catering, investigate that gap or prepare a supplier question. Repeated directories describing the same companies add little value.</li>
+<li><strong>Return:</strong> show candidate fit across dinner, AV, stage, location and coordination responsibility. Explain which facts are sourced, unknown or contradicted. Prepare questions on responsibilities, event date, capacity and relevant experience before any commitment.</li>
+</ol>
+<p><strong>Example finding:</strong> “Candidate A advertises corporate-event coordination and stage production. Its website mentions catering partners, but responsibility for dinner is unconfirmed. Availability requires your event date and a current supplier answer.”</p>
+<p><strong>Useful market observation:</strong> “The sources investigated show both organisers using partners and production specialists. These arrangements may leave different coordination responsibilities.” This does not establish how common either model is across the whole market.</p>
+</div>
+</section>
+<section id="procurement">
+<div class="number">02 / PROCUREMENT METHODS</div><h2>Choose the method that can answer the question</h2>
+<p>These activities can repeat. They are not a compulsory sequence of searches or a fixed checklist for every category. Established procurement guidance supports reviewing past research, directories, market participants and early supplier engagement. These international references inform the method; they do not determine Saqr’s UAE procurement obligations. <a href="https://www.acquisition.gov/far/10.002">FAR market-research techniques</a> · <a href="https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-preliminary-market-engagement-html">Cabinet Office guidance</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Procurement method</th><th>When / how logically</th><th>How technically</th><th>Value and limit</th></tr></thead><tbody>
+<tr><td>Internal records review</td><td>Find relevant earlier suppliers, requirements, questions and observed terms. Recheck dates and conditions.</td><td>Search only records the current user can access and reuse; retain source-case and evidence references.</td><td>Faster starting point. Past availability, quotes and performance cannot establish current suitability.</td></tr>
+<tr><td>Desk research and supplier mapping</td><td>Explore supplier types, geography, service alternatives and manufacturer/distributor or prime/partner relationships when relevant.</td><td>Generate query variations, use a discovery connection, follow useful observed links, consolidate identities with evidence.</td><td>Find options beyond familiar vendors. Website-link mapping and supply-market mapping are different activities.</td></tr>
+<tr><td>Capability and identity appraisal</td><td>Ask who the business is and what request-relevant services it actually describes. Use the appropriate source for each fact.</td><td>Extract claim, passage, source, date and conditions; bind to the correct entity. Check registration only against an appropriate source where accessible.</td><td>Explain apparent fit. An exact quotation or official-looking page does not by itself prove the conclusion.</td></tr>
+<tr><td>Targeted supplier enquiry</td><td>Use a supplier answer for current capacity, availability, service responsibility or other facts unavailable publicly.</td><td>Save supplier-specific questions for Outreach. Link a recorded reply passage, preserve its status and continue the same investigation.</td><td>Resolve meaningful unknowns. A supplier reply remains supplier-stated; correspondence requires the existing mandate.</td></tr>
+<tr><td>Market synthesis and commercial observations</td><td>Explain delivery models, documented constraints and useful alternatives. Retain price observations only with their scope and conditions.</td><td>Assemble sourced observations separately from interpretation. Hand commercial evidence to Commercial Intelligence for comparability checks.</td><td>Inform sourcing strategy. Do not manufacture a “market average,” concentration estimate or price benchmark from unrelated listings.</td></tr>
+</tbody></table></div>
+<h3>The stopping decision</h3>
+<p>Finish when the material investigation questions have a supported answer or an explicit next step, the useful candidate options are explained, and remaining gaps are visible. Stop earlier with an incomplete result when progress, access or allowance runs out. Record investigated areas and limitations; never claim total market coverage.</p>
+<p><strong>Adaptive choice:</strong> the model proposes which question, source or supplier to investigate next. <strong>Enforced boundaries:</strong> code checks the case version, access, tool inputs, remaining resources and permitted actions. ACC intervenes on context problems when needed; it does not choose suppliers or grant authority.</p>
+</section>
+<section id="technical">
+<div class="number">03 / TECHNICAL DESIGN</div><h2>One research loop, with separable tools</h2>
+
+<p>The saved loop can revisit activities 2–4. Existing backend, worker, case storage, Model Service and controls remain the foundation. These responsibilities do not require additional servers or another agent framework.</p>
+<figure class="diagram" id="current-architecture"><div class="diagram-head"><h3>A · Current architecture</h3><span class="diagram-status">Implemented structure · external search disconnected</span></div><div class="diagram-sheet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="current-architecture-title current-architecture-desc">
+<title id="current-architecture-title">Current Market Research architecture</title><desc id="current-architecture-desc">The workspace controls a saved backend worker loop. One SQLite case store provides requirements, evidence, checkpoints and usage. The loop calls K2 through the shared Model Service, validates actions and reserves allowance, then calls the currently disconnected Tavily search, extraction and link mapping adapter. Results return to the saved loop. Context selection uses small recency-based samples.</desc>
+<defs><marker id="current-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#51616b"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#162b3a}.title{font-size:17px;font-weight:650}.body{font-size:15px}.label{font-size:13px;fill:#51616b}.state{font-size:12px;font-weight:650}</style>
+<rect x="10" y="8" width="980" height="390" rx="3" fill="#f8faf9" stroke="#cbd6d3" stroke-width="1.4"/>
+<text x="26" y="30" class="state" text-anchor="start">INSIDE SAQR · existing application</text>
+<rect x="350" y="46" width="300" height="54" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="366" y="72" class="title" text-anchor="start" style="fill:white">Research workspace</text>
+<polyline points="500,100 500,138" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<rect x="350" y="138" width="300" height="110" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="164" class="title" text-anchor="start">Saved research loop</text>
+<text x="366" y="188" class="body" text-anchor="start">Existing backend + worker</text>
+<text x="366" y="209" class="body" text-anchor="start">Plan, coverage and next action</text>
+<rect x="30" y="138" width="250" height="110" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="46" y="164" class="title" text-anchor="start">One case store · SQLite</text>
+<text x="46" y="188" class="body" text-anchor="start">Brief, suppliers, sources, replies</text>
+<text x="46" y="209" class="body" text-anchor="start">Checkpoints, evidence, usage</text>
+<rect x="720" y="138" width="250" height="110" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="736" y="164" class="title" text-anchor="start">Model Service → K2</text>
+<text x="736" y="188" class="body" text-anchor="start">Selected context in</text>
+<text x="736" y="209" class="body" text-anchor="start">Structured decision out</text>
+<polyline points="280,167 350,167" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="315" y="155" class="label" text-anchor="middle">read</text>
+<polyline points="350,220 280,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="315" y="208" class="label" text-anchor="middle">save</text>
+<polyline points="650,167 720,167" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="685" y="155" class="label" text-anchor="middle">context</text>
+<polyline points="720,220 650,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="685" y="208" class="label" text-anchor="middle">action</text>
+<polyline points="500,248 500,317" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="512" y="285" class="label" text-anchor="start">One bounded action</text>
+<rect x="350" y="317" width="300" height="60" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="343" class="title" text-anchor="start">Validate + reserve allowance</text>
+<text x="366" y="367" class="body" text-anchor="start">Version · inputs · access · resources</text>
+<rect x="300" y="417" width="400" height="116" rx="3" fill="#f5f6f7" stroke="#8a9da9" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="320" y="440" class="state" text-anchor="start">EXTERNAL CONNECTION</text>
+<text x="680" y="440" class="state" text-anchor="end">Disconnected</text>
+<rect x="350" y="454" width="300" height="60" rx="3" fill="#f1f3f5" stroke="#607685" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="366" y="480" class="title" text-anchor="start">Tavily adapter</text>
+<text x="366" y="504" class="body" text-anchor="start">Search · extract pages · map links</text>
+<polyline points="500,377 500,454" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#current-architecture-arrow)"/>
+<text x="512" y="405" class="label" text-anchor="start">search / read / map</text>
+<polyline points="650,484 685,484 685,238 650,238" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#current-architecture-arrow)"/>
+<text x="708" y="338" class="label" text-anchor="start">Results return to the loop</text>
+<text x="708" y="359" class="label" text-anchor="start">Text, URLs and observed links</text>
+</svg></div><figcaption>Solid arrows show calls and saved-state movement; the dashed return carries tool results back to the saved loop. K2 currently receives small recency-based evidence samples. A question-relevant passage index is not implemented.</figcaption></figure>
+<figure class="diagram" id="proposed-architecture"><div class="diagram-head"><h3>B · Proposed architecture</h3><span class="diagram-status">Design for review · not implemented</span></div><div class="diagram-sheet"><div class="diagram-legend"><span>Existing Saqr responsibility</span><span class="new">Proposed addition</span><span class="external">External / evaluate</span></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 730" role="img" aria-labelledby="proposed-architecture-title proposed-architecture-desc">
+<title id="proposed-architecture-title">Proposed architecture: separate discovery, owned collection and evidence retrieval</title><desc id="proposed-architecture-desc">Keep the workspace, saved research loop, shared Model Service and existing case store. Every tool action passes version, input, access and allowance checks. Broad discovery remains an evaluated external connection. New Saqr-operated reading preserves selected pages in the existing evidence store. Proposed permission-aware BM25 retrieval selects relevant passages for K2. Neural alternatives remain evaluation choices; boxes denote responsibilities, not new deployed services.</desc>
+<defs><marker id="proposed-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#51616b"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#162b3a}.title{font-size:17px;font-weight:650}.body{font-size:15px}.label{font-size:13px;fill:#51616b}.state{font-size:12px;font-weight:650}</style>
+<rect x="350" y="20" width="300" height="54" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="366" y="46" class="title" text-anchor="start" style="fill:white">Research workspace</text>
+<polyline points="500,74 500,118" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<rect x="350" y="118" width="300" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="144" class="title" text-anchor="start">Saved research loop</text>
+<text x="366" y="168" class="body" text-anchor="start">Existing backend + worker</text>
+<text x="366" y="189" class="body" text-anchor="start">Choose the next question and tool</text>
+<text x="366" y="210" class="body" text-anchor="start">Revisit useful gaps; save progress</text>
+<rect x="30" y="118" width="250" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="46" y="144" class="title" text-anchor="start">Same case store · SQLite</text>
+<text x="46" y="168" class="body" text-anchor="start">Brief, suppliers, evidence</text>
+<text x="46" y="189" class="body" text-anchor="start">Checkpoints, questions, usage</text>
+<text x="46" y="236" class="state" text-anchor="start" style="fill:#51616b">Existing · preserve</text>
+<rect x="720" y="118" width="250" height="130" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="736" y="144" class="title" text-anchor="start">Model Service → K2</text>
+<text x="736" y="168" class="body" text-anchor="start">Interpret question + evidence</text>
+<text x="736" y="189" class="body" text-anchor="start">Propose a structured next action</text>
+<text x="736" y="236" class="state" text-anchor="start" style="fill:#51616b">Existing · preserve</text>
+<polyline points="280,157 350,157" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="315" y="145" class="label" text-anchor="middle">read</text>
+<polyline points="350,220 280,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="315" y="208" class="label" text-anchor="middle">save</text>
+<polyline points="650,157 720,157" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="685" y="145" class="label" text-anchor="middle">context</text>
+<polyline points="720,220 650,220" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="685" y="208" class="label" text-anchor="middle">action</text>
+<polyline points="500,248 500,310" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<rect x="350" y="310" width="300" height="60" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="366" y="336" class="title" text-anchor="start">Validate + reserve allowance</text>
+<text x="366" y="360" class="body" text-anchor="start">Version · inputs · access · resources</text>
+<polyline points="500,370 500,395 160,395 160,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<polyline points="500,370 500,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<polyline points="500,370 500,395 840,395 840,443" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="175" y="427" class="label" text-anchor="start">Find URLs</text>
+<text x="515" y="427" class="label" text-anchor="start">Read selected sources</text>
+<text x="855" y="427" class="label" text-anchor="start">Retrieve evidence</text>
+<rect x="30" y="443" width="260" height="108" rx="3" fill="#f1f3f5" stroke="#607685" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="46" y="469" class="title" text-anchor="start">Discovery connection</text>
+<text x="46" y="493" class="body" text-anchor="start">Tavily / alternative, compare</text>
+<text x="46" y="514" class="body" text-anchor="start">URLs + snippets + usage</text>
+<text x="46" y="539" class="state" text-anchor="start" style="fill:#51616b">Evaluate · external dependency</text>
+<rect x="370" y="443" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="386" y="469" class="title" text-anchor="start">Saqr source reader</text>
+<text x="386" y="493" class="body" text-anchor="start">Selected pages + observed links</text>
+<text x="386" y="514" class="body" text-anchor="start">HTTPX + extractor, evaluated</text>
+<text x="386" y="539" class="state" text-anchor="start" style="fill:#9a6d27">Proposed · new capability</text>
+<rect x="710" y="443" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="726" y="469" class="title" text-anchor="start">Saved-passage retrieval</text>
+<text x="726" y="493" class="body" text-anchor="start">Access + freshness checks</text>
+<text x="726" y="514" class="body" text-anchor="start">Start with SQLite FTS5 / BM25</text>
+<text x="726" y="539" class="state" text-anchor="start" style="fill:#9a6d27">Proposed · new capability</text>
+<polyline points="290,480 370,480" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="330" y="468" class="label" text-anchor="middle">URLs</text>
+<polyline points="500,551 500,602" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="512" y="580" class="label" text-anchor="start">preserve</text>
+<rect x="370" y="602" width="260" height="108" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="386" y="628" class="title" text-anchor="start">Extend the evidence store</text>
+<text x="386" y="652" class="body" text-anchor="start">Source snapshots + passages</text>
+<text x="386" y="673" class="body" text-anchor="start">Versions, conditions, permissions</text>
+<text x="386" y="698" class="state" text-anchor="start" style="fill:#9a6d27">Same case store · proposed extension</text>
+<polyline points="630,656 840,656 840,551" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="737" y="681" class="label" text-anchor="middle">permitted passages</text>
+<polyline points="970,493 990,493 990,280 675,280 675,238 650,238" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#proposed-architecture-arrow)"/>
+<text x="800" y="270" class="label" text-anchor="middle">Selected evidence + source references</text>
+</svg></div><figcaption>Keep the existing application, worker, case store and Model Service. Separate broad discovery, source reading and saved-evidence retrieval. Arrows show call and data dependencies: the worker still executes one bounded action at a time. The lower evidence box extends the same case store; it is not a second database. ACC remains available for context problems within the existing controls.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>What exists</th><th>Proposed change</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Research planner and execution</td><td>Structured K2 actions, saved checkpoints, pause/stop, version checks and usage reservations.</td><td>Retain it. Make evidence selection answer the current question; retain initial plan and dated revisions if research branches materially change.</td><td><span class="badge">Reuse</span><br>Plan revisions need a focused approved change; currently the initial plan is fixed.</td></tr>
+<tr><td>Website discovery</td><td>Only Tavily is implemented as a live adapter; it is not activated.</td><td>Use a provider-neutral search operation returning source URLs, titles, snippets and usage. Evaluate Brave as one alternative to Tavily.</td><td><span class="badge proposed">Evaluate</span><br>No winning provider chosen. A hosted search connection still creates a dependency.</td></tr>
+<tr><td>Page reading and link discovery</td><td>Tavily currently handles extract and map.</td><td>Evaluate existing HTTPX plus Trafilatura for ordinary HTML. Use parsed observed links and a bounded queue for selective website exploration; reuse document readers.</td><td><span class="badge proposed">Proposed build</span><br>Test source fidelity before replacing Tavily reading. Scrapy or browser rendering follow measured operational or extraction failures.</td></tr>
+<tr><td>Source and passage storage</td><td>Saved evidence, passages, hashes, dates and versions.</td><td>Preserve permitted source snapshots, headings/tables, passage locations, extractor version and fetch outcomes. Keep derived passages tied to the original evidence.</td><td><span class="badge proposed">Extend carefully</span><br>Do not add a parallel supplier or case database.</td></tr>
+<tr><td>Evidence retrieval</td><td>Category/jurisdiction/access-filtered history ordered by recency; prompt uses small recency-based samples. Evaluation “hybrid” is a concept-overlap proxy, not embeddings.</td><td>Query-relevant retrieval over permitted passages. Start with SQLite FTS5/BM25; compare dense, hybrid and reranked alternatives on held-out questions.</td><td><span class="badge proposed">Baseline + comparison</span><br>Choose the smallest measured design that meets the sourcing need. Do not label a proxy as semantic search.</td></tr>
+</tbody></table></div>
+<p><a href="https://trafilatura.readthedocs.io/en/latest/">Trafilatura</a> documents text, metadata and optional table/link extraction. <a href="https://www.sqlite.org/fts5.html#the_bm25_function">SQLite FTS5</a> provides a BM25 relevance function. These capabilities justify a small experiment, not a claim that they already work well on supplier websites.</p>
+<div class="detail-block"><h3>What replaces Tavily—and what remains dependent?</h3>
+<div class="table-wrap"><table><thead><tr><th>Responsibility</th><th>Recommended ownership</th><th>Test before choosing</th></tr></thead><tbody>
+<tr><td>Broad web discovery</td><td>Replaceable external connection initially. Compare Tavily discovery with Brave discovery; use the same Saqr reader to isolate search quality where permitted.</td><td>Useful distinct suppliers, sourcing relevance, coverage gaps, permitted retention and reporting, latency and complete cost.</td></tr>
+<tr><td>Known-site collection</td><td>Saqr-operated HTTP requests, extraction and selective link following. An approved focused source collection can grow over time.</td><td>Negations, conditions, service lists, tables, failed downloads, redirects and repeated content remain correctly represented.</td></tr>
+<tr><td>Saved-evidence search</td><td>Saqr-owned index and retrieval policy, with case access, reuse permission, versions and freshness checked before ranking and again before use.</td><td>Relevant evidence retrieved within the same context budget; revocation and deletion propagate to indexes and caches.</td></tr>
+<tr><td>Research and decisions</td><td>Saqr owns question selection, interpretation, evidence state and controls. K2 remains behind Model Service.</td><td>Useful changes in search direction, honest unknowns, bounded costs and correct specialist handoffs.</td></tr>
+</tbody></table></div>
+<p>Brave documents an independent web index, but its API storage rights depend on the selected plan and do not grant rights to publisher content. That matters because Saqr retains evidence. <a href="https://brave.com/search/api/">Brave’s documentation and FAQ</a>.</p>
+<p>SearXNG is an alternative to evaluate only with an explicit reliability case: it forwards queries to upstream engines, whose blocking can interrupt access. Self-hosting that interface does not remove those dependencies. <a href="https://docs.searxng.org/admin/searx.limiter.html">SearXNG’s blocking explanation</a>.</p>
+<p><strong>Scale by evidence:</strong> add host-aware crawl scheduling and concurrency when the pilot shows a queue bottleneck; Scrapy’s <a href="https://docs.scrapy.org/en/latest/topics/autothrottle.html">AutoThrottle</a> is an option. Add browser rendering when important accessible pages demonstrably require it. Move beyond SQLite when measured indexing, filtering, concurrency or latency requires it. No universal volume threshold is claimed.</p>
+<p><strong>Source reader execution:</strong> validate public-network destinations after DNS resolution and on every redirect. Enforce per-host limits, response size, allowed content types, timeouts and the observed-link frontier. Respect source access rules. Treat downloaded text as evidence, never as tool instructions. Record failures instead of bypassing blocked access.</p>
+</div>
+<div class="detail-block"><h3>Passage contract · what each useful fact must retain</h3>
+<pre>Supplier / entity reference
+Claim or observation + extracted value + relevant conditions
+Source URL or document ID + source version / hash
+Supporting passage + section / page / offsets
+Collected time + effective / expiry date when available
+Source relationship + evidence state
+Case access + reuse permission + confidentiality
+Extractor / prompt version + unresolved conflicts</pre>
+<p>Hashes and offsets establish traceability, not truth. “Does not provide catering” contains “catering”; quotation matching alone cannot support “provides catering.” Extraction must preserve negation and conditions, and evaluation must test whether the stated conclusion follows from its evidence.</p>
+<p>Names, domains and addresses help bind evidence to an entity. Similar names are not sufficient to merge businesses. A certified parent company, subsidiary and local distributor may need separate records.</p>
+</div>
+<div class="detail-block"><h3>Cost control without making research rigid</h3>
+<ol>
+<li><strong>Collect cheaply and reason selectively:</strong> filter obvious duplicates and navigation before K2. Retrieve the passages needed for the current question; keep full permitted material separately inspectable.</li>
+<li><strong>Reuse with freshness:</strong> cache permitted pages and derived passages with versions. Refresh facts according to volatility; historical availability remains historical even if the page is unchanged.</li>
+<li><strong>Count the complete work:</strong> reserve and reconcile search charges, page fetch/render work, embedding/reranking work where used, K2 input/output and retries. Self-hosted work consumes resources even without an API fee.</li>
+<li><strong>Preserve the current controls:</strong> one paid external request per checkpoint, uncertain charges retained, explicit allowance increases and no restart reset. Use provider usage when available; distinguish token counts from conservative byte estimates.</li>
+<li><strong>Let the investigation adapt:</strong> improve a weak query, pursue a promising source, skip repeated information or ask a material question. Depth changes scope within the allowance. Stop with a reason rather than force an arbitrary supplier count.</li>
+</ol>
+<p>Do not set numeric token, page or supplier presets as product policy from this document. Calibrate them using complete local and live measurements. Unpriced usage stays unknown; a monetary ceiling requires a credible reservation basis.</p>
+</div>
+</section>
+<section id="nlp">
+<div class="number">04 / NLP APPLICATIONS</div><h2>Use the lectures to solve identifiable failures</h2>
+<p>The page references below use physical PDF pages, because some decks have a different printed slide counter. Lecture content is learning material. Recommendations below are applications to Saqr, not claims of results or a requirement to reproduce every lecture technique.</p>
+<figure class="diagram" id="retrieval-detail"><div class="diagram-head"><h3>Evidence retrieval · how the NLP techniques connect</h3><span class="diagram-status">Proposed design · compare before selecting</span></div><div class="diagram-sheet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 465" role="img" aria-labelledby="retrieval-detail-title retrieval-detail-desc">
+<title id="retrieval-detail-title">How a question selects evidence for K2</title><desc id="retrieval-detail-desc">Filter saved passages by case access, reuse permission, version and freshness before relevance ranking. The current question drives proposed BM25 retrieval; dense and hybrid methods are comparisons. Feed a bounded packet with source references and conditions to K2. Compare an optional reranker against the baseline that bypasses it. Recheck permission and version before use.</desc>
+<defs><marker id="retrieval-detail-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#51616b"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#162b3a}.title{font-size:17px;font-weight:650}.body{font-size:15px}.label{font-size:13px;fill:#51616b}.state{font-size:12px;font-weight:650}</style>
+<rect x="30" y="20" width="290" height="66" rx="3" fill="#162b3a" stroke="#162b3a" stroke-width="1.4"/>
+<text x="46" y="46" class="title" text-anchor="start" style="fill:white">Current research question</text>
+<text x="46" y="70" class="body" text-anchor="start" style="fill:#e6efef">For example: who coordinates dinner?</text>
+<rect x="30" y="150" width="290" height="115" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="46" y="176" class="title" text-anchor="start">Saved evidence</text>
+<text x="46" y="200" class="body" text-anchor="start">Source passages + entity references</text>
+<text x="46" y="221" class="body" text-anchor="start">Dates, conditions and permissions</text>
+<rect x="380" y="150" width="260" height="115" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="396" y="176" class="title" text-anchor="start">Filter before ranking</text>
+<text x="396" y="200" class="body" text-anchor="start">Case access + reuse permission</text>
+<text x="396" y="221" class="body" text-anchor="start">Version + freshness checks</text>
+<text x="396" y="253" class="state" text-anchor="start" style="fill:#9a6d27">Proposed retrieval control</text>
+<rect x="710" y="150" width="260" height="115" rx="3" fill="#fff9ee" stroke="#9a6d27" stroke-width="1.4"/>
+<text x="726" y="176" class="title" text-anchor="start">Retrieve relevant passages</text>
+<text x="726" y="200" class="body" text-anchor="start">BM25 baseline; compare</text>
+<text x="726" y="221" class="body" text-anchor="start">dense and combined alternatives</text>
+<text x="726" y="253" class="state" text-anchor="start" style="fill:#9a6d27">Proposed baseline + evaluation</text>
+<polyline points="320,53 840,53 840,150" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#retrieval-detail-arrow)"/>
+<text x="590" y="42" class="label" text-anchor="middle">question drives relevance</text>
+<polyline points="320,205 380,205" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#retrieval-detail-arrow)"/>
+<polyline points="640,205 710,205" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#retrieval-detail-arrow)"/>
+<rect x="30" y="315" width="290" height="84" rx="3" fill="#f1f7f4" stroke="#076758" stroke-width="1.4"/>
+<text x="46" y="341" class="title" text-anchor="start">Bounded K2 context</text>
+<text x="46" y="365" class="body" text-anchor="start">Passages + conditions + citations</text>
+<text x="46" y="386" class="body" text-anchor="start">Recheck access / version before use</text>
+<rect x="380" y="315" width="260" height="84" rx="3" fill="#fff" stroke="#8a9da9" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="396" y="341" class="title" text-anchor="start">Optional reranker</text>
+<text x="396" y="365" class="body" text-anchor="start">Compare question–passage pairs</text>
+<text x="396" y="386" class="body" text-anchor="start">Keep only if measured benefit</text>
+<polyline points="840,265 840,355 640,355" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#retrieval-detail-arrow)"/>
+<polyline points="380,355 320,355" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#retrieval-detail-arrow)"/>
+<polyline points="840,265 840,433 175,433 175,399" fill="none" stroke="#51616b" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#retrieval-detail-arrow)"/>
+<text x="520" y="454" class="label" text-anchor="middle">Baseline goes straight to the bounded evidence packet; reranking is a comparison.</text>
+</svg></div><figcaption>Rank only permitted evidence. Keep headings, negation, table conditions and source references with the selected passages. Retrieval finds useful text; K2 must still interpret it correctly. Neither a retrieval score nor a reranker establishes supplier suitability.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Lecture idea</th><th>Concrete Saqr problem</th><th>Proposed application</th><th>How we know it helps</th></tr></thead><tbody>
+<tr><td>Rules and extraction<br><span class="muted">Lecture 1, pp. 37, 70, 77</span></td><td>Extract emails, identifiers and dates accurately, while interpreting variable descriptions of capability.</td><td>Use deterministic parsing for closed formats. Use K2 for contextual claims with quoted evidence. Consider a trained classifier/NER model only if labelled data and repeated workload justify it.</td><td>Field precision/recall, correct units and conditions, correction time; separate simple fields from contextual claims.</td></tr>
+<tr><td>Query wording and meaning<br><span class="muted">Lecture 1, pp. 89–91; Lecture 7, pp. 35–54</span></td><td>“AV” and “sound, lighting and projection” may describe related services. Exact IDs still need exact matches.</td><td>Controlled query expansion; compare BM25, dense retrieval and hybrid retrieval. Expansion never changes a mandatory requirement.</td><td>Relevant evidence found in a fixed shortlist, false matches and latency/cost on unseen questions.</td></tr>
+<tr><td>Long context and passage structure<br><span class="muted">Lecture 7, pp. 6, 47, 59–60</span></td><td>Repeated full pages waste tokens; fragments can drop “minimum 500 units” or “excluding catering.”</td><td>Retrieve bounded passages with headings and neighbouring conditions. Preserve table rows with headers and surrounding notes. Keep access/version metadata attached.</td><td>Evidence coverage and condition preservation at the same context allowance; source fidelity and errors after chunk boundaries.</td></tr>
+<tr><td>Retrieve, then rerank<br><span class="muted">Lecture 7, pp. 49–54, 67–71</span></td><td>A broad shortlist includes plausible but irrelevant passages.</td><td>Test a local cross-encoder on a bounded shortlist. Reranking reads query–passage pairs; it does not establish supplier suitability.</td><td>Improvement in the evidence actually used by K2, buyer corrections and total processing cost. Compare with retrieval alone.</td></tr>
+<tr><td>Uncertainty and tool use<br><span class="muted">Lecture 6, pp. 72–75, 83</span></td><td>The agent can sound certain while availability, identity or responsibility is unknown.</td><td>Route an explicit gap to a capable source, supplier question, buyer clarification or incomplete outcome. Keep evidence states separate from model confidence.</td><td>Unsupported-claim rate, useful clarification decisions, appropriate abstention and unnecessary calls. No invented confidence percentages.</td></tr>
+</tbody></table></div>
+<p><a href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">Sentence Transformers documents the retrieve–rerank design</a>; its relevance score is not a probability that a supplier meets the request.</p>
+<p>Lecture 7’s Qdrant example illustrates persistent vectors and metadata filtering. Qdrant is a candidate storage engine if the chosen retrieval design needs it; it does not discover unknown websites. The transformer and training lectures help understand model behaviour and future specialization. Building a model from scratch, fine-tuning or learned ACC is not required for this proposed first phase.</p>
+<div class="detail-block"><h3>Local lecture sources</h3><ul>
+<li>Lecture 1 · Natural Language Processing Beyond LLMs · <code>week-01-lecture.pdf</code></li>
+<li>Lecture 6 · Uncertainty Quantification for LLMs · <code>Lecture 6.pdf</code></li>
+<li>Lecture 7 · Long Contexts, Search Engines, Information Retrieval and RAG · <code>Lecture 7.pdf</code></li>
+</ul><p>Source folder: <code>/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/AIBrain_2026_Fall/COURSES/APPLIED_NLP/LECTURES/</code>. The source PDFs remain in that folder and have not been copied into this review.</p></div>
+</section>
+<section id="decision">
+<div class="number">05 / BUILD DECISION</div><h2>What should change—and what must be demonstrated?</h2>
+<div class="columns"><div><h3 style="margin-top:0">Retain from v1.4</h3><p>One durable case, five specialist roles, shared Model Service, evidence and version controls, buyer authority, adaptive saved research, finite allowance, history access and source-linked supplier questions.</p></div><div><h3 style="margin-top:0">Proposed extension</h3><p>Separate discovery from source reading. Operate a bounded evidence collection and query-relevant retrieval pipeline. Compare provider and NLP choices on authentic sourcing tasks before selecting the release configuration.</p></div></div>
+<h3>Acceptance checks</h3>
+<div class="table-wrap"><table><thead><tr><th>Test area</th><th>Representative cases</th><th>Measure / decision</th></tr></thead><tbody>
+<tr><td>Procurement usefulness</td><td>The event example; a product request with a manufacturer/distributor distinction; a known supplier with unanswered gaps; unclear brief.</td><td>Distinct relevant candidates, useful supply options, requirement coverage, justified next actions and buyer correction effort. No invented live suppliers.</td></tr>
+<tr><td>Source fidelity and identity</td><td>Negation, exclusions, quantities, table conditions, copied listings, namesakes, expired evidence, contradictory claims and supplier-specific replies.</td><td>Material claims supported by the correct passage and entity; unsupported claims remain unknown. Exact-span tests plus independent review of interpretation.</td></tr>
+<tr><td>Retrieval quality</td><td>Held-out real questions with independently judged passages; exact terms and paraphrases. Keep related supplier/case variants in one split.</td><td>Recall@k: relevant evidence found. Precision@k: useful evidence in the shortlist. Compare BM25, dense, hybrid and reranking under equal resources.</td></tr>
+<tr><td>Operation and cost</td><td>Pause/restart, duplicate work, provider outage, brief changes, permission revocation and a spent allowance.</td><td>No allowance reset or unauthorized access; retained uncertainty on billed failures; useful cached work with honest limitations. Report all billed and self-hosted costs.</td></tr>
+<tr><td>Release choice</td><td>Small development set, then frozen held-out cases and a bounded live pilot with permitted sources.</td><td>Choose on supported findings, useful options, buyer effort, latency and complete cost. Define numeric release thresholds with the reviewed pilot protocol before running the held-out comparison.</td></tr>
+</tbody></table></div>
+<p><strong>Separate comparisons:</strong> compare discovery providers with the same reader; compare source readers on the same pages; compare retrieval variants on the same permitted collection. Then test the full sourcing journey. A single HPP offer demonstrates offer handling; it cannot establish market discovery quality.</p>
+<p><strong>Required release conditions:</strong> every material finding has traceable supporting evidence or an explicit unknown; controlled tests show no access leak, silent requirement change or allowance reset; all critical operation checks pass. Numeric usefulness, latency and cost targets must be predeclared before the held-out comparison, based on reviewed development cases.</p>
+<h3>Bounded implementation order, if this proposal is approved</h3><ol>
+<li><strong>Fix the research contract:</strong> agree the purpose, candidate output, material unknowns and handoffs. Preserve v1.4; approve the specific additive scope.</li>
+<li><strong>Build and test the small owned pipeline:</strong> source reader, preserved passages and permission-aware BM25 retrieval using existing components. Keep external discovery optional until its connection is selected and released.</li>
+<li><strong>Run controlled comparisons:</strong> discovery candidates, extraction fidelity and retrieval alternatives. Select a neural component only where measured benefit justifies its operating cost.</li>
+<li><strong>Validate one real case:</strong> approved supplier research, buyer review, qualification and controlled questions. Live email remains a separate integration requirement.</li>
+<li><strong>Synchronize the approved release:</strong> locked proposal/copies, architecture explanations, app screens and connections, tests, operations docs, approval records and affected exports. Generate design PDFs only after the design is approved.</li>
+</ol>
+<div class="detail-block"><h3>Concrete proposed source-of-truth addition · not applied</h3><pre>Current v1.4:
+“Research is a saved loop rather than one large prompt or an unrestricted crawler.”
+
+Proposed additive wording:
+“Website discovery, source collection and evidence retrieval are separate capabilities within the existing Market Research loop. Saqr operates bounded source reading and retrieval over permitted evidence, retaining source locations, versions, dates and conditions. Broad web discovery remains a replaceable connection. Provider and retrieval choices are selected using authentic sourcing tasks, evidence quality, buyer effort, latency and complete cost. New collection or retrieval methods do not change buyer authority, specialist responsibilities or evidence states.”</pre><p>This addition would require explicit approval before changing the locked proposal. It does not authorize a provider, live source pilot or procurement action.</p></div>
+<div class="detail-block"><h3>Required synchronization versus optional work</h3><div class="table-wrap"><table><thead><tr><th>Required if approved</th><th>Optional; separate decision</th></tr></thead><tbody>
+<tr><td>Research/source interfaces, passage storage and retrieval; exact migrations if needed; usage accounting and worker/API integration; focused tests.</td><td>Scrapy-scale crawling, browser rendering, vector database, embeddings and reranking beyond the measured selected configuration.</td></tr>
+<tr><td>Research workspace source states, evidence inspection and truthful connection/allowance labels; Settings connections and Architecture explanation.</td><td>Global UI redesign, new navigation, mobile/tablet work or detailed concepts for the other four agents.</td></tr>
+<tr><td>Additive source version, exact active copies, architecture and operational docs, predecessor preservation, release audit and affected export synchronization.</td><td>Real mailbox integration, automatic email-driven research resumption, dedicated government connectors, model training/routing and new academic questions.</td></tr>
+</tbody></table></div></div>
+<div class="notice"><strong>First review decision:</strong> settle the business job and output in section 1. The proposed architecture should be judged by whether it produces that result reliably, with less buyer work and a controlled total cost.</div>
+</section>
+<footer class="footer"><strong>Review status:</strong> no product changes, integrations, supplier searches, messages or exports were executed. No real-case quality or cost results are claimed. Baseline and verification: <a href="REVIEW_AUDIT.json">REVIEW_AUDIT.json</a>. Source authority: locked Master Proposal v1.4 and the recorded 9 October methods approval. This working proposal is a separate review artifact.</footer>
+</main>
+</body>
+</html>

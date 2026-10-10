@@ -95,6 +95,7 @@ export const api = {
   compare: (id) => send(`${casePath(id)}/compare`, {}),
   controller: (id) => send(`${casePath(id)}/controller`, {}),
   stop: (id, reason) => send(`${casePath(id)}/stop`, { reason }),
+  converse: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/conversation`, body),
   generate: (id, body) => send(`${casePath(id)}/drafts`, body),
   updateDraft: (id, draft, body) =>
     send(`${casePath(id)}/drafts/${draft}`, body, "PATCH"),
@@ -108,6 +109,7 @@ export const api = {
   resolveQuestion: (id, question, answer) =>
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
   analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/analyses`, body),
+  prepareResearch: (id, body) => send(`${casePath(id)}/agents/research/prepare`, body),
   startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
   controlResearch: (id, body) => send(`${casePath(id)}/agents/research/control`, body),
   saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),

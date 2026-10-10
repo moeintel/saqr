@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.js';
 
 const bundle = new URL('../src/ai-project/', import.meta.url);
-const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
+const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -28,14 +28,28 @@ test('copied data retains the complete approved Master Proposal, five tabs and i
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
   const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
-  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md', import.meta.url));
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md', import.meta.url));
   assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
+  assert.ok(project.completeProposal.blocks.some(block=>block.kind==='heading'&&block.text==='Market Research: approved component core and implementation boundary'));
+  assert.ok(project.completeProposal.blocks.some(block=>block.kind==='table'&&block.headers.includes('How it works technically')&&block.rows.length===5));
+  assert.match(project.completeProposal.exportStatus,/prior approved versions/);
   assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 11);
   assert.equal(snapshot.tabs.length, 5);
   for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
   assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
-  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',bundle));
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',bundle));
   assert.equal(hash(source),hash(originalMaster));
+});
+
+test('active source lock includes the component core while preserving prior approved bytes',()=>{
+  const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.5/SOURCE_LOCK.json',import.meta.url)));
+  for(const item of [{path:lock.canonicalPath,sha256:lock.canonicalSha256},lock.componentCore,lock.previousReference]){
+    assert.equal(hash(readFileSync(new URL('../../'+item.path,import.meta.url))),item.sha256);
+  }
+  const core=readFileSync(new URL('../../'+lock.componentCore.path,import.meta.url),'utf8');
+  assert.match(core,/new location policy remains a separate proposal/i);
+  assert.match(core,/not yet implemented/);
+  assert.match(core,/Marketing & Media is the user-selected first pilot category/);
 });
 
 test('project entry and return preserve the originating case or Settings page', () => {
@@ -58,4 +72,16 @@ test('entry loads only local project modules and the five active PDF targets are
   }
   for (const path of ['proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf','proposal-pdfs/autonomous-sourcing-academic-plan.pdf','proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf','proposal-pdfs/harness-executive-control-nlp.pdf','supporting-appendix-business-methods-and-nlp-foundations.pdf']) assert.equal(readFileSync(new URL(path,bundle)).subarray(0,5).toString(),'%PDF-');
   assert.equal(readFileSync(new URL('autonomous-sourcing-presentation.pptx',bundle)).subarray(0,2).toString(),'PK');
+});
+
+
+test('AI project frame has the same workspace destinations and current reference without changing documents',()=>{
+  const html=readFileSync(new URL('index.html',bundle),'utf8');
+  for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(html.includes('/?view='+view),view);
+  assert.match(html,/aria-label="Saqr navigation"/);
+  assert.match(html,/data-sidebar-toggle/);
+  assert.match(html,/Reference 1.6/);
+  assert.doesNotMatch(html,/reference-v14|Reference 1.4/);
+  const shell=readFileSync(new URL('viewer-shell.css',bundle),'utf8');
+  assert.match(shell,/@media print \{ \.ai-project-sidebar \{ display:none!important;/);
 });

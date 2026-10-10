@@ -1,0 +1,55 @@
+{
+  "status": "passed for the separate logo review",
+  "round": 3,
+  "variantCount": 8,
+  "placements": [
+    "editorial",
+    "horizontal",
+    "stacked"
+  ],
+  "proportions": [
+    1.1,
+    1.45,
+    1.9
+  ],
+  "sizePresets": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "defaultPreview": {
+    "font": "Lora Medium",
+    "layout": "A editorial",
+    "proportion": "balanced, 1.45x visible capital S",
+    "size": "medium",
+    "finish": "paper relief"
+  },
+  "geometryVerification": {
+    "largestHorizontalIconFirst": "all 8 fonts fit the hero and the 240px app frame; no horizontal page overflow",
+    "largestStackedIconFirst": "Lora: full silhouette inside hero, no text overlap, signature height 336.6875px in 430px stage",
+    "smallEditorialNameFirst": "Onest: full signature fits, capital S target 64px, visible icon height 70.4px",
+    "defaultMediumBalanced": "Lora: capital S target 84px, visible icon height 121.8px; app target S 25px, icon 36.25px"
+  },
+  "browserViewport": [
+    1291,
+    1100
+  ],
+  "localAssetsPresent": true,
+  "javascriptSyntaxCheck": "node --check creative.js passed",
+  "sourceIconHashUnchanged": {
+    "assets/user-locked-icon-reference.png": true,
+    "assets/01-watchful-falcon.png": true
+  },
+  "originalProductionBaselineMatches": {
+    "brand/BRAND_LOCK.json": true,
+    "web/src/brand-home.css": true,
+    "web/src/index.html": true,
+    "web/src/settings-center.js": false,
+    "web/src/assets/saqr-emblem.png": true
+  },
+  "existingWorkspaceDifference": "settings-center.js contains unrelated Market Research explanation changes outside this logo review; left untouched. The other four original production baseline hashes still match.",
+  "writesByThisLogoTask": "review folder only",
+  "previousReviewPreserved": "history/pre-proportion-round-3/",
+  "pdfsGenerated": false,
+  "productionAdoption": false
+}

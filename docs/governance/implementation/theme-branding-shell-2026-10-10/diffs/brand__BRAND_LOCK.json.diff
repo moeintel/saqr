@@ -1,0 +1,107 @@
+--- before/brand/BRAND_LOCK.json
++++ after/brand/BRAND_LOCK.json
+@@ -1,34 +1,34 @@
+ {
+-  "version": "14.1",
++  "version": "14.2",
+   "lockedAt": "2026-10-10",
+   "product": "Saqr",
+   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+-  "scope": "Main Appearance opens the approved centered CRISP reference dialog; Current cases gains 24px separation and a divider below primary navigation.",
++  "scope": "Theme-aware Elegant/Modern workspace signatures; preserved selected concept in Settings Branding; quiet Current cases separation; flexible Command hero and bottom-aligned activity; matching AI project outer navigation and verified five tabs.",
+   "approval": {
+-    "source": "User directly requested on 10 October 2026: move Current cases down away from the buttons and make clicked Appearance look like the CRISP reference; reinforced complete controls and preservation of the other chat.",
++    "source": "Direct user instruction on 10 October 2026; concrete before/after stated in this chat before editing.",
++    "record": "docs/governance/implementation/theme-branding-shell-2026-10-10/APPROVED_SCOPE.json",
+     "approvedChanges": [
+-      "Use the existing CRISP dialog renderer in the main app, with style cards, exactly three palettes, canvas, motion, existing profile reading scales, density, swap, defaults, Cancel and Save.",
+-      "Keep supported style/canvas/reading/motion fields in the existing profile; save colour, density, swap and System selection locally.",
+-      "Add 24px separation and a divider above Current cases; preserve navigation buttons.",
+-      "Verify interactions and merge only the isolated branch, preserving ongoing Market Research work."
++      "Use workspace palette for the unchanged falcon and Elegant/Modern lettering; improve dark contrast and move the signature 4px right.",
++      "Increase Current cases margin from 16px to 64px; reduce label/case list text one step while retaining reading scale.",
++      "Keep Recent activity aligned with the map bottom; work card stays above a flexible brand hero, which becomes square when space permits.",
++      "Store the selected Elegant concept in Settings Branding and a portable editable HTML copy with embedded assets.",
++      "Retain all five academic document designs and content; add the shared Saqr outer navigation, current version labels and cache tags; verify tab and return links."
+     ],
+     "exclusions": [
+-      "Other chat code/uncommitted work",
+-      "Backend/schema",
+-      "Sourcing behavior",
++      "Sourcing logic and research methods",
++      "Academic source wording and export bytes",
+       "Core icon geometry",
+-      "Map composition/animation",
+-      "Academic wording/exports",
+-      "PDFs",
+-      "Mobile/tablet",
+-      "Authentication"
++      "PDF/PPT generation",
++      "New model/search/mailbox features",
++      "Mobile/tablet work",
++      "Commit, push or merge"
+     ]
+   },
+   "previousVersion": {
+-    "version": "14.0",
+-    "file": "history/BRAND_LOCK.v14.0.json",
+-    "sha256": "7df6b714b1c4e24b363c885b41468887edde8139799cc8b6d0cad0054d44521c"
++    "version": "14.1",
++    "file": "history/BRAND_LOCK.v14.1.json",
++    "sha256": "8e7fed23b5505d727bd44b3b7c2188909b1fc8013c16585cb91da72c8366752a"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -474,7 +474,8 @@
+       "Presentation choices do not alter data, permissions or sourcing behavior.",
+       "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
+       "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions.",
+-      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles."
++      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles.",
++      "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
+     ],
+     "profileEffects": {
+       "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
+@@ -495,7 +496,7 @@
+   ],
+   "roleNamingAuthority": "docs/governance/reference-v1.2/SOURCE_LOCK.json",
+   "projectViewerAppearance": {
+-    "trigger": "CRISP project header button",
++    "trigger": "Document appearance header button",
+     "palettes": [
+       "Prussian Oxblood",
+       "Slate Mandarin",
+@@ -503,10 +504,11 @@
+     ],
+     "storage": "saqr.projectAppearance.v1",
+     "scope": "Browser-local personal viewer; live preview, rollback on Cancel/Escape, explicit Save. No fine-tuning hierarchy or new authentication.",
+-    "sharedDialog": "Existing reference dialog markup and styles reused by the main Appearance control."
++    "sharedDialog": "Existing reference dialog markup and styles reused by the main Appearance control.",
++    "outerShell": "Saqr sidebar, logo style, palette and canvas follow main workspace browser preferences. Academic document appearance remains independent."
+   },
+   "mainWorkspaceAppearance": {
+-    "trigger": "Command Appearance button",
++    "trigger": "Command Appearance and Settings \u2192 Appearance \u2192 Personalize appearance",
+     "palettes": [
+       "Prussian Oxblood",
+       "Slate Mandarin",
+@@ -520,6 +522,17 @@
+     ],
+     "browserStorage": "saqr.workspaceAppearance.v1",
+     "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
+-    "scope": "Centered native dialog; live preview, Save, Cancel/Escape rollback, honest failed-save/session-only feedback. Hero heading band and primary buttons use palette colours; map field/geometry/motion preserved."
++    "scope": "Shared native dialog, live logo/palette preview, Save and Cancel/Escape rollback; logo/palette/density/System extras stored locally, existing supported profile fields retained. Dark signatures use light ink. Map art and motion retained.",
++    "localLogoStyles": {
++      "elegant": "Newsreader Medium 500, optical size 60, original signature lettering",
++      "modern": "Inter SemiBold 600, same original falcon geometry"
++    }
++  },
++  "selectedConceptCopy": {
++    "route": "/?view=settings&workspace=personal&section=branding",
++    "file": "web/src/branding/selected-concept.html",
++    "original": "brand/saqr-relief-signature.html",
++    "preview": "Inline markup from the selected concept, preserving server frame restrictions. Portable HTML embeds the exact relief and fonts.",
++    "sha256": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
+   }
+ }

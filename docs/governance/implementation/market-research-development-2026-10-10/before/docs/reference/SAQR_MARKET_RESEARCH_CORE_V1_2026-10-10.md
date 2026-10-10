@@ -1,0 +1,55 @@
+# Market Research Agent · locked component core
+
+**Version:** 1 · 10 October 2026  
+**Authority:** Component design approved for synchronization into Master Proposal v1.5. This is a design contract, not a claim that every capability is implemented or released.  
+**Approval record:** `docs/governance/implementation/market-research-core-2026-10-10/APPROVAL_AND_BASELINE.json`
+
+## Purpose, scope and result
+
+The Market Research Agent investigates how the market could meet the buyer’s current request. It discovers suppliers beyond familiar names when the goal needs discovery, explains relevant supply arrangements, investigates candidate claims using suitable sources, and returns useful findings with evidence, important unknowns and a next action. The activities may repeat or be skipped according to the question; no fixed search sequence is required.
+
+It uses the same saved sourcing case when opened directly or through the full workflow. Research wording may change the investigation, but it does not change confirmed purchasing requirements. The agent may revise its research questions within the existing brief and allowance, recording the change and reason. Replaced questions remain traceable; changing the plan cannot remove mandatory purchasing conditions.
+
+The intended completed component includes external website discovery, Saqr-controlled reading of selected sources and keyword search over permitted saved passages. It retains source wording, conditions, dates, company identity and versions within the existing category, jurisdiction, access and reuse boundaries. K2 proposes language interpretations and next actions through the existing Model Service; the existing assessment, ACC and software controls remain in place.
+
+For a broader supplier search, the buyer receives a short market view, a candidate-to-requirement evidence table, unresolved questions with owners and next actions, and a record of sources, actions, limitations and usage. A focused question receives a concise answer with relevant support, unknowns and a next action. Research findings remain distinct from formal qualification, supplier commitments and commercial comparison. Remaining publicly answerable questions require proportionate investigation, not automatic transfer to the buyer or Outreach.
+
+Research ends as findings ready for review, waiting for a necessary answer, or a partial result with an explained limit. No supplier count, model confidence or list of next actions alone establishes completion. No external search means an explicitly internal-only result. Supplier questions use the existing Outreach handoff and sourced-answer links; research continues explicitly after an answer.
+
+Saqr’s purchasing menu comprises End-User IT; Research & Labs; IT Infrastructure & Cloud; Library & Academic Content; Events & Hospitality; Marketing & Media; Travel & Logistics; Furniture & Physical Assets; Recruitment & Development; Legal & Compliance; Consulting Services; Facilities & Maintenance; Health, Safety & Security; Capital Projects. One Market Research Agent uses relevant category guidance to adapt initial questions, source choices and evidence checks to the specific purchase. The buyer can correct the grouping. Guidance does not change confirmed requirements, force a tool sequence or confer access or external-action permissions. Combined requests retain one case with explicit requirements for each part.
+
+The product menu and validated live coverage are recorded separately. The first pilot remains bounded by an explicitly agreed specific purchase, category, jurisdiction, mailbox and primary document language; Marketing & Media is the user-selected first pilot category. A service may be the first pilot when its scope, deliverables, responsibilities, timing, applicable rights, acceptance conditions and exclusions are explicit. This reference records the approved design. A separately reviewed operating-scope version is required before changing the prior event-photography configuration or earlier cases. Wider live coverage requires suitable cases and review for each claimed purchase scope. A working discovery connection, permitted sources, reviewed test cases and agreed quality, time and cost targets remain release gates. This scope does not select a provider, authorize spending or messages, change academic questions, or add model training.
+
+## The standalone experience and its method
+
+| Step | How it works logically | How it works technically | What the buyer sees |
+|---|---|---|---|
+| 1. Describe the goal | Say what you want to learn: understand a market, find suppliers or investigate a company. Starting directly creates the same saved case used by the full workflow. | K2 interprets the request through the shared Model Service. Code saves the original wording and proposed fields; assumptions remain visible and do not become confirmed requirements. | An editable summary of the research goal, specific purchase, category and important gaps. |
+| 2. Review the starting point | Check the investigation, relevant area, depth and allowance. Use only guidance relevant to this purchase and records you may reuse. | Code selects permitted case context and checks limits. K2 proposes useful questions; code validates allowed actions. Category guidance does not create requirements or widen permissions. | A short plan and visible allowance. The current local form requires a delivery area; smarter location handling is a separate pending decision. |
+| 3. Investigate and adapt | Revisit saved evidence, find new websites, read promising sources and investigate material gaps. Change direction when the evidence warrants it. | K2 proposes the next action. Code checks access and case version, reserves usage, executes a permitted request and saves a checkpoint. Proposed passage search and owned source reading are still unbuilt. | Actual searches and inspected sources, progress, evidence and gaps; pause or stop. No pretend activity or automatic unlimited retries. |
+| 4. Review findings | Answer the question with evidence. A broader search explains market options and candidate fit; a focused question gets a concise supported answer. | K2 explains retained evidence; code checks references and versions. Exact quotation matching helps trace a claim but does not prove its meaning or the supplier’s capability. | Findings ready for review, waiting for a necessary answer, or a partial result with an explained limit. Unknowns and supplier statements remain clear. |
+| 5. Continue or hand over | Ask a follow-up, return later or send selected findings to the appropriate existing specialist. The full sourcing flow is optional. | Code keeps the same case, evidence, versions and cumulative usage. Changed requirements trigger reassessment. Supplier questions and sourced answers use the existing explicit Outreach handoff. | Saved work and a clear next action. No automatic email, supplier commitment or purchase. |
+
+These are five user-facing stages, not five compulsory tool calls. The investigation may revisit or skip activities. Research investigates how the market could meet the current request; the Sourcing Brief Agent owns confirmed purchasing requirements.
+
+## Search and evidence method
+
+Use the existing application, worker, case store, shared Model Service, assessment and ACC controls. Add the following within those boundaries when implementation is separately approved:
+
+1. **Relevant saved passages:** SQLite FTS5/BM25 keyword ranking over permitted passages in the same case store. Apply category, jurisdiction, access, reuse and freshness rules before ranking. Category group alone must not widen reuse. Retain original case labels until an explicit mapping is reviewed.
+2. **External discovery:** compare the current Tavily reference with the Brave candidate on the same reviewed cases using the same owned reader. Select one passing discovery provider before live release. No provider has been selected by this approval, and no automatic provider routing is required.
+3. **Selected-source reading:** use HTTPX with evaluated Trafilatura extraction for suitable accessible pages. Save the source text, URL, date, company identity, hash and material conditions. Search excerpts are leads. Browser reading, a bulk crawler and a whole-web index are outside this scope.
+4. **Interpretation and next action:** K2 receives only relevant guidance, structured state and selected passages through Model Service. It may propose revised questions with a recorded reason; replaced questions remain traceable and mandatory conditions cannot be dropped. Independent support, supplier statements and unknowns remain distinct.
+5. **Cost and completion:** reserve request, time, model input/output, source credits and configured cost before paid work. Keep cumulative usage and uncertain charges across retries and restarts. Publicly answerable material questions receive proportionate investigation. A supplier count, model confidence or next-action list alone cannot establish completion.
+
+Meaning-based retrieval, hybrid retrieval and reranking are evaluation candidates if measured gaps justify them, not required release infrastructure. The lecture informs technique choices; it does not replace product evidence or acceptance testing.
+
+## Current implementation and pending decisions
+
+The current code has one saved investigation loop, K2 behind Model Service, a Tavily adapter requiring a released connection, bounded recent saved-evidence samples, source-linked claims, explicit supplier-question handoffs and a cumulative usage ledger. Owned HTTPX/Trafilatura reading, FTS5/BM25 passage retrieval, recorded adaptive plan revision and the complete new result package are not yet implemented. The 14-group menu is approved product scope, not a configured or validated live category selector.
+
+The current standalone launcher saves an optional typed delivery area and does not extract one from the description. The research screen reuses the saved investigation or case area and requires an area before starting. The Command map filters displayed cases; it does not set a research task’s area. The full Brief interpretation path can propose an area for buyer review. A general overview currently encounters the same required area field.
+
+The new location policy remains a separate proposal: use a stated location, preserve confirmed case requirements, treat the Command region as a visible suggestion, ask only when location is material, and allow location-independent overviews. This synchronization does not implement or approve that new policy.
+
+Live release still needs a specific permitted Marketing & Media purchase, jurisdiction, primary language, reviewed cases, provider/source permissions and agreed quality, effort, time and cost targets. It does not authorize paid requests, mailbox connection or message delivery. Keep the prior event-photography operating record and earlier cases intact. Qualification, commercial comparison, academic questions, brand, other agents, model training, model routing and mobile/tablet work are unchanged.

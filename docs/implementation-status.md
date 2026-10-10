@@ -1,8 +1,8 @@
 # Saqr implementation status
 
-Updated: 8 October 2026<br>
-Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md`<br>
-Verified SHA-256: `7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836`
+Updated: 10 October 2026<br>
+Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`<br>
+Verified SHA-256: `64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3`
 
 ## Three states that must remain separate
 
@@ -200,3 +200,13 @@ The standalone checkout passed 44 backend tests, 17 web tests, the static web bu
 ## Market Research methods — 9 October 2026
 
 Locked reference v1.4 adds the approved five research activities, permitted prior-case leads, distinct claim sources, saved supplier questions and explicitly sourced recorded answers. The architecture UI stores both approved explanations and reserves the other four specialist slots. External search and live delivery remain subject to their existing release controls. See `governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` and the final audit for this bounded change.
+
+### Market Research core · 10 October 2026
+
+Master v1.6 and `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md` lock the approved component design: adaptive research, relevant saved-passage retrieval, controlled selected-source reading, evidence-based findings, finite usage, the 14-group menu and Marketing & Media first pilot. The approved local component is implemented and tested with hypothetical sources; live search quality and category coverage remain unvalidated. The inline Settings explanation and research-page guide match this boundary. Operating scope, old case labels and external activation are preserved. Conversation-led area review and location-independent overviews are implemented. Prior exports retain their approved versions pending design approval for re-export.
+
+### Combined local verification · 10 October 2026
+
+The full suite passes 239 backend and 125 frontend tests, syntax checks and the static build. The hypothetical photography case completes clarification, reviewed goal, discovery, selected-source reading, plan revision, source-linked findings and explicit candidate/question handoff in seven counted requests. A focused market answer has a separate ready outcome from supplier findings. Live discovery remains disabled; no authentic supplier suitability, production readiness or live quality is claimed.
+
+The already-approved Appearance changes from remote main `f0ab636` are combined with the local Research work, preserving both shared-file changes. Main app port 4310 was refreshed; all six existing case IDs and prior connection/scope settings were preserved. Private runtime backup and complete before/final working-file checkpoints are outside Git. The original hypothetical preview on 4326 remains isolated. Research work is uncommitted and no push occurred. See `docs/governance/implementation/market-research-development-2026-10-10/VERIFICATION.json`.

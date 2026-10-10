@@ -1,0 +1,97 @@
+{
+  "market_research": {
+    "chat": "01a11c1a-7c33-78d2-89df-c1ba73338998",
+    "status": "Local implementation and hypothetical end-to-end verified; combined with merged Appearance; main app 4310 refreshed",
+    "owns": [
+      "backend research contracts/workflows/search adapters and tests",
+      "web/src/agents/research.js",
+      "web/src/agents/workspace.js",
+      "web/src/api.js",
+      "web/src/app.js research hooks only",
+      "web/src/cases/desk.js research hook only",
+      "Market Research source/governance documentation"
+    ],
+    "avoids": [
+      "brand/**",
+      "logo/design review artifacts"
+    ],
+    "rule": "No whole-worktree staging, reset, cleanup, commit or push. Read current bytes before shared-file patches.",
+    "integration": {
+      "remoteMain": "f0ab63631b3924b488ffe229fabada7f1c366016",
+      "localHead": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+      "state": "Remote Appearance applied as a patch; both shared files merged without resetting, stashing, staging, committing or pushing",
+      "checks": {
+        "backend": 239,
+        "frontend": 125,
+        "syntax": "passed",
+        "build": "passed"
+      },
+      "preservation": "All 364 pre-integration changed/untracked files retained; complete before/final checkpoints outside repository; six main cases preserved",
+      "otherChat": "Previously coordinated; final update could not be sent because the other chat is archived. This record is the handover.",
+      "nextGitStep": "Inspect this combined state and approval records before a scoped commit/branch integration. Do not pull or overwrite dirty files."
+    }
+  },
+  "chats": {
+    "01a12285-5b3e-70f0-850a-acf6954a87a6": {
+      "name": "Saqr design / Elegant branding and Appearance",
+      "status": "Complete: requested Appearance reference panel and Current cases separation audited, pushed and merged as PR #14",
+      "worktree": "/Users/moe/.codex/worktrees/elegant-brand-crisp/Saqr",
+      "branch": "codex/appearance-reference",
+      "alreadyMerged": "PR #13 / 290784e: Elegant core/wordmark, relief, project appearance, Settings sizes and compact cases",
+      "ownedPaths": [
+        "brand/BRAND_LOCK.json",
+        "brand/history/BRAND_LOCK.v14.0.json",
+        "web/src/appearance-reference.css",
+        "web/src/components/workspace-appearance.js",
+        "web/src/workspace-appearance.css",
+        "web/src/index.html",
+        "web/src/settings-center.js (Appearance shortcut only)",
+        "web/src/app.js (Appearance import/controller, personal-preference refresh hooks, button delegation only)",
+        "web/src/ai-project/project-appearance.js (export existing dialog markup for reuse only)",
+        "web/package.json (new module syntax check)",
+        "web/tests/settings-effects.test.js (appearance trigger assertions only)",
+        "web/tests/workspace-appearance.test.js",
+        "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json (appearance module hashes only)",
+        "docs/governance/implementation/appearance-reference-2026-10-10/"
+      ],
+      "integration": "Already merged remotely. Do not replace primary files wholesale or reset/stash/pull over unsaved work. Preserve both independent app.js changes when the Research branch integrates main. Our only primary write was this coordination entry.",
+      "preserveOtherChat": [
+        "All Market Research contracts/workflows/search/reader/retrieval",
+        "Backend and research tests",
+        "Research workspace UI/app/api hooks",
+        "All v1.5 source/document synchronization",
+        "All other uncommitted and untracked files"
+      ],
+      "sharedFileMergeNote": "Compare PR #14 (803179e) against 290784e when integrating app.js/settings-center.js. App changes are the Appearance import/controller, preference refresh/reset/explicit canvas hooks, button delegation and removal of old popover reopening. Research hooks are untouched.",
+      "commit": "803179e598e6ea91e32937fcff3c7e6dbc6e385a",
+      "pullRequest": "https://github.com/moeintel/saqr/pull/14",
+      "mergedCommit": "f0ab63631b3924b488ffe229fabada7f1c366016",
+      "verification": {
+        "webTests": 119,
+        "backendTests": 221,
+        "syntax": "passed",
+        "build": "passed",
+        "liveControls": "passed"
+      }
+    }
+  },
+  "updatedAt": "2026-10-09T23:26:17.418127+00:00",
+  "theme_branding_followup": {
+    "date": "2026-10-10",
+    "chat": "01a11c1a-7c33-78d2-89df-c1ba73338998",
+    "authority": "docs/governance/implementation/theme-branding-shell-2026-10-10/APPROVED_SCOPE.json",
+    "scope": "User explicitly assigned theme/logo/Branding/Command alignment and AI project frame changes to this chat after prior design chat completed.",
+    "preserves": "All previous Research and merged Appearance work, core icon, selected concept source, academic documents/exports and runtime records.",
+    "git": "Local scoped edits only. No reset, stash, cleanup, staging, commit, pull or push.",
+    "checkpoint": "/Users/moe/.codex/checkpoints/saqr-theme-20261010-034346"
+  },
+  "agent_workspaces": {
+    "chat": "01a11c1a-7c33-78d2-89df-c1ba73338998",
+    "authorization": "Direct user instruction to work autonomously, preserve other work, test, push and merge.",
+    "branch": "codex/agent-workspaces",
+    "base": "origin/main including merged PRs 13 and 14",
+    "scope": "Unified conversation-led agent experience, optional AgentCTRL personas and related startup/migration fixes",
+    "preserved": "Locked Master v1.6 and Research core v1.1, prior research development, theme/Branding/AI frame changes, six runtime cases and sources",
+    "checkpoint": "/Users/moe/.codex/checkpoints/saqr-agents-20261010-035620"
+  }
+}

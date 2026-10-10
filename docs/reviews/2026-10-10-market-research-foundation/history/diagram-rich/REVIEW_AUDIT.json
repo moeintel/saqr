@@ -1,0 +1,93 @@
+{
+  "status": "review only; no product change authorized or applied",
+  "request": "Develop Market Research business concept, procurement techniques, technical proposal and applications of the supplied NLP lectures before implementation.",
+  "head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "tracked_diff_at_start": [],
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "docs/governance/reference-v1.4/SOURCE_LOCK.json": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+    "backend/src/saqr/workflows/market_research.py": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+    "backend/src/saqr/workflows/research_methods.py": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "backend/src/saqr/evidence/reuse.py": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+    "backend/src/saqr/language/retrieval/baselines.py": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
+    "web/src/agents/research.js": "1f91b936e843fd3086522fb334afa383f5e1fe2fafa1dd9fab0bf2a1b78bb870",
+    "web/src/agents/concepts.js": "717b78fccd6a26030e1ca21d8fe210aa0bcf23ba1e0cd6b6349c07740426bab8",
+    "web/src/settings-center.js": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd"
+  },
+  "lecture_page_basis": "Physical PDF page, not the printed slide counter.",
+  "authorities": [
+    "Locked Master Proposal v1.4",
+    "Recorded 9 October Market Research methods approval"
+  ],
+  "exclusions": [
+    "No product code or application UI changes",
+    "No locked source, governance authority or brand changes",
+    "No provider activation, credentials, supplier search or messages",
+    "No PDFs or presentation exports",
+    "No training, multilingual release, mobile/tablet work"
+  ],
+  "verification": {
+    "five_review_sections": true,
+    "illustration_labels": "visible; no suppliers invented",
+    "lecture_page_references": "Relevant physical pages read from original PDF files; Lecture 6 pp.72-74 checked directly",
+    "tracked_product_diff": [],
+    "baseline_files_unchanged": true,
+    "review_only": true,
+    "browser_preview": "http://127.0.0.1:4322/#research-flow",
+    "browser_tab": "37",
+    "desktop_viewport_width": 1280,
+    "document_width": 1265,
+    "one_continuous_page": true,
+    "tabs_navigation_disclosures_and_scripts": 0,
+    "all_original_proposal_text_retained": true,
+    "original_tables_retained": true,
+    "static_diagrams": 4,
+    "unique_ids": true,
+    "valid_svg_xml": true,
+    "external_scripts": [],
+    "remote_assets": [],
+    "local_styles": [
+      "diagrams.css"
+    ],
+    "browser_errors_and_warnings": [],
+    "visual_checks": [
+      "Research flow: decisions, branches, state save, revisit loop and stopping output",
+      "Current architecture: case store, shared Model Service, guarded tool action and returned result",
+      "Proposed architecture: evaluated discovery, owned reader, same evidence store extension and question-relevant retrieval",
+      "NLP detail: access filters, relevance ranking, optional reranking and bounded K2 context"
+    ],
+    "product_tests": "Not rerun: product code unchanged. Review content, diagram structure and browser layout verified.",
+    "review_artifacts": {
+      "index.html": "9e7d245206fd1fa63dc7439335de99d2cc9e091cb2aac954b14b095c5724da5b",
+      "diagrams.css": "a1d581fa52bc14b21ee14eb73268994b563a2ce8041162e341d9ca35aafb012e",
+      "research-flow.svg": "bd3a31b7cd3bdae649cc1ad1a6e4d025b5ea35e96f4f072ca260b91dc703724e",
+      "current-architecture.svg": "7077ce0204466e545f4da7e9a93f3acbf5f61f0043b2b8f6f9289075cc25b8bf",
+      "proposed-architecture.svg": "a6ecac8199629a5dea46ebc0dca5e7709615b306cdc05a81652a38a6dc12ed91",
+      "retrieval-detail.svg": "fcb9ee4cb039f277078b7bf4cfa350afe010151838fa20b60ccef95fa2df75e7",
+      "continuous-flow-preview.png": "3d055fd79298c7ab6a83c150b0e7902450533354ca08dec112db4e958cff0996",
+      "current-architecture-preview.png": "855d1cc2e656b9a0a7430bf117d267d2d1f08b4752b3912ea3728d1508961450",
+      "retrieval-flow-preview.png": "8c69f1198204bdf706a938c7a1351da84ebd969f10f7cf0e8fba43bd0736e32d"
+    }
+  },
+  "review_findings": [
+    "Current retrieval samples are recency-based; evaluation concept-overlap proxy is not embeddings.",
+    "Exact excerpt presence does not establish semantic support; negations and conditions require evaluation.",
+    "Web discovery still needs an index or external connection; an owned reader and retrieval index do not replace broad discovery.",
+    "Provider result retention and source-content permission are separate; candidate selection remains unevaluated."
+  ],
+  "visual_revision": {
+    "request": "Return the original proposal; add clear solid flowcharts and architecture diagrams. Use one continuous page without tabs or expand/collapse.",
+    "scope": "Presentation of the separate review proposal only. Original prose, tables, evidence references and research scope retained.",
+    "before": "Interactive stage cards and selectors with the original specification behind disclosures.",
+    "after": "Original document restored as one continuous scroll. Seven original disclosures become visible sections. Four static SVG diagrams explain research decisions/return paths, current architecture, proposed architecture and evidence retrieval.",
+    "preserved_versions": {
+      "original": "history/text-first/index.html",
+      "rejected_interactive_version": "history/interactive-cards/index.html"
+    },
+    "excluded_product_changes": true,
+    "content_check": "Normalized original body text exactly matches after excluding removed navigation, the old five-box strip, and added diagram figures.",
+    "verification": "Passed content preservation, valid SVG, unique IDs, zero controls/disclosures/scripts, browser visual checks and unchanged product baselines."
+  }
+}

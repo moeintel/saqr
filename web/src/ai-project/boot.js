@@ -1,10 +1,45 @@
-import {mountProjectAppearance} from './project-appearance.js';
+import {mountProjectAppearance,projectPalettes} from './project-appearance.js?v=20261010-branding';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
-document.getElementById('return-to-saqr').href = returnPath;
+document.getElementById('return-to-saqr').href = '/?view=desk';
+document.getElementById('return-to-workspace').href = returnPath;
+// Only the outer Saqr frame follows the main workspace. Document styling stays independent.
+const shellRoot = document.documentElement;
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+function refreshShell() {
+  let extra = {}, profile = {};
+  try {
+    extra = JSON.parse(localStorage.getItem('saqr.workspaceAppearance.v1') || '{}') || {};
+    profile = JSON.parse(localStorage.getItem('saqr.visualProfile') || '{}') || {};
+    shellRoot.dataset.sidebarMode = localStorage.getItem('saqr.sidebarMode') === 'icons' ? 'icons' : 'expanded';
+  } catch { /* The frame remains usable without browser storage. */ }
+  const palette = Object.hasOwn(projectPalettes,extra.palette) ? projectPalettes[extra.palette] : projectPalettes['prussian-oxblood'];
+  shellRoot.dataset.workspaceLogo = extra.logo === 'modern' ? 'modern' : 'elegant';
+  shellRoot.dataset.shellAppearance = extra.appearance === 'system' ? (systemDark.matches ? 'dark' : 'light') : profile.appearance === 'dark' ? 'dark' : 'light';
+  shellRoot.style.setProperty('--workspace-brand-ink',extra.swapped === true ? palette.accent : palette.ink);
+  shellRoot.style.setProperty('--workspace-brand-accent',extra.swapped === true ? palette.ink : palette.accent);
+  const button = document.querySelector('[data-sidebar-toggle]');
+  const expanded = shellRoot.dataset.sidebarMode !== 'icons';
+  button.setAttribute('aria-expanded',String(expanded));
+  button.setAttribute('aria-label',expanded ? 'Collapse sidebar' : 'Expand sidebar');
+  button.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+}
+refreshShell();
+window.addEventListener('storage',refreshShell);
+systemDark.addEventListener('change',refreshShell);
+document.querySelector('[data-sidebar-toggle]').addEventListener('click',()=>{
+  const mode = shellRoot.dataset.sidebarMode === 'icons' ? 'expanded' : 'icons';
+  try { localStorage.setItem('saqr.sidebarMode',mode); } catch { /* Keep the session control usable. */ }
+  refreshShell();
+  shellRoot.dataset.sidebarMode = mode;
+  const button = document.querySelector('[data-sidebar-toggle]');
+  button.setAttribute('aria-expanded',String(mode === 'expanded'));
+  button.setAttribute('aria-label',mode === 'expanded' ? 'Collapse sidebar' : 'Expand sidebar');
+  button.title = button.getAttribute('aria-label');
+});
 mountProjectAppearance(document.getElementById('project-appearance-trigger'));
 
 function currentSection() {

@@ -1,0 +1,61 @@
+{
+  "round": 6,
+  "request": "Make the creative easier to choose",
+  "before": "Eight-font board with separate placement, background size, name size and finish controls",
+  "after": "Three complete side-by-side comparisons; fixed background, overlap and visible capital height; only typography changes",
+  "choices": [
+    {
+      "number": "01",
+      "label": "Balanced",
+      "font": "Lora Medium 500",
+      "recommended": true
+    },
+    {
+      "number": "02",
+      "label": "Elegant",
+      "font": "Newsreader Medium 500"
+    },
+    {
+      "number": "03",
+      "label": "Modern",
+      "font": "Manrope Medium 500"
+    }
+  ],
+  "background": {
+    "file": "assets/falcon-half-ring-paper-relief-v1.png",
+    "separateFromOfficialCore": true,
+    "style": "Complete decorative falcon paper relief with sweeping open half-ring",
+    "fit": "contain",
+    "crop": false
+  },
+  "coreIcon": "Exact locked shape and source pixels unchanged; uniformly scaled compact signatures",
+  "fixedProportions": {
+    "posterCapitalSToPaperWidth": 0.13,
+    "posterTextLeftToPaperWidth": 0.1,
+    "posterTextCenterYToPaperHeight": 0.53,
+    "compactCapitalS": 25,
+    "compactIconToCapitalS": 1.45
+  },
+  "descriptor": "Autonomous Sourcing Intelligence",
+  "affectedNow": [
+    "creative.html",
+    "creative.css",
+    "creative.js",
+    "README.md",
+    "A_REFINEMENT.json",
+    "A_REFINEMENT_CHECK.json",
+    "RELIEF_ARTWORK_PROMPT.json"
+  ],
+  "preservation": "history/pre-simple-choice-round-6/",
+  "status": "Separate editable review; typography shortlist under review; no production adoption",
+  "excluded": [
+    "Core icon shape/source changes",
+    "Font or background regeneration in round 6",
+    "Production branding/code/governance",
+    "Product/research behavior",
+    "Navigation",
+    "Mobile/tablet",
+    "PDFs",
+    "Commits/deployment"
+  ]
+}

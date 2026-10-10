@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-10",
+  "status": "Review concepts only; not approved for adoption",
+  "productionTrackedDiff": "empty",
+  "verification": {
+    "previewJavaScript": "node --check passed",
+    "desktopViewport": "1280x720; horizontal fit confirmed",
+    "fonts": "loaded",
+    "logoMasks": "all three local assets resolved",
+    "colorControl": "Ivory \u2192 Teal \u2192 Ivory verified",
+    "scopeDisclosure": "opened and closed successfully",
+    "visualReview": [
+      "primary lockups",
+      "paper lockups",
+      "224px sidebar samples",
+      "16px, 24px and 36px specimens",
+      "current-versus-proposed examples"
+    ],
+    "limitations": [
+      "Raster concept symbols need vector refinement",
+      "16px marks need dedicated optical simplification"
+    ],
+    "repositoryTestSuites": "not run: no product code or behavior changed"
+  },
+  "productionFilesSha256": {
+    "brand/BRAND_LOCK.json": "6e04d8bad4da8aad68d090ce2f71a2bbc6f8bac815ea947212b0da014265dd7c",
+    "web/src/brand-home.css": "2b7c73568aa797afcba4ff61ae92af708d3e1222e66e28082a051fa9f4778904",
+    "web/src/index.html": "18fb1b0399a4baf0e5138cb0c4dc93586fab57c8628e014fe7585f24063319f2",
+    "web/src/settings-center.js": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd",
+    "web/src/assets/saqr-emblem.png": "caebe81d03ffcb99fa31b50da75a747e084061a7d60921f242c5c0431feb5356"
+  }
+}
