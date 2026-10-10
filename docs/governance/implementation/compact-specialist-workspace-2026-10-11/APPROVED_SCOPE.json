@@ -1,0 +1,127 @@
+{
+  "status": "Approved",
+  "request": "Shorter less crowded badges, distinct selected agent shadows, plain language and details inside the workspace.",
+  "baseline": "PR35 merged at 53904652fd257a809e0b620e70ac67326f292233; authority brand 14.21",
+  "required": [
+    "Command badge markup and scoped styles, using existing records and status logic",
+    "Inline workspace details and plain-language labels for new tasks and saved cases",
+    "Existing event handlers, draft preservation, keyboard focus and independent avatar controls",
+    "Focused UI tests, cache references and approved design/governance record after approval"
+  ],
+  "excluded": [
+    "Backend behavior, permissions, connectors and model/search execution",
+    "Master proposal and Market Research locked core",
+    "About, branding assets, navigation and map",
+    "Mobile/tablet, new permissions, fabricated performance metrics"
+  ],
+  "preserved": [
+    "All five full official role names and approved avatars",
+    "Two case-specific figures per role and missing-data dashes",
+    "State animations with Quiet/reduced-motion handling",
+    "Autonomy dots coloured by avatar outfit; buyer commitments retained",
+    "Connectivity setup warnings, saved work inspection and existing destinations"
+  ],
+  "artifacts": "/Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/badge-journey/revision-15",
+  "production_changed": true,
+  "representations": {
+    "required": {
+      "Badge UI": [
+        "web/src/agents/badges.js",
+        "web/src/agents/badges.css"
+      ],
+      "New-task and saved-case inline workspace": [
+        "web/src/agents/workspace.js",
+        "web/src/agents/workspace.css",
+        "web/src/cases/desk.js",
+        "web/src/cases/workspace.js"
+      ],
+      "Events, selected role, details and draft preservation": [
+        "web/src/app.js"
+      ],
+      "Versioned imports and stylesheet references": [
+        "web/src/index.html",
+        "web/src/app.js",
+        "web/src/cases/desk.js",
+        "web/src/cases/workspace.js"
+      ],
+      "Focused existing tests": [
+        "web/tests/agent-badges.test.js",
+        "web/tests/agent-workspaces.test.js",
+        "web/tests/brand-core.test.js",
+        "web/tests/command-refinement.test.js"
+      ],
+      "Approved visual contract and preservation record": [
+        "brand/BRAND_LOCK.json",
+        "brand/history/",
+        "docs/governance/implementation/"
+      ]
+    },
+    "optional": [],
+    "no_changes": [
+      "Locked master proposal v1.6",
+      "Locked Market Research core v1.1",
+      "Backend methods, agent permissions and connector setup",
+      "Map, About, main navigation, logo assets, avatar assets",
+      "Mobile and tablet layouts"
+    ]
+  },
+  "before_after": {
+    "height": {
+      "before_px": 331.8984375,
+      "after_px": 234,
+      "reduction_percent": 29.5
+    },
+    "selection": {
+      "before": "Five close mixtures of two theme colours",
+      "after": "Five distinct theme-aware role colours with a soft selected shadow and matching step/name"
+    },
+    "badge_content": {
+      "before": "Figures, work sentence, saved time, autonomy, connections, workspace footer and case count stack vertically",
+      "after": "Portrait, two figures, a compact animated status/open row and a compact autonomy/connections row"
+    },
+    "workspace": {
+      "before": "Workspace / New task strip and optional detail panel between badge row and task input",
+      "after": "Task input follows badges; saved work, case-specific limits and connection information live below the input"
+    },
+    "language": {
+      "before": [
+        "L0 \u00b7 Paused",
+        "L1 \u00b7 Assist",
+        "L2 \u00b7 Case limits",
+        "\u2014 \u00b7 By case"
+      ],
+      "after": [
+        "Paused",
+        "Prepare only",
+        "Within limits",
+        "Set per case"
+      ]
+    }
+  },
+  "approval_boundary": "Approve this design and these required synchronizations before production implementation. The prior approved design remains preserved at revision-14 and Git commit 53904652fd257a809e0b620e70ac67326f292233.",
+  "approval": "User: approved, but make the stuff below the chat box more formatted in a better cool way",
+  "date": "2026-10-11",
+  "additional_refinement": "Below-chat polish will be shown in a separate review before production changes.",
+  "preserved_files": {
+    "web/src/agents/badges.js": "da583515070610f0fe3f8569e40f4dfef02f1b6d32820cc7191cd17195cb2e58",
+    "web/src/agents/badges.css": "12b5fdd6480deea14adfd842283fa15a8bcf6714fca41bdcc8dd658420deb7e4",
+    "web/src/agents/workspace.js": "b1fb81d9d8f0eaf2100ea54c54c85b8b2b2e4144b19595e07263d6af9fc4fa92",
+    "web/src/agents/workspace.css": "770f1997bac091569d98bb5509b16322a299c09ac47c176a638732d2c543af20",
+    "web/src/cases/desk.js": "c5d1d4e7f053837f130ff6db52c826d3c1fd16b575bef5bb9b43b84d74bf4cbf",
+    "web/src/cases/workspace.js": "6835a57d9a284f35cdedb69ed6283b20c7fef562a034d58c194e91d6eeb6348c",
+    "web/src/app.js": "a54e53c2dbf7c48b7ababfbcf50c41b8a687f58fbba8b7737d1384f147441991",
+    "web/src/index.html": "944c3e2a78556252a27183f8dfc9b662f038a9abc078db11ec734c99303cf986",
+    "web/tests/agent-badges.test.js": "02889b64786ce509741fed4e2111b08e6aadf5ed191c078b5a1e33effc6e7910",
+    "web/tests/agent-workspaces.test.js": "0d798eca330e9f2bf7998761815ebec39033717fdbf4165d73d563c0657a3f81",
+    "web/tests/brand-core.test.js": "e048d90c82655b024b36125b7384932dd092d2c4a1b36118cc53654c6d8d7145",
+    "web/tests/command-refinement.test.js": "678d0aa4aa5ea183dec5d3c0565decaf365a8e8bd24eeee746537963000f7de1",
+    "brand/BRAND_LOCK.json": "31d7dbf9e54f3cb24d969d872ad196400ec1b73f45364a3a7d68f5f99a366b1d"
+  },
+  "preview_hashes": {
+    "review.css": "c947fcca1057533e657b1fba6537b8302f33bea4c8faed16e0abc68c5a66aec2",
+    "review.js": "522148418108347e57379b34dc11b79c0479446163ca639a8c0aa04325781cfd",
+    "index.html": "56b904af8cb1b6ab95b4665379b8ea02549a4c436dfd73ef5938fe1a34905680",
+    "PREVIEW_CHECK.json": "c6d50d1fde0817cdbc5881c4482482db0eafdfa8db9dd130a2a22d5ae17b3a64",
+    "PROPOSED_SCOPE.json": "24c0efdb79699cd2bb62ece96bb44c37a1501bcf92fd101589212d5320df39e4"
+  }
+}

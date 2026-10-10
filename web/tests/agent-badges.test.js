@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
+import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, renderAgentContext, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
 import { PERSONAS } from '../src/agents/personas.js';
 
@@ -58,7 +58,7 @@ test('autonomy reads the selected case version, action permissions, recipient sc
   assert.match(html, /Ask for a revised offer<\/span><strong>Not permitted/);
   assert.match(html, /2 \/ 0 per supplier/);
   assert.match(html, /Only: Supplier &lt;A&gt;/);
-  assert.match(html, /does not grant new permission/);
+  assert.match(html, /does not change it/);
   assert.doesNotMatch(html, /type="checkbox"|type="range"/);
 });
 
@@ -71,7 +71,7 @@ test('agent identity stays role-based for custom portraits, role symbols and eve
     for (const persona of PERSONAS) assert.doesNotMatch(captions, new RegExp(`\\b${persona.name}\\b`));
     for (const agent of agents) {
       assert.ok(html.includes(`aria-label="Edit ${agent.name.replaceAll('&','&amp;')} avatar"`));
-      for (const [kind,heading] of [['work','Recorded work'],['connections','Connections'],['autonomy','Working limits']]) {
+      for (const [kind,heading] of [['work','Recorded work'],['connections','Connections'],['autonomy','What this agent can do']]) {
         const detail = renderAgentBadgeDetails({kind,stage:agent.stage}, {...context(),preferences});
         assert.ok(detail.includes(`id="badge-details-heading" tabindex="-1">${heading}</h3>`));
         for (const persona of PERSONAS) assert.doesNotMatch(detail.replace(/<[^>]*>/g, ' '), new RegExp(`\\b${persona.name}\\b`));
@@ -99,7 +99,7 @@ test('connection inspector reports failed status and keeps configured search wor
   assert.match(error, /Access unavailable/);
   assert.doesNotMatch(error, /Live web discovery cannot start/);
   const configured = renderAgentBadgeDetails({kind:'connections',stage:'research'}, {...context(),health:{search:{configured:true}}});
-  assert.match(configured, /A search adapter is configured/);
+  assert.match(configured, /A search service is set up/);
   assert.doesNotMatch(configured, /Live web discovery cannot start/);
   assert.match(configured, /not a connectivity test/);
 });
@@ -165,7 +165,8 @@ test('printed cards have one workspace action, ordered identity and escaped curr
   assert.match(html,/<b>05<\/b>/);
   assert.match(html,/title="Compare costs"/);
   assert.match(html,/Check &lt;offer&gt; &amp; terms/);
-  assert.match(html,/Last saved 10 Oct, 14:30 UAE time/);
+  assert.match(renderAgentContext(agent),/Saved 10 Oct, 14:30 UAE/);
+  assert.doesNotMatch(html,/compact-task|badge-footer|<time/);
   assert.doesNotMatch(html,/>SAQR<|class="badge-job"|<offer>/);
 });
 
@@ -197,7 +198,7 @@ test('avatar colour follows selection without affecting case-specific authority'
  const agent=workExample('comparison','needs_buyer');
  for(const selection of PERSONAS.map(p=>p.id)){
   const html=renderAgentBadge(agent,{preferences:{agent_personas:{comparison:selection}}});
-  assert.match(html,/Autonomy level/);assert.match(html,/L2 · Case limits/);
+  assert.match(html,/Autonomy level/);assert.match(html,/Within limits/);
   assert.equal((html.match(/<i class="on"><\/i>/g)||[]).length,2);
  }
 });
@@ -215,8 +216,40 @@ test('each saved state has its own cue without granting execution or commitments
  }
  const current=workExample('research','needs_buyer');
  const html=renderAgentBadgeDetails({kind:'metrics',stage:'research'},{agents:[current],cases:[]});
- assert.match(html,/What these figures mean/);assert.match(html,/missing or outdated/);
+ assert.match(html,/Saved figures/);assert.match(html,/missing or outdated/);
  const item={id:'one',updated_at:'old',context_fingerprint:'a',agent_activity:{research:{updated_at:'first'}}};
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,agent_activity:{research:{updated_at:'second'}}}));
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,context_fingerprint:'changed'}));
+});
+
+test('below-chat context identifies saved work, keeps uncertainty and uses existing inspectors',()=>{
+ const agent=workExample('research','needs_buyer');
+ agent.current.item.id='saved';agent.current.item.title='Photography <request>';
+ const html=renderAgentContext(agent,{health:{model_configured:true,search:{configured:false}}});
+ assert.match(html,/Photography &lt;request&gt;/);
+ assert.match(html,/latest saved case/);assert.match(html,/Prepare only/);
+ assert.match(html,/Web <span class="connection-state limited">not set up/);
+ assert.match(html,/data-info-case="saved"/);
+ for(const kind of ['work','autonomy','connections'])assert.match(html,new RegExp(`data-agent-info="${kind}"`));
+ assert.doesNotMatch(html,/L[012] ·|type="checkbox"|data-badge-authority/);
+ const unknown=renderAgentContext({...agent,current:null,assignments:[]});
+ assert.match(unknown,/No saved task yet/);assert.match(unknown,/Set per case/);
+ const failed=renderAgentContext(agent,{unavailable:true});
+ assert.match(failed,/Saved work unavailable/);assert.doesNotMatch(failed,/Photography &lt;request&gt;/);
+ const email=renderAgentContext({...agent,stage:'outreach'},{health:{mailbox:'sandbox'}});
+ assert.match(email,/test only/);
+});
+
+test('inline continuation is grouped with saved work and keeps one existing case form',()=>{
+ const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
+ const input=html.indexOf('id="agent-direct-form"');
+ const support=html.indexOf('id="command-agent-context"');
+ const saved=html.indexOf('id="agent-launch-form"');
+ const limits=html.indexOf('Working limits</h3>',support);
+ assert.ok(input>0&&support>input&&saved>support&&limits>saved);
+ assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
+ assert.match(html.slice(saved),/data-agent="research"/);
+ assert.match(html,/Try a starting point/);
+ const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
+ assert.doesNotMatch(inCase,/id="agent-launch-form"/);
 });

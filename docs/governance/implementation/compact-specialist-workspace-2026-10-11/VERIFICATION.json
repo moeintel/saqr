@@ -1,0 +1,59 @@
+{
+  "status": "Passed",
+  "date": "2026-10-11",
+  "approved_scope": "APPROVED_SCOPE.json",
+  "checks": {
+    "frontend": {
+      "syntax": "passed",
+      "tests": 177,
+      "failures": 0,
+      "build": "passed"
+    },
+    "backend": {
+      "tests": 247,
+      "failures": 0,
+      "warnings": 1
+    },
+    "diff_whitespace": "passed"
+  },
+  "browser": {
+    "app": "http://127.0.0.1:4310/",
+    "observed_viewport_css_width": 1280,
+    "default_badge_height_px": [
+      234,
+      234,
+      234,
+      234,
+      234
+    ],
+    "distinct_role_accents": true,
+    "larger_text_dark_mode": {
+      "all_role_names_fit": true,
+      "work_and_meta_rows_aligned": true,
+      "badge_height_px": 277
+    },
+    "same_page_workspace": true,
+    "open_from_badge_name": true,
+    "saved_case_role_switch_retains_case": true,
+    "new_task_draft_survives_switch_and_saved_case": true,
+    "inspector_below_chat_inside_workspace": true,
+    "connection_setup_uncertainty_preserved": true,
+    "console_errors": [],
+    "evidence": "command-workspace.png"
+  },
+  "locked_source_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "exclusions_verified": [
+    "No backend code changes",
+    "No map, About, navigation, avatar or logo asset changes",
+    "No model, search, mailbox or supplier-contact actions",
+    "No runtime data included"
+  ],
+  "additional_request": {
+    "status": "Separate review awaiting approval",
+    "preview": "http://127.0.0.1:4344/badge-journey/revision-16/",
+    "scope": "Formatting below chat only; no changes included in this approved production commit."
+  }
+}

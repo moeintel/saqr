@@ -1,18 +1,18 @@
 {
-  "version": "14.21",
+  "version": "14.23",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved specialist badge revision 14: 15px role names, per-role step and selection colours, and free-surface workspace opening through the existing native button.",
+  "scope": "Approved revision 16: clearer below-chat support groups, aligned inspector actions, grouped examples and saved-case continuation inside Saved work.",
   "approval": {
-    "source": "User approved the linked pending revision-14 badge refinement on 2026-10-11: approved.",
-    "record": "docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User explicitly approved revision-16: Approve this refinement.",
+    "record": "docs/governance/implementation/workspace-support-formatting-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.20",
-    "file": "history/BRAND_LOCK.v14.20.json",
-    "sha256": "e0e69448b371ee8899cc57f6e53e0ee0edf5bc311af0cf3e1bdef54f74e34938"
+    "version": "14.22",
+    "file": "history/BRAND_LOCK.v14.22.json",
+    "sha256": "4399fd1f0093e0ba5b97323408ae6c5220a15b2fd24c162547a16dd215cbe958"
   },
   "character": {
     "name": "Al-Hurr",
@@ -522,7 +522,7 @@
     "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
     "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
     "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
-    "currentInterfaceReview": "Version 14.21: approved specialist badge revision 14 adds 15px Lilita role names, role-coloured steps and matching selected title, underline and tint. One existing native workspace button covers the free badge surface; avatar and inspectors remain independent. Keyboard focus outlines the badge. Prior Command overview, full-map controls and 38-pose animation remain unchanged. Previous brand 14.20 preserved exactly. Scope: docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json."
+    "currentInterfaceReview": "Version 14.23: revision-15 compact badges remain. Approved revision-16 adds grouped starting examples and clearer Saved work, Working limits and Connection setup headings, aligned actions and saved-case continuation within Saved work. Existing forms, saved selections and drafts survive refreshes and switching. Brand 14.22 preserved exactly. docs/governance/implementation/workspace-support-formatting-2026-10-11/APPROVED_SCOPE.json"
   },
   "researchSources": [
     {
@@ -661,7 +661,7 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five borderless compact desk badges in one desktop row with 30px side insets and 18px gaps: 56\u00d764px transparent portrait beside 15px uppercase role, faint neutral falcon and 40%-opacity role-coloured step, two centered current-case figures, role/state/time line above the full-width task, labelled autonomy and Connections plug, one workspace action. The selected role, number, dot and underline share its theme-derived accent with a 7% tint. The existing workspace button covers the free badge surface; avatar and inspectors remain independent above it. Keyboard focus outlines the badge. Full role names hyphenate or wrap within their own column at the minimum desktop width, including Larger text.",
+      "layout": "Five borderless desktop badges with 30px row insets and 18px gaps. Default badge height about 234px. Existing transparent portrait and 15px uppercase Lilita role name, faint falcon and matching coloured step. Two centered case figures, compact animated status/open row, autonomy and connection row. Full task, UAE timestamp and case count move below the conversation. Each role has a distinct theme-aware accent, soft selected shadow and matching underline. The native workspace button covers the free badge surface; inspectors and avatar stay independent.",
       "controls": [
         "Existing 15-avatar or role-symbol picker",
         "Current-case figure explanation, saved work and timestamps",
@@ -669,14 +669,14 @@
         "Grouped connection setup inspector with Settings and refresh",
         "Existing same-page workspace opens from its role, number or free badge surface through one labelled native button; independent inspectors and avatar controls remain accessible; edits survive switching and inspections"
       ],
-      "authority": "L0 Paused, L1 Assist, L2 Case limits and unknown describe the existing per-case mode. These are display labels, not a global autonomy policy. Commercial commitments remain buyer-only.",
+      "authority": "Paused, Prepare only, Within limits and Set per case describe the existing saved-case permission. Display labels only. Commercial commitments remain buyer-only.",
       "connections": "Grouped Connections plug with count of listed connection types. Setup is distinct from live health and permission; unknown, not-set and test-only states remain explicit and inspectable.",
       "appearance": "Approved local Lilita One 400 for badge role names, top step numbers and metric figures only. Other card text uses existing About Inter. Shared three palettes, Light/Dark and reading scale. Map, logo, sidebar and global fonts unchanged. Workspace presentation follows the sharedWorkspaceExperience below; role tools retain their behavior.",
       "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
       "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
       "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues.",
       "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
-      "approval": "docs/governance/implementation/specialist-badge-refinement-2026-10-11/APPROVED_SCOPE.json",
+      "approval": "docs/governance/implementation/compact-specialist-workspace-2026-10-11/APPROVED_SCOPE.json",
       "font": {
         "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
         "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
@@ -685,11 +685,11 @@
     },
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged.",
     "sharedWorkspaceExperience": {
-      "layout": "Borderless inline workspace below the badges. A 132\u00d7148px transparent portrait sits in a 140px column beside the role heading and conversation; 28px column gap, up to 760px conversation width. Saved cases use the same frame with existing case context and real role tools.",
+      "layout": "Borderless inline workspace below the badges. A 132\u00d7148px transparent portrait sits in a 140px column beside the role heading and conversation; 28px column gap, up to 760px conversation width. Saved cases use the same frame with existing case context and real role tools. The Workspace/New task strip is removed; close stays available. Below the input, three borderless groups show Saved work, Working limits and Connection setup, with small purpose icons and aligned existing inspector actions. Examples are grouped below the input. New-task saved-case continuation sits inside Saved work. Existing inspectors expand there, inside the selected workspace.",
       "entry": "One role-specific question and natural-language composer. Task name and delivery area remain optional, examples remain available, and active saved cases can be continued. No automatic research, model requests or commercial actions are introduced.",
       "controls": "Existing form IDs, validation, action handlers, source links, avatar preferences, draft preservation, stop/availability/message limits and role-specific tools remain authoritative.",
       "appearance": "Existing About serif headings and Inter supporting text, shared three palettes, Light/Dark and reading scale. No enclosing white card and no inner conversation scroll region.",
-      "approval": "docs/governance/implementation/agent-workspace-refinement-2026-10-11/APPROVED_SCOPE.json"
+      "approval": "docs/governance/implementation/workspace-support-formatting-2026-10-11/APPROVED_SCOPE.json"
     }
   },
   "introduction": {

@@ -1,0 +1,41 @@
+{
+  "status": "Approved",
+  "baseline": "Approved revision-15, production brand 14.22",
+  "request": "Improve formatting below the chat box",
+  "before": "Unlabelled examples, separate saved-case row, three utility columns with small headings.",
+  "after": "Grouped starting examples, clearer three-column headings with small purpose icons, aligned inspector actions; saved-case continuation sits within Saved work.",
+  "required": [
+    "web/src/agents/workspace.js and workspace.css: below-input formatting only",
+    "web/src/agents/badges.js: support headings and aligned action markup only",
+    "Focused tests, cache references, brand authority/history and approval record",
+    "web/src/app.js and cases/desk.js: reuse saved-case control in new position and preserve its selection/open state during refreshes and agent switching"
+  ],
+  "excluded": [
+    "All approved badge design above the chat",
+    "Backend, permissions, agent methods, live connections",
+    "Map, About, logos, avatars, sidebar/navigation",
+    "Locked master proposal and Market Research core"
+  ],
+  "preview": "http://127.0.0.1:4344/badge-journey/revision-16/",
+  "production_changed": true,
+  "approval": "User explicitly chose: Approve this refinement",
+  "date": "2026-10-11",
+  "baseline_commit": "0ddd625432d4f10032dd4c016c1cc9d701652c50",
+  "preserved_files": {
+    "web/src/agents/workspace.js": "71b3c2c4c5899866a12b85874508c231506388b121ebbd1ac32bcd5531dd804d",
+    "web/src/agents/workspace.css": "cee13aacd1376d28f7a726707cc014e70e87380b1554a2174a5a6977d8eb5990",
+    "web/src/agents/badges.js": "2e7e516e23ce8b1137023b3a47df8864aa7730ff8fdc3c0e28b2122572656ef2",
+    "web/src/app.js": "804871e4be7bbe01bbba7204d713cbbf58a486f00185155857b834d63db7dba0",
+    "web/src/cases/desk.js": "123ae14ebaf1185c3d26456f56dab96cd11917dc9cdb38c4f81ceee98c806388",
+    "web/src/cases/workspace.js": "d24d25a5a3150d2b7dd1d06c94c3e6c7b97358a39bf3ad0cd8ac4c09e0fdc3b2",
+    "web/src/index.html": "b4c07da5e601e7f464332c35e1e695510c3bdfba2dfa85a646cf62968a4d0110",
+    "brand/BRAND_LOCK.json": "4399fd1f0093e0ba5b97323408ae6c5220a15b2fd24c162547a16dd215cbe958"
+  },
+  "preview_hashes": {
+    "review.css": "301eb2479f3358dc5d05cb10d59fb921ed5ff8c9f93505a0d6a5ad6b25ab80dc",
+    "review.js": "5abfc919d872c38e8e6ad230356fced049f6824278b35faf039d2c7c390566e0",
+    "index.html": "787efbec9d32f859aa40b127cb2d4d074a653ee87e1b95df530b0be77bd94aff",
+    "PREVIEW_CHECK.json": "07b725ce5b382fbd2406d3add20ae5cd75636471ae67d01108a71cc4c37e6972",
+    "PROPOSED_SCOPE.json": "ad5f28011942278d01923ed522ad60ff359af0c88dbad815f553eaa2f5973196"
+  }
+}
