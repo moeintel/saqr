@@ -1,0 +1,66 @@
+{
+  "status": "approved for implementation",
+  "baseline": "/Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/command-overview/BASELINE.json",
+  "required": [
+    "Move existing three portfolio counts into falcon overview above attention; remove duplicate strip",
+    "Use full-aspect map fit at entry; preserve original minimum map width and enlargement",
+    "Add shared 100\u2013300% SVG zoom/pan and Full map reset, buttons and keyboard in compact/expanded views",
+    "Insert 10 new reviewed in-between falcon poses into 28-pose flight; 3.8s + 220ms unchanged; preserve current 28 assets",
+    "Synchronize renderer, map controller, CSS, entry cache versions, focused tests, brand authority and governance"
+  ],
+  "excluded": [
+    "Pending specialist badge revision 14",
+    "Backend and sourcing/research methods",
+    "Other pages and navigation",
+    "Phone/tablet work",
+    "New map data providers or live location claims",
+    "Altering approved falcon character identity"
+  ],
+  "animation_preview_status": "Approved preview used the original 28 poses. Implementation adds ten reviewed transparent poses; final evidence is recorded in VERIFICATION.json.",
+  "required_representations": {
+    "renderer": [
+      "web/src/cases/desk.js"
+    ],
+    "map_behavior": [
+      "web/src/cases/map-experience.js"
+    ],
+    "presentation_and_motion": [
+      "web/src/workspace-appearance.css",
+      "web/src/styles.css"
+    ],
+    "artwork": [
+      "10 new transparent in-between pose files in web/src/assets; original 28 files preserved byte-for-byte"
+    ],
+    "cache_versions": [
+      "web/src/app.js",
+      "web/src/index.html"
+    ],
+    "verification": [
+      "web/tests/map-experience.test.js",
+      "web/tests/command-refinement.test.js",
+      "applicable existing web checks",
+      "web/tests/brand-core.test.js: synchronize predecessor assertion with required brand-lock history update; no brand behavior change"
+    ],
+    "authority": [
+      "brand/BRAND_LOCK.json",
+      "brand/history/previous exact brand lock",
+      "new scoped approval and verification record in docs/governance/implementation"
+    ]
+  },
+  "motion_timing": {
+    "poses_before": 28,
+    "poses_after": 38,
+    "flight_ms": 3800,
+    "entry_delay_ms": 220,
+    "total_ms": 4020,
+    "proposed_pose_ms": 100,
+    "review_status": "All ten new poses generated and visually reviewed; exact original RGBA canvas and preserved alpha."
+  },
+  "approval": {
+    "date": "2026-10-11",
+    "user_words": "approved but smaller falcon and make it feel hd",
+    "preview": "http://127.0.0.1:4344/command-overview/",
+    "refinement": "Dashboard hero falcon rendered at 170px from existing 1254px source, sharp transparent theme-coloured mask; flight character unchanged."
+  },
+  "required_synchronization_note": "The existing brand-core regression test pins the immediate predecessor filename, so its assertion advances from 14.18 to the byte-preserved 14.19 when the active lock becomes 14.20."
+}

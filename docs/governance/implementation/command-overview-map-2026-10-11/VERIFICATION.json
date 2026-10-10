@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-11",
+  "scope": "Approved Command overview and map, plus smaller 170px sharp falcon refinement.",
+  "tests": {
+    "frontend": {
+      "passed": 176,
+      "failed": 0,
+      "command": "cd web && npm test"
+    },
+    "backend": {
+      "passed": 247,
+      "failed": 0,
+      "command": "cd backend && uv run pytest",
+      "note": "One pre-existing Starlette/httpx deprecation warning; no backend files changed."
+    },
+    "syntax": "npm run check passed",
+    "build": "npm run build passed"
+  },
+  "source_integrity": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "artwork": {
+    "original_poses": 28,
+    "original_assets_unchanged": true,
+    "new_poses": 10,
+    "total": 38,
+    "canvas": "1199x1312 RGBA",
+    "conversion": "cwebp -lossless -exact -m 6; decoded RGBA equals generated PNG exactly",
+    "new_assets_total_bytes": 5066232
+  },
+  "browser": {
+    "runtime": "Codex in-app browser through cua_repl",
+    "themes": "All three palettes in light and dark: no hero or attention overflow; map/activity bottom delta 0.",
+    "larger_text": "Editorial, Larger, Comfortable: no horizontal, hero or attention overflow. Maximum map retains 280px work column and bottom alignment.",
+    "zoom": "100\u2013300% bounds, native pointer pan, shared compact/expanded state, filter continuity, keyboard +/- arrows/Home, Full map reset; wheel and focus behavior covered by focused tests.",
+    "quiet": "0 animation poses, 2 static glide images, Replay disabled, scanner and halo animation-name none.",
+    "first_visit": "No invented case counts; starting guidance shown.",
+    "unavailable": "Three em dashes rather than zero.",
+    "flight": {
+      "state": "completed",
+      "seen": 38,
+      "elapsed_ms": 4037,
+      "assets": [
+        "/src/assets/al-hurr-v13-frame-01.webp",
+        "/src/assets/al-hurr-v13-frame-02.webp",
+        "/src/assets/al-hurr-v13-frame-03.webp",
+        "/src/assets/al-hurr-v14-between-01.webp",
+        "/src/assets/al-hurr-v13-frame-04.webp",
+        "/src/assets/al-hurr-v13-frame-05.webp",
+        "/src/assets/al-hurr-v14-between-02.webp",
+        "/src/assets/al-hurr-v13-frame-06.webp",
+        "/src/assets/al-hurr-v13-frame-07.webp",
+        "/src/assets/al-hurr-v14-between-03.webp",
+        "/src/assets/al-hurr-v13-frame-08.webp",
+        "/src/assets/al-hurr-v13-frame-09.webp",
+        "/src/assets/al-hurr-v14-between-04.webp",
+        "/src/assets/al-hurr-v13-frame-10.webp",
+        "/src/assets/al-hurr-v13-frame-11.webp",
+        "/src/assets/al-hurr-v14-between-05.webp",
+        "/src/assets/al-hurr-v13-frame-12.webp",
+        "/src/assets/al-hurr-v13-frame-13.webp",
+        "/src/assets/al-hurr-v14-between-06.webp",
+        "/src/assets/al-hurr-v13-frame-14.webp",
+        "/src/assets/al-hurr-v13-frame-15.webp",
+        "/src/assets/al-hurr-v14-between-07.webp",
+        "/src/assets/al-hurr-v13-frame-16.webp",
+        "/src/assets/al-hurr-v13-frame-17.webp",
+        "/src/assets/al-hurr-v14-between-08.webp",
+        "/src/assets/al-hurr-v13-frame-18.webp",
+        "/src/assets/al-hurr-v13-frame-19.webp",
+        "/src/assets/al-hurr-v13-frame-20.webp",
+        "/src/assets/al-hurr-v13-frame-21.webp",
+        "/src/assets/al-hurr-v13-frame-22.webp",
+        "/src/assets/al-hurr-v14-between-09.webp",
+        "/src/assets/al-hurr-v13-frame-23.webp",
+        "/src/assets/al-hurr-v13-frame-24.webp",
+        "/src/assets/al-hurr-v13-frame-25.webp",
+        "/src/assets/al-hurr-v13-frame-26.webp",
+        "/src/assets/al-hurr-v14-between-10.webp",
+        "/src/assets/al-hurr-v13-frame-27.webp",
+        "/src/assets/al-hurr-v13-frame-28.webp"
+      ]
+    },
+    "scope_note": "Isolated illustrative fixtures used for review. No case, mailbox, connector or account settings were written."
+  },
+  "exclusions": [
+    "Pending specialist badge revision 14",
+    "Backend, research methods and locked proposals",
+    "Other navigation and pages",
+    "Mobile/tablet layout",
+    "Map data provider or live-location features"
+  ],
+  "logs_sha256": {
+    "saqr-command-check.log": "bc5a8290a3c2dbf600053fdf5acdd126e83b212ee843fcf795747bdbc07e42c0",
+    "saqr-command-tests.log": "554db0003b7794f397ad7774a23f9b48b9b2181a7f13416c694f04d0406fba90",
+    "saqr-command-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "saqr-command-backend-tests.log": "82587305b9c19b118517c5fa5f28b51a93a7b8b6d90f8845105d185ef764860d"
+  }
+}

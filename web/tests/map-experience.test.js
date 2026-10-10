@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMapFlight, createMapExperience, mapGeometry, readMapSize } from "../src/cases/map-experience.js";
+import { createMapFlight, createMapExperience, createMapViewport, mapGeometry, readMapSize } from "../src/cases/map-experience.js";
 
 function deferred() {
   let resolve, reject;
@@ -10,11 +10,11 @@ function deferred() {
 function layer(readiness = Promise.resolve()) {
   const classes = new Set();
   const listeners = {};
-  const animations = Array.from({ length: 29 }, () => ({ currentTime: null }));
+  const animations = Array.from({ length: 39 }, () => ({ currentTime: null }));
   const value = {
     isConnected: true, classes, animations, removed: false, listeners,
     classList: { add: name => classes.add(name) },
-    querySelectorAll: () => Array.from({ length: 28 }, () => ({ decode: () => readiness })),
+    querySelectorAll: () => Array.from({ length: 38 }, () => ({ decode: () => readiness })),
     getAnimations: () => animations,
     addEventListener: (name, listener) => { listeners[name] = listener; },
     remove() { value.removed = true; value.isConnected = false; },
@@ -121,7 +121,8 @@ test("resize rejects corrupt storage and preserves current layout as minimum", (
   }
   const base = mapGeometry(1100, { width: -900, height: NaN });
   assert.equal(base.width, (1100 - 16) * 9 / 14);
-  assert.equal(base.height, 340);
+  assert.equal(base.height, 520);
+  assert.equal(base.minimumHeight, 520);
 });
 
 test("maximum map preserves usable work width and has no empty added height", () => {
@@ -163,7 +164,7 @@ test("pointer resize captures drag, clamps minima and maxima, and saves on cance
     events.pointerdown(event);
     events.pointermove({ ...event, clientX: -900, clientY: -900 });
     assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "340px");
+    assert.equal(styles.get("--command-map-height"), "520px");
     events.pointermove({ ...event, clientX: 9000, clientY: 9000 });
     assert.equal(styles.get("--command-map-width"), "804px");
     events.pointercancel(event);
@@ -182,14 +183,14 @@ test("keyboard resize persists through rebuild; Home cannot shrink below the ori
     const press = key => events.keydown({ key, preventDefault() {} });
     press("ArrowRight"); press("ArrowDown");
     const width = styles.get("--command-map-width");
-    assert.equal(styles.get("--command-map-height"), "364px");
+    assert.equal(styles.get("--command-map-height"), "544px");
     experience.connect(root);
     assert.equal(styles.get("--command-map-width"), width);
     press("End");
     assert.equal(styles.get("--command-map-width"), "804px");
     press("Home"); press("ArrowLeft"); press("ArrowUp");
     assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "340px");
+    assert.equal(styles.get("--command-map-height"), "520px");
     assert.deepEqual(saved.at(-1), { width: 0, height: 0 });
     experience.stop();
     assert.equal(Object.keys(events).length, 0);
@@ -204,7 +205,7 @@ test("refresh preserves the map reveal clock and phases for both map views", () 
     let time = 0;
     const entry = { currentTime: null };
     const removed = [];
-    root.querySelectorAll = () => [{ classList: { remove: value => removed.push(value) }, querySelector: () => ({ getAnimations: () => [entry] }) }];
+    root.querySelectorAll = selector => selector.includes(".is-entering") ? [{ classList: { remove: value => removed.push(value) }, querySelector: () => ({ getAnimations: () => [entry] }) }] : [];
     const compactScan = { currentTime: null, effect: { getTiming: () => ({ iterations: Infinity }) } };
     const expandedRoute = { currentTime: null, effect: { getTiming: () => ({ iterations: Infinity }) } };
     root.getAnimations = () => [compactScan, expandedRoute];
@@ -221,4 +222,106 @@ test("refresh preserves the map reveal clock and phases for both map views", () 
     assert.equal(expandedRoute.currentTime, 1400);
     experience.stop();
   } finally { globalThis.ResizeObserver = previous; }
+});
+
+function viewportHarness() {
+  function node() {
+    const listeners = new Map(), attributes = new Map(), classes = new Set();
+    let capture = null;
+    return {
+      listeners, attributes, classes, dataset: {},
+      addEventListener(name, fn) { listeners.set(name, fn); },
+      removeEventListener(name) { listeners.delete(name); },
+      setAttribute(name, value) { attributes.set(name, value); },
+      closest: () => null,
+      classList: { add: name => classes.add(name), remove: name => classes.delete(name) },
+      setPointerCapture(id) { capture = id; }, hasPointerCapture: id => capture === id,
+      releasePointerCapture() { capture = null; },
+      getScreenCTM: () => ({ a: 1, inverse: () => ({}) }),
+      createSVGPoint: () => ({ x: 0, y: 0, matrixTransform() { return { x: this.x, y: this.y }; } }),
+      emit(name, values = {}) {
+        const event = { type: name, target: this, prevented: false, stopped: false,
+          preventDefault() { this.prevented = true; }, stopImmediatePropagation() { this.stopped = true; }, ...values };
+        listeners.get(name)?.(event);
+        return event;
+      },
+    };
+  }
+  const maps = [node(), node()];
+  const controls = [node(), node()].map(control => {
+    control.parts = { output: {}, '[data-map-zoom="in"]': {}, '[data-map-zoom="out"]': {} };
+    control.querySelector = selector => control.parts[selector];
+    control.click = action => control.emit("click", { target: { closest: () => ({ dataset: { mapZoom: action } }) } });
+    return control;
+  });
+  const root = { querySelectorAll: selector => selector === ".regional-map" ? maps : controls };
+  const camera = createMapViewport();
+  const box = (index = 0) => maps[index].attributes.get("viewBox").split(" ").map(Number);
+  return { camera, root, maps, controls, box };
+}
+
+test("map camera shares zoom, clamps bounds, survives rebuild and Full map resets both views", () => {
+  const h = viewportHarness(); h.camera.connect(h.root);
+  assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+  assert.equal(h.controls[0].parts['[data-map-zoom="out"]'].disabled, true);
+  for (let i = 0; i < 20; i++) h.controls[0].click("in");
+  assert.equal(h.controls[1].parts.output.textContent, "300%");
+  assert.equal(h.controls[1].parts['[data-map-zoom="in"]'].disabled, true);
+  for (let i = 0; i < 80; i++) h.maps[1].emit("keydown", { key: "ArrowRight" });
+  const [x, , width] = h.box();
+  assert.equal(x + width, 1000);
+  h.camera.connect(h.root);
+  assert.deepEqual(h.box(0), h.box(1));
+  assert.equal(h.controls[0].parts.output.textContent, "300%");
+  h.controls[1].click("fit");
+  assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+  h.camera.stop();
+  assert.equal(h.maps[0].listeners.size, 0);
+  assert.equal(h.controls[0].listeners.size, 0);
+});
+
+test("map drag suppresses accidental selection; clicks, cancellation and specialist buttons stay usable", () => {
+  const h = viewportHarness(); h.camera.connect(h.root); h.controls[0].click("in");
+  const event = { button: 0, pointerId: 1, clientX: 100, clientY: 100 };
+  h.maps[0].emit("pointerdown", event);
+  h.maps[0].emit("pointermove", { ...event, clientX: 140 });
+  assert.equal(h.box()[0], 60);
+  assert.equal(h.maps[0].hasPointerCapture(1), true);
+  h.maps[0].emit("pointerup", event);
+  assert.equal(h.maps[0].emit("click").stopped, true);
+  h.maps[0].emit("pointerdown", event);
+  h.maps[0].emit("pointermove", { ...event, clientX: 102 });
+  h.maps[0].emit("pointerup", event);
+  assert.equal(h.maps[0].emit("click").stopped, false);
+  h.maps[0].emit("pointerdown", event);
+  h.maps[0].emit("pointermove", { ...event, clientX: 130 });
+  h.maps[0].emit("pointercancel", event);
+  assert.equal(h.maps[0].emit("click").stopped, false);
+  h.maps[0].emit("pointerdown", { ...event, target: { closest: () => ({}) } });
+  assert.equal(h.maps[0].hasPointerCapture(1), false);
+  h.camera.stop();
+});
+
+test("map keyboard leaves child controls alone; plain scrolling works and modifier-wheel zoom anchors at pointer", () => {
+  const h = viewportHarness(); h.camera.connect(h.root);
+  assert.equal(h.maps[0].emit("keydown", { key: "+", target: {} }).prevented, false);
+  assert.equal(h.maps[0].emit("wheel", { deltaY: -1 }).prevented, false);
+  h.maps[0].emit("wheel", { ctrlKey: true, deltaY: -1, clientX: 900, clientY: 700 });
+  assert.equal(h.controls[1].parts.output.textContent, "110%");
+  assert.ok(h.box()[0] > 45); // Pointer anchored, rather than zooming around the centre.
+  h.maps[0].emit("keydown", { key: "+" });
+  assert.equal(h.controls[0].parts.output.textContent, "135%");
+  h.maps[0].emit("keydown", { key: "Home" });
+  assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+  h.camera.stop();
+});
+
+test("keyboard-focused map destinations are brought into view while zoomed", () => {
+  const h = viewportHarness(); h.camera.connect(h.root);
+  for (let i = 0; i < 8; i++) h.controls[0].click("in");
+  h.maps[0].emit("focusin", { target: { closest: () => ({ getBBox: () => ({ x: 900, y: 100, width: 40, height: 40 }) }) } });
+  const [x, y, width, height] = h.box();
+  assert.ok(x <= 920 && x + width >= 920);
+  assert.ok(y <= 120 && y + height >= 120);
+  h.camera.stop();
 });

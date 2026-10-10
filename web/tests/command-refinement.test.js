@@ -91,7 +91,7 @@ test('activity keeps missing or malformed times unknown and retains a bounded re
 
 test('map flight is explicit, bounded and suppressed by reduced motion',()=>{
   const entry=renderSourcingDesk([],{playFalcon:true});
-  assert.equal((entry.match(/class="regional-falcon-frame /g)||[]).length,28);
+  assert.equal((entry.match(/class="regional-falcon-frame /g)||[]).length,38);
   assert.match(entry,/regional-falcon-presence"/);
   assert.doesNotMatch(entry,/regional-falcon-still/);
   assert.match(entry,/aria-label="Replay map animation"/);
@@ -109,7 +109,7 @@ test('expanded map keeps complete details and plays flight frames only in the ac
   const html=renderSourcingDesk([item({jurisdiction:'Abu Dhabi, UAE'})],{playFalcon:true,expandedMap:true});
   const compact=html.split('<div class="command-map-canvas')[1].split('<div class="command-map-controls">')[0];
   const expanded=html.split('<dialog id="command-map-dialog"')[1];
-  assert.equal((html.match(/class="regional-falcon-frame /g)||[]).length,28);
+  assert.equal((html.match(/class="regional-falcon-frame /g)||[]).length,38);
   assert.doesNotMatch(compact,/regional-falcon-frame |regional-falcon-presence/);
   assert.match(expanded,/command-map-expanded-canvas is-entering/);
   assert.match(expanded,/regional-falcon-presence"/);
@@ -177,4 +177,44 @@ test('map label alignment honors the existing end anchor at tall desktop sizes',
   assert.equal((html.match(/text-anchor="end">Fujairah/g)||[]).length,2);
   const css=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
   assert.match(css,/\.command-home \.regional-map-region text\[text-anchor="end"\]\s*\{\s*text-anchor:end;/);
+});
+
+test('overview replaces the duplicate strip and keeps portfolio counts when the region changes',()=>{
+  const cases=[item({id:'needs',jurisdiction:'Dubai, UAE',open_question_count:1}),
+    item({id:'processing',jurisdiction:'Abu Dhabi, UAE',execution:{case_processing:true,lease_until:new Date(Date.now()+60_000).toISOString()},run:{status:'running',stage:'research'}}),
+    item({id:'stopped',status:'stopped'})];
+  for(const region of ['all','Dubai','Fujairah']){
+    const html=renderSourcingDesk(cases,{region});
+    const overview=html.match(/<section class="command-brand-hero command-overview-hero"[\s\S]*?<\/section>/)[0];
+    assert.match(overview,/<dt>Needs you<\/dt><dd>1<\/dd>/);
+    assert.match(overview,/<dt>Open cases<\/dt><dd>2<\/dd>/);
+    assert.match(overview,/<dt>Processing cases<\/dt><dd>1<\/dd>/);
+    assert.match(overview,/All saved cases · across all regions/);
+    assert.doesNotMatch(html,/class="command-metrics"/);
+    assert.ok(html.indexOf(overview)<html.indexOf('class="command-panel command-work-panel"'));
+  }
+  const unavailable=renderSourcingDesk([],{},'Unavailable');
+  const overview=unavailable.match(/<dl class="overview-metrics">[\s\S]*?<\/dl>/)[0];
+  assert.equal((overview.match(/<dd>—<\/dd>/g)||[]).length,3);
+  assert.doesNotMatch(renderSourcingDesk([]),/class="overview-metrics"/);
+});
+
+test('38 real flight poses preserve original art and use one unchanged flight duration',()=>{
+  const html=renderSourcingDesk([],{playFalcon:true});
+  const assets=[...html.matchAll(/class="regional-falcon-frame [^"]+"[^>]+src="\/src\/assets\/([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(assets.length,38);
+  assert.equal(new Set(assets).size,38);
+  assert.deepEqual(assets.filter(name=>name.includes('v13')),Array.from({length:28},(_,i)=>`al-hurr-v13-frame-${String(i+1).padStart(2,'0')}.webp`));
+  const css=readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+  assert.equal((css.match(/@keyframes falcon-v14-frame-/g)||[]).length,38);
+  const appearance=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
+  assert.match(appearance,/animation:var\(--falcon-frame-animation\) 3\.8s linear 220ms 1 both!important/);
+  for(const asset of assets) assert.ok(readFileSync(new URL('../src/assets/'+asset,import.meta.url)).length>0);
+  const brand=JSON.parse(readFileSync(new URL('../../brand/BRAND_LOCK.json',import.meta.url)));
+  assert.deepEqual(brand.officialAssets.regionalWingCycle.frames.map(frame=>frame.file.split('/').at(-1)),assets);
+  const previous=JSON.parse(readFileSync(new URL('../../brand/history/BRAND_LOCK.v14.19.json',import.meta.url)));
+  for(const frame of previous.officialAssets.regionalWingCycle.frames){
+    const bytes=readFileSync(new URL('../../brand/'+frame.file,import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),frame.sha256);
+  }
 });
