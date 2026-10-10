@@ -1,0 +1,50 @@
+{
+  "status": "Approved by user: approved",
+  "date": "2026-10-11",
+  "request": "Matching unique subtle selection and step colours, larger agent names, open from badge surface.",
+  "before_after": {
+    "number": "Black at 12% \u2192 role palette colour at 40%; faint neutral falcon at 8%",
+    "selected": "Global accent title \u2192 matching role accent for number/title/underline and 7% tint",
+    "name": "13px \u2192 15px, existing approved Lilita font and full role names",
+    "click": "Workspace label only \u2192 same existing workspace action stretched over free badge surface; inspector and avatar buttons stay separate"
+  },
+  "required_representations": [
+    "web/src/agents/badges.css",
+    "web/src/agents/badges.js: descriptive workspace action accessible label",
+    "web/src/index.html and web/src/app.js: required import/cache version synchronization only",
+    "web/tests/agent-badges.test.js and existing wording assertions if affected",
+    "brand/BRAND_LOCK.json with preserved prior version",
+    "docs/governance/implementation approval and verification"
+  ],
+  "excluded": [
+    "Case/metric/state/authority behavior",
+    "New routes or actions",
+    "Avatar and logo assets",
+    "Sidebar/map/global tokens",
+    "Backend and agent methods",
+    "Live search/mailbox activation or pilot testing",
+    "Older research verification and handover records",
+    "Locked master proposal and Market Research core"
+  ],
+  "preview_url": "http://127.0.0.1:4344/badge-journey/revision-14/#top",
+  "approval": "User explicitly approved the linked revision-14 badge refinement after the status audit. Existing push/merge authorization persists.",
+  "baseline_commit": "f51a73c956d75a656a18f982aa872f139887d1dd",
+  "preserved_files": {
+    "web/src/agents/badges.css": "b4b44c8a2603484b6464e5a50237a32bf6e478b329a5d2bf7f9e8a2b772c9354",
+    "web/src/agents/badges.js": "e90404279ece49f611e3a8bc183c4718016c19cd94e4a048a8ff8f94d63de24f",
+    "web/src/cases/desk.js": "6a1dcb0c4123713631b7a16ef95b1370af61410d4257b185d4b78e3823913684",
+    "web/src/app.js": "bd84b7cb474b0b438f7df1f9e93b09f892d24bebe05486be4d25454bc79ee3b9",
+    "web/src/index.html": "7273047dc3d3cae6a59db42bda38ba040ef153a6b06acc99bb371b4f8ae38e73",
+    "web/tests/agent-badges.test.js": "993e4b0a1c6b155b6c952abd920d06a8fd59e75b5cc592a9a1fd25fbbd1202b4",
+    "web/tests/brand-core.test.js": "9cc7578a80447faa21e50752ad551f8ccefd5495b07e0caa83a7d9993ea8bade",
+    "brand/BRAND_LOCK.json": "e0e69448b371ee8899cc57f6e53e0ee0edf5bc311af0cf3e1bdef54f74e34938"
+  },
+  "required_cache_synchronization": [
+    "web/src/cases/desk.js: badge module import only",
+    "web/src/app.js: badge and desk module versions only",
+    "web/src/index.html: badge stylesheet and app script versions only"
+  ],
+  "optional_representations": [],
+  "required_theme_correction": "Removed the prior dark-mode compact-id neutral override because it defeated the approved matching role number/selection colour. Existing dark-mode role contrast variables remain.",
+  "required_name_fit": "At the actual 1200px desktop canvas, long role words exceeded their title column after the approved 13\u219215px change, particularly with Larger text. Add automatic hyphenation and fallback wrapping only to badge role headings; preserve full names, shared scale and five-column layout."
+}

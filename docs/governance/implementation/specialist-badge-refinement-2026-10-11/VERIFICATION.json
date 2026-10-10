@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-11",
+  "scope": "Approved revision 14 only: badge typography, matching role number/selection colour and free-surface workspace opening.",
+  "tests": {
+    "focused": {
+      "passed": 19
+    },
+    "backend": {
+      "passed": 247,
+      "command": "cd backend && uv run pytest -q",
+      "warning": "Existing Starlette TestClient/httpx deprecation only"
+    },
+    "web": {
+      "passed": 176,
+      "syntax": "passed",
+      "build": "passed"
+    }
+  },
+  "browser": {
+    "record": "BROWSER_AUDIT.json",
+    "result": "passed",
+    "checks": [
+      "All five role-title clicks use existing same-page opening; exactly one selected badge",
+      "Step number and free count surface open corresponding role",
+      "All 40 hit targets preserve five independent controls and free-surface action",
+      "Native keyboard focus and Return open the selected role with a badge focus outline",
+      "Temporary unsent research draft survives five role switches, then is cleared; no conversation submitted",
+      "All three palettes \u00d7 Light/Dark have matching selected number, title and underline",
+      "Actual 1200\u00d7900 CSS desktop: full role names fit at default 15px and Larger 17px without overflow",
+      "Figures inspector and avatar chooser remain separate; cancelled with no profile writes",
+      "No console warnings or errors; all appearance previews cancelled and viewport reset"
+    ],
+    "proof": "Local actual-app screenshot retained outside Git at /Users/moe/.codex/visualizations/2026/10/10/saqr-premium-agent-cards/badge-journey/revision-14/implemented-badges.png"
+  },
+  "preservation": {
+    "baseline_commit": "f51a73c956d75a656a18f982aa872f139887d1dd",
+    "tracked_changed": [
+      "brand/BRAND_LOCK.json",
+      "web/src/agents/badges.css",
+      "web/src/agents/badges.js",
+      "web/src/app.js",
+      "web/src/cases/desk.js",
+      "web/src/index.html",
+      "web/tests/agent-badges.test.js",
+      "web/tests/brand-core.test.js"
+    ],
+    "outside_approved_scope": [],
+    "prior_local_artifacts_changed_or_lost": [],
+    "brand_previous_version": {
+      "file": "brand/history/BRAND_LOCK.v14.20.json",
+      "sha256": "e0e69448b371ee8899cc57f6e53e0ee0edf5bc311af0cf3e1bdef54f74e34938"
+    },
+    "proposal_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "research_core_sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "implementation_corrections": [
+    "Removed the prior dark-mode compact-id neutral override because it defeated the approved matching role number/selection colour. Existing dark-mode role contrast variables remain.",
+    "At the actual 1200px desktop canvas, long role words exceeded their title column after the approved 13\u219215px change, particularly with Larger text. Add automatic hyphenation and fallback wrapping only to badge role headings; preserve full names, shared scale and five-column layout."
+  ],
+  "excluded": [
+    "Case/metric/state/authority behavior",
+    "New routes or actions",
+    "Avatar and logo assets",
+    "Sidebar/map/global tokens",
+    "Backend and agent methods",
+    "Live search/mailbox activation or pilot testing",
+    "Older research verification and handover records",
+    "Locked master proposal and Market Research core"
+  ],
+  "publishing": "Scoped branch prepared for existing authorized push and merge; final GitHub outcome is recorded in the chat and immutable Git history."
+}
