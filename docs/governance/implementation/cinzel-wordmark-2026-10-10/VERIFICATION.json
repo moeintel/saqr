@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "command": "npm run check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0
+    }
+  ],
+  "frontend_tests": {
+    "passed": 136,
+    "failed": 0
+  },
+  "backend_tests": "Not applicable: no backend changes.",
+  "browser": "All four falcon treatments in light/dark, three profiles/palettes, Settings Branding and AI outer frame checked. Live save/refresh checked after integration, recorded separately.",
+  "preserved_files": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "web/src/assets/saqr-core-icon.png": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+    "web/src/assets/saqr-detailed-relief-v1.png": "ca3ea8d07141d0d27fa3a177fabbe0437041bc3de856bf8af67dbb9365401d03",
+    "web/src/assets/saqr-favicon.svg": "2ab904138ea60224422e157c7a8f222b425bd6aa58538baaffca552730632f2b",
+    "brand/saqr-signature.svg": "2482f5e731132da229c40ec439d43871059b0505822fc0ffb58f7e5833a7adc3",
+    "brand/saqr-signature-ivory.svg": "34fcabf798f3e2519a389726e5bc6f7504d3dcbd2eae322cff059d7ed93f0826"
+  },
+  "scope_audit": "Diff limited to approved app wordmark, its branding representations, local font/license, cache versions, focused tests and authority records.",
+  "preview_server_note": "Isolated 4334 preview proxies GET only. Last-workspace PUT rejected there by design; production preference save is verified on 4310."
+}

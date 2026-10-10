@@ -14,8 +14,7 @@
   .ai-project-return .project-core { position:relative;display:block;flex:none;width:37.886px;height:32px; }
   .ai-project-return .project-core::before { content:'';position:absolute;width:46.7148px;height:46.7148px;left:-4.396px;top:-8.456px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
   .ai-project-return .project-core img { display:none; }
-  @font-face { font-family:SaqrProjectWordmark;src:url('/src/assets/fonts/Newsreader-Variable.ttf');font-weight:200 800;font-display:swap; }
-  .ai-project-return .project-wordmark { font:500 24px/1 SaqrProjectWordmark,Georgia,serif;font-variation-settings:'opsz' 60;font-optical-sizing:none;letter-spacing:-.035em;transform:translateY(2px); }
+  .ai-project-return .project-wordmark { color:#000;background:#f3f0e8;font:500 20px/1 SaqrWordmark,Georgia,serif;letter-spacing:-.02em;transform:translateY(2px); }
   .project-appearance { position:fixed;inset:auto;margin:0;width:440px;max-width:calc(100vw - 24px);padding:0;overflow:hidden;border:1px solid var(--color-line);border-radius:8px;background:var(--color-surface);color:var(--color-ink);font:400 12px/1.4 'Proposal Inter',Inter,Arial,sans-serif;box-shadow:0 12px 36px -14px #07141b55;z-index:1000; }
   .project-appearance[open] { display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:appearance-list-open 120ms ease-out; }
   .project-appearance[data-direction='up'] { transform-origin:bottom; }
@@ -50,7 +49,7 @@
   .pa-logo-options>button { display:grid;justify-items:center;gap:2px;min-width:0;padding:7px 8px;background:var(--color-canvas);text-align:center; }
   .pa-logo-options b { font-size:11px;font-weight:500; }
   .pa-logo-options small { display:none; }
-  .pa-logo-preview { display:grid;place-items:center;width:100%;height:68px; }
+  .pa-logo-preview { display:grid;place-items:center;width:100%;height:94px; }
   .pa-logo-preview .saqr-home-lockup { max-width:128px; }
   .pa-options { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
   .pa-segmented { display:flex; }
