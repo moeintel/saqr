@@ -26,7 +26,7 @@ class Planner:
         elif state['sources'][-1]['type'] != 'page': body={**base,'action':'read','url':state['sources'][-1]['url']}
         else:
             source=state['sources'][-1]
-            body={**base,'action':'finish','outcome':'ready_for_qualification','coverage':[{'area':'Supplier capabilities','status':'investigated','source_ids':[source['id']]}], 'candidates':[{'name':'Example Studio','website':source['url'],'source_id':source['id'],'passage':'Example Studio provides photography in Abu Dhabi.','summary':'Photography services stated; capacity and availability need checking.','fit':'potential'}], 'gaps':['Confirm date and capacity with the supplier.']}
+            body={**base,'action':'finish','outcome':'ready_for_qualification','coverage':[{'area':'Supplier capabilities','status':'investigated','requirement_keys':['lead_time_days'],'source_ids':[source['id']]}], 'candidates':[{'name':'Example Studio','website':source['url'],'source_id':source['id'],'passage':'Example Studio provides photography in Abu Dhabi.','summary':'Photography services stated; capacity and availability need checking.','fit':'potential'}], 'findings':[{'statement':'Photography services are stated in Abu Dhabi.','source_id':source['id'],'passage':source['text']}], 'open_points':[{'question':'Confirm date and capacity.','owner':'supplier','next_action':'Ask the supplier after the buyer supplies a date.'}], 'gaps':['Confirm date and capacity with the supplier.']}
         return ModelResponse(body,'development_replay','fixture','1',1,100,50)
 
 
@@ -230,3 +230,28 @@ def test_stopped_investigation_blocks_manual_search_and_handoff_until_fresh_plan
     restarted=flow.start(case,{**payload,"request_key":"fresh-after-stop"})
     assert restarted["usage"]["requests"]==completed["usage"]["requests"]
     assert restarted["status"]=="queued"
+
+
+def test_waiting_after_completed_research_does_not_spend_remaining_time(repository):
+    case,flow,_,_,payload=start(repository)
+    done=flow.drive(case);remaining=done['state']['remaining_seconds']
+    state=done['state'];state['deadline']=(datetime.now(UTC)-timedelta(days=1)).isoformat()
+    repository.database.execute('UPDATE market_research SET state_json=? WHERE case_id=?',(json_text(state),case))
+    fresh=flow.start(case,{**payload,'request_key':'after-waiting'})
+    assert fresh['state']['remaining_seconds'] > remaining-1
+    assert fresh['usage']['requests']==done['usage']['requests']
+
+
+def test_ready_requires_mandatory_coverage_and_no_public_material_gap(repository):
+    from saqr.contracts.research import ResearchDecision
+    from copy import deepcopy
+    case,flow,_,_,_=start(repository)
+    done=flow.drive(case);state=done['state'];source=state['sources'][-1]
+    decision={'action':'finish','outcome':'ready_for_qualification','rationale':'Review the evidence-backed scope.','plan':state['plan'],
+              'coverage':state['coverage'],'findings':state['findings'],
+              'open_points':[{'question':'Is the advertised authorization current?','owner':'public_source','next_action':'Inspect the issuing authority.','material':True}]}
+    with pytest.raises(ValueError,match='public-source gaps'):
+        flow._apply_decision(case,deepcopy(state),ResearchDecision.model_validate(decision))
+    decision['open_points']=[];decision['coverage']=[{**state['coverage'][0],'requirement_keys':[]}]
+    with pytest.raises(ValueError,match='Candidate count alone'):
+        flow._apply_decision(case,deepcopy(state),ResearchDecision.model_validate(decision))

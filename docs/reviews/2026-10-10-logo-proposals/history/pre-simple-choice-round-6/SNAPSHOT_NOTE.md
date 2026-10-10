@@ -1,0 +1,1 @@
+This preserves the in-progress round 05 relief preview before the user requested a simpler choice. The copied README and refinement records had not yet been updated from round 04. The HTML/CSS/JS show the independent generated background. The current round 06 records supersede those copied notes.

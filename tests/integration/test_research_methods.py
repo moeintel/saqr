@@ -67,8 +67,8 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
         {'id':'register','type':'page','url':'https://official.example.org/entry','title':'Public register',
         'text':'Example Studio is listed under registration ABC123.','retrieved_at':'2026-10-08'}]
     decision = ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
-        'rationale':'Relevant capability source and registration lead retained.','plan':['Capability'],
-        'coverage':[{'area':'Capability','status':'needs_supplier','source_ids':['supplier']}],
+        'findings':[{'statement':'Photography capability is supplier-stated.','source_id':'supplier','passage':state['sources'][0]['text']}], 'rationale':'Relevant capability source and registration lead retained.','plan':['Capability'],
+        'coverage':[{'area':'Capability','status':'needs_supplier','requirement_keys':['lead_time_days'],'source_ids':['supplier']}],
         'candidates':[{'name':'Example Studio','website':'https://example.com/services','source_id':'supplier',
             'passage':state['sources'][0]['text'],'summary':'Potential supplier; current dates remain unknown.','fit':'potential',
             'claims':[{'claim_key':'registration','statement':'Registration ABC123 appears in the register.',
@@ -92,7 +92,7 @@ def test_historical_record_cannot_establish_current_coverage(repository):
         'text':'Example Studio provides photography in Abu Dhabi.'}]
     decision = ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
         'rationale':'History alone is insufficient.','plan':['Capability'],
-        'coverage':[{'area':'Capability','status':'investigated','source_ids':['old']}],
+        'coverage':[{'area':'Capability','status':'investigated','requirement_keys':['lead_time_days'],'source_ids':['old']}],
         'candidates':[{'name':'Example Studio','website':'https://example.com','source_id':'old',
             'passage':state['sources'][0]['text'],'summary':'Historical lead only.','fit':'potential'}]})
     with pytest.raises(ValueError,match='count alone'): flow._apply_decision(case,state,decision)
@@ -170,8 +170,8 @@ def test_changed_saved_evidence_revokes_ready_outcome(repository):
     sources,_=prepare_records(repository,case)
     state=research_view(repository,case)['state'];state['sources']=sources
     decision=ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
-        'rationale':'Current supported case record establishes an investigation basis.','plan':['Capability'],
-        'coverage':[{'area':'Capability','status':'needs_supplier','source_ids':[source_id]}],
+        'findings':[{'statement':'The current case record supports a research lead.','source_id':source_id,'passage':sources[0]['text']}], 'rationale':'Current supported case record establishes an investigation basis.','plan':['Capability'],
+        'coverage':[{'area':'Capability','status':'needs_supplier','requirement_keys':['lead_time_days'],'source_ids':[source_id]}],
         'candidates':[{'name':'Example Studio','website':'https://example.com','source_id':source_id,
             'passage':sources[0]['text'],'summary':'Current record; other facts need supplier confirmation.','fit':'potential'}]})
     flow._apply_decision(case,state,decision)

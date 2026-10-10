@@ -1,0 +1,60 @@
+--- SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md
++++ SAQR_MASTER_PROPOSAL_V1_5_2026-10-10.md
+@@ -7,7 +7,7 @@
+ **Subtitle:** AI that researches markets, engages suppliers autonomously, gathers and compares commercial offers, and builds reusable supplier and pricing knowledge, with the aim of reducing sourcing costs, shortening purchasing cycles, improving negotiation leverage, and strengthening commercial decisions.  
+ **Author:** Mohammad Abu Jafar  
+ **Document:** Master Proposal · complete project reference  
+-**Reference version:** 1.4 · 9 October 2026  
++**Reference version:** 1.5 · 10 October 2026  
+ **Reference control:** Locked project reference; changes require explicit approval.  
+ **Original proposal date:** 24 September 2026  
+ **Status:** Proposed development programme. Implementation and empirical evaluation are planned. Data access, resources, team arrangements, supervision and assessment approval remain to be confirmed.
+@@ -128,7 +128,9 @@
+ 
+ ### Scope of the first implementation
+ 
+-Implement one complete purchasing category in one jurisdiction, through one supported mailbox and one primary document language. Authentic request and quotation access should determine the category. Repeat-purchase goods with explicit specifications are a plausible start, not a commitment. Services require a schema for scope, staffing, hours, milestones and exclusions and become a second evaluation category only after the first works.
++Saqr’s purchasing menu comprises End-User IT; Research & Labs; IT Infrastructure & Cloud; Library & Academic Content; Events & Hospitality; Marketing & Media; Travel & Logistics; Furniture & Physical Assets; Recruitment & Development; Legal & Compliance; Consulting Services; Facilities & Maintenance; Health, Safety & Security; Capital Projects. One Market Research Agent uses relevant category guidance to adapt initial questions, source choices and evidence checks to the specific purchase. The buyer can correct the grouping. Guidance does not change confirmed requirements, force a tool sequence or confer access or external-action permissions. Combined requests retain one case with explicit requirements for each part.
++
++Marketing & Media is the selected first category. Build the first complete sourcing workflow in that category, stating explicitly which purchase types and conditions have been evaluated. Keep one jurisdiction, one supported mailbox and one primary document language for the first pilot. Authentic permitted requests, quotations and source evidence define the evaluated scope. Record the full product menu and tested live coverage separately; menu selection does not expand permissions or prove quality across the group. Preserve earlier operating scope and case labels through a recorded next version. Services may be evaluated as the first category: capture scope, deliverables, responsibilities, timing, applicable rights, acceptance conditions, exclusions, staffing, hours and milestones where relevant, and retain material unknowns. The previous services-second sequence is replaced only through this specifically approved next version.
+ 
+ The first implementation includes public external discovery, claim verification, supplier records, RFQs (requests for quotation), email replies/follow-ups, attached quotation extraction, comparison, and historical price observations. It delivers decision support through quotation readiness. Autonomous contract signing, purchase awards, payments, broad ERP integration and unrestricted negotiation are outside this semester build. Within an agreed mandate, the system autonomously progresses the sourcing case and manages routine supplier communication without requiring the requester to direct each step. Commercial commitments remain separate decisions.
+ 
+@@ -445,6 +447,28 @@
+ 
+ Desktop workspaces use the existing Precision, Editorial or Command profile, light/dark canvas and reading size. They share a compact case header, specialist navigation, brief context and consistent controls. Detail panels keep source text and usage available without stretching every result into a large row. Phone and tablet design remains deferred. Appearance changes never change case facts, supplier evidence or authority.
+ 
++### Market Research: approved component core and implementation boundary
++
++The approved component design is locked in [Market Research Agent · component core](SAQR_MARKET_RESEARCH_CORE_V1_2026-10-10.md). It governs standalone and coordinated research, the five user-facing stages and their logical/technical method, the search and evidence approach, the full purchasing menu and the Marketing & Media first pilot. It preserves the five specialists, same case, Model Service, assessment, ACC and deterministic controls. It does not assert live coverage or completed implementation.
++
++The Market Research Agent investigates how the market could meet the buyer’s current request. It discovers suppliers beyond familiar names when the goal needs discovery, explains relevant supply arrangements, investigates candidate claims using suitable sources, and returns useful findings with evidence, important unknowns and a next action. The activities may repeat or be skipped according to the question; no fixed search sequence is required.
++
++| Step | How it works logically | How it works technically | What the buyer sees |
++|---|---|---|---|
++| 1. Describe the goal | Say what you want to learn: understand a market, find suppliers or investigate a company. Starting directly creates the same saved case used by the full workflow. | K2 interprets the request through the shared Model Service. Code saves the original wording and proposed fields; assumptions remain visible and do not become confirmed requirements. | An editable summary of the research goal, specific purchase, category and important gaps. |
++| 2. Review the starting point | Check the investigation, relevant area, depth and allowance. Use only guidance relevant to this purchase and records you may reuse. | Code selects permitted case context and checks limits. K2 proposes useful questions; code validates allowed actions. Category guidance does not create requirements or widen permissions. | A short plan and visible allowance. The current local form requires a delivery area; smarter location handling is a separate pending decision. |
++| 3. Investigate and adapt | Revisit saved evidence, find new websites, read promising sources and investigate material gaps. Change direction when the evidence warrants it. | K2 proposes the next action. Code checks access and case version, reserves usage, executes a permitted request and saves a checkpoint. Proposed passage search and owned source reading are still unbuilt. | Actual searches and inspected sources, progress, evidence and gaps; pause or stop. No pretend activity or automatic unlimited retries. |
++| 4. Review findings | Answer the question with evidence. A broader search explains market options and candidate fit; a focused question gets a concise supported answer. | K2 explains retained evidence; code checks references and versions. Exact quotation matching helps trace a claim but does not prove its meaning or the supplier’s capability. | Findings ready for review, waiting for a necessary answer, or a partial result with an explained limit. Unknowns and supplier statements remain clear. |
++| 5. Continue or hand over | Ask a follow-up, return later or send selected findings to the appropriate existing specialist. The full sourcing flow is optional. | Code keeps the same case, evidence, versions and cumulative usage. Changed requirements trigger reassessment. Supplier questions and sourced answers use the existing explicit Outreach handoff. | Saved work and a clear next action. No automatic email, supplier commitment or purchase. |
++
++The intended search design combines permitted saved-passage keyword retrieval (SQLite FTS5/BM25), one evaluated external discovery provider and Saqr-controlled selected-source reading (HTTPX with evaluated Trafilatura). Compare Tavily as the reference and Brave as a candidate using the same owned reader and reviewed cases; this approval selects neither. Meaning-based retrieval, hybrid retrieval and reranking remain measured evaluation candidates. No general bulk crawler, whole-web index, default browser reader, extra production model or new framework is required.
++
++Plans may change within the current brief and allowance, with the revision and reason retained. The return is a supported market view and candidate-to-requirement evidence where relevant, questions with owners, sources/actions/usage and an honest ready, waiting or partial outcome. A focused question receives a concise supported answer. Publicly answerable material gaps require proportionate investigation; an arbitrary supplier count or next-action list does not establish completion.
++
++These are approved design requirements awaiting implementation. The current implementation described below remains the execution baseline: Tavily adapter, bounded recent record selection, fixed saved plan and existing result shape. The new category menu is not yet a validated live selector; operating scope and old cases are preserved. Location-handling changes, provider activation, paid work and email delivery are excluded from this synchronization. Current area input requirements remain until their separate review is approved.
++
++Existing PDFs and presentation exports retain their prior approved content and version. They are historical exports until an editable revised design is approved for export; the active editable source is v1.5.
++
+ ### Market Research: adaptive investigation within a finite allowance
+ 
+ The buyer supplies a research goal and delivery area, chooses Quick, Standard or Deep, and sees a finite allowance before work begins. Depth guides how the model investigates; it does not grant unlimited calls or guarantee a quality level. The research goal can be exploratory and remains separate from confirmed purchasing requirements. A material missing detail is returned to the buyer instead of guessed.
+@@ -479,7 +503,7 @@
+ 
+ When external search is unavailable, research returns dated current-case records and permitted historical starting leads labelled internal-only, without paid requests or a claim of wider market coverage. Suitable supplied candidates may proceed to the existing qualification checks, with that limitation visible. Adaptive planning still requires the shared Model Service and a released source connection.
+ 
+-The architecture UI retains the approved written concept and text visual under Market Research and reserves explanation slots for the other four existing roles. Those slots introduce no new responsibilities. Benchmark collection, qualification rule changes, new providers, vector databases, general crawling, model routing and training remain outside this change.
++The architecture UI retains the approved written concept and text visual under Market Research and reserves explanation slots for the other four existing roles. Those slots introduce no new responsibilities. The v1.4 implementation did not add benchmark collection, qualification rule changes, new providers, vector databases, general crawling, model routing or training. The v1.5 design comparison above does not activate a new provider or change that execution baseline.
+ 
+ ### Research usage, interruption and evidence controls
+ 

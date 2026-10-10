@@ -1,34 +1,18 @@
 {
-  "version": "14.1",
+  "version": "14.3",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Main Appearance opens the approved centered CRISP reference dialog; Current cases gains 24px separation and a divider below primary navigation.",
+  "scope": "Focused conversation-led specialist workspaces and optional personal AgentCTRL portraits.",
   "approval": {
-    "source": "User directly requested on 10 October 2026: move Current cases down away from the buttons and make clicked Appearance look like the CRISP reference; reinforced complete controls and preservation of the other chat.",
-    "approvedChanges": [
-      "Use the existing CRISP dialog renderer in the main app, with style cards, exactly three palettes, canvas, motion, existing profile reading scales, density, swap, defaults, Cancel and Save.",
-      "Keep supported style/canvas/reading/motion fields in the existing profile; save colour, density, swap and System selection locally.",
-      "Add 24px separation and a divider above Current cases; preserve navigation buttons.",
-      "Verify interactions and merge only the isolated branch, preserving ongoing Market Research work."
-    ],
-    "exclusions": [
-      "Other chat code/uncommitted work",
-      "Backend/schema",
-      "Sourcing behavior",
-      "Core icon geometry",
-      "Map composition/animation",
-      "Academic wording/exports",
-      "PDFs",
-      "Mobile/tablet",
-      "Authentication"
-    ]
+    "source": "Direct user autonomous implementation and publishing authorization, 10 October 2026",
+    "record": "docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.0",
-    "file": "history/BRAND_LOCK.v14.0.json",
-    "sha256": "7df6b714b1c4e24b363c885b41468887edde8139799cc8b6d0cad0054d44521c"
+    "version": "14.2",
+    "file": "history/BRAND_LOCK.v14.2.json",
+    "sha256": "75288cd986ab2ab445f871c6ab6119a84c8d56c639f9f8c9d30374676787225f"
   },
   "character": {
     "name": "Al-Hurr",
@@ -469,12 +453,13 @@
     ],
     "invariants": [
       "The regional map remains deep navy under every profile.",
-      "Agent symbols represent business roles and never use people portraits.",
+      "Agent symbols remain the default. Users may opt into an original AgentCTRL portrait per role; role names, responsibilities and authority remain unchanged.",
       "Saved appearance choices persist across refresh.",
       "Presentation choices do not alter data, permissions or sourcing behavior.",
       "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
       "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still. Personal or system reduced motion disables all map movement and colour transitions.",
-      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles."
+      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles.",
+      "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
     ],
     "profileEffects": {
       "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
@@ -495,7 +480,7 @@
   ],
   "roleNamingAuthority": "docs/governance/reference-v1.2/SOURCE_LOCK.json",
   "projectViewerAppearance": {
-    "trigger": "CRISP project header button",
+    "trigger": "Document appearance header button",
     "palettes": [
       "Prussian Oxblood",
       "Slate Mandarin",
@@ -503,10 +488,11 @@
     ],
     "storage": "saqr.projectAppearance.v1",
     "scope": "Browser-local personal viewer; live preview, rollback on Cancel/Escape, explicit Save. No fine-tuning hierarchy or new authentication.",
-    "sharedDialog": "Existing reference dialog markup and styles reused by the main Appearance control."
+    "sharedDialog": "Existing reference dialog markup and styles reused by the main Appearance control.",
+    "outerShell": "Saqr sidebar, logo style, palette and canvas follow main workspace browser preferences. Academic document appearance remains independent."
   },
   "mainWorkspaceAppearance": {
-    "trigger": "Command Appearance button",
+    "trigger": "Command Appearance and Settings \u2192 Appearance \u2192 Personalize appearance",
     "palettes": [
       "Prussian Oxblood",
       "Slate Mandarin",
@@ -520,6 +506,17 @@
     ],
     "browserStorage": "saqr.workspaceAppearance.v1",
     "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
-    "scope": "Centered native dialog; live preview, Save, Cancel/Escape rollback, honest failed-save/session-only feedback. Hero heading band and primary buttons use palette colours; map field/geometry/motion preserved."
+    "scope": "Shared native dialog, live logo/palette preview, Save and Cancel/Escape rollback; logo/palette/density/System extras stored locally, existing supported profile fields retained. Dark signatures use light ink. Map art and motion retained.",
+    "localLogoStyles": {
+      "elegant": "Newsreader Medium 500, optical size 60, original signature lettering",
+      "modern": "Inter SemiBold 600, same original falcon geometry"
+    }
+  },
+  "selectedConceptCopy": {
+    "route": "/?view=settings&workspace=personal&section=branding",
+    "file": "web/src/branding/selected-concept.html",
+    "original": "brand/saqr-relief-signature.html",
+    "preview": "Inline markup from the selected concept, preserving server frame restrictions. Portable HTML embeds the exact relief and fonts.",
+    "sha256": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
   }
 }

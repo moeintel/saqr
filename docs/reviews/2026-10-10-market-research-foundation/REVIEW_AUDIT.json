@@ -1,0 +1,152 @@
+{
+  "status": "Separate review proposal proofread; approved inline Settings explanation applied and verified. Locked source, governance, backend and other agent snapshots unchanged.",
+  "request": "Proofread the review proposal in plain language; retain the full continuous explanation and diagrams. Prepare inline Market Research explanation in Settings with a few optional ! definitions.",
+  "head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "tracked_diff_at_start": [],
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "docs/governance/reference-v1.4/SOURCE_LOCK.json": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+    "backend/src/saqr/workflows/market_research.py": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+    "backend/src/saqr/workflows/research_methods.py": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "backend/src/saqr/evidence/reuse.py": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+    "backend/src/saqr/language/retrieval/baselines.py": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
+    "web/src/agents/research.js": "1f91b936e843fd3086522fb334afa383f5e1fe2fafa1dd9fab0bf2a1b78bb870",
+    "web/src/agents/concepts.js": "717b78fccd6a26030e1ca21d8fe210aa0bcf23ba1e0cd6b6349c07740426bab8",
+    "web/src/settings-center.js": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd"
+  },
+  "lecture_page_basis": "Physical PDF page, not the printed slide counter.",
+  "authorities": [
+    "Locked Master Proposal v1.4",
+    "Recorded 9 October Market Research methods approval"
+  ],
+  "exclusions": [
+    "No product code or application UI changes",
+    "No locked source, governance authority or brand changes",
+    "No provider activation, credentials, supplier search or messages",
+    "No PDFs or presentation exports",
+    "No training, multilingual release, mobile/tablet work"
+  ],
+  "verification": {
+    "five_review_sections": true,
+    "illustration_labels": "visible; no suppliers invented",
+    "lecture_page_references": "Relevant physical pages read from original PDF files; Lecture 6 pp.72-74 checked directly",
+    "tracked_product_diff": [
+      "web/src/app.js",
+      "web/src/settings-center.js",
+      "web/src/styles.css",
+      "web/tests/settings-experience.test.js"
+    ],
+    "baseline_files_unchanged": "All non-approved baseline paths unchanged; Settings center changed as approved.",
+    "review_only": false,
+    "browser_preview": "http://127.0.0.1:4322/#research-flow",
+    "browser_tab": "37",
+    "desktop_viewport_width": 1280,
+    "document_width": 1265,
+    "one_continuous_page": true,
+    "original_tables_retained": true,
+    "static_diagrams": 4,
+    "unique_ids": true,
+    "valid_svg_xml": true,
+    "external_scripts": [],
+    "remote_assets": [],
+    "local_styles": [
+      "diagrams.css"
+    ],
+    "browser_errors_and_warnings": [],
+    "visual_checks": [
+      "Research flow: decisions, branches, state save, revisit loop and stopping output",
+      "Current architecture: case store, shared Model Service, guarded tool action and returned result",
+      "Proposed architecture: evaluated discovery, owned reader, same evidence store extension and question-relevant retrieval",
+      "NLP detail: access filters, relevance ranking, optional reranking and bounded K2 context"
+    ],
+    "product_tests": "Not rerun: product code unchanged. Review content, diagram structure and browser layout verified.",
+    "review_artifacts": {
+      "index.html": "3ca2529d5b49174a6036e310b3ca67b5e1e0192a6ca9154f87a4ae67f3bfd6b3",
+      "diagrams.css": "d25d153711a317898bb594eb1cf0581d84d608f2d25b5019d17bb4219aa3a8a8",
+      "research-flow.svg": "69da5ef5772dd75db8d85401eebcfad8cafa7a72455a494bbca1f544b867dfcb",
+      "current-architecture.svg": "fcd3487c7a94c78230ffff8506b4fb3892897bfaf0f9e877b1b7cb2356543947",
+      "proposed-architecture.svg": "9caa65c7ed5f5be045a80ede476b6dc78f4ea847472a80899e11a97667e00ca7",
+      "retrieval-detail.svg": "dd4d71a7194fd1d374cfa3af6865c4ea914bed4cdd5c168dec1891f48a23968b",
+      "continuous-flow-preview.png": "3d055fd79298c7ab6a83c150b0e7902450533354ca08dec112db4e958cff0996",
+      "current-architecture-preview.png": "855d1cc2e656b9a0a7430bf117d267d2d1f08b4752b3912ea3728d1508961450",
+      "retrieval-flow-preview.png": "8c69f1198204bdf706a938c7a1351da84ebd969f10f7cf0e8fba43bd0736e32d",
+      "explanation-help.js": "aedb792a62b058d461ccf7df20ded0c460090fc3b39453a4dfce96383133644c",
+      "SETTINGS_PROPOSED.diff": "c02bfee191950e4dc0cacbf0fbbeeb39e1d693d887fec676a9e4849ccb81a2b0",
+      "SETTINGS_SCOPE.json": "c0c809bec7be61c0260a8a4dbc708d0c8635e027b1d228834b8b710b51a621ec",
+      "inline-settings-preview.png": "0b6c12dba3f5b013557aac9fce88ad9fe27ede03ceb00a348f0003fa41035568",
+      "proofread-help-preview.png": "45dc9f2366af074f3cf9b29b3b15192cdbd209f1b1974c498dcfdc7bc6ffeb2c",
+      "dark-settings-preview.png": "4ee34668e6eb061f1249995d290883772edb6c518126d531777805bd095d5169",
+      "SETTINGS_APPROVAL.json": "e5c0460871fb27e54eb61daf632f1df64e816777dd43d28db57d7b734cc896aa",
+      "SETTINGS_APPLIED.diff": "0b58d1606ca9cb2badb269f795850c5ed4f889e95cbb0c3f9415654a6b2947b7",
+      "live-settings-approved.png": "98ed6e99b87d6cbcfcd39b7355c83839c6da8f27f15881b4dfa8f684ab3be7dc"
+    },
+    "original_meaning_scope_and_controls_retained": true,
+    "original_external_links_retained": true,
+    "nested_disclosures": 0,
+    "optional_definition_buttons": 3,
+    "local_scripts": [
+      "explanation-help.js"
+    ],
+    "unique_ids_and_valid_aria_refs": true,
+    "proofread_change_record": "PROOFREAD_CHANGES.json",
+    "settings_diff": "SETTINGS_APPLIED.diff",
+    "settings_scope": "SETTINGS_SCOPE.json",
+    "settings_approval": "Applied after explicit user approval; SETTINGS_APPROVAL.json records scope, hashes, tests and the bounded wiring correction.",
+    "review_tests": "Web check, 111 tests, build and whitespace check passed.",
+    "browser_checks": [
+      "Three definitions: hover/focus; Enter reveals, Escape dismisses and retains focus.",
+      "Settings guide toggles inline with mouse and keyboard; aria-expanded follows visibility.",
+      "No dialogs, iframes or nested disclosures within the Market Research guide.",
+      "All four diagrams fit their containers in light and dark appearance; dark checked with large text. Diagram text scales with diagram width; prose follows the app reading size.",
+      "No cramped diagram labels in final continuous proposal.",
+      "No console errors/warnings; no page overflow at tested desktop widths."
+    ],
+    "screenshots": [
+      "inline-settings-preview.png",
+      "proofread-help-preview.png",
+      "dark-settings-preview.png"
+    ],
+    "proposed_patch_applies_cleanly": true,
+    "new_product_file": "web/src/agents/market-research-explanation.js",
+    "live_app_verification": {
+      "web_syntax_check": "passed",
+      "web_tests": {
+        "passed": 111,
+        "failed": 0
+      },
+      "web_build": "passed",
+      "diff_whitespace_check": "passed",
+      "new_content_module_syntax": "passed",
+      "live_app": "http://127.0.0.1:4310/?view=settings&workspace=academic&section=architecture",
+      "browser_checks": [
+        "Five sections and four diagrams expand in the page; URL unchanged; no dialog opens.",
+        "Three help notes; Enter shows a definition and Escape dismisses it.",
+        "Keyboard activation collapses the guide.",
+        "Sourcing Brief still opens its existing dialog; Escape closes it.",
+        "No browser warnings or errors; no page overflow."
+      ],
+      "screenshot": "live-settings-approved.png",
+      "backend_tests": "Not applicable: backend and research behavior unchanged."
+    }
+  },
+  "review_findings": [
+    "Current retrieval samples are recency-based; evaluation concept-overlap proxy is not embeddings.",
+    "Exact excerpt presence does not establish semantic support; negations and conditions require evaluation.",
+    "Web discovery still needs an index or external connection; an owned reader and retrieval index do not replace broad discovery.",
+    "Provider result retention and source-content permission are separate; candidate selection remains unevaluated."
+  ],
+  "visual_revision": {
+    "scope": "Approved Settings-only presentation change applied; backend and research feature implementation remain excluded.",
+    "before": "Original five-section technical proposal and four diagrams. Settings currently opens the generic agent dialog.",
+    "after": "Plain-language proofread with five sections, original tables and four diagrams; three optional ! definitions. Proposed Settings opens the complete guide inline. Current behavior stays separate from proposed changes.",
+    "preserved_versions": {
+      "original": "history/text-first/index.html",
+      "rejected_interactive_version": "history/interactive-cards/index.html",
+      "before_proofread": "history/diagram-rich/index.html"
+    },
+    "required_synchronization": "Five approved product paths applied; startup wiring correction and regression test stay within those paths.",
+    "excluded": "Locked source, governance, agent behavior, provider choices/activation, backend, other four agent dialogs, global redesign and exports."
+  }
+}

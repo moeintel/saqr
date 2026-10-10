@@ -1,0 +1,85 @@
+{
+  "request": "replace stacked with overlap options, remove standalone name-left arrangement, and use a large relief background like the supplied reference but uncropped",
+  "selectedDirection": "A \u2014 Editorial signature",
+  "coreIcon": "locked unchanged; full silhouette visible; no redraw",
+  "before": "standalone name-left/icon-right, compact icon-left and stacked placements; proportion controls for the foreground icon",
+  "after": "reference overlap and lower overlap; oversized full falcon emboss behind/right of the wordmark; compact icon-left retained; independent background and name sizes",
+  "recommendedFont": "Lora Medium 500",
+  "alternatives": [
+    "Newsreader Medium 500",
+    "Fraunces 520",
+    "Literata Medium 500",
+    "Manrope Medium 500",
+    "Marcellus Regular 400",
+    "Onest Medium 500",
+    "Bricolage Grotesque Medium 500"
+  ],
+  "proposedSizes": {
+    "wordmarkCapitalS": {
+      "small": 64,
+      "medium": 84,
+      "large": 104
+    },
+    "descriptorToCapitalS": 0.116,
+    "applicationCapitalS": 25,
+    "compactIconToCapitalS": 1.45
+  },
+  "status": "separate editable review; exact icon still locked; final font, overlap and dimensions not approved for production",
+  "affectedNow": [
+    "creative.html",
+    "creative.css",
+    "creative.js",
+    "assets/user-relief-composition-reference.png",
+    "README.md",
+    "A_REFINEMENT.json",
+    "A_REFINEMENT_CHECK.json"
+  ],
+  "preservation": "history/pre-overlap-round-4/; history/pre-reference-correction/",
+  "excluded": [
+    "core icon shape or source pixels",
+    "production code/branding/governance",
+    "research/product behavior",
+    "navigation",
+    "PDFs",
+    "mobile/tablet",
+    "commits/deployment"
+  ],
+  "round": 4,
+  "placements": [
+    "A reference overlap: text enters the background silhouette",
+    "B lower overlap: text across the lower silhouette",
+    "C icon left: compact falcon left and name right"
+  ],
+  "sourceAlphaBounds": {
+    "x": 118,
+    "y": 227,
+    "width": 1017,
+    "height": 859,
+    "sourceSide": 1254
+  },
+  "removedChoices": [
+    "standalone name-left/icon-right",
+    "stacked"
+  ],
+  "backgroundHeightToInnerCanvas": {
+    "large": 0.66,
+    "larger": 0.76,
+    "full": 0.86
+  },
+  "paperCanvas": {
+    "width": 640,
+    "height": 450
+  },
+  "defaultPreview": {
+    "font": "Lora Medium",
+    "placement": "Reference overlap",
+    "background": "Full",
+    "nameSize": "Medium",
+    "finish": "Paper relief"
+  },
+  "compositionReference": {
+    "file": "assets/user-relief-composition-reference.png",
+    "sha256": "84cce5cffa8f642c51265e2dfdab6f345789c88bafd724e290af4e2f457713b1",
+    "authority": "composition and paper emboss guidance only; does not replace locked icon"
+  }
+}

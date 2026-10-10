@@ -875,6 +875,8 @@ class CaseRepository:
         case['agent_analyses'] = [self._decode_json_fields(row,'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
         for analysis in case['agent_analyses']:
             analysis['is_stale'] = analysis['context_fingerprint'] != case['context_fingerprint']
+        from saqr.workflows.agent_conversation import conversations
+        case["agent_conversations"] = conversations(self, case_id)
         case["drafts"] = [
             self._decode_json_fields(row, "source_ids_json", "model_json")
             for row in self.database.fetch_all(

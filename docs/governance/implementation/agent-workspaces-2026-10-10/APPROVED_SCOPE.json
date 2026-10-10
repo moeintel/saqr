@@ -1,0 +1,49 @@
+{
+  "authorization": "Direct user request: enhance all agent workspaces, minimal fields and natural language, reuse AgentCTRL personas and roster elegance, work autonomously, verify, push and merge.",
+  "before": "Command selection scrolls to a launch form; separate field-heavy specialist screens; fixed role symbols.",
+  "after": [
+    "Selecting a specialist opens a focused natural-language task workspace immediately.",
+    "One shared agent navigation and optional AgentCTRL persona picker; default role symbols retained.",
+    "Bounded saved language conversations for non-research agents; research retains its existing shared allowance.",
+    "Existing role tools remain reachable; requirements, qualification, arithmetic and sending retain explicit controls.",
+    "Verify source locks, previous work, isolated end-to-end flows, and publish reviewed source through a merged PR."
+  ],
+  "required_sync": [
+    "web/src/agents/workspace.js",
+    "web/src/agents/research.js",
+    "web/src/cases/workspace.js",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/api.js",
+    "web/src/index.html",
+    "web/src/settings-center.js",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/contracts/schemas.py",
+    "backend/src/saqr/storage/repository.py",
+    "backend/src/saqr/controls/settings.py",
+    "brand/BRAND_LOCK.json",
+    "backend/migrations/012_agent_conversations.sql",
+    "web/src/agents/personas.js",
+    "web/src/agents/workspace.css",
+    "tests/integration/test_agent_conversations.py",
+    "web/tests/agent-conversations.test.js",
+    "backend/migrations/013_conversation_supplier.sql",
+    "docs/architecture.md",
+    "web/src/settings-center.js",
+    "backend/src/saqr/api/app.py startup factory"
+  ],
+  "exclusions": [
+    "Research search methodology or category scope changes",
+    "Supplier approvals or automatic purchasing/sending",
+    "New model providers, fine-tuning or mobile layouts",
+    "New image generation or changes to original persona pixels",
+    "Publishing runtime databases, secrets or mailbox data"
+  ],
+  "checkpoint": "/Users/moe/.codex/checkpoints/saqr-agents-20261010-035620",
+  "created_at": "2026-10-09T23:57:03.773284+00:00",
+  "discovered_repairs": [
+    "Remove import-time production database initialization; CLI starts the explicit app factory.",
+    "Use a separate supplier-context migration because initial conversation migration was already applied locally.",
+    "Restore disclosure state by its identity/summary rather than a changed positional index."
+  ]
+}

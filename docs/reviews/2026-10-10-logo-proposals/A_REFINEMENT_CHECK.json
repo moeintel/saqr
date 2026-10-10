@@ -1,0 +1,42 @@
+{
+  "round": 6,
+  "status": "passed for separate review",
+  "browserViewport": [
+    1291,
+    1100
+  ],
+  "choices": 3,
+  "interactiveDesignControls": 0,
+  "fontsLoaded": [
+    "Lora",
+    "Newsreader",
+    "Manrope"
+  ],
+  "equalPosterCapitalS": 49.79,
+  "allBackgroundsLoaded": true,
+  "allArtworkInside": true,
+  "allWordmarksInside": true,
+  "allCompactSignaturesFit": true,
+  "visualInspection": "Three comparisons visible together; full falcon relief and open half-ring shown without cropping; same position and letter height; no competing control panel",
+  "sourceIconHashesUnchanged": {
+    "assets/user-locked-icon-reference.png": true,
+    "assets/01-watchful-falcon.png": true
+  },
+  "productionHashesMatchRound6Start": {
+    "brand/BRAND_LOCK.json": true,
+    "web/src/brand-home.css": true,
+    "web/src/index.html": true,
+    "web/src/settings-center.js": true,
+    "web/src/assets/saqr-emblem.png": true,
+    "web/src/app.js": true,
+    "web/src/styles.css": true,
+    "web/tests/settings-experience.test.js": true
+  },
+  "localAssetsPresent": true,
+  "missingLocalAssets": [],
+  "javascriptSyntax": "node --check creative.js passed",
+  "horizontalPageOverflow": false,
+  "backgroundProvenance": "RELIEF_ARTWORK_PROMPT.json",
+  "pdfsGenerated": false,
+  "productionAdoption": false
+}

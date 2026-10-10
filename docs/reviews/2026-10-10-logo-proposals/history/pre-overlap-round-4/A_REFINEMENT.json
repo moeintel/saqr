@@ -1,0 +1,70 @@
+{
+  "request": "more variants and better placement and size in proportion to the logo",
+  "selectedDirection": "A \u2014 Editorial signature",
+  "coreIcon": "locked unchanged; full silhouette visible; no redraw",
+  "before": "four font alternatives, a distant fixed-size icon and independent nominal text-size controls",
+  "after": "eight full lockups; three placements; three proportions; whole-signature scaling; visible icon bounds and normalized capital S; app specimen",
+  "recommendedFont": "Lora Medium 500",
+  "alternatives": [
+    "Newsreader Medium 500",
+    "Fraunces 520",
+    "Literata Medium 500",
+    "Manrope Medium 500",
+    "Marcellus Regular 400",
+    "Onest Medium 500",
+    "Bricolage Grotesque Medium 500"
+  ],
+  "proposedSizes": {
+    "horizontalCapitalS": {
+      "small": 64,
+      "medium": 84,
+      "large": 104
+    },
+    "stackedScale": 0.76,
+    "applicationCapitalS": 25,
+    "descriptorToCapitalS": 0.116
+  },
+  "status": "review only; no font, placement or final dimensions approved",
+  "affectedNow": [
+    "creative.html",
+    "creative.css",
+    "creative.js",
+    "README.md",
+    "A_FONT_SOURCES.json",
+    "A_REFINEMENT.json",
+    "A_REFINEMENT_CHECK.json",
+    "review-only font files and OFL licenses"
+  ],
+  "preservation": "history/pre-proportion-round-3/",
+  "excluded": [
+    "core icon shape or source pixels",
+    "production code/branding/governance",
+    "research/product behavior",
+    "navigation",
+    "PDFs",
+    "mobile/tablet",
+    "commits/deployment"
+  ],
+  "round": 3,
+  "placements": [
+    "A editorial: name left, icon right",
+    "B horizontal: icon left, name right",
+    "C stacked: icon above centered name"
+  ],
+  "iconHeightToCapitalS": {
+    "nameFirst": 1.1,
+    "balanced": 1.45,
+    "iconFirst": 1.9
+  },
+  "gapToCapitalS": {
+    "horizontal": 0.4,
+    "stacked": 0.35
+  },
+  "sourceAlphaBounds": {
+    "x": 118,
+    "y": 227,
+    "width": 1017,
+    "height": 859,
+    "sourceSide": 1254
+  }
+}

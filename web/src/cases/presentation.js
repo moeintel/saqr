@@ -212,7 +212,7 @@ export function workState(caseData) {
     return { key: "needs_buyer", label: "Reply needs review", tone: "warning" };
   const research = caseData.agent_activity?.research;
   if (research && run?.status !== "running") {
-    const names = {queued:"Research queued",running:"Research in progress",paused:"Research paused",changed:"Research needs review",needs_detail:"Research needs your input",failed:"Research needs attention",ready_for_qualification:"Research saved for qualification"};
+    const names = {prepared:"Research ready to start",answer_ready:"Research answer saved",queued:"Research queued",running:"Research in progress",paused:"Research paused",changed:"Research needs review",needs_detail:"Research needs your input",failed:"Research needs attention",ready_for_qualification:"Research saved for qualification"};
     return {key:research.status,label:names[research.status] || `Research · ${label(research.status)}`,tone:["failed","needs_detail","changed"].includes(research.status)?"warning":"neutral"};
   }
   if (!run) return { key: "not_recorded", label: "No run recorded", tone: "neutral" };
@@ -260,6 +260,9 @@ export function nextAction(caseData) {
       label: "Review saved evidence",
       view: "evidence",
     };
+  const researchDraft = caseData.agent_activity?.research;
+  if (caseData.run?.status !== "running" && ["prepared","needs_detail"].includes(researchDraft?.status))
+    return {title:work.label,reason:researchDraft.detail,label:"Review market research",view:"agent-research"};
   if (question)
     return {
       title: "The brief needs your judgment.",
@@ -282,7 +285,7 @@ export function nextAction(caseData) {
       view: "suppliers",
     };
   const research = caseData.agent_activity?.research;
-  if (research && caseData.run?.status !== "running" && ["queued","running","paused","changed","needs_detail","failed","limit","ready_for_qualification"].includes(research.status))
+  if (research && caseData.run?.status !== "running" && ["prepared","answer_ready","queued","running","paused","changed","needs_detail","failed","limit","ready_for_qualification"].includes(research.status))
     return {title: work.label, reason:research.detail, label:"Review market research", view:"agent-research"};
   if (decision.key === "ready")
     return {

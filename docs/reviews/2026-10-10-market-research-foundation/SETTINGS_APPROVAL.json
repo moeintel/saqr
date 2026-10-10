@@ -1,0 +1,77 @@
+{
+  "approval": "User explicitly approved the displayed Settings-only diff: approved",
+  "date": "2026-10-10",
+  "timezone": "Asia/Dubai",
+  "baseline_head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "approved_patch_sha256": "c02bfee191950e4dc0cacbf0fbbeeb39e1d693d887fec676a9e4849ccb81a2b0",
+  "required_changes": [
+    "web/src/app.js",
+    "web/src/settings-center.js",
+    "web/src/styles.css",
+    "web/src/agents/market-research-explanation.js",
+    "web/tests/settings-experience.test.js"
+  ],
+  "scope": {
+    "request": "Plain-language Market Research explanation, opened inside Settings Architecture & agents; a few optional ! definitions.",
+    "before": "Market Research opens the generic agent-info dialog with historical snapshots.",
+    "after": "Click Market Research to expand/collapse one guide within the page. No dialog, navigation or backend/model call. Full explanation has no nested disclosures. Three optional definitions appear in the text on hover/focus.",
+    "required_changes": [
+      "web/src/app.js",
+      "web/src/settings-center.js",
+      "web/src/styles.css",
+      "web/src/agents/market-research-explanation.js",
+      "web/tests/settings-experience.test.js"
+    ],
+    "layout_detail": "The existing architecture card uses the full content width for readable diagrams. Existing supplementary Settings information follows below it. Desktop layout only.",
+    "preserved": "Other four agent dialogs, approved snapshots, agent behavior, integrations, permissions, locked source, research methods and brand.",
+    "approval_status": "Product application pending explicit approval of this bounded diff. Review preview only.",
+    "optional_excluded": "Provider activation, research feature implementation, changes to other agents, global Settings redesign, PDF exports."
+  },
+  "preserved_version": "history/before-approved-settings",
+  "files": {
+    "web/src/app.js": {
+      "before_sha256": "3ccb186d0d04b0db8bec8a161b2b6b0112e31f50fd33adbf0f28c497a53a2015",
+      "applied_sha256": "af9639b36afd3c15ea51c557cf3b0627c3a594037696f814a505c2fb9bb96185"
+    },
+    "web/src/settings-center.js": {
+      "before_sha256": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd",
+      "applied_sha256": "2358cd9293d83bc7ef5f586a8354b82e3f9eb2fa000702adcd6fddc42068e26c"
+    },
+    "web/src/styles.css": {
+      "before_sha256": "bd1905747d0758d504d76e2313b9f1c90a6d9c622328adb706f9cc3e20f1c6ef",
+      "applied_sha256": "304f38bbfd00dfb16a781eb554b1791055332760ce862596c9c62fc5a4cd969f"
+    },
+    "web/src/agents/market-research-explanation.js": {
+      "before_sha256": null,
+      "applied_sha256": "49f11a050cfadb13eb92ef6882e1d7672d81fb6ea01343a24d4e84b342d1be33"
+    },
+    "web/tests/settings-experience.test.js": {
+      "before_sha256": "12e68341161a40bf62e1e0bafa79c8744d92167cda3999faad25f8de5f314bc8",
+      "applied_sha256": "0ff68feccbd503ee6298cf75ba8fdf97faf5809230607736c7a9b76b241132f9"
+    }
+  },
+  "status": "Approved Settings change applied and verified",
+  "verification": {
+    "web_syntax_check": "passed",
+    "web_tests": {
+      "passed": 111,
+      "failed": 0
+    },
+    "web_build": "passed",
+    "diff_whitespace_check": "passed",
+    "new_content_module_syntax": "passed",
+    "live_app": "http://127.0.0.1:4310/?view=settings&workspace=academic&section=architecture",
+    "browser_checks": [
+      "Five sections and four diagrams expand in the page; URL unchanged; no dialog opens.",
+      "Three help notes; Enter shows a definition and Escape dismisses it.",
+      "Keyboard activation collapses the guide.",
+      "Sourcing Brief still opens its existing dialog; Escape closes it.",
+      "No browser warnings or errors; no page overflow."
+    ],
+    "screenshot": "live-settings-approved.png",
+    "backend_tests": "Not applicable: backend and research behavior unchanged."
+  },
+  "implementation_correction": "Full-suite verification caught help event registration at module load. Moved the same handlers into bindEvents, scoped to secondary-workspace. Added an unsaved-state/no-API regression test in the already approved test file. No additional paths or user behavior.",
+  "final_diff": "SETTINGS_APPLIED.diff",
+  "final_diff_sha256": "0b58d1606ca9cb2badb269f795850c5ed4f889e95cbb0c3f9415654a6b2947b7"
+}

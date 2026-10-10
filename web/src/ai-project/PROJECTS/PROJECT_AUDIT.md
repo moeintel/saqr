@@ -2235,3 +2235,11 @@ Reference v1.3 supersedes v1.2 for the approved direct specialist workspaces, sh
 ## Approved Market Research methods — 9 October 2026
 
 Locked Master Proposal v1.4 extends the existing saved loop with five research activities: review relevant permitted records, discover additional suppliers, investigate candidates with exact claim sources, investigate material gaps and prepare supplier questions, then return supported findings and next actions. Earlier records remain dated leads requiring rechecks. Research saves supplier questions for Outreach and consumes explicitly linked current evidence for the same case and supplier when research continues. Internal-only findings establish no wider market coverage. The architecture UI retains the written concept and text visual with four other explanation slots reserved. Live provider activation, message delivery and automatic mailbox-triggered resumption remain outside this change. See `docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` in the active Saqr repository.
+
+## 10 October 2026 · Market Research approved core synchronization
+
+Active editable Master v1.5 and its component core record the approved design, 14-group menu and Marketing & Media first pilot. Runtime, operating scope, category selectors, live providers, email, academic questions and historical exports are unchanged. See `docs/governance/implementation/market-research-core-2026-10-10/APPROVAL_AND_BASELINE.json`.
+
+## 10 October 2026 · Market Research approved development
+
+Master v1.6 and core v1.1 record the implemented conversation, controlled reader, relevant passages, plan revision and result package. Hypothetical tests do not establish live quality. Prior locks, academic content and exports are preserved. See the market-research-development approval and verification records.

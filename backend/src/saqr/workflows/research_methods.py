@@ -19,12 +19,19 @@ def expired(value):
         return True
 
 
-def prepare_records(repository, case_id):
+def prepare_records(repository, case_id, goal=""):
     repository.require_case(case_id)
     sources, suppliers = [], []
     current = repository.evidence(case_id)
     # Reuse applies both the source-case access grant and the reuse permission.
     history = find_reusable_knowledge(repository, case_id)
+    import re
+    terms = set(re.findall(r'[^\W_]{3,}', goal.lower()))
+    def relevance(row):
+        words = set(re.findall(r'[^\W_]{3,}', (row.get('passage','') + ' ' + row.get('source_label','')).lower()))
+        return len(terms & words)
+    current = sorted(current, key=relevance, reverse=True)
+    history = sorted(history, key=relevance, reverse=True)
     records = [(row, case_id, False) for row in current[:10]]
     for candidate in history[:12]:
         row = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (candidate['id'],))
@@ -36,7 +43,7 @@ def prepare_records(repository, case_id):
         supplier = repository.database.fetch_one('SELECT name,website FROM suppliers WHERE id=? AND case_id=?',
             (row.get('supplier_id'), origin)) if row.get('supplier_id') else None
         source = {'id': row['id'], 'url': row.get('source_uri') or '', 'title': row['source_label'],
-            'text': row['passage'][:4000], 'type': 'historical_record' if historical else 'saved_record',
+            'text': row['passage'], 'type': 'historical_record' if historical else 'saved_record',
             'retrieved_at': row.get('observed_at') or row['created_at'],
             'content_hash': hashlib.sha256(row['passage'].encode()).hexdigest(),
             'evidence_status': row['evidence_status'], 'valid_until': row.get('valid_until'),
@@ -62,18 +69,23 @@ def source_state(source):
 def usable_candidate_source(source):
     if source.get('expired') or expired(source.get('valid_until')):
         return False
-    return source['type'] == 'page' or (source['type'] == 'saved_record'
+    return source['type'] == 'page' or (source['type'] in {'saved_record', 'recorded_reply'}
         and source.get('evidence_status') in {'supported', 'supplier_stated'}
         and not expired(source.get('valid_until')))
 
 
-def ready_supported(state):
+def ready_supported(state, *, for_answer=False):
     sources = {source['id']:source for source in state.get('sources', [])}
     covered = {item['area'] for item in state.get('coverage', []) if item['status'] != 'open'
         and any(sid in sources and usable_candidate_source(sources[sid]) for sid in item['source_ids'])}
-    return bool(state.get('plan')) and set(state['plan']) == covered and any(
-        item['source_id'] in sources and usable_candidate_source(sources[item['source_id']])
-        for item in state.get('candidates', []))
+    if not state.get('plan') or set(state['plan']) != covered: return False
+    if for_answer:
+        return any(item['source_id'] in sources and usable_candidate_source(sources[item['source_id']])
+                   for item in state.get('findings', []))
+    requirement_keys = {key for area in state.get('coverage', []) if area['area'] in covered for key in area.get('requirement_keys', [])}
+    if not set(state.get('mandatory_keys', [])) <= requirement_keys: return False
+    return any(item['source_id'] in sources and usable_candidate_source(sources[item['source_id']])
+               for item in state.get('candidates', []))
 
 
 def save_questions(repository, case_id, supplier_id, candidate, version, request_key):
@@ -104,18 +116,23 @@ def save_questions(repository, case_id, supplier_id, candidate, version, request
 def refresh_answers(repository, case_id, state):
     # Saved records retain their original dates and are rechecked before use.
     retained = []
+    target = repository.require_case(case_id)
+    state['mandatory_keys'] = [item['key'] for item in repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]
     for source in state.get('sources', []):
         if source['type'] in {'saved_record', 'historical_record', 'recorded_reply'}:
             evidence = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (source['id'],))
             if not evidence or not repository.allows_case(evidence['case_id']):
                 continue
-            if source['type'] == 'historical_record' and evidence['confidentiality'] != 'reusable':
-                continue
+            if source['type'] == 'historical_record':
+                origin = repository.database.fetch_one('SELECT category,jurisdiction FROM cases WHERE id=?', (evidence['case_id'],))
+                if evidence['confidentiality'] != 'reusable' or not origin or any(origin[key] != target[key] for key in ('category','jurisdiction')):
+                    continue
             source.update(evidence_status=evidence['evidence_status'], valid_until=evidence.get('valid_until'),
                 expired=expired(evidence.get('valid_until')) or evidence['evidence_status'] in {'superseded', 'contradicted'})
         retained.append(source)
     state['sources'] = retained
     source_ids = {source['id'] for source in retained}
+    state['findings'] = [item for item in state.get('findings', []) if item['source_id'] in source_ids]
     state['historical_suppliers'] = [s for s in state.get('historical_suppliers', []) if s['source_id'] in source_ids]
     state['candidates'] = [c for c in state.get('candidates', []) if c['source_id'] in source_ids]
     for candidate in state['candidates']:

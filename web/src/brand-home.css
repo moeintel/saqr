@@ -1,11 +1,15 @@
 /* Exact user-locked core with approved 02 Elegant lettering. */
 @font-face { font-family:SaqrWordmark;src:url('/src/assets/fonts/Newsreader-Variable.ttf') format('truetype');font-weight:200 800;font-display:swap; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home { display:block;width:max-content;max-width:100%;margin:0 0 22px;padding:4px 3px;color:#142a3b;border:0;border-radius:3px;background:transparent;text-decoration:none;cursor:pointer; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-lockup { display:flex;align-items:center;gap:6px;margin:0;color:inherit;text-align:left;text-transform:none; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-emblem { position:relative;display:block;flex:0 0 37.886px;width:37.886px;height:32px;color:inherit;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-emblem::before { content:'';position:absolute;left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home .saqr-home-emblem img { display:none; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home strong { color:inherit;font:500 26.8017px/1 SaqrWordmark,Georgia,serif;font-variation-settings:'opsz' 60;font-optical-sizing:none;letter-spacing:-.035em;transform:translateY(2px); }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home:hover { opacity:.8; }
-:is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home:focus-visible { outline:2px solid #8e6028;outline-offset:3px; }
-html[data-appearance='dark'] :is(.editorial-v2 .navigation,.settings-v2 .sidebar) .saqr-home { color:#f3f0e8; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home { display:block;width:max-content;max-width:100%;margin:0 0 22px;padding:4px 4px;color:var(--workspace-brand-ink,#142a3b);border:0;border-radius:3px;background:transparent;text-decoration:none;cursor:pointer; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home .saqr-home-lockup { display:flex;align-items:center;gap:6px;margin:0;color:inherit;text-align:left;text-transform:none; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home .saqr-home-emblem { position:relative;display:block;flex:0 0 37.886px;width:37.886px;height:32px;color:inherit;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home .saqr-home-emblem::before { content:'';position:absolute;left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home .saqr-home-emblem img { display:none; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home strong { color:inherit;font:500 26.8017px/1 SaqrWordmark,Georgia,serif;font-variation-settings:'opsz' 60;font-optical-sizing:none;letter-spacing:-.035em;transform:translateY(2px); }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home:hover { opacity:.8; }
+:is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home:focus-visible { outline:2px solid #8e6028;outline-offset:3px; }
+html[data-appearance='dark'] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home { color:color-mix(in srgb,#f3f0e8 88%,var(--workspace-brand-ink,#142a3b)); }
+
+html[data-workspace-logo="modern"] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home strong { font:600 24px/1 Inter,'Proposal Inter',Arial,sans-serif;letter-spacing:-.055em;transform:translateY(1px); }
+html[data-sidebar-mode="icons"] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .saqr-home { padding-inline:3px; }
+html[data-shell-appearance="dark"] .ai-project-sidebar .saqr-home { color:color-mix(in srgb,#f3f0e8 88%,var(--workspace-brand-ink,#142a3b)); }

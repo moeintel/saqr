@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-10-10T00:11:08.045128+00:00",
+  "result": "Focused specialist workspaces implemented and checked against the merged Appearance base.",
+  "tests": {
+    "backend": {
+      "passed": 247,
+      "environment": "Fresh isolated worktree with declared dev extra installed",
+      "log": "/tmp/saqr-agents-integrated-backend.log"
+    },
+    "frontend": {
+      "passed": 131,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "focused_new_backend": 8
+  },
+  "browser_checks": [
+    "All five direct entry screens and shared specialist navigation",
+    "Research request, clarification, reviewed plan, source-backed fixture findings and explicit qualification handoff",
+    "Brief and Outreach saved language replies; no correspondence sent",
+    "Commercial upload through UI: supplier ownership, source-linked service lines, 112200 AED subtotal / 123420 before tax / 129591 conditional total, HOLD retained",
+    "Persona selection from workspace and Settings; refresh persistence; changing persona retains typed messages",
+    "Default role symbol, Light/Dark, Standard/Larger text and both sidebar modes",
+    "Existing case/domain data unchanged after safe schema upgrade; actual app 4310 renders the new workspace"
+  ],
+  "limits": {
+    "non_research_conversation": "20 saved/reserved messages per role and case; 48 KB input; 1024 output tokens; last six supplier-context turns; 35 second request timeout",
+    "research": "Existing shared research allowance and controlled start remain intact",
+    "live_research": "Supplier-source quality and category coverage remain unvalidated; live provider is not connected"
+  },
+  "sources_unchanged": {
+    "master_v1_6": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "research_core_v1_1": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "runtime": "Six main cases retained; no test conversation, quotation or supplier inserted into main data. Test uploads and conversations used a disposable local fixture.",
+  "known_warning": "Existing Starlette TestClient/httpx deprecation.",
+  "publishing": "Approved source and reference changes only; local runtime screenshots/logs retained in checkpoint. New screenshots show synthetic fixture data only."
+}

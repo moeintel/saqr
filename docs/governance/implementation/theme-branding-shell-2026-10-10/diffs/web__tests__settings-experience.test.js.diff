@@ -1,0 +1,33 @@
+--- before/web/tests/settings-experience.test.js
++++ after/web/tests/settings-experience.test.js
+@@ -12,8 +12,8 @@
+ const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
+ const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
+ 
+-test('all 15 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+-  assert.equal(Object.keys(settingsPages).length,15);
++test('all 16 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
++  assert.equal(Object.keys(settingsPages).length,16);
+   for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
+   assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
+   assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});
+@@ -142,3 +142,19 @@
+   assert.equal((html.match(/<td>[1-5]\. /g)||[]).length,5);
+   assert.doesNotMatch(html,/id="market-research-architecture"/);
+ });
++
++
++test('Branding is available as a personal page and preserves the selected concept with a portable HTML copy',()=>{
++  assert.equal(canReadSettings('branding',[]),true);
++  assert.deepEqual(resolveSettingsRoute('academic','branding'),{workspace:'personal',section:'branding'});
++  const html=render('branding',{roles:[]});
++  assert.match(html,/Selected Saqr Elegant paper-relief signature/);
++  assert.match(html,/href="\/src\/branding\/selected-concept.html" download="saqr-selected-concept.html"/);
++  assert.doesNotMatch(html,/<iframe/);
++  const portable=readFileSync(new URL('../src/branding/selected-concept.html',import.meta.url),'utf8');
++  const relief=portable.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1];
++  assert.deepEqual(Buffer.from(relief,'base64'),readFileSync(new URL('../src/assets/saqr-paper-relief.png',import.meta.url)));
++  assert.equal((portable.match(/data:font\/ttf;base64,/g)||[]).length,2);
++  assert.doesNotMatch(portable,/src="\/|url\('\//);
++  assert.match(render('appearance'),/data-settings-action="workspace-appearance"/);
++});

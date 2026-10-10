@@ -1,0 +1,85 @@
+{
+  "status": "review only; no product change authorized or applied",
+  "request": "Develop Market Research business concept, procurement techniques, technical proposal and applications of the supplied NLP lectures before implementation.",
+  "head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "tracked_diff_at_start": [],
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "docs/governance/reference-v1.4/SOURCE_LOCK.json": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+    "backend/src/saqr/workflows/market_research.py": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+    "backend/src/saqr/workflows/research_methods.py": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "backend/src/saqr/evidence/reuse.py": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+    "backend/src/saqr/language/retrieval/baselines.py": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
+    "web/src/agents/research.js": "1f91b936e843fd3086522fb334afa383f5e1fe2fafa1dd9fab0bf2a1b78bb870",
+    "web/src/agents/concepts.js": "717b78fccd6a26030e1ca21d8fe210aa0bcf23ba1e0cd6b6349c07740426bab8",
+    "web/src/settings-center.js": "7a32545487b44ec4878554ee84c052d54e11d2ce40d33d283c3cc2de53a536dd"
+  },
+  "lecture_page_basis": "Physical PDF page, not the printed slide counter.",
+  "authorities": [
+    "Locked Master Proposal v1.4",
+    "Recorded 9 October Market Research methods approval"
+  ],
+  "exclusions": [
+    "No product code or application UI changes",
+    "No locked source, governance authority or brand changes",
+    "No provider activation, credentials, supplier search or messages",
+    "No PDFs or presentation exports",
+    "No training, multilingual release, mobile/tablet work"
+  ],
+  "verification": {
+    "tracked_product_diff": [],
+    "baseline_files_unchanged": true,
+    "five_review_sections": true,
+    "unique_ids": true,
+    "all_section_links_resolve": true,
+    "external_scripts": [],
+    "remote_assets": [],
+    "review_only": true,
+    "browser_preview": "http://127.0.0.1:4322/",
+    "browser_tab": "36",
+    "desktop_viewport_width": 913,
+    "document_width": 898,
+    "overflowing_tables": 0,
+    "business_and_nlp_anchor_navigation": "passed",
+    "illustration_labels": "visible; no suppliers invented",
+    "lecture_page_references": "Relevant physical pages read from original PDF files; Lecture 6 pp.72-74 checked directly",
+    "review_artifacts": {
+      "index.html": "d63f8fe21c066af151c72cf12f04bab567d271eaf00e12cd2c913b8f4f1809fc",
+      "visual.css": "e8f00e159fd697a6bccaeab4babd694e99d3c7d235bf162f3bf8b7032de68681",
+      "visual.js": "bb469144e80d2906c4853d00e39dc61cc7670d5b234a478ba4b217bc09ffd809",
+      "business-preview.png": "37e4be614b5d0413bc4b0adf9a6eafc37a29d81e72e75ebbfc35c7a31a4f220d",
+      "visual-business-preview.png": "cdbb7b183d05cf6ccc2f3c43c204477d79ad46ffa58129ebe8c4ffb33eb1fd0b",
+      "visual-architecture-preview.png": "ce70cc6b0b47560c2ff1bce2e326944cbc99586f2c35ab0d0b3f90d0a9e62cf7"
+    },
+    "product_tests": "Not rerun: product files unchanged; JavaScript syntax, preservation, browser interaction and visual checks performed instead",
+    "original_body_preserved_exactly": true,
+    "five_full_detail_disclosures": "retained; business detail opened and closed successfully",
+    "interactive_journey": "all five stages passed; Enter key activation passed",
+    "question_source_selector": "all four choices passed",
+    "architecture_comparison": "Today and Proposed passed; one selected button per group",
+    "browser_errors_and_warnings": [],
+    "local_scripts": [
+      "visual.js"
+    ],
+    "local_styles": [
+      "visual.css"
+    ]
+  },
+  "review_findings": [
+    "Current retrieval samples are recency-based; evaluation concept-overlap proxy is not embeddings.",
+    "Exact excerpt presence does not establish semantic support; negations and conditions require evaluation.",
+    "Web discovery still needs an index or external connection; an owned reader and retrieval index do not replace broad discovery.",
+    "Provider result retention and source-content permission are separate; candidate selection remains unevaluated."
+  ],
+  "visual_revision": {
+    "request": "Make the existing proposal more visual.",
+    "scope": "Presentation of this separate working proposal only; preserve its full explanations, business scope and existing product.",
+    "before": "Text-first paragraphs and dense tables.",
+    "after": "Interactive example journey, procurement source selector, current/proposed ownership diagram, lecture examples and release path. Full original content retained in expandable sections.",
+    "preserved_version": "history/text-first/index.html",
+    "preserved_sha256": "91de67963a79995980fd9feee4165e9d5ee31c28be158a1ad6283aeb7752f4cb",
+    "verification": "Presentation-only scope confirmed; original text preserved; product baseline unchanged; browser interactions and visual layout passed."
+  }
+}

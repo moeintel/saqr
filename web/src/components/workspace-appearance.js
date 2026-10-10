@@ -1,8 +1,8 @@
-import {projectPalettes,renderAppearanceDialog} from '../ai-project/project-appearance.js?v=20261010-reference';
+import {projectPalettes,renderAppearanceDialog} from '../ai-project/project-appearance.js?v=20261010-branding';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
-export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',swapped:false};
-const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable']};
+export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'elegant',swapped:false};
+const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:['elegant','modern']};
 export function normalizeWorkspaceAppearance(input) {
   const result = {...workspaceAppearanceDefaults};
   for (const [key,allowed] of Object.entries(choices)) if (allowed.includes(input?.[key])) result[key] = input[key];
@@ -20,7 +20,7 @@ export function applyWorkspaceAppearance(input, root, system = {dark:false,reduc
   const value = normalizeWorkspaceAppearance(input);
   const profile = workspaceProfileChanges(value,system.dark);
   const palette = projectPalettes[value.palette];
-  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance});
+  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo});
   root.classList.toggle('reduced-motion',profile.reduced_motion || system.reduced);
   root.style.setProperty('--workspace-brand-ink',value.swapped ? palette.accent : palette.ink);
   root.style.setProperty('--workspace-brand-accent',value.swapped ? palette.ink : palette.accent);
@@ -36,7 +36,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
   dialog.id = 'workspace-appearance';
   dialog.className = 'project-appearance workspace-appearance';
   dialog.setAttribute('aria-labelledby','workspace-appearance-title');
-  dialog.innerHTML = renderAppearanceDialog({titleId:'workspace-appearance-title',description:'Preview instantly. Save your personal Saqr view.',textSizes:[['standard','Default'],['large','Large'],['larger','Larger']]});
+  dialog.innerHTML = renderAppearanceDialog({titleId:'workspace-appearance-title',description:'Preview instantly. Save your personal Saqr view.',logoOptions:true,textSizes:[['standard','Default'],['large','Large'],['larger','Larger']]});
   document.body.append(dialog);
   const status = dialog.querySelector('[role="status"]');
   let saved, draft, saving = false, trigger;
@@ -53,7 +53,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
     (trigger?.isConnected ? trigger : document.querySelector('[data-workspace-appearance]'))?.focus({preventScroll:true});
   }
   function remember(value) {
-    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance};
+    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo};
     try { localStorage.setItem(workspaceAppearanceKey,JSON.stringify(extra)); return true; } catch { return false; }
   }
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
@@ -70,7 +70,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
         await saveProfile(workspaceProfileChanges(draft,dark.matches));
         const persistent = remember(draft);
         saving = false; close();
-        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour and density will last for this session; browser storage is unavailable.');
+        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour, logo and density will last for this session; browser storage is unavailable.');
       } catch {
         draft = {...saved}; preview();
         status.textContent = 'Could not save. Your previous choices are retained. Try again.';

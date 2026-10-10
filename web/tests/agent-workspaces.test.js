@@ -101,7 +101,7 @@ test('research preserves incomplete outcomes, exact sources and usage without in
   const {renderResearch,researchSource,researchAllowance}=await import('../src/agents/research.js');
   const research={status:'paused',requirement_version:1,reason:'Buyer paused',usage:{requests:5,model_units:450,tool_credits:2,cost_aed:null,estimated:true},actions:[],state:{goal:'Find event suppliers',location:'Abu Dhabi',depth:'standard',remaining_seconds:120,limits:{max_requests:64,max_model_units:1152000,max_tool_credits:128,max_cost_aed:null},plan:['Event scope'],coverage:[],gaps:['Date unconfirmed'],sources:[{id:'source',title:'Supplier site',url:'https://example.com',type:'page',text:'Dinner <script> is supplier stated',retrieved_at:'2026-10-09T00:00:00Z'}],candidates:[{name:'Example <events>',website:'https://example.com',source_id:'source',passage:'Dinner <script>',summary:'Scope needs checking',fit:'partial',evidence_state:'supplier_stated'}]}};
   const html=renderResearch({...data,research});
-  assert.match(renderResearch({...data,jurisdiction:'Buyer location requires confirmation'}),/name="location" required minlength="2" maxlength="160" value=""/);
+  assert.match(renderResearch({...data,jurisdiction:'Buyer location requires confirmation'}),/name="location" minlength="2" maxlength="160" value=""/);
   assert.match(html,/Paused/);assert.match(html,/Date unconfirmed/);assert.match(html,/Example &lt;events&gt;/);assert.match(html,/max="200"/);
   const source=researchSource({...data,research},'source');
   assert.match(source,/Dinner &lt;script&gt;/);assert.match(source,/not independent confirmation/);
@@ -114,4 +114,30 @@ test('research preserves incomplete outcomes, exact sources and usage without in
   assert.doesNotMatch(stopped,/data-action="research-handoff"/);
   assert.match(stopped,/disabled>Search available source/);
   assert.match(stopped,/aria-label="Select Example &lt;events&gt;" disabled/);
+});
+
+test('research conversation keeps region suggestions separate and exposes a reviewed media goal',async()=>{
+  const {renderResearch}=await import('../src/agents/research.js');
+  const health={model_configured:true,search:{provider:'replay',configured:true},regionSuggestion:'Dubai',research_categories:['Marketing & Media','Events & Hospitality']};
+  const empty=renderResearch({...data,jurisdiction:'Unconfirmed'},health);
+  assert.match(empty,/Command map suggestion: Dubai/);
+  assert.match(empty,/name="location"[^>]*value=""/);
+  assert.match(empty,/Hypothetical \/ development replay/);
+  assert.match(empty,/Interpretation shares the research allowance/);
+  const research={status:'prepared',reason:'Review before searching',usage:{requests:2},actions:[],state:{goal:'Two photographers for five hours each at a university event',location:'Abu Dhabi',mode:'suppliers',category_group:'Marketing & Media',specific_purchase:'Event photography',initial_minutes:5,remaining_seconds:299.5,limits:{max_requests:12},conversation:[{role:'buyer',text:'two photographers for five hours each'}],intake:{known_details:[{label:'Crew',value:'two photographers'}],unknowns:['Event date']},coverage:[],gaps:[],sources:[],candidates:[]}};
+  const html=renderResearch({...data,research,jurisdiction:'Unconfirmed'},health);
+  assert.match(html,/<h3>Review, then start<\/h3>/);
+  assert.match(html,/>Marketing &amp; Media<\/option>/);
+  assert.match(html,/Crew: two photographers/);
+  assert.match(html,/5 minutes available/);
+  assert.match(html,/Event date/);
+  assert.doesNotMatch(html,/Command map suggestion/);
+});
+
+test('revising a researched goal makes earlier findings review-only until another investigation',async()=>{
+  const {renderResearch}=await import('../src/agents/research.js');
+  const research={status:'prepared',usage:{requests:7},actions:[],state:{draft_changed:true,goal:'Research a changed request',location:'Abu Dhabi',limits:{max_requests:12},remaining_seconds:200,conversation:[],coverage:[],gaps:[],sources:[],candidates:[{name:'Earlier supplier',source_id:'old',passage:'Earlier scope',summary:'Earlier finding',source_type:'page'}]}};
+  const html=renderResearch({...data,research},{model_configured:true});
+  assert.match(html,/revised goal has not been researched/);
+  assert.doesNotMatch(html,/data-action="research-handoff"/);
 });

@@ -6644,3 +6644,52 @@ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,s
 .settings-v2 .sidebar-foot strong { font-size:calc(11px * 1); }
 .buyer-answers { margin:18px 0;padding:16px 0;border-top:1px solid var(--line); }
 .buyer-answers p { margin:10px 0; }
+
+/* Market Research: one inline guide, using the app's appearance and text settings. */
+.settings-v2 .agent-box[aria-expanded="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--white) 92%,var(--teal))}
+.settings-v2 .agent-box small{display:block;margin-top:6px;font-size:calc(10px + var(--reading-step,0px));color:var(--muted)}
+.settings-v2 .architecture-agent-detail[hidden]{display:none}
+.settings-v2 .architecture-agent-detail{scroll-margin-top:72px;margin:16px 0 22px;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.settings-v2 .architecture-agent-heading{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.settings-v2 .architecture-agent-heading h2{font:600 17px/1.4 var(--sans,Inter,Arial,sans-serif)}
+.settings-v2 .architecture-agent-heading p{margin-top:6px;font-size:calc(12px + var(--reading-step,0px));color:var(--muted);max-width:95ch}
+.market-research-explanation{color:var(--ink);font:inherit;line-height:1.6;--accent:var(--teal)}
+.market-research-explanation>section{padding:20px 0;border-bottom:1px solid var(--line)}
+.market-research-explanation :is(h2,h3,p){margin:8px 0 12px}
+.market-research-explanation h2{font-size:calc(17px + var(--reading-step,0px));font-weight:600}
+.market-research-explanation h3{font-size:calc(14px + var(--reading-step,0px));font-weight:600}
+.market-research-explanation p{max-width:100ch}
+.market-research-explanation .mr-number{font-size:calc(10px + var(--reading-step,0px));letter-spacing:.08em;color:var(--teal);margin-bottom:6px}
+.market-research-explanation .mr-table-wrap{overflow-x:auto}
+.market-research-explanation table{border-collapse:collapse;width:100%;margin:14px 0;font-size:calc(12px + var(--reading-step,0px))}
+.market-research-explanation :is(th,td){padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.market-research-explanation th{font-size:calc(11px + var(--reading-step,0px));background:color-mix(in srgb,var(--paper) 92%,var(--teal))}
+.market-research-explanation td:first-child{font-weight:600;width:18%}
+.market-research-explanation :is(ul,ol){padding-left:22px}
+.market-research-explanation li{margin:7px 0}
+.market-research-explanation .mr-badge{font-size:calc(10px + var(--reading-step,0px));color:var(--teal)}
+.market-research-explanation .mr-proposed{color:var(--gold)}
+.market-research-explanation .mr-example,.market-research-explanation .mr-notice{padding:12px 14px;margin:12px 0;border-left:2px solid var(--teal);background:color-mix(in srgb,var(--white) 94%,var(--teal))}
+.market-research-explanation .mr-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.market-research-explanation pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace;padding:12px;background:var(--paper)}
+.market-research-explanation .mr-detail-block{margin:20px 0;padding-top:8px;border-top:1px solid var(--line)}
+.market-research-explanation .mr-diagram{margin:20px 0}
+.market-research-explanation .mr-diagram-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:9px}
+.market-research-explanation .mr-diagram-head h3{margin:0}
+.market-research-explanation .mr-diagram-status,.market-research-explanation figcaption{font-size:calc(11px + var(--reading-step,0px));color:var(--muted)}
+.market-research-explanation .mr-diagram-sheet{padding:10px 4px;background:var(--panel);border:1px solid var(--line)}
+.market-research-explanation .mr-diagram svg{display:block;width:100%;height:auto;max-width:1000px;margin:auto}
+.market-research-explanation figcaption{margin-top:9px;max-width:110ch}
+.market-research-explanation .mr-diagram-legend{display:flex;gap:16px;margin-bottom:9px;font-size:calc(10px + var(--reading-step,0px));color:var(--muted)}
+.market-research-explanation svg rect[fill="#f1f7f4"]{fill:color-mix(in srgb,var(--panel) 90%,var(--teal))}
+.market-research-explanation svg rect[fill="#fff9ee"]{fill:color-mix(in srgb,var(--panel) 90%,var(--gold))}
+.market-research-explanation svg :is(rect[fill="white"],rect[fill="#fff"],polygon[fill="#fff"]){fill:var(--panel)}
+.market-research-explanation svg :is(rect[fill="#f8faf9"],rect[fill="#f1f3f5"],rect[fill="#f5f6f7"]){fill:var(--paper)}
+.market-research-explanation svg text:not([style*="fill:"]){fill:var(--ink)}
+.market-research-explanation svg :is(.mr-label,.mr-state){fill:var(--muted)}
+.market-research-explanation .mr-help-marker{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--muted);font-size:calc(11px + var(--reading-step,0px));cursor:help}
+.market-research-explanation .mr-help-text{display:none;font-size:calc(12px + var(--reading-step,0px));color:var(--muted)}
+.market-research-explanation .mr-term-help:not([data-dismissed]):is(:hover,:focus-within) .mr-help-text{display:inline}
+
+.market-research-explanation .mr-diagram-sheet{overflow-x:auto}
+.market-research-explanation .mr-diagram svg{width:100%;max-width:1000px;font-family:Inter,Arial,sans-serif}

@@ -33,13 +33,14 @@ function harness(save) {
   const saveButton=button({'data-project-save':true});
   const reset=button({'data-project-reset':true});
   const palette=button({}, {projectChoice:'palette',value:'slate-mandarin'});
-  const dialog={open:false,querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},showModal(){this.open=true;},close(){this.open=false;}};
+  const logo=button({}, {projectChoice:'logo',value:'modern'});
+  const dialog={open:false,querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},showModal(){this.open=true;},close(){this.open=false;}};
   globalThis.document={documentElement:r,createElement:()=>dialog,body:{append(){}},querySelector:()=>cancel};
   globalThis.window={matchMedia:()=>({matches:false,addEventListener(){}})};
   globalThis.localStorage={getItem:()=>null,setItem:(k,v)=>writes.push([k,JSON.parse(v)])};
   let values={...profile};
   const controller=createWorkspaceAppearance({readProfile:()=>values,saveProfile:async patch=>{await save(patch);values={...values,...patch};},canOpen:()=>true,onSaved:message=>messages.push(message)});
-  return {r,dialog,controller,status,writes,messages,buttons,cancel,saveButton,reset,palette,click:b=>listeners.click({target:b}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
+  return {r,dialog,controller,status,writes,messages,buttons,cancel,saveButton,reset,palette,logo,click:b=>listeners.click({target:b}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
 }
 test('preview, defaults and Escape do not save or alter the profile',async()=>{
   const h=harness(()=>{throw new Error('Unexpected save');});
@@ -79,5 +80,19 @@ test('unavailable browser storage keeps the saved profile and session appearance
     assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspacePalette,'slate-mandarin');
     assert.match(h.messages[0],/this session.*storage is unavailable/);
     h.controller.refresh();assert.equal(h.r.dataset.workspacePalette,'slate-mandarin');
+  } finally {h.cleanup();}
+});
+
+test('logo preview cancels, saves locally, and survives a canvas change without adding profile fields',async()=>{
+  const h=harness(async()=>{});
+  try {
+    h.controller.open(h.cancel);await h.click(h.logo);
+    assert.equal(h.r.dataset.workspaceLogo,'modern');assert.equal(h.writes.length,0);
+    h.escape();assert.equal(h.r.dataset.workspaceLogo,'elegant');
+    h.controller.open(h.cancel);await h.click(h.logo);await h.click(h.saveButton);
+    assert.equal(h.writes[0][1].logo,'modern');assert.equal(h.r.dataset.workspaceLogo,'modern');
+    h.controller.setAppearanceMode('dark');assert.equal(h.writes.at(-1)[1].logo,'modern');
+    h.controller.reset();assert.equal(h.r.dataset.workspaceLogo,'elegant');
+    assert.equal(normalizeWorkspaceAppearance({logo:'injected'}).logo,'elegant');
   } finally {h.cleanup();}
 });

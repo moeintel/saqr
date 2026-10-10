@@ -1,0 +1,18 @@
+--- before/docs/governance/implementation/CHAT_COORDINATION.json
++++ after/docs/governance/implementation/CHAT_COORDINATION.json
+@@ -75,5 +75,14 @@
+       }
+     }
+   },
+-  "updatedAt": "2026-10-09T23:26:17.418127+00:00"
++  "updatedAt": "2026-10-09T23:26:17.418127+00:00",
++  "theme_branding_followup": {
++    "date": "2026-10-10",
++    "chat": "01a11c1a-7c33-78d2-89df-c1ba73338998",
++    "authority": "docs/governance/implementation/theme-branding-shell-2026-10-10/APPROVED_SCOPE.json",
++    "scope": "User explicitly assigned theme/logo/Branding/Command alignment and AI project frame changes to this chat after prior design chat completed.",
++    "preserves": "All previous Research and merged Appearance work, core icon, selected concept source, academic documents/exports and runtime records.",
++    "git": "Local scoped edits only. No reset, stash, cleanup, staging, commit, pull or push.",
++    "checkpoint": "/Users/moe/.codex/checkpoints/saqr-theme-20261010-034346"
++  }
+ }

@@ -1,0 +1,16 @@
+{
+  "request": "Plain-language Market Research explanation, opened inside Settings Architecture & agents; a few optional ! definitions.",
+  "before": "Market Research opens the generic agent-info dialog with historical snapshots.",
+  "after": "Click Market Research to expand/collapse one guide within the page. No dialog, navigation or backend/model call. Full explanation has no nested disclosures. Three optional definitions appear in the text on hover/focus.",
+  "required_changes": [
+    "web/src/app.js",
+    "web/src/settings-center.js",
+    "web/src/styles.css",
+    "web/src/agents/market-research-explanation.js",
+    "web/tests/settings-experience.test.js"
+  ],
+  "layout_detail": "The existing architecture card uses the full content width for readable diagrams. Existing supplementary Settings information follows below it. Desktop layout only.",
+  "preserved": "Other four agent dialogs, approved snapshots, agent behavior, integrations, permissions, locked source, research methods and brand.",
+  "approval_status": "User approved on 2026-10-10; applied and verified. See SETTINGS_APPROVAL.json and SETTINGS_APPLIED.diff.",
+  "optional_excluded": "Provider activation, research feature implementation, changes to other agents, global Settings redesign, PDF exports."
+}

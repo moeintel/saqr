@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-10",
+  "scope": "APPROVED_SCOPE.json",
+  "checks": {
+    "backend": "239 passed; one existing Starlette warning",
+    "frontend": "128 passed",
+    "syntax": "passed",
+    "build": "passed",
+    "git_diff_check": "passed"
+  },
+  "browser": {
+    "map_starting_size": {
+      "width": 622.921875,
+      "panel_height": 502.9453125,
+      "activity_bottom_delta_px": 0
+    },
+    "map_maximum_expanded_sidebar": {
+      "width": 689,
+      "panel_height": 689.3828125,
+      "hero_width": 280,
+      "hero_height": 280.0546875,
+      "activity_bottom_delta_px": 0
+    },
+    "pointer_drag": {
+      "canvas": "688 \u00d7 373",
+      "activity_bottom_delta_px": 0
+    },
+    "larger_text_and_comfortable_density": {
+      "activity_bottom_delta_px": 0,
+      "work_rows": "Scroll within the card; no clipped actions"
+    },
+    "icons_sidebar_maximum_map": {
+      "activity_bottom_delta_px": 0
+    },
+    "logo": "Elegant and Modern live preview; Cancel rollback; Save/reload; palette and dark mode; shared 4px padding in Command and AI frame",
+    "tabs": [
+      "Master Proposal",
+      "Academic plan",
+      "AI in Production",
+      "Applied NLP",
+      "Supporting Appendix"
+    ],
+    "navigation": "Main and Settings entries; keyboard tab switching; refresh a course tab; return to originating Settings; logo returns home",
+    "download": "Saved HTML matches the controlled portable source byte for byte; image and two fonts embedded",
+    "console": "No final errors or warnings"
+  },
+  "resolved_during_audit": [
+    "Replaced blocked iframe with inline concept markup without changing server restrictions",
+    "Raised dark logo sample contrast",
+    "Corrected higher-specificity sidebar padding that suppressed the requested right shift",
+    "Preserved origin return parameters when selecting AI project in its sidebar",
+    "Used the existing local document Inter face for Modern logo in the AI frame"
+  ],
+  "preservation": {
+    "original_working_files_retained": 428,
+    "existing_files_changed_in_this_scope": [
+      "brand/BRAND_LOCK.json",
+      "docs/governance/implementation/CHAT_COORDINATION.json",
+      "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+      "web/src/ai-project/boot.js",
+      "web/src/ai-project/index.html",
+      "web/src/ai-project/project-appearance.js",
+      "web/src/app.js",
+      "web/src/brand-home.css",
+      "web/src/cases/desk.js",
+      "web/src/components/workspace-appearance.js",
+      "web/src/index.html",
+      "web/src/settings-center.js",
+      "web/src/settings-definition.js",
+      "web/src/workspace-appearance.css",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/command-refinement.test.js",
+      "web/tests/settings-experience.test.js",
+      "web/tests/workspace-appearance.test.js"
+    ],
+    "active_AI_copy_hashes": 27,
+    "master_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "brand_predecessor": "brand/history/BRAND_LOCK.v14.1.json",
+    "core_icon_sha256": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+    "runtime_cases": "Six visible main cases; no sourcing data changes",
+    "git": "No staging, commit, pull, push, reset, stash or cleanup"
+  },
+  "proofs": [
+    "command.png",
+    "command-maximum-map.png",
+    "branding.png",
+    "logo-choices.png",
+    "ai-project.png"
+  ],
+  "limitations": [
+    "Logo/palette/density remain browser-local presentation extras; supported profile fields retain existing server persistence.",
+    "Five document content and historical exports preserved; no new PDFs/PPTs generated."
+  ],
+  "private_checkpoint": "/Users/moe/.codex/checkpoints/saqr-theme-20261010-034346"
+}

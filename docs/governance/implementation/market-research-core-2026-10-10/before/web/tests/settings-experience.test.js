@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import {settingsGroups,settingsPages,resolveSettingsRoute,searchSettings,canReadSettings,configurationPayload,academicRunPayload,architecture} from '../src/settings-definition.js';
+import {renderSettingsCenter,renderSettingsDialog} from '../src/settings-center.js';
+
+const personal={values:{visual_style:'precision',appearance:'light',text_scale:'large',reduced_motion:false,assistant:'mira',start_destination:'command',last_workspace:'desk'},legacy_imported:true};
+const admin={runtime:{operating_scope:{category:'Event photography services',jurisdiction:'Abu Dhabi, UAE',primary_language:'en'},session_minutes:480},permissions:['membership:manage','config:draft','config:validate','release:activate'],people:[],identity:{session_minutes:480},configurations:[{id:'active',version:2,status:'active',reason:'Approved category',config:{operating_scope:{category:'Event photography services',jurisdiction:'Abu Dhabi, UAE',primary_language:'en'},session_minutes:480,retention:{case_days:365,access_audit_days:365,research_days:730},integrations:{search:{enabled:false,provider:'replay'},mailbox:{enabled:false,provider:'sandbox'}},release:{external_actions:'disabled'}}}],integrations:{model:{configured:false},search:{provider:'replay',active:false},mailbox:{provider:'sandbox',active:false}},operations:{external_actions:'disabled'},release_gates:[],access_audit:[]};
+const roles=['workspace_admin','operator','data_owner','release_owner','researcher','reviewer','buyer'];
+const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
+const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
+
+test('all 15 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+  assert.equal(Object.keys(settingsPages).length,15);
+  for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
+  assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
+  assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});
+  assert.equal(resolveSettingsRoute('academic',null,'settings','#academic-runs').section,'runs');
+  assert.equal(resolveSettingsRoute('personal',null,'settings','#admin-scope').section,'scope');
+  assert.equal(resolveSettingsRoute('invalid','../../secrets').section,'appearance');
+  assert.equal(resolveSettingsRoute('personal','','settings','#constructor').section,'appearance');
+  assert.deepEqual(searchSettings('market search').flatMap(g=>g.pages),['integrations']);
+  assert.deepEqual(searchSettings('nonexistent capability'),[]);
+});
+test('Settings reads respect independent responsibilities; admin has no trace/research authority',()=>{
+  assert.equal(canReadSettings('people',['workspace_admin']),true);
+  assert.equal(canReadSettings('operations',['workspace_admin']),false);
+  assert.equal(canReadSettings('architecture',['workspace_admin']),false);
+  assert.equal(canReadSettings('operations',['buyer']),true);
+  assert.equal(canReadSettings('scope',['buyer']),false);
+  const denied=render('scope',{roles:['buyer']});
+  assert.match(denied,/Permission required/);
+  assert.doesNotMatch(denied,/Event photography services|data-settings-action="configuration"/);
+  const readOnly=render('scope',{roles:['data_owner'],administration:{...admin,permissions:[]}});
+  assert.match(readOnly,/Event photography services/);
+  assert.doesNotMatch(readOnly,/data-settings-action="configuration"/);
+});
+test('configuration payload changes only approved editable fields and preserves external gates',()=>{
+  const base=admin.configurations[0].config;
+  const before=structuredClone(base);
+  const payload=configurationPayload({reason:'Longer local retention',category:base.operating_scope.category,jurisdiction:base.operating_scope.jurisdiction,session_minutes:'480',case_days:'730',access_audit_days:'365',research_days:'730'},base);
+  assert.equal(payload.config.retention.case_days,730);
+  assert.deepEqual(payload.config.integrations,base.integrations);
+  assert.deepEqual(payload.config.release,base.release);
+  assert.deepEqual(base,before);
+  assert.equal(payload.config.operating_scope.primary_language,'en');
+});
+test('run payload uses server allowlist, seed zero and optional exact IDs',()=>{
+  const payload=academicRunPayload({job_key:'production_local_replay',random_seed:'0',objective:'Check local replay',limitations:'No provider load'},academic.registry.allowed_jobs);
+  assert.deepEqual(payload,{track:'ai_in_production',job_key:'production_local_replay',dataset_snapshot_id:null,reviewer_assignment_ids:[],objective:'Check local replay',limitations:'No provider load',random_seed:0});
+  assert.throws(()=>academicRunPayload({job_key:'train_capstone'},academic.registry.allowed_jobs),/allowlisted/);
+});
+test('task pages show saved preferences, complete evidence and no simulated connection controls',()=>{
+  assert.match(render('comfort'),/data-setting-key="text_scale" data-setting-value="large" aria-pressed="true"/);
+  assert.match(render('comfort'),/src="\/src\/assets\/mira-idle.png"/);
+  assert.match(render('integrations'),/Secret values never enter or return/);
+  assert.doesNotMatch(render('integrations'),/<input(?! id="settings-search")|Connect provider|type="password"/);
+  assert.match(render('runs'),/Concept proxy did not beat lexical/);
+  assert.match(render('runs'),new RegExp('b'.repeat(64)));
+  assert.match(render('results'),/not executed/);
+  assert.match(render('sources'),/href="\/api\/research-evidence\/artifacts\/nlp-result"/);
+  assert.doesNotMatch(render('sources'),/href="[^"]*SAQR_MASTER/);
+});
+test('each page renders separately without long hidden forms; dialogs perform one reviewed operation',()=>{
+  for(const section of Object.keys(settingsPages))assert.match(render(section,{systemRecord:{cases:[]}}),new RegExp(settingsPages[section].name.replaceAll('&','&amp;')));
+  assert.doesNotMatch(render('people'),/<form/);
+  assert.doesNotMatch(render('scope'),/<form/);
+  assert.doesNotMatch(render('datasets'),/<form/);
+  const dialog=renderSettingsDialog('configuration',{administration:admin});
+  assert.match(dialog,/Review draft/);
+  assert.doesNotMatch(dialog,/Activate version/);
+  const run=renderSettingsDialog('run',{academic});
+  assert.match(run,/name="random_seed" value="0"/);
+  assert.doesNotMatch(run,/<select name="dataset_snapshot_id"[^>]*required/);
+});
+test('trace retains recorded zeros, missing measurements and protected recovery role',()=>{
+  const record={case:{id:'qa-case',title:'QA fixture',requirement_version:1,authority_version:1},model_calls:[{model_id:'test',latency_ms:0,input_units:null,cost:null}],actions:[],interventions:[],outbox:[],activity:[]};
+  const html=render('operations',{roles:['buyer'],administration:null,systemRecord:record});
+  assert.match(html,/Latency · ms<\/dt><dd>0/);
+  assert.match(html,/Not measured/);
+  assert.doesNotMatch(html,/data-settings-action="recovery"/);
+  assert.match(html,/QA fixture/);
+});
+test('academic denial omits approval and execution controls; error text is escaped',()=>{
+  assert.doesNotMatch(render('datasets',{roles:['researcher']}),/data-settings-action="dataset-decision"/);
+  assert.doesNotMatch(render('runs',{roles:['data_owner']}),/data-settings-action="run-step"|data-settings-action="run"/);
+  assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
+});
+test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',import.meta.url));
+  assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
+  const text=master.toString();
+  assert.ok(text.includes(architecture.question));
+  assert.equal(architecture.roles.length,5);assert.equal(architecture.responses.length,7);
+  for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(text.includes(responsibility));}
+  const protocol=JSON.parse(readFileSync(new URL('../../evaluations/acc/variants.json',import.meta.url)));
+  assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
+});
+
+test('Market Research explanation is inline, access-controlled and separates current behavior from proposals',()=>{
+  const html=render('architecture');
+  assert.match(html,/data-settings-action="research-architecture"[^>]*aria-expanded="false" aria-controls="market-research-architecture"/);
+  assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
+  assert.match(html,/Built today · live search needs a connection/);
+  assert.match(html,/Proposed changes · not implemented/);
+  assert.equal((html.match(/class="mr-help-marker"/g)||[]).length,3);
+  assert.doesNotMatch(html,/<iframe|<dialog|<details/);
+  assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
+});
+
+test('expanding Market Research preserves navigation and unsaved state without calling the API',async()=>{
+  const panel={hidden:true};
+  const control={dataset:{settingsAction:'research-architecture'},expanded:'false',getAttribute(){return this.expanded;},setAttribute(name,value){assert.equal(name,'aria-expanded');this.expanded=value;}};
+  const context=vm.createContext({document:{getElementById:()=>panel},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
+  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+  vm.runInContext(source+'\nthis.guide={state,handleSettingsAction};',context);
+  const {state,handleSettingsAction}=context.guide;
+  state.page='settings';state.settingsPage='architecture';state.dirty=true;state.settingsDirty=true;
+  for(const expectedHidden of [false,true]){
+    await handleSettingsAction(control);
+    assert.equal(panel.hidden,expectedHidden);
+    assert.equal(control.expanded,String(!expectedHidden));
+    assert.equal(state.page,'settings');assert.equal(state.settingsPage,'architecture');
+    assert.equal(state.dirty,true);assert.equal(state.settingsDirty,true);
+  }
+});

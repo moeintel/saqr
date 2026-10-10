@@ -1,0 +1,139 @@
+{
+  "status": "Proposed capability scope; not approved or implemented",
+  "date": "2026-10-10",
+  "request": "Proofread the concept itself and agree final scope before implementation",
+  "review_artifact": "final-scope.html",
+  "wording_diff": "FINAL_SCOPE_WORDING.diff",
+  "five_jobs": [
+    "Question-led research within the current brief",
+    "Discover suppliers beyond familiar names",
+    "Investigate candidates with appropriate source evidence",
+    "Reuse relevant permitted saved passages",
+    "Return a useful research package and route unresolved questions"
+  ],
+  "result_contract": [
+    "Market view",
+    "Candidate-to-requirement evidence table",
+    "Questions with owners and next actions",
+    "Outcome: ready findings, waiting, or partial with reason",
+    "Source/action/plan/usage record"
+  ],
+  "technical_baseline": [
+    "Existing discovery boundary; bounded Tavily-reference versus Brave-candidate comparison with the same owned reader and agreed cases. Select one passing provider before live release; no automatic provider routing.",
+    "Existing HTTPX plus evaluated Trafilatura for controlled selected-source reading",
+    "SQLite FTS5/BM25 over permitted saved passages in the same store",
+    "K2 through existing Model Service; existing assessment, ACC, worker and controls",
+    "Meaning-based search, hybrid search and reranking are evaluation candidates, not default release requirements"
+  ],
+  "release_gates": [
+    "Authentic permitted category, jurisdiction, primary language, schema and reviewer; services-first sequencing requires separate explicit amendment",
+    "Working released discovery provider and source/result retention permissions",
+    "Agreed reviewed test set, quality/effort/time/cost targets and operating limits before final evaluation"
+  ],
+  "exclusions": [
+    "Whole-web index, general bulk crawler, default browser reader",
+    "Broad live category/jurisdiction/language expansion and dedicated government connectors",
+    "Qualification changes, benchmark collection, new message authority and automatic mailbox research resumption",
+    "Extra production models, vector infrastructure, routing, training and learned ACC",
+    "Global redesign, mobile/tablet, ERP, awards, signing and payments"
+  ],
+  "required_synchronization": [
+    "Preserved next authority version, governance and active-copy manifest",
+    "Research backend/contracts/storage/worker and focused tests",
+    "Existing research/source/allowance/handoff UI plus Settings explanation",
+    "Evaluation, operating docs, README and implementation-status records",
+    "Affected active Master/Production/academic explanations and approved-design exports"
+  ],
+  "baseline_head": "fa627bc22ddd5db7bea4225ccdfbd1f0876f1985",
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+    "docs/governance/reference-v1.4/SOURCE_LOCK.json": "4b89d0fd08b3e12f329707bd30fae730e215c55d3d51a09b31d36b8f5e2f0f65",
+    "docs/governance/reference-v1.4/ACTIVE_COPY_MANIFEST.json": "75d5f9b6152a72df1c4a4d5ca76a8a2a51c249264366765815310fb6b899eb7f",
+    "docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md": "9d3617f9bf80f291c162904c777f4ac06a39ec6714eb04285084c3a16a5899a0",
+    "backend/src/saqr/workflows/market_research.py": "3d18a5e7116a9b78f0135f47086a59805e17007f5889c04d80eacbf9a2a955be",
+    "backend/src/saqr/workflows/research_methods.py": "572f95f723fcf355e7d3d19ce97d488a21b4e1d97ad5ad1a2aafc5a4df7fa035",
+    "backend/src/saqr/evidence/reuse.py": "de9428a2fd7605a7629cbee2487fa7d98438074dfe46e36431700904e0a39983",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "web/src/app.js": "af9639b36afd3c15ea51c557cf3b0627c3a594037696f814a505c2fb9bb96185",
+    "web/src/settings-center.js": "2358cd9293d83bc7ef5f586a8354b82e3f9eb2fa000702adcd6fddc42068e26c",
+    "web/src/styles.css": "304f38bbfd00dfb16a781eb554b1791055332760ce862596c9c62fc5a4cd969f",
+    "web/src/agents/market-research-explanation.js": "49f11a050cfadb13eb92ef6882e1d7672d81fb6ea01343a24d4e84b342d1be33",
+    "web/tests/settings-experience.test.js": "0ff68feccbd503ee6298cf75ba8fdf97faf5809230607736c7a9b76b241132f9",
+    "docs/reviews/2026-10-10-market-research-foundation/index.html": "3ca2529d5b49174a6036e310b3ca67b5e1e0192a6ca9154f87a4ae67f3bfd6b3"
+  },
+  "existing_tracked_changes": [
+    "web/src/app.js",
+    "web/src/settings-center.js",
+    "web/src/styles.css",
+    "web/tests/settings-experience.test.js"
+  ],
+  "verification": {
+    "product_and_locked_source_unchanged": true,
+    "html_validity_and_browser": "Passed structure, ID/ARIA, SVG and visual checks.",
+    "primary_sources_checked": [
+      "https://www.acquisition.gov/far/10.002",
+      "https://docs.tavily.com/documentation/api-reference/introduction",
+      "https://brave.com/search/api/",
+      "https://www.python-httpx.org/",
+      "https://trafilatura.readthedocs.io/en/latest/",
+      "https://www.sqlite.org/fts5.html#the_bm25_function",
+      "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+    ],
+    "html_unique_ids_and_aria_refs": true,
+    "svg_xml_valid": true,
+    "one_continuous_page": true,
+    "main_sections": 5,
+    "static_diagrams": 2,
+    "help_markers": 1,
+    "nested_disclosures": 0,
+    "product_tests": "Not repeated; this turn changes only separate review artifacts. The previously verified Settings implementation is byte-preserved.",
+    "capability_scope_approval": "Pending",
+    "pilot_category_answer": "Pending; no category or sequence change inferred.",
+    "browser_checks": [
+      "Five continuous sections, two static diagrams, no nested disclosures.",
+      "One optional ! definition works with keyboard focus and Escape.",
+      "Tables fit the tested 1280px desktop viewport; document width 1265px.",
+      "Diagram labels fit their nodes without crowding.",
+      "No console warnings or errors."
+    ],
+    "browser_preview": "http://127.0.0.1:4322/final-scope.html#capability-scope",
+    "screenshots": [
+      "final-scope-flow.png",
+      "final-scope-table.png"
+    ]
+  },
+  "plan_and_reuse_guards": [
+    "Preserve replaced plan questions and reasons; do not drop mandatory requirements to declare completion",
+    "Preserve current category/jurisdiction/access/reuse filters before query-relevant ranking"
+  ],
+  "adaptation_boundary": "Five capabilities, not five compulsory steps. Known-supplier gaps and focused questions can skip discovery and return concise supported answers. Broader discovery uses the full relevant result package; avoid empty UI sections.",
+  "read_only_findings": [
+    {
+      "issue": "Brief/research responsibility overlap",
+      "basis": "Master v1.4 Section 5 specialist responsibilities; original review purpose"
+    },
+    {
+      "issue": "Internal-only milestone must not substitute for delivered external discovery",
+      "basis": "Master v1.4 Sections 2 and 4; current review build order"
+    },
+    {
+      "issue": "Completion needs useful answers and honest reasons, not only a next-action list",
+      "basis": "Approved methods and ready_supported/_apply_decision in current workflow"
+    },
+    {
+      "issue": "Current plan is fixed and saved-evidence selection is primarily recent samples",
+      "basis": "market_research.py::_apply_decision and _model_request; research_methods.py::prepare_records; evidence/reuse.py"
+    },
+    {
+      "issue": "Service-first category sequencing is unresolved",
+      "basis": "Master v1.4 Section 2 Scope of first implementation; events example is illustrative"
+    }
+  ],
+  "artifacts": {
+    "final-scope.html": "fb4e1b214a668f1d5d9ce4feb70bb225f68585c589ff2668ab34c81d328e089e",
+    "FINAL_SCOPE_WORDING.diff": "58bb4557b28d931a83bbace6b8cb4aa19ac5ed4b20aee553d0aa1a8160fbca5f",
+    "final-scope-flow.png": "a179bcbdc1dc2f7a78bbc0b519dac2366e6acacd80821ff495eee0fd2c204b22",
+    "final-scope-table.png": "f646c17573c7533ab0821e58cd5a025432e004957a1eb020a18340cf6b39c8f4"
+  }
+}

@@ -48,11 +48,13 @@ from saqr.contracts.schemas import (
 )
 from saqr.controls.access import AccessService, Principal
 from saqr.controls.identity import AuthSettings, IdentityService
+from saqr.contracts.schemas import AgentConversationInput
+from saqr.workflows.agent_conversation import converse
 from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
-from saqr.contracts.research import ResearchStart, ResearchControl, ResearchCandidate, ResearchAnswer
+from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer
 from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
@@ -219,7 +221,7 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if method == "GET":
                 return "case:view", case_id
-            if suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/control"}:
+            if suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
                 return "case:control", case_id
             return "case:operate", case_id
         return "authenticated", None
@@ -416,6 +418,8 @@ def create_app(
         identity.clear_session_cookies(response)
         return response
 
+    from saqr.workflows.research_intake import CATEGORIES
+
     @app.get("/api/runtime-status")
     def runtime_status() -> dict[str, Any]:
         return {
@@ -427,6 +431,7 @@ def create_app(
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
+            "research_categories": list(CATEGORIES),
             "validated_scope": {
                 "category": declared_scope["category"],
                 "jurisdiction": declared_scope["jurisdiction"],
@@ -518,6 +523,7 @@ def create_app(
                 "active_sessions": int(active_sessions),
                 "mailbox": "sandbox",
                 "external_actions": "disabled",
+            "research_categories": list(CATEGORIES),
                 "recovery_permission": "operator_only",
             },
             "release_gates": [
@@ -1062,9 +1068,17 @@ def create_app(
         row['pages'] = read_json(row.pop('pages_json'), [])
         return row
 
+    @app.post("/api/cases/{case_id}/agents/{agent}/conversation")
+    def agent_conversation(case_id: str, agent: Stage, payload: AgentConversationInput, repository: Repo, workflow: Flow):
+        return converse(repository, workflow.model, case_id, agent, payload.model_dump())
+
     @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
     def run_document_agent(case_id: str, agent: Stage, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
         return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
+
+    @app.post('/api/cases/{case_id}/agents/research/prepare')
+    def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow):
+        return workflow.research.prepare(case_id, payload.model_dump())
 
     @app.post('/api/cases/{case_id}/agents/research/start')
     def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow):
@@ -1267,11 +1281,9 @@ def create_app(
     return app
 
 
-app = create_app()
-
 
 def run() -> None:
     """Start the local Saqr API and buyer workspace."""
     import uvicorn
 
-    uvicorn.run("saqr.api.app:app", host="127.0.0.1", port=4310, reload=False)
+    uvicorn.run("saqr.api.app:create_app", factory=True, host="127.0.0.1", port=4310, reload=False)

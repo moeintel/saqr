@@ -1,0 +1,105 @@
+/* One desktop specialist workspace. Theme, reading scale and navigation are shared. */
+.specialist-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:500 22px/1 Inter,sans-serif}
+.specialist-avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
+.specialist-avatar.avatar-small{width:25px;height:25px;border-radius:7px;font-size:16px}
+.specialist-avatar.avatar-hero{width:60px;height:60px;border-radius:17px;font-size:30px;margin:0 auto 18px}
+html[data-visual-style] .editorial-v2 .agent-landing{display:block;max-width:1080px;margin:0 auto;padding:20px 28px 40px;min-height:calc(100vh - 45px);border:0;background:none}
+.agent-landing-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+html[data-visual-style] .editorial-v2 .agent-workspace-nav{display:flex;align-items:center;justify-content:center;gap:5px;border:0;padding:5px;margin:0 auto 22px;max-width:800px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+html[data-visual-style] .editorial-v2 .agent-workspace-nav button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;padding:7px 9px;border:0;border-radius:6px;color:var(--muted);font:500 calc(11px + var(--reading-step,0px))/1.4 Inter,sans-serif;background:transparent;white-space:nowrap}
+html[data-visual-style] .editorial-v2 .agent-workspace-nav button[aria-current="page"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #00000008}
+html[data-visual-style] .editorial-v2 .agent-start{width:min(100%,700px);margin:46px auto 0}
+.agent-welcome{text-align:center;margin-bottom:25px}
+html[data-visual-style] .editorial-v2 .agent-welcome h1{font:400 calc(30px + var(--reading-step,0px))/1.25 var(--workspace-heading-face,Inter),Georgia,serif;letter-spacing:-.02em;margin:10px 0}
+.agent-welcome p{max-width:510px;margin:0 auto;color:var(--muted);line-height:1.65}
+html[data-visual-style] .editorial-v2 .agent-composer{padding:0;border:1px solid var(--line);background:var(--white);border-radius:12px;box-shadow:0 3px 12px #142a3b05;overflow:hidden;margin:0}
+html[data-visual-style] .editorial-v2 .agent-composer textarea{display:block;width:100%;border:0;background:transparent;color:var(--ink);padding:18px 18px 10px;min-height:90px;resize:vertical;box-shadow:none;font:400 calc(13px + var(--reading-step,0px))/1.7 Inter,sans-serif;border-radius:0}
+html[data-visual-style] .editorial-v2 .agent-composer:focus-within{outline:2px solid var(--muted);outline-offset:2px}
+.agent-composer-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 12px 12px 18px}
+.agent-composer-footer>span{font-size:calc(10px + var(--reading-step,0px));color:var(--muted)}
+.agent-composer .form-error{margin:0 18px 12px}
+.agent-task-details{padding:0 18px;font-size:calc(11px + var(--reading-step,0px));color:var(--muted)}
+.agent-task-details .agent-fields{padding:12px 0 0}
+.agent-starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+html[data-visual-style] .editorial-v2 .agent-starters button{padding:8px 11px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:calc(11px + var(--reading-step,0px));text-align:left;line-height:1.5}
+.agent-start-note{margin:14px 0 24px;color:var(--muted);line-height:1.6}
+.agent-saved-cases{border-top:1px solid var(--line);padding-top:16px}
+.agent-saved-cases summary{font-size:calc(11px + var(--reading-step,0px));color:var(--muted);cursor:pointer}
+.agent-saved-cases summary span{margin-left:5px;border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.agent-saved-cases form{display:flex;gap:10px;margin-top:12px}
+.agent-saved-cases select{flex:1;min-width:0}
+html[data-visual-style] .editorial-v2 .agent-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 15px}
+.agent-heading>div{display:flex;align-items:center;gap:12px}
+html[data-visual-style] .editorial-v2 .agent-heading h2{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 4px;letter-spacing:-.01em}
+html[data-visual-style] .editorial-v2 .agent-heading p{max-width:670px;margin:0;font-size:calc(11px + var(--reading-step,0px));line-height:1.6;color:var(--muted)}
+html[data-visual-style] .editorial-v2 .agent-workspace{max-width:1120px;margin:0 auto;padding-top:18px}
+html[data-visual-style] .editorial-v2 .agent-brief-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:calc(10px + var(--reading-step,0px));border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 22px;background:none;color:var(--muted)}
+.specialist-conversation{max-width:800px;margin:0 auto 25px}
+.conversation-empty{padding:15px 4px 24px}
+.conversation-empty h3{font:500 calc(22px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:0 0 12px}
+.conversation-empty p{max-width:680px;margin:0 0 6px;line-height:1.7}
+.conversation-empty small{color:var(--muted)}
+.conversation-messages{max-height:520px;overflow-y:auto;scrollbar-width:thin;padding:0 4px}
+.conversation-turn{margin:0 0 24px}
+.buyer-message{margin:0 0 20px 16%;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.specialist-message{padding:0 0 0 2px}
+.conversation-turn :is(.buyer-message,.specialist-message)>span{display:block;color:var(--muted);font-size:calc(10px + var(--reading-step,0px));font-weight:600;margin:0 0 6px}
+.conversation-turn p{white-space:pre-wrap;margin:0 0 8px;line-height:1.75;font-size:calc(12px + var(--reading-step,0px));overflow-wrap:anywhere}
+.specialist-message small{display:block;color:var(--muted);font-size:calc(10px + var(--reading-step,0px));margin-top:8px}
+.agent-role-tools{border-top:1px solid var(--line);margin:0;padding:18px 0}
+.agent-role-tools>summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bottom:18px}
+html[data-visual-style] .editorial-v2 .command-agent{position:relative;border-radius:9px;border:1px solid var(--line);padding:16px 13px 12px;background:var(--white);box-shadow:0 1px 2px #142a3b05;overflow:hidden;gap:8px}
+.command-agent:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--copper,var(--muted));opacity:.6}
+html[data-visual-style] .editorial-v2 .command-agent-title{gap:9px;align-items:center}
+html[data-visual-style] .editorial-v2 .command-agent-title strong{font:500 calc(15px + var(--reading-step,0px))/1.3 var(--workspace-heading-face,Inter),Georgia,serif}
+html[data-visual-style] .editorial-v2 .command-agent>small{font-size:calc(9px + var(--reading-step,0px));border:1px solid var(--line);border-radius:4px;padding:3px 5px;width:fit-content;color:var(--muted)}
+html[data-visual-style] .editorial-v2 .command-agent>b{font-size:calc(10px + var(--reading-step,0px));font-weight:500;margin-top:2px}
+.agent-persona-dialog{width:650px;max-height:85vh;overflow:auto;padding:24px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 80px #0003}
+.agent-persona-dialog::backdrop{background:#07141b66}
+.agent-persona-dialog header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.agent-persona-dialog h2{font:500 23px/1.3 var(--workspace-heading-face,Inter),Georgia,serif;margin:7px 0}
+.agent-persona-dialog p{line-height:1.6;color:var(--muted);font-size:calc(12px + var(--reading-step,0px))}
+.persona-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.persona-options button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.persona-options button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px;background:var(--white)}
+.persona-options img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.persona-options strong{font:500 calc(10px + var(--reading-step,0px))/1.4 Inter,sans-serif}
+.persona-options .specialist-avatar{width:64px;height:64px}
+.settings-persona-roster{display:grid;gap:7px}
+.settings-persona-roster button{display:flex;align-items:center;gap:12px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:7px;cursor:pointer;text-align:left}
+.settings-persona-roster button small{margin-left:auto;color:var(--muted)}
+/* Research keeps its existing paid-work controls and conversation, in the same frame. */
+html[data-visual-style] .editorial-v2 .research-conversation{padding:18px;border-radius:10px}
+html[data-visual-style] .editorial-v2 .research-conversation>p{line-height:1.7}
+html[data-visual-style] .editorial-v2 .research-conversation form textarea{min-height:88px;border-radius:8px}
+html[data-visual-style] .editorial-v2 .agent-setup>form{margin-top:16px}
+html[data-visual-style] .editorial-v2 .agent-persona-dialog button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html[data-visual-style] .editorial-v2 :is(.agent-landing,.agent-workspace) .agent-composer{display:block;grid-template-columns:none;align-items:initial}
+html[data-visual-style] .editorial-v2 .agent-welcome{display:flex;flex-direction:column;align-items:center}
+html[data-visual-style] .editorial-v2 .agent-welcome .avatar-hero{margin:0 0 13px}
+html[data-visual-style] .editorial-v2 .agent-composer-footer .button{width:auto;min-width:110px;white-space:nowrap;min-height:34px;padding:8px 13px}
+html[data-visual-style] .editorial-v2 .agent-task-details summary{display:list-item;font-weight:400}
+html[data-visual-style] .editorial-v2 .research-conversation{padding:0;background:transparent;border:0;margin:0 0 22px;max-width:none}
+.research-conversation .conversation-messages>.buyer-message{margin-top:8px;margin-bottom:20px}
+.research-conversation .conversation-messages>.specialist-message{margin-bottom:18px}
+.research-conversation .conversation-messages :is(.buyer-message,.specialist-message)>span{display:block;font-size:calc(10px + var(--reading-step,0px));color:var(--muted);font-weight:600;margin-bottom:6px}
+.research-conversation .conversation-messages p{font-size:calc(12px + var(--reading-step,0px));line-height:1.75;white-space:pre-wrap;margin:0}
+.research-understood{color:var(--muted);font-size:calc(10px + var(--reading-step,0px));line-height:1.6;margin:0 0 7px}
+.research-conversation .agent-composer{margin-top:16px!important}
+html[data-visual-style] .editorial-v2 .research-conversation form textarea{min-height:72px}
+html[data-visual-style] .editorial-v2 .research-plan-form{display:block}
+.research-plan-summary p{line-height:1.7;margin:8px 0}
+.research-plan-summary small{color:var(--muted);font-size:calc(11px + var(--reading-step,0px))}
+.research-plan-form>.agent-task-details{padding:14px 0}
+.research-plan-form>.agent-task-details label{display:block;margin:10px 0}
+.research-plan-form>.agent-actions{margin-top:16px}
+html[data-visual-style] .editorial-v2 .fixture-label{padding:0 0 12px;margin:0;color:var(--muted);font-size:calc(10px + var(--reading-step,0px))}
+html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header{padding-top:10px;padding-bottom:10px}
+html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header .breadcrumb{margin-bottom:5px}
+html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header h1{margin-top:0}
+.agent-existing-document,.agent-review-focus{margin:12px 0;color:var(--muted)}
+.agent-existing-document>summary,.agent-review-focus>summary{cursor:pointer;font-size:calc(11px + var(--reading-step,0px));font-weight:500}
+.agent-existing-document label,.agent-review-focus label{margin-top:12px;display:block}
+.research-region-suggestion{margin:0 18px 10px}
+
+.agent-composer textarea::placeholder{color:var(--muted);opacity:1}

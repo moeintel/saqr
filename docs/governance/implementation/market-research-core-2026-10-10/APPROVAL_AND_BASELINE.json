@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-10",
+  "status": "Approved design synchronization applied; new research behavior not implemented",
+  "user_authorization": "ok ensure its in the locked core of the market research agents and its pages",
+  "prior_decisions": [
+    "Full 14-category menu; lets start with media",
+    "Approved inline Settings architecture guide"
+  ],
+  "reviewed_wording": [
+    "docs/reviews/2026-10-10-market-research-foundation/FINAL_SCOPE_WORDING.diff",
+    "docs/reviews/2026-10-10-market-research-foundation/CATEGORY_SCOPE_WORDING.diff"
+  ],
+  "approved_scope": [
+    "Lock previously reviewed Market Research component methods and result/experience design",
+    "Full 14-group product menu and Marketing & Media first pilot; preserve actual operating scope",
+    "Synchronize active editable Master, Settings/research explanations, Production note, source pointers, copied data and governance"
+  ],
+  "exclusions": [
+    "Functional research implementation, category selector/mapping and operating-scope migration",
+    "New location behavior or location inference",
+    "Provider selection/activation, paid actions, mailbox connection or delivery",
+    "Academic questions, assessments, brand, other specialists and layout redesign",
+    "PDF/PPT regeneration pending editable design approval; prior exports preserved"
+  ],
+  "baseline_files": {
+    "AGENTS.md": "0a9073a116e96b05c7aba8ce4475682e6e1c381005585b9377384ca5d77922d3",
+    "README.md": "d1b7a0c6655fe5d6a81d7bfb77235cdc3b60da3da0ec4995ce11392e524405d4",
+    "docs/REPOSITORY_AUTHORITY.md": "6f9837f546718944528cadda035f6cc3d85f5a1c59cc792f11d891335d85c0bb",
+    "docs/architecture.md": "987813fd6434bdc5584c63fc36ae7133496fc5050cc19c925112593ee2f285ae",
+    "docs/implementation-status.md": "a23d56b7481246d3f752640fe89fd90962fe09b82c9cd0482919075804a24281",
+    "web/src/settings-definition.js": "e6db237df136935aa4bc0c5a4e28cf437db39b029c9e46aff141d5fcba782cc6",
+    "web/src/agents/research.js": "1f91b936e843fd3086522fb334afa383f5e1fe2fafa1dd9fab0bf2a1b78bb870",
+    "web/src/agents/market-research-explanation.js": "49f11a050cfadb13eb92ef6882e1d7672d81fb6ea01343a24d4e84b342d1be33",
+    "web/tests/settings-experience.test.js": "0ff68feccbd503ee6298cf75ba8fdf97faf5809230607736c7a9b76b241132f9",
+    "web/tests/ai-project-copy.test.js": "6c8ac3d429c61ff57ba7e5f93d41a1e85df203dbe59532f1492e4aec2bea087c",
+    "web/src/ai-project/project-data.js": "3928942b88b4c946b0cbc27dc85cad0ae1926e94d7a74549c74eb843ce620557",
+    "web/src/ai-project/project-workspace.js": "61f5e6f077cb7d211bc8110c78802106f001cc172aa758e9d6f2594f04984b44",
+    "web/src/ai-project/sourcing-production-data.js": "bc6c9430ca80ef61acf482fc5495129fa8f7dcf36386872098ad94894b187a1c",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "c3989cbbca4e605eeb48ac915692b4ead3aae8e50a95b92a947efb4599858628",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md": "18e29f92b870fd8491dfca9aa2d070b958bc33a7b98aae69f0b3275b7a755ca2",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": "4b77be1653a03b822b1cb8408f0f96692af337b71c44a5490b84ccff4462d409",
+    "web/src/ai-project/PROJECTS/PROJECT_AUDIT.md": "27942c5afff787c2834c831cff117115cab78ed3776be52615b42511576d552d",
+    "web/src/settings-center.js": "2358cd9293d83bc7ef5f586a8354b82e3f9eb2fa000702adcd6fddc42068e26c",
+    "web/tests/integration-repairs.test.js": "da29c36b2f4ed112a9f20f4dbead359e5c490af74f78fa55574ef450161a1498"
+  },
+  "prior_master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md",
+    "sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836"
+  },
+  "authority_note": "The latest supplied AGENTS names v1.2; the repository active pointers name v1.4. Both prior references are preserved. This approved next-version synchronization does not silently edit either historical source.",
+  "verification": "Pending checks recorded separately in VERIFICATION.json"
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-10",
+  "status": "Passed approved design synchronization checks; runtime implementation remains pending",
+  "checks": {
+    "web_syntax": "npm run check passed",
+    "web_tests": "npm test: 113 passed, 0 failed",
+    "web_build": "npm run build passed",
+    "git_diff_check": "passed",
+    "source_lock": "Master v1.5, component core and preserved v1.4 hashes verified",
+    "active_copy_manifest": "21 files verified",
+    "preserved_export_bytes": 4,
+    "execution_and_location_files_unchanged": [
+      "backend/src/saqr/contracts/research.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "web/src/agents/workspace.js",
+      "web/src/cases/desk.js",
+      "web/src/requests/form.js",
+      "config/current-scope.json"
+    ],
+    "academic_scope": "Project record outside completeProposal unchanged; Production content outside methodsReference unchanged",
+    "visual_source_anchors": "Workflow, example and evaluation references retain the same original source blocks"
+  },
+  "browser": {
+    "settings": "Inline expansion shows v1.5, 5 logical/technical rows, all 14 categories and media-first example; no duplicate IDs or page overflow at 1280×720",
+    "master": "Rendered approved core heading, all 5 method stages and source hash verified; historical export notice present",
+    "region_review": "Current/proposed 7-row comparison fits 1280px desktop",
+    "console": "No warning/error logs in verified app tab",
+    "proof": [
+      "docs/reviews/2026-10-10-market-research-foundation/locked-core-settings.png",
+      "docs/reviews/2026-10-10-market-research-foundation/region-entry-review.png"
+    ]
+  },
+  "changed_from_turn_baseline": [
+    "AGENTS.md",
+    "README.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "web/src/settings-definition.js",
+    "web/src/agents/research.js",
+    "web/src/agents/market-research-explanation.js",
+    "web/tests/settings-experience.test.js",
+    "web/tests/ai-project-copy.test.js",
+    "web/src/ai-project/project-data.js",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/sourcing-production-data.js",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+    "web/src/ai-project/PROJECTS/PROJECT_AUDIT.md",
+    "web/src/settings-center.js",
+    "web/tests/integration-repairs.test.js"
+  ],
+  "new_sources": [
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_5_2026-10-10.md",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2026-10-10.md",
+    "docs/governance/reference-v1.5/SOURCE_LOCK.json",
+    "docs/governance/reference-v1.5/ACTIVE_COPY_MANIFEST.json"
+  ],
+  "pending": [
+    "New location policy approval",
+    "Bounded implementation of approved research design and category inputs",
+    "Specific media pilot, release permissions, provider choice and measured acceptance targets",
+    "Editable export design approval before updated PDFs/PPT"
+  ],
+  "backend_tests": "Not rerun: no backend, execution contract or operating-scope changes",
+  "no_paid_or_external_actions": true
+}

@@ -1,11 +1,12 @@
 // Approved Settings route and source definition. No runtime authority is granted here.
 export const settingsGroups=[
- {id:'personal',name:'My workspace',pages:['appearance','comfort','profile']},
+ {id:'personal',name:'My workspace',pages:['appearance','branding','comfort','profile']},
  {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','release']},
  {id:'academic',name:'Research & evidence',pages:['research','architecture','datasets','runs','results','sources']},
 ];
 export const settingsPages={
  appearance:{name:'Appearance',desc:'Make Saqr feel right for the way you work.',keywords:'theme light dark precision editorial command visual'},
+ branding:{name:'Branding',desc:'The selected Saqr identity, kept here for reference.',keywords:'logo brand signature elegant modern selected concept html'},
  comfort:{name:'Reading & companion',desc:'Set your reading comfort, motion and commercial companion.',keywords:'text scale accessibility motion mira rami assistant'},
  profile:{name:'Profile & defaults',desc:'Your preferences, your starting point, and a simple reset.',keywords:'personal privacy language reset start destination'},
  overview:{name:'Workspace overview',desc:'The active operating boundary and the connections that support it.',keywords:'admin system readiness status configured environment'},
@@ -54,7 +55,7 @@ export function searchSettings(query = '') {
   })})).filter(group => group.pages.length);
 }
 export function canReadSettings(section, roles = []) {
-  if (['appearance','comfort','profile'].includes(section)) return true;
+  if (settingsGroups[0].pages.includes(section)) return true;
   if (section === 'operations') return roles.some(r => ['buyer','operator','release_owner'].includes(r));
   if (settingsGroups[1].pages.includes(section)) return roles.some(r => ['operator','data_owner','release_owner','workspace_admin'].includes(r));
   return roles.some(r => ['researcher','reviewer','data_owner'].includes(r));
@@ -80,8 +81,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md',
-  sha256: '7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',
+  sha256: '64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],

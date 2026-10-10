@@ -123,3 +123,13 @@ Use the same environment and working directory for `backend/.venv/bin/saqr-worke
 ## Upgrade records
 
 Migration 002 is additive. Back up SQLite with its backup API, or stop both processes before copying database, documents and mailbox together. Validation may import the API and apply migration 002 before activation; label such a backup pre-activation, not pre-migration. The approval, baseline commit, source hashes and verification are retained in `governance/implementation/SAQR_UX_UPGRADE_2026-10-06.json`.
+
+## Market Research local component · v1.6
+
+1. Open Market Research directly from Command or in an existing case. Start with what is known; **Understand my request** uses one counted Model Service request and saves the conversation in the same case. With no model connection, set the goal directly.
+2. Answer only material questions and review purpose, category, specific purchase, service area and allowance. Date, budget and final deliverables may remain open for discovery. The Command region is a suggestion; a different confirmed case area requires explicit research-only review. An overview or company investigation may omit the area.
+3. **Start research** checks the case and cumulative allowance before each action. Selected pages use the controlled HTTPX/Trafilatura reader; keyword passage ranking uses SQLite FTS5/BM25 in the existing database. Migration `011_research_passages.sql` is additive. Keep the coordinated backup before upgrading; a rollback requiring database downgrade uses that backup.
+4. Review source-linked findings, requirement evidence, limits and questions with owners. Supplier statements and search excerpts are labelled. Selected candidates and questions can hand over to the existing specialists without sending messages. Revising a researched goal makes earlier findings review-only until fresh research runs; waiting after clarification or completion does not spend remaining research time.
+5. Interpretation, planning, searching and reading share the saved case ledger. Pauses, failures, retries and fresh plans do not reset usage. Review uncertain outcomes explicitly. Missing AED prices remain unknown. The seven-request photography example uses fixtures and establishes local workflow behavior only.
+
+Tavily remains the prior gated discovery adapter. Brave is a discovery-only comparison candidate and is not automatically configured. Selecting/activating a live provider, source permissions, reviewed real cases, agreed quality/time/cost targets and the live operating scope remain release gates. The 14 research categories are a menu, not validated coverage. No live mailbox, external spending or supplier contact was activated by this development.

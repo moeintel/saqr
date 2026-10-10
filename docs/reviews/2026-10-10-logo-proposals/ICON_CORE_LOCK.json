@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-10",
+  "status": "User explicitly locked the exact core icon silhouette",
+  "userInstruction": "this is the exact official locked shape of the icon . never drift as core",
+  "authorityReference": "assets/user-locked-icon-reference.png",
+  "renderSource": "assets/01-watchful-falcon.png",
+  "sha256": {
+    "assets/user-locked-icon-reference.png": "4bd170e17f449ff322db52dcd4c2edffdc69f0cdff2e335e771a21ce6d2e4d85",
+    "assets/01-watchful-falcon.png": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590"
+  },
+  "verification": "Selected 01 alpha silhouette compared with supplied reference after scale normalization: IoU 0.9848, consistent with screenshot rasterization. No source pixel was changed.",
+  "invariants": [
+    "Preserve the exact outer contour and internal negative spaces",
+    "Preserve eye, beak, crown and neck shape",
+    "Preserve direction and aspect ratio",
+    "No regenerative interpretation, redraw, stretching or shape variants",
+    "Any future vector master must faithfully preserve the locked contour and requires review"
+  ],
+  "allowedExploration": [
+    "Typography",
+    "Text size and spacing",
+    "Text placement and hierarchy",
+    "Color and presentation finish around the fixed contour"
+  ],
+  "retiredExploration": "history/pre-icon-lock/01b-horizon-falcon.png",
+  "productImplementation": "No live application assets or brand authority files have been replaced in this review"
+}
