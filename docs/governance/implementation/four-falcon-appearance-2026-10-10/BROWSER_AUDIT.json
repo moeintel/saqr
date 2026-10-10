@@ -1,0 +1,201 @@
+{
+  "testedAt": "2026-10-10",
+  "url": "http://127.0.0.1:4310/?view=desk",
+  "logoChoices": [
+    {
+      "image": "none",
+      "logo": "compact",
+      "mark": "37.8828px",
+      "mask": "url(\"http://127.0.0.1:4310/src/assets/saqr-core-icon.png\")",
+      "nameSize": "24px",
+      "visible": true
+    },
+    {
+      "image": "none",
+      "logo": "watermark",
+      "mark": "74px",
+      "mask": "url(\"http://127.0.0.1:4310/src/assets/saqr-core-icon.png\")",
+      "nameSize": "24px",
+      "visible": true
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief",
+      "mark": "86px",
+      "mask": "none",
+      "nameSize": "24px",
+      "visible": true
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief-left",
+      "mark": "64px",
+      "mask": "none",
+      "nameSize": "24px",
+      "visible": true
+    }
+  ],
+  "themes": [
+    {
+      "choiceCount": 4,
+      "markOpacity": "1",
+      "modal": false,
+      "mode": "light",
+      "name": "rgb(23, 59, 87)",
+      "palette": "prussian-oxblood",
+      "panelWidth": 440,
+      "withinViewport": true
+    },
+    {
+      "choiceCount": 4,
+      "markOpacity": "0.42",
+      "modal": false,
+      "mode": "dark",
+      "name": "color(srgb 0.832157 0.841804 0.830196)",
+      "palette": "prussian-oxblood",
+      "panelWidth": 440,
+      "withinViewport": true
+    },
+    {
+      "choiceCount": 4,
+      "markOpacity": "1",
+      "modal": false,
+      "mode": "light",
+      "name": "rgb(60, 72, 82)",
+      "palette": "slate-mandarin",
+      "panelWidth": 440,
+      "withinViewport": true
+    },
+    {
+      "choiceCount": 4,
+      "markOpacity": "0.42",
+      "modal": false,
+      "mode": "dark",
+      "name": "color(srgb 0.852471 0.848941 0.827451)",
+      "palette": "slate-mandarin",
+      "panelWidth": 440,
+      "withinViewport": true
+    },
+    {
+      "choiceCount": 4,
+      "markOpacity": "1",
+      "modal": false,
+      "mode": "light",
+      "name": "rgb(29, 32, 38)",
+      "palette": "obsidian-copper",
+      "panelWidth": 440,
+      "withinViewport": true
+    },
+    {
+      "choiceCount": 4,
+      "markOpacity": "0.42",
+      "modal": false,
+      "mode": "dark",
+      "name": "color(srgb 0.835451 0.82698 0.803294)",
+      "palette": "obsidian-copper",
+      "panelWidth": 440,
+      "withinViewport": true
+    }
+  ],
+  "logoModes": [
+    {
+      "image": "none",
+      "logo": "compact",
+      "markWidth": 37.8828125,
+      "markWithinHeader": true,
+      "mode": "light",
+      "nameSize": "24px"
+    },
+    {
+      "image": "none",
+      "logo": "watermark",
+      "markWidth": 74,
+      "markWithinHeader": true,
+      "mode": "light",
+      "nameSize": "24px"
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief",
+      "markWidth": 86,
+      "markWithinHeader": true,
+      "mode": "light",
+      "nameSize": "24px"
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief-left",
+      "markWidth": 64,
+      "markWithinHeader": true,
+      "mode": "light",
+      "nameSize": "24px"
+    },
+    {
+      "image": "none",
+      "logo": "compact",
+      "markWidth": 37.8828125,
+      "markWithinHeader": true,
+      "mode": "dark",
+      "nameSize": "24px"
+    },
+    {
+      "image": "none",
+      "logo": "watermark",
+      "markWidth": 74,
+      "markWithinHeader": true,
+      "mode": "dark",
+      "nameSize": "24px"
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief",
+      "markWidth": 86,
+      "markWithinHeader": true,
+      "mode": "dark",
+      "nameSize": "24px"
+    },
+    {
+      "image": "url(\"http://127.0.0.1:4310/src/assets/saqr-detailed-relief-v1.png\")",
+      "logo": "relief-left",
+      "markWidth": 64,
+      "markWithinHeader": true,
+      "mode": "dark",
+      "nameSize": "24px"
+    }
+  ],
+  "panel": {
+    "bottom": 708,
+    "height": 619,
+    "left": 647.640625,
+    "right": 1087.640625,
+    "top": 89,
+    "width": 440,
+    "x": 647.640625,
+    "y": 89
+  },
+  "verified": [
+    "All four choices preview correctly with unchanged approved detailed PNG",
+    "24px fixed Newsreader wordmark",
+    "Centered choice preserved from old relief preference",
+    "Left relief saves and survives refresh; then restored prior centered selection",
+    "Outside click, Escape and trigger toggle close and roll back",
+    "Save returns keyboard focus to Appearance trigger",
+    "Settings panel anchors to its own button",
+    "Document appearance uses same nonmodal anchored panel; Escape restores trigger focus",
+    "Collapsed sidebar stays 72px with original core mask",
+    "No page dimming or native modal state",
+    "Panel stays inside 1280x720 desktop viewport"
+  ],
+  "finalPreferences": {
+    "logo": "relief",
+    "palette": "prussian-oxblood",
+    "appearance": "light",
+    "style": "command",
+    "sidebar": "expanded"
+  },
+  "proofs": [
+    "appearance-list.jpg",
+    "header.jpg"
+  ],
+  "fullContextProof": "/Users/moe/.codex/visualizations/2026/10/10/saqr-four-falcon-appearance/workspace.jpg"
+}

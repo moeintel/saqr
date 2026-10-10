@@ -1,12 +1,12 @@
-/* Main workspace uses the same reference dialog as CRISP. */
+/* Main workspace uses the shared anchored Appearance list. */
 @media screen {
   html[data-visual-style] dialog.workspace-appearance {
-    width:min(760px,calc(100vw - 48px));max-width:760px;
+    width:440px;max-width:calc(100vw - 24px);
     --color-surface:var(--white);--color-canvas:var(--paper);--color-ink:var(--ink);--color-muted:var(--muted);--color-line:var(--line);--color-track:color-mix(in srgb,var(--white) 90%,var(--ink));
     --crisp-palette-accent-raw:var(--workspace-brand-accent);--crisp-palette-accent:var(--workspace-brand-accent);
   }
-  html[data-visual-style] dialog.workspace-appearance h2 { font:600 30px/1.2 Inter,Arial,sans-serif; }
-  html[data-visual-style] dialog.workspace-appearance .pa-header p { font-size:13px;line-height:1.5; }
+  html[data-visual-style] dialog.workspace-appearance h2 { font:600 18px/1.2 Inter,Arial,sans-serif; }
+  html[data-visual-style] dialog.workspace-appearance .pa-header p { font-size:11px;line-height:1.4; }
   .workspace-appearance [data-theme-style='editorial'] .pa-type-sample { font-family:SourceSerif,Georgia,serif; }
   html[data-appearance='dark'] dialog.workspace-appearance { --crisp-palette-accent:color-mix(in srgb,white 50%,var(--workspace-brand-accent)); }
   html[data-appearance='dark'] .workspace-appearance :is([data-project-save],.pa-segmented button[aria-pressed='true']) { border-color:var(--crisp-palette-accent); }

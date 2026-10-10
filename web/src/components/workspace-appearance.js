@@ -1,4 +1,4 @@
-import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment} from '../ai-project/project-appearance.js?v=20261010-relief';
+import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-four-falcons';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
 export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'compact',swapped:false};
@@ -40,27 +40,28 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
   dialog.innerHTML = renderAppearanceDialog({titleId:'workspace-appearance-title',description:'Preview instantly. Save your personal Saqr view.',logoOptions:true,textSizes:[['standard','Default'],['large','Large'],['larger','Larger']]});
   document.body.append(dialog);
   const status = dialog.querySelector('[role="status"]');
-  let saved, draft, saving = false, trigger;
+  let saved, draft, saving = false;
+  const panel = anchorAppearancePanel(dialog, close, () => !saving);
   const apply = value => applyWorkspaceAppearance(value,document.documentElement,{dark:dark.matches,reduced:reduced.matches});
   function refresh() { if (!dialog.open) { saved = workspaceAppearanceFromProfile(readProfile(),extra); apply(saved); } }
   function preview() {
     apply(draft);
     for (const button of dialog.querySelectorAll('[data-project-choice]')) button.setAttribute('aria-pressed',String(draft[button.dataset.projectChoice] === button.dataset.value));
     dialog.querySelector('[data-project-swap]').setAttribute('aria-pressed',String(draft.swapped));
+    panel.position();
   }
-  function close() {
+  function close(restoreFocus = true) {
     if (saving) return;
-    dialog.close(); refresh();
-    (trigger?.isConnected ? trigger : document.querySelector('[data-workspace-appearance]'))?.focus({preventScroll:true});
+    panel.close(restoreFocus); refresh();
   }
   function remember(value) {
     extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo};
     try { localStorage.setItem(workspaceAppearanceKey,JSON.stringify(extra)); return true; } catch { return false; }
   }
-  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
   dialog.addEventListener('click',async event=>{
+    if (saving) { event.preventDefault(); return; }
     const button = event.target.closest('button');
-    if (!button || saving) return;
+    if (!button) return;
     if (button.hasAttribute('data-project-close')) { close(); return; }
     if (button.hasAttribute('data-project-save')) {
       saving = true;
@@ -75,7 +76,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
       } catch {
         draft = {...saved}; preview();
         status.textContent = 'Could not save. Your previous choices are retained. Try again.';
-      } finally { saving=false;controls.forEach(control=>{control.disabled=false;}); }
+      } finally { saving=false;controls.forEach(control=>{control.disabled=false;});if(dialog.open)button.focus({preventScroll:true}); }
       return;
     }
     if (button.hasAttribute('data-project-reset')) draft = {...workspaceAppearanceDefaults};
@@ -86,7 +87,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
   for (const query of [dark,reduced]) query.addEventListener('change',()=>dialog.open ? preview() : refresh());
   refresh();
   return {
-    open(button) { if (!canOpen()) return;refresh();draft={...saved};trigger=button;preview();status.textContent='Preview only until you save.';dialog.showModal();dialog.querySelector('.pa-content').scrollTop=0; },
+    open(button) { if (!canOpen() || saving) return;if(dialog.open){close();return;}refresh();draft={...saved};preview();status.textContent='Preview only until you save.';panel.open(button); },
     refresh,
     setAppearanceMode(value) { extra.appearance=value;remember({...workspaceAppearanceFromProfile(readProfile(),extra),appearance:value});refresh(); },
     reset() { remember(workspaceAppearanceDefaults);refresh(); }

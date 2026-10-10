@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-10",
+  "checks": {
+    "web_syntax": "pass",
+    "frontend_tests": "136 passed, 0 failed",
+    "web_build": "pass",
+    "git_diff_check": "pass",
+    "browser_console": "No warnings or errors in final tab"
+  },
+  "focused_coverage": [
+    "Four choices and legacy normalization",
+    "Preview/defaults/Cancel/Escape rollback",
+    "Save locks, outside dismissal during saving, failed save, unavailable storage",
+    "Trigger anchoring and toggle, viewport clamping/above placement",
+    "Keyboard focus leaving the list without being pulled back",
+    "Trigger scrolling out of view closes preview"
+  ],
+  "preserved_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "web/src/assets/saqr-core-icon.png": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+    "web/src/assets/fonts/Newsreader-Variable.ttf": "8a08d13f8a6c0d51be379a60af84f945f65369a67e509ee3c3bdcc421254d7c1",
+    "web/src/branding/selected-concept.html": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
+  },
+  "approved_raster_sha256": "ca3ea8d07141d0d27fa3a177fabbe0437041bc3de856bf8af67dbb9365401d03",
+  "prior_brand_byte_exact": true,
+  "changed_tracked_files": [
+    "brand/BRAND_LOCK.json",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-appearance.css",
+    "web/src/ai-project/project-appearance.js",
+    "web/src/app.js",
+    "web/src/appearance-reference.css",
+    "web/src/brand-home.css",
+    "web/src/components/workspace-appearance.js",
+    "web/src/index.html",
+    "web/src/settings-center.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/workspace-appearance.test.js"
+  ],
+  "scope_audit": "Only approved logo choices/wordmark size, appearance presentation/interactions, relevant labels, assets, tests, brand/history and viewer manifest/cache references changed. Backend, source-of-truth content, map geometry/motion, original core/font/signatures/concept unchanged.",
+  "limitations": "Local frontend checks and browser verification; no production/live research claim. No backend changes, so backend suite not repeated.",
+  "excluded_local_artifacts": "64 pre-existing untracked proof/log files preserved and excluded from staging."
+}
