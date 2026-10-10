@@ -152,8 +152,11 @@ test('Branding is available as a personal page and preserves the selected concep
   assert.match(html,/href="\/src\/branding\/selected-concept.html" download="saqr-selected-concept.html"/);
   assert.doesNotMatch(html,/<iframe/);
   const portable=readFileSync(new URL('../src/branding/selected-concept.html',import.meta.url),'utf8');
-  const relief=portable.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1];
-  assert.deepEqual(Buffer.from(relief,'base64'),readFileSync(new URL('../src/assets/saqr-detailed-relief-v2.png',import.meta.url)));
+  const embeddedArt=[...portable.matchAll(/data:image\/(?:svg\+xml|png);base64,([A-Za-z0-9+/=]+)/g)].map(match=>Buffer.from(match[1],'base64'));
+  for (const file of ['saqr-detailed-relief-v3.svg','saqr-detailed-relief-ring-free.png']) {
+    const asset=readFileSync(new URL('../src/assets/'+file,import.meta.url));
+    assert.ok(embeddedArt.some(bytes=>bytes.equals(asset)),file);
+  }
   const embeddedFont=portable.match(/data:font\/ttf;base64,([A-Za-z0-9+/=]+)/)[1];
   assert.deepEqual(Buffer.from(embeddedFont,'base64'),readFileSync(new URL('../src/assets/fonts/Cinzel-Variable.ttf',import.meta.url)));
   assert.match(html,/href="\/src\/branding\/original-paper-relief-concept.html"/);

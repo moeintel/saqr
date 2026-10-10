@@ -1,0 +1,24 @@
+{
+  "approval": "User: all logo images and text should be transparent background, printed elegantly on the UI. User selected: Black in light mode, ivory in dark mode. Final user steering: colors driven by the chosen theme; remove the half-ring; transparent backgrounds and an engraved feel; falcon and Saqr text always use opposite colors. Latest user instruction: use the attached saqr-selected-concept.html as the base for the paper-relief image and regenerate without the ring.",
+  "base_commit": "bdb15e8e9aafe1a9239de8ca8890da77f70f05ef",
+  "before": "Opaque relief background, multiply/brightness treatment, ivory logo plates on dark surfaces, opaque Command banner and Branding presentation.",
+  "after": "All active UI logos have transparent wrappers. The paper-relief half-ring is removed by built-in image_gen regeneration from the exact artwork embedded in the user-supplied selected HTML; neutral recess/highlight detail prints over the theme-colored alpha mask. Falcon uses the palette accent and name uses palette ink; Swap reverses the pair. Dark surfaces use readable light tints of those same palette colors. Fixed Cinzel 20px, placement, four choices and the compact no-scroll Appearance layout remain.",
+  "required_sync": [
+    "Command, Settings and AI project outer-sidebar logo",
+    "All four shared Appearance choices",
+    "Command decorative brand banner and Settings Branding copy",
+    "Portable selected-concept HTML, asset provenance, brand lock/history, cache references and controlled viewer manifest",
+    "Theme color roles, Swap behavior and ring-free engraved falcon detail across all active logo surfaces"
+  ],
+  "excluded": [
+    "Compact and soft core pixels",
+    "Cinzel font/size, four choices and saved preferences",
+    "Appearance panel dimensions and no-scroll layout",
+    "Historical concepts, portable SVG signatures, favicon, formal documents and exports",
+    "Backend, research and agent behavior",
+    "Mobile/tablet redesign"
+  ],
+  "publish_authorization": "Persistent instruction to push and merge approved work.",
+  "superseded_in_this_turn": "Intermediate black-light/ivory-dark selection replaced by the later explicit two-theme-colors instruction before publication.",
+  "relief_rendering": "Use a subdued theme tint (18% light / 45% dark) under neutral recessed/highlight detail at 65%. Command banner detail remains 55%. Source RGBA bytes remain unchanged; no manually reconstructed falcon outline."
+}
