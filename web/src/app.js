@@ -1,5 +1,5 @@
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-agents';
-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-cinzel-black';
+import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-relief-no-scroll';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
 import { AGENTS, reviewedOffer } from "./agents/workspace.js?v=20261010-agents";

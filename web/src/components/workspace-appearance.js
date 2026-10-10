@@ -1,4 +1,4 @@
-import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-cinzel-black';
+import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-relief-no-scroll';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
 export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'compact',swapped:false};
@@ -41,7 +41,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
   document.body.append(dialog);
   const status = dialog.querySelector('[role="status"]');
   let saved, draft, saving = false;
-  const panel = anchorAppearancePanel(dialog, close, () => !saving);
+  const panel = anchorAppearancePanel(dialog, close, () => !saving, {keepAllVisible:true});
   const apply = value => applyWorkspaceAppearance(value,document.documentElement,{dark:dark.matches,reduced:reduced.matches});
   function refresh() { if (!dialog.open) { saved = workspaceAppearanceFromProfile(readProfile(),extra); apply(saved); } }
   function preview() {

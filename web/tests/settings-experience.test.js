@@ -153,7 +153,7 @@ test('Branding is available as a personal page and preserves the selected concep
   assert.doesNotMatch(html,/<iframe/);
   const portable=readFileSync(new URL('../src/branding/selected-concept.html',import.meta.url),'utf8');
   const relief=portable.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1];
-  assert.deepEqual(Buffer.from(relief,'base64'),readFileSync(new URL('../src/assets/saqr-detailed-relief-v1.png',import.meta.url)));
+  assert.deepEqual(Buffer.from(relief,'base64'),readFileSync(new URL('../src/assets/saqr-detailed-relief-v2.png',import.meta.url)));
   const embeddedFont=portable.match(/data:font\/ttf;base64,([A-Za-z0-9+/=]+)/)[1];
   assert.deepEqual(Buffer.from(embeddedFont,'base64'),readFileSync(new URL('../src/assets/fonts/Cinzel-Variable.ttf',import.meta.url)));
   assert.match(html,/href="\/src\/branding\/original-paper-relief-concept.html"/);

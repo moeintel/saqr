@@ -11,7 +11,7 @@ export function normalizeLogoTreatment(value) {
 }
 // One nonmodal panel for both personal appearance controls. Keep preview rollback
 // in the caller; this helper only handles anchoring, dismissal and focus.
-export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true) {
+export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true, {keepAllVisible = false} = {}) {
   let anchor;
   function position() {
     if (!dialog.open) return;
@@ -22,12 +22,22 @@ export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true
     const below = window.innerHeight - rect.bottom - gap - edge;
     const above = rect.top - gap - edge;
     const upwards = below < Math.min(dialog.scrollHeight, 680) && above > below;
-    const available = Math.min(window.innerHeight - edge * 2, Math.max(0, upwards ? above : below));
+    const available = keepAllVisible ? window.innerHeight - edge * 2 : Math.min(window.innerHeight - edge * 2, Math.max(0, upwards ? above : below));
     dialog.style.maxHeight = `${available}px`;
     const bounds = dialog.getBoundingClientRect();
-    const left = rect.left > window.innerWidth / 2 ? rect.right - bounds.width : rect.left;
+    let left = rect.left > window.innerWidth / 2 ? rect.right - bounds.width : rect.left;
+    let top = upwards ? rect.top - gap - bounds.height : rect.bottom + gap;
+    if (keepAllVisible) {
+      top = Math.min(top, window.innerHeight - bounds.height - edge);
+      // Mid-page Settings buttons may have too little room on either side vertically.
+      // Open beside the button rather than shortening the list and hiding choices.
+      if (below < bounds.height && above < bounds.height) {
+        if (rect.right + gap + bounds.width <= window.innerWidth - edge) left = rect.right + gap;
+        else if (rect.left - gap - bounds.width >= edge) left = rect.left - gap - bounds.width;
+      }
+    }
     dialog.style.left = `${Math.max(edge, Math.min(left, window.innerWidth - bounds.width - edge))}px`;
-    dialog.style.top = `${Math.max(edge, upwards ? rect.top - gap - bounds.height : rect.bottom + gap)}px`;
+    dialog.style.top = `${Math.max(edge, top)}px`;
     dialog.dataset.direction = upwards ? 'up' : 'down';
   }
   function dismiss(restoreFocus = true) { if (dialog.open && canDismiss()) onDismiss(restoreFocus); }
