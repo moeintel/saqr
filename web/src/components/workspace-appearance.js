@@ -1,7 +1,7 @@
-import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-core-falcon-variants';
+import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-soft-large-pairs';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
-export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'compact',swapped:false};
+export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'watermark-reversed',swapped:false};
 const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
 export function normalizeWorkspaceAppearance(input) {
   const result = {...workspaceAppearanceDefaults};

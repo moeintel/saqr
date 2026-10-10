@@ -5,10 +5,10 @@ export const projectPalettes = {
 };
 export const projectAppearanceDefaults = {style:'editorial',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'default',density:'dense',swapped:false};
 export const projectAppearanceKey = 'saqr.projectAppearance.v1';
-export const logoTreatments = [['compact','Compact','Falcon beside the name'],['watermark','Soft falcon','Larger falcon behind the name'],['large','Large falcon','Original falcon enlarged beside the name'],['reversed','Reversed colors','Compact with the two logo colours reversed']];
+export const logoTreatments = [['watermark-reversed','Reversed soft falcon','Soft falcon with the two logo colours reversed'],['watermark','Soft falcon','Larger falcon behind the name'],['large','Large falcon','Original falcon enlarged beside the name'],['reversed','Reversed colors','Large falcon with the two logo colours reversed']];
 export function normalizeLogoTreatment(value) {
   if (value === 'relief' || value === 'relief-left') return 'large';
-  return logoTreatments.some(([key])=>key === value) ? value : 'compact';
+  return logoTreatments.some(([key])=>key === value) ? value : 'watermark-reversed';
 }
 // One nonmodal panel for both personal appearance controls. Keep preview rollback
 // in the caller; this helper only handles anchoring, dismissal and focus.

@@ -1,4 +1,4 @@
-import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-core-falcon-variants';
+import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-soft-large-pairs';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');

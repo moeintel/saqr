@@ -14,16 +14,16 @@ html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appear
 .sidebar-brand-row>.sidebar-toggle { position:relative;z-index:1;grid-column:3;grid-row:1;align-self:start;margin-top:12px; }
 
 /* A larger, quiet version of the exact core sits behind the fixed name. */
-:is(html[data-workspace-logo='watermark'] .saqr-home,.pa-logo-watermark) .saqr-home-emblem { position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%);opacity:.22; }
-:is(html[data-workspace-logo='watermark'] .saqr-home,.pa-logo-watermark) .saqr-home-emblem::before { left:-8.6px;top:-16.4px;width:91.2px;height:91.2px; }
+:is(html[data-workspace-logo='watermark'] .saqr-home,html[data-workspace-logo='watermark-reversed'] .saqr-home,.pa-logo-watermark,.pa-logo-watermark-reversed) .saqr-home-emblem { position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%);opacity:.22; }
+:is(html[data-workspace-logo='watermark'] .saqr-home,html[data-workspace-logo='watermark-reversed'] .saqr-home,.pa-logo-watermark,.pa-logo-watermark-reversed) .saqr-home-emblem::before { left:-8.6px;top:-16.4px;width:91.2px;height:91.2px; }
 
 /* The same core at a larger size; lettering stays at 20px. */
-:is(html[data-workspace-logo='large'] .saqr-home,.pa-logo-large) .saqr-home-lockup { min-height:64px; }
-:is(html[data-workspace-logo='large'] .saqr-home,.pa-logo-large) .saqr-home-emblem { flex:0 0 63.9326px;width:63.9326px;height:54px; }
-:is(html[data-workspace-logo='large'] .saqr-home,.pa-logo-large) .saqr-home-emblem::before { left:-7.4183px;top:-14.2695px;width:78.8312px;height:78.8312px; }
+:is(html[data-workspace-logo='large'] .saqr-home,html[data-workspace-logo='reversed'] .saqr-home,.pa-logo-large,.pa-logo-reversed) .saqr-home-lockup { min-height:64px; }
+:is(html[data-workspace-logo='large'] .saqr-home,html[data-workspace-logo='reversed'] .saqr-home,.pa-logo-large,.pa-logo-reversed) .saqr-home-emblem { flex:0 0 63.9326px;width:63.9326px;height:54px; }
+:is(html[data-workspace-logo='large'] .saqr-home,html[data-workspace-logo='reversed'] .saqr-home,.pa-logo-large,.pa-logo-reversed) .saqr-home-emblem::before { left:-7.4183px;top:-14.2695px;width:78.8312px;height:78.8312px; }
 
 /* This choice reverses only the logo pair, independently of the global palette swap. */
-:is(html[data-workspace-logo='reversed'] .saqr-home,html[data-workspace-logo='reversed'] .command-brand-hero,.pa-logo-reversed) { --saqr-mark-ink:var(--saqr-wordmark-ink);--saqr-name-ink:var(--saqr-logo-mark); }
+:is(html[data-workspace-logo='reversed'] .saqr-home,html[data-workspace-logo='watermark-reversed'] .saqr-home,html[data-workspace-logo='reversed'] .command-brand-hero,html[data-workspace-logo='watermark-reversed'] .command-brand-hero,.pa-logo-reversed,.pa-logo-watermark-reversed) { --saqr-mark-ink:var(--saqr-wordmark-ink);--saqr-name-ink:var(--saqr-logo-mark); }
 
 /* Every collapsed treatment retains the same legible, exact Home symbol. */
 html[data-sidebar-mode='icons'] :is(.editorial-v2 .navigation,.settings-v2 .sidebar,.ai-project-sidebar) .sidebar-brand-row { grid-template-columns:1fr;gap:8px;justify-items:center; }

@@ -15,12 +15,12 @@ test('the dialog adapter retains profile reading scales and sends only supported
   assert.equal(workspaceProfileChanges(value,false).appearance,'light');
 });
 test('falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark',()=>{
-  for (const legacy of ['elegant','modern',undefined,'injected']) {
-    assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).logo,'compact');
+  for (const legacy of ['compact','elegant','modern',undefined,'injected']) {
+    assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).logo,'watermark-reversed');
     assert.equal(normalizeWorkspaceAppearance({logo:legacy,palette:'slate-mandarin'}).palette,'slate-mandarin');
-    assert.equal(normalizeLogoTreatment(legacy),'compact');
+    assert.equal(normalizeLogoTreatment(legacy),'watermark-reversed');
   }
-  for (const logo of ['compact','watermark','large','reversed']) assert.equal(normalizeWorkspaceAppearance({logo}).logo,logo);
+  for (const logo of ['watermark-reversed','watermark','large','reversed']) assert.equal(normalizeWorkspaceAppearance({logo}).logo,logo);
   for (const logo of ['relief','relief-left']) {
     const migrated=normalizeWorkspaceAppearance({logo,palette:'slate-mandarin',swapped:true,density:'comfortable'});
     assert.equal(migrated.logo,'large');
@@ -32,8 +32,8 @@ test('falcon choices migrate obsolete lettering preferences and keep the fixed S
   assert.equal((html.match(/data-project-choice="logo"/g)||[]).length,4);
   assert.equal((html.match(/<strong>Saqr<\/strong>/g)||[]).length,4);
   assert.match(html,/Falcon and lettering use the two theme colours/);
-  assert.match(html,/Large falcon/);assert.match(html,/Reversed colors/);
-  assert.doesNotMatch(html,/Paper relief|Choose the lettering|Clean sans serif|data-value="modern"/);
+  assert.match(html,/Reversed soft falcon/);assert.match(html,/Large falcon/);assert.match(html,/Reversed colors/);
+  assert.doesNotMatch(html,/data-project-choice="logo" data-value="compact"|Paper relief|Choose the lettering|Clean sans serif|data-value="modern"/);
 });
 test('palette, density, System and OS reduced motion apply without changing sidebar state',()=>{
   const r=root();
@@ -111,12 +111,12 @@ test('logo preview cancels, saves locally, and survives a canvas change without 
   try {
     h.controller.open(h.trigger);await h.click(h.logo);
     assert.equal(h.r.dataset.workspaceLogo,'watermark');assert.equal(h.writes.length,0);
-    h.escape();assert.equal(h.r.dataset.workspaceLogo,'compact');
+    h.escape();assert.equal(h.r.dataset.workspaceLogo,'watermark-reversed');
     h.controller.open(h.trigger);await h.click(h.logo);await h.click(h.saveButton);
     assert.equal(h.writes[0][1].logo,'watermark');assert.equal(h.r.dataset.workspaceLogo,'watermark');
     h.controller.setAppearanceMode('dark');assert.equal(h.writes.at(-1)[1].logo,'watermark');
-    h.controller.reset();assert.equal(h.r.dataset.workspaceLogo,'compact');
-    assert.equal(normalizeWorkspaceAppearance({logo:'injected'}).logo,'compact');
+    h.controller.reset();assert.equal(h.r.dataset.workspaceLogo,'watermark-reversed');
+    assert.equal(normalizeWorkspaceAppearance({logo:'injected'}).logo,'watermark-reversed');
   } finally {h.cleanup();}
 });
 
@@ -166,7 +166,7 @@ test('scrolling the trigger out of view closes and rolls back the preview',async
     h.controller.open(h.trigger);await h.click(h.logo);
     h.trigger.getBoundingClientRect=()=>({left:1000,right:1100,top:-80,bottom:-40});
     h.documentListeners.scroll();
-    assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspaceLogo,'compact');
+    assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspaceLogo,'watermark-reversed');
     assert.equal(h.writes.length,0);
   } finally {h.cleanup();}
 });
