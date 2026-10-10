@@ -37,6 +37,18 @@ test('Command badges show role-relevant tools and direct avatar access without n
   assert.match(html, /aria-label="Edit Market Research Agent avatar"/);
 });
 
+test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
+  const agents=agentPortfolio(cases);
+  for(const selected of agents) {
+    const html=agents.map(agent=>renderAgentBadge(agent,{selected:agent.stage===selected.stage,record:cases[0]})).join('');
+    assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"/g)||[]).length,1);
+    const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
+    const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
+    assert.equal(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('Workspace open','Open workspace'),closed);
+    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','edit-avatar']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+  }
+});
+
 test('autonomy reads the selected case version, action permissions, recipient scope and limits', () => {
   const html = renderAgentBadgeDetails({kind:'autonomy',stage:'outreach',caseId:'saved-case'}, context());
   assert.match(html, /Version 3/);

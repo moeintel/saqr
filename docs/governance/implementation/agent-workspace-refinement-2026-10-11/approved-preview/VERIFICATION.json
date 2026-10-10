@@ -1,0 +1,35 @@
+{
+  "status": "Separate preview audited; production implementation awaits approval",
+  "checks": {
+    "syntax": "node --check review.js passed",
+    "themes_reading_sizes": "18 combinations, no horizontal overflow, metrics centered and work rows aligned",
+    "narrow_desktop_content_width": "980px; all three reading sizes pass after correcting full-role overflow and utility collisions",
+    "states": "Mixed fixture plus 8 individual states inspected; correct state-specific animations",
+    "quiet": "All 9 scenarios suppress every state and role animation",
+    "badge_inspectors": "20 of 20 open inline",
+    "workspaces": "Five new-task and saved-case frames; one badge selected at a time",
+    "avatar": "15 choices plus role symbol; avatar update synchronizes badge, workspace and dots in preview",
+    "drafts": "Agent draft survives switching",
+    "console": "0 warnings or errors",
+    "production": "Tracked tree remains unchanged at baseline commit; PR33 OPEN"
+  },
+  "files_sha256": {
+    "review.css": "13714a1c82a1bb8335f30d34d57b3357cce2c688828e328b5947c50ec4ac12d3",
+    "ui-checks.json": "b4af75509040bc3a60701657a8bb1128a514eb51d86d5e2b4f54403a8e486c52",
+    "review.js": "92abd9c6a8d53ea62b8a296f32ead433c3dc45eb5695a7ca92e0a0c6f07f7c30",
+    "index.html": "8d217787d44f2c31af61c449fec7f9e32de07d4dd36b2b47bc2debfa9f035bc2",
+    "agents-workspace-preview.png": "4a3b1b160efce9df999b704b22928496354a2d68de652c37c98216b5926c4f34",
+    "qa-compact.html": "643fc285f6ed32d09274edd21c1c03c1981c1f62838a3b63915371990a6f88bc",
+    "PROPOSED_SCOPE.json": "3d99480d7e641d7d414a2c2e4fffeb6ff5556a7015086721fa76413e59a838b2",
+    "source/workspace.js": "410229798438356eb4d6d3fdb4da84f8a036d711dcb1772fca7b65c89b628b17",
+    "source/badges.css": "0629ca36732b98824ae48d15c8a7e9cab1461c84507183a0ad591e14a029b763",
+    "source/badges.js": "e50dedede323aae04cf4cc5ff21b2b8b0914da2ab864e4e5d7c7b0be8050b66a",
+    "preserved-production/brand/BRAND_LOCK.json": "39e9defec738b086f97f847c55c02441cb45096bc80d0f361c990533897b8f44",
+    "preserved-production/web/src/index.html": "de72b0a379007693abf241d8a5042e8a991ea5b1dee84ba1b9c90766ccb44ddf",
+    "preserved-production/web/src/app.js": "ae342d08c780c0f0efcf50218ec30e2f20e322c4d254e03e686ec62d61ea9701",
+    "preserved-production/web/src/agents/workspace.js": "705ed2046a42382ef3a0d2fc0a4cd7f4c0bb9128fe81c13519812661ebff45cc",
+    "preserved-production/web/src/agents/badges.css": "0629ca36732b98824ae48d15c8a7e9cab1461c84507183a0ad591e14a029b763",
+    "preserved-production/web/src/agents/workspace.css": "6bdad735d1f01c0559be2741e3b9b419680b75e9ba7a0bab961e120b0209087c",
+    "preserved-production/web/src/agents/badges.js": "e90404279ece49f611e3a8bc183c4718016c19cd94e4a048a8ff8f94d63de24f"
+  }
+}

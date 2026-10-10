@@ -3,11 +3,11 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-ro
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261010-role-labels";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-workspace-refinement";
 import { createMapExperience } from "./cases/map-experience.js?v=20261010-sidebar-tiles";
 import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261010-badge-journey";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails } from "./agents/badges.js?v=20261010-badge-journey";
-import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261010-role-labels";
+import { currentTitle, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-refinement";
 import {
   decisionState,
   importantRequirements,
