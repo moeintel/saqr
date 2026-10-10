@@ -24,7 +24,7 @@ test('falcon choices migrate obsolete lettering preferences and keep the fixed S
   const html=renderAppearanceDialog({logoOptions:true});
   assert.equal((html.match(/data-project-choice="logo"/g)||[]).length,4);
   assert.equal((html.match(/<strong>Saqr<\/strong>/g)||[]).length,4);
-  assert.match(html,/The Saqr lettering stays the same/);
+  assert.match(html,/Cinzel lettering stays black/);
   assert.match(html,/Paper relief · Center/);assert.match(html,/Paper relief · Left/);
   assert.doesNotMatch(html,/Choose the lettering|Clean sans serif|data-value="modern"/);
 });

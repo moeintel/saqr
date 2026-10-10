@@ -1,4 +1,4 @@
-import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-four-falcons';
+import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-cinzel-black';
 import {projectReturnPath} from './navigation.js';
 
 const host = document.getElementById('main-content');
