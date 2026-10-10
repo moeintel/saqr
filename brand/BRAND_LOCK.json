@@ -1,18 +1,18 @@
 {
-  "version": "14.3",
+  "version": "14.4",
   "lockedAt": "2026-10-10",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Focused conversation-led specialist workspaces and optional personal AgentCTRL portraits.",
+  "scope": "Fixed Saqr lettering, three original falcon treatments, distinct theme colours and a padded centered shared sidebar logo.",
   "approval": {
-    "source": "Direct user autonomous implementation and publishing authorization, 10 October 2026",
-    "record": "docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json"
+    "source": "Direct user correction and continued autonomous implementation authorization, 10 October 2026",
+    "record": "docs/governance/implementation/falcon-appearance-2026-10-10/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.2",
-    "file": "history/BRAND_LOCK.v14.2.json",
-    "sha256": "75288cd986ab2ab445f871c6ab6119a84c8d56c639f9f8c9d30374676787225f"
+    "version": "14.3",
+    "file": "history/BRAND_LOCK.v14.3.json",
+    "sha256": "0102d257f009092f75b76bac3579d275569c871a4d2564fccedef3f6e87646b0"
   },
   "character": {
     "name": "Al-Hurr",
@@ -354,16 +354,16 @@
       "floating or misaligned buildings",
       "generic warehouse clip art"
     ],
-    "applicationLockup": "Visible core 37.886x32px; Newsreader Medium 500 at 26.8017px for a 20px capital S, optical size 60 and -.035em tracking; 6px gap. Expanded shows core and name; collapsed brand shows core only with accessible Home label.",
+    "applicationLockup": "Fixed Newsreader Medium 500 at 26.8017px, optical size 60 and -.035em tracking. Expanded sidebar logos are centered with 10px vertical and 34px horizontal padding; the toggle has its own grid cell. Compact uses the exact core at 37.886x32px beside the name. Soft falcon enlarges and lightens the same core behind the name. Paper relief uses the original complete white falcon and open half-ring. Collapsed navigation always uses the exact compact core and accessible Home label.",
     "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The 340px map canvas shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
   },
   "wordmark": {
     "text": "Saqr",
     "invariants": [
       "Exact Saqr spelling and exact locked core contour and negative spaces; no regeneration or stretching.",
-      "Newsreader Medium 500, optical size 60, -.035em tracking; navy #142a3b or ivory #f3f0e8.",
+      "Newsreader Medium 500, optical size 60, -.035em tracking stays fixed across all personal falcon treatments. The name uses the selected palette ink; the core uses its separate accent. Dark mode lightens both for readability; the white paper treatment retains its ivory surface and dark palette ink.",
       "Autonomous Sourcing Intelligence is a secondary Inter Semibold descriptor, separate from compact logos.",
-      "The paper-relief falcon and open half-ring are independent decorative artwork, never a substitute for the core."
+      "The paper-relief falcon and open half-ring remain independent decorative artwork, also available as a personal sidebar treatment. They do not replace the official core, favicon or portable master signatures."
     ],
     "applicationFont": {
       "file": "../web/src/assets/fonts/Newsreader-Variable.ttf",
@@ -506,11 +506,13 @@
     ],
     "browserStorage": "saqr.workspaceAppearance.v1",
     "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
-    "scope": "Shared native dialog, live logo/palette preview, Save and Cancel/Escape rollback; logo/palette/density/System extras stored locally, existing supported profile fields retained. Dark signatures use light ink. Map art and motion retained.",
+    "scope": "Shared native dialog with three falcon treatments, live preview, Save and Cancel/Escape rollback. Logo/palette/density/System extras stay browser-local; existing profile fields remain unchanged. App, Settings and AI-project outer frame share the saved falcon treatment. Wordmark typography stays fixed. Map art and motion retained.",
     "localLogoStyles": {
-      "elegant": "Newsreader Medium 500, optical size 60, original signature lettering",
-      "modern": "Inter SemiBold 600, same original falcon geometry"
-    }
+      "compact": "Exact original core beside fixed Saqr lettering; accent for falcon, ink for name.",
+      "watermark": "Same exact core enlarged, centered and pale behind the fixed name.",
+      "relief": "Original white paper-relief falcon and complete open half-ring behind the fixed name."
+    },
+    "legacyLogoMigration": "Previous elegant/modern lettering preferences normalize to compact; other saved appearance fields are retained."
   },
   "selectedConceptCopy": {
     "route": "/?view=settings&workspace=personal&section=branding",

@@ -1,11 +1,12 @@
-import {projectPalettes,renderAppearanceDialog} from '../ai-project/project-appearance.js?v=20261010-branding';
+import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment} from '../ai-project/project-appearance.js?v=20261010-falcon';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
-export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'elegant',swapped:false};
-const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:['elegant','modern']};
+export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'compact',swapped:false};
+const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
 export function normalizeWorkspaceAppearance(input) {
   const result = {...workspaceAppearanceDefaults};
   for (const [key,allowed] of Object.entries(choices)) if (allowed.includes(input?.[key])) result[key] = input[key];
+  result.logo = normalizeLogoTreatment(input?.logo);
   result.swapped = input?.swapped === true;
   return result;
 }
