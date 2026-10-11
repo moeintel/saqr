@@ -1,7 +1,10 @@
 """Synthetic offers: never copy private supplier data into fixtures."""
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
+from threading import Event
 import pytest
 from fastapi.testclient import TestClient
 from saqr.api.app import create_app
@@ -10,6 +13,7 @@ from saqr.agents.commercial_analysis import analyse_offer
 from saqr.language.extraction.commercial import validate_sources
 from saqr.model_service.service import ReplayModelService
 from saqr.integrations.search.replay import ReplaySearchAdapter
+from saqr.storage.database import json_text
 
 TEXT = 'AED\nLunch 170 people 2 days 180 each 61200 total\nManager 1 person 2 months 25000 rate 50000 total\nPackage 1000 includes lighting and audio\nManagement fee 11220\nSubtotal 112200 Grand total 123420\nVAT 5% added to final price\nMinimum 50% upfront\nVenue hire excluded\nCancellation costs incurred and committed third party costs apply'
 S = lambda excerpt: {'page': 1, 'excerpt': excerpt}
@@ -109,6 +113,137 @@ def test_upload_analyse_review_record_is_versioned_and_idempotent(tmp_path):
     assert repeated.json()['id'] == response.json()['id']
     record['offer']['lines'][0]['duration']='1'
     assert client.post(base+f"/agent-analyses/{analysis['id']}/record",json=record).status_code == 409
+
+def test_concurrent_analysis_requests_across_app_instances_call_model_once(tmp_path):
+    client = make_client(tmp_path)
+    base, payload = prepare(client)
+    second = make_client(tmp_path)
+
+    class BlockingReplay(ReplayModelService):
+        def __init__(self):
+            super().__init__({'commercial_extraction': offer()})
+            self.started = Event()
+            self.release = Event()
+            self.calls = 0
+
+        def complete(self, request):
+            self.calls += 1
+            self.started.set()
+            if not self.release.wait(timeout=5):
+                raise ValueError('Test response was not released')
+            return super().complete(request)
+
+    model = BlockingReplay()
+    client.app.state.flow.model = second.app.state.flow.model = model
+    endpoint = base + '/agents/comparison/analyses'
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(client.post, endpoint, json=payload)
+        try:
+            assert model.started.wait(timeout=5)
+            # A slow model request must not hold the database write lock.
+            assert second.post('/api/demo').status_code == 201
+            changed = second.post(endpoint, json={**payload, 'instruction': 'Different review focus'})
+            assert changed.status_code == 409 and 'different agent inputs' in changed.text
+            duplicate = second.post(endpoint, json=payload)
+            assert duplicate.status_code == 409, duplicate.text
+            assert 'already running' in duplicate.json()['detail']
+            assert model.calls == 1
+        finally:
+            model.release.set()
+        first = pending.result(timeout=5)
+    assert first.status_code == 201, first.text
+    repeated = second.post(endpoint, json=payload)
+    assert repeated.status_code == 201
+    assert repeated.json()['id'] == first.json()['id']
+    assert model.calls == 1
+    case_id = base.split('/')[-1]
+    database = client.app.state.database
+    assert len(database.fetch_all('SELECT id FROM agent_analyses WHERE case_id=?', (case_id,))) == 1
+    assert len(database.fetch_all('SELECT id FROM model_calls WHERE case_id=?', (case_id,))) == 1
+    assert database.fetch_one('SELECT status FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, payload['request_key']))['status'] == 'completed'
+
+
+def test_completed_request_key_cannot_silently_reuse_different_instructions(tmp_path):
+    client = make_client(tmp_path)
+    base, payload = prepare(client)
+    endpoint = base + '/agents/comparison/analyses'
+    first = client.post(endpoint, json=payload)
+    assert first.status_code == 201
+    changed = client.post(endpoint, json={**payload, 'instruction': 'Different review focus'})
+    assert changed.status_code == 409 and 'different agent inputs' in changed.text
+    assert client.post(endpoint, json=payload).json()['id'] == first.json()['id']
+    assert len(client.app.state.database.fetch_all('SELECT * FROM model_calls')) == 1
+
+
+def test_failed_analysis_request_is_not_repeated_after_restart(tmp_path):
+    client = make_client(tmp_path)
+    base, payload = prepare(client)
+
+    class FailedReplay(ReplayModelService):
+        def __init__(self):
+            super().__init__({})
+            self.calls = 0
+
+        def complete(self, request):
+            self.calls += 1
+            raise ValueError('Simulated failed response after the provider call')
+
+    model = FailedReplay()
+    client.app.state.flow.model = model
+    endpoint = base + '/agents/comparison/analyses'
+    first = client.post(endpoint, json=payload)
+    assert first.status_code == 409
+    assert model.calls == 1
+    reopened = make_client(tmp_path)
+    reopened.app.state.flow.model = model
+    repeated = reopened.post(endpoint, json=payload)
+    assert repeated.status_code == 409
+    assert 'request failed' in repeated.json()['detail']
+    assert model.calls == 1
+    assert len(reopened.app.state.database.fetch_all('SELECT id FROM model_calls')) == 1
+    # A new request key is an explicit fresh attempt, never an automatic replay.
+    reopened.app.state.flow.model = ReplayModelService({'commercial_extraction': offer()})
+    explicit = reopened.post(endpoint, json={**payload, 'request_key': 'explicit-new-analysis'})
+    assert explicit.status_code == 201, explicit.text
+
+
+def test_interrupted_analysis_reservation_survives_restart_without_model_call(tmp_path):
+    client = make_client(tmp_path)
+    base, payload = prepare(client)
+    case_id = base.split('/')[-1]
+    input_fingerprint = sha256(json_text({'agent':'comparison', 'supplier_id':payload['supplier_id'],
+        'document_id':payload['document_id'], 'instruction':''}).encode()).hexdigest()
+    client.app.state.database.execute(
+        "INSERT INTO agent_analysis_requests(case_id,request_key,input_fingerprint,status,created_at,updated_at) VALUES (?,?,?,'pending',?,?)",
+        (case_id, payload['request_key'], input_fingerprint, '2026-01-01T00:00:00+00:00', '2026-01-01T00:00:00+00:00'),
+    )
+    reopened = make_client(tmp_path)
+
+    class NoModelCall(ReplayModelService):
+        def complete(self, request):
+            pytest.fail('An interrupted request must not repeat model work')
+
+    reopened.app.state.flow.model = NoModelCall({})
+    response = reopened.post(base + '/agents/comparison/analyses', json=payload)
+    assert response.status_code == 409
+    assert 'was interrupted' in response.json()['detail']
+    assert reopened.app.state.database.fetch_all('SELECT id FROM model_calls') == []
+    assert reopened.app.state.database.fetch_all('SELECT id FROM agent_analyses') == []
+
+
+def test_completed_analysis_from_before_request_reservations_is_reused(tmp_path):
+    client = make_client(tmp_path)
+    base, payload = prepare(client)
+    endpoint = base + '/agents/comparison/analyses'
+    first = client.post(endpoint, json=payload)
+    assert first.status_code == 201
+    client.app.state.database.execute('DELETE FROM agent_analysis_requests')
+    reopened = make_client(tmp_path)
+    repeated = reopened.post(endpoint, json=payload)
+    assert repeated.status_code == 201
+    assert repeated.json()['id'] == first.json()['id']
+    assert len(reopened.app.state.database.fetch_all('SELECT id FROM model_calls')) == 1
+
 
 def test_wrong_supplier_stale_inputs_and_wrong_role_cannot_record(tmp_path):
     client=make_client(tmp_path);base,payload=prepare(client)

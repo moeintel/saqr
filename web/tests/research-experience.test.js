@@ -24,7 +24,8 @@ test('research steps display recorded actions rather than invented reasoning or 
  const finished=researchStep({kind:'model',status:'completed',input:{},result:{decision:{rationale:'Inspect relevant service evidence.'}}});
  assert.match(finished,/Saved/);assert.match(finished,/Inspect relevant service evidence/);
  const html=renderResearch({...data,research:{...research('running'),actions:[{request_key:'request',kind:'search',status:'completed',input:{query:'event services Abu Dhabi'},result:{}}]}},health);
- assert.match(html,/Research steps/);assert.match(html,/event services Abu Dhabi/);assert.doesNotMatch(html,/\d+%|Chain of thought/);assert.match(html,/name="message"[^>]*disabled/);assert.match(html,/Pause research/);
+ const displayedText=html.replace(/<[^>]*>/g,' ');
+ assert.match(html,/Research steps/);assert.match(html,/event services Abu Dhabi/);assert.doesNotMatch(displayedText,/\d+%/);assert.doesNotMatch(html,/Chain of thought/);assert.match(html,/name="message"[^>]*disabled/);assert.match(html,/Pause research/);
 });
 test('paused research with a request still finishing blocks goal edits and manual searches',()=>{
  const html=renderResearch({...data,research:{...research('paused'),actions:[{request_key:'request',kind:'model',status:'running',input:{},result:{}}]}},health);
