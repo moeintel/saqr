@@ -1,0 +1,131 @@
+{
+  "lightDefaultViews": [
+    {
+      "focus": "Review your brief.",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "stage": "content-limit agent-workspace agent-brief",
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ],
+      "width": 386
+    },
+    {
+      "focus": "Let’s shape your research.",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "stage": "content-limit agent-workspace agent-research",
+      "verticalOverflow": 0,
+      "view": "research-current-work",
+      "visibleViews": [
+        "research-current-work"
+      ],
+      "width": 386
+    },
+    {
+      "focus": "Review supplier evidence.",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "stage": "content-limit agent-workspace agent-qualification",
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ],
+      "width": 386
+    },
+    {
+      "focus": "Work on supplier wording.",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "stage": "content-limit agent-workspace agent-outreach",
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ],
+      "width": 386
+    },
+    {
+      "focus": "Understand the offer.",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "stage": "content-limit agent-workspace agent-comparison",
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ],
+      "width": 386
+    }
+  ],
+  "darkDefaultViews": [
+    {
+      "agent": "content-limit agent-workspace agent-brief",
+      "appearance": "dark",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ]
+    },
+    {
+      "agent": "content-limit agent-workspace agent-research",
+      "appearance": "dark",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "verticalOverflow": 0,
+      "view": "research-current-work",
+      "visibleViews": [
+        "research-current-work"
+      ]
+    },
+    {
+      "agent": "content-limit agent-workspace agent-qualification",
+      "appearance": "dark",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ]
+    },
+    {
+      "agent": "content-limit agent-workspace agent-outreach",
+      "appearance": "dark",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ]
+    },
+    {
+      "agent": "content-limit agent-workspace agent-comparison",
+      "appearance": "dark",
+      "footerVisible": true,
+      "horizontalOverflow": 0,
+      "verticalOverflow": 0,
+      "view": "agent-current-work",
+      "visibleViews": [
+        "agent-current-work"
+      ]
+    }
+  ],
+  "viewSwitchesBeforeSpacingRefinement": 25,
+  "sourceReviewReturn": true,
+  "unsavedAnswerRetainedAcrossSetup": true,
+  "paletteChecks": [
+    "Prussian Oxblood, light/default and dark/default",
+    "Slate Mandarin, light/Large",
+    "Obsidian Copper, light/Larger"
+  ],
+  "settingsSharedDiagram": true,
+  "testEnvironment": "Isolated local SQLite copy, no model/worker or external actions"
+}

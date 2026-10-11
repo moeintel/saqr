@@ -1,7 +1,8 @@
-import {researchActionLabel} from './research.js?v=20261011-conversation-redesign';
-import {renderK2Brand} from '../components/k2-brand.js?v=20261011-conversation-redesign';
-import {formatReply, renderPending, renderMessage, renderChatInput, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-conversation-redesign';
-import { agentAvatar, avatarEdit } from './personas.js?v=20261011-conversation-redesign';
+import {renderWorkingSheet,renderSheetHeader,sheetBack} from './working-sheet.js?v=20261011-working-sheet';
+import {researchActionLabel} from './research.js?v=20261011-working-sheet';
+import {renderK2Brand} from '../components/k2-brand.js?v=20261011-working-sheet';
+import {formatReply, renderPending, renderMessage, renderChatInput, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-working-sheet';
+import { agentAvatar, avatarEdit } from './personas.js?v=20261011-working-sheet';
 import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
 
 export const AGENTS = [
@@ -104,7 +105,10 @@ export function renderAgentConversation(data,stage,health={},supplierId=null,val
 export function renderAgentWorkLayout(data,stage,work,health={},supplierId=null,values={}) {
   const turns=(data.agent_conversations||[]).filter(item=>item.agent===stage);
   const steps=turns.length?`<details id="agent-work-record"><summary>Saved work record · ${turns.length}</summary><ol class="agent-work-record">${turns.slice(-5).map(turn=>`<li data-step-state="${turn.status==='pending'?(requestIsActive(turn)&&data.status!=='stopped'?'running':'interrupted'):turn.status==='failed'?'failed':'completed'}"><i class="research-step-symbol" aria-hidden="true">${turn.status==='pending'?(requestIsActive(turn)&&data.status!=='stopped'?'':'—'):turn.status==='failed'?'!':'✓'}</i><div><strong>${turn.status==='pending'?(requestIsActive(turn)&&data.status!=='stopped'?e(replyWork):'No current reply'):turn.status==='failed'?'Reply needs attention':'Reply saved'}</strong><small>${e(conversationTime(turn.created_at))}${turn.is_stale?' · Earlier context':''}</small></div></li>`).join('')}</ol></details>`:'<details id="agent-work-record"><summary>Saved work record</summary><p class="small-note">No reply has been saved with this agent yet. Your case and evidence remain available.</p></details>';
-  return `<div class="agent-focus-layout">${renderAgentConversation(data,stage,health,supplierId,values)}<aside id="agent-work-scroll" class="agent-work-column" aria-label="${e(shortNames[stage])} work" tabindex="0">${renderWorkNavigation(stage)}<section id="agent-inline-inspection" class="research-inline-inspection" aria-label="Source details" hidden><button type="button" class="text-button" data-agent-source-close>← Back to your work</button><div id="agent-inspection-content"></div></section><div id="agent-work-content"><section id="agent-current-work">${renderWorkFacts(data,stage)}${work}</section>${renderAgentSetup(data,stage,health)}${renderAgentMethod(stage,{visual:true})}${steps}</div></aside></div>`;
+  const setup=renderAgentSetup(data,stage,health).replace('<section id="agent-setup-controls"','<section data-sheet-view hidden id="agent-setup-controls"').replace('<header class="agent-section-heading">',sheetBack(stage)+'<header class="agent-section-heading">');
+  const method=renderAgentMethod(stage,{visual:true}).replace('<section id=', '<section data-sheet-view hidden id=').replace('<header class="agent-section-heading">',sheetBack(stage)+'<header class="agent-section-heading">');
+  const record=steps.replace('id="agent-work-record"','id="agent-replies-record" open');
+  return `<div class="agent-focus-layout">${renderAgentConversation(data,stage,health,supplierId,values)}<aside id="agent-work-scroll" class="agent-work-column agent-sheet" data-sheet-view="agent-current-work" aria-label="${e(shortNames[stage])} work" tabindex="0">${renderSheetHeader(data,stage,supplierId)}<div class="sheet-viewport"><section id="agent-inline-inspection" class="research-inline-inspection sheet-inspection" aria-label="Source details" hidden><button type="button" class="sheet-back" data-agent-source-close>← Back to work</button><div id="agent-inspection-content"></div></section><div id="agent-work-content">${renderWorkingSheet(data,stage,supplierId)}<section id="agent-work-tools" class="sheet-view sheet-tools" data-sheet-view hidden>${sheetBack(stage)}<h3>Review current work</h3>${work}</section>${setup}${method}<section id="agent-work-record" class="sheet-view sheet-record" data-sheet-view hidden>${sheetBack(stage)}<h3>Saved work</h3>${record}</section></div></div>${renderWorkNavigation(stage)}</aside></div>`;
 }
 
 export function renderAgentWorkspace(data, stage, supplierId, options={}) {

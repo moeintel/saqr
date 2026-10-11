@@ -1,18 +1,18 @@
 {
-  "version": "14.32",
+  "version": "14.33",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved all-agent conversation redesign: shared incoming and outgoing rounded messages, passive selected portraits, quiet saved attribution, growing pill input, integrated send arrow, truthful pending dots and one-time incoming reply motion. Sourcing controls, history, sources and buyer authority retained.",
+  "scope": "Approved Working sheet across all five specialist workspaces: one current result, one main review action, retained in-place tools, compact business/technical method, real setup status, saved history and transparent generated functional icons. Quiet role colours and shared appearance preferences retained.",
   "approval": {
-    "source": "User: fix radically, after concrete before/after chat comparison, 11 October 2026",
-    "record": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User selection of Working sheet and explicit request to implement, 11 October 2026",
+    "record": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.31",
-    "file": "history/BRAND_LOCK.v14.31.json",
-    "sha256": "1388fb2d320136ed4dc4dad4b9cabb13338497c99b5a6b2bc9714f0bd76c447f"
+    "version": "14.32",
+    "file": "history/BRAND_LOCK.v14.32.json",
+    "sha256": "9d9d98183e7ac043b7e053aaffa78a85b5e411c38c8ec5d050cbff15f7f757f2"
   },
   "character": {
     "name": "Al-Hurr",
@@ -723,9 +723,15 @@
     "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
     "portraitControls": "Passive portraits; one 24px pencil button per Command badge and workspace header. Accessible label, no visible Edit avatar text. Reply portraits follow saved personal selection.",
     "keyboard": "Compact growing pill input and an integrated accessible arrow. Enter submits through the same validated form; Shift+Enter adds a line. Composition, held keys, busy/unavailable states and message limits retain their guards.",
-    "workPane": "Current role work first, user-friendly purchasing requirement summary before structured editing, working limits and real connection setup, inline business checks and technical methods, then saved history. Compact section shortcuts keep these controls reachable. Methods share renderers with Settings; research uses the locked five-step explanation.",
+    "workPane": "Approved Working sheet: current saved result first, factual role-specific counts and up to three preview rows, one next review action, retained tools in place. Work, How it works, Setup and Saved remain reachable at the foot of the same panel. Switching hides existing sections without replacing form nodes. Sources open inline and return to the previous review position. The business/technical method renderer is shared with Settings. No research method or authority change.",
     "k2": "Small satin gradient Powered by K2 Horizon header mark in the selected avatar outfit family. Reply captions use quiet text with the actual saved/runtime model in the title. Unavailable and non-K2 models are not relabelled as configured K2.",
     "messages": "All five agents and both chat paths use shared rounded incoming/outgoing messages with passive selected portraits. Quiet captions retain saved model identity and UAE time; header keeps the outfit-coloured Horizon patch. Sources, stale context, failures, stopped records and escaped prose remain available.",
-    "approval": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json"
+    "approval": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json",
+    "workingSheet": {
+      "functionalSymbols": "Ten generated transparent line assets under web/src/assets/work-icons; CSS alpha masks inherit the current role colour. No extra agent illustration.",
+      "presentation": "Quiet paper surface, compact serif title, restrained thematic detail, one visible view at a time; desktop target and existing reading preferences.",
+      "data": "Saved records only. Stale checks are excluded from current fit. Earlier research and offers remain labelled and accessible. Supplier statements, missing currency and buyer assumptions remain separate.",
+      "approval": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
+    }
   }
 }

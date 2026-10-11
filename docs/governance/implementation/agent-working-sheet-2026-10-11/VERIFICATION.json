@@ -1,0 +1,26 @@
+{
+  "status": "Passed",
+  "checks": {
+    "backend": "249 passed; one existing Starlette test-client deprecation warning; backend source unchanged",
+    "frontend": "241 passed, 0 failed",
+    "syntax": "npm run check passed",
+    "build": "npm run build passed",
+    "diff": "git diff --check passed"
+  },
+  "browser": "BROWSER_CHECKS.json; five agents, in-place sections, source return, unsaved answer preservation, three palettes, dark canvas, larger reading sizes and Settings shared method. No browser error logs.",
+  "fixed_during_audit": [
+    "Overlapping prior typography margins pushed the Brief primary action below the fold; corrected scoped styles.",
+    "Optional functional row glyph was receiving the text flex rule; text span now explicitly named.",
+    "Source return position was read after hiding content; now saved before the browser can clamp scrolling.",
+    "Brand history fixture synchronized from 14.31 to preserved 14.32."
+  ],
+  "locked_source_sha256": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "limits": [
+    "Checks use local saved data; they establish UI behavior, not live supplier research quality or production readiness.",
+    "Method, Setup and full review deliberately scroll when content exceeds the sheet; persistent navigation remains visible.",
+    "No live provider enabled or external supplier contacted."
+  ]
+}

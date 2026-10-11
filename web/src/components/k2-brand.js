@@ -1,4 +1,4 @@
-import {avatarTheme} from '../agents/personas.js?v=20261011-conversation-redesign';
+import {avatarTheme} from '../agents/personas.js?v=20261011-working-sheet';
 import {escapeHtml as e} from '../comparisons/table.js';
 
 // Presentation only. Runtime attribution and the replaceable Model Service remain authoritative.
