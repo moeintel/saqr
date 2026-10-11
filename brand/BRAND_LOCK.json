@@ -1,18 +1,18 @@
 {
-  "version": "14.36",
+  "version": "14.37",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
-  "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
+  "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved application of the generated icon family to matching Saqr navigation, Command badges and all five agent workspaces, with existing theme colors, truthful state cues and native click gestures.",
+  "scope": "Approved agent dashboard and matching bounded desktop case overview; case-linked conversations, explicit handovers, saved jobs and truthful specialist connections.",
   "approval": {
-    "source": "User explicit instruction \u201cdo that\u201d after clarification that whole-app icon placement was pending, 11 October 2026",
-    "record": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User approved the hero bar and explicitly instructed: proceed; make conversations and jobs clear with case references; show specialist connections; apply the same concepts to case overviews; limit stretching and squeezing. 11 October 2026.",
+    "record": "docs/governance/agent-case-dashboard-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.35",
-    "file": "history/BRAND_LOCK.v14.35.json",
-    "sha256": "6ca46c0c70ac3735649d3b03ee64df788a483bf66e9a22211d0ab8c5c24457b5"
+    "version": "14.36",
+    "file": "history/BRAND_LOCK.v14.36.json",
+    "sha256": "6b9eec4de9a2d97ca3a2d931204d634550968b030f299f0519e6d08440302458"
   },
   "character": {
     "name": "Al-Hurr",
@@ -25,7 +25,7 @@
     },
     "invariants": [
       "For illustrated uses, follow the approved master: mature, lean falcon proportions; near-white/ivory head, body, tail and wings; sparse delicate charcoal-gray speckles, mainly on the wing coverts and back.",
-      "Keep the master\u2019s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
+      "Keep the master’s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
       "The current Saqr signature is an abstract product emblem, not an anatomical or plumage reference for Al-Hurr.",
       "The university-to-market artwork must show the approved white Al-Hurr flying through the central air corridor with open wings and extended talons.",
       "Use only the master benchmark for generating or checking new literal full-character or head-detail falcon imagery.",
@@ -452,7 +452,7 @@
       "generic warehouse clip art"
     ],
     "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four choices use the exact locked core pixels. Soft falcon and Reversed soft falcon share the same 74x62px faint centered mark behind the name. Large falcon and Reversed colors share the same 63.9326x54px mark beside the name, with a 6px gap and 64px minimum lockup height. Each reversed choice exchanges only the logo color pair independently of global palette Swap. Theme-derived light tints remain readable in dark mode. Wrappers remain transparent. Collapsed navigation retains the original 32px core without a name. Command decorative mark follows the reversed color role when chosen.",
-    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The starting map canvas is 20% shorter than the previous width-based height (272\u2013416px depending on the desktop window, approximately 380px instead of 474px at the reviewed window size). Width and saved enlargement remain unchanged. The map shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
+    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The starting map canvas is 20% shorter than the previous width-based height (272–416px depending on the desktop window, approximately 380px instead of 474px at the reviewed window size). Width and saved enlargement remain unchanged. The map shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
   },
   "wordmark": {
     "text": "Saqr",
@@ -527,11 +527,11 @@
   "researchSources": [
     {
       "title": "Saker Falcon",
-      "publisher": "Environment Agency \u2013 Abu Dhabi",
+      "publisher": "Environment Agency – Abu Dhabi",
       "url": "https://www.ead.gov.ae/en/Discover-Our-Biodiversity/Birds/Saker-Falcon"
     },
     {
-      "title": "MBZUAI Media Center \u2014 Knowledge Center photograph",
+      "title": "MBZUAI Media Center — Knowledge Center photograph",
       "publisher": "Mohamed bin Zayed University of Artificial Intelligence",
       "url": "https://mbzuai.ac.ae/news-events/media-center"
     }
@@ -549,7 +549,7 @@
       "dimensions": "1672x941",
       "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
     },
-    "defaultProfile": "Precision \u00b7 Light",
+    "defaultProfile": "Precision · Light",
     "visualGrammars": [
       "Precision",
       "Editorial",
@@ -570,9 +570,9 @@
       "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
     ],
     "profileEffects": {
-      "Precision": "Inter headings \u00b7 24px page baseline \u00b7 16px panel padding \u00b7 7px corners",
-      "Editorial": "Source Serif headings \u00b7 26px page baseline \u00b7 shared 16px panel padding and 7px corners",
-      "Command": "Inter headings \u00b7 22px page baseline \u00b7 shared 16px panel padding and 7px corners",
+      "Precision": "Inter headings · 24px page baseline · 16px panel padding · 7px corners",
+      "Editorial": "Source Serif headings · 26px page baseline · shared 16px panel padding and 7px corners",
+      "Command": "Inter headings · 22px page baseline · shared 16px panel padding and 7px corners",
       "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
       "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
       "Body text": "Main workspace and left navigation share 12px body / 11px support. Standard / Large / Larger retain 0 / 2 / 4px increments.",
@@ -600,7 +600,7 @@
     "outerShell": "Saqr sidebar, logo style, palette and canvas follow main workspace browser preferences. Academic document appearance remains independent."
   },
   "mainWorkspaceAppearance": {
-    "trigger": "Command Appearance and Settings \u2192 Appearance \u2192 Personalize appearance",
+    "trigger": "Command Appearance and Settings → Appearance → Personalize appearance",
     "palettes": [
       "Prussian Oxblood",
       "Slate Mandarin",
@@ -654,10 +654,10 @@
     "compatibility": "Reuse accepted gen-1 through gen-15 preference IDs, with gen-2 retaining the Brief/Reem slot. Retired gen-16 through gen-20 display the new recommended face for that role without rewriting stored profile data. Explicit role-symbol selection remains authoritative.",
     "optionCount": 15,
     "regionalOptions": [
-      "Rashid \u2014 Emirati man",
-      "Maryam \u2014 Emirati woman",
-      "Karim \u2014 Levantine man",
-      "Dima \u2014 Levantine woman"
+      "Rashid — Emirati man",
+      "Maryam — Emirati woman",
+      "Karim — Levantine man",
+      "Dima — Levantine woman"
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
@@ -675,7 +675,7 @@
       "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
       "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
       "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues. Selected underline drifts left/right over 4.2s; it indicates selection only. Quiet and OS reduced motion keep it static.",
-      "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
+      "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows —. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
       "approval": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json",
       "font": {
         "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
@@ -707,7 +707,9 @@
     "layout": "Shared paper case frame, About serif title and Inter supporting text; factual supplier/latest-offer/evidence counts. Existing five stages use chosen transparent portraits, Lilita stage names and palette role accents. Brief and next action first, then supplier position and recent activity. Working limits and full recorded workflow remain in disclosures. Forms, history, writing controls and sources are retained.",
     "motion": "Only Command-confirmed role execution with a fresh lease loops work cues. Stopped has no working cue, changed comparisons retain historical status, user input has an attention ring. Quiet and OS reduced motion suppress cues.",
     "controls": "Existing case actions, data destinations and form identities retained. Jump links open enclosing details; refresh restores open details; edits retain existing protection. Buyer authority and local sandbox limits unchanged.",
-    "approval": "docs/governance/implementation/case-desk-command-2026-10-11/APPROVED_SCOPE.json"
+    "approval": "docs/governance/implementation/case-desk-command-2026-10-11/APPROVED_SCOPE.json",
+    "composition": "Bounded desktop case overview matching Command and the agent desk: tinted title/facts hero, compact five-stage journey, aligned current-brief and next-step panels, grouped supplier/offers and recent activity, then existing controls and history. Generated family icons retain theme colors and click motion.",
+    "desktopSizing": "Case canvas 940–1240 px; agent dashboard 880–1180 px including inner padding. Content stops expanding on wide screens and retains a desktop minimum instead of switching to a mobile layout. Quiet and OS reduced motion are preserved."
   },
   "marketResearchConversation": {
     "scope": "Research workspace presentation only; other specialist workspaces, Command map and buyer authority retained.",
@@ -717,7 +719,7 @@
     "limits": "This presentation does not add arbitrary research Q&A, proactive execution, providers, connections or supplier sends."
   },
   "allAgentConversations": {
-    "composition": "All five use case-backed conversation choices then focused same-page chat, stable composer, selected agent portrait, role work, real setup status and inline business/technical architecture. Saved history comes last.",
+    "composition": "All five open a bounded agent dashboard with the approved tinted hero and explicit New conversation action. Separate case-linked conversation and handover cards, saved-job records, specialist connection status and other existing cases precede the unchanged focused chat and working sheet.",
     "motion": "A three-dot bubble appears only during real pending transport. New incoming messages arrive once; opening or refreshing saved history does not replay motion. A locally sent message animates once while sending; its saved echo does not animate again. Existing real research action cues remain. Quiet and OS reduced motion disable conversation motion. No fake streaming or reasoning.",
     "navigation": "Branded Back to Command plus Your conversations; compact role selection within the saved case. The full Command badge surface opens its conversation chooser. Draft guards and per-role unsent request preservation retained.",
     "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
@@ -732,7 +734,9 @@
       "presentation": "Quiet paper surface, compact serif title, restrained thematic detail, one visible view at a time; desktop target and existing reading preferences.",
       "data": "Saved records only. Stale checks are excluded from current fit. Earlier research and offers remain labelled and accessible. Supplier statements, missing currency and buyer assumptions remain separate.",
       "approval": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
-    }
+    },
+    "entry": "One sourcing case remains the durable record. A real chat and a saved job have distinct counts and timestamps. Cards show the case reference, current brief version and recorded conversation context. Explicit direct starts and handovers are saved in the audit log; legacy origin is unknown rather than inferred. Handovers reuse the case and confer no authority. Opening the desk or a saved item makes no model request.",
+    "dashboard": "Conversation cards show status, origin and last message time. Jobs show their case, saved time and current/earlier/unknown context. Search covers titles and case references. AI/search/mailbox setup uses existing health signals; role document types and shared case evidence are shown without advertising unimplemented integrations."
   },
   "iconLibrary": {
     "version": "1.2",
@@ -749,7 +753,7 @@
     "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json",
     "motion": {
       "file": "../web/src/icon-library/motion.js",
-      "behavior": "One 540\u2013880ms meaning-specific gesture per click. Repeat or Replay restarts cleanly; native button keyboard activation follows the same path. Quiet/shared reduced-motion class and OS reduced motion suppress playback. No loops, model calls, work-progress claims or appearance preference writes.",
+      "behavior": "One 540–880ms meaning-specific gesture per click. Repeat or Replay restarts cleanly; native button keyboard activation follows the same path. Quiet/shared reduced-motion class and OS reduced motion suppress playback. No loops, model calls, work-progress claims or appearance preference writes.",
       "approval": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
     },
     "application": {

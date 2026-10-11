@@ -1,0 +1,102 @@
+{
+  "status": "verification passed",
+  "date": "2026-10-11",
+  "baseline": "823a5bf588d0652cd150e7cd79c7a1b4b79f4ad0",
+  "approval": "APPROVED_SCOPE.json",
+  "checks": {
+    "backend_full": {
+      "command": "cd backend && uv run pytest",
+      "passed": 252
+    },
+    "frontend": {
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ],
+      "passed": 257
+    },
+    "diff_check": "passed",
+    "backend_focused_final": {
+      "tests": [
+        "test_agent_dashboard.py",
+        "test_upgrade_workflow.py::test_continue_sends_once_and_waits_across_restart"
+      ],
+      "passed": 4
+    }
+  },
+  "browser": {
+    "fixture_environment": "Isolated localhost server and disposable database; model unavailable and no live search or email",
+    "agents_verified": [
+      "Sourcing Brief Agent",
+      "Market Research Agent",
+      "Qualification Agent",
+      "Outreach & Negotiation Agent",
+      "Commercial Intelligence Agent"
+    ],
+    "paths": [
+      "New Research request persists without a runtime model",
+      "Search by title and case reference across conversations and jobs",
+      "No matching search and clear search",
+      "Explicit direct entry, handover and unknown legacy origin",
+      "Saved Brief draft opens actual retained wording beside chat",
+      "Research job opens saved research",
+      "Connections opens shared Settings and Back restores dashboard",
+      "Case overview source inspection and working limits remain accessible"
+    ],
+    "desktop": {
+      "tested_viewport_widths": [
+        1100,
+        1280,
+        1440,
+        1920
+      ],
+      "agent_dashboard_max_px": 1180,
+      "case_overview_max_px": 1240,
+      "minimum_behavior": "Existing 1200 px application desktop floor; smaller windows scroll instead of compressing panels",
+      "no_horizontal_overflow_at_1280_and_above": true
+    },
+    "appearance": [
+      "Prussian Oxblood light and dark",
+      "Slate Mandarin with Larger text and Quiet motion",
+      "Obsidian Copper dark and Command typography",
+      "Quiet mode had no active dashboard animation"
+    ],
+    "console_errors": 0
+  },
+  "audit_fixes": [
+    "Do not count saved tools as conversations",
+    "Index Research buyer turns",
+    "Preserve unknown legacy origins instead of guessing",
+    "Record explicit pipeline handovers rather than last visited stage",
+    "Refresh inspected job context after case changes",
+    "Keep empty dashboard sections visible when search is cleared",
+    "Preserve readable connection titles in inherited desk styles"
+  ],
+  "preserved": [
+    "Five roles and durable case",
+    "Model Service boundary",
+    "Deterministic commercial controls",
+    "Buyer authority",
+    "Existing case evidence and saved records",
+    "Locked master proposal and Market Research core hashes",
+    "Prior brand authority v14.36"
+  ],
+  "limits": [
+    "Saved jobs list retained artifacts; it is not a complete execution-history ledger",
+    "Legacy origin remains explicitly unknown where no entry was recorded",
+    "No new live connections, supplier validation, paid model comparison or external messages were tested"
+  ],
+  "proofs": [
+    {
+      "file": "agent-dashboard.png",
+      "sha256": "1612927bd25820d3f7c89a79beb7a40676aa995ac9fc6d9bf710c2e7e8ec8f11",
+      "data": "development fixtures only"
+    },
+    {
+      "file": "case-overview.png",
+      "sha256": "b626b627defa49d6c54ad68b78b4809f9c32c2b858b1baeca97668a80418b26d",
+      "data": "development fixtures only"
+    }
+  ]
+}

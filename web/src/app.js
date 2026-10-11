@@ -6,7 +6,7 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-wo
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
 import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-icon-placement";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-icon-placement";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-icon-placement";
@@ -504,14 +504,14 @@ function filterAgentConversations(input) {
   const host=input.closest('.agent-conversation-lobby');
   let matches=0;
   host.querySelectorAll('[data-conversation-title]').forEach(button=>{button.hidden=!button.dataset.conversationTitle.toLowerCase().includes(query);if(!button.hidden)matches++;});
-  host.querySelectorAll('.agent-conversation-group').forEach(group=>{group.hidden=![...group.querySelectorAll('[data-conversation-title]')].some(button=>!button.hidden);});
+  host.querySelectorAll('.agent-conversation-group').forEach(group=>{group.hidden=Boolean(query)&&![...group.querySelectorAll('[data-conversation-title]')].some(button=>!button.hidden);});
   host.querySelector('#agent-conversation-no-match').hidden=!query||matches>0;
 }
 function renderDeskAgent() {
   saveAgentStartDraft();
   // Move the existing case node before replacing the panel so its listeners survive.
   $("workspace").append($("case-workspace"));
-  $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase(), state.agentEntry);
+  $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase(), state.agentEntry, state.health);
   for (const button of $("desk-workspace").querySelectorAll(".staff-badge [data-desk-agent]")) {
     const selected = button.dataset.deskAgent === state.deskAgent;
     button.setAttribute("aria-expanded", String(selected));
@@ -1085,6 +1085,7 @@ function captureView() {
       workTop:workScroll('agent-work-scroll').scrollTop,
       section:$('agent-work-scroll').dataset?.sheetView,
       sourceHtml:$('agent-inline-inspection').hidden?'':$('agent-inspection-content').innerHTML,
+      sourceJob:$('agent-inspection-content').querySelector?.('[data-saved-job]')?.dataset?.savedJob,
     } : null,
     researchSelected: [...$("tab-content").querySelectorAll("[data-research-select]:checked")].map(node=>node.dataset.researchSelect),
     details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, summary: item.querySelector(":scope > summary")?.textContent, index, open: item.open, autoArea: item.dataset.areaNeeded === "true" })),
@@ -1111,7 +1112,7 @@ function restoreView(view) {
     const saved=view.agentScroll,conversation=$('agent-conversation-scroll');
     if(saved.section)openWorkSection($('agent-work-scroll'),saved.section,{focus:false});
     conversation.scrollTop=saved.bottom?conversation.scrollHeight:saved.top;
-    if(saved.sourceHtml&&$('agent-inline-inspection').hidden)openSource(saved.sourceHtml,null,false);
+    if(saved.sourceHtml&&$('agent-inline-inspection').hidden)openSource(saved.sourceJob?renderSavedJob(state.current,saved.sourceJob):saved.sourceHtml,null,false);
     workScroll('agent-work-scroll').scrollTop=saved.workTop;
   }
   window.scrollTo(0, view.scrollY);
@@ -1295,7 +1296,7 @@ async function contentClick(event) {
     const candidate=state.current.research.state.candidates[Number(button.dataset.researchOutreach)];
     if(!candidate)return;
     await mutation(button,null,async()=>{
-      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit});
+      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'outreach'});
       state.dirty=false;await openCase(state.current.id,'agent-outreach',false,saved.id);
       toast('Research questions saved for Outreach. No message was sent.');
     });return;
@@ -1310,7 +1311,7 @@ async function contentClick(event) {
     if(!selected.length)return;
     await mutation(button,null,async()=>{
       let first=null;
-      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit});first ||= saved.id;}
+      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'qualification'});first ||= saved.id;}
       state.dirty=false; await openCase(state.current.id,'agent-qualification',false,first);toast('Selected candidates and sources saved. Qualification remains a separate check.');
     });return;
   }
@@ -1620,7 +1621,15 @@ function bindEvents() {
     if (control.hasAttribute('data-workspace-appearance')) { workspaceAppearance.open(control); return; }
     if (control.dataset.settingKey) { saveShortcutPreference(control.dataset.settingKey, control.dataset.settingValue, control); return; }
     if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
-    if (control.dataset.case) openCase(control.dataset.case, control.dataset.view || "desk").catch(showError);
+    if (control.dataset.case) {
+      try {
+        await openCase(control.dataset.case, control.dataset.view || "desk");
+        if(control.dataset.agentJob && state.current?.id===control.dataset.case && state.tab===control.dataset.view && !state.dirty) {
+          if(state.tab==='agent-research')openWorkSection($('research-work-scroll'),'research-saved-tools');
+          else openSource(renderSavedJob(state.current,control.dataset.agentJob),null);
+        }
+      } catch(error) {showError(error);}
+    }
     else if (control.dataset.deskMode) {
       if (!canNavigate()) return;
       if (inlineAgentCase()) { ++state.openEpoch; state.current = null; state.dirty = false; showPage("desk"); }
@@ -1688,17 +1697,15 @@ function bindEvents() {
       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
       if(state.busy)return;state.busy=true;button.disabled=true;
       const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
-      api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),description:message,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+      api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
         .then(async created=>{
           delete state.agentStartDrafts[stage]; form.reset();
           await openCase(created.id,`agent-${stage}`,false);
-          toast('Task saved. Preparing the first reply…');
+          toast(state.health?.model_configured?'Task saved. Preparing the first reply…':'Task saved. AI is not connected; saving the request for review.');
           if(stage==='research') {
-            if(state.health.model_configured) {
-              showResearchPending('Interpreting your research request',message);
-              $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
-              await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
-            }
+            if(state.health?.model_configured)showResearchPending('Interpreting your research request',message);
+            $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
+            await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
           } else {
             state.current.agent_conversations=[...(state.current.agent_conversations||[]),{agent:stage,message,status:'pending',created_at:new Date().toISOString()}];renderCase();
             await api.converse(created.id,stage,{message,request_key:crypto.randomUUID()});

@@ -1,3 +1,4 @@
+import {renderFamilyIcon} from '../icon-library/icons.js';
 import {
   buyerPlanningText,
   decisionIsStale,
@@ -93,8 +94,8 @@ function qualificationExplanation(data, gate) {
 function renderDesk(data, options) {
  const changed = requirementChange(data);
  return `<div class="case-focus-grid">${renderCurrentRequest(data)}${renderBuyerStation(data,options)}</div>
- <div class="case-record-grid"><section class="supplier-position"><div class="section-heading"><div><span class="eyebrow">CANDIDATES &amp; OFFERS</span><h2>Supplier position</h2></div><button class="text-button" type="button" data-view="suppliers">Manage suppliers →</button></div>${renderSupplierPosition(data)}<p class="small-note">A quoted price becomes comparable only when scope and required terms are supported.</p></section>
- <section class="case-recent"><div class="section-heading"><h2>Latest activity</h2><button class="text-button" type="button" data-action="open-activity">All history →</button></div>${data.activity.length?`<ol>${data.activity.slice(0,4).map(item=>`<li><i aria-hidden="true"></i><span><strong>${e(label(item.event_type))}</strong><small>${e(item.actor)} · ${date(item.created_at)}</small></span></li>`).join('')}</ol>`:'<p class="muted">No activity recorded yet.</p>'}<div class="case-revisions"><h3>What changed</h3>${changed||quotationChanges(data)||'<p class="muted">No requirement or quotation revision recorded.</p>'}</div></section></div>
+ <div class="case-record-grid"><section class="supplier-position"><div class="section-heading"><div><span class="case-panel-label">${caseIcon('supplier')} MARKET POSITION</span><h2>Suppliers &amp; offers</h2></div><button class="text-button" type="button" data-view="suppliers">Manage suppliers →</button></div>${renderSupplierPosition(data)}<p class="small-note">A quoted price becomes comparable only when scope and required terms are supported.</p></section>
+ <section class="case-recent"><div class="section-heading"><h2>${renderFamilyIcon('history',{size:22})} Latest activity</h2><button class="text-button" type="button" data-action="open-activity">All history →</button></div>${data.activity.length?`<ol>${data.activity.slice(0,4).map(item=>`<li><i aria-hidden="true"></i><span><strong>${e(item.event_type==='agent_entry'?(item.detail?.kind==='workflow_handoff'?'Work handed to '+(AGENTS.find(agent=>agent.stage===item.detail?.agent)?.name||'an agent'):'Agent request saved'):label(item.event_type))}</strong><small>${e(item.actor)} · ${date(item.created_at)}</small></span></li>`).join('')}</ol>`:'<p class="muted">No activity recorded yet.</p>'}<div class="case-revisions"><h3>What changed</h3>${changed||quotationChanges(data)||'<p class="muted">No requirement or quotation revision recorded.</p>'}</div></section></div>
  <div class="case-detail-grid"><details id="working-limits" class="case-record-detail"><summary><span class="case-detail-icon">${caseIcon('shield')}</span><span><strong>Working limits</strong><small>Permitted actions, recipients and version history</small></span><span aria-hidden="true">+</span></summary>${renderAuthority(data)}</details>
  <details id="case-workflow-detail" class="case-record-detail"><summary><span class="case-detail-icon">${caseIcon('route')}</span><span><strong>Agent work</strong><small>Saved stages, supplier waits and recovery</small></span><span aria-hidden="true">+</span></summary>${renderWorkflow(data,{expanded:options.workflowExpanded,motion:options.motion})}</details></div>
  ${renderCapabilityLinks(data)}
@@ -119,8 +120,8 @@ export function renderCaseFacts(data) {
 }
 
 function caseIcon(name) {
- const paths={supplier:'<path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a6 6 0 0 1 12 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5v1"/>',offer:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/>',evidence:'<path d="M4 4h6v16H4zM14 4h6v16h-6zM10 7h4M10 17h4"/>',shield:'<path d="m12 3 7 3v6c0 4-4 7-7 9-3-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',route:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v6a6 6 0 0 0 6 6h6M7 5h6a6 6 0 0 1 6 6v6"/>',pause:'<path d="M9 6v12M15 6v12"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>'};
- return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.arrow}</svg>`;
+ const family={supplier:'suppliers',offer:'quotations',evidence:'evidence',shield:'locked',route:'method',pause:'paused',arrow:'outreach'};
+ return renderFamilyIcon(family[name]||'outreach',{size:24});
 }
 function renderBuyerStation(data,options) {
  const action=nextAction(data),work=workState(data),decision=decisionState(data);
@@ -135,7 +136,7 @@ function renderCurrentRequest(data) {
   const openQuestions = (data.questions || []).filter(
     (question) => question.status === "open" && !question.supplier_id,
   ).length;
-  return `<section class="request-command" aria-label="Current sourcing request"><div class="request-command-heading"><div><span class="eyebrow">CURRENT BRIEF · VERSION ${data.active_requirement_version}</span><h2>What you need</h2><p>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}${openQuestions ? ` · ${openQuestions} buyer ${openQuestions === 1 ? "question" : "questions"} unresolved` : " · no buyer question recorded"}</p></div><div><button class="text-button" type="button" data-action="open-authority">Working limits →</button><button class="text-button" type="button" data-view="requirements">Edit brief →</button></div></div><div class="request-facts">${requirements.length ? requirements.map((item) => `<div><span>${e(item.label)}</span><strong>${e(requirementText(item, { includeLabel: false }))}</strong><small>${item.mandatory ? "Mandatory" : "Preference"}</small></div>`).join("") : '<p class="muted">No requirements have been saved. Review the original request in the brief editor below.</p>'}</div></section>`;
+  return `<section class="request-command" aria-label="Current sourcing request"><div class="request-command-heading"><div><span class="eyebrow">CURRENT BRIEF · VERSION ${data.active_requirement_version}</span><h2>Your current brief</h2><p>${mandatoryCount} mandatory ${mandatoryCount === 1 ? "condition" : "conditions"}${openQuestions ? ` · ${openQuestions} buyer ${openQuestions === 1 ? "question" : "questions"} unresolved` : " · no buyer question recorded"}</p></div><div><button class="text-button" type="button" data-action="open-authority">Working limits →</button><button class="text-button" type="button" data-view="requirements">Edit brief →</button></div></div><div class="request-facts">${requirements.length ? requirements.map((item) => `<div><span>${e(item.label)}</span><strong>${e(requirementText(item, { includeLabel: false }))}</strong><small>${item.mandatory ? "Mandatory" : "Preference"}</small></div>`).join("") : '<p class="muted">No requirements have been saved. Review the original request in the brief editor below.</p>'}</div></section>`;
 }
 
 function renderSupplierPosition(data) {

@@ -85,6 +85,7 @@ class CaseRepository:
         requirements: list[dict[str, Any]],
         unresolved: list[str],
         data_label: str = "user_supplied",
+        entry_agent: str | None = None,
     ) -> str:
         case_id = new_id("case")
         now = utc_now()
@@ -149,7 +150,66 @@ class CaseRepository:
             self._audit(
                 connection, case_id, "buyer", "case_created", {"data_label": data_label}
             )
+            if entry_agent:
+                self.record_agent_entry(connection, case_id, entry_agent, "user_direct_new", requirement_version=1)
         return case_id
+
+    def record_agent_entry(self, connection, case_id, agent, kind, *, source_agent=None, reference=None, requirement_version=None):
+        """Record an explicit entry, never infer a legacy handover from agent activity."""
+        if agent not in PORTFOLIO_STAGES or kind not in {"user_direct_new", "user_direct_existing", "workflow_handoff"}:
+            raise ValueError("Unknown agent entry")
+        events = connection.execute("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='agent_entry'", (case_id,)).fetchall()
+        previous = [read_json(row[0], {}) for row in events]
+        if kind != "workflow_handoff" and any(item.get("agent") == agent for item in previous):
+            return
+        detail = {"agent": agent, "kind": kind, "source_agent": source_agent,
+                  "reference": reference, "requirement_version": requirement_version}
+        if any(all(item.get(key) == value for key, value in detail.items()) for item in previous):
+            return
+        prior_chat = connection.execute("SELECT 1 FROM agent_conversations WHERE case_id=? AND agent=? LIMIT 1", (case_id, agent)).fetchone() is not None
+        if agent == "research":
+            row = connection.execute("SELECT state_json FROM market_research WHERE case_id=?", (case_id,)).fetchone()
+            prior_chat = any(message.get("role") == "buyer" for message in read_json(row[0], {}).get("conversation", [])) if row else False
+        detail["prior_conversation"] = prior_chat
+        self._audit(connection, case_id, "workflow" if kind == "workflow_handoff" else "buyer", "agent_entry", detail)
+
+    def agent_entries(self, case_id):
+        entries = {}
+        for row in self.database.fetch_all("SELECT id,detail_json,created_at FROM audit_log WHERE case_id=? AND event_type='agent_entry' ORDER BY rowid", (case_id,)):
+            entry = {**read_json(row["detail_json"], {}), "event_id": row["id"], "created_at": row["created_at"]}
+            stage = entry.get("agent")
+            if stage not in PORTFOLIO_STAGES:
+                continue
+            record = entries.setdefault(stage, {"first": entry, "handovers": []})
+            if entry["kind"] == "workflow_handoff":
+                record["handovers"].append(entry)
+        for record in entries.values():
+            first = record["first"]
+            if first["kind"] == "workflow_handoff" and first.get("prior_conversation"):
+                record["first"] = {"kind": "unknown"}
+        return entries
+
+    def agent_jobs(self, case):
+        """Small saved-artifact index. A chat reply is not a completed sourcing job."""
+        case_id, fingerprint = case["id"], case["context_fingerprint"]
+        jobs = []
+        for row in self.database.fetch_all("SELECT id,agent,status,created_at,context_fingerprint FROM agent_analyses WHERE case_id=?", (case_id,)):
+            jobs.append({"id": row["id"], "agent": row["agent"], "title": "Offer review" if row["agent"] == "comparison" else "Document review",
+                         "status": "complete", "updated_at": row["created_at"], "is_current": row["context_fingerprint"] == fingerprint})
+        surfaces = {"brief": "brief", "rfq": "outreach", "clarification": "outreach", "assessment": "qualification", "decision": "comparison"}
+        for row in self.database.fetch_all("SELECT id,surface,supplier_id,status,updated_at,requirement_version,context_fingerprint FROM generation_drafts WHERE case_id=?", (case_id,)):
+            jobs.append({"id": row["id"], "agent": surfaces[row["surface"]], "title": {"rfq": "Quotation request draft", "clarification": "Supplier question draft", "brief": "Brief draft", "assessment": "Assessment wording", "decision": "Decision wording"}[row["surface"]],
+                         "status": "running" if row["status"] == "generating" else "failed" if row["status"] == "failed" else "complete", "updated_at": row["updated_at"], "requirement_version": row["requirement_version"],
+                         "is_current": row["context_fingerprint"] == self.context_fingerprint(case_id, row["supplier_id"])})
+        for row in self.database.fetch_all("SELECT id,name,qualification_checked_at,qualification_fingerprint FROM suppliers WHERE case_id=? AND qualification_checked_at IS NOT NULL", (case_id,)):
+            jobs.append({"id": "check:" + row["id"], "agent": "qualification", "title": "Supplier check · " + row["name"], "status": "complete", "updated_at": row["qualification_checked_at"], "is_current": row["qualification_fingerprint"] == fingerprint})
+        research = self.database.fetch_one("SELECT request_key,status,reason,updated_at,requirement_version,(SELECT COUNT(*) FROM research_actions WHERE case_id=market_research.case_id) AS action_count FROM market_research WHERE case_id=?", (case_id,))
+        if research:
+            jobs.append({"id": research["request_key"], "agent": "research", "title": "Market investigation" if research["action_count"] else "Research preparation", "status": research["status"], "updated_at": research["updated_at"], "requirement_version": research["requirement_version"], "is_current": research["requirement_version"] == case["active_requirement_version"]})
+        for stage, step in (case.get("run") or {}).get("steps", {}).items():
+            if stage in PORTFOLIO_STAGES and step.get("status") not in {None, "pending", "standby"}:
+                jobs.append({"id": "pipeline:" + stage, "agent": stage, "title": "Pipeline step · " + PORTFOLIO_ROLES[stage], "status": step["status"], "updated_at": case["run"]["updated_at"], "is_current": None})
+        return sorted(jobs, key=lambda row: row["updated_at"] or "", reverse=True)
 
     def list_cases(self) -> list[dict[str, Any]]:
         if self.allowed_case_ids == set():
@@ -274,21 +334,32 @@ class CaseRepository:
                 case.pop("latest_activity_at", None)
             case["agent_activity"] = self.agent_activity(case)
             case["conversation_activity"] = self.conversation_activity(case["id"])
+            case["agent_entries"] = self.agent_entries(case["id"])
+            case["agent_jobs"] = self.agent_jobs(case)
             cases.append(case)
         return cases
 
     def conversation_activity(self, case_id: str) -> dict[str, Any]:
         """Small, read-only chat index. No message contents or model requests."""
         rows = self.database.fetch_all(
-            """SELECT agent,status,created_at,
+            """SELECT agent,status,created_at,context_fingerprint,
                (SELECT COUNT(*) FROM agent_conversations other
                 WHERE other.case_id=turn.case_id AND other.agent=turn.agent) AS turn_count
                FROM agent_conversations turn WHERE case_id=? AND rowid IN
                (SELECT MAX(rowid) FROM agent_conversations WHERE case_id=? GROUP BY agent)""",
             (case_id, case_id),
         )
-        return {row["agent"]: {"status": row["status"], "updated_at": row["created_at"],
-                "turn_count": row["turn_count"]} for row in rows}
+        from saqr.workflows.agent_conversation import conversation_fingerprint
+        current = conversation_fingerprint(self, case_id) if rows else None
+        activity = {row["agent"]: {"status": row["status"], "updated_at": row["created_at"],
+                "turn_count": row["turn_count"], "is_current": row["context_fingerprint"] == current} for row in rows}
+        research = self.database.fetch_one("SELECT state_json,requirement_version FROM market_research WHERE case_id=?", (case_id,))
+        state = read_json(research["state_json"], {}) if research else {}
+        buyers = [message for message in state.get("conversation", []) if message.get("role") == "buyer"]
+        if buyers:
+            activity["research"] = {"status": "pending" if (state.get("pending") or {}).get("action") == "intake" else "succeeded",
+                                    "updated_at": buyers[-1].get("at"), "turn_count": len(buyers), "is_current": research["requirement_version"] == self.require_case(case_id)["active_requirement_version"]}
+        return activity
 
     def agent_activity(self, case: dict[str, Any]) -> dict[str, Any]:
         """Project independent work without pretending it is a complete case run."""
@@ -914,6 +985,9 @@ class CaseRepository:
             )
         ]
         case["agent_activity"] = self.agent_activity(case)
+        case["conversation_activity"] = self.conversation_activity(case_id)
+        case["agent_entries"] = self.agent_entries(case_id)
+        case["agent_jobs"] = self.agent_jobs(case)
         return case
 
     def requirement_versions(self, case_id: str) -> list[dict[str, Any]]:

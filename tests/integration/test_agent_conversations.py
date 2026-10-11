@@ -173,7 +173,8 @@ def test_case_list_exposes_chat_metadata_without_message_content_or_new_model_ca
     assert chat['turn_count'] == 2
     assert chat['status'] == 'succeeded'
     assert chat['updated_at']
-    assert set(chat) == {'status', 'updated_at', 'turn_count'}
+    assert set(chat) == {'status', 'updated_at', 'turn_count', 'is_current'}
+    assert chat['is_current'] is True
     assert 'Private reply marker' not in str(summaries)
     assert 'Unique conversation message marker' not in str(summaries)
     assert model.calls == calls

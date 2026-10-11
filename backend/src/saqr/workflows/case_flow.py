@@ -423,6 +423,7 @@ class CaseFlow:
             completion=request["completion"],
             requirements=requirements,
             unresolved=unresolved,
+            entry_agent=request.get("entry_agent"),
         )
 
     def process_event(
@@ -802,7 +803,7 @@ class CaseFlow:
                 (token, (now + timedelta(minutes=5)).isoformat(), utc_now(), case_id),
             )
 
-        def progress(stage, status, reason, due=None):
+        def progress(stage, status, reason, due=None, *, handoff_from=None):
             steps[stage] = {"status": status, "detail": reason}
             timestamp = utc_now()
             with self.repository.database.transaction() as connection:
@@ -826,6 +827,9 @@ class CaseFlow:
                     ),
                 ).rowcount
                 if changed:
+                    if handoff_from:
+                        version = connection.execute("SELECT active_requirement_version FROM cases WHERE id=?", (case_id,)).fetchone()[0]
+                        self.repository.record_agent_entry(connection, case_id, stage, "workflow_handoff", source_agent=handoff_from, reference=f"pipeline:{handoff_from}:{stage}:v{version}", requirement_version=version)
                     case_status = {
                         "running": "active",
                         "queued": "active",
@@ -881,9 +885,9 @@ class CaseFlow:
                     })
                 if investigation['status'] in {'queued', 'running'}:
                     self.research.step(case_id)
-                    return progress('research', 'waiting', 'Supplier investigation continues in its saved workspace.', (datetime.now(UTC) + timedelta(seconds=1)).isoformat())
+                    return progress('research', 'waiting', 'Supplier investigation continues in its saved workspace.', (datetime.now(UTC) + timedelta(seconds=1)).isoformat(), handoff_from='brief')
                 if investigation['status'] != 'ready_for_qualification':
-                    return progress('research', 'needs_buyer', investigation.get('reason', 'Review incomplete supplier research.'))
+                    return progress('research', 'needs_buyer', investigation.get('reason', 'Review incomplete supplier research.'), handoff_from='brief')
                 for candidate in investigation['state']['candidates']:
                     self.research.save_candidate(case_id, **{key: candidate[key] for key in ('source_id', 'name', 'website', 'passage')})
                 view = self.repository.get_case_view(case_id)
@@ -898,12 +902,13 @@ class CaseFlow:
                         'minutes': 5,
                     })
                 if not view['suppliers']:
-                    return progress('research', 'blocked', 'Live search is not connected. Add permitted supplier candidates and their sources, or connect research, to continue.')
+                    return progress('research', 'blocked', 'Live search is not connected. Add permitted supplier candidates and their sources, or connect research, to continue.', handoff_from='brief')
                 steps['research'] = {'status': 'complete', 'detail': 'Internal record review only. Continuing with supplied candidates; external research, wider market coverage and current suitability remain unconfirmed.'}
             progress(
                 "qualification",
                 "running",
                 "Checking mandatory requirements against current supplier evidence.",
+                handoff_from="research",
             )
             self.qualify_case(case_id)
             steps["qualification"] = {
@@ -915,7 +920,7 @@ class CaseFlow:
             )
             if not comparison_authority.allowed:
                 return progress(
-                    "comparison", "needs_buyer", comparison_authority.reason
+                    "comparison", "needs_buyer", comparison_authority.reason, handoff_from="qualification"
                 )
             outcome = self.compare_case(case_id)
             steps["comparison"] = {
@@ -925,7 +930,7 @@ class CaseFlow:
                 "detail": outcome["recommendation"]["reason"],
             }
             progress(
-                "outreach", "running", "Preparing the next permitted supplier action."
+                "outreach", "running", "Preparing the next permitted supplier action.", handoff_from="qualification"
             )
             waits = state.setdefault("waiting", {})
             due_dates = []
@@ -939,6 +944,7 @@ class CaseFlow:
                         "qualification",
                         "queued",
                         "Case inputs changed during this run. Rechecking the current versions.",
+                        handoff_from="outreach",
                     )
                 row = next(
                     r
@@ -1046,9 +1052,10 @@ class CaseFlow:
                     "comparison",
                     "complete",
                     "The current decision package is ready for the buyer. No purchase is authorized.",
+                    handoff_from="outreach",
                 )
             return progress(
-                "comparison", "needs_buyer", outcome["recommendation"]["reason"]
+                "comparison", "needs_buyer", outcome["recommendation"]["reason"], handoff_from="outreach"
             )
         except Exception as exc:
             return progress(
