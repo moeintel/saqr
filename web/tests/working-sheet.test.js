@@ -52,12 +52,17 @@ test('switching sheet views preserves form nodes and drafts, clears the old view
  openWorkSection(root,'agent-setup-controls');openWorkSection(root,'agent-work-tools');
  assert.equal(views[1].draft,draft);assert.equal(draft.value,'Unsent supplier wording');assert.equal(openWorkSection(root,'another-case-control'),false);
 });
-test('generated functional symbols are local, transparent PNGs with a closed icon-name set',()=>{
- for(const name of ['method','setup','sources','record','connection','inspect','review','verified','authority','message']) {
-  const png=readFileSync(new URL(`../src/assets/work-icons/${name}-v1.png`,import.meta.url));
-  assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png[25],6);assert.match(workSymbol(name),/aria-hidden="true"/);
+test('all ten work meanings use the shared generated family with independent filter IDs',()=>{
+ const symbols=['method','setup','sources','record','connection','inspect','review','verified','authority','message'];
+ const ids=[];
+ for(const name of symbols) {
+  const svg=workSymbol(name);
+  assert.match(svg,/data-family-icon=/);assert.match(svg,/aria-hidden="true"/);
+  assert.doesNotMatch(svg,/work-icons|--work-symbol/);
+  ids.push(...[...svg.matchAll(/filter id="([^"]+)"/g)].map(m=>m[1]));
  }
- assert.equal(workSymbol('"><script>'),'');
+ assert.equal(new Set(ids).size,ids.length);
+ assert.equal(workSymbol('constructor'),'');assert.equal(workSymbol('\"><script>'),'');
 });
 test('inline sources preserve the review position before hiding a long work view',()=>{
  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');

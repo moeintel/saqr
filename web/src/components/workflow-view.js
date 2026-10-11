@@ -1,5 +1,5 @@
 import {agentAvatar} from "../agents/personas.js?v=20261011-working-sheet";
-import {badgeWork} from "../agents/badges.js?v=20261011-working-sheet";
+import {badgeWork} from "../agents/badges.js?v=20261011-icon-placement";
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
 import {
   date,

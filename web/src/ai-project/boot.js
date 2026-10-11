@@ -1,3 +1,4 @@
+import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-soft-large-pairs';
 import {projectReturnPath} from './navigation.js';
 
@@ -28,6 +29,8 @@ function refreshShell() {
   button.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
 }
 refreshShell();
+mountFamilyIconSlots(document);
+bindFamilyIconClicks(document);
 window.addEventListener('storage',refreshShell);
 systemDark.addEventListener('change',refreshShell);
 document.querySelector('[data-sidebar-toggle]').addEventListener('click',()=>{

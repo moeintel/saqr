@@ -1,0 +1,69 @@
+{
+  "status": "Passed for the approved icon placement change",
+  "checked_at": "2026-10-11T11:51:49.320090+00:00",
+  "frontend": {
+    "syntax": "npm run check passed",
+    "tests": "253 passed",
+    "build": "npm run build passed"
+  },
+  "backend": {
+    "tests": "249 passed",
+    "warning": "Existing Starlette TestClient/httpx deprecation warning"
+  },
+  "browser": {
+    "preview": "4351 isolated frontend with read-only GET proxy to existing backend; no model requests, case writes or saved appearance changes",
+    "surfaces": [
+      "Command and all five agent badges",
+      "All five specialist workspaces",
+      "Research How it works and Setup working sheet",
+      "Conversation chooser",
+      "Settings navigation and appearance",
+      "AI project outer navigation and five document tabs"
+    ],
+    "native_actions": [
+      "Cases",
+      "Suppliers",
+      "Quotations",
+      "Evidence & knowledge",
+      "Command",
+      "Agent conversation chooser and saved case",
+      "Agent switcher",
+      "How it works",
+      "Setup",
+      "Settings",
+      "AI project"
+    ],
+    "themes": {
+      "Prussian Oxblood": [
+        "#173b57",
+        "#742d3e"
+      ],
+      "Slate Mandarin": [
+        "#3c4852",
+        "#a64f2f"
+      ],
+      "Obsidian Copper": [
+        "#1d2026",
+        "#985733"
+      ],
+      "dark": "Ivory contrast lift verified in computed styles and screenshot; preview cancelled"
+    },
+    "duplicate_svg_filter_ids": 0,
+    "motion": "Native Cases action opened destination while click gesture was running; role/status loops remain tied to saved state and actual work; Quiet, reduced-motion, replay and disabled controls covered by focused tests",
+    "console_warnings_errors": [],
+    "preview_limitation": "The read-only proxy rejects preference persistence, producing the handled last-workspace toast. This is preview infrastructure and does not change production preferences.",
+    "proof": "command-preview.png"
+  },
+  "preserved": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": true,
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": true,
+    "web/src/icon-library/art/saqr-icon-family-v1.png": true,
+    "brand_14_35_preserved": true
+  },
+  "exclusions": [
+    "No backend or sourcing behavior changes",
+    "No proposal/source-lock, avatar, logo, map/falcon or academic document-body changes",
+    "Existing universal edit, close, arrows, autonomy dots and truth-gated work cues retained"
+  ],
+  "scope_audit": "Final diff checked against APPROVED_SCOPE.json; active-copy manifest synchronizes only AI shell index and boot hashes."
+}

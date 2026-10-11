@@ -1,0 +1,11 @@
+/* Shared generated ink; shell and workspace controls retain their own sizes. */
+:root{--saqr-icon-ink:var(--workspace-brand-ink,#173b57);--saqr-icon-accent:var(--workspace-brand-accent,#742d3e)}
+html[data-appearance=dark],html[data-shell-appearance=dark]{--saqr-icon-ink:color-mix(in srgb,var(--workspace-brand-ink,#173b57) 35%,#f4f0e6);--saqr-icon-accent:color-mix(in srgb,var(--workspace-brand-accent,#742d3e) 55%,#f4f0e6)}
+.saqr-family-icon{display:inline-block;vertical-align:middle;flex-shrink:0;stroke:none;fill:none}
+[data-saqr-icon]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-saqr-icon]>.saqr-family-icon,.work-symbol>.saqr-family-icon,.connection-plug>.saqr-family-icon,.activity-icon>.role-motion>.saqr-family-icon{width:100%;height:100%}
+.navigation .nav-icon,.settings-v2 .sidebar .nav-icon{width:20px;height:20px;flex:0 0 20px}
+.agent-choice-icon>.saqr-family-icon{width:24px;height:24px}
+.agent-conversation-search>.saqr-family-icon{width:18px;height:18px}
+.activity-icon>.role-motion{display:inline-flex;width:18px;height:18px;transform-origin:center}
+.state-mark>.state-motion{display:inline-flex;width:12px;height:12px;transform-origin:center}

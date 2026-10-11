@@ -13,11 +13,12 @@
     <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-compact-falcon-tiles" />
     <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-soft-large-pairs" />
     <link rel="stylesheet" href="/src/agents/workspace.css?v=20261011-working-sheet" />
-    <link rel="stylesheet" href="/src/agents/working-sheet.css?v=20261011-working-sheet" />
+    <link rel="stylesheet" href="/src/agents/working-sheet.css?v=20261011-icon-placement" />
     <link rel="stylesheet" href="/src/agents/conversation.css?v=20261011-working-sheet" />
-    <link rel="stylesheet" href="/src/agents/badges.css?v=20261011-working-sheet" />
+    <link rel="stylesheet" href="/src/agents/badges.css?v=20261011-icon-placement" />
     <link rel="stylesheet" href="/src/introduction.css?v=20261010-introduction" />
-  </head>
+    <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+</head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
     <div id="app" class="app-shell" aria-busy="true">
@@ -29,13 +30,13 @@
           </span>
         </a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div>
         <button id="sourcing-desk" class="desk-nav" type="button" aria-label="Command" title="Command">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg><span class="nav-copy"><strong>Command</strong><small>Your sourcing work</small></span>
+          <span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="nav-copy"><strong>Command</strong><small>Your sourcing work</small></span>
         </button>
         <nav class="portfolio-nav" aria-label="Portfolio workspaces">
-          <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v13H3z"/></svg><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
-          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a6 6 0 0 1 12 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5v1"/></svg><span class="nav-copy"><strong>Suppliers</strong><small>Records in case context</small></span></button>
-          <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
-          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h6v18H4zM14 3h6v18h-6zM10 5h4M10 19h4"/></svg><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
+          <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
+          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="nav-copy"><strong>Suppliers</strong><small>Records in case context</small></span></button>
+          <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
+          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
         </nav>
         <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
@@ -56,9 +57,9 @@
           aria-label="Saved sourcing cases"
         ></nav>
         <nav class="utility-nav" aria-label="Saqr tools">
-          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4"/></svg><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
-          <button id="introduction-nav" type="button" aria-label="About" title="About"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span class="nav-copy">About</span></button>
-          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
+          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
+          <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
+          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
         </nav>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
@@ -296,6 +297,6 @@
     </dialog>
     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261011-working-sheet"></script>
+    <script type="module" src="/src/app.js?v=20261011-icon-placement"></script>
   </body>
 </html>
