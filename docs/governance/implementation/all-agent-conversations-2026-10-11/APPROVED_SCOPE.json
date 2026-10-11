@@ -1,0 +1,54 @@
+{
+  "approval": [
+    "User: what i told you to do muyst be applied to all agents!!!",
+    "User: also make the core strenght of the agent branded and clear archicitire , and the back button more branded on top"
+  ],
+  "baseline": "6fd15a4a5a5842178c823c41e1fe9ed9403c56e0",
+  "before_after": [
+    [
+      "Only Research has focused chat; four roles retain the old vertical conversation",
+      "All five have the same focused shell, stable composer, pending motion, readable saved replies and their own work pane."
+    ],
+    [
+      "Generic whole-checklist replies and hidden role methods",
+      "Role-specific next-step guidance, at most two material questions, visible strength and inline method explanation."
+    ],
+    [
+      "Plain close link",
+      "Saqr falcon and arrow Back to Command control at the top."
+    ]
+  ],
+  "required_sync": [
+    "web/src/agents/workspace.js",
+    "web/src/agents/research.js",
+    "web/src/agents/workspace.css",
+    "web/src/cases/workspace.js",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/src/settings-center.js",
+    "backend/src/saqr/workflows/agent_conversation.py",
+    "brand/BRAND_LOCK.json",
+    "web/src/agents/conversation.js",
+    "web/tests",
+    "tests/integration/test_agent_conversations.py",
+    "brand/history/BRAND_LOCK.v14.26.json",
+    "web/package.json"
+  ],
+  "preserved": [
+    "One saved case and evidence",
+    "Existing API payloads, form IDs and role tools",
+    "Model Service and counted conversation limits",
+    "Research allowance and method",
+    "Stale, stopped, concurrency and draft guards",
+    "Buyer authority and reviewed actions",
+    "Existing Command map and badges"
+  ],
+  "excluded": [
+    "Private chain of thought, invented steps or fake streaming",
+    "New tool-calling chat backend, search providers or supplier sends",
+    "Automatic brief confirmation, qualification or commercial commitments",
+    "Mobile/tablet, logo redesign, research-method changes"
+  ],
+  "status": "Implemented and verified within the approved scope"
+}

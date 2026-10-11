@@ -10,6 +10,12 @@ from saqr.storage.repository import new_id
 from saqr.workflows.agent_documents import ROLES, _record_model_call
 
 MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
+ROLE_GUIDANCE = {
+    'brief': 'Help define the need even when no requirements are confirmed. Do not treat brief drafting as supplier qualification. Ask the next one or two details that materially shape the brief, then build on the answer.',
+    'qualification': 'Explain current requirement checks and the evidence needed. Distinguish recorded pass/fail/unknown from advice; do not infer a pass from a conversation.',
+    'outreach': 'Help formulate a focused supplier question or editable message from known facts. Leave unresolved scope and commercial terms explicit.',
+    'comparison': 'Explain recorded offer facts, deterministic figures and unresolved conditions. If no offer is available, guide the buyer to supply it without inventing prices or terms.',
+}
 
 
 
@@ -82,7 +88,9 @@ def converse(repository, model, case_id, agent, payload):
     history = [{'you': t['message'][:1000], 'reply': t['reply'][:2000]} for t in conversations(repository, case_id) if t['agent'] == agent and t['supplier_id'] == supplier_id and t['status'] == 'succeeded'][-6:]
     prompt = (
         f'You are Saqr’s {ROLES[agent]}. Help this buyer in plain, concise language. '
-        'Ask only the next useful missing question. Explain recorded facts and propose wording or next steps. '
+        'Lead with useful help. Ask at most two short questions per reply, only when they change the next useful step. Do not dump an intake checklist or repeat details already supplied. '
+        'Use short paragraphs and compact lists when useful. Avoid jargon and opening with generic limitations. Explain recorded facts and propose wording or next steps. '
+        + ROLE_GUIDANCE[agent] + ' '
         'You have no tools and cannot search, upload, qualify, change requirements, calculate approved prices, send messages or commit purchases. '
         'Never claim an action happened. Direct the buyer to the role tools when needed. '
         'Qualification is determined only by recorded current checks; missing evidence is unknown. '
@@ -99,11 +107,11 @@ def converse(repository, model, case_id, agent, payload):
             raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
         response = model.complete(ModelRequest(
             task='agent_conversation', prompt=prompt, case_id=case_id,
-            prompt_version='agent-conversation-v1', timeout_seconds=35, max_output_tokens=1024,
+            prompt_version='agent-conversation-v2', timeout_seconds=35, max_output_tokens=1024,
             response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}}},'required':['reply','source_ids'],'additionalProperties':False},
         ))
         attribution = model_attribution(response)
-        attribution['prompt_version'] = 'agent-conversation-v1'
+        attribution['prompt_version'] = 'agent-conversation-v2'
         content = response.content
         reply, sources = content.get('reply'), content.get('source_ids')
         if not isinstance(reply, str) or not reply.strip() or len(reply) > 8000:
@@ -114,7 +122,7 @@ def converse(repository, model, case_id, agent, payload):
         repository.database.execute("UPDATE agent_conversations SET reply=?,source_ids_json=?,model_json=?,status='succeeded' WHERE id=? AND status='pending'", (reply.strip(), json_text(list(dict.fromkeys(sources))), json_text(attribution), turn_id))
     except Exception as exc:
         # Record failure, including timeouts; retrying does not silently erase usage.
-        attribution = attribution or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'prompt_version':'agent-conversation-v1'}
+        attribution = attribution or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'prompt_version':'agent-conversation-v2'}
         error = str(exc)[:800]
         _record_model_call(repository, case_id, attribution, 'failed', error)
         repository.database.execute("UPDATE agent_conversations SET status='failed',error=?,model_json=? WHERE id=?", (error, json_text(attribution), turn_id))

@@ -1,3 +1,4 @@
+import {formatReply as researchReply, renderPending as researchPending, renderAgentMethod} from './conversation.js?v=20261011-all-agent-chat';
 import {renderResearchJourney} from './market-research-explanation.js?v=20261011-focused-research';
 import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
 import { renderResearchMethods } from './research-methods.js?v=20261009-research-methods';
@@ -6,24 +7,12 @@ const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', in
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
 const shortDate = value => value ? new Date(value).toLocaleString('en-AE', {dateStyle:'medium',timeStyle:'short'}) : 'Date unavailable';
 
-// Format saved prose without executing model-supplied HTML or inventing a reply.
-export function researchReply(text) {
-  return String(text || '').split(/\n\s*\n/).map(block => {
-    const lines=block.split('\n');
-    return lines.every(line=>/^\s*(?:[-•]|\d+[.)])\s+/.test(line))
-      ? `<ul>${lines.map(line=>`<li>${e(line.replace(/^\s*(?:[-•]|\d+[.)])\s+/,''))}</li>`).join('')}</ul>`
-      : `<p>${lines.map(e).join('<br>')}</p>`;
-  }).join('');
-}
+export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-all-agent-chat';
 
 export function researchStep(action) {
   const label=action.input?.task==='research_intake'?'Understanding your request':({model:'Assessing evidence',read:'Reading a source',map:'Exploring a website',search:'Searching the market'}[action.kind]||'Research action');
   const status={running:'In progress',completed:'Saved',interrupted:'Interrupted · usage retained',failed:'Needs review'}[action.status]||action.status;
   return `<li data-step-state="${e(action.status)}"><i class="research-step-symbol" aria-hidden="true">${action.status==='completed'?'✓':action.status==='running'?'':action.status==='interrupted'?'Ⅱ':'!'}</i><div><strong>${label}</strong><p>${e(action.input?.query||action.input?.url||action.result?.decision?.rationale||(action.input?.task==='research_intake'?'Interpreting the details you provided.':'Preparing the next research action.'))}</p><small>${e(status)} · <time>${e(shortDate(action.started_at))}</time></small></div></li>`;
-}
-
-export function researchPending(label='Understanding your request') {
-  return `<div class="research-thinking" role="status"><i class="research-orbit" aria-hidden="true"></i><div><strong>${e(label)}</strong><span>Waiting for the current request. You can review the saved conversation.</span></div></div>`;
 }
 
 export function renderResearch(data, health={}) {
@@ -43,7 +32,7 @@ export function renderResearch(data, health={}) {
       ${state?.findings?.length?`<article class="conversation-turn specialist-message research-answer"><span>From the saved research${findingsReadOnly||research.is_stale?' · earlier context':''}</span><h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small></article>`:''}
       <div id="research-pending" hidden>${researchPending()}</div>
     </div>
-    <div class="research-composer-dock">${findingsReadOnly?'<p class="research-readonly">Saved conversation · earlier findings remain available for review.</p>':`<form id="research-prepare-form" class="agent-composer">
+    <div class="agent-composer-dock">${findingsReadOnly?'<p class="research-readonly">Saved conversation · earlier findings remain available for review.</p>':`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
       <textarea id="research-message" name="message" minlength="3" maxlength="4000" rows="2" required placeholder="Add a detail or correct the research goal…" ${composerBlocked?'disabled':''}>${!turns.length?e(goal):''}</textarea>
       <input name="region_suggestion" type="hidden" value="${e(health.regionSuggestion||state?.region_suggestion||'')}">
@@ -64,13 +53,13 @@ export function renderResearch(data, health={}) {
   const plan=!research||research.status==='needs_detail'?`${outline}<details id="research-goal-setup" class="agent-setup"><summary>Know the details? Set the goal directly</summary>${setup}</details>`:research.status==='prepared'?`<section class="research-plan-review"><h3>Review, then start</h3>${setup}</section>`:!active?`<details id="research-goal-setup" class="agent-setup"><summary>Review goal or start a fresh plan</summary>${setup}</details>`:'';
   const progress=activity.length?`<section class="research-progress"><div class="research-section-top"><h3>Research steps</h3><button type="button" class="text-button" data-research-detail="activity">Full record →</button></div><ol class="research-steps">${activity.map(researchStep).join('')}</ol><p class="small-note">Actual requests and saved decisions.</p></section>`:'';
   const questions=state?.open_points?.length?`<section class="research-open-questions"><h3>What needs checking</h3>${state.open_points.map(point=>`<p><strong>${e(point.question)}</strong><small>${e({buyer:'You',supplier:'Supplier',public_source:'Further research'}[point.owner]||point.owner)} · ${e(point.next_action)}</small></p>`).join('')}</section>`:'';
-  return `<div class="research-focus-layout">${conversation}<aside class="research-work-column" id="research-work-scroll" aria-label="Research work" tabindex="0">
+  return `<div class="agent-focus-layout">${conversation}<aside class="agent-work-column" id="research-work-scroll" aria-label="Research work" tabindex="0">
     <section id="research-inline-inspection" class="research-inline-inspection" aria-label="Source and research details" hidden><button type="button" class="text-button" data-research-close>← Back to research</button><div id="research-inspection-content"></div></section>
     <div id="research-work-content">
     ${health.search?.provider==='replay'?'<p class="small-note fixture-label"><strong>Hypothetical / development replay</strong> · test responses and sources; no live research claimed.</p>':''}
     ${!connected?'<p class="research-connection-note">Live web search is not connected. You can review saved records. <button type="button" class="text-button" data-action="research-connections">Connections →</button></p>':''}
     ${research?.status==='needs_detail'?'':status}${state?.draft_changed?'<p class="agent-notice">Earlier findings are retained below. The revised goal has not been researched; review it and start before handing over results.</p>':''}
-    ${plan}${research&&research.status!=='needs_detail'&&state?.intake?`<details id="research-provided-details"><summary>Provided details &amp; open questions</summary>${outline}</details>`:''}${active||inFlight?progress:''}${findings}${questions}
+    ${renderAgentMethod('research')}${plan}${research&&research.status!=='needs_detail'&&state?.intake?`<details id="research-provided-details"><summary>Provided details &amp; open questions</summary>${outline}</details>`:''}${active||inFlight?progress:''}${findings}${questions}
     ${matrix?`<details id="research-evidence-matrix"><summary>Evidence against the request</summary>${matrix}</details>`:''}
     ${state?.coverage?.length?`<details id="research-coverage"><summary>Research coverage</summary>${state.coverage.map(c=>`<div class="research-coverage"><span>${e(c.area)}</span><small>${e({investigated:'Investigated',needs_supplier:'Supplier confirmation needed',open:'Open'}[c.status]||c.status)}</small></div>`).join('')}</details>`:''}
     ${state?.gaps?.length?`<details id="research-gaps"><summary>Remaining gaps · ${state.gaps.length}</summary><ul>${state.gaps.map(g=>`<li>${e(g)}</li>`).join('')}</ul></details>`:''}

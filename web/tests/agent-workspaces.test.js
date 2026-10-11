@@ -48,12 +48,12 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(html,/name="title" maxlength="180"/);
     assert.match(html,/name="jurisdiction" maxlength="120"/);
     assert.equal((html.match(/data-agent-example=/g)||[]).length,2);
-    const continuation=inline?renderAgentSavedCases(cases,agent.stage):html;
+    const continuation=html;
     assert.match(continuation,/id="agent-launch-form"/);
     assert.match(continuation,/id="agent-saved-case" name="case_id" required/);
     assert.match(continuation,/Photography &lt;brief&gt;/);
     assert.doesNotMatch(continuation,/option value="(?:stopped|illustrative)"/);
-    if(inline&&agent.stage!=='research')assert.doesNotMatch(html,/id="agent-launch-form"/);
+    assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
   }
   assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);

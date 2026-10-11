@@ -120,3 +120,30 @@ def test_existing_conversation_schema_upgrades_without_replacing_cases(tmp_path)
     upgraded=Database(database.path);upgraded.migrate()
     assert 'supplier_id' in [row['name'] for row in upgraded.fetch_all('PRAGMA table_info(agent_conversations)')]
     assert CaseRepository(upgraded).require_case(case)['title']=='Test sourcing case'
+
+
+def test_role_guidance_uses_the_next_two_material_questions_and_keeps_authority(repository):
+    import json
+    from saqr.workflows.agent_conversation import ROLE_GUIDANCE
+    case = create_case(repository)
+    class CaptureModel:
+        def __init__(self): self.requests = []
+        def complete(self, request):
+            self.requests.append(request)
+            return ModelResponse({'reply': 'Which event service and city do you need?', 'source_ids': []}, 'development_replay', 'guidance', '1', 1)
+    model = CaptureModel()
+    for role in ['brief', 'qualification', 'outreach', 'comparison']:
+        before = repository.get_case_view(case)
+        turn = converse(repository, model, case, role, {'message': 'Events companies', 'request_key': role+'-guidance'})
+        request = model.requests[-1]
+        assert request.prompt_version == 'agent-conversation-v2'
+        assert ROLE_GUIDANCE[role] in request.prompt
+        assert 'at most two short questions' in request.prompt
+        assert 'repeat details already supplied' in request.prompt
+        assert 'cannot search, upload, qualify, change requirements' in request.prompt
+        assert json.loads(request.prompt.split('\n', 1)[1])['buyer_message'] == 'Events companies'
+        assert turn['status'] == 'succeeded'
+        after = repository.get_case_view(case)
+        for key in ['requirements', 'suppliers', 'quotations', 'messages', 'mandate']:
+            assert after[key] == before[key]
+    assert len(model.requests) == 4
