@@ -1,7 +1,7 @@
-import {renderAgentMethod} from './agents/conversation.js?v=20261011-chat-polish';
-import { agentAvatar } from './agents/personas.js?v=20261011-chat-polish';
-import { AGENTS } from './agents/workspace.js?v=20261011-chat-polish';
-import {renderMarketResearchExplanation} from './agents/market-research-explanation.js?v=20261011-focused-research';
+import {renderAgentMethod} from './agents/conversation.js?v=20261011-conversation-lobby';
+import { agentAvatar } from './agents/personas.js?v=20261011-conversation-lobby';
+import { AGENTS } from './agents/workspace.js?v=20261011-conversation-lobby';
+import {renderMarketResearchExplanation} from './agents/market-research-explanation.js?v=20261011-conversation-lobby';
 import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261010-branding";
 import {renderAgentConcept} from './agents/concepts.js?v=20261009-research-methods';
 

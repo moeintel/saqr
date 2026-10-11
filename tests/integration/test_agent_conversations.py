@@ -147,3 +147,33 @@ def test_role_guidance_uses_the_next_two_material_questions_and_keeps_authority(
         for key in ['requirements', 'suppliers', 'quotations', 'messages', 'mandate']:
             assert after[key] == before[key]
     assert len(model.requests) == 4
+
+
+def test_case_list_exposes_chat_metadata_without_message_content_or_new_model_calls(client):
+    class CountingReplay(ReplayModelService):
+        calls = 0
+
+        def complete(self, request):
+            self.calls += 1
+            return super().complete(request)
+
+    model = CountingReplay({'agent_conversation': {'reply': 'Private reply marker', 'source_ids': []}})
+    client.app.state.flow.model = model
+    case = client.post('/api/demo').json()
+    case_id = case['id']
+    assert next(c for c in client.get('/api/cases').json() if c['id'] == case_id)['conversation_activity'] == {}
+    for number in range(2):
+        response = client.post(f'/api/cases/{case_id}/agents/brief/conversation', json={
+            'message': 'Unique conversation message marker', 'request_key': f'index-turn-{number}'})
+        assert response.status_code == 200
+    calls = model.calls
+    summaries = client.get('/api/cases').json()
+    record = next(c for c in summaries if c['id'] == case_id)
+    chat = record['conversation_activity']['brief']
+    assert chat['turn_count'] == 2
+    assert chat['status'] == 'succeeded'
+    assert chat['updated_at']
+    assert set(chat) == {'status', 'updated_at', 'turn_count'}
+    assert 'Private reply marker' not in str(summaries)
+    assert 'Unique conversation message marker' not in str(summaries)
+    assert model.calls == calls

@@ -47,3 +47,7 @@ export function replyIdentity(stage, values={}, label='') {
 // Outfit families are display metadata. They never change authority or connection health.
 const avatarThemes={'gen-1':'prussian','gen-2':'prussian','gen-3':'slate','gen-4':'prussian','gen-5':'slate','gen-6':'prussian','gen-7':'prussian','gen-8':'slate','gen-9':'slate','gen-10':'oxblood','gen-11':'slate','gen-12':'obsidian','gen-13':'obsidian','gen-14':'copper','gen-15':'obsidian'};
 export const avatarTheme=(stage,preferences={})=>avatarThemes[personaFor(stage,preferences)?.id]||'role';
+
+export function buyerIdentity(label='You') {
+  return `<div class="reply-identity buyer-identity"><span>${e(label)}</span><span class="buyer-avatar" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="6" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg></span></div>`;
+}

@@ -26,8 +26,9 @@ test('five specialist workspaces expose their own jobs; only commercial uses the
   assert.match(renderAgentWorkspace(data,'comparison'),/agent-document-form/);
 });
 
-test('agents can start a direct task or continue a saved case; stopped cases stay excluded', () => {
-  assert.match(renderAgentLauncher([data],'research'),/agent-launch-form/);
+test('agents start a new task separately from visible saved-case choices', () => {
+  assert.doesNotMatch(renderAgentLauncher([data],'research'),/agent-launch-form/);
+  assert.match(renderAgentSavedCases([data],'research'),/data-case="case" data-view="agent-research"/);
   assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
   assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
   assert.match(renderAgentLauncher([],'research'),/Your request is saved as a case/);
@@ -48,12 +49,13 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(html,/name="title" maxlength="180"/);
     assert.match(html,/name="jurisdiction" maxlength="120"/);
     assert.equal((html.match(/data-agent-example=/g)||[]).length,2);
-    const continuation=html;
-    assert.match(continuation,/id="agent-launch-form"/);
-    assert.match(continuation,/id="agent-saved-case" name="case_id" required/);
+    const continuation=renderAgentSavedCases(cases,agent.stage);
+    assert.doesNotMatch(continuation,/<select|<details/);
+    assert.match(continuation,/data-case="case"/);
     assert.match(continuation,/Photography &lt;brief&gt;/);
-    assert.doesNotMatch(continuation,/option value="(?:stopped|illustrative)"/);
-    assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
+    assert.doesNotMatch(continuation,/data-case="illustrative"/);
+    assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved conversation/);
+    assert.equal((continuation.match(/data-case="case"/g)||[]).length,1);
   }
   assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
@@ -189,4 +191,13 @@ test('revising a researched goal makes earlier findings review-only until anothe
   const html=renderResearch({...data,research},{model_configured:true});
   assert.match(html,/revised goal has not been researched/);
   assert.doesNotMatch(html,/data-action="research-handoff"/);
+});
+
+test('the purchasing requirement summary preserves minimum, maximum and inclusion rules',()=>{
+ const html=renderTab({...data,requirements:{requirements:[
+ {key:'crew',label:'Photographers',value:2,operator:'gte',mandatory:true},
+ {key:'delivery',label:'Delivery',value:7,unit:'days',operator:'lte',mandatory:true},
+ {key:'scope',label:'Scope',value:'Edited images',operator:'contains',mandatory:false}
+ ]}},'agent-brief');
+ assert.match(html,/<dd>At least 2<\/dd>/);assert.match(html,/<dd>At most 7 days<\/dd>/);assert.match(html,/<dd>Includes Edited images<\/dd>/);assert.match(html,/Must-have/);assert.match(html,/Preference/);
 });
