@@ -1,0 +1,45 @@
+{
+  "approval": "Direct user implementation request, 11 October 2026: avatar icon controls, Enter sends, exact Crisp K2 artwork, visual plain-language right panel and chat activity for all five agents.",
+  "before_after": [
+    "Full-image avatar edit hit area \u2192 small separate pencil icon with accessible label",
+    "Text/falcon reply marker \u2192 selected role portrait",
+    "Button-only submission \u2192 Enter sends, Shift+Enter newline; composition and busy guards",
+    "Plain waiting orbit \u2192 real-request typing dots and role status",
+    "Dense work text \u2192 visual role method and structured tool sections",
+    "Model text attribution \u2192 exact Crisp K2 Think login wordmark, with runtime identity retained in connection details"
+  ],
+  "required_sync": [
+    "web/src/agents/personas.js",
+    "web/src/agents/badges.js",
+    "web/src/agents/badges.css",
+    "web/src/agents/workspace.js",
+    "web/src/agents/workspace.css",
+    "web/src/agents/conversation.js",
+    "web/src/agents/research.js",
+    "web/src/app.js",
+    "web/src/cases/workspace.js",
+    "brand/BRAND_LOCK.json",
+    "web/tests",
+    "web/src/assets/k2think-logo.png",
+    "web/src/components/assistant-presence.js",
+    "web/src/components/k2-brand.js",
+    "web/src/index.html",
+    "web/package.json",
+    "web/src/components/workflow-view.js",
+    "web/src/settings-center.js",
+    "web/src/cases/desk.js"
+  ],
+  "exclusions": [
+    "Locked proposal and research methodology",
+    "Search providers/allowance, commercial controls, buyer authority",
+    "Fabricated reasoning, fake streaming or fabricated action progress",
+    "Unverified four K2 options pending source identification",
+    "Crisp source files and existing user case records"
+  ],
+  "base": "45ad70fe5a1e2abb6585b2f703a607c483317c01",
+  "verification_corrections": [
+    "Failed research header previously said Saved; corrected attention label within the approved status UX.",
+    "Avatar pencil positioned relative to its portrait, not the whole heading.",
+    "Removed obsolete avatar overlay and request orbit styling; typing dots retain flex layout and reduced-motion guards."
+  ]
+}

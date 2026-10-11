@@ -16,7 +16,7 @@ test('a short request has a stable conversation and useful summary without blank
 });
 test('saved prose is readable and model-supplied markup remains inert',()=>{
  assert.equal(researchReply('First paragraph\n\n- One\n- <script>two</script>'),'<p>First paragraph</p><ul><li>One</li><li>&lt;script&gt;two&lt;/script&gt;</li></ul>');
- assert.match(researchReply('A\nB'),/A<br>B/);assert.doesNotMatch(researchPending('<img onerror=x>'),/<img/);
+ assert.match(researchReply('A\nB'),/A<br>B/);assert.doesNotMatch(researchPending('<img onerror=x>'),/<img onerror/);
 });
 test('research steps display recorded actions rather than invented reasoning or progress percentages',()=>{
  const step=researchStep({kind:'read',status:'running',input:{url:'https://example.com/<source>'},result:{},started_at:'2026-10-11T05:00:00Z'});
@@ -33,7 +33,7 @@ test('paused research with a request still finishing blocks goal edits and manua
 test('saved findings carry sources; stopped and revised findings cannot be handed off',()=>{
  const additions={findings:[{statement:'Supplier <claim>',source_id:'source'}],candidates:[{name:'Example Studio',source_id:'source',summary:'Needs current confirmation',source_type:'page'}]};
  const html=renderResearch({...data,research:research('ready_for_qualification',additions)},health);
- assert.match(html,/From the saved research/);assert.match(html,/Supplier &lt;claim&gt;/);assert.match(html,/data-research-source="source"/);
+ assert.match(html,/Saved research/);assert.match(html,/Supplier &lt;claim&gt;/);assert.match(html,/data-research-source="source"/);
  const stopped=renderResearch({...data,status:'stopped',research:research('stopped',additions)},health);
  assert.doesNotMatch(stopped,/id="research-prepare-form"|data-action="research-handoff"/);assert.match(stopped,/Select Example Studio" disabled/);
  const changed=renderResearch({...data,research:research('prepared',{...additions,draft_changed:true})},health);
@@ -65,5 +65,5 @@ test('a reader at the end follows new turns; an unsaved detail form survives rem
 });
 test('research motion obeys quiet mode and system reduced motion and uses shared role colours',()=>{
  const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');
- assert.match(css,/html:not\(\.reduced-motion\).*\.agent-workspace \.agent-request-orbit/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-workspace/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--agent-accent:var\(--agent-role/);
+ assert.match(css,/html:not\(\.reduced-motion\).*\.typing-dots i/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-workspace/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--agent-accent:var\(--agent-role/);
 });

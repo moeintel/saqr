@@ -26,7 +26,7 @@ test('badge setup signals distinguish configured, not configured and unknown; sa
 test('Command badges show role-relevant tools and direct avatar access without nested button cards', () => {
   const html = renderSourcingDesk(cases, { health:{model_configured:true, search:{configured:false}, mailbox:'sandbox'} });
   assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
-  assert.equal((html.match(/class="edit-avatar"/g)||[]).length, 5);
+  assert.equal((html.match(/class="avatar-edit-icon"/g)||[]).length, 5);
   assert.equal((html.match(/class="connection-plug"/g)||[]).length, 5);
   assert.equal((html.match(/class="badge-metrics"/g)||[]).length, 5);
   assert.match(html,/Web search: Not set up/);
@@ -34,7 +34,7 @@ test('Command badges show role-relevant tools and direct avatar access without n
   assert.match(html, /<article class="staff-badge"/);
   assert.doesNotMatch(html, /<button class="command-agent"/);
   assert.match(html, /Last recorded stage/);
-  assert.match(html, /aria-label="Edit Market Research Agent avatar"/);
+  assert.match(html, /aria-label="Change Market Research Agent avatar"/);
 });
 
 test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
@@ -45,7 +45,7 @@ test('opening one workspace selects exactly its badge without changing figures, 
     const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
     assert.equal(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('Workspace open','Open workspace'),closed);
-    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','edit-avatar']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
     assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Open ${selected.name.replace('&','&amp;')} workspace"`));
     assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
   }
@@ -70,7 +70,7 @@ test('agent identity stays role-based for custom portraits, role symbols and eve
     const captions = html.replace(/<[^>]*>/g, ' ');
     for (const persona of PERSONAS) assert.doesNotMatch(captions, new RegExp(`\\b${persona.name}\\b`));
     for (const agent of agents) {
-      assert.ok(html.includes(`aria-label="Edit ${agent.name.replaceAll('&','&amp;')} avatar"`));
+      assert.ok(html.includes(`aria-label="Change ${agent.name.replaceAll('&','&amp;')} avatar"`));
       for (const [kind,heading] of [['work','Recorded work'],['connections','Connections'],['autonomy','What this agent can do']]) {
         const detail = renderAgentBadgeDetails({kind,stage:agent.stage}, {...context(),preferences});
         assert.ok(detail.includes(`id="badge-details-heading" tabindex="-1">${heading}</h3>`));

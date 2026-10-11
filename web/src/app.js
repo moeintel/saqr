@@ -1,14 +1,14 @@
-import {renderPending, replyWork} from './agents/conversation.js?v=20261011-all-agent-chat';
+import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-chat-polish';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-role-labels';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-chat-polish';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-all-agent-chat";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-all-agent-chat";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-chat-polish";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-chat-polish";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-all-agent-chat";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-chat-polish";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-all-agent-chat";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-chat-polish";
 import {
   decisionState,
   label,
@@ -18,7 +18,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-case-desk";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-all-agent-chat";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-chat-polish";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -295,6 +295,7 @@ function renderNavigation() {
 }
 
 function bindAgentPersonas() {
+  document.addEventListener('keydown',event=>sendOnEnter(event,state.busy));
   const dialog=$('agent-persona-dialog');
   document.addEventListener('click',async event=>{
     const opener=event.target.closest('[data-agent-persona]');
@@ -1118,6 +1119,10 @@ async function mutation(button, container, operation) {
     clearAgentPending();
     controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
     if (button?.isConnected) { button.disabled = false; button.textContent = old; }
+    if(['agent-conversation-form','research-prepare-form'].includes(container?.id)) {
+      const composer=document.querySelector(`#${container.id} textarea[name="message"]`);
+      if(composer&&!composer.disabled)composer.focus({preventScroll:true});
+    }
   }
 }
 async function createCase(payload, file) {
@@ -1177,7 +1182,7 @@ function setPendingHeading(label) {
 }
 function showAgentPending(label,message='') {
   const host=$('agent-pending');if(!host)return;
-  host.innerHTML=renderPending(label);
+  host.innerHTML=renderPending(label,state.tab?.slice(6),state.preferences?.values);
   if(message){const turn=document.createElement('article');turn.className='conversation-turn buyer-message';const name=document.createElement('span');name.textContent='You · sending';const text=document.createElement('p');text.textContent=message;turn.append(name,text);host.prepend(turn);}
   host.hidden=false;const pane=$('agent-conversation-scroll');pane.setAttribute('aria-busy','true');pane.scrollTop=pane.scrollHeight;
   setPendingHeading(label);
@@ -1196,7 +1201,7 @@ function updateResearchSelection() {
 // A pending transport request is visible; private model reasoning is never displayed.
 function showResearchPending(label, message='') {
   const host=$('research-pending');if(!host)return;
-  host.innerHTML=researchPending(label);
+  host.innerHTML=researchPending(label,'research',state.preferences?.values);
   if(message) {
     const turn=document.createElement('article');turn.className='conversation-turn buyer-message research-submitting';
     const name=document.createElement('span');name.textContent='You · sending';

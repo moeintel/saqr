@@ -1,6 +1,6 @@
 import { renderAgentBadge, renderAgentBadgeDetails, renderAgentContext } from '../agents/badges.js?v=20261011-workspace-support';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAgentPanel, renderAgentSavedCases } from "../agents/workspace.js?v=20261011-all-agent-chat";
+import { renderAgentPanel, renderAgentSavedCases } from "../agents/workspace.js?v=20261011-chat-polish";
 import {
   caseBucket,
   currentTitle,

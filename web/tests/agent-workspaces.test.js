@@ -65,7 +65,7 @@ test('the saved shared frame retains every role tool and conversation controls',
   for(const agent of AGENTS) {
     const html=renderTab(data,`agent-${agent.stage}`);
     assert.match(html,/specialist-avatar workspace-photo/);
-    assert.ok(html.includes(`Edit ${agent.name.replaceAll('&','&amp;')} workspace avatar`));
+    assert.ok(html.includes(`Change ${agent.name.replaceAll('&','&amp;')} avatar`));
     assert.match(html,/id="agent-heading" tabindex="-1"/);
     assert.match(html,/Case overview →/);
     assert.match(html,agent.stage==='research'?/id="research-prepare-form"/:/id="agent-conversation-form"/);
@@ -172,7 +172,7 @@ test('research conversation keeps region suggestions separate and exposes a revi
   assert.match(empty,/Command map suggestion: Dubai/);
   assert.match(empty,/name="location"[^>]*value=""/);
   assert.match(empty,/Hypothetical \/ development replay/);
-  assert.match(empty,/Interpretation shares the research allowance/);
+  assert.match(empty,/Reply allowance/);
   const research={status:'prepared',reason:'Review before searching',usage:{requests:2},actions:[],state:{goal:'Two photographers for five hours each at a university event',location:'Abu Dhabi',mode:'suppliers',category_group:'Marketing & Media',specific_purchase:'Event photography',initial_minutes:5,remaining_seconds:299.5,limits:{max_requests:12},conversation:[{role:'buyer',text:'two photographers for five hours each'}],intake:{known_details:[{label:'Crew',value:'two photographers'}],unknowns:['Event date']},coverage:[],gaps:[],sources:[],candidates:[]}};
   const html=renderResearch({...data,research,jurisdiction:'Unconfirmed'},health);
   assert.match(html,/<h3>Review, then start<\/h3>/);
