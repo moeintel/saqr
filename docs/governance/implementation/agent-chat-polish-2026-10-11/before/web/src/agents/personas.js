@@ -1,0 +1,37 @@
+import { escapeHtml as e } from '../comparisons/table.js';
+
+export const PERSONAS=[
+  {id:'gen-2',name:'Reem',stage:'brief',role:'Sourcing Brief',src:'/src/assets/personas/saqr-reem.webp'},
+  {id:'gen-1',name:'Emma',stage:'research',role:'Market Research',src:'/src/assets/personas/saqr-emma.webp'},
+  {id:'gen-3',name:'Alex',stage:'qualification',role:'Qualification',src:'/src/assets/personas/saqr-alex.webp'},
+  {id:'gen-4',name:'Moe',stage:'outreach',role:'Outreach & Negotiation',src:'/src/assets/personas/saqr-moe.webp'},
+  {id:'gen-5',name:'Ethan',stage:'comparison',role:'Commercial Intelligence',src:'/src/assets/personas/saqr-ethan.webp'},
+  {id:'gen-6',name:'Rashid',role:'Emirati man',src:'/src/assets/personas/saqr-rashid.webp'},
+  {id:'gen-7',name:'Maryam',role:'Emirati woman',src:'/src/assets/personas/saqr-maryam.webp'},
+  {id:'gen-8',name:'Karim',role:'Levantine man',src:'/src/assets/personas/saqr-karim.webp'},
+  {id:'gen-9',name:'Dima',role:'Levantine woman',src:'/src/assets/personas/saqr-dima.webp'},
+  {id:'gen-10',name:'Aisha',role:'Oxblood jacket',src:'/src/assets/personas/saqr-aisha.webp'},
+  {id:'gen-11',name:'Sophia',role:'Slate hijab',src:'/src/assets/personas/saqr-sophia.webp'},
+  {id:'gen-12',name:'Khalid',role:'Blond hair',src:'/src/assets/personas/saqr-khalid.webp'},
+  {id:'gen-13',name:'Adnan',role:'Dark hair',src:'/src/assets/personas/saqr-adnan.webp'},
+  {id:'gen-14',name:'Priya',role:'Copper tailoring',src:'/src/assets/personas/saqr-priya.webp'},
+  {id:'gen-15',name:'Kenji',role:'Graphite detail',src:'/src/assets/personas/saqr-kenji.webp'},
+];
+const symbols={brief:'✎',research:'◎',qualification:'✓',outreach:'↗',comparison:'≋'};
+export function personaFor(stage,values={}) {
+  const selected=values.agent_personas?.[stage];
+  if(selected==='role')return null;
+  // Earlier collection choices fall back to this role's refreshed portrait.
+  return PERSONAS.find(item=>item.id===selected)||PERSONAS.find(item=>item.stage===stage)||null;
+}
+export function avatarContent(stage,values={}) {
+  const persona=personaFor(stage,values);
+  return persona?`<img src="${persona.src}" alt="" loading="lazy" width="48" height="48">`:`<span aria-hidden="true">${symbols[stage]||'◎'}</span>`;
+}
+export function agentAvatar(stage,values={},className='') {
+  return `<span class="specialist-avatar ${e(className)}" data-agent-avatar="${e(stage)}">${avatarContent(stage,values)}</span>`;
+}
+export function personaDialog(agent,values={}) {
+  const selected=personaFor(agent.stage,values)?.id||'role';
+  return `<form method="dialog"><header><div><span class="eyebrow">PERSONAL APPEARANCE</span><h2 id="persona-title">${e(agent.name)}</h2></div><button type="submit" class="text-button" aria-label="Close persona chooser">Close ×</button></header><p>Choose a face or the role symbol. The agent's job and authority stay the same.</p><div class="persona-options" role="group" aria-label="Choose an agent persona">${PERSONAS.map((persona,index)=>`<button type="button" data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="${selected===persona.id}"><img src="${persona.src}" alt="" loading="lazy" width="80" height="88"><strong>Avatar ${String(index+1).padStart(2,'0')}</strong><small>${e(persona.role)}</small>${persona.stage===agent.stage?'<span class="persona-recommended">Suggested</span>':''}</button>`).join('')}</div><button class="persona-role-choice" type="button" data-persona-choice="role" data-persona-stage="${agent.stage}" aria-pressed="${selected==='role'}"><span class="specialist-avatar">${avatarContent(agent.stage,{agent_personas:{[agent.stage]:'role'}})}</span><strong>Use role symbol</strong><small>A simpler view</small></button><p class="small-note">15 Saqr portraits based on your AgentCTRL characters. Your choice saves to your personal profile.</p><p class="form-error" role="alert" hidden></p><p data-persona-status role="status"></p></form>`;
+}

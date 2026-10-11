@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "backend": "248 passed; one existing Starlette deprecation warning",
+    "web": "208 passed",
+    "syntax": "passed",
+    "build": "passed",
+    "diff_check": "passed"
+  },
+  "protected_sources": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "browser": "Isolated development replay at 4345: Enter submits all five agents, Shift+Enter newline, chosen avatar updates saved replies, passive Command portrait opens workspace (not editor), passive header portrait does nothing, icon alone opens chooser, focus returns after reply. Real typing dots animate with the correct selected agent portrait. Dark/Larger/Quiet verified: no horizontal overflow and animation none. Hypothetical research completes at 7/12 cumulative requests (includes one rejected replay quotation and explicit retry); saved finding and source read inline without losing conversation. No live provider evaluation claimed.",
+  "limitations": [
+    "No live supplier/provider evaluation claimed.",
+    "Replies still arrive as complete responses; typing represents actual pending work, not fake token streaming.",
+    "Four K2 options requested but not found in CRISP main/worktree; exact login wordmark copied, pending source identification."
+  ]
+}

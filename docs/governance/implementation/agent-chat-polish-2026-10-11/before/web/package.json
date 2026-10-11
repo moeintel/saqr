@@ -1,0 +1,11 @@
+{
+  "name": "saqr-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/app.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

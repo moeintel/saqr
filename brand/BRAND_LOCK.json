@@ -1,18 +1,18 @@
 {
-  "version": "14.27",
+  "version": "14.28",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Shared focused conversation experience, visible specialist strengths and inline method explanations for all five Saqr agents.",
+  "scope": "Five-agent chat polish: subtle avatar controls, keyboard sending, selected reply portraits, real typing activity, visual work panel and exact CRISP K2 login wordmark.",
   "approval": {
-    "source": "User: what i told you to do muyst be applied to all agents!!!; also make the core strenght of the agent branded and clear archicitire , and the back button more branded on top",
-    "record": "docs/governance/implementation/all-agent-conversations-2026-10-11/APPROVED_SCOPE.json"
+    "source": "Direct implementation request, 11 October 2026",
+    "record": "docs/governance/implementation/agent-chat-polish-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.26",
-    "file": "history/BRAND_LOCK.v14.26.json",
-    "sha256": "7d62c5e1dcfdb2c0b147575ca4dc81ff7fddc77e68fb1f25e434e0d4ede130c4"
+    "version": "14.27",
+    "file": "history/BRAND_LOCK.v14.27.json",
+    "sha256": "7153fdf7f3c45ea3591aeee5defc81f4719850ee6b9de21aeaa086855152609b"
   },
   "character": {
     "name": "Al-Hurr",
@@ -717,8 +717,12 @@
   },
   "allAgentConversations": {
     "composition": "All five use focused same-page chat, stable composer, their own work pane, sources, role strength and inline current-method explanation.",
-    "motion": "Actual pending requests and recorded work states only. Quiet and system reduced motion respected.",
+    "motion": "Three staggered typing dots during actual pending requests, with the selected role portrait and honest work label. No private reasoning, simulated streamed response or fabricated task progress. Quiet and system reduced motion respected.",
     "navigation": "Saqr falcon and arrow Back to Command control; compact five-role selection; draft guards retained.",
-    "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority."
+    "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
+    "portraitControls": "Passive portraits; one 24px pencil button per Command badge and workspace header. Accessible label, no visible Edit avatar text. Reply portraits follow saved personal selection.",
+    "keyboard": "Enter submits through existing validated forms; Shift+Enter adds a line. Composition, held keys, unavailable, busy and message limits retain their guards.",
+    "workPane": "Visual three-step role method, saved-record counts and compact role tools; technical architecture remains available inline in Settings.",
+    "k2": "Exact CRISP public/brand/k2think-logo.png wordmark from login, runtime model attribution retained; no K2 connection claim for an unconfigured or non-K2 runtime. Four separate K2 options were not found in current CRISP source and remain pending identification."
   }
 }

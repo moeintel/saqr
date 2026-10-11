@@ -10,7 +10,7 @@ const turn=(status='succeeded',changes={})=>({agent:'brief',message:'What should
 test('every specialist has a clear strength and inline current method in workspace and Settings',()=>{
  const settings=renderSettingsCenter({section:'architecture',roles:['researcher'],personal:{values:{}},administration:{},academic:{}});
  for(const agent of AGENTS){
-  const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How this agent works/);assert.match(method,/shared Model Service/);assert.equal((method.match(/<li>/g)||[]).length,3);
+  const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How this agent works/);assert.match(method,/Saved facts and sources/);assert.equal((method.match(/<li>/g)||[]).length,3);
   if(agent.stage==='research')continue;
   const layout=renderAgentWorkLayout(data,agent.stage,'<form id="role-tool"></form>',{model_configured:true});
   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));
@@ -25,18 +25,18 @@ test('formatted replies remain inert and support short paragraphs, emphasis and 
 });
 test('request motion is tied to fresh pending work; interrupted and stopped requests do not pretend to run',()=>{
  const running={...data,agent_conversations:[turn('pending')]};
- assert.match(renderAgentConversation(running,'brief',{model_configured:true}),/agent-request-orbit/);
+ assert.match(renderAgentConversation(running,'brief',{model_configured:true}),/typing-dots/);
  assert.match(renderAgentConversation(running,'brief',{model_configured:true}),/name="message"[^>]*disabled/);
  const expired={...data,agent_conversations:[turn('pending',{created_at:'2025-01-01T00:00:00Z'})]};
  for(const item of [expired,{...running,status:'stopped'}]){
-  const html=renderAgentWorkLayout(item,'brief','',{});assert.doesNotMatch(html,/agent-request-orbit|data-step-state="running"/);assert.match(html,/no current reply/);
+  const html=renderAgentWorkLayout(item,'brief','',{});assert.doesNotMatch(html,/typing-dots|data-step-state="running"/);assert.match(html,/no current reply/);
  }
  assert.doesNotMatch(renderAgentConversation(expired,'brief',{}),/name="message"[^>]*disabled/);
 });
 test('failed replies, unavailable models, source citations and the existing allowance stay explicit',()=>{
  const failed=renderAgentConversation({...data,agent_conversations:[turn('failed',{error:'Timeout <error>'})]},'brief',{});assert.match(failed,/Reply unavailable: Timeout &lt;error&gt;/);assert.match(failed,/Your message is saved/);
  assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/name="message"[^>]*disabled/);
- const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20 messages/);assert.match(full,/name="message"[^>]*disabled/);
+ const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20/);assert.match(full,/name="message"[^>]*disabled/);
  const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
 });
 test('generic source inspection and reading position survive refresh without a modal or lost source',()=>{
