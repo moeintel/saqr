@@ -1,6 +1,5 @@
-import {badgeConnections} from './badges.js?v=20261011-conversation-lobby';
-import {researchArchitectureRows} from './market-research-explanation.js?v=20261011-conversation-lobby';
-import {replyIdentity} from './personas.js?v=20261011-conversation-lobby';
+import {badgeConnections} from './badges.js?v=20261011-workspace-refinement';
+import {replyIdentity} from './personas.js?v=20261011-workspace-refinement';
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
 // Escaping precedes the small formatting subset: model HTML is never executable.
@@ -41,23 +40,125 @@ export const agentIdentity={
   outreach:{strength:'Clear supplier questions and negotiation wording.',steps:['Current case facts and supplier questions','Editable requests, clarifications and replies','Review wording before any permitted send'],boundary:'Drafting sends nothing. Commercial commitments remain yours.'},
   comparison:{strength:'Offers understood, figures checked, conditions visible.',steps:['The supplier’s original offer','Offer terms and independently checked figures','Open conditions and a review for your decision'],boundary:'A recommendation does not award, purchase or accept terms.'},
 };
+// Concise display copy; detailed Market Research methods remain in the shared Settings guide.
 const architectureRows={
- brief:[['Understand the need','Separate what the buyer said from assumptions and missing details.','The shared Model Service interprets the saved request and recent conversation. Structured brief proposals are validated before display.'],['Review the purchasing brief','Check quantities, dates and must-have conditions before confirming them.','The requirements editor saves a new requirement version through the existing API. Conversation replies cannot update it.'],['Keep work current','Later checks must use the current confirmed requirements.','Case fingerprints and versions identify outdated evidence and assessments. Buyer answers and previous versions remain traceable.']],
- qualification:[['Select current evidence','Match the supplier and source to each confirmed requirement.','The qualification workflow selects supported values from saved evidence and quotations. Changed case fingerprints invalidate earlier checks.'],['Apply the requirement rules','A must-have failure blocks fit; absent support stays unknown.','Deterministic equals, at-most, at-least, contains and boolean rules return pass, fail or unknown. The chat model cannot override these results.'],['Review gaps and exceptions','Inspect the source and decide how an unresolved condition should be handled.','Saved gate rows retain evidence references. The buyer controls exceptions; a conversation does not approve a supplier.']],
- outreach:[['Prepare the supplier question','Use the confirmed brief, current supplier and unanswered terms.','The shared Model Service proposes editable wording. Saved evidence and versioned case context ground the request.'],['Check permission before action','Drafting is separate from sending or negotiating a commitment.','Workflow checks the current mandate, permitted recipient, action type, follow-up and negotiation limits; context assessment can trigger ACC intervention.'],['Send only through the permitted connection','Keep the correspondence, reply and unresolved conditions together.','The configured mailbox adapter handles permitted sends and records the outcome. The current sandbox does not deliver to real suppliers.']],
- comparison:[['Read the original offer','Separate supplier statements from buyer assumptions and missing terms.','Document extraction and the shared Model Service structure offer terms with source locations. Model output is validated before a review is saved.'],['Check figures and conditions','Identify exclusions, overlaps and unsupported commercial conditions.','Deterministic commercial code recalculates line values, totals and applicable condition checks. Conversation text cannot set approved figures.'],['Prepare the buyer decision','Use comparable evidence only when suitable; keep unresolved conditions visible.','The existing comparison uses current requirements, supported evidence and recorded quotations. Recommendations do not award, purchase, pay or sign.']],
+  "brief": [
+    [
+      "Understand the need",
+      "Keep what you said separate from assumptions and missing details.",
+      "The shared Model Service interprets your saved request. Code checks the structure of its proposed brief."
+    ],
+    [
+      "Review the requirements",
+      "Check quantities, dates and must-have conditions, then save your decision.",
+      "Saving creates a new requirements version. A chat reply cannot confirm or change these requirements."
+    ],
+    [
+      "Keep later work current",
+      "Supplier checks must follow the requirements you last confirmed.",
+      "Saved versions and case-context checks identify outdated assessments. Earlier answers remain traceable."
+    ]
+  ],
+  "research": [
+    [
+      "Describe the goal",
+      "Choose what you need to learn: market options, suppliers or a specific company.",
+      "Model Service interprets the request; code saves the original wording and proposed fields in the same case. Assumptions stay unconfirmed."
+    ],
+    [
+      "Review the starting point",
+      "Check the area, important questions and research allowance.",
+      "Code selects permitted current records and relevant category guidance. AI proposes questions; software checks allowed actions. Guidance cannot change requirements."
+    ],
+    [
+      "Investigate and adapt",
+      "Search, read useful pages and revisit questions when evidence changes.",
+      "AI proposes the next action. Code checks access and versions, reserves usage and saves a checkpoint. Saved passages use SQLite FTS5/BM25; selected pages use HTTPX/Trafilatura."
+    ],
+    [
+      "Review the findings",
+      "See supported answers, supplier statements and unresolved questions separately.",
+      "AI explains the retained evidence. Code checks source references and versions. An exact quote helps trace a claim; it does not prove the claim is true."
+    ],
+    [
+      "Continue or hand over",
+      "Ask a follow-up or send selected findings to the next specialist.",
+      "The same case keeps evidence, versions and cumulative usage. Changed requirements prompt reassessment; supplier questions use the existing Outreach handoff."
+    ]
+  ],
+  "qualification": [
+    [
+      "Select the evidence",
+      "Match each requirement to the relevant supplier evidence.",
+      "The workflow selects saved evidence and quotations. A changed case context marks earlier checks as outdated."
+    ],
+    [
+      "Apply the requirement rules",
+      "See which conditions are met, failed or still need evidence.",
+      "Deterministic rules check exact matches, limits, inclusion and yes/no conditions. A chat model cannot override these results."
+    ],
+    [
+      "Review the gaps",
+      "Inspect sources and decide what to do about unresolved conditions.",
+      "Saved check results retain their evidence references. A conversation cannot approve a supplier."
+    ]
+  ],
+  "outreach": [
+    [
+      "Prepare the wording",
+      "Use the confirmed brief and the supplier’s unanswered terms.",
+      "Model Service proposes editable wording using current case facts, versions and saved evidence."
+    ],
+    [
+      "Check permission",
+      "Separate drafting from sending and commercial commitments.",
+      "Software checks recipients, permitted actions, follow-ups and negotiation limits. Context concerns can trigger an ACC intervention."
+    ],
+    [
+      "Keep correspondence together",
+      "Retain the message, reply and unresolved conditions in this case.",
+      "The mailbox adapter records permitted sends and their outcome. The current test mailbox does not deliver to suppliers."
+    ]
+  ],
+  "comparison": [
+    [
+      "Read the original offer",
+      "Separate quoted terms, buyer assumptions and missing information.",
+      "Document extraction and Model Service structure the offer with source locations. Code validates the result before saving."
+    ],
+    [
+      "Check the figures",
+      "Identify exclusions, duplicated costs and unsupported conditions.",
+      "Deterministic code recalculates line values and totals, then checks applicable conditions. Chat text cannot set approved figures."
+    ],
+    [
+      "Prepare your decision",
+      "Compare supported terms and keep unresolved conditions visible.",
+      "The comparison uses current requirements, evidence and recorded quotations. It cannot award, purchase, pay or sign."
+    ]
+  ]
+};
+const workIcon=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+const workIcons={
+ file:workIcon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h5"/>'),
+ plug:workIcon('<path d="M9 3v5m6-5v5M6 8h12v2a6 6 0 0 1-6 6v5m-6-9h12"/>'),
+ shield:workIcon('<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/>'),
+ arrow:workIcon('<path d="M5 12h14m-5-5 5 5-5 5"/>'),
+ search:workIcon('<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>'),
+ settings:workIcon('<path d="M4 6h16M4 12h16M4 18h16M9 3v6M15 9v6M9 15v6"/>'),
 };
 export function renderAgentMethod(stage,{visual=false}={}) {
  const identity=agentIdentity[stage];if(!identity)return '';
- const rows=stage==='research'?researchArchitectureRows.map(row=>[row[0],row[1],row[2]]):architectureRows[stage];
- return `<section class="agent-method${visual?' agent-method-workspace':''}"><h3>How this agent works</h3><p class="small-note">${e(identity.strength)}</p><details id="agent-method-${stage}"><summary>Business checks &amp; technical architecture</summary><div class="agent-architecture-cycle" aria-label="Shared system architecture"><span>Saved case &amp; evidence</span><i aria-hidden="true">↓</i><span>Software · scope, access &amp; allowance</span><i aria-hidden="true">↓</i><span>Model Service · interpret &amp; propose</span><i aria-hidden="true">↓</i><span>Software · validate, check &amp; save</span><i aria-hidden="true">↺</i><span>Buyer review &amp; next permitted action</span></div><ol class="agent-architecture-steps">${rows.map(([title,business,technical],index)=>`<li><h4><b>${String(index+1).padStart(2,'0')}</b>${e(title.replace(/^\d+\. /,''))}</h4><dl><div><dt>Business check</dt><dd>${e(business)}</dd></div><div><dt>Technical method</dt><dd>${e(technical)}</dd></div></dl></li>`).join('')}</ol><p class="small-note">${e(identity.boundary)}</p><p class="small-note">Locked Master Proposal v1.6 · shared Model Service, case versions, ACC when an intervention is needed, controlled actions and buyer authority. Local checks do not establish live quality.</p></details></section>`;
+ return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-context-node">${workIcons.file}<span><strong>Saved case &amp; evidence</strong><small>Current records · permitted access</small></span></div><div class="agent-flow-connector" aria-hidden="true">↓</div><div class="agent-engine-row"><div><span>Model Service</span><strong>AI proposes</strong><small>Interpret the request</small></div><i aria-hidden="true">→</i><div><span>Context check</span><strong>Check the context</strong><small>ACC when needed</small></div><i aria-hidden="true">→</i><div><span>Software</span><strong>Validate &amp; act</strong><small>Permissions &amp; limits</small></div></div><div class="agent-architecture-return">↺ Software saves the outcome in the same case</div><div class="agent-review-node"><strong>Commercial decisions stay yours</strong></div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><div><h4>${e(title)}</h4><p>${e(business)}</p><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Locked Master Proposal v1.6${stage==='research'?' · Market Research core v1.1':''} · Local checks do not establish live quality.</p></section>`;
 }
 export function renderAgentSetup(data,stage,health={},controls='') {
  const connections=badgeConnections(health);
  const keys=stage==='research'?['model','search']:stage==='outreach'?['model','mailbox']:['model'];
  const actions=data.mandate?.allowed_actions||[];
  const mode=data.status==='stopped'?'Work stopped':stage==='outreach'&&actions.some(a=>['sandbox_send','clarify_terms','follow_up','request_revision'].includes(a))?'Routine actions within case limits':'Prepare and review';
- return `<section id="agent-setup-controls" class="agent-setup-section" aria-label="Agent setup and working limits"><header><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12M7 3v4M13 8v4M9 13v4"/></svg><h3>Agent setup</h3></header><div class="agent-setup-limit"><span>Working level</span><strong>${mode}</strong></div><p class="small-note">Purchases, awards, payments and signatures stay with you.</p><button type="button" class="text-button" data-view="authority">Review case permissions →</button><div class="agent-setup-connections"><h4>Connections</h4>${keys.map(key=>{const c=connections[key];return `<div class="agent-setup-connection"><span>${e(c.title)}</span><span class="agent-connection-state" data-setup-state="${c.tone}" title="${e(c.text)}"><i aria-hidden="true"></i>${e(c.state)}</span></div>`;}).join('')}<p class="small-note">Setup status is shown here. Availability is checked when used.${stage==='outreach'?' The mailbox currently records local test messages.':''}</p><button type="button" class="text-button" data-action="research-connections">Manage connections →</button></div>${controls}</section>`;
+ const purpose=data.status==='stopped'?'Saved records remain available. No sourcing work is running.':stage==='research'?'Research stays within your reviewed goal and allowance.':stage==='outreach'?'Wording stays a draft until a permitted send is confirmed.':'The agent prepares suggestions. You confirm changes.';
+ const detail={model:'Shared Model Service',search:'Find new public sources',mailbox:health.mailbox==='sandbox'?'Local test messages only':'Supplier correspondence'};
+ return `<section id="agent-setup-controls" class="agent-setup-section" aria-label="Agent setup and working limits"><header class="agent-section-heading"><span class="agent-overline">This case</span><h3>Agent setup</h3><p>Working limits and the connections this agent uses.</p></header><div class="agent-setup-permissions"><span class="agent-setup-icon">${workIcons.shield}</span><div><span class="agent-setup-label">Working level</span><strong>${mode}</strong><p>${purpose}</p></div><button type="button" class="agent-small-action" data-view="authority" aria-label="Review case permissions">Review ${workIcons.arrow}</button></div><p class="agent-setup-authority">Purchases, awards, payments and signatures stay with you.</p><div class="agent-setup-connections"><header><h4>Connections</h4><button type="button" class="agent-small-action" data-action="research-connections" aria-label="Configure connections">Configure ${workIcons.settings}</button></header><ul>${keys.map(key=>{const c=connections[key];return `<li><span class="agent-setup-icon">${workIcons[key==='model'?'plug':key==='search'?'search':'file']}</span><span><strong>${e(c.title)}</strong><small>${e(detail[key])}</small></span><span class="agent-connection-state" data-setup-state="${c.tone}" title="${e(c.text)}"><i aria-hidden="true"></i>${e(c.state)}</span></li>`;}).join('')}</ul><p class="agent-setup-note">Configured means setup is recorded. Availability is checked when used.</p></div>${controls}</section>`;
 }
 
 export function renderWorkNavigation(stage) {

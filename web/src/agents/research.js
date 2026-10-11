@@ -1,5 +1,5 @@
-import {replyIdentity,buyerIdentity} from './personas.js?v=20261011-conversation-lobby';
-import {formatReply as researchReply, renderPending as researchPending, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-conversation-lobby';
+import {replyIdentity,buyerIdentity} from './personas.js?v=20261011-workspace-refinement';
+import {formatReply as researchReply, renderPending as researchPending, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-workspace-refinement';
 import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
 import { renderResearchMethods } from './research-methods.js?v=20261009-research-methods';
 
@@ -7,7 +7,7 @@ const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', in
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
 const shortDate = value => value ? new Date(value).toLocaleString('en-AE', {dateStyle:'medium',timeStyle:'short'}) : 'Date unavailable';
 
-export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-conversation-lobby';
+export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-workspace-refinement';
 
 export const researchActionLabel=action=>action?.input?.task==='research_intake'?'Interpreting your research request':({model:'Planning the next research step',read:'Reading a source',map:'Exploring a website',search:'Searching the market'}[action?.kind]||'Research action');
 

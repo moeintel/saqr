@@ -1,24 +1,24 @@
-import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-conversation-lobby';
+import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-workspace-refinement';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent, buyerIdentity } from './agents/personas.js?v=20261011-conversation-lobby';
+import { personaDialog, avatarContent, buyerIdentity } from './agents/personas.js?v=20261011-workspace-refinement';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-conversation-lobby";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-conversation-lobby";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-workspace-refinement";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-workspace-refinement";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-conversation-lobby";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-conversation-lobby";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-conversation-lobby";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-workspace-refinement";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-refinement";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-refinement";
 import {
   decisionState,
   label,
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-conversation-lobby";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-workspace-refinement";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-conversation-lobby";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-workspace-refinement";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";

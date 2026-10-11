@@ -1,18 +1,18 @@
 {
-  "version": "14.30",
+  "version": "14.31",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Tactile Command badges, visible case-backed conversation choices, compact chat identities and avatar-coloured K2 Horizon marks, clear purchasing requirements, reachable right-side setup, current business and technical architecture, saved history last. Existing methods and buyer authority retained.",
+  "scope": "Approved all-agent workspace refinement: grouped working limits and real connections; compact shared architecture with plain numbered methods; aligned conversation rows; badge side padding and a gentle selected-line drift. Existing methods, controls and buyer authority retained.",
   "approval": {
-    "source": "Explicit preview approval and right-side experience refinement request, 11 October 2026",
-    "record": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json"
+    "source": "Explicit user approval of editable workspace refinement, 11 October 2026",
+    "record": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.29",
-    "file": "history/BRAND_LOCK.v14.29.json",
-    "sha256": "b384e053b6d25d20e35904a33767a83aaefc4af535a36db5d89abb569f21c94d"
+    "version": "14.30",
+    "file": "history/BRAND_LOCK.v14.30.json",
+    "sha256": "48767f605b480f38f7d1cce4f783b8787bdf5ba0b6795cbe735e90168a92d836"
   },
   "character": {
     "name": "Al-Hurr",
@@ -661,7 +661,7 @@
     ],
     "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
     "commandBadgeExperience": {
-      "layout": "Five borderless desktop badges with 30px row insets and 18px gaps. Default badge height about 234px. Existing transparent portrait and 15px uppercase Lilita role name, faint falcon and matching coloured step. Two centered case figures, compact animated status/open row, autonomy and connection row. Full task, UAE timestamp and case count move below the conversation. Each role has a distinct theme-aware accent, soft selected shadow and matching underline. The native workspace button covers the free badge surface; inspectors and avatar stay independent.",
+      "layout": "Five borderless desktop badges with 30px row insets and 18px gaps. Default badge height about 234px. Each badge has 12px side insets; the portrait/name header retains its usable width. Existing transparent portrait and 15px uppercase Lilita role name, faint falcon and matching coloured step. Two centered case figures, compact animated status/open row, autonomy and connection row. Full task, UAE timestamp and case count move below the conversation. Each role has a distinct theme-aware accent, soft selected shadow and matching underline. The native workspace button covers the free badge surface; inspectors and avatar stay independent.",
       "controls": [
         "Existing 15-avatar or role-symbol picker",
         "Current-case figure explanation, saved work and timestamps",
@@ -674,9 +674,9 @@
       "appearance": "Approved local Lilita One 400 for badge role names, top step numbers and metric figures only. Other card text uses existing About Inter. Shared three palettes, Light/Dark and reading scale. Map, logo, sidebar and global fonts unchanged. Workspace presentation follows the sharedWorkspaceExperience below; role tools retain their behavior.",
       "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
       "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
-      "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues.",
+      "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues. Selected underline drifts left/right over 4.2s; it indicates selection only. Quiet and OS reduced motion keep it static.",
       "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
-      "approval": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json",
+      "approval": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json",
       "font": {
         "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
         "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
@@ -687,10 +687,10 @@
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged.",
     "sharedWorkspaceExperience": {
       "layout": "Focused same-page workspace in the Saqr shell. Visible case-backed conversation choices, local search and New conversation precede chat. Existing case selection keeps its role work and saved history. Transparent selected portrait, About headings, compact role navigation and separate stable conversation/work scroll areas.",
-      "entry": "Command badge opens visible saved conversations with factual corner counts. Cases without role work remain in Other saved cases; stopped cases remain reviewable. New conversation uses the existing natural-language composer, optional task name and area, examples and retained unsent draft. Opening/filtering makes no AI call.",
-      "controls": "Existing form IDs, validation, sources, avatar preferences, draft protection, stop/availability/message limits and role tools remain authoritative. Work, Setup, How it works and Saved shortcuts reveal sections in the right pane.",
+      "entry": "Command badge opens full-width saved conversation rows with title, area, actual state, timestamp and factual corner counts. Local search and New conversation keep their existing behavior. Cases without role work remain in Other saved cases; stopped cases remain reviewable. Opening or filtering makes no AI call.",
+      "controls": "Existing form IDs, validation, sources, avatar preferences, draft protection, stop/availability/message limits and role tools remain authoritative. Work, Setup, How it works and Saved shortcuts reveal sections in the right pane. Setup groups working limits, buyer authority and labelled connection status with Review and Configure actions. How it works shows a compact shared architecture and numbered role methods; the detailed Market Research Settings explanation remains unchanged.",
       "appearance": "Existing themes, Light/Dark, reading scale and Quiet motion. About serif headings and Inter supporting text. Chat body starts at 12.5px plus reading scale; user icon and chosen assistant portrait; smaller satin K2 Horizon mark follows avatar outfit family.",
-      "approval": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json"
+      "approval": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json"
     }
   },
   "introduction": {

@@ -10,7 +10,7 @@ const turn=(status='succeeded',changes={})=>({agent:'brief',message:'What should
 test('every specialist has a clear strength and inline current method in workspace and Settings',()=>{
  const settings=renderSettingsCenter({section:'architecture',roles:['researcher'],personal:{values:{}},administration:{},academic:{}});
  for(const agent of AGENTS){
-  const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How this agent works/);assert.match(method,/Business check/);assert.match(method,/Technical method/);assert.equal((method.match(/<li>/g)||[]).length,agent.stage==='research'?5:3);
+  const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How it works/);assert.match(method,/Shared technical architecture/);assert.match(method,/How Saqr does it/);assert.equal((method.match(/<li>/g)||[]).length,agent.stage==='research'?5:3);
   if(agent.stage==='research')continue;
   const layout=renderAgentWorkLayout(data,agent.stage,'<form id="role-tool"></form>',{model_configured:true});
   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));

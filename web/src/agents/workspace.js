@@ -1,7 +1,7 @@
-import {researchActionLabel} from './research.js?v=20261011-conversation-lobby';
-import {renderK2Brand} from '../components/k2-brand.js?v=20261011-conversation-lobby';
-import {formatReply, renderPending, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-conversation-lobby';
-import { agentAvatar, avatarEdit, replyIdentity, buyerIdentity } from './personas.js?v=20261011-conversation-lobby';
+import {researchActionLabel} from './research.js?v=20261011-workspace-refinement';
+import {renderK2Brand} from '../components/k2-brand.js?v=20261011-workspace-refinement';
+import {formatReply, renderPending, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-workspace-refinement';
+import { agentAvatar, avatarEdit, replyIdentity, buyerIdentity } from './personas.js?v=20261011-workspace-refinement';
 import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
 
 export const AGENTS = [
@@ -50,9 +50,9 @@ export function conversationState(item,stage,now=Date.now()) {
 }
 export function renderAgentSavedCases(cases,stage) {
   const usable=cases.filter(item=>item.data_label!=='illustrative_scenario').sort((a,b)=>Date.parse(conversationState(b,stage).stamp)-Date.parse(conversationState(a,stage).stamp));
-  const group=(items,title)=>items.length?`<section class="agent-conversation-group"><h3>${title}</h3><div class="agent-conversation-choices">${items.map(item=>{const status=conversationState(item,stage);return `<button type="button" class="agent-conversation-choice" data-case="${e(item.id)}" data-view="agent-${stage}" data-conversation-title="${e(item.title||item.description)}"><span class="agent-choice-top"><span class="agent-choice-state" data-work-state="${status.tone}"><i aria-hidden="true"></i>${e(status.label)}</span><time>${e(conversationTime(status.stamp))}</time></span><strong>${e(item.title||item.description)}</strong><span class="agent-choice-bottom">${item.status==='stopped'?'Review saved conversation':status.started?'Continue conversation':'Open with this agent'} <span aria-hidden="true">↗</span></span></button>`;}).join('')}</div></section>`:'';
+  const group=(items,title)=>items.length?`<section class="agent-conversation-group"><h3>${title}<span>${items.length}</span></h3><div class="agent-conversation-choices">${items.map(item=>{const status=conversationState(item,stage),title=item.title||item.description,action=item.status==='stopped'?'Review saved conversation':status.started?'Continue conversation':'Open with this agent';return `<button type="button" class="agent-conversation-choice" data-case="${e(item.id)}" data-view="agent-${stage}" data-conversation-title="${e(title)}" aria-label="${e(action)}: ${e(title)}"><span class="agent-choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h5"/></svg></span><span class="agent-choice-main"><strong>${e(title)}</strong><span>${e(item.jurisdiction||'Area to confirm')}${status.started?'':' · Opens the existing case'}</span></span><span class="agent-choice-state" data-work-state="${status.tone}"><i aria-hidden="true"></i>${e(status.label)}</span><time>${e(conversationTime(status.stamp))}</time><span class="agent-choice-arrow" aria-hidden="true">→</span></button>`;}).join('')}</div></section>`:'';
   const started=usable.filter(item=>conversationState(item,stage).started),other=usable.filter(item=>!conversationState(item,stage).started);
-  return `${started.length?group(started,'Your conversations'):'<p class="agent-conversation-empty">No saved conversation with this agent yet.</p>'}${group(other,'Other saved cases')}<p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching conversation.</p>`;
+  return `${started.length?group(started,'With this agent'):'<p class="agent-conversation-empty">No saved conversation with this agent yet.</p>'}${group(other,'Other saved cases')}<p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching conversation.</p>`;
 }
 export function renderAgentLobby(cases,stage,values={}) {
   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';

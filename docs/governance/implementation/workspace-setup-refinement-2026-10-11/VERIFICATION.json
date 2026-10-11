@@ -1,0 +1,53 @@
+{
+  "approved_scope": "APPROVED_SCOPE.json",
+  "baseline": "64baabd04e46ca87fe622747f6b798a216143b86",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": {
+      "passed": 228,
+      "failed": 0
+    },
+    "frontend_build": "passed",
+    "backend_tests": {
+      "passed": 249,
+      "failed": 0,
+      "warnings": "One Starlette/httpx deprecation warning; no backend changes."
+    },
+    "diff_whitespace": "passed"
+  },
+  "browser": {
+    "all_roles": [
+      "brief",
+      "research",
+      "qualification",
+      "outreach",
+      "comparison"
+    ],
+    "methods_steps": [
+      3,
+      5,
+      3,
+      3,
+      3
+    ],
+    "desktop_viewport": "1280x720",
+    "appearance": "All three palettes, Light/Dark, standard/larger reading size; no content overflow in tested components.",
+    "motion": "Selected underline moves at 4.2s; Quiet and reduced preference static. Selection is not an execution signal.",
+    "navigation": "Work/Setup/method targets, stopped review, local filter/no-match recovery, Settings integration and inline role details verified. Research retains four detailed Settings diagrams.",
+    "draft": "Unsent conversation retained across Setup/method inspection; no message submitted.",
+    "data_access": "Read-only case proxy for UI checks. Writes blocked, including expected last-workspace preference autosave; no supplier/model actions.",
+    "evidence": "/Users/moe/.codex/visualizations/2026/10/11/saqr-workspace-refinement/implementation-browser-audit.json"
+  },
+  "preservation": {
+    "saved_cases": 9,
+    "preexisting_untracked_files": 64,
+    "all_unchanged": true,
+    "backend_code_unchanged": true
+  },
+  "locked_hashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "web/src/agents/market-research-explanation.js": "e2a88ffdb988ab9a9d8d56f29498658718bfaa11dd03a7355f5bc3bbd960c0c7"
+  },
+  "limits": "Presentation and local verification only; no live provider quality, production readiness or research result claim."
+}

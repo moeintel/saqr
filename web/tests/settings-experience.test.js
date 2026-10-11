@@ -136,12 +136,12 @@ test('expanding Market Research preserves navigation and unsaved state without c
 test('standalone research explains the locked design with reviewed location and conversation-led entry',async()=>{
   const {renderResearch}=await import('../src/agents/research.js');
   const html=renderResearch({description:'Find media production companies',jurisdiction:'Unconfirmed',category:'Unclassified purchasing need',suppliers:[],activity:[]});
-  assert.match(html,/Business checks &amp; technical architecture/);
+  assert.match(html,/Shared technical architecture/);
   assert.match(html,/Local checks do not establish live quality/);
   assert.match(html,/HTTPX\/Trafilatura/);
   assert.match(html,/name="location" minlength="2" maxlength="160" value=""/);
   assert.match(html,/Live web search is not connected/);
-  assert.equal((html.match(/<dt>Technical method<\/dt>/g)||[]).length,5);
+  assert.equal((html.match(/How Saqr does it/g)||[]).length,5);
   assert.doesNotMatch(html,/id="market-research-architecture"/);
 });
 
