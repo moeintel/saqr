@@ -7,10 +7,10 @@ import {
 import { renderAssistant } from "../components/assistant-presence.js?v=20261011-working-sheet";
 import { renderK2Field } from "../components/k2-action.js?v=20261009-integration-repairs";
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
-import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-working-sheet";
+import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-icon-placement";
 import { renderAuthority } from "./authority.js?v=20261011-case-desk";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261011-working-sheet";
-import { renderResearch } from "../agents/research.js?v=20261011-working-sheet";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261011-icon-placement";
+import { renderResearch } from "../agents/research.js?v=20261011-icon-placement";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {
   currentTitle,

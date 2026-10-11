@@ -1,18 +1,18 @@
 {
-  "version": "14.35",
+  "version": "14.36",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved click motion for all 30 library symbols: one short meaning-specific gesture, repeat/keyboard replay and Quiet/reduced-motion support. Existing application placements remain unchanged.",
+  "scope": "Approved application of the generated icon family to matching Saqr navigation, Command badges and all five agent workspaces, with existing theme colors, truthful state cues and native click gestures.",
   "approval": {
-    "source": "User explicit approval of the 30-symbol click-motion preview, 11 October 2026",
-    "record": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User explicit instruction \u201cdo that\u201d after clarification that whole-app icon placement was pending, 11 October 2026",
+    "record": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.34",
-    "file": "history/BRAND_LOCK.v14.34.json",
-    "sha256": "267219cd012d1b3826c7a5bd8771cb31a15c8e592c5b30580611599b7e183c1b"
+    "version": "14.35",
+    "file": "history/BRAND_LOCK.v14.35.json",
+    "sha256": "6ca46c0c70ac3735649d3b03ee64df788a483bf66e9a22211d0ab8c5c24457b5"
   },
   "character": {
     "name": "Al-Hurr",
@@ -735,7 +735,7 @@
     }
   },
   "iconLibrary": {
-    "version": "1.1",
+    "version": "1.2",
     "atlas": "../web/src/icon-library/art/saqr-icon-family-v1.png",
     "sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
     "dimensions": "1374x1145",
@@ -744,13 +744,19 @@
     "catalog": "../web/src/icon-library/index.html",
     "renderer": "../web/src/icon-library/icons.js",
     "colors": "Main strokes and drawn accents inherit the existing workspace palette variables; catalog dark variants lift both toward the shared ivory for contrast. No model calls or saved appearance changes.",
-    "placement": "Standalone reference library only. Existing sidebar, badges and workspace icons are not replaced.",
+    "placement": "Matching main sidebar and AI project outer sidebar; matching Settings icons; Command role/connection/status cues; all five agent sheets, setup/method sections and conversation chooser. Brand, avatar, autonomy, utility arrows/close/edit and map artwork remain purpose-built.",
     "source": "Generated in one sheet with built-in image generation; original PNG preserved byte-for-byte. SVG views select drawings and apply colors while retaining source alpha; geometry remains raster artwork.",
     "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json",
     "motion": {
       "file": "../web/src/icon-library/motion.js",
       "behavior": "One 540\u2013880ms meaning-specific gesture per click. Repeat or Replay restarts cleanly; native button keyboard activation follows the same path. Quiet/shared reduced-motion class and OS reduced motion suppress playback. No loops, model calls, work-progress claims or appearance preference writes.",
       "approval": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
+    },
+    "application": {
+      "helper": "../web/src/icon-library/application.js",
+      "styles": "../web/src/icon-library/application.css",
+      "approval": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json",
+      "behavior": "One native capture listener plays approved one-shot gestures without delaying actions. Every repeated SVG gets unique IDs. Shared palette variables and dark-mode contrast apply. Confirmed-work role motion and state labels remain gated by existing saved execution truth; Quiet and OS reduced motion suppress playback."
     }
   }
 }

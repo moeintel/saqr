@@ -1,6 +1,6 @@
-import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261011-working-sheet';
+import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261011-icon-placement';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAgentPanel } from "../agents/workspace.js?v=20261011-working-sheet";
+import { renderAgentPanel } from "../agents/workspace.js?v=20261011-icon-placement";
 import {
   caseBucket,
   currentTitle,

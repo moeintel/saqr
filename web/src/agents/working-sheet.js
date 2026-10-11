@@ -1,9 +1,10 @@
+import {renderFamilyIcon} from '../icon-library/icons.js';
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
-const symbols = new Set(['method','setup','sources','record','connection','inspect','review','verified','authority','message']);
+const symbols = {method:'method',setup:'settings',sources:'sources',record:'saved',connection:'connections',inspect:'search',review:'warning',verified:'complete',authority:'locked',message:'messages'};
 export function workSymbol(name) {
-  if (!symbols.has(name)) return '';
-  return `<span class="work-symbol" data-work-symbol="${name}" style="--work-symbol:url('/src/assets/work-icons/${name}-v1.png')" aria-hidden="true"></span>`;
+  if (!Object.hasOwn(symbols,name)) return '';
+  return `<span class="work-symbol" data-work-symbol="${name}" aria-hidden="true">${renderFamilyIcon(symbols[name],{size:24})}</span>`;
 }
 const titles = {brief:'Purchasing brief',research:'Research findings',qualification:'Supplier checks',outreach:'Supplier correspondence',comparison:'Offer review'};
 const textValue = value => Array.isArray(value) ? value.join(', ') : value == null ? 'Not recorded' : String(value);
@@ -72,7 +73,7 @@ export function sheetModel(data,stage,supplierId=null) {
 export function renderWorkingSheet(data,stage,supplierId=null,health={}) {
   const m=sheetModel(data,stage,supplierId),r=data.research;
   const running=stage==='research'&&data.status!=='stopped'&&['running','queued'].includes(r?.status);
-  const next=running?'<button type="button" class="sheet-primary" data-research-control="pause">Pause research<span aria-hidden="true">Ⅱ</span></button>':action(stage,m.label);
+  const next=running?`<button type="button" class="sheet-primary" data-research-control="pause">Pause research${renderFamilyIcon('paused',{size:18})}</button>`:action(stage,m.label);
   const connected=health.search?.configured??Boolean(health.search?.provider&&health.search.provider!=='unconfigured');
   const connection=stage==='research'&&!connected?'<p class="sheet-connection-note">Live web search is not connected. Saved records remain available.</p>':'';
   return `<section id="${current(stage)}" class="sheet-view sheet-current" data-sheet-view><p class="sheet-summary">${e(m.summary)}</p><dl class="sheet-metrics">${m.metrics.map(([value,label])=>`<div><dd>${e(value)}</dd><dt>${e(label)}</dt></div>`).join('')}</dl><div class="sheet-rows">${m.rows.join('')||`<p class="sheet-empty">${stage==='qualification'?'No current supplier checks saved.':stage==='outreach'?'No supplier correspondence saved.':stage==='comparison'?'No current offer lines to display.':'Current results will appear here as they are saved.'}</p>`}</div><div class="sheet-next">${connection}${next}<p>${e(m.note)}</p></div></section>`;

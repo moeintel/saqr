@@ -1,0 +1,77 @@
+{
+  "status": "Approved; application placement",
+  "approval": "do that",
+  "context": "User explicitly requested the pending replacement of existing icons in Command, sidebar and agent workspaces after library-only scope was clarified.",
+  "baseline": "d43b1b625cd7ccc333412344830648de8794e6e9",
+  "before_after": {
+    "navigation": "Mixed existing line icons \u2192 matching generated family at current control sizes.",
+    "command": "Existing role/connection/status drawings \u2192 generated family; same five agents, avatars, counts, truth-gated status and autonomy dots.",
+    "workspace": "Older generated masks and conversation file/search symbols \u2192 shared family in all five sheets, method/setup and conversation chooser.",
+    "motion": "Approved short gestures \u2192 native control click feedback; existing saved-state and confirmed-work cues retained."
+  },
+  "mapping": {
+    "navigation": {
+      "Command": "command",
+      "Cases": "cases",
+      "Suppliers": "suppliers",
+      "Quotations": "quotations",
+      "Evidence &amp; knowledge": "evidence",
+      "Settings": "settings",
+      "About": "method",
+      "AI project": "sources"
+    },
+    "settings": {
+      "appearance": "settings",
+      "comfort": "settings",
+      "profile": "profile",
+      "overview": "command",
+      "people": "profile",
+      "scope": "brief",
+      "integrations": "connections",
+      "operations": "working",
+      "release": "qualification",
+      "research": "research",
+      "architecture": "method",
+      "datasets": "evidence",
+      "runs": "research",
+      "results": "commercial",
+      "sources": "sources",
+      "lock": "locked",
+      "check": "complete",
+      "mail": "messages",
+      "search": "search"
+    },
+    "working_sheet": {
+      "method": "method",
+      "setup": "settings",
+      "sources": "sources",
+      "record": "saved",
+      "connection": "connections",
+      "inspect": "search",
+      "review": "warning",
+      "verified": "complete",
+      "authority": "locked",
+      "message": "messages"
+    },
+    "roles": {
+      "brief": "brief",
+      "research": "research",
+      "qualification": "qualification",
+      "outreach": "outreach",
+      "comparison": "commercial"
+    }
+  },
+  "required_sync": [
+    "Component imports, renderer calls and shared palette/motion styles",
+    "Both Saqr outer sidebars and matching Settings surfaces",
+    "Cache versions, focused interaction tests, brand/history and README",
+    "AI project active-copy manifest hashes for its outer-shell index and boot wiring; document sources unchanged"
+  ],
+  "exclusions": [
+    "No routing, forms, API, backend, sourcing behavior, scope, proposal or authority changes",
+    "No avatar, logo, map/falcon or AI project document-body replacement",
+    "No forced icon added where there is no matching symbol; universal close/edit/arrows and autonomy dots retained",
+    "No model calls, new themes, saved preferences or dependencies"
+  ],
+  "preservation": "Baseline commit, BEFORE.json and byte-identical brand 14.35 copy."
+}

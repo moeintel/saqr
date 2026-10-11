@@ -1,3 +1,4 @@
+import {renderFamilyIcon} from '../icon-library/icons.js';
 import { escapeHtml as e } from '../comparisons/table.js';
 import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-working-sheet';
 import { currentTitle, label } from '../cases/presentation.js';
@@ -55,12 +56,12 @@ export function badgeWork(agent, unavailable = false, now = Date.now()) {
 }
 
 export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261011-working-sheet';
-const plugIcon='<svg class="connection-plug" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 2v5m6-5v5M5 7h10v2a5 5 0 0 1-5 5v3m-3-3h3M4 7h12"/></svg>';
+const plugIcon=()=>`<span class="connection-plug" aria-hidden="true">${renderFamilyIcon('connections',{size:16})}</span>`;
 export function badgeConnectionSummary(stage,health={}) {
  const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);
  const states=items.map(c=>`${c.title}: ${c.state}`).join(' · ');
  const note=items.some(c=>c.state==='Test only')?'test':items.some(c=>c.state==='Not set up')?'not set':items.some(c=>c.state==='Status unavailable')?'unknown':'';
- return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon}<span>${items.length}${note?`<small> · ${note}</small>`:''}</span></span>`};
+ return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small> · ${note}</small>`:''}</span></span>`};
 }
 const count=(items,test=()=>true)=>Array.isArray(items)?items.filter(test).length:null;
 const unique=(items,key,test=()=>true)=>Array.isArray(items)?new Set(items.filter(test).map(item=>item[key]).filter(Boolean)).size:null;
@@ -89,20 +90,17 @@ export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
 }
 
 function roleIcon(stage){
- const parts={
-  brief:'<path d="M6 2.5h9l3 3V21H6z"/><path d="M15 2.5V6h3"/><g class="role-motion write-lines"><path d="M9 10h6M9 14h6M9 18h4"/></g>',
-  research:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/><circle class="role-motion search-arc" cx="10" cy="10" r="3.7" stroke-dasharray="6 17"/>',
-  qualification:'<path d="m12 2.5 7.5 3v6.2c0 4.4-3.6 7.7-7.5 9.8-3.9-2.1-7.5-5.4-7.5-9.8V5.5z"/><path class="role-motion evidence-check" d="m8 11.5 2.7 2.7 5.3-5.3"/>',
-  outreach:'<path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2v-10a2 2 0 0 1 3-2z"/><g class="reply-dots" fill="currentColor" stroke="none"><circle class="role-motion" cx="7" cy="10.5" r="1.1"/><circle class="role-motion" cx="11.5" cy="10.5" r="1.1"/><circle class="role-motion" cx="16" cy="10.5" r="1.1"/></g>',
-  comparison:'<path d="M12 3v18M7 21h10"/><g class="role-motion offer-balance"><path d="M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z"/></g>',
- };
- return `<span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${parts[stage]}</svg></span>`;
+ const name=stage==='comparison'?'commercial':stage;
+ return `<span class="activity-icon" aria-hidden="true"><span class="role-motion">${renderFamilyIcon(name,{size:18})}</span></span>`;
 }
+
 function statusIcon(label){
- const paths={Waiting:'<circle cx="6" cy="6" r="4.5"/><path class="state-motion clock-hand" d="M6 3v3l2 1"/>',Saved:'<path class="state-motion saved-check" d="m2 6 2.5 2.5L10 3"/>',Stopped:'<g class="state-motion pause-bars"><path d="M4 2v8M8 2v8"/></g>',Ready:'<circle class="state-motion ready-ring" cx="6" cy="6" r="3.5"/>',Queued:'<g class="state-motion queued-lines"><path d="M2 3h8M2 6h6M2 9h4"/></g>',Unavailable:'<path class="state-motion state-settle" d="M6 2v5m0 2v1"/>','Saved state':'<path class="state-motion state-settle" d="M2 6h8"/>'};
- const content=paths[label]?`<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${paths[label]}</svg>`:'<i></i><i></i><i></i>';
+ const cues={Waiting:['history','clock-hand'],Saved:['complete','saved-check'],Stopped:['paused','pause-bars'],Ready:['working','ready-ring'],Queued:['history','queued-lines'],Unavailable:['warning','state-settle'],'Saved state':['saved','state-settle'],'Needs you':['needs-you','attention-bell']};
+ const cue=cues[label];
+ const content=cue?`<span class="state-motion ${cue[1]}">${renderFamilyIcon(cue[0],{size:16})}</span>`:'<i></i><i></i><i></i>';
  return `<span class="state-mark" aria-hidden="true">${content}</span>`;
 }
+
 
 export function renderAgentBadge(agent,{preferences={},health={},selected=false,unavailable=false,figuresUnavailable=unavailable,detail=null,record=null}={},job=''){
  const work=badgeWork(agent,unavailable),connection=badgeConnectionSummary(agent.stage,health);
@@ -127,7 +125,7 @@ export function renderAgentContext(agent,{health={},unavailable=false,detail=nul
  const connections=badgeConnections(health);
  const button=(kind,text)=>`<button type="button" data-agent-info="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-controls="command-agent-details" aria-expanded="${detail?.stage===agent.stage&&detail.kind===kind}">${text} →</button>`;
  const stamp=agent.current?.step.updated_at||item?.updated_at;
- return `<section class="workspace-context" aria-label="Selected agent information"><article><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h5l2 2h7v9H3z"/></svg>Saved work</h3><strong>${unavailable?'Saved work unavailable.':item?e(work.task):'No saved task yet.'}</strong><p>${unavailable?'Retry loading saved cases.':item?`${e(currentTitle(item))}<br>Saved ${e(savedTime(stamp))} UAE · ${agent.assignments.length} ${agent.assignments.length===1?'case':'cases'}`:'Start with your request above. Figures stay empty until work is saved.'}</p>${button('work','View saved work')}${savedCases}</article><article><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 6 3v5c0 3-3 6-6 8-3-2-6-5-6-8V5z"/><path d="m7 10 2 2 4-4"/></svg>Working limits</h3><strong>${modeName(work.mode)} <small>· ${item?'latest saved case':'depends on the case'}</small></strong><p>${descriptions[agent.stage]}</p>${button('autonomy','Review case limits')}</article><article><h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2v5m6-5v5M5 7h10v2a5 5 0 0 1-5 5v4M4 7h12"/></svg>Connection setup</h3><strong>${tools[agent.stage].map(key=>{const c=connections[key];return `${c.short} <span class="connection-state ${c.tone}">${c.state==='Configured'?'set up':c.state.toLowerCase()}</span>`;}).join(' · ')}</strong><p>Setup is shown here. Availability is checked when used.</p>${button('connections','Inspect connections')}</article></section>`;
+ return `<section class="workspace-context" aria-label="Selected agent information"><article><h3>${renderFamilyIcon('saved',{size:20})}Saved work</h3><strong>${unavailable?'Saved work unavailable.':item?e(work.task):'No saved task yet.'}</strong><p>${unavailable?'Retry loading saved cases.':item?`${e(currentTitle(item))}<br>Saved ${e(savedTime(stamp))} UAE · ${agent.assignments.length} ${agent.assignments.length===1?'case':'cases'}`:'Start with your request above. Figures stay empty until work is saved.'}</p>${button('work','View saved work')}${savedCases}</article><article><h3>${renderFamilyIcon('locked',{size:20})}Working limits</h3><strong>${modeName(work.mode)} <small>· ${item?'latest saved case':'depends on the case'}</small></strong><p>${descriptions[agent.stage]}</p>${button('autonomy','Review case limits')}</article><article><h3>${renderFamilyIcon('connections',{size:20})}Connection setup</h3><strong>${tools[agent.stage].map(key=>{const c=connections[key];return `${c.short} <span class="connection-state ${c.tone}">${c.state==='Configured'?'set up':c.state.toLowerCase()}</span>`;}).join(' · ')}</strong><p>Setup is shown here. Availability is checked when used.</p>${button('connections','Inspect connections')}</article></section>`;
 }
 
 

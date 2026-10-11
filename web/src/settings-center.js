@@ -1,37 +1,21 @@
-import {renderAgentMethod} from './agents/conversation.js?v=20261011-working-sheet';
+import {renderFamilyIcon} from './icon-library/icons.js';
+import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
 import { agentAvatar } from './agents/personas.js?v=20261011-working-sheet';
-import { AGENTS } from './agents/workspace.js?v=20261011-working-sheet';
+import { AGENTS } from './agents/workspace.js?v=20261011-icon-placement';
 import {renderMarketResearchExplanation} from './agents/market-research-explanation.js?v=20261011-working-sheet';
 import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261010-branding";
 import {renderAgentConcept} from './agents/concepts.js?v=20261009-research-methods';
 
 const e = (value) => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons = {
- appearance:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  branding:'M12 3l8 5-8 13L4 8zM4 8h16M12 3v18',
- comfort:'M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4',
- profile:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21v-2a8 8 0 0 1 16 0v2',
  overview:'M3 13h7V3H3zM14 21h7V11h-7zM3 21h7v-4H3zM14 7h7V3h-7z',
- people:'M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a6 6 0 0 1 12 0v2M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5v1',
- scope:'M4 4h16v16H4zM4 10h16M10 10v10',
- integrations:'M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4',
- operations:'M3 12h4l3-8 4 16 3-8h4',
- release:'M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7zM8 12l3 3 5-6',
- research:'M4 3h6v18H4zM14 3h6v18h-6zM10 5h4M10 19h4',
- architecture:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4',
- datasets:'M3 5c0-4 18-4 18 0v14c0 4-18 4-18 0zM3 5c0 4 18 4 18 0M3 12c0 4 18 4 18 0',
- runs:'M8 3v6l-5 10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2L16 9V3M6 3h12M7 15h10',
- results:'M4 21V11h4v10M10 21V5h4v16M16 21V2h4v19',
- sources:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6',
- lock:'M6 10V7a6 6 0 0 1 12 0v3M4 10h16v12H4zM12 14v4',
  arrow:'M5 12h14M14 7l5 5-5 5',
- check:'M5 12l4 4L19 6',
- mail:'M3 5h18v14H3zM3 5l9 7 9-7',
  back:'M19 12H5M10 7l-5 5 5 5',
  logout:'M9 3H3v18h6M12 12h9M16 7l5 5-5 5',
- search:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14M15 15l6 6',
 };
-const icon = (name) => `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.overview}"/></svg>`;
+const familyNames = {"appearance":"settings","comfort":"settings","profile":"profile","overview":"command","people":"profile","scope":"brief","integrations":"connections","operations":"working","release":"qualification","research":"research","architecture":"method","datasets":"evidence","runs":"research","results":"commercial","sources":"sources","lock":"locked","check":"complete","mail":"messages","search":"search"};
+const icon = name => familyNames[name] ? `<span class="nav-icon" aria-hidden="true">${renderFamilyIcon(familyNames[name],{size:20})}</span>` : `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.overview}"/></svg>`;
 const label = value => value === 'workspace_admin' ? 'Workspace Administrator' : String(value ?? '').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bNlp\b/g,'NLP').replace(/\bAcc\b/g,'ACC');
 const time = value => value && !Number.isNaN(Date.parse(value)) ? new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)) : value;
 const known = value => value == null ? 'Not measured' : String(value);
