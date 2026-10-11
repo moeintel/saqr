@@ -1,0 +1,63 @@
+{
+  "scope": "Approved standalone 30-icon family; no existing application placements replaced",
+  "frontend": {
+    "syntax": "passed",
+    "tests_passed": 244,
+    "build": "passed"
+  },
+  "backend": {
+    "tests_passed": 249,
+    "warnings": "Existing Starlette/httpx deprecation; dev extra installed in isolated worktree to run suite"
+  },
+  "art": {
+    "size": [
+      1374,
+      1145
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "fully_transparent_pixels": 1174468,
+    "total_pixels": 1573230,
+    "corner_alpha": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "atlas_sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+    "generated_original_sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+    "display_alpha": "Source has extraction residue at alpha 1\u20138/255. SVG display filters floor that residue to zero, keep opaque strokes and smooth edges. Original PNG is byte-identical."
+  },
+  "source_locks": {
+    "master_proposal": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "market_research_core": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "browser": {
+    "all_30_icons": "Visible, named, optically centered",
+    "palette_checks": {
+      "prussian-oxblood": {
+        "ink": "rgb(23, 59, 87)",
+        "accent": "rgb(116, 45, 62)"
+      },
+      "slate-mandarin": {
+        "ink": "rgb(60, 72, 82)",
+        "accent": "rgb(166, 79, 47)"
+      },
+      "obsidian-copper": "Checked in dark mode with ivory contrast lift"
+    },
+    "light_and_dark": "Visually checked; real alpha shown on checkerboard canvas",
+    "reverse_colors": "Exercised successfully",
+    "size_previews": [
+      24,
+      32,
+      48,
+      64
+    ],
+    "source_requests": "All instances reference one atlas; theme switch changes CSS, not artwork/model calls",
+    "export": "UI save flow completes without console errors. In-app browser did not expose a download event, so file-download completion is not asserted.",
+    "console_errors": []
+  }
+}

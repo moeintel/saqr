@@ -1,0 +1,19 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "use_case": "background-extraction / precise-object-edit",
+  "prompt": "../../../docs/governance/implementation/icon-family-2026-10-11/GENERATION_PROMPT.txt",
+  "approved_reference": "../../../docs/governance/implementation/icon-family-2026-10-11/approved-direction.png",
+  "approved_reference_sha256": "c0591176d915a5c695c9e69ba776d261eb18fa34af62e1868324f10f86fca95d",
+  "generated_source": "exec-e7abd071-bcaf-479c-ae27-9c47925d738c.png",
+  "atlas": "art/saqr-icon-family-v1.png",
+  "atlas_sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+  "dimensions": [
+    1374,
+    1145
+  ],
+  "alpha": "Real RGBA; no background plate added. Original generation retained without raster edits.",
+  "delivery": "Thirty named square SVG views of one cached atlas; two SVG filter layers preserve source alpha and independently recolor dark ink and warm accents. Generated contours are raster, not native vector paths. A display-only alpha floor removes extraction residue up to 8/255 without changing the PNG.",
+  "theme_authority": "../ai-project/project-appearance.js \u2192 projectPalettes",
+  "style": "Economical professional pen contours, restrained taper, deliberate negative space; supplier = hand presenting offer, connection = plug.",
+  "application_placement": "Not applied. Separate approval required for placement."
+}

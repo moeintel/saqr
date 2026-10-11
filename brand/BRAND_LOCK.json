@@ -1,18 +1,18 @@
 {
-  "version": "14.33",
+  "version": "14.34",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved Working sheet across all five specialist workspaces: one current result, one main review action, retained in-place tools, compact business/technical method, real setup status, saved history and transparent generated functional icons. Quiet role colours and shared appearance preferences retained.",
+  "scope": "Approved 30-symbol hand-drawn icon library: true transparent generated atlas, named independently recolorable symbols and a three-theme reference preview. Current application placements are unchanged.",
   "approval": {
-    "source": "User selection of Working sheet and explicit request to implement, 11 October 2026",
-    "record": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User explicit approval of icon family generation and dynamic existing-theme colors, 11 October 2026",
+    "record": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.32",
-    "file": "history/BRAND_LOCK.v14.32.json",
-    "sha256": "9d9d98183e7ac043b7e053aaffa78a85b5e411c38c8ec5d050cbff15f7f757f2"
+    "version": "14.33",
+    "file": "history/BRAND_LOCK.v14.33.json",
+    "sha256": "f304a3197b1429998e0684f2782d75162cf60f43df7bcc321b49f045d2bbd890"
   },
   "character": {
     "name": "Al-Hurr",
@@ -733,5 +733,19 @@
       "data": "Saved records only. Stale checks are excluded from current fit. Earlier research and offers remain labelled and accessible. Supplier statements, missing currency and buyer assumptions remain separate.",
       "approval": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
     }
+  },
+  "iconLibrary": {
+    "version": "1.0",
+    "atlas": "../web/src/icon-library/art/saqr-icon-family-v1.png",
+    "sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+    "dimensions": "1374x1145",
+    "mode": "RGBA",
+    "count": 30,
+    "catalog": "../web/src/icon-library/index.html",
+    "renderer": "../web/src/icon-library/icons.js",
+    "colors": "Main strokes and drawn accents inherit the existing workspace palette variables; catalog dark variants lift both toward the shared ivory for contrast. No model calls or saved appearance changes.",
+    "placement": "Standalone reference library only. Existing sidebar, badges and workspace icons are not replaced.",
+    "source": "Generated in one sheet with built-in image generation; original PNG preserved byte-for-byte. SVG views select drawings and apply colors while retaining source alpha; geometry remains raster artwork.",
+    "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json"
   }
 }
