@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {AGENTS,conversationState,renderAgentLobby,renderAgentWorkLayout} from '../src/agents/workspace.js';
 import {renderAgentMethod,renderAgentSetup} from '../src/agents/conversation.js';
 import {renderResearch} from '../src/agents/research.js';
+import {openWorkSection} from '../src/agents/working-sheet.js';
 const data={id:'case',title:'Photography <brief>',description:'Two photographers',status:'active',updated_at:'2026-10-11T08:00:00Z',suppliers:[],documents:[],evidence:[],questions:[],activity:[],requirements:{requirements:[]},mandate:{allowed_actions:[]}};
 test('all five agents expose visible case-backed conversation choices, escaped titles and factual counts',()=>{
  for(const agent of AGENTS){
@@ -55,16 +56,16 @@ test('local conversation filtering keeps role-specific query state and shows emp
 });
 test('workspace shortcuts reveal their section without changing saved work or making a request',async()=>{
  const heading={setAttribute(){},focus(){this.focused=true;}};
- const target={tagName:'DETAILS',open:false,getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
- const pane={id:'agent-work-scroll',scrollTop:20,contains:node=>node===target,getBoundingClientRect:()=>({top:100}),querySelector:()=>({offsetHeight:30})};
+ const target={id:'agent-method-brief',hidden:true,tagName:'DETAILS',open:false,getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
+ const pane={id:'agent-work-scroll',dataset:{},scrollTop:20,querySelectorAll:selector=>selector==='[data-sheet-view]'?[target]:[],querySelector:()=>pane};
  const content={hidden:true},inspection={hidden:false,dataset:{source:'saved-source'}};
  const nodes={'agent-method-brief':target,'agent-work-content':content,'agent-inline-inspection':inspection};
  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
- const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
+ const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],openWorkSection});
  vm.runInContext(source+'\nthis.h={state,contentClick};',ctx);ctx.h.state.current=data;
  const button={dataset:{agentSection:'agent-method-brief'},closest:()=>pane};
  await ctx.h.contentClick({target:{closest:()=>button}});
- assert.equal(target.open,true);assert.equal(content.hidden,false);assert.equal(inspection.hidden,true);assert.equal(inspection.dataset.source,undefined);assert.equal(pane.scrollTop,280);assert.equal(heading.focused,true);
+ assert.equal(target.open,true);assert.equal(content.hidden,false);assert.equal(inspection.hidden,true);assert.equal(inspection.dataset.source,undefined);assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);
  assert.equal(ctx.h.state.current,data);
  assert.equal(conversationState({...data,conversation_activity:{brief:{updated_at:'2026-10-11T08:00:00Z'}},agent_activity:{brief:{updated_at:'2026-10-11T09:00:00Z'}}},'brief').stamp,'2026-10-11T09:00:00Z');
 });
@@ -124,12 +125,12 @@ test('conversation rows retain factual area, time, single case action and safe t
 
 test('new inline method targets remain reachable without opening a disclosure',async()=>{
  const heading={setAttribute(){},focus(){this.focused=true;}};
- const target={tagName:'SECTION',getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
- const pane={id:'agent-work-scroll',scrollTop:20,contains:node=>node===target,getBoundingClientRect:()=>({top:100}),querySelector:()=>({offsetHeight:30})};
+ const target={id:'agent-method-brief',hidden:true,tagName:'SECTION',getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
+ const pane={id:'agent-work-scroll',dataset:{},scrollTop:20,querySelectorAll:selector=>selector==='[data-sheet-view]'?[target]:[],querySelector:()=>pane};
  const nodes={'agent-method-brief':target,'agent-work-content':{hidden:true},'agent-inline-inspection':{hidden:false,dataset:{source:'saved-source'}}};
  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
- const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
+ const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],openWorkSection});
  vm.runInContext(source+'\nthis.h={state,contentClick};',ctx);ctx.h.state.current=data;
  await ctx.h.contentClick({target:{closest:()=>({dataset:{agentSection:'agent-method-brief'},closest:()=>pane})}});
- assert.equal(pane.scrollTop,280);assert.equal(heading.focused,true);assert.equal(nodes['agent-work-content'].hidden,false);assert.equal(nodes['agent-inline-inspection'].dataset.source,undefined);assert.equal(ctx.h.state.current,data);
+ assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);assert.equal(nodes['agent-work-content'].hidden,false);assert.equal(nodes['agent-inline-inspection'].dataset.source,undefined);assert.equal(ctx.h.state.current,data);
 });

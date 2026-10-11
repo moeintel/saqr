@@ -1,24 +1,25 @@
-import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-conversation-redesign';
+import {openWorkSection} from './agents/working-sheet.js?v=20261011-working-sheet';
+import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-working-sheet';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-conversation-redesign';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-working-sheet';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-conversation-redesign";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-conversation-redesign";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-working-sheet";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-working-sheet";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-conversation-redesign";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-conversation-redesign";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-conversation-redesign";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-working-sheet";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-working-sheet";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-working-sheet";
 import {
   decisionState,
   label,
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-conversation-redesign";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-working-sheet";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-conversation-redesign";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-working-sheet";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -1063,6 +1064,8 @@ function revealCaseSection(id) {
   target.scrollIntoView({ block: "start" });
 }
 
+function workScroll(id) {const root=$(id);return root?.querySelector?.('.sheet-viewport')||root;}
+let sourceReturnTop=0,researchReturnTop=0;
 function captureView() {
   const active = document.activeElement;
   return {
@@ -1070,14 +1073,16 @@ function captureView() {
     researchScroll: $('research-conversation-scroll') ? {
       top:$('research-conversation-scroll').scrollTop,
       bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
-      workTop:$('research-work-scroll').scrollTop,
+      workTop:workScroll('research-work-scroll').scrollTop,
+      section:$('research-work-scroll').dataset?.sheetView,
       source:$('research-inline-inspection').dataset.source,
       detail:$('research-inline-inspection').dataset.detail,
     } : null,
     agentScroll: $('agent-conversation-scroll') ? {
       top:$('agent-conversation-scroll').scrollTop,
       bottom:$('agent-conversation-scroll').scrollHeight-$('agent-conversation-scroll').scrollTop-$('agent-conversation-scroll').clientHeight<48,
-      workTop:$('agent-work-scroll').scrollTop,
+      workTop:workScroll('agent-work-scroll').scrollTop,
+      section:$('agent-work-scroll').dataset?.sheetView,
       sourceHtml:$('agent-inline-inspection').hidden?'':$('agent-inspection-content').innerHTML,
     } : null,
     researchSelected: [...$("tab-content").querySelectorAll("[data-research-select]:checked")].map(node=>node.dataset.researchSelect),
@@ -1096,15 +1101,17 @@ function restoreView(view) {
   }
   if(view.researchScroll && $('research-conversation-scroll')) {
     const saved=view.researchScroll, conversation=$('research-conversation-scroll');
+    if(saved.section)openWorkSection($('research-work-scroll'),saved.section,{focus:false});
     conversation.scrollTop=saved.bottom?conversation.scrollHeight:saved.top;
     if((saved.source||saved.detail) && ($('research-inline-inspection').hidden || $('research-inline-inspection').dataset.source!==(saved.source||'') || $('research-inline-inspection').dataset.detail!==(saved.detail||''))) openResearchInspection(saved.source,saved.detail,false);
-    $('research-work-scroll').scrollTop=saved.workTop;
+    workScroll('research-work-scroll').scrollTop=saved.workTop;
   }
   if(view.agentScroll && $('agent-conversation-scroll')) {
     const saved=view.agentScroll,conversation=$('agent-conversation-scroll');
+    if(saved.section)openWorkSection($('agent-work-scroll'),saved.section,{focus:false});
     conversation.scrollTop=saved.bottom?conversation.scrollHeight:saved.top;
     if(saved.sourceHtml&&$('agent-inline-inspection').hidden)openSource(saved.sourceHtml,null,false);
-    $('agent-work-scroll').scrollTop=saved.workTop;
+    workScroll('agent-work-scroll').scrollTop=saved.workTop;
   }
   window.scrollTo(0, view.scrollY);
   if (view.focus) {
@@ -1191,10 +1198,11 @@ async function generate(button) {
 }
 function openSource(html, trigger, focus=true) {
   if($('agent-inline-inspection')) {
+    if(focus)sourceReturnTop=workScroll('agent-work-scroll').scrollTop;
     sourceReturnFocus=trigger;
     $('agent-inspection-content').innerHTML=html;
     $('agent-work-content').hidden=true;$('agent-inline-inspection').hidden=false;
-    if(focus){$('agent-work-scroll').scrollTop=0;const heading=$('agent-inspection-content').querySelector('h2');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});}
+    if(focus){workScroll('agent-work-scroll').scrollTop=0;const heading=$('agent-inspection-content').querySelector('h2');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});}
     return;
   }
   sourceReturnFocus = trigger;
@@ -1204,6 +1212,7 @@ function openSource(html, trigger, focus=true) {
 }
 function closeAgentSource() {
   $('agent-inline-inspection').hidden=true;$('agent-work-content').hidden=false;
+  workScroll('agent-work-scroll').scrollTop=sourceReturnTop;
   if(sourceReturnFocus?.isConnected)sourceReturnFocus.focus({preventScroll:true});
 }
 function setPendingHeading(label) {
@@ -1246,10 +1255,11 @@ function clearResearchPending() {
 function openResearchInspection(source, detail, focus=true) {
   const panel=$('research-inline-inspection');if(!panel)return false;
   panel.dataset.source=source||'';panel.dataset.detail=detail||'';
+  if(focus)researchReturnTop=workScroll('research-work-scroll').scrollTop;
   $('research-inspection-content').innerHTML=source?researchSource(state.current,source):detail==='allowance'?researchAllowance(state.current):researchActivity(state.current);
   $('research-work-content').hidden=true;panel.hidden=false;
   if(focus) {
-    $('research-work-scroll').scrollTop=0;
+    workScroll('research-work-scroll').scrollTop=0;
     const heading=panel.querySelector('h2');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});
   }
   return true;
@@ -1257,6 +1267,7 @@ function openResearchInspection(source, detail, focus=true) {
 function closeResearchInspection() {
   const panel=$('research-inline-inspection'),source=panel.dataset.source,detail=panel.dataset.detail;
   panel.hidden=true;delete panel.dataset.source;delete panel.dataset.detail;$('research-work-content').hidden=false;
+  workScroll('research-work-scroll').scrollTop=researchReturnTop;
   const selector=source?`[data-research-source="${CSS.escape(source)}"]`:`[data-research-detail="${CSS.escape(detail)}"]`;
   $('tab-content').querySelector(selector)?.focus({preventScroll:true});
 }
@@ -1264,17 +1275,13 @@ async function contentClick(event) {
   const button = event.target.closest("button");
   if (!button || !state.current || state.busy) return;
   if(button.dataset.agentSection) {
-    const target=$(button.dataset.agentSection),pane=button.closest('.agent-work-column');
-    if(!target||!pane?.contains(target))return;
+    const pane=button.closest('.agent-work-column');
+    if(!pane)return;
     const research=pane.id==='research-work-scroll';
     const inspection=$(research?'research-inline-inspection':'agent-inline-inspection');
     if(inspection){inspection.hidden=true;delete inspection.dataset.source;delete inspection.dataset.detail;}
     $(research?'research-work-content':'agent-work-content').hidden=false;
-    if(target.tagName==='DETAILS')target.open=true;
-    const top=target.getBoundingClientRect().top-pane.getBoundingClientRect().top;
-    pane.scrollTop+=top-(pane.querySelector('.agent-work-navigation')?.offsetHeight||0)-10;
-    const heading=target.querySelector('summary,h3,h4');
-    if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+    openWorkSection(pane,button.dataset.agentSection,{targetId:button.dataset.sheetTarget});
     return;
   }
   if(button.dataset.agentSourceClose!==undefined){closeAgentSource();return;}
@@ -1398,7 +1405,7 @@ async function contentSubmit(event) {
       editor.dataset.unsaved = "true";
       $("brief-proposal-notice").textContent = `${proposal.attribution?.label || "Brief proposal"}: review the proposed purchasing requirements, then save to confirm. ${(proposal.notice || "").replaceAll("before creating the case", "before saving the brief").replaceAll("before a case exists", "before the brief changes")}`;
       const review=$('agent-requirements-editor');
-      if(review){review.open=true;review.querySelector('summary').textContent='Review proposed requirements';$('agent-work-scroll').scrollTop=0;}
+      if(review){review.open=true;review.querySelector('summary').textContent='Review proposed requirements';workScroll('agent-work-scroll').scrollTop=0;}
       state.dirty = true; return;
     } else if(form.id==='research-prepare-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
