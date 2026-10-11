@@ -207,6 +207,7 @@ class IntakeProposal(BaseModel):
 
 
 class CaseCreate(BaseModel):
+    entry_agent: Literal["brief", "research", "qualification", "outreach", "comparison"] | None = None
     title: str = Field(min_length=3, max_length=180)
     description: str = Field(min_length=10, max_length=10_000)
     category: str = "event photography services"

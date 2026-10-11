@@ -93,6 +93,8 @@ class ResearchFlow:
             state = read_json(row['state_json'], {})
             messages = state.get('conversation', [])
             if len(messages) >= 24: raise ValueError('Review the saved goal directly; this conversation has reached its reading limit')
+            if not messages:
+                self.repository.record_agent_entry(connection, case_id, 'research', 'user_direct_existing', requirement_version=case['active_requirement_version'])
             messages.append({'role':'buyer', 'text':payload['message'], 'at':utc_now()})
             state['draft_changed'] = bool(state.get('candidates') or state.get('findings'))
             state.update(conversation=messages, confirmed_case_area=case['jurisdiction'], region_suggestion=payload.get('region_suggestion',''),
@@ -518,7 +520,9 @@ class ResearchFlow:
             if state.get('gaps') and not state.get('open_points'): raise ValueError('Open questions need owners and next actions')
         state['pending'] = None
 
-    def save_candidate(self, case_id, source_id, name, website, passage):
+    def save_candidate(self, case_id, source_id, name, website, passage, handoff_to=None):
+        if handoff_to and handoff_to not in {'qualification', 'outreach'}:
+            raise ValueError('Unknown research handover target')
         view = research_view(self.repository, case_id)
         if not view or view['is_stale'] or view['state'].get('draft_changed') or view['status'] in {'stopped', 'changed'}: raise ValueError('Review the current brief and investigation before saving this candidate')
         candidate = next((item for item in view['state']['candidates'] if item['source_id'] == source_id and item['name'] == name and item['website'] == website and item['passage'] == passage), None)
@@ -538,4 +542,7 @@ class ResearchFlow:
                     'source_label': claim_source['title'][:200], 'source_uri': claim_source['url'] or None,
                     'passage': claim['passage'], 'scope': 'candidate_only', 'observed_at': claim_source.get('retrieved_at'), 'valid_until': claim_source.get('valid_until')})
         save_questions(self.repository, case_id, supplier_id, candidate, view['requirement_version'], view['request_key'])
+        if handoff_to:
+            with self.database.transaction() as connection:
+                self.repository.record_agent_entry(connection, case_id, handoff_to, 'workflow_handoff', source_agent='research', reference=supplier_id, requirement_version=view['requirement_version'])
         return {'id': supplier_id}

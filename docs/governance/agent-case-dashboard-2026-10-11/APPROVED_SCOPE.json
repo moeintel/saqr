@@ -1,0 +1,29 @@
+{
+  "approved_by": "User: I like the hero bar \u2026 proceed \u2026 apply same design concepts to the case overviews",
+  "date": "2026-10-11",
+  "before": "Flat mixed case/chat rows and scattered case sections",
+  "after": "Tinted agent hero; separate case-linked conversations, handovers and saved jobs; specialist connections; grouped case overview; bounded desktop widths",
+  "required_sync": [
+    "All five agent entry views",
+    "Case overview and shared desktop sizing",
+    "Case activity projection and explicit entry provenance",
+    "Focused tests and brand experience record"
+  ],
+  "excluded": [
+    "Search methodology",
+    "New external integrations",
+    "Purchasing authority",
+    "Automatic actions when opening a screen",
+    "Mobile/tablet layouts",
+    "Retroactive guesses about legacy origin"
+  ],
+  "preserved_base": "823a5bf588d0652cd150e7cd79c7a1b4b79f4ad0",
+  "preservation": "Previous product code is retained at the preserved_base Git commit; brand lock v14.36 is retained in brand/history with a SHA-256 link.",
+  "representations_applied": [
+    "Five shared agent dashboards and new-conversation entry label",
+    "Existing case overview and desktop sizing",
+    "Read-only case index, explicit direct/handover audit metadata and Research chat index",
+    "Existing backend/frontend test contracts and added focused behavior tests",
+    "Brand lock v14.37 and scope/verification records"
+  ]
+}

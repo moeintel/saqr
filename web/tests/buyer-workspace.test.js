@@ -569,7 +569,7 @@ test("case desk presents one next step beside the current brief", () => {
   });
   assert.match(html, /class="case-focus-grid"/);
   assert.match(html, /class="request-command"/);
-  assert.match(html, /What you need/);
+  assert.match(html, /Your current brief/);
   assert.match(html, /class="case-next"/);
   assert.match(html, /Your next step/);
   assert.equal((html.match(/class="case-next"/g) || []).length, 1);

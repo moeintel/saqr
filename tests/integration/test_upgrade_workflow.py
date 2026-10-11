@@ -285,8 +285,13 @@ def test_continue_sends_once_and_waits_across_restart(client, app_paths):
         m["status"] == "sent" for m in waiting["messages"]
     )
     assert len(waiting["run"]["steps"]) == 5
+    assert waiting["agent_entries"]["qualification"]["first"]["source_agent"] == "research"
+    assert waiting["agent_entries"]["outreach"]["first"]["source_agent"] == "qualification"
+    assert "brief" not in waiting["agent_entries"]
     client.post(url + "/continue")
-    assert len(client.get(url).json()["messages"]) == 2
+    continued = client.get(url).json()
+    assert len(continued["messages"]) == 2
+    assert continued["agent_entries"] == waiting["agent_entries"]  # Rechecking is not a new handover.
     reopened = CaseRepository(Database(app_paths["database"]))
     recover(reopened, client.app.state.mailbox)
     assert len(reopened.get_case_view(case["id"])["messages"]) == 2

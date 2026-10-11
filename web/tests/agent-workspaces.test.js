@@ -54,7 +54,7 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(continuation,/data-case="case"/);
     assert.match(continuation,/Photography &lt;brief&gt;/);
     assert.doesNotMatch(continuation,/data-case="illustrative"/);
-    assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved conversation/);
+    assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved case/);
     assert.equal((continuation.match(/data-case="case"/g)||[]).length,1);
   }
   assert.match(renderAgentPanel([],'research'),/Close agent workspace/);

@@ -66,6 +66,8 @@ def converse(repository, model, case_id, agent, payload):
             raise ValueError('This agent has used its 20-message case allowance. Saved work and direct tools remain available.')
         if connection.execute("SELECT 1 FROM agent_conversations WHERE case_id=? AND agent=? AND status='pending'", (case_id, agent)).fetchone():
             raise ValueError('A reply is already being prepared. Wait for it before sending another message.')
+        if count == 0:
+            repository.record_agent_entry(connection, case_id, agent, "user_direct_existing", requirement_version=case["active_requirement_version"])
         fingerprint = conversation_fingerprint(repository, case_id)
         turn_id = new_id('turn')
         connection.execute('INSERT INTO agent_conversations(id,case_id,agent,supplier_id,request_key,message,context_fingerprint,status,created_at) VALUES (?,?,?,?,?,?,?,?,?)', (turn_id, case_id, agent, supplier_id, key, message, fingerprint, 'pending', utc_now()))

@@ -109,9 +109,14 @@ def test_hypothetical_photographers_end_to_end(client):
     assert not saved['suppliers'] and saved['active_requirement_version']==1
     assert len(search.calls)==2
     candidate=research['state']['candidates'][0]
-    kept=client.post(base+'/candidates',json={key:candidate[key] for key in ('name','website','source_id','passage','summary')})
+    kept=client.post(base+'/candidates',json={**{key:candidate[key] for key in ('name','website','source_id','passage','summary')}, 'handoff_to':'qualification'})
     assert kept.status_code==201, kept.text
     final=client.get(f'/api/cases/{case}').json()
+    assert final['agent_entries']['qualification']['first']['kind']=='workflow_handoff'
+    assert final['agent_entries']['qualification']['first']['source_agent']=='research'
+    assert final['conversation_activity']['research']['turn_count']==2
+    assert 'qualification' not in final['conversation_activity']
+    assert final['agent_jobs'][0]['agent']=='research'
     assert final['research']['state']['supplier_questions'][0]['status']=='open'
     assert all(item['evidence_status']!='supported' for item in final['evidence'])
     assert final['research']['usage']==research['usage']

@@ -1096,7 +1096,7 @@ def create_app(
 
     @app.post('/api/cases/{case_id}/agents/research/candidates', status_code=201)
     def save_research_candidate(case_id: str, payload: ResearchCandidate, workflow: Flow):
-        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage)
+        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to)
 
     @app.post('/api/cases/{case_id}/agents/research/search')
     def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):

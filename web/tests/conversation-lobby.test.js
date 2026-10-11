@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {AGENTS,conversationState,renderAgentLobby,renderAgentWorkLayout} from '../src/agents/workspace.js';
+import {AGENTS,conversationState,renderAgentLobby,renderAgentWorkLayout,renderSavedJob} from '../src/agents/workspace.js';
 import {renderAgentMethod,renderAgentSetup} from '../src/agents/conversation.js';
 import {renderResearch} from '../src/agents/research.js';
 import {openWorkSection} from '../src/agents/working-sheet.js';
@@ -11,10 +11,10 @@ test('all five agents expose visible case-backed conversation choices, escaped t
  for(const agent of AGENTS){
   const cases=[{...data,conversation_activity:{[agent.stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z',turn_count:2}}},{...data,id:'stopped',status:'stopped',agent_activity:{[agent.stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];
   const html=renderAgentLobby(cases,agent.stage);
-  assert.match(html,/With this agent/);assert.match(html,/Other saved cases/);assert.match(html,/Photography &lt;brief&gt;/);
+  assert.match(html,/Conversations &amp; handovers/);assert.match(html,/Use an existing case/);assert.match(html,/Photography &lt;brief&gt;/);
   assert.ok(html.includes(`data-case="case" data-view="agent-${agent.stage}"`));
-  assert.match(html,/<dt>conversations<\/dt><dd>2<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
-  assert.match(html,/Review saved conversation/);assert.doesNotMatch(html,/data-case="scenario"|<select|<details|agent-direct-form/);
+  assert.match(html,/<dt>conversations<\/dt><dd>1<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
+  assert.match(html,/Open with this agent/);assert.doesNotMatch(html,/data-case="scenario"|<select|<details|agent-direct-form/);
  }
 });
 test('pending, interrupted, failed and stopped conversations keep different truthful states',()=>{
@@ -67,7 +67,7 @@ test('workspace shortcuts reveal their section without changing saved work or ma
  await ctx.h.contentClick({target:{closest:()=>button}});
  assert.equal(target.open,true);assert.equal(content.hidden,false);assert.equal(inspection.hidden,true);assert.equal(inspection.dataset.source,undefined);assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);
  assert.equal(ctx.h.state.current,data);
- assert.equal(conversationState({...data,conversation_activity:{brief:{updated_at:'2026-10-11T08:00:00Z'}},agent_activity:{brief:{updated_at:'2026-10-11T09:00:00Z'}}},'brief').stamp,'2026-10-11T09:00:00Z');
+ assert.equal(conversationState({...data,conversation_activity:{brief:{updated_at:'2026-10-11T08:00:00Z'}},agent_activity:{brief:{updated_at:'2026-10-11T09:00:00Z'}}},'brief').stamp,'2026-10-11T08:00:00Z');
 });
 
 test('brief proposals reveal the editor for review without confirming a new requirement version',async()=>{
@@ -115,11 +115,11 @@ test('conversation rows retain factual area, time, single case action and safe t
   const cases=[{...data,jurisdiction:'Abu Dhabi <area>',conversation_activity:{[agent.stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z'}}},{...data,id:'stopped',status:'stopped',agent_activity:{[agent.stage]:{status:'stopped'}}},{...data,id:'other'}];
   const html=renderAgentLobby(cases,agent.stage);
   assert.match(html,/Abu Dhabi &lt;area&gt;/);assert.match(html,/<time>11 Oct, 13:00<\/time>/);
-  assert.equal((html.match(/class="agent-conversation-choice"/g)||[]).length,3);
+  assert.equal((html.match(/class="agent-conversation-choice"/g)||[]).length,1);
   assert.equal((html.match(/data-case="/g)||[]).length,3);
-  assert.match(html,/aria-label="Review saved conversation: Photography &lt;brief&gt;"/);
-  assert.match(html,/Opens the existing case/);assert.match(html,/Area to confirm/);
-  assert.doesNotMatch(html,/agent-choice-top|agent-choice-bottom|SR-014/);
+  assert.match(html,/aria-label="Continue conversation: Photography &lt;brief&gt;"/);
+  assert.match(html,/Use an existing case/);assert.match(html,/Area to confirm/);
+  assert.doesNotMatch(html,/agent-choice-bottom|SR-014/);
  }
 });
 
@@ -133,4 +133,48 @@ test('new inline method targets remain reachable without opening a disclosure',a
  vm.runInContext(source+'\nthis.h={state,contentClick};',ctx);ctx.h.state.current=data;
  await ctx.h.contentClick({target:{closest:()=>({dataset:{agentSection:'agent-method-brief'},closest:()=>pane})}});
  assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);assert.equal(nodes['agent-work-content'].hidden,false);assert.equal(nodes['agent-inline-inspection'].dataset.source,undefined);assert.equal(ctx.h.state.current,data);
+});
+
+test('handover, direct starts and saved jobs retain distinct case-linked meanings',()=>{
+ const cases=[{...data,id:'case_direct1234',active_requirement_version:2,conversation_activity:{research:{status:'succeeded',updated_at:data.updated_at}},agent_entries:{research:{first:{kind:'user_direct_new'},handovers:[]}},agent_jobs:[{id:'job',agent:'research',title:'Market investigation',status:'complete',updated_at:data.updated_at,is_current:false,requirement_version:1}]},
+ {...data,id:'case_handover',agent_entries:{research:{first:{kind:'workflow_handoff',source_agent:'brief'},handovers:[{source_agent:'brief'}]}}}];
+ const html=renderAgentLobby(cases,'research',{}, {model_configured:true,search:{configured:false}});
+ assert.match(html,/Started by you/);assert.match(html,/Handed over by Brief/);assert.match(html,/Handover ready/);
+ assert.match(html,/<dt>conversations<\/dt><dd>1<\/dd>/);assert.match(html,/<dt>saved jobs<\/dt><dd>1<\/dd>/);
+ assert.match(html,/Earlier case context<small>Brief v1/);assert.match(html,/RECT1234/);
+ assert.match(html,/AI assistance/);assert.match(html,/Configured/);assert.match(html,/Web search/);assert.match(html,/Not set up/);
+ assert.doesNotMatch(html,/human name|Start conversation →/);
+ const unknown=renderAgentLobby([{...data,conversation_activity:{brief:{status:'succeeded'}}}],'brief');
+ assert.match(unknown,/Starting source not recorded/);
+});
+
+test('empty dashboards keep their helpful sections when a cleared search is restored',()=>{
+ const group={hidden:true,querySelectorAll:()=>[]},empty={hidden:false};
+ const host={querySelectorAll:s=>s==='[data-conversation-title]'?[]:[group],querySelector:()=>empty};
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ const ctx=vm.createContext({document:{getElementById:()=>null},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
+ vm.runInContext(source+'\nthis.h={state,filterAgentConversations};',ctx);ctx.h.state.deskAgent='research';
+ ctx.h.filterAgentConversations({value:'',closest:()=>host});assert.equal(group.hidden,false);assert.equal(empty.hidden,true);
+});
+
+test('saved jobs open their retained output and disclose older context without editable purchasing controls',()=>{
+ const job={id:'draft-1',agent:'brief',title:'Brief draft',is_current:false,updated_at:data.updated_at};
+ const html=renderSavedJob({...data,agent_jobs:[job],drafts:[{id:job.id,body:'<script>unsafe</script> A saved brief.',status:'proposed',requirement_version:1}]},job.id);
+ assert.match(html,/Earlier case context/);assert.match(html,/A saved brief/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>|<form|data-action=/);
+ const check=renderSavedJob({...data,agent_jobs:[{...job,id:'check:supplier',agent:'qualification'}],qualifications:[{supplier_id:'supplier',supplier_name:'Studio',gates:[{label:'Date',status:'unknown',evidence_id:'source'}]}]},'check:supplier');
+ assert.match(check,/Evidence needed/);assert.match(check,/data-evidence="source"/);
+ assert.match(renderSavedJob(data,'missing'),/Saved job unavailable/);
+});
+
+test('an inspected saved job checks current context again when the case refreshes',()=>{
+ const job={id:'draft-1',agent:'brief',title:'Brief draft',is_current:true,updated_at:data.updated_at};
+ const record={...data,agent_jobs:[job],drafts:[{id:job.id,body:'Saved wording',status:'proposed',requirement_version:1}]};
+ const heading={setAttribute(){},focus(){}},panel={hidden:true},content={innerHTML:'',querySelector:selector=>selector==='[data-saved-job]'?{dataset:{savedJob:job.id}}:heading};
+ const nodes={'tab-content':{querySelectorAll:()=>[],querySelector:()=>null},'agent-conversation-scroll':{scrollTop:0,scrollHeight:100,clientHeight:100},'agent-work-scroll':{scrollTop:0},'agent-inline-inspection':panel,'agent-inspection-content':content,'agent-work-content':{hidden:false}};
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ const ctx=vm.createContext({document:{getElementById:id=>nodes[id],activeElement:null},window:{scrollY:0,scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],renderSavedJob});
+ vm.runInContext(source+'\nthis.h={state,openSource,captureView,restoreView};',ctx);
+ const h=ctx.h;h.state.current=record;h.openSource(renderSavedJob(record,job.id),null);
+ const view=h.captureView();panel.hidden=true;h.state.current={...record,agent_jobs:[{...job,is_current:false}]};h.restoreView(view);
+ assert.match(content.innerHTML,/Earlier case context/);assert.match(content.innerHTML,/Saved wording/);assert.doesNotMatch(content.innerHTML,/Matches the current case context/);
 });
