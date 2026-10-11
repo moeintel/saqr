@@ -47,3 +47,8 @@ test('failed research is visibly attention rather than a misleading saved state'
  for(const status of ['failed','unavailable','needs_review','limit']){const html=renderAgentHeader({...data,research:{status}},'research');assert.match(html,/data-work-state="attention"/);assert.match(html,/Research needs attention/);}
  const stopped=renderAgentHeader({...data,status:'stopped',research:{status:'failed'}},'research');assert.match(stopped,/Saved case · work stopped/);assert.doesNotMatch(stopped,/data-work-state="attention"/);
 });
+
+test('saved K2 replies use the exact artwork rather than a leftover plain attribution label',()=>{
+ const turn={agent:'brief',message:'A question',reply:'A reply',status:'succeeded',source_ids:[],model:{label:'Powered by K2'},created_at:'2026-10-11T00:00:00Z'};
+ const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief');assert.match(html,/class="reply-metadata"[^]*k2think-logo.png/);assert.doesNotMatch(html,/>Powered by K2 ·/);assert.match(html,/11 Oct, 04:00/);
+});

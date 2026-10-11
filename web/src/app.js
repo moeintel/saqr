@@ -1,14 +1,14 @@
-import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-chat-polish';
+import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-chat-attribution';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-chat-polish';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-chat-attribution';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-chat-polish";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-chat-polish";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-chat-attribution";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-chat-attribution";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-chat-polish";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-chat-attribution";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-chat-polish";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-chat-attribution";
 import {
   decisionState,
   label,
@@ -18,7 +18,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-case-desk";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-chat-polish";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-chat-attribution";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";

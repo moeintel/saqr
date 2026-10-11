@@ -1,0 +1,7 @@
+{
+  "base": "ae38ecdd5e8b8a387f54a34698116f3b95bcb9ae",
+  "finding": "Actual saved K2 reply metadata still displayed the plain Powered by K2 label.",
+  "fix": "Reuse the exact copied K2 wordmark in saved K2 message footers. Other model labels, time, sources and stored attribution remain unchanged.",
+  "approval": "Same direct user request and approved scope; no additional behavior or branding choice.",
+  "tests": "209 web tests, syntax/build; backend source unchanged from 248 passing tests."
+}
