@@ -639,6 +639,7 @@ function renderCase() {
   });
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+  restoreOfferReviewForm();
   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll");
   if(conversation) {
     const key=state.current.id+':'+state.tab;
@@ -1385,6 +1386,42 @@ async function contentClick(event) {
   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
 }
+function loadOfferReviewAttempt(caseId) {
+  let raw;
+  try { raw = window.sessionStorage.getItem(`saqr.offerReview:${caseId}`); }
+  catch { throw new Error("Browser session storage is unavailable. Enable it before reviewing an offer so a lost response can be retried safely."); }
+  if (!raw) return null;
+  try {
+    const attempt = JSON.parse(raw);
+    if (typeof attempt.request_key !== "string" || attempt.request_key.length < 3 || attempt.request_key.length > 160 ||
+        !["supplier_id", "document_id", "instruction"].every(key => typeof attempt.inputs?.[key] === "string")) throw new Error();
+    return attempt;
+  } catch { throw new Error("Saved review information cannot be read. Check your saved reviews, then choose Start a new review if needed."); }
+}
+function saveOfferReviewAttempt(caseId, attempt) {
+  try { window.sessionStorage.setItem(`saqr.offerReview:${caseId}`, JSON.stringify(attempt)); }
+  catch { throw new Error("Could not retain this review for a safe retry. Free browser session storage before reviewing the offer."); }
+}
+function showOfferReviewAttempt(form) {
+  form.querySelector("[data-new-offer-review]").hidden = false;
+  form.querySelector("[data-offer-review-status]").textContent = "Review offer retries the same review. To change its inputs or run it again, choose Start a new review.";
+}
+function restoreOfferReviewForm() {
+  const form = $("agent-document-form");
+  if (!form || !state.current) return;
+  try {
+    const attempt = loadOfferReviewAttempt(state.current.id);
+    if (!attempt) return;
+    form.elements.supplier_id.value = attempt.inputs.supplier_id;
+    for (const option of form.elements.document_id.options) option.disabled = Boolean(option.dataset.owner && option.dataset.owner !== attempt.inputs.supplier_id);
+    form.elements.document_id.value = attempt.inputs.document_id;
+    form.elements.instruction.value = attempt.inputs.instruction;
+    showOfferReviewAttempt(form);
+  } catch (error) {
+    form.querySelector("[data-new-offer-review]").hidden = false;
+    showError(error, form);
+  }
+}
 async function contentSubmit(event) {
   event.preventDefault();
   const form = event.target; const data = new FormData(form); const id = state.current.id;
@@ -1424,6 +1461,15 @@ async function contentSubmit(event) {
     } else if (form.id === "agent-research-form") {
       await api.researchSearch(id, data.get("query"));
     } else if (form.id === "agent-document-form") {
+      const fresh = event.submitter?.dataset.newOfferReview !== undefined;
+      let attempt;
+      try { attempt = loadOfferReviewAttempt(id); }
+      catch (error) { if (!fresh) throw error; attempt = {}; }
+      if (fresh && attempt && !window.confirm("Start another review? Check the saved reviews first. The earlier review may have already used the model. A new review may add cost.")) return;
+      const inputs = {supplier_id:data.get("supplier_id"), document_id:data.get("document_id"), instruction:data.get("instruction") || ""};
+      if (attempt && !fresh && (data.get("file")?.size || JSON.stringify(attempt.inputs) !== JSON.stringify(inputs))) {
+        throw new Error("This review has retained inputs. Retry those inputs, or choose Start a new review for your changes.");
+      }
       let supplierId = data.get("supplier_id");
       if (supplierId === "new") {
         const name = data.get("new_supplier_name").trim();
@@ -1444,7 +1490,12 @@ async function contentSubmit(event) {
         showAgentPending("Reading the saved offer");
       }
       if (!documentId) throw new Error("Upload an offer or choose a saved document.");
-      await api.analyseAgent(id, "comparison", { supplier_id: supplierId, document_id: documentId, request_key: `analysis-${crypto.randomUUID()}`, instruction: data.get("instruction") });
+      if (!attempt || fresh) {
+        attempt = {request_key:`analysis-${crypto.randomUUID()}`, inputs:{supplier_id:supplierId, document_id:documentId, instruction:inputs.instruction}};
+        saveOfferReviewAttempt(id, attempt);
+      }
+      showOfferReviewAttempt(form);
+      await api.analyseAgent(id, "comparison", { ...attempt.inputs, request_key:attempt.request_key });
       state.supplier = supplierId;
     } else if (form.classList.contains("record-offer-form")) {
       const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
