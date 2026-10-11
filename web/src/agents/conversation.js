@@ -13,7 +13,7 @@ export function formatReply(text) {
     return `<p>${lines.map(line=>inline(line.replace(/^#{1,4}\s+/,''))).join('<br>')}</p>`;
   }).join('');
 }
-export function renderPending(label='Preparing your reply',stage='research',values={}) {
+export function renderPending(label=replyWork,stage='research',values={}) {
   return `<div class="agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div>`;
 }
 // Only conversation composers use Enter-to-send; other document fields remain multiline.
@@ -28,7 +28,8 @@ export function sendOnEnter(event, busy=false) {
   form.requestSubmit(button);return true;
 }
 
-export const replyWork={brief:'Shaping your brief',research:'Understanding your request',qualification:'Reviewing recorded supplier evidence',outreach:'Preparing supplier wording',comparison:'Reviewing recorded offer facts'};
+// A chat request may be a question, not the specialist’s main task. No inferred intent.
+export const replyWork='Preparing a reply';
 
 // These describe existing work, not new methods or delegated authority.
 export const agentIdentity={

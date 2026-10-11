@@ -58,7 +58,7 @@ test('temporary request status clears without overwriting a newly rendered saved
  const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},localStorage:{getItem:()=>null},history:{state:{}},window:{},AGENTS:[],renderPending});
  const src=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
  vm.runInContext(src+'\nthis.h={showAgentPending,clearAgentPending};',ctx);
- ctx.h.showAgentPending('Shaping your brief');assert.equal(host.hidden,false);assert.equal(indicator.lastChild.textContent,'Shaping your brief');assert.equal(indicator.dataset.workState,'working');
+ ctx.h.showAgentPending('Preparing a reply');assert.equal(host.hidden,false);assert.equal(indicator.lastChild.textContent,'Preparing a reply');assert.equal(indicator.dataset.workState,'working');
  ctx.h.clearAgentPending();assert.equal(host.hidden,true);assert.equal(indicator.lastChild.textContent,'Saved to this case');assert.equal(indicator.dataset.workState,'saved');
  indicator.lastChild.textContent='Fresh saved state';ctx.h.clearAgentPending();assert.equal(indicator.lastChild.textContent,'Fresh saved state');
 });

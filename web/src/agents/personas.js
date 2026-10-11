@@ -43,3 +43,7 @@ export function avatarEdit(stage, name) {
 export function replyIdentity(stage, values={}, label='') {
   return `<div class="reply-identity">${agentAvatar(stage,values,'reply-avatar')}<span>${e(label||({brief:'Sourcing Brief Agent',research:'Market Research Agent',qualification:'Qualification Agent',outreach:'Outreach & Negotiation Agent',comparison:'Commercial Intelligence Agent'})[stage])}</span></div>`;
 }
+
+// Outfit families are display metadata. They never change authority or connection health.
+const avatarThemes={'gen-1':'prussian','gen-2':'prussian','gen-3':'slate','gen-4':'prussian','gen-5':'slate','gen-6':'prussian','gen-7':'prussian','gen-8':'slate','gen-9':'slate','gen-10':'oxblood','gen-11':'slate','gen-12':'obsidian','gen-13':'obsidian','gen-14':'copper','gen-15':'obsidian'};
+export const avatarTheme=(stage,preferences={})=>avatarThemes[personaFor(stage,preferences)?.id]||'role';

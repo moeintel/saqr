@@ -1,0 +1,47 @@
+{
+  "authority": "Direct user request: replace K2Think patch text; subsequent wording choice: or K2 Horizon; existing explicit authorization to implement, verify, push and merge.",
+  "beforeAfter": [
+    {
+      "before": "Orange K2Think artwork",
+      "after": "Powered by K2 Horizon native patch, selected-avatar outfit colour, same saved model metadata"
+    },
+    {
+      "before": "Role slogans during any conversation and rotating/bouncing indicators",
+      "after": "Preparing a reply for general chat; named recorded actions for real operations; quiet ink pulse"
+    },
+    {
+      "before": "Weak badge hover feedback",
+      "after": "Visible per-role tint, pointer, name and arrow affordance on the existing workspace button"
+    }
+  ],
+  "requiredSync": [
+    "web/src/components/k2-brand.js",
+    "web/src/components/assistant-presence.js",
+    "web/src/agents/personas.js",
+    "web/src/agents/badges.js",
+    "web/src/agents/conversation.js",
+    "web/src/agents/workspace.js",
+    "web/src/agents/research.js",
+    "web/src/agents/workspace.css",
+    "web/src/agents/badges.css",
+    "web/src/app.js",
+    "web/src/index.html",
+    "brand/BRAND_LOCK.json",
+    "web/tests/chat-polish.test.js",
+    "web/tests/all-agent-experience.test.js",
+    "web/tests/avatar-branded-activity.test.js",
+    "brand previous-version history",
+    "web/src/cases/workspace.js",
+    "web/src/cases/desk.js",
+    "brand/history/BRAND_LOCK.v14.28.json",
+    "web/tests/brand-core.test.js"
+  ],
+  "optionalWork": [],
+  "exclusions": [
+    "No model/provider integration or extra inference calls",
+    "No sourcing methods, authority, case records, locked proposal or research scope changes",
+    "No new chat actions or streaming backend",
+    "No mobile work, map or navigation changes",
+    "No new image generation or avatar assets"
+  ]
+}

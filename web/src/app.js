@@ -1,14 +1,14 @@
-import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-chat-attribution';
+import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-avatar-activity';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-chat-attribution';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-avatar-activity';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-chat-attribution";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-chat-attribution";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-avatar-activity";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-avatar-activity";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-chat-attribution";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-chat-attribution";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-avatar-activity";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-avatar-activity";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-avatar-activity";
 import {
   decisionState,
   label,
@@ -314,6 +314,7 @@ function bindAgentPersonas() {
       await persistPreferences({agent_personas:{...state.preferences?.values.agent_personas,[choice.dataset.personaStage]:choice.dataset.personaChoice}});
       document.querySelectorAll('[data-agent-avatar]').forEach(node=>node.innerHTML=avatarContent(node.dataset.agentAvatar,state.preferences?.values));
       document.querySelectorAll('.staff-badge').forEach(node=>node.dataset.avatarTheme=badgeAvatarTheme(node.dataset.agentStage,state.preferences?.values));
+      document.querySelectorAll('[data-agent-brand]').forEach(node=>node.dataset.avatarTheme=badgeAvatarTheme(node.dataset.agentBrand,state.preferences?.values));
       renderBadgeDetails();
       dialog.querySelectorAll('[data-persona-choice]').forEach(node=>node.setAttribute('aria-pressed',String(node===choice)));
       status.textContent='Saved to your profile.';
@@ -1104,10 +1105,10 @@ async function mutation(button, container, operation) {
   const old = button?.textContent;
   if (button) { button.disabled = true; button.textContent = "Working…"; }
   if(['research-prepare-form','research-start-form','agent-research-form'].includes(container?.id)) {
-    showResearchPending(container.id==='research-prepare-form'?'Understanding your request':container.id==='research-start-form'?'Preparing the research plan':'Searching the available source',container.id==='research-prepare-form'?container.elements.message.value:'');
+    showResearchPending(container.id==='research-prepare-form'?'Interpreting your research request':container.id==='research-start-form'?'Preparing the research plan':'Searching the available source',container.id==='research-prepare-form'?container.elements.message.value:'');
   }
   if($('agent-pending')) {
-    const labels={'agent-conversation-form':replyWork[state.tab.slice(6)],'agent-brief-form':'Preparing proposed requirements','agent-document-form':'Saving and reviewing the offer'};
+    const labels={'agent-conversation-form':replyWork,'agent-brief-form':'Preparing proposed requirements','agent-document-form':'Saving and reviewing the offer'};
     const pendingLabel=labels[container?.id]||(button?.dataset.action==='qualify'?'Checking current supplier evidence':container?.dataset.generation?'Preparing editable wording':null);
     if(pendingLabel)showAgentPending(pendingLabel,container?.id==='agent-conversation-form'?container.elements.message.value:'');
   }
@@ -1634,7 +1635,7 @@ function bindEvents() {
           toast('Task saved. Preparing the first reply…');
           if(stage==='research') {
             if(state.health.model_configured) {
-              showResearchPending('Understanding your request',message);
+              showResearchPending('Interpreting your research request',message);
               $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
               await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
             }

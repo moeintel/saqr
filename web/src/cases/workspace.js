@@ -4,12 +4,12 @@ import {
   escapeHtml as e,
   renderComparison,
 } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAssistant } from "../components/assistant-presence.js?v=20261011-chat-attribution";
+import { renderAssistant } from "../components/assistant-presence.js?v=20261011-avatar-activity";
 import { renderK2Field } from "../components/k2-action.js?v=20261009-integration-repairs";
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
 import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-case-desk";
 import { renderAuthority } from "./authority.js?v=20261011-case-desk";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261011-chat-attribution";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261011-avatar-activity";
 import { renderResearch } from "../agents/research.js?v=20261011-chat-attribution";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {

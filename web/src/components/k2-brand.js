@@ -1,6 +1,10 @@
-// Exact wordmark from CRISP's login; runtime attribution remains explicit.
-export function renderK2Brand(health={}) {
+import {avatarTheme} from '../agents/personas.js?v=20261011-avatar-activity';
+import {escapeHtml as e} from '../comparisons/table.js';
+
+// Presentation only. Runtime attribution and the replaceable Model Service remain authoritative.
+export function renderK2Brand(health={}, {stage, values={}, theme}={}) {
   if (!health.model_configured) return '<span class="k2-credit-unavailable">AI not connected</span>';
   if (!/k2/i.test(health.model||'')) return '<span class="k2-credit-unavailable">AI assistance connected</span>';
-  return '<span class="k2-credit" aria-label="Powered by K2 Think"><span>Powered by</span><img src="/src/assets/k2think-logo.png" alt="K2 Think" width="106" height="28"></span>';
+  const colour=['prussian','slate','oxblood','obsidian','copper'].includes(theme)?theme:avatarTheme(stage,values);
+  return `<span class="k2-credit" data-avatar-theme="${colour}"${stage?` data-agent-brand="${e(stage)}"`:''} aria-label="Powered by K2 Horizon" title="${e(health.model)}"><span>Powered by</span><b>K2 Horizon</b></span>`;
 }
