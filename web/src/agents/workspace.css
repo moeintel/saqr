@@ -393,4 +393,4 @@ html[data-visual-style] #tab-content .agent-workspace .agent-heading>.workspace-
 
 .agent-thinking .typing-dots{display:flex;margin-top:0;color:var(--agent-accent)}
 
-html[data-visual-style] #tab-content .agent-workspace .reply-metadata{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.reply-metadata .k2-credit{flex-direction:row;align-items:center;gap:5px}.reply-metadata .k2-credit img{width:58px;height:16px}
+html[data-visual-style] #tab-content .agent-workspace .conversation-turn .reply-metadata{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.reply-metadata .k2-credit{width:max-content;flex:none;flex-direction:row;align-items:center;gap:5px}.reply-metadata .k2-credit img{width:58px;height:16px}
