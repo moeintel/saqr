@@ -236,7 +236,7 @@ html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer-footer .b
 html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer .agent-task-details{margin:0;padding:0 15px}
 html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer .agent-task-details summary{font-size:calc(9px + var(--reading-step,0px)*.5);padding:3px 0}
 .research-model-note,.research-readonly{padding:0 15px 10px;font-size:11px}
-.agent-work-column{min-height:0;overflow:auto;scrollbar-width:thin;border-left:1px solid var(--line);padding:4px 6px 10px 26px;outline-offset:-2px}
+.agent-work-column{min-height:0;overflow:auto;scrollbar-width:thin;border-left:1px solid var(--line);padding:0 6px 10px 26px;outline-offset:-2px}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column :is(h3,h4){font:600 calc(12px + var(--reading-step,0px)*.65)/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column p{font-size:calc(11px + var(--reading-step,0px)*.65);line-height:1.75;margin:8px 0 13px}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column .small-note,html[data-visual-style] #tab-content .agent-workspace .agent-work-column small{font-size:calc(10px + var(--reading-step,0px)*.5);line-height:1.7}
@@ -419,7 +419,7 @@ html[data-visual-style] #tab-content .agent-workspace .specialist-message{paddin
 /* Same shell and reachable sections for saved conversations and new requests. */
 html[data-agent-focus=true] .command-agent-panel-head{justify-content:space-between}
 html[data-visual-style] #agent-start-heading:focus{outline:none}
-.agent-work-navigation{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:6px;margin:-2px 0 15px;padding:6px 0 8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.agent-work-navigation{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:6px;margin:0 0 15px;padding:6px 0 8px;background:var(--paper);border-bottom:1px solid var(--line)}
 .agent-work-navigation button{border:0;background:transparent;color:var(--muted);padding:3px 5px;font:500 10px/1.5 SaqrIntroSans,Arial,sans-serif;cursor:pointer;border-radius:5px;white-space:nowrap}
 .agent-work-navigation button:hover{color:var(--agent-accent);background:color-mix(in srgb,var(--agent-accent) 7%,transparent)}
 .agent-work-column :is(h3,h4,summary)[tabindex="-1"]:focus{outline:none}
