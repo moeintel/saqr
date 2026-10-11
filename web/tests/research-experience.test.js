@@ -64,6 +64,6 @@ test('a reader at the end follows new turns; an unsaved detail form survives rem
  assert.equal(h.conversation.scrollTop,1300);assert.equal(h.nodes['research-inspection-content'].innerHTML,'An unsaved allowance reason');
 });
 test('research motion obeys quiet mode and system reduced motion and uses shared role colours',()=>{
- const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/agents/conversation.css',import.meta.url),'utf8')+readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');
  assert.match(css,/html:not\(\.reduced-motion\).*\.typing-dots i/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-workspace/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--agent-accent:var\(--agent-role/);
 });

@@ -36,12 +36,6 @@ html[data-visual-style] .editorial-v2 .agent-brief-strip{display:flex;align-item
 .conversation-empty p{max-width:680px;margin:0 0 6px;line-height:1.7}
 .conversation-empty small{color:var(--muted)}
 .conversation-messages{max-height:none;overflow:visible;padding:0}
-.conversation-turn{margin:0 0 18px}
-.buyer-message{margin:0 0 18px 12%;padding:11px 14px;border:0;border-radius:7px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.specialist-message{padding:0}
-.conversation-turn :is(.buyer-message,.specialist-message)>span{display:block;color:var(--muted);font-size:calc(10px + var(--reading-step,0px));font-weight:600;margin:0 0 6px}
-.conversation-turn p{white-space:pre-wrap;margin:0 0 8px;line-height:1.7;font-size:calc(12px + var(--reading-step,0px));overflow-wrap:anywhere}
-.specialist-message small{display:block;color:var(--muted);font-size:calc(10px + var(--reading-step,0px));margin-top:8px}
 .agent-role-tools{border-top:1px solid var(--line);margin:0;padding:18px 0}
 .agent-role-tools>summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bottom:18px}
 html[data-visual-style] .editorial-v2 .command-agent{position:relative;border-radius:9px;border:1px solid var(--line);padding:16px 13px 12px;background:var(--white);box-shadow:0 1px 2px #142a3b05;overflow:hidden;gap:8px}
@@ -217,24 +211,7 @@ html[data-visual-style] #tab-content .agent-workspace .agent-brief-strip button{
 .agent-focus-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:32px;min-height:0;overflow:hidden;padding-top:14px}
 html[data-visual-style] .editorial-v2 .agent-workspace .specialist-conversation{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;height:100%;margin:0;padding:0;border:0;background:transparent}
 html[data-visual-style] #tab-content .agent-workspace :is(#research-conversation-scroll,#agent-conversation-scroll){max-height:none;overflow-y:auto;min-height:0;scrollbar-width:thin;padding:4px 12px 12px 0;outline-offset:-2px}
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn{margin:0 0 25px}
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn>span{font-size:calc(10px + var(--reading-step,0px)*.5);font-weight:500;margin-bottom:8px}
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn p,html[data-visual-style] #tab-content .agent-workspace .conversation-turn li{font:400 calc(12.5px + var(--reading-step,0px)*.75)/1.8 SaqrIntroSans,Arial,sans-serif;color:var(--body);white-space:normal;margin:0 0 10px}
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn ul{margin:12px 0;padding-left:20px}
-html[data-visual-style] #tab-content .agent-workspace .buyer-message{max-width:86%;margin-left:auto;padding:10px 14px;border-radius:15px 15px 4px 15px;background:color-mix(in srgb,var(--agent-accent) 6%,transparent);width:fit-content;min-width:120px}
-html[data-visual-style] #tab-content .agent-workspace .buyer-message p{margin:0;white-space:pre-wrap}
-html[data-visual-style] #tab-content .agent-workspace .specialist-message{position:relative;padding:0 5px 0 28px}
-html[data-visual-style] #tab-content .agent-workspace .specialist-message:before{content:'';position:absolute;left:0;top:3px;width:14px;height:14px;background:var(--agent-accent);mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;opacity:.8}
-html[data-visual-style] .editorial-v2 .agent-workspace .research-answer h3{font:700 calc(21px + var(--reading-step,0px)*.75)/1.4 SaqrIntroSerif,Georgia,serif;margin:0 0 14px}
-html[data-visual-style] #tab-content .agent-workspace .research-answer small{font-size:calc(10px + var(--reading-step,0px)*.5)}
 .agent-composer-dock{padding-top:12px;min-height:0}
-html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer{margin:0!important;border-radius:12px;box-shadow:0 3px 18px color-mix(in srgb,var(--ink) 3%,transparent);max-height:44vh;overflow-y:auto;scrollbar-width:thin}
-html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer textarea{font:400 calc(13px + var(--reading-step,0px)*.75)/1.65 SaqrIntroSans,Arial,sans-serif;min-height:64px;max-height:20vh;padding:13px 15px 5px;resize:vertical}
-html[data-visual-style] #tab-content .agent-workspace .agent-composer-footer{padding:7px 12px 11px 15px;gap:10px}
-html[data-visual-style] #tab-content .agent-workspace .agent-composer-footer>span{font-size:calc(9px + var(--reading-step,0px)*.5);line-height:1.5}
-html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer-footer .button{min-width:0;font-size:calc(10px + var(--reading-step,0px)*.5);min-height:30px;padding:6px 10px;background:var(--workspace-brand-accent);border-color:transparent;color:#fff}
-html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer .agent-task-details{margin:0;padding:0 15px}
-html[data-visual-style] .editorial-v2 .agent-workspace .agent-composer .agent-task-details summary{font-size:calc(9px + var(--reading-step,0px)*.5);padding:3px 0}
 .research-model-note,.research-readonly{padding:0 15px 10px;font-size:11px}
 .agent-work-column{min-height:0;overflow:auto;scrollbar-width:thin;border-left:1px solid var(--line);padding:0 6px 10px 26px;outline-offset:-2px}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column :is(h3,h4){font:600 calc(12px + var(--reading-step,0px)*.65)/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
@@ -327,7 +304,6 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .source
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column :is(table,.table-wrap){max-width:100%}.agent-workspace .conversation-turn code{font-size:.9em}
 
 /* Keep supporting copy compact beneath the shared reading-scale rules. */
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn small{display:block;font-size:calc(10px + var(--reading-step,0px)*.5);line-height:1.6;margin-top:10px;color:var(--muted)}
 .settings-v2 .agent-architecture-inline{padding:22px 0;border-top:1px solid var(--line);margin:16px 0}.settings-v2 .agent-architecture-inline .agent-method{max-width:720px}
 
 /* Portraits are passive; only the separate pencil opens the chooser. */
@@ -337,23 +313,10 @@ html[data-visual-style] #tab-content .agent-workspace .conversation-turn small{d
 .avatar-edit-icon:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .workspace-portrait{position:relative}
 html[data-visual-style] #tab-content .agent-workspace .workspace-portrait .avatar-edit-icon{width:24px;height:24px;padding:5px;right:-2px;bottom:0;text-decoration:none}
-html[data-visual-style] #tab-content .agent-workspace .specialist-message{padding:0 5px 0 0}
-html[data-visual-style] #tab-content .agent-workspace .specialist-message:before{content:none}
 .reply-identity{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--agent-accent);font:600 calc(10px + var(--reading-step,0px)*.5)/1.4 SaqrIntroSans,Arial,sans-serif}
 .reply-identity .reply-avatar{display:grid;place-items:center;width:29px;height:32px;flex:none;background:transparent;border:0;border-radius:0;overflow:visible}
 .reply-identity .reply-avatar img{width:29px;height:32px;object-fit:contain;display:block;border-radius:0}
 .reply-identity .reply-avatar>span{font-size:20px;color:var(--agent-accent)}
-html[data-visual-style] #tab-content .agent-workspace .agent-thinking{display:block;margin:16px 0 22px;padding:0;background:transparent;border:0}
-.agent-typing{display:flex;gap:10px;align-items:center;margin-left:38px}
-.agent-typing strong{font:400 calc(11px + var(--reading-step,0px)*.5)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
-.typing-dots{display:flex;align-items:center;gap:3px;height:18px;padding:0;background:transparent;color:var(--agent-accent)}
-.typing-dots i{width:6px;height:2px;border-radius:2px;background:currentColor;opacity:.3}
-.typing-dots i:nth-child(2){width:10px}
-html:not(.reduced-motion)[data-visual-style][data-appearance] .typing-dots i{animation:saqr-typing 1.8s ease-in-out infinite!important}
-html:not(.reduced-motion)[data-visual-style][data-appearance] .typing-dots i:nth-child(2){animation-delay:.2s!important}
-html:not(.reduced-motion)[data-visual-style][data-appearance] .typing-dots i:nth-child(3){animation-delay:.4s!important}
-@keyframes saqr-typing{0%,70%,100%{opacity:.25}35%{opacity:1}}
-@media(prefers-reduced-motion:reduce){html[data-visual-style][data-appearance] .typing-dots i{animation:none!important}}
 /* Embroidered model credit: selected outfit colour, actual runtime available on hover. */
 .k2-credit{--k2-outfit:var(--workspace-brand-ink,var(--ink));--k2-ink:color-mix(in srgb,var(--k2-outfit) 72%,var(--k2-role,var(--k2-outfit)));display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;position:relative;isolation:isolate;min-width:64px;height:25px;padding:4px 7px;border:1px solid color-mix(in srgb,var(--k2-ink) 70%,#fff);border-radius:4px;background:linear-gradient(136deg,color-mix(in srgb,var(--k2-outfit) 66%,#fff),var(--k2-outfit) 44%,var(--k2-ink) 77%,color-mix(in srgb,var(--k2-ink) 78%,#000));color:#fff;box-shadow:inset 0 1px 0 #ffffff30,inset 0 -1px 0 #00000018,0 1px 2px #0000000d;text-shadow:0 1px 1px #00000030;font-family:SaqrIntroSans,Arial,sans-serif;white-space:nowrap}
 .k2-credit:before{content:'';position:absolute;inset:1px;border:1px solid #ffffff15;border-radius:2px;pointer-events:none}
@@ -372,9 +335,7 @@ html[data-visual-style] #tab-content .agent-workspace .agent-role-tools>summary{
 
 html[data-visual-style] #tab-content .agent-workspace .agent-heading>.workspace-portrait{position:relative}
 
-.agent-thinking .typing-dots{display:flex;margin-top:0;color:var(--agent-accent)}
 
-html[data-visual-style] #tab-content .agent-workspace .conversation-turn .reply-metadata{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.reply-metadata .k2-credit{width:max-content;flex:none;min-width:60px;height:22px;padding:3px 6px;gap:2px}.reply-metadata .k2-credit>b{font-size:8px}
 
 /* No rolling spinners: real running actions share the quiet three-stroke signal. */
 .agent-workspace :is(.research-steps,.agent-work-record) [data-step-state=running] .research-step-symbol:before{content:'';width:3px;height:8px;border-radius:1px;background:currentColor;box-shadow:-5px 0 color-mix(in srgb,currentColor 45%,transparent),5px 0 color-mix(in srgb,currentColor 45%,transparent)}
@@ -406,7 +367,6 @@ html[data-visual-style] .editorial-v2 .agent-conversation-lobby h2{font:700 calc
 .command-agent-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.agent-conversations-back{font:500 calc(10px + var(--reading-step,0px)*.5)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--muted);background:none;border:0;padding:5px 0;cursor:pointer}.agent-conversations-back:hover{color:var(--workspace-brand-accent)}
 /* Familiar buyer identity and printed agent replies. */
 .buyer-identity{justify-content:flex-end;color:var(--muted);font-size:calc(9px + var(--reading-step,0px)*.5);gap:7px;margin:0 0 5px}.buyer-avatar{height:21px;width:21px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--agent-accent) 9%,transparent);color:var(--agent-accent)}.buyer-avatar svg{height:12px;width:12px}
-html[data-visual-style] #tab-content .agent-workspace .specialist-message{padding-left:0}.agent-thinking .reply-identity{margin-bottom:9px}
 /* The work column: useful controls, honest setup, architecture, then saved history. */
 
 .agent-requirements-review>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.agent-requirements-review>header span{font-size:9px;color:var(--muted);flex:none}.agent-requirement-summary{margin:16px 0}.agent-requirement-summary>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.agent-requirement-summary dt{font-size:11px;font-weight:500}.agent-requirement-summary dt small{font-size:8px!important;color:var(--muted);display:block;margin-top:3px}.agent-requirement-summary dd{margin:0;font-size:11px;max-width:150px;text-align:right;overflow-wrap:anywhere}.agent-requirements-empty{padding:11px 0}.agent-work-column .plain-requirements .requirement-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 0;border-bottom:1px solid var(--line)}.agent-work-column .plain-requirements .requirement-row>.requirement-key{display:none}.agent-work-column .plain-requirements .requirement-row>label:nth-child(2){grid-column:1/-1}.agent-work-column .plain-requirements .requirement-row>.text-button{justify-self:end}.agent-work-column .agent-role-tools{border:0;padding:0}.agent-work-column .agent-grid{display:block}.agent-work-column .agent-grid>.agent-summary{border:0;padding:0}

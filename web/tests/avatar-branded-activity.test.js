@@ -44,7 +44,7 @@ test('research heading and saved trace name the recorded request and expose its 
 test('saved reply credit prefers its recorded model identity over a generic display label',()=>{
  const turn={agent:'brief',message:'A question',reply:'A saved answer',status:'succeeded',created_at:'2026-10-11T00:00:00Z',model:{label:'Saved language assistance',model_id:'IFM/K2-Horizon-35B'}};
  const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief',health);
- assert.match(html,/title="IFM\/K2-Horizon-35B"/);assert.match(html,/reply-metadata[^]*Powered by K2 Horizon/);
+ assert.match(html,/title="IFM\/K2-Horizon-35B"/);assert.match(html,/chat-model[^>]*>K2 Horizon/);
  const different=renderAgentConversation({...data,agent_conversations:[{...turn,model:{label:'Powered by K2',model_id:'Other-runtime'}}]},'brief',health);
  assert.doesNotMatch(different,/Powered by K2 Horizon/);assert.match(different,/Other-runtime/);
 });

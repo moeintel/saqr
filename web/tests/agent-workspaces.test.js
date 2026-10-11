@@ -76,9 +76,9 @@ test('the saved shared frame retains every role tool and conversation controls',
   const html=renderAgentConversation({...data,evidence:[{id:'source'}],agent_conversations:[turn]},'brief',{model_configured:true});
   assert.match(html,/Need &lt;photography&gt;/);assert.match(html,/Check &lt;date&gt;/);
   assert.match(html,/data-evidence="source"/);assert.match(html,/Earlier context/);
-  assert.match(html,/Recorded model · 10 Oct, 14:30/);
+  assert.match(html,/title="Recorded model"/);assert.match(html,/<time[^>]*>10 Oct, 14:30<\/time>/);
   for(const caseData of [{...data,status:'stopped'},{...data,agent_conversations:[{...turn,status:'pending',created_at:new Date().toISOString()}]},{...data,agent_conversations:Array(20).fill(turn)}]) {
-    assert.match(renderAgentConversation(caseData,'brief',{model_configured:true}),/type="submit" disabled/);
+    assert.match(renderAgentConversation(caseData,'brief',{model_configured:true}),/class="chat-send"[^>]*disabled/);
   }
   assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/AI is not connected/);
   assert.match(renderAgentConversation({...data,agent_conversations:[{...turn,status:'failed',error:'Unavailable <retry>'}]},'brief'),/Unavailable &lt;retry&gt; Your message is saved/);
