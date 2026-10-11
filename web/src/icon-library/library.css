@@ -1,0 +1,45 @@
+@font-face{font-family:Inter;src:url('../assets/fonts/Introduction-Inter.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Source Serif';src:url('../assets/fonts/Introduction-SourceSerif4.woff2') format('woff2');font-display:swap}
+:root{--paper:#f5f2eb;--surface:#fbfaf6;--text:#182d3b;--muted:#727777;--line:#dedbd3;--workspace-brand-ink:#173b57;--workspace-brand-accent:#742d3e;--saqr-icon-ink:var(--workspace-brand-ink);--saqr-icon-accent:var(--workspace-brand-accent);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:13px/1.5 Inter,Arial,sans-serif}
+main{width:min(1120px,calc(100% - 80px));min-width:900px;margin:36px auto 24px}
+header{padding:0 0 23px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:600;margin:0 0 10px}
+.title-line{display:flex;align-items:baseline;justify-content:space-between;gap:30px}
+h1,h2{font-family:'Source Serif',Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:32px;letter-spacing:-.5px;margin:0}
+h2{font-size:22px;margin:0 0 6px}
+.edition{font-size:11px;color:var(--muted)}
+.intro{margin:9px 0 0;color:var(--muted);font-size:13px}
+.controls{display:flex;align-items:flex-end;gap:28px;padding:17px 0 20px;border-block:1px solid var(--line)}
+fieldset{padding:0;margin:0;border:0}
+legend{color:var(--muted);font-size:10px;letter-spacing:.06em;margin-bottom:8px}
+button,a{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;padding:7px 11px;line-height:1.3}
+button:focus-visible,a:focus-visible{outline:2px solid var(--saqr-icon-accent);outline-offset:4px}
+button:hover{background:color-mix(in srgb,var(--saqr-icon-ink) 6%,transparent)}
+button[aria-pressed="true"]{background:color-mix(in srgb,var(--saqr-icon-ink) 8%,transparent);border-color:color-mix(in srgb,var(--saqr-icon-ink) 40%,var(--line))}
+.theme-options,.segments{display:flex;gap:6px}
+.theme-options button{display:flex;align-items:center;gap:7px;font-size:11px;padding:8px 10px}
+.swatches{display:flex;gap:2px}
+.swatches i{width:7px;height:12px;border-radius:2px;background:var(--swatch)}
+.segments button,#swap{font-size:11px;padding:8px 11px}
+.catalog{display:grid;grid-template-columns:repeat(6,1fr);column-gap:14px;row-gap:8px;padding:22px 0}
+.icon-tile{min-width:0;height:105px;border-color:transparent;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.icon-tile .saqr-family-icon{width:46px;height:46px;flex:none}
+.icon-tile span{font-size:11px;color:var(--text)}
+.icon-tile[aria-pressed="true"]{border-color:color-mix(in srgb,var(--saqr-icon-accent) 30%,transparent);background:color-mix(in srgb,var(--saqr-icon-accent) 4%,transparent)}
+.saqr-family-icon{display:inline-block;vertical-align:middle;flex-shrink:0}
+.inspection{border-block:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr 1.4fr 170px;align-items:center;gap:35px}
+.selected-copy p:not(.eyebrow){font-size:11px;color:var(--muted);margin:0 0 12px}
+.selected-copy button{font-size:11px}
+#export-status{min-height:15px;margin:6px 0 0;font-size:10px}
+.size-samples{display:flex;align-items:baseline;justify-content:space-around;gap:20px}
+.sample{display:flex;align-items:center;flex-direction:column;gap:15px}
+.sample span,.alpha-proof>span{font-size:10px;color:var(--muted)}
+.alpha-proof{display:flex;flex-direction:column;align-items:center;gap:9px}
+#alpha-icon{width:116px;height:90px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:repeating-conic-gradient(color-mix(in srgb,var(--text) 5%,var(--paper)) 0% 25%,var(--paper) 0% 50%) 0 / 14px 14px}
+footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;gap:20px;padding-top:16px}
+footer p{margin:0}footer a{text-underline-offset:3px}
+[data-mode="dark"]{--paper:#0c1820;--surface:#14232b;--text:#eeeade;--muted:#a0aaa9;--line:#30414a;--saqr-icon-ink:color-mix(in srgb,var(--workspace-brand-ink) 35%,#f4f0e6);--saqr-icon-accent:color-mix(in srgb,var(--workspace-brand-accent) 55%,#f4f0e6);color-scheme:dark}
