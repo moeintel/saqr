@@ -37,7 +37,7 @@ test('the chosen portrait follows each agent into its header, replies and real p
 });
 test('typing has three dots and an honest label, with no simulated reasoning or unsafe markup',()=>{
  const html=renderPending('<script>x</script>','brief');assert.equal((html.match(/<i><\/i>/g)||[]).length,3);assert.match(html,/role="status"/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);
- const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');assert.match(css,/html:not\(\.reduced-motion\).*\.typing-dots i/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.typing-dots i/);
+ const css=readFileSync(new URL('../src/agents/conversation.css',import.meta.url),'utf8');assert.match(css,/html:not\(\.reduced-motion\).*\.typing-dots i/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.typing-dots i/);
 });
 test('K2 attribution uses the chosen Horizon patch without claiming a connection when unavailable',()=>{
  assert.match(renderK2Brand({model_configured:true,model:'IFM K2 Horizon'}),/Powered by K2 Horizon/);assert.doesNotMatch(renderK2Brand({model_configured:false}),/<img/);assert.doesNotMatch(renderK2Brand({model_configured:true,model:'Other model'}),/Powered by K2/);
@@ -48,11 +48,14 @@ test('failed research is visibly attention rather than a misleading saved state'
  const stopped=renderAgentHeader({...data,status:'stopped',research:{status:'failed'}},'research');assert.match(stopped,/Saved case · work stopped/);assert.doesNotMatch(stopped,/data-work-state="attention"/);
 });
 
-test('saved K2 replies use the Horizon patch and keep their saved timestamp',()=>{
+test('saved K2 replies keep quiet attribution and their saved timestamp',()=>{
  const turn={agent:'brief',message:'A question',reply:'A reply',status:'succeeded',source_ids:[],model:{label:'Powered by K2'},created_at:'2026-10-11T00:00:00Z'};
- const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief');assert.match(html,/class="reply-metadata"[^]*Powered by K2 Horizon/);assert.doesNotMatch(html,/>Powered by K2 ·/);assert.match(html,/11 Oct, 04:00/);
+ const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief');assert.match(html,/class="chat-model"[^>]*>K2 Horizon/);assert.doesNotMatch(html,/>Powered by K2 ·/);assert.match(html,/11 Oct, 04:00/);
 });
 
-test('reply attribution overrides the shared small-text display rule and stays compact',()=>{
- const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');assert.match(css,/html\[data-visual-style\] #tab-content \.agent-workspace \.conversation-turn \.reply-metadata\{display:flex/);assert.match(css,/\.reply-metadata \.k2-credit\{width:max-content;flex:none;/);
+test('reply attribution is quiet while the header retains its model patch',()=>{
+ const turn={agent:'brief',message:'A question',reply:'A reply',status:'succeeded',model:{model_id:'IFM/K2-Horizon-35B'},created_at:'2026-10-11T00:00:00Z'};
+ const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief');
+ assert.match(html,/chat-caption/);assert.match(html,/title="IFM\/K2-Horizon-35B"/);assert.doesNotMatch(html,/k2-credit/);
+ assert.match(renderAgentHeader(data,'brief',{}, {model_configured:true,model:'IFM/K2-Horizon-35B'}),/k2-credit/);
 });

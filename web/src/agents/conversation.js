@@ -1,5 +1,5 @@
-import {badgeConnections} from './badges.js?v=20261011-workspace-refinement';
-import {replyIdentity} from './personas.js?v=20261011-workspace-refinement';
+import {badgeConnections} from './badges.js?v=20261011-conversation-redesign';
+import {replyIdentity,buyerIdentity} from './personas.js?v=20261011-conversation-redesign';
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
 // Escaping precedes the small formatting subset: model HTML is never executable.
@@ -14,8 +14,28 @@ export function formatReply(text) {
     return `<p>${lines.map(line=>inline(line.replace(/^#{1,4}\s+/,''))).join('<br>')}</p>`;
   }).join('');
 }
+// body and metadata are internally rendered HTML; model text must pass through formatReply.
+export function renderMessage(stage,values,body,{buyer=false,label='',metadata='',key='',status=''}={}) {
+  return `<article class="conversation-turn ${buyer?'buyer-message':'specialist-message'}${status?' message-'+e(status):''}"${key?` data-message-key="${e(key)}"`:''}>${buyer?buyerIdentity(label||'You'):replyIdentity(stage,values,label)}<div class="chat-content"><div class="chat-bubble">${body}</div>${metadata?`<div class="chat-caption">${metadata}</div>`:''}</div></article>`;
+}
 export function renderPending(label=replyWork,stage='research',values={}) {
-  return `<div class="agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div>`;
+  return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div></article>`;
+}
+export function renderChatInput({id,placeholder,disabled=false,value=''}) {
+  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="3" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="Send message" title="Send message" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
+}
+export function sizeChatInput(input) {
+  if(!input?.matches?.('.chat-input-shell textarea'))return;
+  input.style.height='auto';
+  input.style.height=`${Math.min(input.scrollHeight,132)}px`;
+}
+// A refresh must never replay the saved history's entrance animation.
+export function markMessageArrivals(pane,previous=null) {
+  if(!pane)return null;
+  const messages=[...pane.querySelectorAll('[data-message-key]')];
+  const keys=new Set(messages.map(node=>node.dataset.messageKey));
+  if(previous)messages.forEach(node=>{if(!previous.has(node.dataset.messageKey)&&!node.classList?.contains('buyer-message'))node.dataset.messageArrival='true';});
+  return keys;
 }
 // Only conversation composers use Enter-to-send; other document fields remain multiline.
 export function sendOnEnter(event, busy=false) {

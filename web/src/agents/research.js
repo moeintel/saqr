@@ -1,5 +1,4 @@
-import {replyIdentity,buyerIdentity} from './personas.js?v=20261011-workspace-refinement';
-import {formatReply as researchReply, renderPending as researchPending, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-workspace-refinement';
+import {formatReply as researchReply, renderPending as researchPending, renderMessage, renderChatInput, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-conversation-redesign';
 import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
 import { renderResearchMethods } from './research-methods.js?v=20261009-research-methods';
 
@@ -7,7 +6,7 @@ const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', in
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
 const shortDate = value => value ? new Date(value).toLocaleString('en-AE', {dateStyle:'medium',timeStyle:'short'}) : 'Date unavailable';
 
-export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-workspace-refinement';
+export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-conversation-redesign';
 
 export const researchActionLabel=action=>action?.input?.task==='research_intake'?'Interpreting your research request':({model:'Planning the next research step',read:'Reading a source',map:'Exploring a website',search:'Searching the market'}[action?.kind]||'Research action');
 
@@ -30,16 +29,16 @@ export function renderResearch(data, health={}, values={}) {
   const composerBlocked=active||inFlight||findingsReadOnly||!health.model_configured;
   const conversation=`<section class="research-conversation specialist-conversation" aria-label="Research conversation">
     <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
-      ${turns.length?turns.map(message=>`<article class="conversation-turn ${message.role==='buyer'?'buyer-message':'specialist-message'}">${message.role==='buyer'?buyerIdentity():replyIdentity('research',values)}${researchReply(message.text)}</article>`).join(''):'<div class="conversation-empty"><h3>Start with what you know.</h3><p>Tell me what you want to research. I’ll ask only what changes the next useful step.</p></div>'}
-      ${state?.findings?.length?`<article class="conversation-turn specialist-message research-answer">${replyIdentity('research',values,`Saved research${findingsReadOnly||research.is_stale?' · earlier context':''}`)}<h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small></article>`:''}
+      ${turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):'<div class="conversation-empty"><h3>Start with what you know.</h3><p>Tell me what you want to research. I’ll ask only what changes the next useful step.</p></div>'}
+      ${state?.findings?.length?renderMessage('research',values,`<h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small>${findingsReadOnly||research.is_stale?'<small>Earlier context · review current records.</small>':''}`,{label:'Saved research',key:'research-findings-'+research.request_key}):''}
       <div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
     </div>
     <div class="agent-composer-dock">${findingsReadOnly?'<p class="research-readonly">Saved conversation · earlier findings remain available for review.</p>':`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
-      <textarea id="research-message" name="message" minlength="3" maxlength="4000" rows="2" required placeholder="Add a detail or correct the research goal…" ${composerBlocked?'disabled':''}>${!turns.length?e(goal):''}</textarea>
+      ${renderChatInput({id:'research-message',placeholder:'Add a detail or ask about the research…',disabled:composerBlocked,value:!turns.length?goal:''})}
+      <div class="agent-composer-footer"><span>${active||inFlight?'Request in progress · pause research before changing the goal.':'Enter to send · Shift+Enter for a new line'}</span></div>
       <input name="region_suggestion" type="hidden" value="${e(health.regionSuggestion||state?.region_suggestion||'')}">
       <details id="research-interpretation-allowance" class="agent-task-details"><summary>Reply allowance · ${state?.limits?.max_requests||12} requests / ${state?.initial_minutes||5} minutes</summary><div class="agent-fields"><label>Case request limit<input name="max_requests" type="number" min="4" max="${state?200:40}" value="${state?.limits?.max_requests||12}" ${state?'readonly':''}></label><label>Initial minutes<input name="minutes" type="number" min="1" max="15" value="${state?.initial_minutes||5}" ${state?'readonly':''}></label></div><p class="small-note">Each interpretation is one model request. No web search starts until you review the goal and press Start research. Waiting for your reply uses no research time.</p></details>
-      <div class="agent-composer-footer"><span>${active||inFlight?'Pause research and wait for the current request before changing the goal.':'Enter to send · Shift+Enter for a new line'}</span><button class="button button-primary" type="submit" ${composerBlocked?'disabled':''}>${active||inFlight?'Request in progress':turns.length?'Send reply ↑':'Send request ↑'}</button></div>
       ${!health.model_configured?'<p class="small-note research-model-note">AI is not connected. Set the goal and area directly in the research plan.</p>':''}<p class="form-error" role="alert" hidden></p></form>`}</div>
   </section>`;
   const requirements=data.requirements?.requirements||[];

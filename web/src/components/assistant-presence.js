@@ -1,4 +1,4 @@
-import {renderK2Brand} from './k2-brand.js?v=20261011-workspace-refinement';
+import {renderK2Brand} from './k2-brand.js?v=20261011-conversation-redesign';
 import { escapeHtml as escape } from "../comparisons/table.js";
 
 export function renderAssistant(

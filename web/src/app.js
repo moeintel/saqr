@@ -1,24 +1,24 @@
-import {sendOnEnter, renderPending, replyWork} from './agents/conversation.js?v=20261011-workspace-refinement';
+import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-conversation-redesign';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261010-about';
-import { personaDialog, avatarContent, buyerIdentity } from './agents/personas.js?v=20261011-workspace-refinement';
+import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-conversation-redesign';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-workspace-refinement";
-import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-workspace-refinement";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-conversation-redesign";
+import { AGENTS, reviewedOffer, renderAgentPanel } from "./agents/workspace.js?v=20261011-conversation-redesign";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-workspace-refinement";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-refinement";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-workspace-refinement";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-conversation-redesign";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-conversation-redesign";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-conversation-redesign";
 import {
   decisionState,
   label,
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-workspace-refinement";
+import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-conversation-redesign";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-workspace-refinement";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-conversation-redesign";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -35,6 +35,7 @@ let preferenceWarning = null;
 let settingsDialogContext = null;
 let navigationIndex = history.state?.saqrIndex || 0;
 let restoringSettingsHistory = false;
+let conversationPresentation={key:null,messages:null};
 const readPreference = (key) => {
   try { return localStorage.getItem(key); }
   catch { preferenceWarning = "Browser storage is unavailable. Preferences will last for this session only."; return null; }
@@ -637,7 +638,12 @@ function renderCase() {
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll");
-  if(conversation) conversation.scrollTop=conversation.scrollHeight;
+  if(conversation) {
+    const key=state.current.id+':'+state.tab;
+    conversationPresentation={key,messages:markMessageArrivals(conversation,conversationPresentation.key===key?conversationPresentation.messages:null)};
+    conversation.scrollTop=conversation.scrollHeight;
+    sizeChatInput($('specialist-message')||$('research-message'));
+  }
   state.dirty = false;
   $("refresh-notice").hidden = true;
 }
@@ -1125,8 +1131,8 @@ async function mutation(button, container, operation) {
   state.busy = true;
   const controls = [...$("tab-content").querySelectorAll("button,input,select,textarea")].map((node) => [node, node.disabled]);
   controls.forEach(([node]) => { node.disabled = true; });
-  const old = button?.textContent;
-  if (button) { button.disabled = true; button.textContent = "Working…"; }
+  const old = button?.textContent, chatSend=button?.classList?.contains('chat-send');
+  if (button) { button.disabled = true; if(!chatSend)button.textContent = "Working…"; }
   if(['research-prepare-form','research-start-form','agent-research-form'].includes(container?.id)) {
     showResearchPending(container.id==='research-prepare-form'?'Interpreting your research request':container.id==='research-start-form'?'Preparing the research plan':'Searching the available source',container.id==='research-prepare-form'?container.elements.message.value:'');
   }
@@ -1142,7 +1148,7 @@ async function mutation(button, container, operation) {
     clearResearchPending();
     clearAgentPending();
     controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
-    if (button?.isConnected) { button.disabled = false; button.textContent = old; }
+    if (button?.isConnected) { button.disabled = false; if(!chatSend)button.textContent = old; }
     if(['agent-conversation-form','research-prepare-form'].includes(container?.id)) {
       const composer=document.querySelector(`#${container.id} textarea[name="message"]`);
       if(composer&&!composer.disabled)composer.focus({preventScroll:true});
@@ -1206,8 +1212,9 @@ function setPendingHeading(label) {
 }
 function showAgentPending(label,message='') {
   const host=$('agent-pending');if(!host)return;
-  host.innerHTML=renderPending(label,state.tab?.slice(6),state.preferences?.values);
-  if(message){const turn=document.createElement('article');turn.className='conversation-turn buyer-message';const name=document.createElement('div');name.innerHTML=buyerIdentity('You · sending');const text=document.createElement('p');text.textContent=message;turn.append(name,text);host.prepend(turn);}
+  const stage=state.tab?.slice(6),values=state.preferences?.values;
+  host.innerHTML=(message?renderMessage(stage,values,formatReply(message),{buyer:true,label:'You · sending',status:'sending'}):'')+renderPending(label,stage,values);
+  host.querySelectorAll?.('.conversation-turn').forEach(node=>node.dataset.messageArrival='true');
   host.hidden=false;const pane=$('agent-conversation-scroll');pane.setAttribute('aria-busy','true');pane.scrollTop=pane.scrollHeight;
   setPendingHeading(label);
 }
@@ -1225,13 +1232,9 @@ function updateResearchSelection() {
 // A pending transport request is visible; private model reasoning is never displayed.
 function showResearchPending(label, message='') {
   const host=$('research-pending');if(!host)return;
-  host.innerHTML=researchPending(label,'research',state.preferences?.values);
-  if(message) {
-    const turn=document.createElement('article');turn.className='conversation-turn buyer-message research-submitting';
-    const name=document.createElement('div');name.innerHTML=buyerIdentity('You · sending');
-    const text=document.createElement('p');text.textContent=message;
-    turn.append(name,text);host.prepend(turn);
-  }
+  const values=state.preferences?.values;
+  host.innerHTML=(message?renderMessage('research',values,formatReply(message),{buyer:true,label:'You · sending',status:'sending'}):'')+researchPending(label,'research',values);
+  host.querySelectorAll?.('.conversation-turn').forEach(node=>node.dataset.messageArrival='true');
   host.hidden=false;$('research-conversation-scroll').setAttribute('aria-busy','true');
   const pane=$('research-conversation-scroll');pane.scrollTop=pane.scrollHeight;
   setPendingHeading(label);
@@ -1720,6 +1723,7 @@ function bindEvents() {
   });
   $("tab-content").addEventListener("submit", (event) => contentSubmit(event).catch(showError));
   const markUnsaved = (event) => {
+    sizeChatInput(event.target);
     if (event.target.readOnly || event.target.matches("[data-research-select]")) return;
     const editor = event.target.closest("form,[data-draft],[data-generation]");
     if (editor) editor.dataset.unsaved = "true";

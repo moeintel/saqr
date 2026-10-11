@@ -1,0 +1,58 @@
+{
+  "verified_at": "2026-10-11T08:48:30.494153+00:00",
+  "frontend": {
+    "syntax": "passed",
+    "tests": 234,
+    "failures": 0,
+    "build": "passed"
+  },
+  "backend": {
+    "tests": 249,
+    "failures": 0,
+    "existing_warning": "Starlette TestClient/httpx deprecation"
+  },
+  "browser": {
+    "environment": "Isolated labelled development replay. Real application handlers; deterministic test Model Service. No live supplier or primary-case writes.",
+    "chat_paths": [
+      "General specialist conversation",
+      "Market Research preparation conversation"
+    ],
+    "send_checks": [
+      "Enter submits; Shift+Enter inserts a newline",
+      "Immediate outgoing bubble and real pending transport state",
+      "Selected reply avatar and three-dot animation",
+      "Send SVG survives disabled/request/recovery states",
+      "Saved incoming response arrives once; saved outgoing echo does not reanimate",
+      "Research reply leads to reviewed plan; no automatic search start",
+      "Long draft caps at 132px and survives Setup navigation"
+    ],
+    "appearance": {
+      "combinations": 60,
+      "agents": 5,
+      "palettes": 3,
+      "themes": 2,
+      "text_sizes": 2,
+      "overflow_failures": 0,
+      "minimum_outgoing_text_contrast": 4.91,
+      "quiet_animation": "none",
+      "reduced_motion_animation": "none"
+    },
+    "proof_directory": "/Users/moe/.codex/visualizations/2026/10/11/saqr-conversation-redesign"
+  },
+  "locked_sources": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "scope_audit": [
+    "Both message renderers and pending paths use shared bubble markup and composer control",
+    "40 superseded chat CSS rules removed; shared conversation.css is authoritative",
+    "Supplier-specific message context remains visible in quiet captions",
+    "All evidence/document actions, stale notes, stopped/failure records and commercial controls retained",
+    "Cache import versions synchronized; brand 14.31 preserved, brand 14.32 describes current presentation"
+  ],
+  "limits": [
+    "No actual reply streaming added",
+    "No live model or supplier-search quality claim",
+    "Passing checks cannot establish absence of every bug or production readiness"
+  ]
+}

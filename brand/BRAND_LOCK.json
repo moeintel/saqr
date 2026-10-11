@@ -1,18 +1,18 @@
 {
-  "version": "14.31",
+  "version": "14.32",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved all-agent workspace refinement: grouped working limits and real connections; compact shared architecture with plain numbered methods; aligned conversation rows; badge side padding and a gentle selected-line drift. Existing methods, controls and buyer authority retained.",
+  "scope": "Approved all-agent conversation redesign: shared incoming and outgoing rounded messages, passive selected portraits, quiet saved attribution, growing pill input, integrated send arrow, truthful pending dots and one-time incoming reply motion. Sourcing controls, history, sources and buyer authority retained.",
   "approval": {
-    "source": "Explicit user approval of editable workspace refinement, 11 October 2026",
-    "record": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User: fix radically, after concrete before/after chat comparison, 11 October 2026",
+    "record": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.30",
-    "file": "history/BRAND_LOCK.v14.30.json",
-    "sha256": "48767f605b480f38f7d1cce4f783b8787bdf5ba0b6795cbe735e90168a92d836"
+    "version": "14.31",
+    "file": "history/BRAND_LOCK.v14.31.json",
+    "sha256": "1388fb2d320136ed4dc4dad4b9cabb13338497c99b5a6b2bc9714f0bd76c447f"
   },
   "character": {
     "name": "Al-Hurr",
@@ -711,20 +711,21 @@
   },
   "marketResearchConversation": {
     "scope": "Research workspace presentation only; other specialist workspaces, Command map and buyer authority retained.",
-    "composition": "Compact role navigation; selected portrait and task stage; saved conversation and stable composer left; known details, reviewed plan, activity, findings and inline source inspection right.",
-    "motion": "Quiet three-stroke ink pulse for pending transport and recorded running actions; real action names, source/query and recorded status remain inspectable. Quiet and OS reduced motion disable motion. No fake streaming, reasoning or progress percentages.",
+    "composition": "The shared rounded-message conversation and growing pill input sit beside the existing request, reviewed plan, real activity, findings and inline sources.",
+    "motion": "The shared three-dot pending bubble and one-time incoming message arrival respect Quiet and OS reduced motion. Real research actions and source/query details remain inspectable. No fake streaming, reasoning or progress.",
     "records": "Rendering recorded findings uses no new model request. Existing cumulative allowance and internal-only review remain. Pause and settle the current request before goal corrections.",
     "limits": "This presentation does not add arbitrary research Q&A, proactive execution, providers, connections or supplier sends."
   },
   "allAgentConversations": {
     "composition": "All five use case-backed conversation choices then focused same-page chat, stable composer, selected agent portrait, role work, real setup status and inline business/technical architecture. Saved history comes last.",
-    "motion": "Quiet three-stroke ink pulse only during actual pending requests and recorded running actions. General conversations say Preparing a reply; real role tools name their requested operation. No rolling spinner, simulated reasoning, invented stages or added inference. Quiet and OS reduced motion respected.",
+    "motion": "A three-dot bubble appears only during real pending transport. New incoming messages arrive once; opening or refreshing saved history does not replay motion. A locally sent message animates once while sending; its saved echo does not animate again. Existing real research action cues remain. Quiet and OS reduced motion disable conversation motion. No fake streaming or reasoning.",
     "navigation": "Branded Back to Command plus Your conversations; compact role selection within the saved case. The full Command badge surface opens its conversation chooser. Draft guards and per-role unsent request preservation retained.",
     "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
     "portraitControls": "Passive portraits; one 24px pencil button per Command badge and workspace header. Accessible label, no visible Edit avatar text. Reply portraits follow saved personal selection.",
-    "keyboard": "Enter submits through existing validated forms; Shift+Enter adds a line. Composition, held keys, unavailable, busy and message limits retain their guards.",
+    "keyboard": "Compact growing pill input and an integrated accessible arrow. Enter submits through the same validated form; Shift+Enter adds a line. Composition, held keys, busy/unavailable states and message limits retain their guards.",
     "workPane": "Current role work first, user-friendly purchasing requirement summary before structured editing, working limits and real connection setup, inline business checks and technical methods, then saved history. Compact section shortcuts keep these controls reachable. Methods share renderers with Settings; research uses the locked five-step explanation.",
-    "k2": "Smaller Powered by K2 Horizon satin gradient mark in the selected avatar outfit family. Header and reply marks retain actual saved/runtime model attribution; unavailable and non-K2 models are not relabelled as configured K2.",
-    "messages": "Buyer icon and quiet role-coloured You identity; saved and pending assistant messages use the selected portrait. Existing concise paragraphs, emphasis and lists remain escaped. No fake streaming, reasoning or invented work labels."
+    "k2": "Small satin gradient Powered by K2 Horizon header mark in the selected avatar outfit family. Reply captions use quiet text with the actual saved/runtime model in the title. Unavailable and non-K2 models are not relabelled as configured K2.",
+    "messages": "All five agents and both chat paths use shared rounded incoming/outgoing messages with passive selected portraits. Quiet captions retain saved model identity and UAE time; header keeps the outfit-coloured Horizon patch. Sources, stale context, failures, stopped records and escaped prose remain available.",
+    "approval": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json"
   }
 }
