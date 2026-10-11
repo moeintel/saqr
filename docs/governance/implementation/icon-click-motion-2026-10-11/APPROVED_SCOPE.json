@@ -1,0 +1,27 @@
+{
+  "status": "Approved; saved library motion only",
+  "before": "Static generated symbols select an icon for inspection.",
+  "after": "Each catalog click selects and plays one meaning-specific 540\u2013880ms gesture in the tile and size examples. Repeat click or Replay restarts cleanly; keyboard activation follows the same event path.",
+  "preserved": [
+    "Same transparent atlas and two-layer recoloring",
+    "Same three palette values and light/dark contrast",
+    "Existing catalog selection, size inspection and download controls",
+    "No existing sidebar, badge or workspace placements changed"
+  ],
+  "required_if_approved": [
+    "Library motion helper and per-layer marker in renderer",
+    "Library preview instructions and Replay control",
+    "Focused animation checks, approval record and brand history registration"
+  ],
+  "optional_not_included": [
+    "Application-wide icon replacement",
+    "Automatic loops or work-progress claims",
+    "Changes to map/falcon, avatars, research, authority or saved appearance preferences"
+  ],
+  "motion_policy": "One bounded gesture, no loops. Honors Saqr Quiet/reduced-motion class and operating-system reduced motion. Existing artwork stays byte-identical.",
+  "approval": "approved",
+  "approval_context": "Explicit approval following the separate 30 click-animation preview at http://127.0.0.1:4349/icon-library/",
+  "baseline_commit": "b996f96af7c32e276cf5f35245f4c5617870f02b",
+  "preview_source_sha256": "233dec035eabbe8c495ac81e19694eba8c56b449e4d10b376b9cb2e0bc21d3f3",
+  "preservation": "Previous library sources preserved under before/; brand 14.34 preserved byte-for-byte in brand/history/BRAND_LOCK.v14.34.json; generated atlas unchanged."
+}

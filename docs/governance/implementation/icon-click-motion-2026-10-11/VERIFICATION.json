@@ -1,0 +1,47 @@
+{
+  "focused_tests": {
+    "passed": 11,
+    "failed": 0,
+    "command": "node --test web/tests/icon-family.test.js web/tests/icon-motion.test.js web/tests/brand-core.test.js"
+  },
+  "frontend": {
+    "syntax": "passed",
+    "tests_passed": 249,
+    "tests_failed": 0,
+    "build": "passed",
+    "commands": [
+      "npm run check",
+      "npm test",
+      "npm run build"
+    ]
+  },
+  "backend": {
+    "tests_passed": 249,
+    "tests_failed": 0,
+    "warning": "Existing Starlette TestClient/httpx deprecation; no backend changes",
+    "command": "uv run pytest"
+  },
+  "browser": {
+    "all_30_clicked": true,
+    "themes": "All three, Light and Dark",
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
+    "repeat_replay": "Two immediate clicks restart; idle and no transforms at rest",
+    "console_errors": 0,
+    "evidence": "BROWSER_CHECKS.json"
+  },
+  "reduced_motion": "Focused execution checks cover each of the 30 names with Quiet suppression, shared reduced-motion class, OS preference input and cancellation on a quiet replay.",
+  "approval_audit": {
+    "gestures": "Exact descriptor table from approved preview; no timing, transform or target changes",
+    "synchronization": "Library helper, accent marker, catalog Replay/status, checks, README and brand 14.35/history",
+    "exclusions": "No application placements, backend, scope, navigation, model calls, commercial authority, maps, logos, avatars or appearance preference changes"
+  },
+  "preservation": {
+    "web/src/icon-library/art/saqr-icon-family-v1.png": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "brand/history/BRAND_LOCK.v14.34.json": "267219cd012d1b3826c7a5bd8771cb31a15c8e592c5b30580611599b7e183c1b"
+  }
+}
