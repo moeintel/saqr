@@ -408,3 +408,5 @@ html[data-visual-style] #tab-content .agent-workspace .conversation-turn .reply-
 .agent-workspace :is(.conversation-messages,.agent-work-column,.agent-composer)::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--muted) 48%,transparent)}
 
 .k2-credit[data-agent-brand=brief]{--k2-role:var(--role-brief)}.k2-credit[data-agent-brand=research]{--k2-role:var(--role-research)}.k2-credit[data-agent-brand=qualification]{--k2-role:var(--role-qualification)}.k2-credit[data-agent-brand=outreach]{--k2-role:var(--role-outreach)}.k2-credit[data-agent-brand=comparison]{--k2-role:var(--role-comparison)}
+
+.k2-credit[data-avatar-theme=emerald]{--k2-outfit:#23675a}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {renderAssistant} from '../src/components/assistant-presence.js';
 import {renderK2Brand} from '../src/components/k2-brand.js';
 import {PERSONAS,avatarTheme} from '../src/agents/personas.js';
 import {badgeAvatarTheme} from '../src/agents/badges.js';
@@ -56,4 +57,9 @@ test('a running research notice follows the actual action even if its earlier qu
  assert.doesNotMatch(header,/data-work-state="working"/);assert.match(header,/Saved case · work stopped/);
  const stopped=renderResearch({...data,status:'stopped',research},health);
  assert.doesNotMatch(stopped,/>Pause research<|>Stop research</);
+});
+
+test('the case companions also take their patch colour from their existing clothing',()=>{
+ assert.match(renderAssistant({drafts:[]},'mira',health),/data-avatar-theme="emerald"/);
+ assert.match(renderAssistant({drafts:[]},'rami',health),/data-avatar-theme="prussian"/);
 });

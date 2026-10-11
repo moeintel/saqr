@@ -11,7 +11,7 @@
         "npm test",
         "npm run build"
       ],
-      "passed": 215,
+      "passed": 216,
       "failed": 0
     }
   },
@@ -19,7 +19,7 @@
     "environment": "Isolated development-replay model and search; no external AI/search/mailbox request",
     "genericQuestions": "Brief, Qualification, Outreach and Commercial: Enter sends; Preparing a reply, rather than a guessed role task",
     "research": "Media photographers case: intake, reviewed goal, start, actual planning/search/source read, sourced candidate, explicit buyer/supplier open points; 6 requests first completed run",
-    "colours": "Five distinct computed patch tones; chosen Oxblood avatar updates header and saved-reply patches immediately; all 15 choices covered by focused tests",
+    "colours": "Five distinct computed patch tones; chosen Oxblood avatar updates header and saved-reply patches immediately; all 15 choices covered by focused tests; legacy case-companion patches follow their inspected green/navy clothing",
     "motion": "Signature runs opacity-only three-stroke ink animation; Quiet keeps it still; OS reduced-motion suppression retained",
     "navigation": "Card name and portrait open same-page workspace; only pencil opens avatar dialog; all five free badge surfaces use pointer cursor; keyboard and independent controls retained",
     "records": "Inline source/history view, reply metadata flex layout and current model ID attribution verified",
@@ -29,7 +29,8 @@
     "Replaced stale queued paragraph while a recorded action is running",
     "Prevented stopped case header from displaying a working state",
     "Removed duplicate selected-avatar identity for saved pending replies",
-    "Saved model credit now uses exact recorded model ID before generic label"
+    "Saved model credit now uses exact recorded model ID before generic label",
+    "Inspected companion assets and corrected Mira patch to its actual green clothing"
   ],
   "scopeAudit": {
     "trackedChangesOutsideApprovedRepresentations": [],
@@ -53,17 +54,17 @@
     "web/src/agents/conversation.js": "1566755196a42b6187c8dadbe66460629de23c092abe6b36fe3b7847444cd065",
     "web/src/agents/personas.js": "aa3bf6c757c55e5dc6db7b0145f3498b6f99166365d34841680e7c6c1d77c2e8",
     "web/src/agents/research.js": "f3635898c0fb9dbb860746a12d20368800ea6a54fc48db4975aa99926de007c7",
-    "web/src/agents/workspace.css": "d03154e3e32d5159ec2c268018af264cf2462928373edce1277645be5319fb9f",
+    "web/src/agents/workspace.css": "e4f273fed4b95b5eb00006842203dbd1b2fe30d4885cb20c7fe2f4cae4796fa0",
     "web/src/agents/workspace.js": "50402a0f88ec6e74636b6287dba213a13b6360680b33d5c8069243a6576cb2ec",
     "web/src/app.js": "f9b3387837b883b2b2557a7f555e08c5c29fb2e79dbe2eecb6ca3b46953e9a5c",
     "web/src/cases/desk.js": "8f5c12f4a6684006b5e1bfb9d40984fc613a0e5e740474f43034970582921308",
     "web/src/cases/workspace.js": "66ba3959dd7d393f0c5d9735d4154c16bf0a5db2174cceab4f5ef5d64804570c",
-    "web/src/components/assistant-presence.js": "6dfb389f17941969b30e1f7bf9d4cc3fb71f140f370119cb4ae544b04937440d",
-    "web/src/components/k2-brand.js": "463001815b9dba54cb547c18a8484f456c8ee899d216faed544c4068c6ee3058",
+    "web/src/components/assistant-presence.js": "6e30d9d1722160d41964fc219ca9919930e4d66fe9ddf559ebbcf8ba9d831436",
+    "web/src/components/k2-brand.js": "e28ce5c02e8384627fe2afbec7f35fd05cbaae2a389ea9559e68fc886a53b542",
     "web/src/index.html": "c373f73d4c336833be8e517c9b333d8d54cfdb29a775afd51146770e2394b197",
     "web/tests/all-agent-experience.test.js": "555222b46858e001ae007c101e2bc280660d3b4f127d3668245e525963901912",
     "web/tests/brand-core.test.js": "a003dbf8578fd27d356554af418f72dc956513537c9a5ad1bf72c94b771c3a24",
     "web/tests/chat-polish.test.js": "10a27c959057d3a6b7c1232ef2b97a71c4d5f918992323b030b4bbd55d81da6f",
-    "web/tests/avatar-branded-activity.test.js": "06d2ddfbdd342af53af47544e6dbf7f8f0e67a784c69b58c1e225f9f57993183"
+    "web/tests/avatar-branded-activity.test.js": "cc95c18e298d9d0b3ba042819cd733a1ef77a072d73ccd39dd05d79fb0efd2cd"
   }
 }
