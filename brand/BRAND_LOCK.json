@@ -1,18 +1,18 @@
 {
-  "version": "14.29",
+  "version": "14.30",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Avatar-coloured K2 Horizon patches, truthful observable work labels, quiet ink activity and clearer Command badge hover affordance. Existing five-agent chat behavior and authority retained.",
+  "scope": "Tactile Command badges, visible case-backed conversation choices, compact chat identities and avatar-coloured K2 Horizon marks, clear purchasing requirements, reachable right-side setup, current business and technical architecture, saved history last. Existing methods and buyer authority retained.",
   "approval": {
-    "source": "Direct implementation request and K2 Horizon wording choice, 11 October 2026",
-    "record": "docs/governance/implementation/avatar-branded-activity-2026-10-11/APPROVED_SCOPE.json"
+    "source": "Explicit preview approval and right-side experience refinement request, 11 October 2026",
+    "record": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.28",
-    "file": "history/BRAND_LOCK.v14.28.json",
-    "sha256": "43cb5aacef9fb9bb40a5690e9d62cbbde7d3a94b89b16be7a40aed974206dbe2"
+    "version": "14.29",
+    "file": "history/BRAND_LOCK.v14.29.json",
+    "sha256": "b384e053b6d25d20e35904a33767a83aaefc4af535a36db5d89abb569f21c94d"
   },
   "character": {
     "name": "Al-Hurr",
@@ -676,21 +676,21 @@
       "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
       "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues.",
       "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows \u2014. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
-      "approval": "docs/governance/implementation/compact-specialist-workspace-2026-10-11/APPROVED_SCOPE.json",
+      "approval": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json",
       "font": {
         "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
         "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
         "license": "../web/src/assets/fonts/LilitaOne-OFL.txt"
       },
-      "hover": "Existing free badge surface has pointer, per-role ink tint/shadow, underlined role name and small opening arrow response. Independent pencil, work, metrics, autonomy and connection inspectors remain accessible."
+      "hover": "Whole free badge surface has a subtle per-role surface, tactile lift on hover/focus and a short press response. No hover underline. Native overlay button opens conversation choices; independent pencil, metrics, work, autonomy and connection inspectors remain accessible. Quiet and OS reduced motion suppress transforms."
     },
     "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged.",
     "sharedWorkspaceExperience": {
-      "layout": "Borderless inline workspace below the badges. A 132\u00d7148px transparent portrait sits in a 140px column beside the role heading and conversation; 28px column gap, up to 760px conversation width. Saved cases use the same frame with existing case context and real role tools. The Workspace/New task strip is removed; close stays available. Below the input, three borderless groups show Saved work, Working limits and Connection setup, with small purpose icons and aligned existing inspector actions. Examples are grouped below the input. New-task saved-case continuation sits inside Saved work. Existing inspectors expand there, inside the selected workspace.",
-      "entry": "One role-specific question and natural-language composer. Task name and delivery area remain optional, examples remain available, and active saved cases can be continued. No automatic research, model requests or commercial actions are introduced.",
-      "controls": "Existing form IDs, validation, action handlers, source links, avatar preferences, draft preservation, stop/availability/message limits and role-specific tools remain authoritative.",
-      "appearance": "Existing About serif headings and Inter supporting text, shared three palettes, Light/Dark and reading scale. No enclosing white card and no inner conversation scroll region.",
-      "approval": "docs/governance/implementation/workspace-support-formatting-2026-10-11/APPROVED_SCOPE.json"
+      "layout": "Focused same-page workspace in the Saqr shell. Visible case-backed conversation choices, local search and New conversation precede chat. Existing case selection keeps its role work and saved history. Transparent selected portrait, About headings, compact role navigation and separate stable conversation/work scroll areas.",
+      "entry": "Command badge opens visible saved conversations with factual corner counts. Cases without role work remain in Other saved cases; stopped cases remain reviewable. New conversation uses the existing natural-language composer, optional task name and area, examples and retained unsent draft. Opening/filtering makes no AI call.",
+      "controls": "Existing form IDs, validation, sources, avatar preferences, draft protection, stop/availability/message limits and role tools remain authoritative. Work, Setup, How it works and Saved shortcuts reveal sections in the right pane.",
+      "appearance": "Existing themes, Light/Dark, reading scale and Quiet motion. About serif headings and Inter supporting text. Chat body starts at 12.5px plus reading scale; user icon and chosen assistant portrait; smaller satin K2 Horizon mark follows avatar outfit family.",
+      "approval": "docs/governance/implementation/agent-conversation-lobby-2026-10-11/APPROVED_SCOPE.json"
     }
   },
   "introduction": {
@@ -717,13 +717,14 @@
     "limits": "This presentation does not add arbitrary research Q&A, proactive execution, providers, connections or supplier sends."
   },
   "allAgentConversations": {
-    "composition": "All five use focused same-page chat, stable composer, their own work pane, sources, role strength and inline current-method explanation.",
+    "composition": "All five use case-backed conversation choices then focused same-page chat, stable composer, selected agent portrait, role work, real setup status and inline business/technical architecture. Saved history comes last.",
     "motion": "Quiet three-stroke ink pulse only during actual pending requests and recorded running actions. General conversations say Preparing a reply; real role tools name their requested operation. No rolling spinner, simulated reasoning, invented stages or added inference. Quiet and OS reduced motion respected.",
-    "navigation": "Saqr falcon and arrow Back to Command control; compact five-role selection; draft guards retained.",
+    "navigation": "Branded Back to Command plus Your conversations; compact role selection within the saved case. The full Command badge surface opens its conversation chooser. Draft guards and per-role unsent request preservation retained.",
     "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
     "portraitControls": "Passive portraits; one 24px pencil button per Command badge and workspace header. Accessible label, no visible Edit avatar text. Reply portraits follow saved personal selection.",
     "keyboard": "Enter submits through existing validated forms; Shift+Enter adds a line. Composition, held keys, unavailable, busy and message limits retain their guards.",
-    "workPane": "Visual three-step role method, saved-record counts and compact role tools; technical architecture remains available inline in Settings.",
-    "k2": "Native Powered by K2 Horizon embroidered patch inspired by the user-supplied CRISP K2Think reference, in the selected avatar outfit family. Header and reply patches update with the chosen portrait; actual saved/runtime model attribution retained. No connection claim for unavailable or non-K2 models. Replaces the previous orange artwork interpretation; user clarified the intended mark."
+    "workPane": "Current role work first, user-friendly purchasing requirement summary before structured editing, working limits and real connection setup, inline business checks and technical methods, then saved history. Compact section shortcuts keep these controls reachable. Methods share renderers with Settings; research uses the locked five-step explanation.",
+    "k2": "Smaller Powered by K2 Horizon satin gradient mark in the selected avatar outfit family. Header and reply marks retain actual saved/runtime model attribution; unavailable and non-K2 models are not relabelled as configured K2.",
+    "messages": "Buyer icon and quiet role-coloured You identity; saved and pending assistant messages use the selected portrait. Existing concise paragraphs, emphasis and lists remain escaped. No fake streaming, reasoning or invented work labels."
   }
 }

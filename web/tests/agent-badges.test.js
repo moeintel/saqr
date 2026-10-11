@@ -240,17 +240,13 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
  assert.match(email,/test only/);
 });
 
-test('focused research keeps one saved-case continuation beneath its direct composer',()=>{
+test('focused research opens visible conversations before a new-request composer',()=>{
  const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
- const input=html.indexOf('id="agent-direct-form"');
- const support=html.indexOf('id="command-agent-context"');
- const saved=html.indexOf('id="agent-launch-form"');
- const limits=html.indexOf('Working limits</h3>',support);
- assert.ok(input>0&&saved>input&&support>saved);
- assert.equal(limits,-1);
- assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
- assert.match(html.slice(saved),/data-agent="research"/);
- assert.match(html,/Try a starting point/);
+ assert.match(html,/agent-conversation-lobby/);assert.match(html,/data-agent-new="research"/);
+ assert.doesNotMatch(html,/agent-launch-form|agent-direct-form|<select id="agent-saved-case"/);
+ const fresh=renderSourcingDesk(cases,{agent:'research',agentEntry:'new',mode:'recorded',launchCases:cases});
+ assert.match(fresh,/agent-direct-form/);assert.match(fresh,/Try a starting point/);
  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
- assert.doesNotMatch(inCase,/id="agent-launch-form"/);
+ assert.doesNotMatch(inCase,/agent-conversation-lobby|agent-direct-form/);
+ assert.match(inCase,/data-agent-conversations="research"/);
 });

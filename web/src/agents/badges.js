@@ -1,5 +1,5 @@
 import { escapeHtml as e } from '../comparisons/table.js';
-import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-avatar-activity';
+import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-conversation-lobby';
 import { currentTitle, label } from '../cases/presentation.js';
 import { AUTHORITY_ACTIONS } from '../cases/authority.js';
 
@@ -54,7 +54,7 @@ export function badgeWork(agent, unavailable = false, now = Date.now()) {
   };
 }
 
-export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261011-avatar-activity';
+export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261011-conversation-lobby';
 const plugIcon='<svg class="connection-plug" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 2v5m6-5v5M5 7h10v2a5 5 0 0 1-5 5v3m-3-3h3M4 7h12"/></svg>';
 export function badgeConnectionSummary(stage,health={}) {
  const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);

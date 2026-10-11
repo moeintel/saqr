@@ -1,6 +1,6 @@
 // Approved design explanation shared by Settings and the research workspace.
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-buyer-context-2';
-const journey = [
+export const researchArchitectureRows = [
   [
     "1. Describe the goal",
     "Say what you want to learn: understand a market, find suppliers or investigate a company. Starting directly creates the same saved case used by the full workflow.",
@@ -32,7 +32,7 @@ const journey = [
     "Saved work and a clear next action. No automatic email, supplier commitment or purchase."
   ]
 ];
-function journeyTable(){return `<div class="mr-table-wrap"><table><thead><tr><th>Step</th><th>How it works logically</th><th>How it works technically</th><th>What you see</th></tr></thead><tbody>${journey.map(row=>`<tr>${row.map(value=>`<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function journeyTable(){return `<div class="mr-table-wrap"><table><thead><tr><th>Step</th><th>How it works logically</th><th>How it works technically</th><th>What you see</th></tr></thead><tbody>${researchArchitectureRows.map(row=>`<tr>${row.map(value=>`<td>${e(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
 export function renderResearchJourney(){return `<details id="research-guide" class="agent-research-guide"><summary>How Market Research works · approved design</summary><div class="market-research-explanation"><p>Master Proposal v1.6 locks this design. The local component is built and tested with hypothetical responses. Live provider quality and wider category coverage still need evaluation; Connections shows what can run.</p>${journeyTable()}<p>Start with what you know. Saqr clarifies material gaps, then you review the goal. Local supplier discovery needs an area; a general overview may omit it. The Command map is a suggestion, not confirmed research scope.</p></div></details>`;}
 const explanation = String.raw`<section id="market-research-architecture" class="architecture-agent-detail" aria-labelledby="market-research-architecture-title" hidden><header class="architecture-agent-heading"><h2 id="market-research-architecture-title">Market Research Agent · how it works</h2><p>Master Proposal v1.6 locks the approved design; the previous baseline and implemented local component are shown separately. Live quality still needs evaluation. Connections shows live availability. Reading this guide does not activate a connection or change the agent.</p></header><div class="market-research-explanation">
 <section id="market-research-business">

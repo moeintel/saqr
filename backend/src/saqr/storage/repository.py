@@ -273,8 +273,22 @@ class CaseRepository:
                 case.pop("latest_activity_detail_json", None)
                 case.pop("latest_activity_at", None)
             case["agent_activity"] = self.agent_activity(case)
+            case["conversation_activity"] = self.conversation_activity(case["id"])
             cases.append(case)
         return cases
+
+    def conversation_activity(self, case_id: str) -> dict[str, Any]:
+        """Small, read-only chat index. No message contents or model requests."""
+        rows = self.database.fetch_all(
+            """SELECT agent,status,created_at,
+               (SELECT COUNT(*) FROM agent_conversations other
+                WHERE other.case_id=turn.case_id AND other.agent=turn.agent) AS turn_count
+               FROM agent_conversations turn WHERE case_id=? AND rowid IN
+               (SELECT MAX(rowid) FROM agent_conversations WHERE case_id=? GROUP BY agent)""",
+            (case_id, case_id),
+        )
+        return {row["agent"]: {"status": row["status"], "updated_at": row["created_at"],
+                "turn_count": row["turn_count"]} for row in rows}
 
     def agent_activity(self, case: dict[str, Any]) -> dict[str, Any]:
         """Project independent work without pretending it is a complete case run."""

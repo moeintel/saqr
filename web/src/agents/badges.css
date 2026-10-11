@@ -29,7 +29,7 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .command-specialists .metric-value{font:400 calc(27px + var(--reading-step)*.75)/1 BadgeLilita,SaqrIntroSans,Arial,sans-serif;color:var(--badge-stat-ink);letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:block}
 .command-specialists .metric-item:nth-child(2) .metric-value{color:var(--badge-stat-accent)}
 .command-specialists .metric-item>span{max-width:100%;text-align:center;font:400 calc(10px + var(--reading-step)*.75)/1.3 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
-.command-specialists .badge-metrics:hover .metric-item>span{text-decoration:underline;text-underline-offset:3px}
+.command-specialists .badge-metrics:hover .metric-item>span{color:var(--badge-stat-ink)}
 .command-specialists .badge-workbar{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:34px}
 .command-specialists .badge-work{display:flex;align-items:center;justify-content:flex-start;gap:5px;width:auto;min-width:0;min-height:32px;margin:0;padding:0;flex:none;border:0!important;background:transparent;text-align:left;color:var(--body)}
 .command-specialists .activity-icon{display:grid;place-items:center;width:18px;height:20px;color:var(--badge-stat-ink)}.activity-icon svg{width:18px;height:18px}
@@ -53,9 +53,9 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .command-specialists .badge-tools{margin:0;min-height:26px;padding:0;gap:0;justify-content:flex-end;align-items:center}
 .command-specialists .badge-tools>button{display:grid;justify-items:end;align-content:center;border:0!important;border-radius:0!important;background:transparent!important;padding:0;gap:4px;min-height:36px;font-size:calc(10px + var(--reading-step)*.5);line-height:1.4;font-weight:400;color:var(--muted)}.command-specialists .badge-tools small{font-weight:400;font-size:calc(8px + var(--reading-step)*.5)}
 .connection-value{display:flex;align-items:center;gap:5px}.connection-plug{height:15px;width:15px;flex:none;color:var(--body)}
-.command-specialists .badge-tools>button:hover,.command-specialists .badge-autonomy:hover strong{text-decoration:underline;text-underline-offset:3px}
+.command-specialists .badge-tools>button:hover,.command-specialists .badge-autonomy:hover strong{color:var(--badge-stat-ink)}
 .command-specialists .badge-launch{display:inline-flex;align-items:center;justify-content:flex-end;border:0!important;background:transparent!important;border-radius:0!important;width:auto;padding:3px 0;margin:0;min-height:24px;min-width:20px;gap:4px;font:500 14px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
-.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch:hover{text-decoration:underline;text-underline-offset:4px}.command-specialists .badge-launch[aria-expanded=true],.staff-badge:has(.badge-launch[aria-expanded=true]) .compact-title{color:var(--badge-stat-ink)}
+.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-expanded=true],.staff-badge:has(.badge-launch[aria-expanded=true]) .compact-title{color:var(--badge-stat-ink)}
 
 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{content:'';position:absolute;bottom:-5px;left:24px;right:24px;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
@@ -65,7 +65,7 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .command-specialists .badge-launch::after{content:'';position:absolute;inset:0;z-index:2;cursor:pointer}
 .command-specialists .compact-face{z-index:3}
 .command-specialists :is(.badge-metrics,.badge-work,.badge-autonomy,.badge-tools>button){position:relative;z-index:3}
-.command-specialists .staff-badge:has(.badge-launch:hover){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 80%)!important;box-shadow:0 14px 24px -20px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
+
 .command-specialists .staff-badge:has(.badge-launch:focus-visible){outline:2px solid var(--badge-stat-ink);outline-offset:7px;border-radius:3px!important}
 
 .command-specialists .compact-portrait{position:relative}.command-specialists .compact-body{display:flex;flex-direction:column;flex:1;min-width:0}.command-specialists .compact-face{overflow:visible}.command-specialists .specialist-avatar.compact-photo{display:flex;align-items:flex-end;justify-content:center;background:transparent;border:0;border-radius:0}.command-specialists .compact-photo img{object-fit:contain;border-radius:0;filter:none;box-shadow:none}.command-specialists .compact-photo>span{font-size:30px;display:grid;place-items:center;width:100%;height:100%;color:var(--ink)}.command-specialists .badge-autonomy{border:0;background:transparent;cursor:pointer}.command-specialists .badge-tools small{color:var(--muted)}.command-specialists .autonomy-dots{display:flex;align-items:center;flex:none}.command-specialists .autonomy-dots i{border:1px solid var(--muted);border-radius:50%;background:transparent}
@@ -107,7 +107,7 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .badge-details .detail-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}
 .badge-details .detail-head .detail-kicker{font-size:calc(9px + var(--reading-step,0px));text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .badge-details .detail-head h3{font:600 calc(14px + var(--reading-step,0px))/1.4 Inter,sans-serif;margin:2px 0}
-.badge-details .detail-head button,.badge-details .inline-link{border:0;background:none;color:var(--ink);font:400 calc(10px + var(--reading-step,0px))/1.5 Inter,sans-serif;padding:3px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.badge-details .detail-head button,.badge-details .inline-link{border:0;background:none;color:var(--ink);font:400 calc(10px + var(--reading-step,0px))/1.5 Inter,sans-serif;padding:3px;cursor:pointer;color:var(--badge-stat-ink)}
 .badge-details .detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .badge-details .detail-copy{font-size:calc(11px + var(--reading-step,0px));color:var(--body);line-height:1.6}
 .badge-details .detail-copy p{margin:0 0 10px}
@@ -147,6 +147,13 @@ html[data-appearance=dark] .command-specialists .autonomy-dots i.on{background:c
 .command-specialists .compact-face{pointer-events:none}.command-specialists .compact-face .avatar-edit-icon{pointer-events:auto}
 
 .command-specialists .staff-badge:has(.badge-launch:hover) :is(.compact-title,.badge-launch){color:var(--badge-stat-ink)}
-.command-specialists .staff-badge:has(.badge-launch:hover) .compact-title{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:4px}
+
 .command-specialists .badge-launch>span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .command-specialists .badge-launch>span{transition:transform .16s ease-out}html:not(.reduced-motion) .command-specialists .badge-launch:hover>span{transform:translate(2px,-2px)}}
+
+/* A single tactile surface. Independent inspectors stay above its native button. */
+.command-specialists .staff-badge{transform-origin:50% 70%}
+.command-specialists .staff-badge:has(.badge-launch:is(:hover,:focus-visible)){background:linear-gradient(155deg,color-mix(in srgb,var(--white) 62%,transparent),color-mix(in srgb,var(--badge-stat-ink) 7%,transparent))!important;box-shadow:0 15px 24px -17px color-mix(in srgb,var(--badge-stat-ink) 50%,transparent),inset 0 1px 0 color-mix(in srgb,var(--white) 70%,transparent)!important;border-radius:9px!important}
+.command-specialists .staff-badge:has(.badge-launch:active){box-shadow:0 3px 9px -6px color-mix(in srgb,var(--badge-stat-ink) 45%,transparent),inset 0 1px 3px color-mix(in srgb,var(--badge-stat-ink) 9%,transparent)!important}
+.command-specialists .staff-badge :is(.compact-title,.badge-launch,.badge-metrics,.badge-work,.badge-autonomy,.badge-tools>button):hover{text-decoration:none}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .command-specialists .staff-badge{transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s,background .2s}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:is(:hover,:focus-visible)){transform:perspective(700px) translateY(-4px) rotateX(1.6deg)}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:active){transform:perspective(700px) translateY(1px) scale(.985)}}
