@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saqr · Icon library</title>
+  <link rel="stylesheet" href="./library.css">
+  <script type="module" src="./library.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SAQR / DESIGN LIBRARY</p>
+      <div class="title-line"><h1>A family drawn with purpose.</h1><span class="edition">30 symbols · 01</span></div>
+      <p class="intro">Transparent artwork. Two quiet colors, drawn from your chosen Saqr theme.</p>
+    </header>
+    <section class="controls" aria-label="Preview controls">
+      <fieldset><legend>Theme</legend><div id="themes" class="theme-options"></div></fieldset>
+      <fieldset><legend>Surface</legend><div class="segments" id="modes"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div></fieldset>
+      <fieldset><legend>Color pairing</legend><button type="button" id="swap" aria-pressed="false">Reverse colors</button></fieldset>
+    </section>
+    <section class="catalog" aria-label="Thirty Saqr symbols" id="catalog"></section>
+    <section class="inspection" aria-labelledby="selected-title">
+      <div class="selected-copy"><p class="eyebrow">A CLOSER LOOK</p><h2 id="selected-title">Suppliers</h2><p id="selected-meaning">A provider presenting an offer</p><button type="button" id="export">Save this icon</button><p id="export-status" role="status"></p></div>
+      <div class="size-samples" id="sizes" aria-label="Selected icon at interface sizes"></div>
+      <div class="alpha-proof"><div id="alpha-icon"></div><span>Transparent canvas</span></div>
+    </section>
+    <footer><p>Library only. Placement in Saqr will be decided separately.</p><a href="./art/saqr-icon-family-v1.png" download>Original transparent sheet ↗</a></footer>
+  </main>
+</body>
+</html>

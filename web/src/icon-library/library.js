@@ -1,5 +1,6 @@
 import {projectPalettes} from '../ai-project/project-appearance.js';
 import {iconAtlas, iconFamily, renderFamilyIcon} from './icons.js';
+import {iconMotions, iconMotionIsQuiet, playIconMotion} from './motion.js';
 
 const root = document.documentElement;
 const catalog = document.querySelector('#catalog');
@@ -38,8 +39,16 @@ document.querySelector('#modes').addEventListener('click', event => {
 document.querySelector('#swap').addEventListener('click', () => { swapped = !swapped; applyPalette(); });
 catalog.addEventListener('click', event => {
   const button = event.target.closest('[data-icon]');
-  if (button) selectIcon(button.dataset.icon);
+  if (button) { selectIcon(button.dataset.icon); playSelectedMotion(); }
 });
+
+function playSelectedMotion() {
+  const quiet = iconMotionIsQuiet(root, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.querySelector('#motion-status').textContent = quiet
+    ? 'Motion reduced · your motion preference is respected.' : iconMotions[selected].label;
+  document.querySelectorAll(`svg[data-family-icon="${selected}"]`).forEach(svg => playIconMotion(svg, selected, {quiet}));
+}
+document.querySelector('#replay').addEventListener('click', playSelectedMotion);
 
 // A downloaded SVG embeds the original atlas and the current two colors, so it
 // stays self-contained and transparent outside this preview. No raster editing.

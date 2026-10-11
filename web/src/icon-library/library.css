@@ -43,3 +43,5 @@ button[aria-pressed="true"]{background:color-mix(in srgb,var(--saqr-icon-ink) 8%
 footer{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;gap:20px;padding-top:16px}
 footer p{margin:0}footer a{text-underline-offset:3px}
 [data-mode="dark"]{--paper:#0c1820;--surface:#14232b;--text:#eeeade;--muted:#a0aaa9;--line:#30414a;--saqr-icon-ink:color-mix(in srgb,var(--workspace-brand-ink) 35%,#f4f0e6);--saqr-icon-accent:color-mix(in srgb,var(--workspace-brand-accent) 55%,#f4f0e6);color-scheme:dark}
+
+.motion-actions{display:flex;gap:6px;align-items:center}#motion-status{color:var(--saqr-icon-accent);font-size:10px;margin-top:9px;min-height:15px}.icon-tile:hover{background:color-mix(in srgb,var(--saqr-icon-ink) 4%,transparent)}.saqr-family-icon{will-change:auto}@media(prefers-reduced-motion:reduce){.saqr-family-icon,.saqr-family-icon image{animation:none!important;transition:none!important}}

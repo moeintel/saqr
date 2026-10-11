@@ -1,18 +1,18 @@
 {
-  "version": "14.34",
+  "version": "14.35",
   "lockedAt": "2026-10-11",
   "product": "Saqr",
   "relationship": "Saqr \u2014 Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
-  "scope": "Approved 30-symbol hand-drawn icon library: true transparent generated atlas, named independently recolorable symbols and a three-theme reference preview. Current application placements are unchanged.",
+  "scope": "Approved click motion for all 30 library symbols: one short meaning-specific gesture, repeat/keyboard replay and Quiet/reduced-motion support. Existing application placements remain unchanged.",
   "approval": {
-    "source": "User explicit approval of icon family generation and dynamic existing-theme colors, 11 October 2026",
-    "record": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User explicit approval of the 30-symbol click-motion preview, 11 October 2026",
+    "record": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.33",
-    "file": "history/BRAND_LOCK.v14.33.json",
-    "sha256": "f304a3197b1429998e0684f2782d75162cf60f43df7bcc321b49f045d2bbd890"
+    "version": "14.34",
+    "file": "history/BRAND_LOCK.v14.34.json",
+    "sha256": "267219cd012d1b3826c7a5bd8771cb31a15c8e592c5b30580611599b7e183c1b"
   },
   "character": {
     "name": "Al-Hurr",
@@ -735,7 +735,7 @@
     }
   },
   "iconLibrary": {
-    "version": "1.0",
+    "version": "1.1",
     "atlas": "../web/src/icon-library/art/saqr-icon-family-v1.png",
     "sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
     "dimensions": "1374x1145",
@@ -746,6 +746,11 @@
     "colors": "Main strokes and drawn accents inherit the existing workspace palette variables; catalog dark variants lift both toward the shared ivory for contrast. No model calls or saved appearance changes.",
     "placement": "Standalone reference library only. Existing sidebar, badges and workspace icons are not replaced.",
     "source": "Generated in one sheet with built-in image generation; original PNG preserved byte-for-byte. SVG views select drawings and apply colors while retaining source alpha; geometry remains raster artwork.",
-    "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json"
+    "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json",
+    "motion": {
+      "file": "../web/src/icon-library/motion.js",
+      "behavior": "One 540\u2013880ms meaning-specific gesture per click. Repeat or Replay restarts cleanly; native button keyboard activation follows the same path. Quiet/shared reduced-motion class and OS reduced motion suppress playback. No loops, model calls, work-progress claims or appearance preference writes.",
+      "approval": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
+    }
   }
 }
