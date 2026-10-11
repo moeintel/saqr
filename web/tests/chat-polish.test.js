@@ -52,3 +52,7 @@ test('saved K2 replies use the exact artwork rather than a leftover plain attrib
  const turn={agent:'brief',message:'A question',reply:'A reply',status:'succeeded',source_ids:[],model:{label:'Powered by K2'},created_at:'2026-10-11T00:00:00Z'};
  const html=renderAgentConversation({...data,agent_conversations:[turn]},'brief');assert.match(html,/class="reply-metadata"[^]*k2think-logo.png/);assert.doesNotMatch(html,/>Powered by K2 ·/);assert.match(html,/11 Oct, 04:00/);
 });
+
+test('reply attribution overrides the shared small-text display rule and stays compact',()=>{
+ const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');assert.match(css,/html\[data-visual-style\] #tab-content \.agent-workspace \.conversation-turn \.reply-metadata\{display:flex/);assert.match(css,/\.reply-metadata \.k2-credit\{width:max-content;flex:none;/);
+});
