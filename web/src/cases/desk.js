@@ -1,6 +1,6 @@
-import { renderAgentBadge, renderAgentBadgeDetails, renderAgentContext } from '../agents/badges.js?v=20261011-workspace-support';
+import { renderAgentBadge, renderAgentBadgeDetails, renderAgentContext } from '../agents/badges.js?v=20261011-avatar-activity';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
-import { renderAgentPanel, renderAgentSavedCases } from "../agents/workspace.js?v=20261011-chat-attribution";
+import { renderAgentPanel, renderAgentSavedCases } from "../agents/workspace.js?v=20261011-avatar-activity";
 import {
   caseBucket,
   currentTitle,
