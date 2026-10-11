@@ -240,13 +240,14 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
  assert.match(email,/test only/);
 });
 
-test('inline continuation is grouped with saved work and keeps one existing case form',()=>{
+test('focused research keeps one saved-case continuation beneath its direct composer',()=>{
  const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
  const input=html.indexOf('id="agent-direct-form"');
  const support=html.indexOf('id="command-agent-context"');
  const saved=html.indexOf('id="agent-launch-form"');
  const limits=html.indexOf('Working limits</h3>',support);
- assert.ok(input>0&&support>input&&saved>support&&limits>saved);
+ assert.ok(input>0&&saved>input&&support>saved);
+ assert.equal(limits,-1);
  assert.equal((html.match(/id="agent-launch-form"/g)||[]).length,1);
  assert.match(html.slice(saved),/data-agent="research"/);
  assert.match(html,/Try a starting point/);

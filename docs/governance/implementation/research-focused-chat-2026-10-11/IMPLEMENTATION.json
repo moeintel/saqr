@@ -1,0 +1,36 @@
+{
+  "baseline_commit": "0977ffce03f7c474c4387255755450a9441d379c",
+  "implementation": "Approved layout and real work-state presentation. Reused existing API and forms. No backend changes.",
+  "synchronized": [
+    "brand/BRAND_LOCK.json",
+    "web/src/agents/market-research-explanation.js",
+    "web/src/agents/research.js",
+    "web/src/agents/workspace.css",
+    "web/src/agents/workspace.js",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/cases/workspace.js",
+    "web/src/index.html",
+    "web/src/settings-center.js",
+    "web/tests/agent-badges.test.js",
+    "web/tests/agent-conversations.test.js",
+    "web/tests/agent-workspaces.test.js",
+    "web/tests/brand-core.test.js",
+    "brand/history/BRAND_LOCK.v14.25.json",
+    "web/tests/research-experience.test.js"
+  ],
+  "cache_only_synchronization": [
+    "web/src/cases/desk.js"
+  ],
+  "preservation": "Previous files in before/. Brand lock v14.25 retained in brand/history. Primary checkout and 64 prior untracked review files untouched during implementation.",
+  "known_limitations": [
+    "Live web search is not configured in the user app. Browser end-to-end tests use a labelled hypothetical replay on an isolated database.",
+    "Research conversation replies continue to interpret or revise the goal. Arbitrary questions about findings need a separately approved backend capability.",
+    "No private model reasoning or simulated streaming is shown."
+  ],
+  "core_locks": {
+    "master_sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "market_research_sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "additional_cache_synchronization": "settings-center.js also synchronizes the approved research explanation import."
+}

@@ -5,7 +5,7 @@ const journey = [
     "1. Describe the goal",
     "Say what you want to learn: understand a market, find suppliers or investigate a company. Starting directly creates the same saved case used by the full workflow.",
     "K2 interprets the request through the shared Model Service. Code saves the original wording and proposed fields; assumptions remain visible and do not become confirmed requirements.",
-    "An editable summary of the research goal, specific purchase, category and important gaps."
+    "A saved conversation beside the goal, specific purchase, category and important gaps. The reply box stays visible."
   ],
   [
     "2. Review the starting point",
@@ -17,7 +17,7 @@ const journey = [
     "3. Investigate and adapt",
     "Revisit saved evidence, find new websites, read promising sources and investigate material gaps. Change direction when the evidence warrants it.",
     "K2 proposes the next action. Code checks access and case version, reserves usage, executes a permitted request and saves a checkpoint. Relevant passages are selected with SQLite FTS5/BM25. Selected public pages use the controlled HTTPX/Trafilatura reader.",
-    "Actual searches and inspected sources, progress, evidence and gaps; pause or stop. No pretend activity or automatic unlimited retries."
+    "Recorded research steps beside the conversation; inspected sources open in the same view. Pause or stop. No pretend activity or automatic unlimited retries."
   ],
   [
     "4. Review findings",
