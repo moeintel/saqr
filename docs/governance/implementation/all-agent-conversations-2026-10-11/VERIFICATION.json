@@ -1,0 +1,51 @@
+{
+  "backend": "248 passed; one existing Starlette test-client deprecation warning",
+  "web": "200 passed",
+  "syntax": "passed, including new shared conversation module",
+  "build": "passed",
+  "protected_sources": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "browser": {
+    "viewport": "1280 \u00d7 720 desktop",
+    "themes": [
+      "standard/light/signature motion",
+      "larger/dark/quiet motion"
+    ],
+    "roles": [
+      "brief",
+      "research",
+      "qualification",
+      "outreach",
+      "comparison"
+    ],
+    "observations": [
+      "All five share the focused case host, stable composer, compact selector and branded Back to Command.",
+      "Fresh requests have actual pending indicators; signature animation verified, quiet motion respected.",
+      "All four specialist replies saved through real handlers with labelled development replay.",
+      "Research intake \u2192 reviewed goal \u2192 bounded search/read/findings \u2192 sourced candidate handoff passed with 6 of 12 requests.",
+      "Source inspection is inline for Research and Qualification. Unsent Research text retained while inspecting a source. Other actions correctly blocked while the draft remained unsaved.",
+      "Qualification remained disabled without confirmed requirements; supplier statements were not marked qualified.",
+      "All five Settings architecture buttons expanded and closed inline without dialogs or navigation.",
+      "No horizontal or document overflow in audited focused workspaces; composer bottom 700 of 720 px.",
+      "Case-context history labelled stale after research candidate handoff."
+    ],
+    "limits": [
+      "Model and search responses were labelled hypothetical replay, not live evaluation.",
+      "Old saved replies are preserved; prompt v2 guides future replies.",
+      "No user case was submitted for model or search work during QA."
+    ]
+  },
+  "preservation": {
+    "primary_untracked_files": 64,
+    "primary_case_work_active_before_merge": 0,
+    "user_case_snapshots": "Local-only SHA-256 snapshots; runtime records are excluded from Git"
+  },
+  "exclusions": [
+    "Private chain of thought, invented steps or fake streaming",
+    "New tool-calling chat backend, search providers or supplier sends",
+    "Automatic brief confirmation, qualification or commercial commitments",
+    "Mobile/tablet, logo redesign, research-method changes"
+  ]
+}

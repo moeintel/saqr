@@ -42,7 +42,7 @@ test('saved findings carry sources; stopped and revised findings cannot be hande
 test('research header has a task stage and one selected role; other headers retain their frame',()=>{
  const html=renderAgentHeader({...data,research:research('prepared')},'research',{agent_personas:{research:'gen-8'}},health);
  assert.match(html,/Your research plan/);assert.match(html,/Event companies/);assert.match(html,/Saved records available/);assert.match(html,/Case overview →/);assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
- assert.doesNotMatch(renderAgentHeader(data,'brief'),/research-focus-heading/);
+ assert.match(renderAgentHeader(data,'brief'),/agent-focus-heading/);
 });
 // Execute real refresh/inspection handlers with small DOM doubles, including scroll reset on remount.
 function viewHandlers(){
@@ -65,5 +65,5 @@ test('a reader at the end follows new turns; an unsaved detail form survives rem
 });
 test('research motion obeys quiet mode and system reduced motion and uses shared role colours',()=>{
  const css=readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');
- assert.match(css,/html:not\(\.reduced-motion\).*\.agent-research \.research-orbit/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-research/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--research-accent:var\(--role-research/);
+ assert.match(css,/html:not\(\.reduced-motion\).*\.agent-workspace \.agent-request-orbit/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-workspace/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--agent-accent:var\(--agent-role/);
 });

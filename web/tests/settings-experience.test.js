@@ -106,7 +106,9 @@ test('Market Research explanation is inline, access-controlled and separates cur
   assert.match(html,/Previous baseline · preserved for comparison/);
   assert.match(html,/Built locally · live evaluation pending/);
   assert.equal((html.match(/class="mr-help-marker"/g)||[]).length,3);
-  assert.doesNotMatch(html,/<iframe|<dialog|<details/);
+  assert.doesNotMatch(html,/<iframe|<dialog/);
+  const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
+  assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
   assert.match(html,/Master Proposal v1.6 locks the approved design/);
   assert.match(html,/How it works technically/);
