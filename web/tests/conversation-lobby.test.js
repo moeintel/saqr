@@ -10,7 +10,7 @@ test('all five agents expose visible case-backed conversation choices, escaped t
  for(const agent of AGENTS){
   const cases=[{...data,conversation_activity:{[agent.stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z',turn_count:2}}},{...data,id:'stopped',status:'stopped',agent_activity:{[agent.stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];
   const html=renderAgentLobby(cases,agent.stage);
-  assert.match(html,/Your conversations/);assert.match(html,/Other saved cases/);assert.match(html,/Photography &lt;brief&gt;/);
+  assert.match(html,/With this agent/);assert.match(html,/Other saved cases/);assert.match(html,/Photography &lt;brief&gt;/);
   assert.ok(html.includes(`data-case="case" data-view="agent-${agent.stage}"`));
   assert.match(html,/<dt>conversations<\/dt><dd>2<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
   assert.match(html,/Review saved conversation/);assert.doesNotMatch(html,/data-case="scenario"|<select|<details|agent-direct-form/);
@@ -28,18 +28,18 @@ test('pending, interrupted, failed and stopped conversations keep different trut
 test('tools come before setup and technical architecture, with saved history last',()=>{
  for(const stage of ['brief','qualification','outreach','comparison']){
   const html=renderAgentWorkLayout({...data,agent_conversations:[{agent:stage,status:'succeeded',message:'Hello',reply:'Saved',created_at:data.updated_at}]},stage,'<section id="current-work">Tool</section>',{model_configured:true});
-  const work=html.indexOf('id="current-work"'),setup=html.indexOf('aria-label="Agent setup and working limits"'),method=html.indexOf('Business checks &amp; technical architecture'),saved=html.indexOf('id="agent-work-record"');
+  const work=html.indexOf('id="current-work"'),setup=html.indexOf('aria-label="Agent setup and working limits"'),method=html.indexOf('Shared technical architecture'),saved=html.indexOf('id="agent-work-record"');
   assert.ok(work<setup&&setup<method&&method<saved);
-  assert.match(html,/buyer-avatar/);assert.match(html,/Manage connections/);
+  assert.match(html,/buyer-avatar/);assert.match(html,/Configure connections/);
  }
  const research=renderResearch({...data,category:'Media'},{});
- assert.ok(research.indexOf('Agent setup and working limits')<research.indexOf('Business checks &amp; technical architecture'));
- assert.ok(research.indexOf('Business checks &amp; technical architecture')<research.indexOf('id="research-saved-tools"'));
+ assert.ok(research.indexOf('Agent setup and working limits')<research.indexOf('Shared technical architecture'));
+ assert.ok(research.indexOf('Shared technical architecture')<research.indexOf('id="research-saved-tools"'));
 });
 test('architecture describes current business and technical boundaries rather than inferred model power',()=>{
- assert.ok(renderAgentMethod('research').indexOf('scope, access &amp; allowance')<renderAgentMethod('research').indexOf('Model Service · interpret'));
+ assert.match(renderAgentMethod('research'),/checks access and allowance before a request/);assert.match(renderAgentMethod('research'),/not a fixed sequence of tool calls/);
  assert.match(renderAgentMethod('research'),/SQLite FTS5\/BM25/);assert.match(renderAgentMethod('research'),/HTTPX\/Trafilatura/);
- assert.match(renderAgentMethod('qualification'),/Deterministic/);assert.match(renderAgentMethod('brief'),/Conversation replies cannot update it/);
+ assert.match(renderAgentMethod('qualification'),/Deterministic/);assert.match(renderAgentMethod('brief'),/chat reply cannot confirm or change these requirements/);
  const setup=renderAgentSetup(data,'outreach',{model_configured:false,mailbox:'sandbox'});
  assert.match(setup,/Not set up/);assert.match(setup,/Test only/);assert.doesNotMatch(setup,/type="checkbox"|type="password"/);
 });
@@ -92,4 +92,44 @@ test('returning from Settings restores the agent chooser or unsent new conversat
   await ctx.h.returnToSourcing();
   assert.equal(ctx.h.state.page,'desk');assert.equal(ctx.h.state.deskAgent,'research');assert.equal(ctx.h.state.agentEntry,entry);assert.equal(ctx.h.state.agentStartDrafts.research.fields[0].value,'Unsent request');
  }
+});
+
+
+test('setup preserves the real working limits, explicit unknowns and existing controls',()=>{
+ for(const agent of AGENTS){
+  const unknown=renderAgentSetup(data,agent.stage,{},'<button data-existing-control>Existing control</button>');
+  assert.match(unknown,/Status unavailable/);assert.match(unknown,/data-view="authority"/);assert.match(unknown,/data-action="research-connections"/);assert.match(unknown,/data-existing-control/);
+  assert.match(unknown,/Purchases, awards, payments and signatures stay with you/);
+  assert.match(renderAgentSetup({...data,status:'stopped'},agent.stage,{model_configured:true}),/Work stopped/);
+ }
+ const actions={...data,mandate:{allowed_actions:['follow_up']}};
+ assert.match(renderAgentSetup(actions,'outreach',{mailbox:'sandbox'}),/Routine actions within case limits/);
+ assert.match(renderAgentSetup(actions,'brief',{}),/Prepare and review/);
+ assert.match(renderAgentSetup({...actions,status:'stopped'},'outreach',{}),/No sourcing work is running/);
+ assert.match(renderAgentSetup(data,'research',{model_configured:true,search:{configured:false}}),/Configured[\s\S]*Web search[\s\S]*Not set up/);
+});
+
+test('conversation rows retain factual area, time, single case action and safe text',()=>{
+ for(const agent of AGENTS){
+  const cases=[{...data,jurisdiction:'Abu Dhabi <area>',conversation_activity:{[agent.stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z'}}},{...data,id:'stopped',status:'stopped',agent_activity:{[agent.stage]:{status:'stopped'}}},{...data,id:'other'}];
+  const html=renderAgentLobby(cases,agent.stage);
+  assert.match(html,/Abu Dhabi &lt;area&gt;/);assert.match(html,/<time>11 Oct, 13:00<\/time>/);
+  assert.equal((html.match(/class="agent-conversation-choice"/g)||[]).length,3);
+  assert.equal((html.match(/data-case="/g)||[]).length,3);
+  assert.match(html,/aria-label="Review saved conversation: Photography &lt;brief&gt;"/);
+  assert.match(html,/Opens the existing case/);assert.match(html,/Area to confirm/);
+  assert.doesNotMatch(html,/agent-choice-top|agent-choice-bottom|SR-014/);
+ }
+});
+
+test('new inline method targets remain reachable without opening a disclosure',async()=>{
+ const heading={setAttribute(){},focus(){this.focused=true;}};
+ const target={tagName:'SECTION',getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
+ const pane={id:'agent-work-scroll',scrollTop:20,contains:node=>node===target,getBoundingClientRect:()=>({top:100}),querySelector:()=>({offsetHeight:30})};
+ const nodes={'agent-method-brief':target,'agent-work-content':{hidden:true},'agent-inline-inspection':{hidden:false,dataset:{source:'saved-source'}}};
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
+ vm.runInContext(source+'\nthis.h={state,contentClick};',ctx);ctx.h.state.current=data;
+ await ctx.h.contentClick({target:{closest:()=>({dataset:{agentSection:'agent-method-brief'},closest:()=>pane})}});
+ assert.equal(pane.scrollTop,280);assert.equal(heading.focused,true);assert.equal(nodes['agent-work-content'].hidden,false);assert.equal(nodes['agent-inline-inspection'].dataset.source,undefined);assert.equal(ctx.h.state.current,data);
 });

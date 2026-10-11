@@ -15,15 +15,15 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .staff-badge::before{content:'';height:1px;position:absolute;left:0;right:0;top:0;background:var(--badge-key);opacity:.32}
 .command-specialists{padding:0 30px}
 .command-specialists .staff-grid{gap:18px;align-items:stretch}
-.command-specialists .staff-badge{--badge-stat-ink:var(--badge-key);--badge-stat-accent:var(--badge-key);padding-bottom:6px;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible;isolation:auto;position:relative}
+.command-specialists .staff-badge{--badge-stat-ink:var(--badge-key);--badge-stat-accent:var(--badge-key);padding:0 12px 6px;box-sizing:border-box;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible;isolation:auto;position:relative}
 .command-specialists .staff-badge::before{display:none}
-.command-specialists .compact-portrait{height:calc(100px + var(--reading-step)*4);display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:4px;padding:25px 0 0;justify-content:initial}
+.command-specialists .compact-portrait{height:calc(100px + var(--reading-step)*4);display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:4px;padding:25px 0 0;margin-inline:-12px;justify-content:initial}
 .command-specialists .compact-id{position:absolute;left:8px;top:0;display:block;width:128px;height:96px;color:var(--badge-stat-ink);opacity:1;pointer-events:none;z-index:0}
 .command-specialists .compact-id i{position:absolute;left:-22px;top:-3px;width:128px;height:128px;color:var(--ink);opacity:.08;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
 .command-specialists .compact-id b{position:absolute;left:-4px;top:-6px;font:400 calc(32px + var(--reading-step))/1 BadgeLilita,SaqrIntroSans,Arial,sans-serif;letter-spacing:-.06em;opacity:.4;z-index:1}
 .command-specialists .compact-face{position:relative;z-index:1}.command-specialists .compact-face,.command-specialists .specialist-avatar.compact-photo,.command-specialists .compact-photo img{height:64px;width:56px}
 .command-specialists .compact-title{position:relative;z-index:1;min-height:0;padding:0;text-align:left;justify-content:initial;font:400 calc(15px + var(--reading-step)*.5)/1.15 BadgeLilita,SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:uppercase;text-wrap:initial;hyphens:auto;overflow-wrap:anywhere}
-.command-specialists .compact-body{padding:0 5px}
+.command-specialists .compact-body{padding:0}
 .command-specialists .badge-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-height:calc(52px + var(--reading-step)*6);margin:0;padding:0 0 6px;border:0;background:transparent;text-align:center;color:var(--ink)}
 .command-specialists .metric-item{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0}
 .command-specialists .metric-value{font:400 calc(27px + var(--reading-step)*.75)/1 BadgeLilita,SaqrIntroSans,Arial,sans-serif;color:var(--badge-stat-ink);letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:block}
@@ -58,7 +58,7 @@ html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-researc
 .command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-expanded=true],.staff-badge:has(.badge-launch[aria-expanded=true]) .compact-title{color:var(--badge-stat-ink)}
 
 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
-.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{content:'';position:absolute;bottom:-5px;left:24px;right:24px;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
+.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{content:'';position:absolute;bottom:-5px;left:29%;right:auto;width:42%;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
 .command-specialists .badge-launch[aria-expanded=true]::before{content:'';height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
 .command-specialists .badge-launch[aria-expanded=true]{color:var(--badge-stat-ink)}
 /* One workspace button covers free badge space; inspectors and avatar remain independent. */
@@ -157,3 +157,9 @@ html[data-appearance=dark] .command-specialists .autonomy-dots i.on{background:c
 .command-specialists .staff-badge:has(.badge-launch:active){box-shadow:0 3px 9px -6px color-mix(in srgb,var(--badge-stat-ink) 45%,transparent),inset 0 1px 3px color-mix(in srgb,var(--badge-stat-ink) 9%,transparent)!important}
 .command-specialists .staff-badge :is(.compact-title,.badge-launch,.badge-metrics,.badge-work,.badge-autonomy,.badge-tools>button):hover{text-decoration:none}
 @media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .command-specialists .staff-badge{transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s,background .2s}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:is(:hover,:focus-visible)){transform:perspective(700px) translateY(-4px) rotateX(1.6deg)}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:active){transform:perspective(700px) translateY(1px) scale(.985)}}
+
+/* The moving underline means selected, never executing. */
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{animation:badge-selection-drift 4.2s ease-in-out infinite!important}}
+@keyframes badge-selection-drift{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
+html.reduced-motion .command-specialists .staff-badge::after{animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.command-specialists .staff-badge::after{animation:none!important;transform:none!important}}
