@@ -2,12 +2,12 @@ import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261010-role-labels';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
 import { api } from "./api.js?v=20261010-agents";
-import { researchSource, researchActivity, researchAllowance } from "./agents/research.js?v=20261010-agents";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-workspace-support";
+import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-focused-research";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentSavedCases } from "./agents/workspace.js?v=20261011-focused-research";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-workspace-support";
+import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261011-focused-research";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-workspace-support";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-case-desk";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-focused-research";
 import {
   decisionState,
   label,
@@ -17,7 +17,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-case-desk";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261010-about";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, renderAppearanceShortcut } from "./settings-center.js?v=20261011-focused-research";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
@@ -411,6 +411,7 @@ function renderBadgeDetails({ focus = false } = {}) {
 function renderBadgeContext() {
   const host=$('command-agent-context');
   if(!host)return;
+  if(state.deskAgent==='research'){host.innerHTML='';return;}
   const cases=state.portfolioSummary?.items||state.cases;
   const agent=agentPortfolio(cases).find(a=>a.stage===state.deskAgent);
   const savedCases=inlineAgentCase()?'':renderAgentSavedCases(state.cases.map(c=>({...c,title:currentTitle(c)})),state.deskAgent);
@@ -496,9 +497,11 @@ function renderDeskAgent() {
   }
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
+  document.documentElement.dataset.researchFocus = String(state.deskAgent === "research");
   restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails();
 }
 function renderDesk({ playFalcon = false } = {}) {
+  const researchView=inlineAgentCase() && state.tab==='agent-research' && $('research-conversation-scroll') ? captureView() : null;
   const desk = $("desk-workspace");
   mapExperience ||= createMapExperience({
     readSize: () => readPreference("saqr.commandMapSize"),
@@ -551,6 +554,7 @@ function renderDesk({ playFalcon = false } = {}) {
       .filter((delay) => delay > 0);
     if (deadlines.length) deskLeaseTimer = setTimeout(renderDesk, Math.min(...deadlines) + 20);
   }
+  if(researchView)restoreView(researchView);
 }
 async function refreshCases({ silent = false } = {}) {
   const previousLoadError = state.loadError;
@@ -612,6 +616,8 @@ function renderCase() {
   });
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+  const conversation=$("research-conversation-scroll");
+  if(conversation) conversation.scrollTop=conversation.scrollHeight;
   state.dirty = false;
   $("refresh-notice").hidden = true;
 }
@@ -619,6 +625,7 @@ function showPage(page) {
   if (page !== "desk" && !(page === "case" && state.tab.startsWith("agent-"))) mapExperience?.stop();
   state.page = page;
   document.documentElement.dataset.page = page;
+  document.documentElement.dataset.researchFocus = String((page === "case" && state.tab === "agent-research") || (page === "desk" && state.deskAgent === "research"));
   $("introduction-workspace").hidden = page !== "about";
   $("app").dataset.settingsOpen = String(page === "settings");
   const embedded = inlineAgentCase();
@@ -1026,8 +1033,15 @@ function captureView() {
   const active = document.activeElement;
   return {
     scrollY: window.scrollY,
+    researchScroll: $('research-conversation-scroll') ? {
+      top:$('research-conversation-scroll').scrollTop,
+      bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
+      workTop:$('research-work-scroll').scrollTop,
+      source:$('research-inline-inspection').dataset.source,
+      detail:$('research-inline-inspection').dataset.detail,
+    } : null,
     researchSelected: [...$("tab-content").querySelectorAll("[data-research-select]:checked")].map(node=>node.dataset.researchSelect),
-    details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, summary: item.querySelector(":scope > summary")?.textContent, index, open: item.open })),
+    details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, summary: item.querySelector(":scope > summary")?.textContent, index, open: item.open, autoArea: item.dataset.areaNeeded === "true" })),
     focus: active?.id ? { kind: "id", value: active.id } : active?.name ? { kind: "name", value: active.name } : active?.dataset?.action ? { kind: "action", value: active.dataset.action } : null,
   };
 }
@@ -1038,7 +1052,13 @@ function restoreView(view) {
   const details = [...$("tab-content").querySelectorAll("details")];
   for (const item of view.details) {
     const node = item.id ? $(item.id) : details.find(node=>node.querySelector(":scope > summary")?.textContent===item.summary);
-    if (node) node.open = item.open;
+    if (node && !(item.autoArea && item.open && node.dataset.areaNeeded !== "true")) node.open = item.open;
+  }
+  if(view.researchScroll && $('research-conversation-scroll')) {
+    const saved=view.researchScroll, conversation=$('research-conversation-scroll');
+    conversation.scrollTop=saved.bottom?conversation.scrollHeight:saved.top;
+    if((saved.source||saved.detail) && ($('research-inline-inspection').hidden || $('research-inline-inspection').dataset.source!==(saved.source||'') || $('research-inline-inspection').dataset.detail!==(saved.detail||''))) openResearchInspection(saved.source,saved.detail,false);
+    $('research-work-scroll').scrollTop=saved.workTop;
   }
   window.scrollTo(0, view.scrollY);
   if (view.focus) {
@@ -1067,10 +1087,14 @@ async function mutation(button, container, operation) {
   controls.forEach(([node]) => { node.disabled = true; });
   const old = button?.textContent;
   if (button) { button.disabled = true; button.textContent = "Working…"; }
+  if(['research-prepare-form','research-start-form','agent-research-form'].includes(container?.id)) {
+    showResearchPending(container.id==='research-prepare-form'?'Understanding your request':container.id==='research-start-form'?'Preparing the research plan':'Searching the available source',container.id==='research-prepare-form'?container.elements.message.value:'');
+  }
   container?.querySelectorAll(".form-error,.generation-error").forEach((node) => (node.hidden = true));
   try { await operation(); } catch (error) { showError(error, container); }
   finally {
     state.busy = false;
+    clearResearchPending();
     controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
     if (button?.isConnected) { button.disabled = false; button.textContent = old; }
   }
@@ -1121,11 +1145,46 @@ function updateResearchSelection() {
   if(button) button.disabled=count===0;
   if($("research-selected-count")) $("research-selected-count").textContent=count?`${count} ${count===1?'company':'companies'} selected`:'Select companies to keep for qualification.';
 }
+// A pending transport request is visible; private model reasoning is never displayed.
+function showResearchPending(label, message='') {
+  const host=$('research-pending');if(!host)return;
+  host.innerHTML=researchPending(label);
+  if(message) {
+    const turn=document.createElement('article');turn.className='conversation-turn buyer-message research-submitting';
+    const name=document.createElement('span');name.textContent='You · sending';
+    const text=document.createElement('p');text.textContent=message;
+    turn.append(name,text);host.prepend(turn);
+  }
+  host.hidden=false;$('research-conversation-scroll').setAttribute('aria-busy','true');
+  const pane=$('research-conversation-scroll');pane.scrollTop=pane.scrollHeight;
+}
+function clearResearchPending() {
+  const host=$('research-pending');if(host)host.hidden=true;
+  $('research-conversation-scroll')?.removeAttribute('aria-busy');
+}
+function openResearchInspection(source, detail, focus=true) {
+  const panel=$('research-inline-inspection');if(!panel)return false;
+  panel.dataset.source=source||'';panel.dataset.detail=detail||'';
+  $('research-inspection-content').innerHTML=source?researchSource(state.current,source):detail==='allowance'?researchAllowance(state.current):researchActivity(state.current);
+  $('research-work-content').hidden=true;panel.hidden=false;
+  if(focus) {
+    $('research-work-scroll').scrollTop=0;
+    const heading=panel.querySelector('h2');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});
+  }
+  return true;
+}
+function closeResearchInspection() {
+  const panel=$('research-inline-inspection'),source=panel.dataset.source,detail=panel.dataset.detail;
+  panel.hidden=true;delete panel.dataset.source;delete panel.dataset.detail;$('research-work-content').hidden=false;
+  const selector=source?`[data-research-source="${CSS.escape(source)}"]`:`[data-research-detail="${CSS.escape(detail)}"]`;
+  $('tab-content').querySelector(selector)?.focus({preventScroll:true});
+}
 async function contentClick(event) {
   const button = event.target.closest("button");
   if (!button || !state.current || state.busy) return;
-  if(button.dataset.researchSource) {openSource(researchSource(state.current,button.dataset.researchSource),button);return;}
-  if(button.dataset.researchDetail) {openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
+  if(button.dataset.researchSource) {if(!openResearchInspection(button.dataset.researchSource))openSource(researchSource(state.current,button.dataset.researchSource),button);return;}
+  if(button.dataset.researchDetail) {if(!openResearchInspection(null,button.dataset.researchDetail))openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
+  if(button.dataset.researchClose!==undefined) {closeResearchInspection();return;}
   if(button.dataset.researchControl) {await mutation(button,null,async()=>{await api.controlResearch(state.current.id,{action:button.dataset.researchControl});await refreshCurrent();toast('Research state saved. Earlier findings and usage are retained.');});return;}
   if(button.dataset.action==='research-connections') {await openSettings('administration',true,state.current.id,'integrations');return;}
   if(button.dataset.researchOutreach!==undefined) {
@@ -1247,6 +1306,10 @@ async function contentSubmit(event) {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.prepareResearch(id,{message:data.get('message').trim(),region_suggestion:data.get('region_suggestion')||'',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
       delete form.dataset.requestKey;
+    } else if(form.id==='research-allowance-form') {
+      const payload={action:'increase',reason:data.get('reason').trim(),max_requests:Number(data.get('max_requests')),additional_minutes:Number(data.get('additional_minutes'))};
+      if(data.get('max_cost_aed'))payload.max_cost_aed=data.get('max_cost_aed');
+      await api.controlResearch(id,payload);
     } else if(form.id==='research-start-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.startResearch(id,{goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),mode:data.get('mode')||'suppliers',category_group:data.get('category_group')||'',specific_purchase:data.get('specific_purchase')||'',area_override_confirmed:data.get('area_override_confirmed')==='on',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
@@ -1514,14 +1577,18 @@ function bindEvents() {
           await openCase(created.id,`agent-${stage}`,false);
           toast('Task saved. Preparing the first reply…');
           if(stage==='research') {
-            if(state.health.model_configured) await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
+            if(state.health.model_configured) {
+              showResearchPending('Understanding your request',message);
+              $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
+              await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
+            }
           } else {
             state.current.agent_conversations=[...(state.current.agent_conversations||[]),{agent:stage,message,status:'pending',created_at:new Date().toISOString()}];renderCase();
             await api.converse(created.id,stage,{message,request_key:crypto.randomUUID()});
           }
           await refreshCurrent();toast('Conversation saved. Review suggestions and use the agent tools when needed.');
         })
-        .catch(error=>showError(error,form.isConnected?form:null)).finally(()=>{state.busy=false;if(button.isConnected)button.disabled=false;});return;
+        .catch(async error=>{if(state.current?.id && state.page==='case' && stage==='research')await refreshCurrent().catch(()=>{});showError(error,form.isConnected?form:null);}).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});return;
     }
     if (event.target.id !== "agent-launch-form") return;
     event.preventDefault();
@@ -1529,6 +1596,7 @@ function bindEvents() {
   });
   $("mobile-case-select").addEventListener("change", (event) => event.target.value ? openCase(event.target.value, "desk").catch(showError) : openDesk());
   $("case-list").addEventListener("click", (event) => { const button = event.target.closest("[data-case]"); if (button) openCase(button.dataset.case, "desk").catch(showError); });
+  $("tab-content").addEventListener("keydown",event=>{if(event.key==='Escape'&&!$('research-inline-inspection')?.hidden&&$('research-inline-inspection')){event.preventDefault();closeResearchInspection();}});
   $("case-tabs").addEventListener("click", (event) => { const button = event.target.closest("[data-tab]"); if (button && state.current) openCase(state.current.id, button.dataset.tab).catch(showError); });
   $("case-tabs").addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;

@@ -53,7 +53,7 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(continuation,/id="agent-saved-case" name="case_id" required/);
     assert.match(continuation,/Photography &lt;brief&gt;/);
     assert.doesNotMatch(continuation,/option value="(?:stopped|illustrative)"/);
-    if(inline)assert.doesNotMatch(html,/id="agent-launch-form"/);
+    if(inline&&agent.stage!=='research')assert.doesNotMatch(html,/id="agent-launch-form"/);
   }
   assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
@@ -177,7 +177,7 @@ test('research conversation keeps region suggestions separate and exposes a revi
   const html=renderResearch({...data,research,jurisdiction:'Unconfirmed'},health);
   assert.match(html,/<h3>Review, then start<\/h3>/);
   assert.match(html,/>Marketing &amp; Media<\/option>/);
-  assert.match(html,/Crew: two photographers/);
+  assert.match(html,/<dt>Crew<\/dt><dd>two photographers<\/dd>/);
   assert.match(html,/5 minutes available/);
   assert.match(html,/Event date/);
   assert.doesNotMatch(html,/Command map suggestion/);

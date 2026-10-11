@@ -1,0 +1,102 @@
+{
+  "status": "Approved; implemented and verified",
+  "date": "2026-10-11",
+  "baseline_commit": "0977ffce03f7c474c4387255755450a9441d379c",
+  "request": "Improve the Market Research conversation and research workspace, with ChatGPT Dot as the user\u2019s experience reference.",
+  "preview_url": "http://127.0.0.1:4344/research-conversation/",
+  "reference": "https://learn.chatgpt.com/docs/dots",
+  "before_after": [
+    [
+      "Command map, overview and five full badges remain above a started research task",
+      "Same-page focused Market Research view in the existing Saqr shell. Compact specialist switcher, selected research role, return to Command."
+    ],
+    [
+      "Generic welcome question and repeated context/setup blocks",
+      "Task-stage heading, chosen portrait, saved-case context and compact connection state."
+    ],
+    [
+      "Intake conversation, goal review, research controls and findings dispersed vertically",
+      "Stable conversation and composer beside the appropriate starting summary, plan, actual activity or findings."
+    ],
+    [
+      "Blank research coverage and generic gap explanations before any investigation",
+      "Only known facts and necessary questions initially; sourced findings, evidence table, coverage and unresolved questions when recorded."
+    ],
+    [
+      "Sources, allowance and saved tools separated from the active interaction",
+      "Inline source inspection, compact allowance and retained saved-work tools."
+    ]
+  ],
+  "required_synchronization": [
+    {
+      "files": [
+        "web/src/agents/research.js",
+        "web/src/agents/workspace.css"
+      ],
+      "change": "Research-specific composition and scoped styles. Preserve existing form IDs/payloads, all goal/category/area/depth settings, internal-only review, direct goal fallback, manual supplier/search tools, recorded results, source links, questions, plan history, limits and read-only rules. Render recorded finding summaries within the conversation presentation without new model calls."
+    },
+    {
+      "files": [
+        "web/src/agents/workspace.js",
+        "web/src/cases/workspace.js"
+      ],
+      "change": "Research-specific focused header and workspace structure for both direct and case entry. Other four role workspaces retain their design and behavior."
+    },
+    {
+      "files": [
+        "web/src/app.js",
+        "web/src/index.html"
+      ],
+      "change": "Same-page research focus, compact role selection, return to existing Command, browser history, case mounting and cache versions. Preserve the same case node/listeners, draft/focus/refresh guards and existing mutation handlers. Do not create a separate HTML workspace or duplicate case."
+    },
+    {
+      "files": [
+        "web/tests/agent-workspaces.test.js",
+        "web/tests/agent-conversations.test.js",
+        "relevant existing route/presentation tests"
+      ],
+      "change": "Focused assertions for direct/case presentation, preserved controls and disabled states, no-search/internal-only paths, stale/stopped results, focus/draft retention and truthful work cues."
+    },
+    {
+      "files": [
+        "web/src/agents/market-research-explanation.js"
+      ],
+      "change": "Synchronize any experience wording that describes the old screen. Retain the approved research methods, retrieval/reader boundaries and architecture."
+    },
+    {
+      "files": [
+        "brand/BRAND_LOCK.json",
+        "brand/history/BRAND_LOCK.v14.25.json",
+        "docs/governance/implementation/<approved research workspace record>"
+      ],
+      "change": "Preserve existing brand lock, record only approved presentation changes, approval/exclusions, final diff, tests and screenshots."
+    }
+  ],
+  "excluded": [
+    "New chat-answering backend: existing research replies interpret/update the goal; arbitrary questions about findings are not implemented by this design preview.",
+    "Always-on execution, proactive follow-ups, background delegation or a ChatGPT/OpenAI model migration.",
+    "Provider selection, paid requests, new connections, supplier contact or changed permissions.",
+    "Research methods, cumulative usage semantics, confirmed requirements, ACC or buyer authority.",
+    "Command map, map size/animations, full Command badges, the other four specialist workspace redesigns, sidebar/logo redesign, phone/tablet and exports."
+  ],
+  "locked_core": "Master Proposal v1.6 and Market Research Core v1.1 remain unchanged: the five-stage experience and underlying research method already permit this presentation. Any newly discovered semantic change requires a separate bounded review.",
+  "retained_behavior": [
+    "One durable saved case and evidence",
+    "Review goal before research",
+    "Internal-only research when external search is unavailable",
+    "Counted interpretations; cumulative request/time/model/tool/cost limits",
+    "Pause and settle current request before goal corrections",
+    "Current/stale/stopped/changed-source safeguards",
+    "Explicit supplier-question handoff and formal Qualification",
+    "Buyer retains commitments and purchase decisions"
+  ],
+  "preservation": "baseline.json records hashes of source snapshots in baseline/; before-viewport.png preserves the current screen. Previous review artifacts remain untouched.",
+  "approval": "User: ok, make sure the inside chat experience is hyperscaler level like claude and chatgpt dot, the thinking rasoniong animations steps ..etc",
+  "refinement": "Show actual work steps and pending requests with subtle motion. No simulated chain of thought, fake streaming, progress percentages or additional model calls.",
+  "preview_limitations_at_approval": [
+    "No API/model/tool requests; local view controls only.",
+    "Current request reproduces saved wording and setup; later states are clearly illustrative.",
+    "Preview replies are sample copy, not evidence of runtime answer quality.",
+    "No production code has changed."
+  ]
+}

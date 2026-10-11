@@ -9,8 +9,8 @@ import { renderK2Field } from "../components/k2-action.js?v=20261009-integration
 import { humanClaim } from "../components/source-inspector.js?v=20261009-integration-repairs";
 import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-case-desk";
 import { renderAuthority } from "./authority.js?v=20261011-case-desk";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261011-workspace-support";
-import { renderResearch } from "../agents/research.js?v=20261010-agents";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentConversation } from "../agents/workspace.js?v=20261011-focused-research";
+import { renderResearch } from "../agents/research.js?v=20261011-focused-research";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {
   currentTitle,
@@ -55,7 +55,7 @@ function renderRoleWorkspace(data, stage, supplierId, options) {
   if (stage === "comparison") return renderAgentWorkspace(data, stage, supplierId, options);
   const agent = AGENTS.find((item) => item.stage === stage);
   if (!agent) return "";
-  const heading = renderAgentHeader(data, stage, options.preferences);
+  const heading = renderAgentHeader(data, stage, options.preferences, options.health);
   let work = "";
   if (stage === "brief") work = `<form id="agent-brief-form" class="editor-section"><h3>1. Describe what you need</h3><label>Your purchasing need<textarea name="description" minlength="10" maxlength="10000" required rows="4">${e(data.description)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Help me build the brief</button><p class="form-error" role="alert" hidden></p></form><p id="brief-proposal-notice" role="status"></p><section class="editor-section"><h3>2. Check and confirm the requirements</h3><p>Drafting does not change the saved brief. Review quantities, dates and mandatory conditions, then save a new version below.</p>${renderRequirements(data)}${renderQuestionForms(data)}</section>${renderK2Field(data, { surface: "brief", title: "Supplier-ready brief wording", text: data.description, hint: "Prepare clearer wording from the confirmed requirements." })}`;
   if (stage === "research") work = renderResearch(data, options.health);
