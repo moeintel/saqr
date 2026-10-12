@@ -358,7 +358,7 @@ def test_explicit_table_facts_and_complete_conditions_are_required(mutation):
 def test_table_review_bounds_model_work_and_keeps_facts_in_code():
     from saqr.language.extraction.commercial import extract_offer
     from saqr.model_service.service import ModelResponse
-    class ReviewModel:
+    class ReviewModel(ReplayModelService):
         def complete(self, request):
             assert request.task == 'commercial_review'
             assert request.max_output_tokens == 4096 and request.reasoning_effort == 'low'
@@ -369,7 +369,7 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code():
             source = next(item for item in inputs['source_passages'] if 'Minimum 50%' in item['excerpt'])
             return ModelResponse({'observations':[{'dimension':'terms','question':'Confirm the advance payment base?',
                 'source_id':source['source_id']}]}, 'development_replay','fixture','1',1)
-    offer_data, attribution = extract_offer(ReviewModel(), table_pages(), 'test-case', buyer_questions=['Confirm the required buyer scope'])
+    offer_data, attribution = extract_offer(ReviewModel({}), table_pages(), 'test-case', buyer_questions=['Confirm the required buyer scope'])
     assert len(offer_data.lines) == 1 and offer_data.lines[0].quantity == '170'
     assert len(offer_data.conditions) == 2 and all('Signature' not in c.text for c in offer_data.conditions)
     assert offer_data.observations[0].dimension == 'terms'
@@ -378,13 +378,13 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code():
 
 def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path):
     from saqr.model_service.service import ModelUnavailable
-    class FailingModel:
+    class FailingModel(ReplayModelService):
         model_id = 'configured-model'
         def complete(self, request):
             raise ModelUnavailable('Configured model test failure', attribution={'provider':'openai_compatible',
                 'model_id':self.model_id,'model_version':'resolved-model','latency_ms':57,'input_units':20,'output_units':3})
     client = make_client(tmp_path)
-    client.app.state.flow.model = FailingModel()
+    client.app.state.flow.model = FailingModel({})
     base, payload = prepare(client)
     response = client.post(base+'/agents/comparison/analyses',json=payload)
     assert response.status_code == 201, response.text

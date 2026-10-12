@@ -47,7 +47,9 @@ def test_invalid_citations_and_model_failure_are_saved_and_charged(repository):
 def test_concurrent_messages_reserve_before_model_call_and_context_change_is_visible(repository):
     case=create_case(repository)
     started, release=Event(),Event()
-    class SlowModel:
+    class SlowModel(ReplayModelService):
+        def __init__(self):
+            super().__init__({})
         def complete(self,request):
             started.set();assert release.wait(5)
             assert request.max_output_tokens==1024 and request.timeout_seconds==35
@@ -126,7 +128,7 @@ def test_role_guidance_uses_the_next_two_material_questions_and_keeps_authority(
     import json
     from saqr.workflows.agent_conversation import ROLE_GUIDANCE
     case = create_case(repository)
-    class CaptureModel:
+    class CaptureModel(ReplayModelService):
         def __init__(self): self.requests = []
         def complete(self, request):
             self.requests.append(request)

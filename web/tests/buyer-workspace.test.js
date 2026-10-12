@@ -112,7 +112,7 @@ test("case authority shows effective limits, version and sandbox recipient bound
   assert.match(html, /Any supplier added to this case/);
   assert.match(html, /Local sandbox only/);
   assert.match(html, /Buyer removed follow-up permission/);
-  assert.match(html, /Operating spend control is not active/);
+  assert.match(html, /Paid work reserves the shared AED budget/);
   assert.doesNotMatch(html, /purchase_authority.*true/);
 });
 

@@ -1436,7 +1436,7 @@ async function contentSubmit(event) {
       delete form.dataset.requestKey;
     } else if (form.id === "agent-brief-form") {
       const proposal = await api.interpretIntake({ description: data.get("description"), language: state.current.language || "en" });
-      $("requirement-rows").innerHTML = proposal.requirements.map(requirementRow).join("");
+      $("requirement-rows").innerHTML = proposal.requirements.map(item => requirementRow(item, state.current?.evidence || [])).join("");
       const editor = $("requirements-form");
       editor.elements.unresolved_questions.value = proposal.unresolved_questions.map((item) => item.question).join("\n");
       editor.elements.correction_note.value = "Reviewed a proposed brief from the updated purchasing need";
@@ -1504,18 +1504,25 @@ async function contentSubmit(event) {
       const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
         const get = (key) => row.querySelector(`[data-field="${key}"]`);
         if (!get("key").value.trim()) get("key").value = `buyer_condition_${crypto.randomUUID().slice(0,8)}`;
-        return { key: get("key").value.trim(), label: get("label").value.trim(), value: scalar(get("value").value), operator: get("operator").value, unit: get("unit").value || null, mandatory: get("mandatory").checked };
+        return { key: get("key").value.trim(), label: get("label").value.trim(), value: get("value_type").value === "text" ? get("value").value : scalar(get("value").value), operator: get("operator").value, unit: get("unit").value || null, mandatory: get("mandatory").checked, weight: get("weight").value === "" ? null : Number(get("weight").value), value_type: get("value_type").value || null, tolerance: get("tolerance").value === "" ? null : Number(get("tolerance").value), source_evidence_id: get("source_evidence_id").value || null, source_note: get("source_note").value || null, valid_until: get("valid_until").value ? `${get("valid_until").value}T23:59:59+00:00` : null };
       });
       if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
       await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
+    } else if (form.dataset.budgetReservation) {
+      await api.reconcileBudget(id, form.dataset.budgetReservation, {actual_aed:data.get("actual_aed"), billing_evidence_id:data.get("billing_evidence_id"), note:data.get("note")});
     } else if (form.id === "authority-form") {
       await api.reviseAuthority(id, authorityReview);
     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
     else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
     else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
+    else if (form.id === "lifecycle-cost-form") {
+      const component = state.current.completion.tco.components.find(c => c.key === data.get('component'));
+      if (!component) throw new Error('The lifecycle scope changed. Reload before saving.');
+      await api.addEvidence(id, {supplier_id:data.get('supplier_id'), claim_key:component.key, claim_type:'lifecycle_cost', value:{amount:data.get('amount'), currency:String(data.get('currency')).toUpperCase(), period:component.period, included_in_offer:data.get('included') === 'true'}, evidence_status:data.get('evidence_status'), source_label:data.get('source_label'), passage:data.get('passage'), valid_until:data.get('valid_until') ? `${data.get('valid_until')}T23:59:59+00:00` : null});
+    }
     else if (form.id === "evidence-form") {
       const old = state.current.evidence.find((item) => item.id === data.get("supersedes_id"));
-      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
+      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
       if (data.get("include_quote")) payload.quotation = quotationTerms(data);

@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 from datetime import UTC, datetime, timedelta
 
-from saqr.model_service.service import ModelRequest, model_attribution
+from saqr.model_service.service import ModelRequest, model_attribution, complete_with_budget
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.agent_documents import ROLES, _record_model_call
@@ -107,11 +107,11 @@ def converse(repository, model, case_id, agent, payload):
     try:
         if len(prompt.encode()) > 48000:
             raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
-        response = model.complete(ModelRequest(
+        response = complete_with_budget(model, ModelRequest(
             task='agent_conversation', prompt=prompt, case_id=case_id,
             prompt_version='agent-conversation-v2', timeout_seconds=35, max_output_tokens=1024,
             response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}}},'required':['reply','source_ids'],'additionalProperties':False},
-        ))
+        ), repository=repository, operation_key=turn_id)
         attribution = model_attribution(response)
         attribution['prompt_version'] = 'agent-conversation-v2'
         content = response.content
@@ -124,7 +124,8 @@ def converse(repository, model, case_id, agent, payload):
         repository.database.execute("UPDATE agent_conversations SET reply=?,source_ids_json=?,model_json=?,status='succeeded' WHERE id=? AND status='pending'", (reply.strip(), json_text(list(dict.fromkeys(sources))), json_text(attribution), turn_id))
     except Exception as exc:
         # Record failure, including timeouts; retrying does not silently erase usage.
-        attribution = attribution or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'prompt_version':'agent-conversation-v2'}
+        attribution = attribution or getattr(exc, 'attribution', {}) or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'prompt_version':'agent-conversation-v2'}
+        attribution['prompt_version'] = 'agent-conversation-v2'
         error = str(exc)[:800]
         _record_model_call(repository, case_id, attribution, 'failed', error)
         repository.database.execute("UPDATE agent_conversations SET status='failed',error=?,model_json=? WHERE id=?", (error, json_text(attribution), turn_id))

@@ -4,7 +4,7 @@ One counted request per checkpoint. No automatic retry of an uncertain request.
 """
 from __future__ import annotations
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_CEILING
 import hashlib
 import os
 from urllib.parse import urlsplit
@@ -14,7 +14,9 @@ from saqr.workflows.research_intake import CATEGORIES, GUIDANCE, intake_request,
 from saqr.workflows.research_retrieval import select_passages
 from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.tavily import public_url
-from saqr.model_service.service import ModelRequest, UnavailableModelService, model_attribution
+from saqr.model_service.service import ModelRequest, UnavailableModelService, ReplayModelService, model_attribution
+from saqr.integrations.search.replay import ReplaySearchAdapter
+from saqr.controls.budget import reserve as reserve_budget, settle as settle_budget
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.research_methods import prepare_records, ready_supported, refresh_answers, save_questions, source_state
@@ -298,8 +300,10 @@ class ResearchFlow:
                 response = self.model.complete(request)
                 decision = ResearchIntake.model_validate(response.content) if intake else ResearchDecision.model_validate(response.content)
                 result = {'decision': decision.model_dump(), 'model': model_attribution(response)}
-                if response.input_units is not None and response.output_units is not None:
-                    if response.input_units < 0 or response.output_units < 0: raise ValueError('Invalid reported model usage')
+                reported_units = (response.input_units, response.output_units)
+                if any(n is not None and (not isinstance(n, int) or isinstance(n, bool) or n < 0) for n in reported_units):
+                    raise ValueError('Invalid reported model usage')
+                if all(n is not None for n in reported_units):
                     actual_units = response.input_units + response.output_units
                     usage_state = 'reported'
                 cost = self._cost(state, credits=0, input_units=response.input_units if response.input_units is not None else units - request.max_output_tokens,
@@ -318,7 +322,10 @@ class ResearchFlow:
                     else: state['pending'] = decision.model_dump()
             else:
                 result = self._tool(kind, pending, case_id)
-                actual_credits = result.get('credits') if isinstance(result.get('credits'), int) and result['credits'] >= 0 else credits
+                reported_credits = result.get('credits')
+                if reported_credits is not None and (not isinstance(reported_credits, int) or isinstance(reported_credits, bool) or reported_credits < 0):
+                    raise ValueError('Invalid reported search credits')
+                actual_credits = reported_credits if reported_credits is not None else credits
                 usage_state = 'reported' if result.get('credits') is not None else 'estimated'
                 cost = self._cost(state, credits=actual_credits)
                 for source in result.get('sources', [])[:6]:
@@ -344,6 +351,10 @@ class ResearchFlow:
             result['notice'] = reason
         if cost is None: cost = self._cost(state, credits=actual_credits, input_units=max(0, units - 1800) if kind == 'model' else 0, output_units=1800 if kind == 'model' else 0)
         with self.database.transaction() as connection:
+            budget_row = connection.execute('SELECT budget_reservation_id FROM research_actions WHERE id=?', (action_id,)).fetchone()
+            if budget_row and budget_row['budget_reservation_id']:
+                free = isinstance(self.model, ReplayModelService) if kind == 'model' else isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
+                settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None)
             connection.execute('UPDATE research_actions SET status=?,result_json=?,charged_units=?,charged_credits=?,cost_aed=?,usage_state=?,finished_at=? WHERE id=?',
                                ('failed' if status == 'failed' else 'completed', json_text(result), actual_units, actual_credits, cost, usage_state, utc_now(), action_id))
             fresh = connection.execute('SELECT * FROM market_research WHERE case_id=? AND lease_token=?', (case_id, token)).fetchone()
@@ -393,15 +404,23 @@ class ResearchFlow:
                 connection.execute("UPDATE market_research SET status='limit',reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?",
                                    ('Research paused at its allowance. Coverage remains incomplete; saved findings remain available.', json_text(latest), utc_now(), case_id)); return None
             action_id = new_id('research_action')
-            connection.execute('''INSERT INTO research_actions(id,case_id,request_key,kind,status,input_json,reserved_units,charged_units,reserved_credits,charged_credits,cost_aed,started_at)
-                VALUES (?,?,?,?,'running',?,?,?,?,?,?,?)''', (action_id, case_id, request_key, kind, json_text(action_input), units, units, credits, credits, cost, utc_now()))
+            free = isinstance(self.model, ReplayModelService) if kind == 'model' else isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
+            try:
+                if not free and cost is None:
+                    raise ValueError('Paid research requires known AED prices and a shared case operating budget')
+                reservation = reserve_budget(connection, case_id, action_id, 'research_' + kind, '0' if free else cost)
+            except ValueError as exc:
+                connection.execute("UPDATE market_research SET status='limit',reason=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?", (str(exc),utc_now(),case_id))
+                return None
+            connection.execute('''INSERT INTO research_actions(id,case_id,request_key,kind,status,input_json,reserved_units,charged_units,reserved_credits,charged_credits,cost_aed,started_at,budget_reservation_id)
+                VALUES (?,?,?,?,'running',?,?,?,?,?,?,?,?)''', (action_id, case_id, request_key, kind, json_text(action_input), units, units, credits, credits, cost, utc_now(), reservation))
             return action_id
 
     def _cost(self, state, *, credits=0, input_units=0, output_units=0):
         price = state.get('price_rates')
         if not price: return None
         tool, model_in, model_out = map(Decimal, price)
-        return str((tool * credits + (model_in * input_units + model_out * output_units) / 1_000_000).quantize(Decimal('.000001')))
+        return str((tool * credits + (model_in * input_units + model_out * output_units) / 1_000_000).quantize(Decimal('.000001'), rounding=ROUND_CEILING))
 
     def _model_request(self, case_id, state):
         case = self.repository.require_case(case_id)

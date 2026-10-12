@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import pytest
 from fastapi.testclient import TestClient
 
 from conftest import create_case
@@ -174,6 +175,24 @@ def test_operator_recovery_is_limited_to_granted_cases(tmp_path) -> None:
         json={"reason": "Operator cannot make the buyer decision"},
         headers={"X-CSRF-Token": csrf},
     ).status_code == 403
+
+
+@pytest.mark.parametrize(('role','level','expected'),[('operator','operate',403),('buyer','operate',403),('buyer','owner',200)])
+def test_budget_reconciliation_requires_buyer_ownership_and_csrf(tmp_path,role,level,expected):
+    from saqr.controls.budget import reserve,settle
+    client=secure_client(tmp_path);repository=CaseRepository(client.app.state.database)
+    case=create_case(repository)
+    repository.add_evidence(case,{'claim_key':'billing','claim_type':'billing','value':'0 AED','evidence_status':'supported','source_label':'Reviewed fixture invoice','passage':'The final billed charge for this fixture is AED 0.'})
+    source=repository.evidence(case)[0]['id']
+    with repository.database.transaction() as connection:
+        reservation=reserve(connection,case,'fixture-uncertain','fixture','0');settle(connection,reservation)
+    _session,csrf=sign_in(client,subject='billing-reviewer',role=role,case_id=case,access_level=level)
+    url=f'/api/cases/{case}/operating-budget/{reservation}/reconcile'
+    payload={'actual_aed':'0','billing_evidence_id':source,'note':'Reviewed fixture final invoice'}
+    assert client.post(url,json=payload).status_code==403
+    assert client.post(url,json=payload,headers={'X-CSRF-Token':csrf}).status_code==expected
+    status=repository.database.fetch_one('SELECT status FROM budget_reservations WHERE id=?',(reservation,))['status']
+    assert status==('settled' if expected==200 else 'uncertain')
 
 
 def test_logout_requires_csrf_and_revokes_the_server_session(tmp_path) -> None:

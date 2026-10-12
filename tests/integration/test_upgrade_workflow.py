@@ -328,8 +328,11 @@ def test_reply_resumes_without_duplicate_quote_on_callback_retry(client):
     assert len([m for m in after["messages"] if m["direction"] == "inbound"]) == 1
     assert (
         after["latest_decision_package"]["recommendation"]["supplier_name"]
-        == "Fixture Supplier A"
+        == "Fixture Supplier B"
     )
+    row = next(r for r in after['latest_decision_package']['comparison'] if r['supplier_id'] == supplier['id'])
+    assert row['commercial_action'] == 'HOLD'
+    assert any('material commercial terms' in text for text in row['unknowns'])
     assert after["run"]["status"] == "waiting", after["run"]
 
 
@@ -469,6 +472,8 @@ def test_stop_cancels_all_pending_representations(client, repository):
 
 def test_replies_complete_the_run_and_raw_reply_requires_review(client, repository):
     case, url = setup_case(client)
+    reviewed_quote = next(q for q in case['quotations'] if q.get('commercial'))
+    reviewed_passage = next(e['passage'] for e in case['evidence'] if e['id'] == reviewed_quote['source_evidence_id'])
     client.post(url + "/continue")
     a = case["suppliers"][0]["id"]
     raw = {
@@ -487,14 +492,16 @@ def test_replies_complete_the_run_and_raw_reply_requires_review(client, reposito
             "event_type": "supplier_reply",
             "payload": {
                 "supplier_id": supplier["id"],
-                "body": "200 units at AED 400 each, delivery AED 800, lead 8 days, minimum 100.",
+                "body": reviewed_passage,
                 "quotation": {
                     "currency": "AED",
                     "quantity": 200,
-                    "unit_price": "400",
-                    "delivery_charge": "800",
+                    "unit_price": "410",
+                    "delivery_charge": "1200",
                     "lead_time_days": 8,
                     "minimum_order_quantity": 100,
+                    "valid_until": reviewed_quote['valid_until'],
+                    "commercial": reviewed_quote['commercial'],
                 },
             },
         }

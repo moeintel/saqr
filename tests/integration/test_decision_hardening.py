@@ -76,12 +76,15 @@ def test_malformed_currency_cannot_enter_a_quotation(client, currency):
 
 def test_flat_quotes_remain_goods_and_currency_is_normalized(client):
     case = client.post('/api/demo').json(); base = f"/api/cases/{case['id']}"
-    assert all(q['commercial'] is None for q in case['quotations'])
+    # The reviewed Supplier B fixture has full terms; the remaining quotes are flat.
+    assert sum(q['commercial'] is None for q in case['quotations']) == 4
     supplier = case['suppliers'][0]['id']
     source = next(e['id'] for e in case['evidence'] if e['supplier_id'] == supplier)
     result = client.post(base + '/quotations', json={'supplier_id': supplier, 'currency': 'aed', 'source_evidence_id': source})
     assert result.status_code == 201
-    assert next(q for q in result.json()['case']['quotations'] if q['id'] == result.json()['id'])['currency'] == 'AED'
+    saved = next(q for q in result.json()['case']['quotations'] if q['id'] == result.json()['id'])
+    assert saved['currency'] == 'AED'
+    assert saved['commercial'] is None
 
 
 def test_comparison_obeys_the_current_buyer_mandate(client):

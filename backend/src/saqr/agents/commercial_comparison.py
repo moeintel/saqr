@@ -9,6 +9,7 @@ from saqr.domain.models import GateStatus, QuoteValue, SupplierComparison
 from saqr.agents.qualification import evidence_gates, expired
 from saqr.contracts.commercial import CommercialOffer
 from saqr.agents.commercial_analysis import analyse_offer
+from saqr.agents.commercial_ranking import preference_scores, lifecycle_cost, rank
 from saqr.language.extraction.commercial import validate_sources
 
 
@@ -36,9 +37,12 @@ def compare(
     unreviewed_supplier_ids: set[str] | None = None,
     buyer_questions: list[str] | None = None,
     source_pages_by_document: dict[str, list[dict]] | None = None,
+    completion: dict | None = None,
 ) -> dict[str, Any]:
     rows: list[SupplierComparison] = []
     commercial_results: dict[str, dict] = {}
+    metrics = {}
+    completion = completion or {}
     for supplier in suppliers:
         quote = next(
             (item for item in quotations if item["supplier_id"] == supplier["id"]), None
@@ -47,6 +51,8 @@ def compare(
         gates, current_quote_source = evidence_gates(requirements, supplier["id"], evidence, quote)
 
         unknowns: list[str] = []
+        preferences, preference_unknowns = preference_scores(requirements, supplier["id"], evidence, quote)
+        unknowns.extend(preference_unknowns)
         if supplier["id"] in (unreviewed_supplier_ids or set()):
             unknowns.append("A supplier reply needs buyer review before relying on the recorded quotation")
         if buyer_questions:
@@ -70,6 +76,7 @@ def compare(
             if expired(quote.get("valid_until")):
                 unknowns.append("Quotation validity has expired; request current terms")
         elif quote:
+            unknowns.append("Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete")
             quote_value = QuoteValue(
                 quote["currency"],
                 _decimal(quote.get("unit_price")),
@@ -114,6 +121,9 @@ def compare(
         unknowns.extend(
             gate.label for gate in gates if gate.status is GateStatus.UNKNOWN
         )
+        tco, tco_unknowns = lifecycle_cost(completion.get("tco"), supplier["id"], evidence, quote_value.total if quote_value else None, quote_value.currency if quote_value else None)
+        unknowns.extend(tco_unknowns)
+        metrics[supplier["id"]] = {"preferences":preferences, "tco":tco, "cost":Decimal(tco["total"]) if tco and tco["total"] is not None else quote_value.total if quote_value else None}
         eligible = (
             bool(quote)
             and all(gate.status is GateStatus.PASS for gate in gates)
@@ -133,16 +143,15 @@ def compare(
             )
         )
 
-    eligible_rows = [row for row in rows if row.eligible and row.total is not None]
+    eligible_rows = rank(rows, metrics, completion.get("price_weight", 1))
     mixed_currencies = len({row.currency for row in eligible_rows}) > 1
-    eligible_rows.sort(key=lambda row: row.total)
     if len(eligible_rows) >= minimum_comparable_quotes and not mixed_currencies:
         selected = eligible_rows[0]
         status = "decision_ready"
         recommendation = {
             "supplier_id": selected.supplier_id,
             "supplier_name": selected.supplier_name,
-            "reason": "Lowest supported comparable total among suppliers that pass every mandatory gate.",
+            "reason": "Highest declared weighted score among suppliers that pass every mandatory gate; inspect criterion contributions and source evidence." if metrics[selected.supplier_id]["preferences"] else "Lowest supported lifecycle cost within the buyer-defined scope." if completion.get("tco") else "Lowest supported comparable total among suppliers that pass every mandatory gate.",
             "buyer_authority": "Buyer approval is still required. This is not an award or purchase.",
         }
     else:
@@ -157,6 +166,10 @@ def compare(
         }
     result_rows = [row.to_dict() for row in rows]
     for row in result_rows:
+        details = metrics[row["supplier_id"]]
+        row["preferences"] = details["preferences"]
+        row["tco"] = details["tco"]
+        row["ranking"] = details.get("ranking")
         analysis = commercial_results.get(row["supplier_id"])
         if analysis:
             row["commercial"] = analysis
@@ -172,4 +185,3 @@ def compare(
         "recommendation": recommendation,
         "authority": AUTHORITY,
     }
-

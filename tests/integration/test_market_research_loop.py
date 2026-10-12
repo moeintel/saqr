@@ -7,7 +7,9 @@ from saqr.storage.database import json_text, read_json
 from saqr.workflows.market_research import ResearchFlow, research_view
 
 
-class Tools:
+from saqr.integrations.search.replay import ReplaySearchAdapter
+
+class Tools(ReplaySearchAdapter):
     provider = 'replay'
     def __init__(self): self.calls = []
     def execute(self, kind, **kwargs):
@@ -15,7 +17,7 @@ class Tools:
         return {'sources':[{'url':'https://example.com/services', 'title':'Example services', 'text':'Example Studio provides photography in Abu Dhabi.', 'type':'page' if kind == 'read' else 'search_excerpt'}], 'links':[], 'credits':1}
 
 
-class Planner:
+class Planner(ReplayModelService):
     def __init__(self): self.calls = []
     def complete(self, request):
         import json

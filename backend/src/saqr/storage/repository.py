@@ -72,6 +72,12 @@ class CaseRepository:
     def allows_case(self, case_id: str) -> bool:
         return self.allowed_case_ids is None or case_id in self.allowed_case_ids
 
+    def _validate_requirement_sources(self, connection, case_id, requirements):
+        for requirement in requirements:
+            evidence_id = requirement.get('source_evidence_id')
+            if evidence_id and not connection.execute('SELECT id FROM evidence WHERE id=? AND case_id=?', (evidence_id,case_id)).fetchone():
+                raise ValueError('Requirement source must be evidence retained in this case')
+
     def create_case(
         self,
         *,
@@ -91,6 +97,7 @@ class CaseRepository:
         now = utc_now()
         requirement_id = new_id("req")
         with self.database.transaction() as connection:
+            self._validate_requirement_sources(connection, case_id, requirements)
             connection.execute(
                 """
                 INSERT INTO cases(
@@ -894,6 +901,9 @@ class CaseRepository:
 
     def get_case_view(self, case_id: str) -> dict[str, Any]:
         case = self.require_case(case_id)
+        from saqr.controls.budget import budget_view
+        with self.database.read_snapshot() as connection:
+            case["operating_budget"] = budget_view(connection, case_id)
         case["authority_versions"] = self.authority_versions(case_id)
         case["requirement_versions"] = self.requirement_versions(case_id)
         case["requirements"] = (
@@ -1082,6 +1092,9 @@ class CaseRepository:
                 "cost": model.get("cost"), "estimated_cost_aed": row["cost_aed"], "usage_state": row["usage_state"],
                 "charged_units": row["charged_units"]})
         general_calls = self.database.fetch_all("SELECT id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at FROM model_calls WHERE case_id=? ORDER BY created_at DESC LIMIT 100", (case_id,))
+        from saqr.controls.budget import budget_view
+        with self.database.read_snapshot() as connection:
+            case_budget = budget_view(connection, case_id)
         return {
             "scope": "local",
             "case": {
@@ -1091,6 +1104,7 @@ class CaseRepository:
                 "authority_version": case["active_authority_version"],
                 "run": run,
             },
+            "operating_budget": case_budget,
             "agent_activity": self.agent_activity({**case, "context_fingerprint": self.context_fingerprint(case_id)}),
             "actions": self.database.fetch_all(
                 """SELECT id,actor_role,action_type,status,authority_check,
@@ -1124,6 +1138,7 @@ class CaseRepository:
         case = self.require_case(case_id)
         now = utc_now()
         with self.database.transaction() as connection:
+            self._validate_requirement_sources(connection, case_id, requirements)
             case = dict(
                 connection.execute(
                     "SELECT * FROM cases WHERE id=?", (case_id,)
@@ -1773,7 +1788,7 @@ class CaseRepository:
             if not supplier_id or row["supplier_id"] == supplier_id
         ]
         inputs = {
-            "commercial_controls_revision": "2026-10-09-integration-repairs",
+            "commercial_controls_revision": "2026-10-12-case-budget-and-weighted-ranking",
             "version": case["active_requirement_version"],
             "stopped": case["stopped_at"],
             "mandate": case["mandate"],

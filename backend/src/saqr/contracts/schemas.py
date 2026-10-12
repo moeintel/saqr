@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from saqr.contracts.commercial import CommercialOffer
 
 
@@ -141,11 +141,37 @@ class MandateInput(BaseModel):
     operating_budget: str = "0"
     purchase_authority: Literal[False] = False
 
+    @field_validator('operating_budget')
+    @classmethod
+    def valid_budget(cls, value):
+        from saqr.controls.budget import amount
+        return str(amount(value))
+
+
+class TCOComponent(StrictInput):
+    key: str = Field(min_length=1, max_length=80)
+    label: str = Field(min_length=1, max_length=160)
+    period: Literal['one_time', 'annual']
+
+
+class TCOScope(StrictInput):
+    years: float = Field(gt=0, le=100, allow_inf_nan=False)
+    components: list[TCOComponent] = Field(min_length=1, max_length=20)
+
+    @field_validator('components')
+    @classmethod
+    def unique_components(cls, values):
+        if len({v.key for v in values}) != len(values):
+            raise ValueError('TCO component keys must be unique')
+        return values
+
 
 class CompletionInput(BaseModel):
     minimum_qualified_suppliers: int = Field(default=2, ge=1, le=20)
     minimum_comparable_quotes: int = Field(default=2, ge=1, le=20)
     require_all_mandatory_supported: Literal[True] = True
+    price_weight: float = Field(default=1, gt=0, le=1000, allow_inf_nan=False)
+    tco: TCOScope | None = None
 
 
 class PortfolioWarning(BaseModel):
@@ -180,6 +206,41 @@ class RequirementInput(BaseModel):
     mandatory: bool
     operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
     unit: str | None = None
+    weight: float | None = Field(default=None, gt=0, le=1000, allow_inf_nan=False)
+    value_type: Literal['text','number','boolean'] | None = None
+    tolerance: float | None = Field(default=None, ge=0, le=1e9, allow_inf_nan=False)
+    source_evidence_id: str | None = Field(default=None, max_length=160)
+    source_note: str | None = Field(default=None, max_length=500)
+    valid_until: str | None = None
+
+    @field_validator('valid_until')
+    @classmethod
+    def valid_requirement_date(cls, value):
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        return parsed.replace(tzinfo=parsed.tzinfo or UTC).isoformat()
+
+    @model_validator(mode='after')
+    def typed_value(self):
+        from decimal import Decimal
+        if self.operator == 'true' and self.value is not True:
+            raise ValueError('A Required rule needs Boolean true; use Equals for a false condition')
+        if self.value_type == 'boolean' and not isinstance(self.value,bool):
+            raise ValueError('A boolean requirement needs true or false')
+        if self.value_type == 'text' and not isinstance(self.value,str):
+            raise ValueError('A text requirement needs text')
+        if self.value_type == 'number' and (isinstance(self.value,bool) or not isinstance(self.value,(int,float)) or not Decimal(str(self.value)).is_finite()):
+            raise ValueError('A numeric requirement needs a finite number')
+        if self.value_type == 'number' and self.operator not in {'equals','lte','gte'}:
+            raise ValueError('Numeric values need equals/at-most/at-least rules')
+        if self.value_type == 'boolean' and self.operator not in {'equals','true'}:
+            raise ValueError('Boolean values need equals/required rules')
+        if self.tolerance is not None and (self.value_type != 'number' or self.operator not in {'equals','lte','gte'}):
+            raise ValueError('An absolute tolerance requires an explicit numeric equals/at-most/at-least rule')
+        if self.value_type in {'text','boolean'} and self.operator in {'lte','gte'}:
+            raise ValueError('At-most/at-least rules need numeric values')
+        return self
 
 
 class IntakeInterpretationInput(BaseModel):
@@ -232,6 +293,18 @@ class AuthorityRevision(BaseModel):
     completion: CompletionInput
     reason: str = Field(min_length=3, max_length=500)
     expected_version: int = Field(ge=1)
+
+
+class BudgetReconciliationInput(StrictInput):
+    actual_aed: str
+    billing_evidence_id: str = Field(min_length=1, max_length=160)
+    note: str = Field(min_length=3, max_length=500)
+
+    @field_validator('actual_aed')
+    @classmethod
+    def valid_actual(cls, value):
+        from saqr.controls.budget import amount
+        return str(amount(value))
 
 
 class SupplierInput(BaseModel):
