@@ -210,12 +210,12 @@ def test_writing_bounds_context_and_rejects_oversized_input_before_model_call(re
 
 
 def test_failed_writing_keeps_provider_usage(repository):
-    class BilledFailure:
+    class BilledFailure(ReplayModelService):
         def complete(self, request):
             raise ModelUnavailable("Malformed billed response", attribution={"provider":"fixture", "model_id":"fixture-model",
                 "input_units":700,"output_units":80,"latency_ms":10})
     case = create_case(repository)
-    draft = CaseFlow(repository, model=BilledFailure()).generate_draft(case, dict(surface="brief",request_key="failure",input_text="Draft"))
+    draft = CaseFlow(repository, model=BilledFailure({})).generate_draft(case, dict(surface="brief",request_key="failure",input_text="Draft"))
     assert draft["status"] == "failed"
     call = repository.system_record(case)["model_calls"][0]
     assert call["input_units"] == 700 and call["output_units"] == 80

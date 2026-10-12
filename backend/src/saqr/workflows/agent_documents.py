@@ -89,7 +89,7 @@ def analyse_document(repository, model, case_id, agent, payload):
         try:
             offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
                 buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
-                buyer_instruction=payload.get('instruction',''))
+                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'])
         except (ValueError, TypeError) as exc:
             attribution = getattr(exc, 'model_attribution', {})
             _record_model_call(repository, case_id, attribution or {
@@ -124,9 +124,9 @@ def analyse_document(repository, model, case_id, agent, payload):
 
 def _record_model_call(repository, case_id, attribution, status, error=None):
     repository.database.execute("""INSERT INTO model_calls
-        (id,case_id,provider,model_id,model_version,prompt_version,status,error,latency_ms,input_units,output_units,cost,created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (id,case_id,provider,model_id,model_version,prompt_version,status,error,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (new_id('model'),case_id,attribution['provider'],attribution.get('model_id') or 'not_configured',
          attribution.get('model_version'),attribution.get('prompt_version','commercial-extraction-v1'),status,
          error[:800] if error else None,attribution.get('latency_ms'),attribution.get('input_units'),
-         attribution.get('output_units'),attribution.get('cost'),utc_now()))
+         attribution.get('output_units'),attribution.get('cost'),utc_now(),attribution.get('budget_reservation_id')))

@@ -10,22 +10,34 @@ export const AUTHORITY_ACTIONS = [
 ];
 
 export function authorityPayload(form, caseData) {
-  const data = new FormData(form);
+  const data = form instanceof FormData ? form : new FormData(form);
   const named = data.get("recipient_mode") === "named";
   const recipients = named
     ? [...new Set(String(data.get("allowed_recipients") || "").split("\n").map((value) => value.trim()).filter(Boolean))]
     : [];
   if (named && recipients.length === 0) throw new Error("Enter at least one exact supplier name for the restricted recipient rule.");
+  const componentText = String(data.get('tco_components') || '').trim();
+  const tco = data.has('tco_components') ? (componentText ? {
+    years: Number(data.get('tco_years')),
+    components: componentText.split('\n').map(line => {
+      const parts = line.split('|').map(value => value.trim());
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !['annual','one_time'].includes(parts[2])) throw new Error('Each lifecycle component needs: key | label | annual or one_time.');
+      return {key:parts[0],label:parts[1],period:parts[2]};
+    }),
+  } : null) : caseData.completion?.tco || null;
   return {
     mandate: {
       allowed_actions: data.getAll("allowed_action"),
       allowed_recipients: recipients,
       max_follow_ups: Number(data.get("max_follow_ups")),
       max_negotiation_rounds: Number(data.get("max_negotiation_rounds")),
-      operating_budget: caseData.mandate.operating_budget || "0",
+      operating_budget: data.has("operating_budget") ? String(data.get("operating_budget")) : caseData.mandate.operating_budget || "0",
       purchase_authority: false,
     },
     completion: {
+      ...caseData.completion,
+      price_weight: data.has("price_weight") ? Number(data.get("price_weight")) : caseData.completion?.price_weight || 1,
+      tco,
       minimum_qualified_suppliers: Number(data.get("minimum_qualified_suppliers")),
       minimum_comparable_quotes: Number(data.get("minimum_comparable_quotes")),
       require_all_mandatory_supported: true,
@@ -49,16 +61,20 @@ export function renderAuthority(caseData) {
   return `<section id="case-authority" class="case-authority" aria-labelledby="authority-heading">
     <div class="section-heading"><div><span class="eyebrow">BUYER CONTROL · VERSION ${e(caseData.active_authority_version || 1)}</span><h2 id="authority-heading">Working limits</h2><p>These saved limits define permitted work. Buying, awarding, paying and signing remain yours.</p></div><div><button class="text-button" type="button" data-action="open-activity">View limit history →</button><button class="text-button" type="button" data-action="open-system-record">Technical record →</button></div></div>
     <div class="authority-summary"><div><span>Supplier recipients</span><strong>${named ? `${mandate.allowed_recipients.length} exact supplier ${mandate.allowed_recipients.length === 1 ? "name" : "names"}` : "Any supplier added to this case"}</strong><small>Local sandbox only · no external send</small></div><div><span>Follow-ups / revised offers</span><strong>${e(mandate.max_follow_ups ?? 0)} / ${e(mandate.max_negotiation_rounds ?? 0)} per supplier</strong><small>Current limits</small></div><div><span>Completion</span><strong>${e(completion.minimum_qualified_suppliers ?? "?")} qualified · ${e(completion.minimum_comparable_quotes ?? "?")} comparable</strong><small>All mandatory conditions need support</small></div></div>
+    <p class="authority-note">Operating budget: AED ${e(mandate.operating_budget || "0")} · ${caseData.operating_budget ? `committed AED ${e(caseData.operating_budget.committed_aed)}; available AED ${e(caseData.operating_budget.remaining_aed)}${caseData.operating_budget.needs_reconciliation ? "; includes held or unresolved usage" : ""}.` : "Usage not loaded."}</p>
     <p class="authority-note">${e(decisions)} ${pending ? `${pending} outbound message ${pending === 1 ? "is" : "are"} pending and will be rechecked before dispatch.` : "No outbound message is pending."} No purchase, award, payment or signature authority is delegated.</p>
     <details class="authority-editor"><summary>Edit limits for future work</summary>
       <form id="authority-form">
         <fieldset class="authority-actions"><legend>Routine actions Saqr may take</legend>${AUTHORITY_ACTIONS.map(([name, label]) => `<label class="checkbox-label"><input type="checkbox" name="allowed_action" value="${name}" ${(mandate.allowed_actions || []).includes(name) ? "checked" : ""}> ${e(label)}</label>`).join("")}</fieldset>
         <div class="authority-grid"><label>Supplier recipient rule<select name="recipient_mode"><option value="case" ${named ? "" : "selected"}>Any supplier added to this case · sandbox only</option><option value="named" ${named ? "selected" : ""}>Only the exact supplier names below</option></select></label><label>Exact supplier names · one per line<textarea name="allowed_recipients" rows="2" ${named ? "" : "disabled"}>${e((mandate.allowed_recipients || []).join("\n"))}</textarea></label><label>Follow-ups per supplier<input name="max_follow_ups" type="number" min="0" max="5" required value="${e(mandate.max_follow_ups ?? 0)}"></label><label>Revised-offer rounds per supplier<input name="max_negotiation_rounds" type="number" min="0" max="5" required value="${e(mandate.max_negotiation_rounds ?? 0)}"></label><label>Minimum qualified suppliers<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${e(completion.minimum_qualified_suppliers ?? 2)}"></label><label>Minimum comparable quotations<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${e(completion.minimum_comparable_quotes ?? 2)}"></label></div>
+        <div class="authority-grid"><label>Operating budget · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(mandate.operating_budget || '0')}"></label><label>Commercial cost weight<input name="price_weight" type="number" min="0.001" max="1000" step="any" required value="${e(completion.price_weight || 1)}"></label><label>Lifecycle horizon · years<input name="tco_years" type="number" min="0.001" max="100" step="any" value="${e(completion.tco?.years || '')}"></label></div>
+        <label>Lifecycle cost components · optional<textarea name="tco_components" rows="3" placeholder="maintenance | Maintenance | annual">${e((completion.tco?.components || []).map(c => `${c.key} | ${c.label} | ${c.period}`).join('\n'))}</textarea></label><p class="small-note">One component per line: key | label | annual or one_time. Every supplier needs current evidence of its amount, currency and whether it is included in the offer. Blank keeps comparison on offer totals. Lifecycle costs are undiscounted; no inflation is assumed. Preferences use the weights in Review requirements.</p>
         <label>Reason for amendment<input name="reason" required minlength="3" maxlength="500" placeholder="Explain what changed for this case"></label>
-        <p class="small-note">The change is versioned. Older drafts and comparisons become stale; pending sends are rechecked and cancelled if their recorded context no longer matches. Operating spend control is not active in this local build.</p>
+        <p class="small-note">The change is versioned. Older drafts and comparisons become stale; pending sends are rechecked and cancelled if their recorded context no longer matches. Paid work reserves the shared AED budget before execution. Missing prices or uncertain charges can block further paid work; no live provider is enabled by saving these limits.</p>
         <button class="button button-primary" type="submit" ${caseData.status === "stopped" ? "disabled" : ""}>Save authority version ${e((caseData.active_authority_version || 1) + 1)}</button><p class="form-error" role="alert" hidden></p>
       </form>
     </details>
+    ${[...(caseData.operating_budget?.legacy_usage_unknown ? [{id:'legacy',kind:'all historical usage',status:'uncertain',charged_aed:'unknown'}] : []), ...(caseData.operating_budget?.reservations || [])].filter(r=>['uncertain','overrun'].includes(r.status)).map(r=>`<details class="authority-editor"><summary>Reconcile ${e(r.kind)} · held AED ${e(r.charged_aed)}</summary><form data-budget-reservation="${e(r.id)}"><p>Confirm the final billed amount from reviewed evidence. For historical usage, review all earlier case model and research charges and enter their aggregate AED total. This records a buyer reconciliation; it does not retry the provider request.</p><label>Actual final charge · AED<input name="actual_aed" type="number" min="0" step="any" required></label><label>Reviewed billing evidence<select name="billing_evidence_id" required><option value="">Choose reviewed billing evidence</option>${(caseData.evidence||[]).filter(evidence=>evidence.evidence_status==='supported'&&evidence.claim_type==='billing').map(evidence=>`<option value="${e(evidence.id)}">${e(evidence.source_label)}</option>`).join('')}</select></label><label>Review note<input name="note" required minlength="3" maxlength="500"></label><button type="submit" class="button button-primary">Record reconciled charge</button><p class="form-error" role="alert" hidden></p></form></details>`).join('')}
     <details class="authority-history"><summary>Limit history · ${(caseData.authority_versions || []).length} ${current ? `· Latest: ${e(current.reason)}` : ""}</summary><ol>${(caseData.authority_versions || []).map((item) => `<li><strong>v${e(item.version)}</strong> · ${e(item.reason)} · ${e(item.created_at)}</li>`).join("")}</ol></details>
   </section>`;
 }

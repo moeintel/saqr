@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 from saqr.integrations.search.reader import ControlledPageReader
-from saqr.model_service.service import ModelResponse, UnavailableModelService
+from saqr.model_service.service import ModelResponse, UnavailableModelService, ReplayModelService
 from saqr.storage.database import json_text
 from saqr.workflows.market_research import ResearchFlow, research_view
 from saqr.workflows.research_retrieval import select_passages
@@ -12,7 +12,9 @@ URL = 'https://studio.example.com/services'
 PASSAGE = 'Harbour Studio provides university event photography across Abu Dhabi. Two photographers can be requested for five-hour assignments. Availability and edited-image delivery must be confirmed.'
 
 
-class HypotheticalSearch:
+from saqr.integrations.search.replay import ReplaySearchAdapter
+
+class HypotheticalSearch(ReplaySearchAdapter):
     provider = 'replay'
     def __init__(self):
         self.calls = []
@@ -28,7 +30,7 @@ class HypotheticalSearch:
         return {'sources':[{'url':URL,'title':'Harbour Studio — hypothetical','text':'University event photography in Abu Dhabi. Inspect the page for details.','type':'search_excerpt'}], 'links':[], 'credits':1}
 
 
-class HypotheticalModel:
+class HypotheticalModel(ReplayModelService):
     model_id = 'hypothetical-replay'
     def __init__(self): self.calls=[]
     def complete(self, request):

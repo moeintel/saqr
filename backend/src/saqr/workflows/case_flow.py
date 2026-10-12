@@ -19,6 +19,7 @@ from saqr.model_service.service import (
     ModelUnavailable,
     configured_model,
     model_attribution,
+    complete_with_budget,
 )
 from saqr.controls.mandate import validate_action
 from saqr.workflows.actions import record_action
@@ -164,7 +165,7 @@ class CaseFlow:
         )
         response = None
         try:
-            response = self.model.complete(request)
+            response = complete_with_budget(self.model, request, repository=self.repository, operation_key=draft_id)
             body = (
                 response.content.get("text")
                 if isinstance(response.content, dict)
@@ -191,8 +192,8 @@ class CaseFlow:
                 (body, json_text(cited), json_text(metadata), utc_now(), draft_id),
             )
             self.repository.database.execute(
-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at)
-                VALUES (?,?,?,?,?,?,'succeeded',?,?,?,?,?)""",
+                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+                VALUES (?,?,?,?,?,?,'succeeded',?,?,?,?,?,?)""",
                 (
                     new_id("model"),
                     case_id,
@@ -205,6 +206,7 @@ class CaseFlow:
                     response.output_units,
                     response.cost,
                     utc_now(),
+                    response.budget_reservation_id,
                 ),
             )
         except (ModelUnavailable, ValueError, TypeError) as exc:
@@ -216,11 +218,11 @@ class CaseFlow:
             attribution = model_attribution(response) if response is not None else getattr(exc, "attribution", {})
             self.repository.database.execute(
                 """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,error,
-                   latency_ms,input_units,output_units,cost,created_at) VALUES (?,?,?,?,?,?,'failed',?,?,?,?,?,?)""",
+                   latency_ms,input_units,output_units,cost,created_at,budget_reservation_id) VALUES (?,?,?,?,?,?,'failed',?,?,?,?,?,?,?)""",
                 (new_id("model"), case_id, attribution.get("provider", type(self.model).__name__),
                  attribution.get("model_id", getattr(self.model, "model_id", "not_configured")),
                  attribution.get("model_version"), request.prompt_version, message, attribution.get("latency_ms"),
-                 attribution.get("input_units"), attribution.get("output_units"), attribution.get("cost"), utc_now()),
+                 attribution.get("input_units"), attribution.get("output_units"), attribution.get("cost"), utc_now(), attribution.get("budget_reservation_id")),
             )
         self.repository.audit(
             case_id,
@@ -342,7 +344,7 @@ class CaseFlow:
         )
         response = None
         try:
-            response = self.model.complete(model_request)
+            response = complete_with_budget(self.model, model_request)
             proposal = IntakeProposal.model_validate(response.content).model_dump()
             all_keys = [item["key"] for item in proposal["requirements"]] + [
                 item["key"] for item in proposal["unresolved_questions"]
@@ -365,8 +367,8 @@ class CaseFlow:
             metadata = model_attribution(response)
             self.repository.database.execute(
                 """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,
-                latency_ms,input_units,output_units,cost,created_at)
-                VALUES (?,NULL,?,?,?,?, 'succeeded',?,?,?,?,?)""",
+                latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+                VALUES (?,NULL,?,?,?,?, 'succeeded',?,?,?,?,?,?)""",
                 (
                     new_id("model"),
                     response.provider,
@@ -378,6 +380,7 @@ class CaseFlow:
                     response.output_units,
                     response.cost,
                     utc_now(),
+                    response.budget_reservation_id,
                 ),
             )
             return {
@@ -389,6 +392,7 @@ class CaseFlow:
                 "notice": "Saqr proposed this structure from the request. The buyer must review and confirm it before a case exists.",
             }
         except (ModelUnavailable, ValueError, TypeError, KeyError) as exc:
+            fallback['notice'] += f" Reason: {str(exc)[:800]}"
             self.repository.database.execute(
                 """INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,error,created_at)
                 VALUES (?,NULL,?,?,?,'failed',?,?)""",
@@ -621,6 +625,7 @@ class CaseFlow:
         latest_quotes = self.repository.latest_quotations(case_id)
         result = compare(
             requirements=requirement_record["requirements"],
+            completion=view["completion"],
             suppliers=view["suppliers"],
             quotations=latest_quotes,
             source_pages_by_document={
@@ -1142,6 +1147,12 @@ class CaseFlow:
         )
 
         standard_evidence: dict[str, str] = {}
+        reviewed_b_passage = (
+            "Quoted chair model states compliance with EN 1335. "
+            "200 units at AED 410 each, total 82000. Delivery AED 1200. "
+            "Tax AED 0. Payment due on delivery. Valid until 2999-12-31. "
+            "Grand total AED 83200 including tax."
+        )
         for supplier_id, label in (
             (supplier_a, "A"),
             (supplier_b, "B"),
@@ -1156,7 +1167,7 @@ class CaseFlow:
                     "value": "EN 1335",
                     "evidence_status": "supplier_stated",
                     "source_label": f"Development fixture quotation {label}",
-                    "passage": "Quoted chair model states compliance with EN 1335.",
+                    "passage": reviewed_b_passage if label == "B" else "Quoted chair model states compliance with EN 1335.",
                     "scope": "quoted_model",
                     "version": 1,
                     "confidentiality": "case",
@@ -1262,6 +1273,27 @@ class CaseFlow:
                 "delivery_charge": "1200",
                 "lead_time_days": 8,
                 "minimum_order_quantity": 100,
+                "valid_until": "2999-12-31T00:00:00+00:00",
+                "commercial": {
+                    "currency": "AED",
+                    "currency_source": {"page": 1, "excerpt": "AED 410"},
+                    "quoted_subtotal": "83200", "quoted_grand_total": "83200",
+                    "quoted_total_basis": "including_tax",
+                    "total_source": {"page": 1, "excerpt": "Grand total AED 83200 including tax."},
+                    "lines": [
+                        {"id": "chairs", "category": "Goods", "description": "Task chairs",
+                         "quantity": "200", "unit": "units", "rate_basis": "quantity", "unit_rate": "410", "quoted_total": "82000",
+                         "source": {"page": 1, "excerpt": "200 units at AED 410 each, total 82000."}},
+                        {"id": "delivery", "category": "Delivery", "description": "Delivery",
+                         "rate_basis": "fixed", "unit_rate": "1200", "source": {"page": 1, "excerpt": "Delivery AED 1200."}},
+                    ],
+                    "charges": [{"description": "Explicit fixture tax", "kind": "tax", "amount": "0",
+                                 "source": {"page": 1, "excerpt": "Tax AED 0."}}],
+                    "conditions": [
+                        {"kind": "other", "text": "Payment due on delivery.", "source": {"page": 1, "excerpt": "Payment due on delivery."}},
+                        {"kind": "validity", "text": "Valid until 2999-12-31.", "source": {"page": 1, "excerpt": "Valid until 2999-12-31."}},
+                    ],
+                },
                 "terms": {
                     "revision_reason": "Supplier confirmed improved lead time and price."
                 },

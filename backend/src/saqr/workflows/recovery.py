@@ -19,6 +19,11 @@ def recover(
 
     workflow = flow or CaseFlow(repository, mailbox=mailbox)
     now = utc_now()
+    # A lost provider response keeps the full reservation. Five minutes exceeds
+    # the bounded model/research request timeout and permits explicit billing review.
+    for row in repository.database.fetch_all("SELECT id,case_id FROM budget_reservations WHERE status='reserved' AND datetime(created_at)<datetime('now','-5 minutes')"):
+        if repository.allows_case(row['case_id']):
+            repository.database.execute("UPDATE budget_reservations SET status='uncertain',settled_at=? WHERE id=? AND status='reserved'", (now,row['id']))
     pending = repository.database.fetch_all(
         """SELECT case_id FROM case_runs WHERE status='queued'
         OR (status='running' AND lease_until<?) OR (status='waiting' AND next_due_at<=?)""",

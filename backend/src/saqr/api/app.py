@@ -24,6 +24,7 @@ from saqr.contracts.schemas import (
     AcademicReviewerInput,
     AcademicRunInput,
     AuthorityRevision,
+    BudgetReconciliationInput,
     CaseAccessInput,
     CaseCreate,
     CompletionInput,
@@ -221,7 +222,7 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if method == "GET":
                 return "case:view", case_id
-            if suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
+            if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
                 return "case:control", case_id
             return "case:operate", case_id
         return "authenticated", None
@@ -951,6 +952,15 @@ def create_app(
             payload.expected_version,
         )
         return {"authority_version": version, "case": repository.get_case_view(case_id)}
+
+    @app.post('/api/cases/{case_id}/operating-budget/{reservation_id}/reconcile')
+    def reconcile_budget(case_id: str, reservation_id: str, payload: BudgetReconciliationInput, repository: Repo):
+        from saqr.controls.budget import reconcile, reconcile_legacy
+        if reservation_id == 'legacy':
+            reconcile_legacy(repository,case_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
+        else:
+            reconcile(repository,case_id,reservation_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
+        return repository.get_case_view(case_id)['operating_budget']
 
     @app.post("/api/demo", status_code=201)
     def create_demo(

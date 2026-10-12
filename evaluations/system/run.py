@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
+import argparse
 import resource
-import shutil
 import statistics
+import sqlite3
 import tempfile
 import time
 from datetime import UTC, datetime
@@ -26,7 +27,7 @@ def percentile(values: list[float], proportion: float) -> float:
     return ordered[min(len(ordered) - 1, round((len(ordered) - 1) * proportion))]
 
 
-def main() -> None:
+def main(*, output_path: Path | None = None) -> None:
     case_count = 25
     started = time.perf_counter()
     latencies: list[float] = []
@@ -48,7 +49,9 @@ def main() -> None:
                 duplicate_results += 1
             supplier_id = repository.suppliers(case_id)[0]["id"]
             intent_key = f"fixture-send-{index}"
-            stage_message(repository, case_id=case_id, supplier_id=supplier_id, intent_key=intent_key, payload={"fixture": True})
+            stage_message(repository, case_id=case_id, supplier_id=supplier_id, intent_key=intent_key,
+                          payload={"subject": "Development fixture clarification",
+                                   "body": "Development replay only. Please confirm the current quoted terms."})
             staged.append(intent_key)
             latencies.append((time.perf_counter() - case_started) * 1000)
 
@@ -61,7 +64,8 @@ def main() -> None:
         restart_case_count = len(reopened.list_cases())
 
         backup = root / "backup.db"
-        shutil.copy2(root / "saqr.db", backup)
+        with sqlite3.connect(root / "saqr.db") as source, sqlite3.connect(backup) as destination:
+            source.backup(destination)
         restored = CaseRepository(Database(backup))
         restored_case_count = len(restored.list_cases())
 
@@ -99,11 +103,13 @@ def main() -> None:
             "cost": {"model_calls": 0, "model_cost": "0", "mailbox": "local_sandbox"},
             "claim_limit": "Local structured replay only; no external deployment, provider load or supplier waiting time was measured.",
         }
-    output = ROOT / "results" / "local_replay_results.json"
+    output = output_path if output_path is not None else ROOT / "results" / "local_replay_results.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Run the labelled local Production replay")
+    parser.add_argument("--output", type=Path, help="Save verification output separately from published results")
+    main(output_path=parser.parse_args().output)

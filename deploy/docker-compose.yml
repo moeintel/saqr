@@ -4,7 +4,7 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
     ports:
-      - "4310:4310"
+      - "127.0.0.1:4310:4310"
     volumes:
       - ../var:/app/var
     restart: unless-stopped

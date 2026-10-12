@@ -1232,6 +1232,12 @@ form .checkbox-label {
   border-bottom: 1px solid var(--line);
   margin-bottom: 14px;
 }
+
+#tab-content .requirement-row > .requirement-details {
+  grid-column: 1 / -1;
+  flex-basis: 100% !important;
+  min-width: 0;
+}
 .requirement-row .text-button {
   justify-self: start;
 }
@@ -3109,7 +3115,7 @@ input:focus-visible {
   box-shadow: 0 8px 30px rgb(25 39 33 / 4%);
 }
 .comparison-table {
-  min-width: 1050px;
+  min-width: 960px;
   table-layout: fixed;
 }
 .comparison-table .comparison-supplier { width: 21%; }
@@ -3125,6 +3131,11 @@ input:focus-visible {
 .comparison-table td {
   padding: 13px 12px;
 }
+.comparison-table .comparison-ranking td { padding-top: 0; }
+.ranking-breakdown summary { color: var(--teal); cursor: pointer; }
+.ranking-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding-top: 12px; }
+.ranking-details p { margin: 0; padding: 10px; background: var(--surface); }
+.ranking-details small { display: block; margin-top: 5px; }
 .comparison-table .supplier-link {
   display: block;
   color: var(--ink);
