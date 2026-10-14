@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 
 import pytest
 
@@ -198,3 +199,55 @@ def test_historical_unknown_usage_needs_an_explicit_billing_baseline(client):
     assert result.json()['committed_aed']=='2' and not result.json()['legacy_usage_unknown']
     assert client.post(url,json=payload).status_code==409
     assert repo.database.fetch_one("SELECT provider FROM model_calls WHERE id='legacy-call'")['provider']=='old-provider'
+
+
+@pytest.mark.parametrize('reported', [None, True, 1.5, -1, '100'])
+@pytest.mark.parametrize('position', [0, 1])
+def test_case_model_unknown_or_invalid_usage_keeps_charge_held(repository, prices, reported, position):
+    case=create_case(repository);mandate(repository,case,'2')
+    units=[100,50];units[position]=reported
+    model=PaidFixture(units=tuple(units))
+    response=complete_with_budget(model,request(case),repository=repository,operation_key='unknown-usage')
+    assert response.content['reply']=='Fixture reply' and response.cost_aed is None
+    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
+    assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
+    with pytest.raises(ModelUnavailable,match='uncertain charges'):
+        complete_with_budget(model,request(case),repository=repository,operation_key='later-call')
+    assert model.calls==1
+
+
+@pytest.mark.parametrize('units', [(None,50), (100,None)])
+def test_research_missing_usage_keeps_charge_held_without_invalid_count_failure(repository, prices, units):
+    case=create_case(repository);mandate(repository,case,'2');model=PaidFixture(units=units)
+    flow=ResearchFlow(repository,model,ReplaySearchAdapter([]))
+    flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi',
+                    'depth':'standard','request_key':'missing-usage','max_requests':12,'minutes':5})
+    result=flow.step(case)
+    assert result['status']=='diminishing_returns' and result['usage']['estimated'] is True
+    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
+    assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
+    with pytest.raises(ModelUnavailable,match='uncertain charges'):
+        complete_with_budget(model,request(case),repository=repository,operation_key='later-call')
+    assert model.calls==1
+
+
+@pytest.mark.parametrize('units,exact,rounded', [
+    ((1,0), '0.0000005', '0.000001'),
+    ((0,0), '0', '0'),
+])
+def test_case_and_research_preserve_existing_cost_rounding(repository, prices, monkeypatch, units, exact, rounded):
+    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0.5')
+    case=create_case(repository);mandate(repository,case,'2')
+    response=complete_with_budget(PaidFixture(units=units),request(case),
+                                  repository=repository,operation_key='exact-cost')
+    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
+    assert row['status']=='settled' and Decimal(row['charged_aed'])==Decimal(exact)
+    assert Decimal(response.cost_aed)==Decimal(exact)
+
+    research_case=create_case(repository);mandate(repository,research_case,'2')
+    flow=ResearchFlow(repository,PaidFixture(units=units),ReplaySearchAdapter([]))
+    flow.start(research_case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi',
+                             'depth':'standard','request_key':'rounded-cost','max_requests':12,'minutes':5})
+    assert flow.step(research_case)['status']=='diminishing_returns'
+    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(research_case,))
+    assert row['status']=='settled' and Decimal(row['charged_aed'])==Decimal(rounded)
