@@ -14,7 +14,10 @@ from saqr.workflows.research_intake import CATEGORIES, GUIDANCE, intake_request,
 from saqr.workflows.research_retrieval import select_passages
 from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.tavily import public_url
-from saqr.model_service.service import ModelRequest, UnavailableModelService, ReplayModelService, model_attribution
+from saqr.model_service.service import (
+    ModelRequest, UnavailableModelService, ReplayModelService, model_attribution,
+    valid_usage_count, model_cost_aed,
+)
 from saqr.integrations.search.replay import ReplaySearchAdapter
 from saqr.controls.budget import reserve as reserve_budget, settle as settle_budget
 from saqr.storage.database import json_text, read_json, utc_now
@@ -301,7 +304,7 @@ class ResearchFlow:
                 decision = ResearchIntake.model_validate(response.content) if intake else ResearchDecision.model_validate(response.content)
                 result = {'decision': decision.model_dump(), 'model': model_attribution(response)}
                 reported_units = (response.input_units, response.output_units)
-                if any(n is not None and (not isinstance(n, int) or isinstance(n, bool) or n < 0) for n in reported_units):
+                if any(n is not None and not valid_usage_count(n) for n in reported_units):
                     raise ValueError('Invalid reported model usage')
                 if all(n is not None for n in reported_units):
                     actual_units = response.input_units + response.output_units
@@ -323,7 +326,7 @@ class ResearchFlow:
             else:
                 result = self._tool(kind, pending, case_id)
                 reported_credits = result.get('credits')
-                if reported_credits is not None and (not isinstance(reported_credits, int) or isinstance(reported_credits, bool) or reported_credits < 0):
+                if reported_credits is not None and not valid_usage_count(reported_credits):
                     raise ValueError('Invalid reported search credits')
                 actual_credits = reported_credits if reported_credits is not None else credits
                 usage_state = 'reported' if result.get('credits') is not None else 'estimated'
@@ -420,7 +423,7 @@ class ResearchFlow:
         price = state.get('price_rates')
         if not price: return None
         tool, model_in, model_out = map(Decimal, price)
-        return str((tool * credits + (model_in * input_units + model_out * output_units) / 1_000_000).quantize(Decimal('.000001'), rounding=ROUND_CEILING))
+        return str((tool * credits + model_cost_aed(model_in, model_out, input_units, output_units)).quantize(Decimal('.000001'), rounding=ROUND_CEILING))
 
     def _model_request(self, case_id, state):
         case = self.repository.require_case(case_id)

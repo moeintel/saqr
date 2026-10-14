@@ -76,6 +76,16 @@ class ReplayModelService:
         )
 
 
+def valid_usage_count(value: Any) -> bool:
+    """Whether a reported count is a nonnegative integer, excluding Boolean values."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def model_cost_aed(input_rate, output_rate, input_units, output_units):
+    """Calculate exact AED cost; the caller owns rounding and settlement policy."""
+    return (input_rate * input_units + output_rate * output_units) / 1_000_000
+
+
 def complete_with_budget(model: ModelService, request: ModelRequest, *, repository=None, operation_key=None) -> ModelResponse:
     """Use explicit free replay or reserve the priced case request before calling.
 
@@ -101,7 +111,7 @@ def complete_with_budget(model: ModelService, request: ModelRequest, *, reposito
         # UTF-8 bytes plus schema and envelope overhead deliberately overestimate
         # tokenized input. Output is bounded by the actual provider request.
         input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
-        maximum = (prices[0] * input_bound + prices[1] * request.max_output_tokens) / 1_000_000
+        maximum = model_cost_aed(prices[0], prices[1], input_bound, request.max_output_tokens)
         with repository.database.transaction() as connection:
             reservation = reserve(connection, request.case_id, operation_key, request.task, maximum)
     except (ValueError, KeyError, InvalidOperation) as exc:
@@ -115,8 +125,8 @@ def complete_with_budget(model: ModelService, request: ModelRequest, *, reposito
     try:
         response = model.complete(request)
         units = (response.input_units, response.output_units)
-        known = all(isinstance(n, int) and not isinstance(n, bool) and n >= 0 for n in units)
-        actual = (prices[0] * units[0] + prices[1] * units[1]) / 1_000_000 if known else None
+        known = all(valid_usage_count(n) for n in units)
+        actual = model_cost_aed(prices[0], prices[1], *units) if known else None
         with repository.database.transaction() as connection:
             settle(connection, reservation, actual)
         if known and (units[0] > input_bound or units[1] > request.max_output_tokens):
