@@ -191,12 +191,8 @@ class PortfolioResponse(BaseModel):
     warnings: list[PortfolioWarning] = Field(default_factory=list)
 
 
-class PortfolioSearchResponse(BaseModel):
-    as_of: str
-    data_class: Literal["recorded", "fixture"]
-    query: str
-    groups: dict[str, list[dict[str, Any]]]
-    totals: dict[str, int]
+# Shared typed search response; kept import-compatible for API consumers.
+from saqr.contracts.search import SearchResponse as PortfolioSearchResponse
 
 
 class RequirementInput(BaseModel):

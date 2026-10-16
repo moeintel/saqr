@@ -34,3 +34,29 @@ html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem { position:relative
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::before { left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::after { display:none; }
 html[data-sidebar-mode='icons'] .sidebar-brand-row>.sidebar-toggle { grid-column:1;grid-row:2;align-self:center;margin-top:0; }
+
+/* Subtle recessed finish on the original core; lettering stays untouched. */
+html :is(.saqr-home,.pa-logo-preview) .saqr-home-lockup .saqr-home-emblem,
+html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup .saqr-home-emblem {
+  opacity:1;
+  filter:drop-shadow(-.65px -.65px .35px color-mix(in srgb,var(--saqr-mark-ink) 38%,transparent)) drop-shadow(.7px .9px .3px color-mix(in srgb,white 82%,transparent));
+}
+html :is(.saqr-home,.pa-logo-preview) .saqr-home-lockup .saqr-home-emblem::before {
+  background:color-mix(in srgb,var(--saqr-mark-ink) 16%,var(--paper));
+}
+:is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) :is(.saqr-home,.pa-logo-preview) .saqr-home-lockup .saqr-home-emblem {
+  filter:drop-shadow(-.7px -.7px .45px #0009) drop-shadow(.6px .8px .3px #ffffff45);
+}
+
+/* Reduced-animation logo choice: immediate depth feedback without movement. */
+html .saqr-home:active .saqr-home-lockup .saqr-home-emblem {
+  filter:drop-shadow(-1px -1.2px .5px color-mix(in srgb,var(--saqr-mark-ink) 52%,transparent)) drop-shadow(.4px .6px .2px #ffffffa6);
+  transition-duration:0ms;
+}
+html .saqr-home:active .saqr-home-lockup .saqr-home-emblem::before {
+  background:color-mix(in srgb,var(--saqr-mark-ink) 22%,var(--paper));
+  transition-duration:0ms;
+}
+:is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .saqr-home:active .saqr-home-lockup .saqr-home-emblem {
+  filter:drop-shadow(-1px -1.2px .5px #000c) drop-shadow(.4px .6px .2px #ffffff33);
+}

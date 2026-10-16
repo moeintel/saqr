@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-16",
+  "approval": "User approved the engraved-button preview.",
+  "goal": "Tactile click feedback on the existing engraved Home logo",
+  "approved_changes": [
+    "Append the exact reviewed native :active CSS: deeper engraving while pressed, 1px falcon press, 160ms release.",
+    "Retain the fixed Saqr lettering, original logo shape/geometry and existing Home link.",
+    "Respect OS and saved reduced motion: immediate shading without translate/transition.",
+    "Apply via shared brand CSS across app, Settings and AI project.",
+    "Synchronize brand authority, preserve previous version and run frontend checks."
+  ],
+  "exclusions": [
+    "New navigation behavior",
+    "New persistent button background or border",
+    "Wordmark changes",
+    "Agent layout/data",
+    "Backend/token accounting",
+    "Live AI calls",
+    "Commit/push"
+  ],
+  "preserve": [
+    "Existing navigation busy/draft guards and modified-click behavior",
+    "Selected themes, current agent styling and spacing",
+    "Real token history, failures, retries and unknown usage",
+    "Existing quality checks"
+  ],
+  "verification": [
+    "Focused frontend Home/brand/layout tests",
+    "Frontend syntax, full tests and build",
+    "Browser Home link, click/keyboard, theme and reduced-motion checks",
+    "Read-only saved preference and complete usage projection equality"
+  ],
+  "implementation_note": {
+    "discovery": "workspace-appearance.css suppresses page-chrome transitions with !important.",
+    "required_adjustment": "A narrowly scoped !important exception on the four approved Home-logo transition declarations enables the reviewed 160ms release and instant press.",
+    "scope": "No new behavior; fulfills the approved effect. Both OS and saved reduced motion remain excluded from the transition rules."
+  }
+}

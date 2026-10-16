@@ -14,6 +14,7 @@ from typing import Any
 from uuid import uuid4
 
 from saqr.storage.database import Database, json_text, read_json, utc_now
+from saqr.contracts.search import SearchError, SearchResponse, SearchScope, match_text, normalize_query
 
 
 PORTFOLIO_STAGES = (
@@ -523,7 +524,7 @@ class CaseRepository:
             if (case["data_label"] == "development_fixture") == (data_class == "fixture")
         ]
         output = []
-        query = (q or "").strip().casefold()
+        query = match_text((q or "").strip())
         for case in cases:
             if case_id and case["id"] != case_id:
                 continue
@@ -569,7 +570,7 @@ class CaseRepository:
             ):
                 continue
             if query and not any(
-                query in str(value or "").casefold()
+                query in match_text(value)
                 for value in (case["id"], case["title"], case["category"], case["jurisdiction"])
             ):
                 continue
@@ -579,7 +580,7 @@ class CaseRepository:
     def portfolio(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
-        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
             data_class, region=region, stage=stage, state=state, q=q,
@@ -590,6 +591,8 @@ class CaseRepository:
             "state": state, "q": (q or "").strip(), "case_id": case_id,
             "limit": limit,
         }
+        if _search_rows:
+            return {"items": cases, "as_of": as_of}
         page, next_cursor, _ = self._portfolio_page(
             cases, filters=filters, limit=limit, cursor=cursor,
             as_of=as_of, time_key="updated_at",
@@ -656,7 +659,7 @@ class CaseRepository:
     def portfolio_suppliers(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
-        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
             data_class, region=region, stage=stage, state=state,
@@ -682,7 +685,7 @@ class CaseRepository:
                    WHERE direction='inbound' AND status='needs_review' GROUP BY supplier_id"""
             )
         }
-        query = (q or "").strip().casefold()
+        query = match_text((q or "").strip())
         items = []
         for row in rows:
             case = by_id.get(row["case_id"])
@@ -691,7 +694,7 @@ class CaseRepository:
             if row["data_label"] == "development_fixture" and data_class != "fixture":
                 continue
             if query and not any(
-                query in str(value or "").casefold()
+                query in match_text(value)
                 for value in (row["id"], row["name"], row["website"], row["case_title"])
             ):
                 continue
@@ -708,6 +711,8 @@ class CaseRepository:
             "state": state, "q": (q or "").strip(), "case_id": case_id,
             "limit": limit,
         }
+        if _search_rows:
+            return {"items": items, "as_of": as_of}
         page, next_cursor, _ = self._portfolio_page(
             items, filters=filters, limit=limit, cursor=cursor,
             as_of=as_of, time_key="updated_at",
@@ -721,7 +726,7 @@ class CaseRepository:
     def portfolio_quotations(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
-        case_id: str | None = None, limit: int = 50, cursor: str | None = None,
+        case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
             data_class, region=region, stage=stage, state=state,
@@ -765,11 +770,11 @@ class CaseRepository:
                 "review_state": "needs_review", "received_at": row["created_at"],
                 "destination": {"case_id": row["case_id"], "view": "suppliers", "supplier_id": row["supplier_id"]},
             })
-        query = (q or "").strip().casefold()
+        query = match_text((q or "").strip())
         if query:
             items = [
                 item for item in items if any(
-                    query in str(item.get(key) or "").casefold()
+                    query in match_text(item.get(key))
                     for key in (
                         "id", "case_title", "supplier_name", "subject", "body",
                         "currency", "unit_price", "terms",
@@ -783,6 +788,8 @@ class CaseRepository:
         }
         for item in items:
             item["sort_time"] = item.get("received_at") or item.get("created_at")
+        if _search_rows:
+            return {"items": items, "as_of": as_of}
         page, next_cursor, _ = self._portfolio_page(
             items, filters=filters, limit=limit, cursor=cursor,
             as_of=as_of, time_key="sort_time",
@@ -831,7 +838,7 @@ class CaseRepository:
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
         case_id: str | None = None,
-        limit: int = 50, cursor: str | None = None,
+        limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
             data_class, region=region, stage=stage, state=state,
@@ -841,7 +848,7 @@ class CaseRepository:
         suppliers = {
             row["id"]: row["name"] for row in self.database.fetch_all("SELECT id,name FROM suppliers")
         }
-        query = (q or "").strip().casefold()
+        query = match_text((q or "").strip())
         items = []
         for row in self.database.fetch_all(
             """SELECT * FROM evidence WHERE confidentiality='reusable'
@@ -853,17 +860,21 @@ class CaseRepository:
                 continue
             decoded = self._decode_json_fields(row, "value_json")
             if query and not any(
-                query in str(decoded.get(key) or "").casefold()
+                query in match_text(decoded.get(key))
                 for key in ("claim_key", "source_label", "passage", "value")
             ):
                 continue
             valid_until = row.get("valid_until")
             if not valid_until:
                 freshness_warning = "No expiry supplied; recheck required."
-            elif valid_until <= as_of:
-                freshness_warning = "Recorded validity has expired; recheck required."
             else:
-                freshness_warning = None
+                try:
+                    expiry = datetime.fromisoformat(valid_until)
+                    expiry = expiry.replace(tzinfo=expiry.tzinfo or UTC).astimezone(UTC)
+                    as_instant = datetime.fromisoformat(as_of).astimezone(UTC)
+                    freshness_warning = "Recorded validity has expired; recheck required." if expiry <= as_instant else None
+                except (ValueError, TypeError):
+                    freshness_warning = "Validity could not be read; recheck required."
             items.append({
                 **decoded, "case_title": case["title"],
                 "category": case["category"], "jurisdiction": case["jurisdiction"],
@@ -877,6 +888,8 @@ class CaseRepository:
             "state": state, "q": (q or "").strip(), "case_id": case_id,
             "limit": limit,
         }
+        if _search_rows:
+            return {"items": items, "as_of": as_of}
         page, next_cursor, _ = self._portfolio_page(
             items, filters=filters, limit=limit, cursor=cursor,
             as_of=as_of, time_key="created_at",
@@ -886,6 +899,83 @@ class CaseRepository:
             "counts": {"permitted_observations": len(items)}, "items": page,
             "total": len(items), "next_cursor": next_cursor, "warnings": [],
         }
+
+    def search(self, *, q: str, scope: SearchScope, type: str = "all", limit: int = 5, cursor: str | None = None) -> dict[str, Any]:
+        """Return typed pages of authorized matches, with changed-data detection.
+
+        Candidate sets and projections share one SQLite read snapshot. Continuation
+        rechecks access and the complete matching-data fingerprint; it never mixes
+        changed sets or accepts a cursor from another query/scope/group.
+        """
+        query = normalize_query(q)
+        kinds = ("cases", "suppliers", "quotations", "knowledge")
+        if type not in ("all", *kinds) or not 1 <= limit <= 20 or (cursor and type == "all"):
+            raise SearchError("Choose one result group when continuing search.", "search_cursor_invalid")
+        params = scope.model_dump()
+        groups = []
+        with self.database.read_snapshot():
+            as_of = utc_now()
+            for group in kinds if type == "all" else (type,):
+                read = {"cases": self.portfolio, "suppliers": self.portfolio_suppliers,
+                        "quotations": self.portfolio_quotations, "knowledge": self.portfolio_knowledge}[group]
+                rows = read(**params, q=query, _search_rows=True)["items"]
+                rows.sort(key=lambda row: (str(row.get("sort_time") or row.get("updated_at") or row.get("created_at") or ""), str(row["id"])), reverse=True)
+                items = [self._search_result(group, row) for row in rows]
+                snapshot = hashlib.sha256(json_text(items).encode()).hexdigest()
+                identity = hashlib.sha256(json_text({"q": query, "scope": params, "group": group, "limit": limit}).encode()).hexdigest()
+                start = 0
+                if cursor:
+                    try:
+                        data = json.loads(base64.urlsafe_b64decode(cursor + "=" * (-len(cursor) % 4)))
+                        if data["identity"] != identity or data["version"] != 1:
+                            raise ValueError
+                        if data["snapshot"] != snapshot:
+                            raise SearchError("Saved records or access changed. Refresh this search before loading more.", "search_changed", 409)
+                        start = next(i + 1 for i, item in enumerate(items) if item["key"] == data["after"])
+                    except SearchError:
+                        raise
+                    except (ValueError, TypeError, KeyError, StopIteration, UnicodeDecodeError, binascii.Error) as exc:
+                        raise SearchError("This search page no longer matches the query and filters. Refresh the search.", "search_cursor_invalid") from exc
+                page = items[start:start + limit]
+                next_cursor = None
+                if start + len(page) < len(items) and page:
+                    payload = {"version": 1, "identity": identity, "snapshot": snapshot, "after": page[-1]["key"]}
+                    next_cursor = base64.urlsafe_b64encode(json_text(payload).encode()).decode().rstrip("=")
+                groups.append({"kind": group, "items": page, "total": len(items), "next_cursor": next_cursor, "snapshot_key": snapshot})
+        return SearchResponse.model_validate({"query": query, "scope": params, "groups": groups, "as_of": as_of}).model_dump()
+
+    @staticmethod
+    def _search_result(group: str, row: dict[str, Any]) -> dict[str, Any]:
+        kind = {"cases": "case", "suppliers": "supplier", "quotations": "quotation", "knowledge": "evidence"}[group]
+        if row.get("item_type") == "raw_reply":
+            kind = "reply"
+        target = {"kind": kind, "case_id": row.get("case_id") or row["id"]}
+        if kind in ("supplier", "quotation", "reply"):
+            target["supplier_id"] = row["id"] if kind == "supplier" else row["supplier_id"]
+        if kind in ("quotation", "reply", "evidence"):
+            target[{"quotation": "quotation_id", "reply": "message_id", "evidence": "evidence_id"}[kind]] = row["id"]
+        value = row.get("body") or row.get("subject") or row.get("passage") or row.get("value") or row.get("terms")
+        if isinstance(value, dict):
+            value = "; ".join(f"{key.replace('_', ' ')}: {val}" for key, val in value.items() if val not in (None, "", [], {}))
+        elif isinstance(value, list):
+            value = "; ".join(str(v) for v in value if v not in (None, "", [], {}))
+        excerpt = " ".join(str(value).split()) if value not in (None, "", [], {}) else None
+        if excerpt and len(excerpt) > 240:
+            excerpt = excerpt[:237] + "…"
+        freshness = None
+        if kind == "evidence":
+            warning = row.get("freshness_warning")
+            freshness = {"state": "expired" if warning and "expired" in warning else "unknown" if warning or not row.get("valid_until") else "valid_until", "valid_until": row.get("valid_until"), "warning": warning}
+        title = row.get("title") or row.get("name") or row.get("supplier_name") or row["id"]
+        if kind == "evidence":
+            title = str(row.get("claim_key") or "Source claim").replace("_", " ")
+        elif kind == "reply":
+            title = row.get("subject") or "Supplier reply"
+        return {"key": f"{kind}:{row['id']}", "kind": kind,
+                "title": str(title),
+                "context": str(row.get("case_title") or row.get("category") or "Saved sourcing case"),
+                "source_label": row.get("source_label"), "support_state": row.get("evidence_status"),
+                "freshness": freshness, "revision": row.get("revision"), "excerpt": excerpt, "target": target}
 
     def get_case(self, case_id: str) -> dict[str, Any] | None:
         if not self.allows_case(case_id):

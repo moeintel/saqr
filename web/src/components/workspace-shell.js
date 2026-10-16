@@ -95,6 +95,7 @@ export function renderWorkspaceHeader(options={}) {
 export function workspaceHeading(state,commandHeading={}) {
   const agent=state.agentName;
   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
+  if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Saved work remains available from the sidebar.'};
   if (state.page==='case') return {eyebrow:'Saqr / Cases',title:currentTitle(state.current||{}),description:'Saved case · existing evidence, current state and buyer authority.'};
   if (state.page==='settings') {
     const def=settingsPages[state.settingsPage]||settingsPages.appearance;

@@ -1,3 +1,4 @@
+import {createSavedSearchController} from '../src/components/saved-search.js';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ function navigation({ confirm = false } = {}) {
     document: { getElementById: id => nodes[id] },
     window: { matchMedia: () => ({ matches: false }), scrollTo() {}, confirm: () => confirm },
     history: { state: {} }, localStorage: { getItem: () => null },
-    AGENTS: [], api: {}, setTimeout: () => 1, clearTimeout() {}, calls,
+    AGENTS: [], api: {}, createSavedSearchController, setTimeout: () => 1, clearTimeout() {}, calls,
   });
   const source = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8')
     .replace(/^import[\s\S]*?;\n/gm, '')

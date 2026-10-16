@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-16",
+  "approval": "User instructed fix all after the independent review identified exactly R1-R3.",
+  "goal": "Close the three independently reproduced search gaps without changing saved records, token accounting, themes, permissions or search corpus.",
+  "success": [
+    "Missing/revoked/failed/conflicting record history renders a bounded unavailable destination; prior editable controls and source drawer are hidden, stale failures ignored and newly started edits retained with the matching old URL.",
+    "Timezone offsets are compared as UTC instants; search/portfolio/source inspector/evidence register agree. Existing date-only/timezone-free UTC interpretation retained. Missing or unreadable validity stays unknown; stored evidence is not rewritten.",
+    "Browser/API use one explicit edge-whitespace set and NFC; 2\u2013200 codepoint validation retained. Allfive mounts use the same active-query predicate, including whitespace-only input.",
+    "Focused regressions, full backend/frontend checks and independent recheck pass before application."
+  ],
+  "required_synchronization": [
+    "app boot/history error boundary, unavailable shared header and polling guard",
+    "backend search normalization and portfolio freshness projection",
+    "shared search controller and allfive mounts; source inspector and case evidence register validity display",
+    "shared normalization/validity fixtures, regression tests, cache versions and implementation record"
+  ],
+  "excluded": [
+    "No AI/model calls or paid services",
+    "No database migration, source-date rewrite, token ledger change, changed quality/permission/buyer controls or broader search corpus",
+    "No branding artwork/theme changes, phone/tablet work, commit or push"
+  ],
+  "before_after": [
+    {
+      "finding": "R1",
+      "before": "popstate evaluates recordTargetFromParams outside catch and only shows a global error after load failure.",
+      "after": "boot and popstate call openCaseLocation(params), which guards parsing/loading and renders an unavailable destination on current failure."
+    },
+    {
+      "finding": "R2",
+      "before": "valid_until <= as_of compares strings.",
+      "after": "Parsed timezone-aware datetimes are normalized to UTC and compared as instants; invalid legacy strings yield an unknown warning."
+    },
+    {
+      "finding": "R3",
+      "before": "JavaScript trim and Python strip disagree; mount predicates also use trim.",
+      "after": "Both use the explicit whitespace union, and every shared search mount uses normalizeSearchQuery."
+    }
+  ],
+  "preservation": "Complete pre-change source manifest and copied candidate retained outside repository; only reviewed files can be applied after checksum verification."
+}

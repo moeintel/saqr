@@ -1,3 +1,4 @@
+import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261016-review-fixes';
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 
@@ -86,7 +87,7 @@ function quotationRows(items) {
     const conditions = reply
       ? item.subject
       : [item.lead_time_days != null ? `${item.lead_time_days} days` : null, item.minimum_order_quantity != null ? `MOQ ${item.minimum_order_quantity}` : null].filter(Boolean).join(" · ") || "No delivery conditions captured";
-    return `<button class="portfolio-row quotation-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="${reply ? "suppliers" : "decision"}" ${item.supplier_id ? `data-supplier="${e(item.supplier_id)}"` : ""}>
+    return `<button class="portfolio-row quotation-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="suppliers" ${reply ? `data-message="${e(item.id)}"` : `data-quotation="${e(item.id)}"`} ${item.supplier_id ? `data-supplier="${e(item.supplier_id)}"` : ""}>
       <span class="portfolio-state-mark" data-tone="${reply ? "attention" : "recorded"}" aria-hidden="true"></span>
       <span><small>${reply ? "SUPPLIER REPLY" : `QUOTATION · REVISION ${item.revision}`}</small><strong>${e(item.supplier_name)}</strong><em>${e(item.case_title)}</em></span>
       <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.commercial?.quoted_grand_total ?? item.unit_price ?? "price not supplied")}${item.commercial ? ({before_tax:" · before tax",including_tax:" · includes tax",unknown:" · tax basis unconfirmed"}[item.commercial.quoted_total_basis || "unknown"]) : ""}`}</strong>${buyerPlanningText(item) ? `<em class="buyer-planning-context">${e(buyerPlanningText(item))}</em>` : ""}<em>${e(conditions)}</em></span>
@@ -106,16 +107,6 @@ function knowledgeRows(items) {
   </button>`).join("");
 }
 
-function searchResults(search) {
-  if (!search) return "";
-  const groups = Object.entries(search.groups).filter(([, items]) => items.length);
-  if (!groups.length) return `<section class="portfolio-search-results"><header><span class="eyebrow">SAVED-RECORD SEARCH</span><h2>No recorded result</h2></header><p>No saved case, supplier, quotation or permitted observation matches “${e(search.query)}”. External market discovery was not run.</p></section>`;
-  return `<section class="portfolio-search-results"><header><div><span class="eyebrow">SAVED-RECORD SEARCH</span><h2>Results for “${e(search.query)}”</h2></div><small>Deterministic local search · no model call</small></header>${groups.map(([group, items]) => `<div class="portfolio-search-group"><h3>${e(group)} · ${search.totals[group]}</h3>${items.slice(0, 5).map((item) => {
-    const context = item.case_title || item.category || item.execution?.label || "Recorded sourcing item";
-    return `<button type="button" data-case="${e(item.case_id || item.id)}" data-view="${e(item.destination?.view || "desk")}" ${item.destination?.supplier_id ? `data-supplier="${e(item.destination.supplier_id)}"` : ""}><strong>${e(item.title || item.name || item.supplier_name || item.claim_key || item.id)}</strong><span>${e([context, item.snippet].filter(Boolean).join(" · "))}</span></button>`;
-  }).join("")}</div>`).join("")}</section>`;
-}
-
 export function renderPortfolioWorkspace(page, payload, options = {}) {
   const summary = payload?.summary;
   const data = page === "cases" ? (payload?.data || summary) : payload?.data;
@@ -123,16 +114,16 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
   const rows = page === "cases" ? caseRows(items)
     : page === "suppliers" ? supplierRows(items)
       : page === "quotations" ? quotationRows(items) : knowledgeRows(items);
-  return `<div class="portfolio-workspace" data-page="${e(page)}">
-    <div class="page-toolbar"><form class="portfolio-search" role="search"><label for="portfolio-search-input">Search saved sourcing records</label><div><input id="portfolio-search-input" name="q" type="search" minlength="2" maxlength="200" value="${e(options.query || "")}" placeholder="Case, supplier, quotation or evidence"><button type="submit">Search</button></div><small>Searches saved records only. Market discovery remains a controlled case action.</small></form></div>
+  return `<div class="portfolio-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
+    ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
     ${environmentBar(summary, options.error)}
     ${portfolioFilters(options)}
-    ${searchResults(payload?.search)}
+    ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
     ${compactCounts(summary, data, page)}
-    <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} matching ${page === "knowledge" ? "observations" : page}</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
+    <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} ${page === "knowledge" ? "observations" : page} in this view</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
       ${rows || `<div class="portfolio-empty"><h3>No recorded ${e(page)} match this view.</h3><p>Change the search or open a sourcing case. Missing data is not replaced with demo content.</p></div>`}
       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
       ${data?.next_cursor ? `<div class="portfolio-pagination"><span>${items.length} of ${data.total} records shown</span><button type="button" data-action="portfolio-more">Load next 50</button></div>` : ""}
-    </section>
+    </section>`}
   </div>`;
 }

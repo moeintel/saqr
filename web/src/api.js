@@ -18,7 +18,8 @@ async function request(path, options = {}) {
       headers,
       credentials: "same-origin",
     });
-  } catch {
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
     throw new Error(
       "The Saqr server could not be reached. Your saved case is retained.",
     );
@@ -32,7 +33,7 @@ async function request(path, options = {}) {
       : typeof payload?.detail === "string"
         ? payload.detail
         : `Request failed (${response.status}).`;
-    throw new Error(detail);
+    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code});
   }
   return payload;
 }
@@ -83,7 +84,7 @@ export const api = {
   portfolioQuotations: (params = {}) => request(queryPath("/api/portfolio/quotations", params)),
   portfolioActivity: (params = {}) => request(queryPath("/api/portfolio/activity", params)),
   portfolioKnowledge: (params = {}) => request(queryPath("/api/portfolio/knowledge", params)),
-  search: (q, params = {}) => request(queryPath("/api/search", { ...params, q })),
+  search: (q, params = {}, options = {}) => request(queryPath("/api/search", { ...params, q }), options),
   getCase: (id) => request(casePath(id)),
   getKnowledge: (id) => request(`${casePath(id)}/knowledge`),
   createCase: (body) => send("/api/cases", body),

@@ -1,3 +1,4 @@
+import {createSavedSearchController} from '../src/components/saved-search.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 import {syncWorkspaceControls} from '../src/components/workspace-controls.js';
 import test from 'node:test';
@@ -34,7 +35,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
     document:{getElementById:id=>nodes[id],documentElement:{dataset:{appearance:'light'}},querySelectorAll:()=>[nodes['introduction-theme']]},
     syncWorkspaceControls,
     window:{matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>confirm},
-    history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],
+    history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],createSavedSearchController,
     api:{updatePreferences:async changes=>{calls.push(changes);return updatePreferences ? updatePreferences(changes) : {values:changes};}},
     renderIntroduction,setTimeout:()=>1,clearTimeout(){},calls,
   });

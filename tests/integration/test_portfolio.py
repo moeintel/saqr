@@ -144,11 +144,11 @@ def test_portfolio_supplier_quote_reply_and_knowledge_destinations_are_source_li
 
     search = client.get("/api/search", params={"q": "Bright Frame"})
     assert search.status_code == 200
-    assert search.json()["totals"]["suppliers"] == 1
-    assert search.json()["groups"]["suppliers"][0]["id"] == supplier["id"]
+    assert next(group for group in search.json()["groups"] if group["kind"]=="suppliers")["total"] == 1
+    assert next(group for group in search.json()["groups"] if group["kind"]=="suppliers")["items"][0]["target"]["supplier_id"] == supplier["id"]
     evidence_search = client.get("/api/search", params={"q": "Supplier quotation"}).json()
-    knowledge_result = evidence_search["groups"]["knowledge"][0]
-    assert knowledge_result["snippet"].startswith("AED 2,500")
+    knowledge_result = next(group for group in evidence_search["groups"] if group["kind"]=="knowledge")["items"][0]
+    assert knowledge_result["excerpt"].startswith("AED 2,500")
     assert "passage" not in knowledge_result
 
 
