@@ -1,0 +1,62 @@
+{
+  "status": "Required local checks passed; safe branch push and draft pull request authorized.",
+  "tested_commit": "152309a",
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 490,
+    "failed": 0,
+    "warnings": 1,
+    "warning": "Existing Starlette/httpx TestClient deprecation.",
+    "network": "Autouse socket connect guard; provider credentials removed; uv dependency resolution offline.",
+    "databases": "Per-test temporary paths."
+  },
+  "web": [
+    {
+      "command": "npm run check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "passed": 341,
+      "failed": 0
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0
+    }
+  ],
+  "publication_audit": {
+    "files_scanned": 358,
+    "configured_secret_literal_matches": 0,
+    "strong_credential_pattern_matches": 0,
+    "credential_literal_assignments": "Only explicit fixture/test values found.",
+    "screenshots_OCR_checked": 59,
+    "screenshot_credential_or_private_identifier_flags": 0,
+    "runtime_candidate_files": 0
+  },
+  "reconciliation": {
+    "incoming": "e491d13",
+    "conflicts": [
+      "backend/src/saqr/model_service/service.py",
+      "backend/src/saqr/workflows/market_research.py"
+    ],
+    "resolution": "Keep checkpoint content: incoming helpers, call sites and tests are already present; retain AccountedModelService and strict SQLite count bound.",
+    "cost_helper_ast": "identical to incoming",
+    "working_files_changed_from_checkpoint": []
+  },
+  "preservation": {
+    "original_changed_files_sha256_equal_after_merge_and_tests": 358,
+    "private_pre_operation_git_bundle": "Retained locally",
+    "runtime_files": "Not staged, migrated, moved or removed by this operation."
+  },
+  "additional_whitespace_check": {
+    "exit_code": 2,
+    "scope": "Historical logs, patches, locked Markdown hard breaks and one existing trailing-space test line were retained exactly. This is separate from the required passing syntax, test and build checks."
+  },
+  "limits": [
+    "Local checks do not establish production readiness or research quality results.",
+    "No live AI, supplier or paid-service calls.",
+    "Only review documentation is added after the tested commit."
+  ]
+}

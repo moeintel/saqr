@@ -1,0 +1,2154 @@
+{
+  "initial_head": "272ec656c92e9696ebe3154b81eee8fe293e428c",
+  "checkpoint": "e8bd2bc",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "status": " M",
+      "sha256": "5d8c3e254afb8f10a5f126053b7977cedba8646463cec9e64e31fe5fa22ae05b",
+      "bytes": 552
+    },
+    {
+      "path": ".gitignore",
+      "status": " M",
+      "sha256": "ad453279a408b781d4884795e75e3f8341528be19fe9717fa2e2d0d3c312e25e",
+      "bytes": 258
+    },
+    {
+      "path": "AGENTS.md",
+      "status": " M",
+      "sha256": "bdde7c9f6c25e66ec0a15f309ccb5382eeb184a654687256193f4780a44798e5",
+      "bytes": 3535
+    },
+    {
+      "path": "README.md",
+      "status": " M",
+      "sha256": "763ab864b606b37d6d563f80bb0a80d00df1e3ebfde2c651842712419a93bdd4",
+      "bytes": 19946
+    },
+    {
+      "path": "backend/README.md",
+      "status": " M",
+      "sha256": "bbe65fbe6054e34725cad507744c6717a963bb9319fa9f45aec0abadacb5d4f9",
+      "bytes": 14230
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "status": " M",
+      "sha256": "ea9ef6937248029458c5cd53fb8fbd13d64f9281691a0836c2d59fb36fa27bbb",
+      "bytes": 59593
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "status": " M",
+      "sha256": "bb0df42642b6b195dbcca6f5a4569336046f04f7a8b1f8e69f30f27697f409fa",
+      "bytes": 8029
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "status": " M",
+      "sha256": "02e9d4e04d52f49f7563cd7fe9936c5cc62ba93c6e7b098c8bad9eb4802d3eab",
+      "bytes": 7212
+    },
+    {
+      "path": "backend/src/saqr/contracts/schemas.py",
+      "status": " M",
+      "sha256": "696b3fae7b2b54e777b33ea2aefcf27878abbaffb4e47d53d54400af675ce0d7",
+      "bytes": 16033
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "status": " M",
+      "sha256": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+      "bytes": 22224
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "status": " M",
+      "sha256": "c946d9a54a3f16888396cf2811d2822a0f4962f15fbac2695a3cc09be8256518",
+      "bytes": 8031
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "status": " M",
+      "sha256": "61ee0d5ba369327f69869e2442fa994ec16f9412946ab785aa0e8d4d9defe96b",
+      "bytes": 20600
+    },
+    {
+      "path": "backend/src/saqr/storage/database.py",
+      "status": " M",
+      "sha256": "bb115232d2b553891d4a6806e43554caba9dddd83bdc3f3b504426d14a7b5317",
+      "bytes": 5783
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "status": " M",
+      "sha256": "ab096ab94da58b94dea4c6f4bfe9db1667b6d96210cdc3e59f40c5b0d17a2f13",
+      "bytes": 98435
+    },
+    {
+      "path": "backend/src/saqr/worker.py",
+      "status": " M",
+      "sha256": "e99cd0cfedef479a7c426cb7c1d3c825b38ada03cba0d8cab7f32397d4d219aa",
+      "bytes": 1763
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "status": " M",
+      "sha256": "a3f170d8e95aed392280d6ab4095f512f963467f3b9248b687ea8cb7ae01c8f8",
+      "bytes": 10604
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "status": " M",
+      "sha256": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+      "bytes": 10063
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "status": " M",
+      "sha256": "86825c91dc7f3594ccda0ae0a39d2d34a217d584965ec4f5f8171ee84fa6f9f0",
+      "bytes": 62338
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "status": " M",
+      "sha256": "9ec5265150c1c9fdf2c78b4cb5c272ee40c711ed47faf4d9053b11f4a0fc64c6",
+      "bytes": 73314
+    },
+    {
+      "path": "backend/src/saqr/workflows/recovery.py",
+      "status": " M",
+      "sha256": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+      "bytes": 2644
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_methods.py",
+      "status": " M",
+      "sha256": "0210f642f34d5dc9c930a8847d2739e2d2c072dd86a8bb0e1fdebee5d39923e0",
+      "bytes": 22615
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_retrieval.py",
+      "status": " M",
+      "sha256": "04bd423a918cb5393988f7894b8967f05f7d3c36fe07fde2ab5a0e6c7329bb47",
+      "bytes": 2942
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "status": " M",
+      "sha256": "a2fb3c6954c3390ab54a5ad9615fe360078535397fe06e29264a5a1c65ad8ff0",
+      "bytes": 54519
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "status": " M",
+      "sha256": "d2cab320be70c956acfc09dde572700808436e62a2c3fa7a77f7063761a3f0b6",
+      "bytes": 2041
+    },
+    {
+      "path": "deploy/README.md",
+      "status": " M",
+      "sha256": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+      "bytes": 5181
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "status": " M",
+      "sha256": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+      "bytes": 446
+    },
+    {
+      "path": "docs/architecture.md",
+      "status": " M",
+      "sha256": "89da396b2c87e71f8c839b9f3b09021e2ca6c5a6cfd223aa5c0804916c3031bf",
+      "bytes": 37526
+    },
+    {
+      "path": "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+      "status": " M",
+      "sha256": "301f4786a28312422a0c2fc2c91cb6a0a96fc716930b30ca4a60f124420e65d6",
+      "bytes": 10680
+    },
+    {
+      "path": "tests/conftest.py",
+      "status": " M",
+      "sha256": "6f885ae88d89c207437010224e3e4ad349f95da7f7daca457811c2cbcbc3db3c",
+      "bytes": 2391
+    },
+    {
+      "path": "tests/integration/test_commercial_intelligence.py",
+      "status": " M",
+      "sha256": "6630d9dc9a12535db6ae145d090930b0213ef89c1b5ca16778a215820e9723de",
+      "bytes": 37738
+    },
+    {
+      "path": "tests/integration/test_market_research_loop.py",
+      "status": " M",
+      "sha256": "505703ad373db5fd885436c8431c4cc960674ca3d0985ae2fb91e4f34673c980",
+      "bytes": 14971
+    },
+    {
+      "path": "tests/integration/test_research_conversation.py",
+      "status": " M",
+      "sha256": "3c4ed3ee4565473ea3907e2dfd935af6909fbae6b35ce4e1a8bf566ff7646261",
+      "bytes": 15957
+    },
+    {
+      "path": "tests/integration/test_research_methods.py",
+      "status": " M",
+      "sha256": "887722d4ca989f367240b02e35f82006dd84019e5a796bd49fa732821eb32095",
+      "bytes": 12947
+    },
+    {
+      "path": "tests/integration/test_shared_budget.py",
+      "status": " M",
+      "sha256": "48f0408a5239e2c14f3dff8fd11653ba7f5448f60996688fdeb385f15cb2d6eb",
+      "bytes": 16344
+    },
+    {
+      "path": "tests/unit/test_model_service.py",
+      "status": " M",
+      "sha256": "9c23fec00ced91b8ba0c7c2e9c65f648fe4052445e715bace5af74b63231eaff",
+      "bytes": 6729
+    },
+    {
+      "path": "web/package.json",
+      "status": " M",
+      "sha256": "e5c97a288fcaab340ad4b21b755bf70ee5a01e43f724b41e39cfc3f4e25ccc8b",
+      "bytes": 1678
+    },
+    {
+      "path": "web/src/agents/conversation.js",
+      "status": " M",
+      "sha256": "96dcc4c0b92c613e80191becec03e800aef141a0af3b04582004ccfd568cbe2a",
+      "bytes": 14971
+    },
+    {
+      "path": "web/src/agents/market-research-explanation.js",
+      "status": " M",
+      "sha256": "f3061c91e05b6a0477e4c78644eba30d31d4f92fec49b000e03c3eda3ac8b3c5",
+      "bytes": 68857
+    },
+    {
+      "path": "web/src/agents/research-methods.js",
+      "status": " M",
+      "sha256": "c8766c28c605191bc42e7682d87bcd0a2f0754869656bf443133edc954c6121d",
+      "bytes": 6152
+    },
+    {
+      "path": "web/src/agents/research.js",
+      "status": " M",
+      "sha256": "684eb553d3109161aeb4b762d214dac41bdb70f0a06aa061cb0536d1b377a823",
+      "bytes": 26700
+    },
+    {
+      "path": "web/src/agents/working-sheet.js",
+      "status": " M",
+      "sha256": "b86adf7991fe68355727213c5968db6a6e3d18d1c2902d7533d37f033e9a7aae",
+      "bytes": 12801
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "status": " M",
+      "sha256": "141fc17dba614466ecce1a646d109eec2f4a5b0b5a7e091d7e85ec20530a76f1",
+      "bytes": 69972
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "status": " M",
+      "sha256": "bdaadea2698e244ac9212004f94efcc214d33f8108681a17fb59ea6c28c3f21e",
+      "bytes": 136683
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "status": " M",
+      "sha256": "c6f1bc2a86625bd52025b61265be9be72e44d2822c7c941ef3918e57f2091bf9",
+      "bytes": 464757
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "status": " M",
+      "sha256": "2c03a2cbb7040e4ab99a1ea718d868a6da7961f7f9d649a5f9fad4dea644f3f4",
+      "bytes": 34375
+    },
+    {
+      "path": "web/src/ai-project/boot.js",
+      "status": " M",
+      "sha256": "63a05694ca766502347daf8100da4c68d7332d008a4c2352724f4ed6584b2f21",
+      "bytes": 10661
+    },
+    {
+      "path": "web/src/ai-project/host.css",
+      "status": " M",
+      "sha256": "42616d9656f5636cd948dbf43ec4a0d07a923a1cf30c19d6e097337ab92df859",
+      "bytes": 2647
+    },
+    {
+      "path": "web/src/ai-project/index.html",
+      "status": " M",
+      "sha256": "f2a8683343319e77d3a89eb7e910489d8ff328092384a40968e65264476c1d0a",
+      "bytes": 3145
+    },
+    {
+      "path": "web/src/ai-project/project-appearance.js",
+      "status": " M",
+      "sha256": "d39a9ce1af12ccb2f993fcdebaba64a628bc9eb4390a29f871fde0ab8b087425",
+      "bytes": 12184
+    },
+    {
+      "path": "web/src/ai-project/project-data.js",
+      "status": " M",
+      "sha256": "d46fe2c92aeb5061991ce8c119a2bdf99b000a85bec364000c8bf7f40b432f6b",
+      "bytes": 2243674
+    },
+    {
+      "path": "web/src/ai-project/sourcing-production-data.js",
+      "status": " M",
+      "sha256": "f3cd76523bddc3f705ddbe2cecdefc28586375c0976206e9fec76a9d525375c4",
+      "bytes": 206788
+    },
+    {
+      "path": "web/src/ai-project/viewer-shell.css",
+      "status": " M",
+      "sha256": "d7d168bc86f0445aac4388faf415f4f890952b62205f76d8282275feafc4a481",
+      "bytes": 142
+    },
+    {
+      "path": "web/src/api.js",
+      "status": " M",
+      "sha256": "1264269d510aa551a247a36e7c7befceb168d87167996ecd5e6aa7494c1902da",
+      "bytes": 7366
+    },
+    {
+      "path": "web/src/app.js",
+      "status": " M",
+      "sha256": "0455a0d679ceda0511a9350f0f42355cc0ccc72731bba264a981698c6f21351c",
+      "bytes": 140246
+    },
+    {
+      "path": "web/src/brand-home.css",
+      "status": " M",
+      "sha256": "79d6673111fa040873c5e224f647e2e87d17810ce6f8d2f7945633761ced989f",
+      "bytes": 5432
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "status": " M",
+      "sha256": "eae3a9effc4edac09651ccdcf4958ac859e19ed767d0205709701a024d1ba3e3",
+      "bytes": 43088
+    },
+    {
+      "path": "web/src/index.html",
+      "status": " M",
+      "sha256": "c48352c696bce85acaa061ad6747561bce9416b1150625d988278000370e3a24",
+      "bytes": 14099
+    },
+    {
+      "path": "web/src/introduction.css",
+      "status": " M",
+      "sha256": "2a013b9a6c98fd410f3a7717ab895f5c65212f2fcbf31ca47a55b95c335d82ce",
+      "bytes": 5821
+    },
+    {
+      "path": "web/src/introduction.js",
+      "status": " M",
+      "sha256": "a85852c7424dcdd6a486f71efb5b593c73432a8aaa373645153ba6bb44392350",
+      "bytes": 2678
+    },
+    {
+      "path": "web/src/portfolio.js",
+      "status": " M",
+      "sha256": "8c1e8a976bc5971345e88d44c37fe770fa51e836fe1d047ae3fbaac9fe5ea1a1",
+      "bytes": 13832
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "status": " M",
+      "sha256": "16c98edb881ceac950f15a1b4144c427bcb0c038d0f533944544bb474eb051c7",
+      "bytes": 51100
+    },
+    {
+      "path": "web/src/settings-definition.js",
+      "status": " M",
+      "sha256": "7d8e74530fd2fbba509471881c787d6f156adaebb223cdc8396db662fe9e6b21",
+      "bytes": 9121
+    },
+    {
+      "path": "web/src/styles.css",
+      "status": " M",
+      "sha256": "ce7588cfa17bfa4fa4f5eaf1a775dd640e04a5d3c1d3349087a40bfdcffc9f19",
+      "bytes": 248510
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "status": " M",
+      "sha256": "e4aa5eb48bb3af3c3f3b801f712e0ff3f83597dbaf480e3f1f8c07762d60b766",
+      "bytes": 73967
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "status": " M",
+      "sha256": "c0f471e6d2c3b80052e357235c43b8fbbc414db0d3f163a72ad5608f7094bb72",
+      "bytes": 18987
+    },
+    {
+      "path": "web/tests/agent-conversations.test.js",
+      "status": " M",
+      "sha256": "48321c8c4d7a9875cda4d158107b862315c1e8a459a8abdebcb0b948b16dc472",
+      "bytes": 5894
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "status": " M",
+      "sha256": "095840db7ac71f2362cd5a64c015e3cfed9fb5fa40eecd367069ec2266fddf21",
+      "bytes": 17521
+    },
+    {
+      "path": "web/tests/ai-project-copy.test.js",
+      "status": " M",
+      "sha256": "a55d4e6ad2d5d17868caf2839810af4853346556194ae5a2871989863b80c435",
+      "bytes": 6609
+    },
+    {
+      "path": "web/tests/brand-core.test.js",
+      "status": " M",
+      "sha256": "bfff17a537c0dce7249781b6cd4118ceea1f1b774eab269b73f9cd63f4d05054",
+      "bytes": 3044
+    },
+    {
+      "path": "web/tests/brand-home.test.js",
+      "status": " M",
+      "sha256": "762ff29d26600f7b75673954cd620c9a4b14a3ef30c236f0900366e8301fa673",
+      "bytes": 3671
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "status": " M",
+      "sha256": "e1e510631d77ec08bd7ac9cdb1dfe6a7000240da2e5e0a5fa9e5af8065de76c4",
+      "bytes": 28941
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "status": " M",
+      "sha256": "893d311e5cbe36bbd1247e153e6e4b0c22894b2ac2952184fa4575444cc18d62",
+      "bytes": 13724
+    },
+    {
+      "path": "web/tests/icon-application.test.js",
+      "status": " M",
+      "sha256": "55f797cf444e0ddca305cb6bdc0bc7a317d1f66a1044882ca73ae1171e5e2d03",
+      "bytes": 4519
+    },
+    {
+      "path": "web/tests/integration-repairs.test.js",
+      "status": " M",
+      "sha256": "9b7a07060ff6fd84517d21e47bb1fcbab5f10266c93377d263b7eca407b49d76",
+      "bytes": 4400
+    },
+    {
+      "path": "web/tests/introduction.test.js",
+      "status": " M",
+      "sha256": "8b3b7afb84b9d279c85c6b44ed6780c72f55ed052355a556588ea8c8674422c3",
+      "bytes": 7211
+    },
+    {
+      "path": "web/tests/research-experience.test.js",
+      "status": " M",
+      "sha256": "d01324cf4b289985026c61a3cbc619a54b79dec5055fbd700249278bff37eb11",
+      "bytes": 8677
+    },
+    {
+      "path": "web/tests/research-methods.test.js",
+      "status": " M",
+      "sha256": "e6bef2cd3598b809a1b30571ac2d7f1b48c07137b9c96631105c1d2b353cabb3",
+      "bytes": 4853
+    },
+    {
+      "path": "web/tests/settings-effects.test.js",
+      "status": " M",
+      "sha256": "02df6a621dceb336aea22dcd01324c3a8e31d66215dddbf23ef5cb553284d1de",
+      "bytes": 7762
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "status": " M",
+      "sha256": "ec9d03c4ba9c5f2554be20644d28d3d1321345542d4db5106e20dc68368a9579",
+      "bytes": 14270
+    },
+    {
+      "path": "web/tests/sidebar-layout.test.js",
+      "status": " M",
+      "sha256": "de8206d88f65f7177fe9824fc55c4d982b52d673e0740de0a6ec64e61183a14e",
+      "bytes": 4455
+    },
+    {
+      "path": "web/tests/working-sheet.test.js",
+      "status": " M",
+      "sha256": "53a462580eb6bbaf57b174e81336a909597146bfb0167998a51fad4706a0fddf",
+      "bytes": 8432
+    },
+    {
+      "path": "web/tests/workspace-appearance.test.js",
+      "status": " M",
+      "sha256": "370ae09aebc8a381f58364ca58dc079964d3bdb58193f14388a54f3b852e86ef",
+      "bytes": 13763
+    },
+    {
+      "path": "backend/.python-version",
+      "status": "??",
+      "sha256": "5ab05f548328863dd73c057cc6bde305fc62a87522b3f28eadb9bbdd3b1409be",
+      "bytes": 7
+    },
+    {
+      "path": "backend/migrations/016_model_usage.sql",
+      "status": "??",
+      "sha256": "2520824b57fba85cea2af8af97b5cc15550ad243b38734a9d92990d77e88755f",
+      "bytes": 4667
+    },
+    {
+      "path": "backend/migrations/017_usage_attribution_recovery.sql",
+      "status": "??",
+      "sha256": "db0f68aad57e26674e84dff98984e9ea8f14bf81e7714162eecbbc8f4836f1d7",
+      "bytes": 4974
+    },
+    {
+      "path": "backend/migrations/018_model_service_accounting.sql",
+      "status": "??",
+      "sha256": "380d644fd40fe0ebf6c973862d67687f7299cfddcfd8f8216eaa63874885457e",
+      "bytes": 442
+    },
+    {
+      "path": "backend/migrations/019_model_execution_lifecycle.sql",
+      "status": "??",
+      "sha256": "3fc4394ef35f65cb3300b677433606ae48490372afd2cfeecfd76fb048a0e308",
+      "bytes": 1178
+    },
+    {
+      "path": "backend/src/saqr/model_service/lifecycle.py",
+      "status": "??",
+      "sha256": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+      "bytes": 3608
+    },
+    {
+      "path": "backend/src/saqr/model_service/receipts.py",
+      "status": "??",
+      "sha256": "824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56",
+      "bytes": 8538
+    },
+    {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "status": "??",
+      "sha256": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+      "bytes": 21281
+    },
+    {
+      "path": "backend/src/saqr/storage/token_counts.py",
+      "status": "??",
+      "sha256": "664586238d7969b16e54ecc902d1d227306c6bacf491f11c1b63510c251bd67f",
+      "bytes": 2604
+    },
+    {
+      "path": "brand/history/BRAND_LOCK.v14.37.json",
+      "status": "??",
+      "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61",
+      "bytes": 53343
+    },
+    {
+      "path": "brand/history/BRAND_LOCK.v14.38.json",
+      "status": "??",
+      "sha256": "ea624fbcaf78529469844078a39736698759559cf673e2d4b16647b50179aa5d",
+      "bytes": 53910
+    },
+    {
+      "path": "deploy/requirements-test.lock",
+      "status": "??",
+      "sha256": "5a73852cd84b44844ad5f8496c3c0a5bae6c00004be81ae39b2452c5e784d44a",
+      "bytes": 82051
+    },
+    {
+      "path": "deploy/requirements.lock",
+      "status": "??",
+      "sha256": "553595604baecaf2d54d7e126600cadff7d045f4b47b2a6fbb2610e6be064fbe",
+      "bytes": 72886
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "766a660566e7971126d6c394b7902ac91dbf9503ad5afd95f56516507f6efecc",
+      "bytes": 1070
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/CHANGE.diff",
+      "status": "??",
+      "sha256": "9d9df5f9a7f720543f35810b282c3febdecfcaa0cb23ef692febb3feb2ccdf69",
+      "bytes": 7587
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/VERIFICATION.json",
+      "status": "??",
+      "sha256": "a8b3807c2a09d75731397615feea59e21400e518d034ffd21be745a9ced447d6",
+      "bytes": 1371
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/before/web/src/settings-center.js",
+      "status": "??",
+      "sha256": "9c1720e2c58b71049ac1e8a86d193c84626aa0a2b6f10a688ac7fd345bb10352",
+      "bytes": 53971
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/before/web/tests/settings-experience.test.js",
+      "status": "??",
+      "sha256": "aa1533207616480cd88f84aab6e5bd468696c1694a906f67f38053552d2a6f50",
+      "bytes": 14188
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/build.log",
+      "status": "??",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/focused-tests.log",
+      "status": "??",
+      "sha256": "d004460ea93255858373f56b00a0d2a15e223faaa72d4bdb51160893097c0661",
+      "bytes": 8187
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/frontend-tests.log",
+      "status": "??",
+      "sha256": "305c9a9958baa55323f8d2522b11bbec167dcaf6190869abb46e26d2893ed151",
+      "bytes": 65713
+    },
+    {
+      "path": "docs/governance/implementation/appearance-card-removal-2026-10-14/syntax.log",
+      "status": "??",
+      "sha256": "1021874c38aae8df43b3efbb93e6d928a1a884373917120ea2dacf6e5459e779",
+      "bytes": 1399
+    },
+    {
+      "path": "docs/governance/implementation/case-ticker-2026-10-15/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "65801428e380b37267003f20b316b0b5f4ce32438c2e54d5f32cff1e9de02ee2",
+      "bytes": 2259
+    },
+    {
+      "path": "docs/governance/implementation/case-ticker-2026-10-15/VERIFICATION.json",
+      "status": "??",
+      "sha256": "9b3eecab6be8845f0ba0824f9e47de88e37834a6172523d13b76bac13ed502eb",
+      "bytes": 4018
+    },
+    {
+      "path": "docs/governance/implementation/command-sidebar-layout-2026-10-15/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "117e276134a7583423f3f6957c455cbadd5182456ed042d9564ca67db30fe5a3",
+      "bytes": 3093
+    },
+    {
+      "path": "docs/governance/implementation/command-sidebar-layout-2026-10-15/CHANGES.diff",
+      "status": "??",
+      "sha256": "8e5b34c46300f71831591f817cfca46332cd0dd1ad629d4d21fc7096b79143b3",
+      "bytes": 44630
+    },
+    {
+      "path": "docs/governance/implementation/command-sidebar-layout-2026-10-15/VERIFICATION.json",
+      "status": "??",
+      "sha256": "d40c45206f679fff585f9a2c32c362414a39367e18854bcc63b749ac6890c608",
+      "bytes": 4789
+    },
+    {
+      "path": "docs/governance/implementation/market-research-development-2026-10-10/VERIFICATION.json",
+      "status": "??",
+      "sha256": "e5b90c4a7e80e5e7f44e4f01a4800ac11492f5dc569564ba2cc7eeb0a5e2a4d0",
+      "bytes": 3840
+    },
+    {
+      "path": "docs/governance/implementation/market-research-development-2026-10-10/combined-appearance.png",
+      "status": "??",
+      "sha256": "ba4ddb7278756aae7e0b874a5969efc3a06f5ef03e089df11ade5ab04512ad94",
+      "bytes": 73374
+    },
+    {
+      "path": "docs/governance/implementation/market-research-development-2026-10-10/combined-main-app.png",
+      "status": "??",
+      "sha256": "ae85f426467d9d43b844ca8fa89062595fe5cfbc4c3387daa9ae9a84092c5d09",
+      "bytes": 81175
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "e4fee94174ae11d911206c703776931134a410446c545f363798aac3f01119ff",
+      "bytes": 30510
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/BASELINE.json",
+      "status": "??",
+      "sha256": "87ca3425a8b9e69fa1db4d82e22b9c7240a756c204cc5c584282abc2a294d830",
+      "bytes": 21219
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/LEAN_PROPOSAL.json",
+      "status": "??",
+      "sha256": "a346e65bda032d53377f34b530f7e7670842a19b7164ebf7c2bb0051e5d16f63",
+      "bytes": 11734
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/VERIFICATION.json",
+      "status": "??",
+      "sha256": "d5ef7b361f7d5a7089010b423f2f17aead22c0f501bbee7be863d031a2a66f49",
+      "bytes": 9191
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/AGENTS.md",
+      "status": "??",
+      "sha256": "b47a89146ae57b8601726f45a41ccfdb407027aa09de76d883eb9954c07ff5ca",
+      "bytes": 3502
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/README.md",
+      "status": "??",
+      "sha256": "e13eed70f7e548e9d8ae93bc0ac5a8d44e6ff2447f8d1716e8ba7b0879dc470f",
+      "bytes": 8299
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/migrations/009_market_research.sql",
+      "status": "??",
+      "sha256": "efa08fb17f028698b43f294a706a54cd76a956c46f38c2109e8e952e8b81a835",
+      "bytes": 993
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/migrations/011_research_passages.sql",
+      "status": "??",
+      "sha256": "049384e2db288b71cc013b921cb131e7c846a0bbd31ce740eddac4d35cce04e2",
+      "bytes": 141
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/agents/market_research.py",
+      "status": "??",
+      "sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41",
+      "bytes": 846
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/api/app.py",
+      "status": "??",
+      "sha256": "c38a002c72c19c171bb7f81f0b7e2c04fd0b3adb2dffaeb339c6e1edc1b0827e",
+      "bytes": 57749
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/context/assessment.py",
+      "status": "??",
+      "sha256": "70b4b341dbb569b28b24a29d9f933d479f2ec47281108c4d4d0f213c9e0ac280",
+      "bytes": 1957
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/context/controller.py",
+      "status": "??",
+      "sha256": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+      "bytes": 1422
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/contracts/research.py",
+      "status": "??",
+      "sha256": "b9b9a1bfa9cb52bdb9528643cbee2bb2d2a1b99a8f405435c3b89397e3b58f49",
+      "bytes": 5613
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/integrations/search/reader.py",
+      "status": "??",
+      "sha256": "4e9359d85e4884097b49057eb0329273f555fe4f45e8be5da227355711d09524",
+      "bytes": 4869
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/integrations/search/tavily.py",
+      "status": "??",
+      "sha256": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+      "bytes": 4775
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/model_service/service.py",
+      "status": "??",
+      "sha256": "0b1a0df45963a086624d7ff9f58e11d17c33c5cc9e608fdc933c09edf797474c",
+      "bytes": 7453
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/worker.py",
+      "status": "??",
+      "sha256": "f7f3535f1c2bebb8ca0e9e00a49e29d8991e5d26f6f756faea9781227ad2fca1",
+      "bytes": 1211
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/workflows/case_flow.py",
+      "status": "??",
+      "sha256": "6a088854f02816799d4b035caf17b9cd057af567c4816e7cf18b5674e6f3665b",
+      "bytes": 63869
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/workflows/market_research.py",
+      "status": "??",
+      "sha256": "70d03da29f8965e5af28f593572c7f8120c581f14c48ccf354de7584df551f19",
+      "bytes": 54765
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/workflows/recovery.py",
+      "status": "??",
+      "sha256": "c50592794391e6612a22df8be4c31cff693141f8837b41eb0911371c6d6471e4",
+      "bytes": 3374
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/workflows/research_methods.py",
+      "status": "??",
+      "sha256": "9f5f9a7bd0f7b0ce56277e1629e92836005d7f15e304c4c65d9d22b1e5b5add8",
+      "bytes": 12899
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/backend/src/saqr/workflows/research_retrieval.py",
+      "status": "??",
+      "sha256": "6e9675486aa72952ab0ab1926cfb8eebb5a9d85aeeb4e9a76b69e4ab548c04c7",
+      "bytes": 1922
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/brand/BRAND_LOCK.json",
+      "status": "??",
+      "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61",
+      "bytes": 53343
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/docs/architecture.md",
+      "status": "??",
+      "sha256": "60f7e8e5249009c3a90041129a2e1a41f0b9ebbaa446a989e9938703b70ad308",
+      "bytes": 23335
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/docs/governance/reference-v1.6/SOURCE_LOCK.json",
+      "status": "??",
+      "sha256": "bab91f20493f77048b2e3dfe32b040cda1af8d6c319c418ab6114a36f32eead7",
+      "bytes": 1320
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+      "status": "??",
+      "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+      "bytes": 12048
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+      "status": "??",
+      "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "bytes": 147600
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/evaluations/nlp/README.md",
+      "status": "??",
+      "sha256": "a39c41fd3f7bf259185362f9028667b9af5fb7397982f962669576bead908a94",
+      "bytes": 649
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/evaluations/system/README.md",
+      "status": "??",
+      "sha256": "cd3ec268464e46f0af49d12db864de315500a880232f3bbc997f122636fb6d94",
+      "bytes": 443
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/evaluations/system/results/local_replay_results.json",
+      "status": "??",
+      "sha256": "47a57247c732992cde911e77c81e25b0cc1403e910ba821f4894d31f98e1bf1c",
+      "bytes": 1061
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/tests/integration/test_market_research_loop.py",
+      "status": "??",
+      "sha256": "50ce99058fc393686a8c1fd7cc1d291bd18ceb0753b4eb1b183fe909472093ed",
+      "bytes": 14591
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/tests/integration/test_research_conversation.py",
+      "status": "??",
+      "sha256": "42a2ba67559df7eefa263144bb2045d3431ff1dd4a3477570b1542464acea8ec",
+      "bytes": 15603
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/tests/integration/test_research_methods.py",
+      "status": "??",
+      "sha256": "023a70658788f2b44ec8426d579de1bbeaf75fb19a221f9468096621173262d9",
+      "bytes": 12499
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/tests/integration/test_shared_budget.py",
+      "status": "??",
+      "sha256": "3034a1a617ce380cdc68964829db94b33a3b77e1e9352adeecfbe230b535a42b",
+      "bytes": 12954
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/tests/recovery/test_restart_and_outbox.py",
+      "status": "??",
+      "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0",
+      "bytes": 2971
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/agents/conversation.js",
+      "status": "??",
+      "sha256": "50a495e4e0c2138978ed54d68471313f6825ddfddad1f38faae9ececad76a719",
+      "bytes": 14858
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/agents/market-research-explanation.js",
+      "status": "??",
+      "sha256": "e2a88ffdb988ab9a9d8d56f29498658718bfaa11dd03a7355f5bc3bbd960c0c7",
+      "bytes": 68292
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/agents/research-methods.js",
+      "status": "??",
+      "sha256": "a792d937631c611145c887106164ee6fa96454f9c607726066fdabc72ecbe200",
+      "bytes": 5526
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/agents/research.js",
+      "status": "??",
+      "sha256": "94156c2f2dcca148461c880e3a450bf920706723cdc22c29ce2b07e0da54bfe3",
+      "bytes": 26476
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/agents/working-sheet.js",
+      "status": "??",
+      "sha256": "76e48a694f1bc65d5b172eefc1b297961f684ecb6a101500170a7c2222915173",
+      "bytes": 12605
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "status": "??",
+      "sha256": "54b40e8b80d6f9cd921d122cedc70e4c57c689d1cb624f7d4fe035b99c34a147",
+      "bytes": 136683
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "status": "??",
+      "sha256": "32f2a67febd7bc7eb75ba0c430b99953412946c7faadb72ec2e4bdc1d2f84e6b",
+      "bytes": 457293
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+      "status": "??",
+      "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+      "bytes": 12048
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+      "status": "??",
+      "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "bytes": 147600
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "status": "??",
+      "sha256": "8149035ccc8b785eebe8f3c363c156155bec99c5e132e874c007ea923dd31e09",
+      "bytes": 34375
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/project-data.js",
+      "status": "??",
+      "sha256": "ee98495ff024a053c80cc680aae8a02b50bff3e72a141cb8e8403e8d87348afa",
+      "bytes": 2236022
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/ai-project/sourcing-production-data.js",
+      "status": "??",
+      "sha256": "4c31224b588ae178e3aeebff178542996fd50f1d2ca355c1c772889d16fcc1a2",
+      "bytes": 206788
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/src/settings-definition.js",
+      "status": "??",
+      "sha256": "f1bd554a2e174bb79f819e770cf4c25b0114eab3880d50ed705337b227139c73",
+      "bytes": 8868
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/agent-conversations.test.js",
+      "status": "??",
+      "sha256": "e729e235f53d17468bb471153d86124783b0d8f4636c56089a09d605b06889e5",
+      "bytes": 5777
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/agent-workspaces.test.js",
+      "status": "??",
+      "sha256": "d2bf614fa70ea4ffa322d296395a0ac2a3875e2c278a06e718e49ec25c1a2768",
+      "bytes": 17314
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/ai-project-copy.test.js",
+      "status": "??",
+      "sha256": "ceef43cfadd15782889add9928bde0d654f97503fd838e01036ba988c746e15d",
+      "bytes": 6244
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/command-refinement.test.js",
+      "status": "??",
+      "sha256": "678d0aa4aa5ea183dec5d3c0565decaf365a8e8bd24eeee746537963000f7de1",
+      "bytes": 13788
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/integration-repairs.test.js",
+      "status": "??",
+      "sha256": "52c0f469bc7e2ca40189d568f4d7305263dc4a9628d178276a312c55c6bfbedc",
+      "bytes": 4400
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/research-experience.test.js",
+      "status": "??",
+      "sha256": "8d72a539970504c99723dabe930d8e24aed743efd29cfa6aa50c9517c6094ec1",
+      "bytes": 8340
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/research-methods.test.js",
+      "status": "??",
+      "sha256": "4cbc387bfa2dc03de4833541656d1a6fe097e118dfca9586c8fe5af368dc7272",
+      "bytes": 4031
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/settings-experience.test.js",
+      "status": "??",
+      "sha256": "80a54dc10b23d1b0ff543f2e47e7a2384b0501d35640c94a9d1fa6a9b9de5f37",
+      "bytes": 14188
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/before/web/tests/working-sheet.test.js",
+      "status": "??",
+      "sha256": "eaa6bf78947d8d67c9cc6a170ddf968d90f334e911d063e41f537cc7474e04aa",
+      "bytes": 8105
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/lean-control-flow.diff",
+      "status": "??",
+      "sha256": "03145c53c31e668e2232788a2f7d32ac45a42fc23ceff5fc05b12ce3e2f3212c",
+      "bytes": 1585
+    },
+    {
+      "path": "docs/governance/implementation/research-quality-2026-10-12/lean-wording.diff",
+      "status": "??",
+      "sha256": "422c19e5a61102e97e33c510307e510867c23cdbff23aad00b2a0835d4baab63",
+      "bytes": 1253
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "c42ace691e8ad8536c8bff13fc79325cb6c7f091b4034a8dd288cd7e3d24ad87",
+      "bytes": 3801
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/BASELINE.json",
+      "status": "??",
+      "sha256": "5b9a9064b2e3d35481ba4d5708a7cbc96330ee87b5541c5a3e5bfd3e894d80c7",
+      "bytes": 376131
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/VERIFICATION.json",
+      "status": "??",
+      "sha256": "d4624c5b8cce2d76cc80f3a183a37cb07b712f127bd54ac2e406fe607dae75be",
+      "bytes": 6400
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/approved-baseline-benchmark.diff",
+      "status": "??",
+      "sha256": "d4e3d5147fdba1307aeccca54ffae2d9377a99279514116b68a1f8aa673d581c",
+      "bytes": 6434
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/approved-product.diff",
+      "status": "??",
+      "sha256": "f3be480f9b553d7491fb7cb73b16182d6483240993dcd4fd6109b1ca77549c19",
+      "bytes": 9548
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/backend-tests.log",
+      "status": "??",
+      "sha256": "a0db524756f74a6e8e14c7bad3c9d949b6db0d7160c9ddee2790f19badcb8c77",
+      "bytes": 954
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/before/backend/src/saqr/workflows/market_research.py",
+      "status": "??",
+      "sha256": "072ae98a6dcfcb1073a82adc4d9ca8b2c2e403a5ee045cb7df6cf28cc3a0aac4",
+      "bytes": 71636
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/before/docs/architecture.md",
+      "status": "??",
+      "sha256": "896b9386510368b21aab63a0e2e1ee0e75b4393ce14fd63d03adb686cfdaa696",
+      "bytes": 24291
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/before/tests/integration/test_market_research_loop.py",
+      "status": "??",
+      "sha256": "505703ad373db5fd885436c8431c4cc960674ca3d0985ae2fb91e4f34673c980",
+      "bytes": 14971
+    },
+    {
+      "path": "docs/governance/implementation/research-runtime-fixes-2026-10-13/before/tests/integration/test_research_review.py",
+      "status": "??",
+      "sha256": "9395097ae6e37341866b65a560b4dbc3c72286af68ccb5b2210bef7eaee76eaf",
+      "bytes": 13871
+    },
+    {
+      "path": "docs/governance/implementation/shared-header-controls-2026-10-15/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "b29bacf360d50c543a77839d9912487f96b44127cdc711c44963f5ad67a14c64",
+      "bytes": 3817
+    },
+    {
+      "path": "docs/governance/implementation/shared-header-controls-2026-10-15/VERIFICATION.json",
+      "status": "??",
+      "sha256": "2f71ebbe7faae95938d388ec4eaf079db6280eee3dc4860166337b5e8a96f91a",
+      "bytes": 3035
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/ACTIVE_COPY_MANIFEST.before.json",
+      "status": "??",
+      "sha256": "9490fb85fcbf3c2bcc8cde12df1b86130f79401242d662bc956e6dd63d2e96eb",
+      "bytes": 10765
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "554e30dd723ce7e9c67b39788c9045bfd7f9944109ab47537a3c3306264f06ed",
+      "bytes": 2562
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/CHANGES.diff",
+      "status": "??",
+      "sha256": "b7f360ed84dd50d3635b3f532adb46b7dbe05fa55c09a6e7be1948b827dfd883",
+      "bytes": 143688
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/PROTECTED_HASHES.json",
+      "status": "??",
+      "sha256": "bf7bd3462a6b40d23f8b9703fc4d249c338fd7272f691582e70c046e99117928",
+      "bytes": 22764
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/RESULTS.md",
+      "status": "??",
+      "sha256": "34238b007e66c047028bfddc5ed0f8ab14aede652170cd7519b2d9169064c57f",
+      "bytes": 938
+    },
+    {
+      "path": "docs/governance/implementation/shared-shell-2026-10-15/VERIFICATION.json",
+      "status": "??",
+      "sha256": "b774de16d24888ca689a8f57fc1f02a27fe86141c3a49344d9215400821f6c0a",
+      "bytes": 1684
+    },
+    {
+      "path": "docs/governance/implementation/sidebar-usage-corrections-2026-10-15/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "e3f859118d55b9e03802637e3161fb781f06f21b4cc222a6f7847577ad4615a9",
+      "bytes": 3563
+    },
+    {
+      "path": "docs/governance/implementation/sidebar-usage-corrections-2026-10-15/VERIFICATION.json",
+      "status": "??",
+      "sha256": "53e29623b8c048dd31dad0418388f9e707f84a4bda3ea78127de3f314c19c73f",
+      "bytes": 3495
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/ai-project.png",
+      "status": "??",
+      "sha256": "1df64ef695302ea23f6b024b2a74f3c8c9463fa888ef1ba2bb2d1b75a056de70",
+      "bytes": 102154
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/backend-tests.log",
+      "status": "??",
+      "sha256": "68900512b7829209b056b581c7d69502a26dc51813f712f40e075818ff2aaf05",
+      "bytes": 864
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/branding.png",
+      "status": "??",
+      "sha256": "2107753eed4325070a17e0dc7b051b7acf0670fb41260c5847cf09a0aa602bc9",
+      "bytes": 79930
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/build.log",
+      "status": "??",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/command-maximum-map.png",
+      "status": "??",
+      "sha256": "9d1cd386ee18306f9a5952e11d359e6734b47bf70eb6dd7c5790d055b69e06b4",
+      "bytes": 81643
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/command.png",
+      "status": "??",
+      "sha256": "756392d5b89dce4efa83514c34dd0f0a9189489de9bc4a9f7937a6d07916fb3c",
+      "bytes": 74630
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/frontend-tests.log",
+      "status": "??",
+      "sha256": "0b8d4a2b628299886517723d574ac83cc276930ab1c877b355a1ed61483fe042",
+      "bytes": 28856
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/logo-choices.png",
+      "status": "??",
+      "sha256": "6f7b4c810234a97834e6564fc8f5f98f99bb31215968c2b895cf6cb95b4cf54c",
+      "bytes": 75607
+    },
+    {
+      "path": "docs/governance/implementation/theme-branding-shell-2026-10-10/syntax.log",
+      "status": "??",
+      "sha256": "a3cf3b7c12c6b5825e8dc4bac97b98b0fe4647089e7c48f8c7b82468b2da3dd8",
+      "bytes": 932
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/AFTER.json",
+      "status": "??",
+      "sha256": "7c561ebd7e6f631cbbd857036c085ec72924d2e42ba5adc3c0c1004476143bfd",
+      "bytes": 5078
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_IMPLEMENTATION.diff",
+      "status": "??",
+      "sha256": "934dec0b094c7fa9dbf486a9683a8c57fda28794d021fef216a233750bcb556e",
+      "bytes": 78964
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "c8dfcc0c20fe9df565629aff47a0ef43ccf46f632212d6dffa95e44f2d040f4d",
+      "bytes": 1759
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/BEFORE.json",
+      "status": "??",
+      "sha256": "a78621b98901d5fcb9b2f3a3415506e182f0083114e14019f23b490926da587e",
+      "bytes": 312608
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/VERIFICATION.json",
+      "status": "??",
+      "sha256": "6100e23301bc0f156f087de1909808e163f05146fecc1b47df8e54a1f0195dd7",
+      "bytes": 2777
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/backend-tests.log",
+      "status": "??",
+      "sha256": "618718f4900d1e9f147f83cb3144903fca491dab343366e65fbfbf9b0d0dd298",
+      "bytes": 1034
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/README.md",
+      "status": "??",
+      "sha256": "cc9ef458e1993b8a6b8af0a253e415c6cb79c75f875bc7046659a08a9e94703c",
+      "bytes": 9255
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/api/app.py",
+      "status": "??",
+      "sha256": "c38a002c72c19c171bb7f81f0b7e2c04fd0b3adb2dffaeb339c6e1edc1b0827e",
+      "bytes": 57749
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/contracts/commercial.py",
+      "status": "??",
+      "sha256": "c0751db1ce273ce006da666d1509f3ae0e6e14240604d8bf9a620a1c3e1596e6",
+      "bytes": 7966
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/contracts/schemas.py",
+      "status": "??",
+      "sha256": "16b2072b5ec58d4e1c8928c588d548223e597cb5faf988a556cd439fc81a9028",
+      "bytes": 15907
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/language/extraction/commercial.py",
+      "status": "??",
+      "sha256": "4234bd9b5fed9ca39bf1df5ea5c0fdb6a697fa936fe00cbde8e449c8fc81fc7c",
+      "bytes": 22170
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/model_service/providers/openai_compatible.py",
+      "status": "??",
+      "sha256": "2fbca8d711eb289b55660450b2d6b87887e19c670c18581949a24c27bde95249",
+      "bytes": 4714
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/model_service/service.py",
+      "status": "??",
+      "sha256": "277bcf00a694dee900c492d8b10ff8a73079d81c1e419fc2d690ac53691bd9ed",
+      "bytes": 7852
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/storage/repository.py",
+      "status": "??",
+      "sha256": "d04912f4a1e343bc5d29b6e156ac28012228ab8a3256d8ccd366b29af22e822d",
+      "bytes": 99275
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/workflows/agent_conversation.py",
+      "status": "??",
+      "sha256": "69ba20b4e6dbe910ddecb299537a64456ead447d1b675ec7073baef03d88ad60",
+      "bytes": 10076
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/workflows/agent_documents.py",
+      "status": "??",
+      "sha256": "68e9823cced313db1293325e43660da4bd76e597d2fbebd4a5f15637d62e22e8",
+      "bytes": 9873
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/workflows/case_flow.py",
+      "status": "??",
+      "sha256": "6a088854f02816799d4b035caf17b9cd057af567c4816e7cf18b5674e6f3665b",
+      "bytes": 63869
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/backend/src/saqr/workflows/market_research.py",
+      "status": "??",
+      "sha256": "1ac124a98a0467f7fe399722a8d9c047bea45ede93d31e3f0b468f4990c7333e",
+      "bytes": 71954
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/brand/BRAND_LOCK.json",
+      "status": "??",
+      "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61",
+      "bytes": 53343
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/docs/architecture.md",
+      "status": "??",
+      "sha256": "26c9b500ee850fb0678b728545af8db1871eaf55f1d6870e075be5208a57b5d4",
+      "bytes": 25141
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+      "status": "??",
+      "sha256": "89918dad7abad3423069cc60a8aef02551e8ebb53a19e936d6f3d73d18376e78",
+      "bytes": 9644
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/tests/integration/test_commercial_intelligence.py",
+      "status": "??",
+      "sha256": "02c3328dc027c480964370ae74f39ee6ffb458c5f481f85f884c824031bd1023",
+      "bytes": 37506
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/package.json",
+      "status": "??",
+      "sha256": "be7b78f21a4d7b2b2e89ecdf2f5d6f1829377c6cdc0664ef0bd5f8f3d0d339f4",
+      "bytes": 1527
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/ai-project/index.html",
+      "status": "??",
+      "sha256": "407bfee5b627776b8f0437f78f8e6a86c4b8e7b53d8c6cfc4fe8c113d8637a32",
+      "bytes": 5566
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/api.js",
+      "status": "??",
+      "sha256": "de8df3befd1d29eb1ad960600f24da6be2fe0c992bb85ccc41947ae7e6b3a1bf",
+      "bytes": 7287
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/app.js",
+      "status": "??",
+      "sha256": "ce78c8086bdf010accf6df6771930865023c58d1726154e925e8ae2a61aaa7e8",
+      "bytes": 130840
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/index.html",
+      "status": "??",
+      "sha256": "e23bcc415e464f39788f21702d1b17ebd688225e784adaca6912d48616254e75",
+      "bytes": 18152
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/settings-center.js",
+      "status": "??",
+      "sha256": "fc9bc5ece3e93f8d89e451e8b1736cbd4061f63cfaf4f7fbc248b2ed4c9cf97a",
+      "bytes": 53053
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/src/settings-definition.js",
+      "status": "??",
+      "sha256": "e3e6569dc6f5861b76b92749d5442bb04db24154c5b2885430ec51346f7ff2bc",
+      "bytes": 8868
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/tests/brand-core.test.js",
+      "status": "??",
+      "sha256": "51ba335dfae819e1bd0492416e025e37fd708855bf6fcb074f9e94d2cb9bb2f3",
+      "bytes": 3044
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/tests/icon-application.test.js",
+      "status": "??",
+      "sha256": "295cea3e1a4e9c121b6814650a78f4f43e3b5453a04ea8eeaa4adfcbc59606d7",
+      "bytes": 4405
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/before/web/tests/settings-experience.test.js",
+      "status": "??",
+      "sha256": "5bf1459eeffb07118cd74921455e789e533d8382171307600a7217ea1013dac5",
+      "bytes": 14188
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/build.log",
+      "status": "??",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/focused-tests.log",
+      "status": "??",
+      "sha256": "a963cbd4c2142a0ef5131fd8faae9cb9754230f4d11bb8ff7bae9701f91d9bb3",
+      "bytes": 704
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/frontend-tests.log",
+      "status": "??",
+      "sha256": "7f9785aed951ae533b4069d09111a854dd5208bd2458d11681cc7c3ef7dfe8ee",
+      "bytes": 65689
+    },
+    {
+      "path": "docs/governance/implementation/usage-analyst-2026-10-14/syntax.log",
+      "status": "??",
+      "sha256": "1021874c38aae8df43b3efbb93e6d928a1a884373917120ea2dacf6e5459e779",
+      "bytes": 1399
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/AFTER.json",
+      "status": "??",
+      "sha256": "574a952a5397573e8c7ed09357bf732c830baa3924cbf26980840adc3ac29770",
+      "bytes": 1279
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "150376a1ad9ab6d14829c6c905e1eb1bd5f5c51e85c1c1a28934958a22ad1e8d",
+      "bytes": 1485
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/BEFORE.json",
+      "status": "??",
+      "sha256": "3e3d4da0011c9f72d7ed6fa1362722751cc00386eafce03df446e4c4001d2159",
+      "bytes": 11731
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/CHANGE.diff",
+      "status": "??",
+      "sha256": "2d2623e18299b20615e14d3c5ad21032eb351e1ad4d30d10664bb7c1e08713c3",
+      "bytes": 47697
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/ISOLATED_VERIFICATION.json",
+      "status": "??",
+      "sha256": "2e00203a4d417c62b3a828e4a78e48904ec3fd6e6f995464163dfeebf2e22621",
+      "bytes": 412
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/LIVE_DATA_VERIFICATION.json",
+      "status": "??",
+      "sha256": "69f1277531048522d60cb8a01edcb93f7002f7071d262e5770cef890de9de5f7",
+      "bytes": 644
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/VERIFICATION.json",
+      "status": "??",
+      "sha256": "acfd0acbfd3169d25d3a6527e421e5376eca3bd140ebacff1d285f5ce5a584fb",
+      "bytes": 2507
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/backend-tests.log",
+      "status": "??",
+      "sha256": "2cb1ae826bd0bd5e1245862e3f1e0249375a0627fb1785b23b0d2c78a6a5757c",
+      "bytes": 1034
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/README.md",
+      "status": "??",
+      "sha256": "dbb2708846c011442f8039b2474458997ca9dcd2a791dc03a48c1ae2b1a7cf39",
+      "bytes": 10841
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/backend/src/saqr/storage/model_usage.py",
+      "status": "??",
+      "sha256": "41a77ef8f1e23d70a2e81ca27b3a58c0249e5f29e7d7cbae7d10db8739d9bc3b",
+      "bytes": 14591
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/docs/architecture.md",
+      "status": "??",
+      "sha256": "c9f2461348f2ff62a342f2073c41565a4c8db6b351cb2863bb356b4caee56c31",
+      "bytes": 27698
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/tests/integration/test_model_usage.py",
+      "status": "??",
+      "sha256": "e427672926016e2540f355959f9a6ef94bdd866e892b606243f277e35a05d4b6",
+      "bytes": 13026
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/web/src/components/usage-analyst.css",
+      "status": "??",
+      "sha256": "7dcf18e55595ff8424736f68ce1b6e29f17b428a915d7fc4fdb2f3186792a870",
+      "bytes": 14465
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/web/src/components/usage-analyst.js",
+      "status": "??",
+      "sha256": "5b04046d8eba66a422f62377d74648cdbc9c63e7685e62043f5d146275a3ebf3",
+      "bytes": 16655
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/before/web/tests/usage-analyst.test.js",
+      "status": "??",
+      "sha256": "656a9f74a2b786f98dec55444657cc3b335ea08f2b942cde959e5813b3cf98ad",
+      "bytes": 9171
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/build.log",
+      "status": "??",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/focused-backend.log",
+      "status": "??",
+      "sha256": "4f3f9c629bf988275f770c5439f80a28a16b179ab59872919278150f3224af3c",
+      "bytes": 1085
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/focused-frontend.log",
+      "status": "??",
+      "sha256": "3a422ae25779f709ad42dc1423dd58a92195bebc947c687f6915ddb802f5986e",
+      "bytes": 3342
+    },
+    {
+      "path": "docs/governance/implementation/usage-attribution-recovery-2026-10-14/frontend-checks.log",
+      "status": "??",
+      "sha256": "db2f6e7f16be56285a53f4e54256405ffba3b9449016d7944b6fc072382a94bc",
+      "bytes": 68862
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/AFTER.json",
+      "status": "??",
+      "sha256": "0fcda194e4726205c2241de348f9003ef791eea871db6ab42096fa23cd61d79c",
+      "bytes": 1854
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/APPROVED_SCOPE.json",
+      "status": "??",
+      "sha256": "d6d99ef7e18101dc533f49d3df96d06f30c1887a64ff260b1392c52b8880fc62",
+      "bytes": 1431
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/BEFORE.json",
+      "status": "??",
+      "sha256": "66acd9c996ed1f6db31bf3f446a3ee37ad84f8c15dc80b6841a0fa7a700fd7ad",
+      "bytes": 11573
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/CHANGE.diff",
+      "status": "??",
+      "sha256": "e238c483124b8f56066b019cc4fb1d53a20ea56539436ebedfde56b8761bbbe2",
+      "bytes": 47783
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/VERIFICATION.json",
+      "status": "??",
+      "sha256": "9cbc0edcde42b63b0728b0fe246fd1dd6b02a17c03f22b5400c2b2c3985923b8",
+      "bytes": 2870
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/backend-tests.log",
+      "status": "??",
+      "sha256": "ebc6ffefe85ad42332214aa0090f60f7208e1e34f84502f1966c4ea559851744",
+      "bytes": 1034
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/README.md",
+      "status": "??",
+      "sha256": "30f0893f223bef476a3adf120ce01f60c86fd7a1b8c5fa458a5a6ce2c6799026",
+      "bytes": 10508
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/brand/BRAND_LOCK.json",
+      "status": "??",
+      "sha256": "ea624fbcaf78529469844078a39736698759559cf673e2d4b16647b50179aa5d",
+      "bytes": 53910
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/docs/architecture.md",
+      "status": "??",
+      "sha256": "96cba80bad9b33f5bfafdb709f0859b8616bcfa67df7a4317b4696c3868b8738",
+      "bytes": 27433
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+      "status": "??",
+      "sha256": "8d1f16d059c8de0019a2a19fa1bbe4cd5ba8eeb143fb9be8c760fb206d588dd2",
+      "bytes": 9848
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/ai-project/index.html",
+      "status": "??",
+      "sha256": "1a2ce6789b5ecfa3917664b82c9fcce90ab578aaeb3ba1beff3f03491735c74c",
+      "bytes": 5816
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/app.js",
+      "status": "??",
+      "sha256": "36f41bf7b85e4eafe42952abf863f6ee6738c5c28956b6684da5f7c5de827f50",
+      "bytes": 135199
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/components/usage-analyst.css",
+      "status": "??",
+      "sha256": "1e45cbd5f295321fcee90f741686d605025ad7c9236d64ad345e78327afeaf09",
+      "bytes": 14512
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/components/usage-analyst.js",
+      "status": "??",
+      "sha256": "70bafe047322d0b05db3fe1388b6296e7e28b27e8c4d5889266ec49326df2671",
+      "bytes": 15912
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/settings-center.js",
+      "status": "??",
+      "sha256": "9db37f3a56f9a356ab097d69ffa536a7dd5052fa00a5fcbe2dc73ceeb133628f",
+      "bytes": 53595
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/src/settings-definition.js",
+      "status": "??",
+      "sha256": "7d8e74530fd2fbba509471881c787d6f156adaebb223cdc8396db662fe9e6b21",
+      "bytes": 9121
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/tests/brand-core.test.js",
+      "status": "??",
+      "sha256": "940c41caee1d4b64023fa7541a366cb59e8e7d5302f2661ce7e6fb7d4964da14",
+      "bytes": 3044
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/before/web/tests/usage-analyst.test.js",
+      "status": "??",
+      "sha256": "f456df24aa5b95d804def37898e80567858e459e6efb00b6869d920834e2be42",
+      "bytes": 4798
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/build.log",
+      "status": "??",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/focused-tests.log",
+      "status": "??",
+      "sha256": "107a93ca89532cb9ed2dbf17da0412a386ab5670f7b67223f07adaf870f69abc",
+      "bytes": 2617
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/frontend-tests.log",
+      "status": "??",
+      "sha256": "83899b5e2664eb7e824dc59be45e33022e66a2546b4ec333e4d60b1c97e9aad2",
+      "bytes": 66602
+    },
+    {
+      "path": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/syntax.log",
+      "status": "??",
+      "sha256": "1021874c38aae8df43b3efbb93e6d928a1a884373917120ea2dacf6e5459e779",
+      "bytes": 1399
+    },
+    {
+      "path": "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+      "status": "??",
+      "sha256": "0bacdebaaf050eaaca6e2852fad8759d90f8e9ca620bfbbdadb85bfe2ba9adc3",
+      "bytes": 3523
+    },
+    {
+      "path": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+      "status": "??",
+      "sha256": "1aadc9a8947871739975a16ee349b1884b6feb112894c81da3311e3aee391af9",
+      "bytes": 15516
+    },
+    {
+      "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+      "status": "??",
+      "sha256": "a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8",
+      "bytes": 151056
+    },
+    {
+      "path": "docs/reviews/2026-10-09-body-text/command-desktop.png",
+      "status": "??",
+      "sha256": "bf5502e531eb2f76e9adb88f639fe3f0da0793c5e961a2116da3b8c0906f2a47",
+      "bytes": 124840
+    },
+    {
+      "path": "docs/reviews/2026-10-09-centered-command/command-centered.png",
+      "status": "??",
+      "sha256": "1b7c61130846b3fe65dc34b6578c92d12f0150203f99a6da8cae64def8caf96a",
+      "bytes": 133816
+    },
+    {
+      "path": "docs/reviews/2026-10-09-centered-command/first-visit-dark-larger.png",
+      "status": "??",
+      "sha256": "c481ef5193783663e5fd100bd85c92f88b8ebad44111c408b6584a72e8dd1a1f",
+      "bytes": 80073
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-appearance/appearance-on-command.png",
+      "status": "??",
+      "sha256": "bf8a009dab8678a02bb178fed3d24368b6440e7410b44a7f08049e496e83a6ee",
+      "bytes": 80462
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/case-larger-dark.png",
+      "status": "??",
+      "sha256": "1141735a93cf7f11c6e1ad110fa499713d99f9001ac6d47461a063a3a271f466",
+      "bytes": 96670
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/command-final.png",
+      "status": "??",
+      "sha256": "6f7a9f2053e436ef225fa5d8c0ec4a48f991edc3d7310df7b54e196cc6eb9d35",
+      "bytes": 129774
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/current-command.png",
+      "status": "??",
+      "sha256": "bc0f395ad5b855dd64421c76091fe38888c979661734a1e73351712f63d168e4",
+      "bytes": 160473
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/document-controls-larger.png",
+      "status": "??",
+      "sha256": "497a57e3897aafefa62e5f5fa7736a5000254b023bc6156c4333abfd786bf51a",
+      "bytes": 120492
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/first-visit.png",
+      "status": "??",
+      "sha256": "bd88580b1141fd1090c55a3352c0f8d34f41f30724bab09e8795109cc1c66d15",
+      "bytes": 120107
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/proposed-command.png",
+      "status": "??",
+      "sha256": "4a8ba65b7786f204ca36934035ef5f773769ea8b296b0f54b4f3977876de6db2",
+      "bytes": 119816
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/proposed-first-visit.png",
+      "status": "??",
+      "sha256": "0469eb0923859727b71b795157a77411d9db3a3c75e0975db49e939a377e6dd2",
+      "bytes": 116324
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/settings-larger-dark.png",
+      "status": "??",
+      "sha256": "cc48a52d13bd17ad667ba3c279036e00c11fb39278bb0bcea89a32242f64cf5e",
+      "bytes": 148713
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-refinement/source-drawer-larger-dark.png",
+      "status": "??",
+      "sha256": "ca8e824201a3ddf7ea25c654ca82ff209f3960c9c4d1f77db8794719a216578d",
+      "bytes": 92803
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-stack/command-desktop.png",
+      "status": "??",
+      "sha256": "9e9c4bdc9a2946f6abcced546526770ae4a39d333cfa99538873baebc32dbb92",
+      "bytes": 134976
+    },
+    {
+      "path": "docs/reviews/2026-10-09-command-stack/first-visit.png",
+      "status": "??",
+      "sha256": "919682ac0c244203c54c8036b6fb134491b27e861ba995846baf555149d7bf38",
+      "bytes": 82748
+    },
+    {
+      "path": "docs/reviews/2026-10-09-fixed-desktop/command-desktop.png",
+      "status": "??",
+      "sha256": "70d3b4f91bafc7e646089b9b8f24fa2533250cba79909d5bf4837821086fbd23",
+      "bytes": 128676
+    },
+    {
+      "path": "docs/reviews/2026-10-09-map-details/command-desktop.png",
+      "status": "??",
+      "sha256": "e7a52ace054ec45e1be41d9354a8cc0c3fee6485d84608938f96cb056a0e6e09",
+      "bytes": 73747
+    },
+    {
+      "path": "docs/reviews/2026-10-09-sidebar-text/command-desktop.png",
+      "status": "??",
+      "sha256": "68837d52804574f0af68f92027df42c221d21d3de919e6816c4d0bc49381d53c",
+      "bytes": 114548
+    },
+    {
+      "path": "docs/reviews/2026-10-10-logo-proposals/history/pre-icon-lock/01b-horizon-falcon.png",
+      "status": "??",
+      "sha256": "c0fee9edc51220c796deb6b410fac30576a22d6391b694b13f70db739650216c",
+      "bytes": 417204
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-animation-retention/foreground-scanner.png",
+      "status": "??",
+      "sha256": "48cfc4a1d80afd3ea454314db46ab8c8c6b7669ef1b7b7fb42d757e5811dc3a0",
+      "bytes": 77237
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-experience/command-desktop.png",
+      "status": "??",
+      "sha256": "aa1a5e5e36bc75f504c47037c22101ca102cfece0270b498ea5b03a4c0242e6b",
+      "bytes": 72276
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-experience/enlarged-map.png",
+      "status": "??",
+      "sha256": "62f4606eb58105dafc1f7eef40b17e8c68952fc5d501546f7b8301ae96c8bff8",
+      "bytes": 71028
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-experience/expanded-map.png",
+      "status": "??",
+      "sha256": "34501e0d6fa22b7e427bcc01e619b8d1feab0c6db2090b584632f80df35ad207",
+      "bytes": 78410
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-experience/flight-desktop.png",
+      "status": "??",
+      "sha256": "617d92808ca7447e30890d4c848ab95094b93fb7559eab8a02286ac8d14dcd4c",
+      "bytes": 100756
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-motion/command-desktop.png",
+      "status": "??",
+      "sha256": "749e169f8cdd3c35da7ec00d9231c5edc709c1b618aac9fd49a891478445e34a",
+      "bytes": 69781
+    },
+    {
+      "path": "docs/reviews/2026-10-10-map-motion/expanded-map.png",
+      "status": "??",
+      "sha256": "3d7e7b27a52a3d273038e52606b534af133a760949bab87d9768cd078d48a765",
+      "bytes": 73328
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/business-preview.png",
+      "status": "??",
+      "sha256": "37e4be614b5d0413bc4b0adf9a6eafc37a29d81e72e75ebbfc35c7a31a4f220d",
+      "bytes": 117664
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/category-scope-flow.png",
+      "status": "??",
+      "sha256": "9586021be2e921e363a416e80a06c96bcfbf126a6ecc06b89e02d1deb5233962",
+      "bytes": 178996
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/category-scope-menu.png",
+      "status": "??",
+      "sha256": "1c1450ba0629039eb233c25e37409ad86312a1a16329428c8fcf2d707e8a50cc",
+      "bytes": 165223
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/continuous-flow-preview.png",
+      "status": "??",
+      "sha256": "3d055fd79298c7ab6a83c150b0e7902450533354ca08dec112db4e958cff0996",
+      "bytes": 85755
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/current-architecture-preview.png",
+      "status": "??",
+      "sha256": "855d1cc2e656b9a0a7430bf117d267d2d1f08b4752b3912ea3728d1508961450",
+      "bytes": 70444
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/dark-settings-preview.png",
+      "status": "??",
+      "sha256": "4ee34668e6eb061f1249995d290883772edb6c518126d531777805bd095d5169",
+      "bytes": 93503
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/final-scope-flow.png",
+      "status": "??",
+      "sha256": "a179bcbdc1dc2f7a78bbc0b519dac2366e6acacd80821ff495eee0fd2c204b22",
+      "bytes": 84507
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/final-scope-table.png",
+      "status": "??",
+      "sha256": "f646c17573c7533ab0821e58cd5a025432e004957a1eb020a18340cf6b39c8f4",
+      "bytes": 131025
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/before-category-scope/final-scope-flow.png",
+      "status": "??",
+      "sha256": "a179bcbdc1dc2f7a78bbc0b519dac2366e6acacd80821ff495eee0fd2c204b22",
+      "bytes": 84507
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/before-category-scope/final-scope-table.png",
+      "status": "??",
+      "sha256": "f646c17573c7533ab0821e58cd5a025432e004957a1eb020a18340cf6b39c8f4",
+      "bytes": 131025
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/continuous-flow-preview.png",
+      "status": "??",
+      "sha256": "3d055fd79298c7ab6a83c150b0e7902450533354ca08dec112db4e958cff0996",
+      "bytes": 85755
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/current-architecture-preview.png",
+      "status": "??",
+      "sha256": "855d1cc2e656b9a0a7430bf117d267d2d1f08b4752b3912ea3728d1508961450",
+      "bytes": 70444
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/retrieval-flow-preview.png",
+      "status": "??",
+      "sha256": "8c69f1198204bdf706a938c7a1351da84ebd969f10f7cf0e8fba43bd0736e32d",
+      "bytes": 88912
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/interactive-cards/visual-architecture-preview.png",
+      "status": "??",
+      "sha256": "ce70cc6b0b47560c2ff1bce2e326944cbc99586f2c35ab0d0b3f90d0a9e62cf7",
+      "bytes": 98252
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/interactive-cards/visual-business-preview.png",
+      "status": "??",
+      "sha256": "cdbb7b183d05cf6ccc2f3c43c204477d79ad46ffa58129ebe8c4ffb33eb1fd0b",
+      "bytes": 101380
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/history/text-first/business-preview.png",
+      "status": "??",
+      "sha256": "37e4be614b5d0413bc4b0adf9a6eafc37a29d81e72e75ebbfc35c7a31a4f220d",
+      "bytes": 117664
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/inline-settings-preview.png",
+      "status": "??",
+      "sha256": "0b6c12dba3f5b013557aac9fce88ad9fe27ede03ceb00a348f0003fa41035568",
+      "bytes": 102426
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/live-settings-approved.png",
+      "status": "??",
+      "sha256": "98ed6e99b87d6cbcfcd39b7355c83839c6da8f27f15881b4dfa8f684ab3be7dc",
+      "bytes": 87111
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/locked-core-settings.png",
+      "status": "??",
+      "sha256": "1a346df51d90ff2e689db4c7c356e4aa8cf02074ca58ce663c88872d70b3d3fe",
+      "bytes": 135601
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/media-pilot-review.png",
+      "status": "??",
+      "sha256": "1531b06093f412740de325ebe3438e52458be58ce70bb6604822c87dc2761ce0",
+      "bytes": 180944
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/proofread-help-preview.png",
+      "status": "??",
+      "sha256": "45dc9f2366af074f3cf9b29b3b15192cdbd209f1b1974c498dcfdc7bc6ffeb2c",
+      "bytes": 146567
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/region-entry-review.png",
+      "status": "??",
+      "sha256": "1d37180a63f23b8cdff7023701fd1a7a0e7bf38d6842aeeb89631e6bfe5b22a6",
+      "bytes": 92923
+    },
+    {
+      "path": "docs/reviews/2026-10-10-market-research-foundation/retrieval-flow-preview.png",
+      "status": "??",
+      "sha256": "8c69f1198204bdf706a938c7a1351da84ebd969f10f7cf0e8fba43bd0736e32d",
+      "bytes": 88912
+    },
+    {
+      "path": "docs/reviews/2026-10-10-sidebar-compact-tiles/expanded.png",
+      "status": "??",
+      "sha256": "1f0331afd696f8f2f682f7ff8d9f0d393e00da46890dc1c339bbfb7c57f395d6",
+      "bytes": 80164
+    },
+    {
+      "path": "docs/reviews/2026-10-10-sidebar-compact-tiles/icons-only.png",
+      "status": "??",
+      "sha256": "88ea3bc9178d4cd4cabc3fc90356565010f8c3d7dfebc3c929aa457a67247253",
+      "bytes": 68961
+    },
+    {
+      "path": "docs/reviews/2026-10-10-sidebar-compact-tiles/settings-icons.png",
+      "status": "??",
+      "sha256": "9f7c08782c32fe4bd2689afecefc485c1769ecca25f5acece70bdd326963b4c6",
+      "bytes": 77777
+    },
+    {
+      "path": "evaluations/research/README.md",
+      "status": "??",
+      "sha256": "a3e8b96590499220573f8dc4ccdbc9ee3b293dd76a7a2fb36f9ec42ccf5a4916",
+      "bytes": 3430
+    },
+    {
+      "path": "evaluations/research/run.py",
+      "status": "??",
+      "sha256": "7f1de2beb1053552f2fb25d2ae22d09bc6231db0872fe9349486c3a3f79a161d",
+      "bytes": 5564
+    },
+    {
+      "path": "tests/integration/test_accounted_model_service.py",
+      "status": "??",
+      "sha256": "5443ee671f2ccc97e4306192b8ba7e22a43c647d960a78cfdc5d34132a1e4d3c",
+      "bytes": 16433
+    },
+    {
+      "path": "tests/integration/test_accounting_review_regressions.py",
+      "status": "??",
+      "sha256": "a99806385aa8a84f473b046ce7f68aa7836653353d6629e2d2a74e093e4d40f7",
+      "bytes": 17229
+    },
+    {
+      "path": "tests/integration/test_exact_token_counting.py",
+      "status": "??",
+      "sha256": "cf07e0f9bec53ec7d27785939212109de89727feb376caed1a0b494fbd5fa335",
+      "bytes": 11933
+    },
+    {
+      "path": "tests/integration/test_model_lifecycle.py",
+      "status": "??",
+      "sha256": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+      "bytes": 24337
+    },
+    {
+      "path": "tests/integration/test_model_usage.py",
+      "status": "??",
+      "sha256": "1f1f6e139811748b9edc1eab8a1d13f668604506b6cdebaa12769a3ce5f64508",
+      "bytes": 13199
+    },
+    {
+      "path": "tests/integration/test_research_review.py",
+      "status": "??",
+      "sha256": "9395097ae6e37341866b65a560b4dbc3c72286af68ccb5b2210bef7eaee76eaf",
+      "bytes": 13871
+    },
+    {
+      "path": "tests/integration/test_research_runtime_limits.py",
+      "status": "??",
+      "sha256": "7d3ed197ccd171616f82813ce12cc8527c52764cabf06cea92f085480f3859f4",
+      "bytes": 6236
+    },
+    {
+      "path": "tests/integration/test_usage_attribution_recovery.py",
+      "status": "??",
+      "sha256": "b05483882bfd03a221141f9ee01a384bd8caa85e580994c04f56546a61739f40",
+      "bytes": 10243
+    },
+    {
+      "path": "tests/unit/test_research_retrieval.py",
+      "status": "??",
+      "sha256": "c971b798815a6d9d84aa50d9125bc05071d9a6cbd0172cd8842d1df019f3db34",
+      "bytes": 2287
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+      "status": "??",
+      "sha256": "1aadc9a8947871739975a16ee349b1884b6feb112894c81da3311e3aee391af9",
+      "bytes": 15516
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+      "status": "??",
+      "sha256": "a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8",
+      "bytes": 151056
+    },
+    {
+      "path": "web/src/components/case-ticker.css",
+      "status": "??",
+      "sha256": "11506ee969d003e6fea348996647622f7c6776b301fb83acabcf959b6cce9f22",
+      "bytes": 845
+    },
+    {
+      "path": "web/src/components/token-counts.js",
+      "status": "??",
+      "sha256": "06366f74d9e57f1dcc6fb52cedcf2cbc10f9fdc5f937ef817fdf768c86a19fa1",
+      "bytes": 1568
+    },
+    {
+      "path": "web/src/components/usage-analyst.css",
+      "status": "??",
+      "sha256": "ca873cba08afe22a07b52d00b261aa48e7717ffdf4a48485ec30ed4d580f064b",
+      "bytes": 15870
+    },
+    {
+      "path": "web/src/components/usage-analyst.js",
+      "status": "??",
+      "sha256": "4f2162584b89d324df60ab62944cc235b315054228abcf9355b993bb832f3261",
+      "bytes": 22156
+    },
+    {
+      "path": "web/src/components/workspace-controls.css",
+      "status": "??",
+      "sha256": "c62adb55f8f745a4d6586586299db33445ae80685c50373ef20a204fb9be5d75",
+      "bytes": 3422
+    },
+    {
+      "path": "web/src/components/workspace-controls.js",
+      "status": "??",
+      "sha256": "7f546c174b2b0f0eaccbcf2411911a50f5ef996ab5c0e0f8bab76a276a420db2",
+      "bytes": 6529
+    },
+    {
+      "path": "web/src/components/workspace-shell.css",
+      "status": "??",
+      "sha256": "45f93bc005b7f1e5a01252c4ae562db53863f2bebb389aa2a7986c727830c1c4",
+      "bytes": 12563
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "status": "??",
+      "sha256": "6997e6a18c69c7eecfeb5d629d668f8e8dfd1967939fc67c6d9515d1056ecfaf",
+      "bytes": 11229
+    },
+    {
+      "path": "web/tests/case-ticker.test.js",
+      "status": "??",
+      "sha256": "d161d21d14c14849e9f276b378cddefee4e134e766891ddb296e6a25545b63ff",
+      "bytes": 8517
+    },
+    {
+      "path": "web/tests/token-counts.test.js",
+      "status": "??",
+      "sha256": "ff21cc90686307341e6293a8eb4ca397c1493ee17a524c77efba7620beb3b185",
+      "bytes": 4308
+    },
+    {
+      "path": "web/tests/usage-analyst.test.js",
+      "status": "??",
+      "sha256": "c26d02e11ec270ea376ea4a61d5e09ecfdd5830896e078b1a53dfeaa1447d94a",
+      "bytes": 23049
+    },
+    {
+      "path": "web/tests/workspace-controls.test.js",
+      "status": "??",
+      "sha256": "84b9fd33370f69b32c4a1b7d34439e7a10aa18aed0793049b2a11366dfd8a0a2",
+      "bytes": 11025
+    },
+    {
+      "path": "web/tests/workspace-shell.test.js",
+      "status": "??",
+      "sha256": "913f6b3c2a49b75cfce2ed624ba2ad039e4384f7aa13bd55d19b4d42bd10b742",
+      "bytes": 9179
+    }
+  ]
+}
