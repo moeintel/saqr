@@ -160,7 +160,9 @@ test('research preserves incomplete outcomes, exact sources and usage without in
   assert.match(allowance,/does not start it automatically/);assert.match(allowance,/Unavailable/);assert.doesNotMatch(allowance,/0 AED/);
   const stale=renderResearch({...data,research:{...research,status:'changed',is_stale:true}});
   assert.doesNotMatch(stale,/data-action="research-handoff"/);
-  assert.match(html,/data-action="research-handoff"/);
+  assert.doesNotMatch(html,/data-action="research-handoff"/);
+  assert.match(html,/complete final evidence review/);
+  assert.match(renderResearch({...data,research:{...research,state:{...research.state,review_current:true}}}),/data-action="research-handoff"/);
   const stopped=renderResearch({...data,research:{...research,status:'stopped'}});
   assert.doesNotMatch(stopped,/data-action="research-handoff"/);
   assert.match(stopped,/disabled>Search available source/);

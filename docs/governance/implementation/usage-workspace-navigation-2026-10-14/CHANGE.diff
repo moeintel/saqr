@@ -1,0 +1,427 @@
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -26,7 +26,7 @@
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+ import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
+ 
+-import {usageDefaults,usageSummaryCsv} from './components/usage-analyst.js';
++import {usageDefaults,usageSummaryCsv,renderUsageWorkspace} from './components/usage-analyst.js';
+ 
+ const $ = (id) => document.getElementById(id);
+ const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
+@@ -292,8 +292,8 @@
+   for (const page of PORTFOLIO_PAGES) {
+     $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
+   }
+-  $("settings-nav").setAttribute("aria-current", state.page === "settings" && state.settingsPage!=="usage" ? "page" : "false");
+-  $("usage-analyst-nav").setAttribute("aria-current",state.page === "settings" && state.settingsPage==="usage" ? "page" : "false");
++  $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
++  $("usage-analyst-nav").setAttribute("aria-current",state.page === "usage" ? "page" : "false");
+   $("new-request").hidden = state.page === "desk" || inlineAgentCase();
+   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
+   $("case-list").innerHTML = state.cases.map((item) => {
+@@ -671,7 +671,7 @@
+   } else if ($("desk-workspace").contains($("case-workspace"))) $("workspace").append($("case-workspace"));
+   $("desk-workspace").hidden = page !== "desk" && !embedded;
+   $("case-workspace").hidden = page !== "case";
+-  $("secondary-workspace").hidden = !["settings", ...PORTFOLIO_PAGES].includes(page);
++  $("secondary-workspace").hidden = !["settings", "usage", ...PORTFOLIO_PAGES].includes(page);
+   renderNavigation();
+   const destination = page === "case" ? "desk" : page;
+   if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+@@ -686,6 +686,7 @@
+     if (inlineAgentCase() && state.deskRegion !== "all") params.set("region", state.deskRegion);
+   } else {
+     params.set("view", state.page);
++    if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
+     if (state.page === "settings") {
+       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
+       if (state.systemCaseId) params.set("case_id", state.systemCaseId);
+@@ -852,19 +853,17 @@
+   $("workspace").focus({ preventScroll: true });
+ }
+ async function openSettings(tab="personal", navigate=true, caseId=null, section="") {
++  if(section==='usage')return openUsage(navigate,caseId);
+   if (navigate && !canNavigate()) return;
+-  if(state.page!=='settings'){saveAgentStartDraft();state.settingsOrigin={page:state.page,id:state.current?.id,tab:state.tab,supplier:state.supplier,agent:state.deskAgent,entry:state.agentEntry};}
++  if(state.page!=='settings'){saveAgentStartDraft();state.settingsOrigin={page:state.page,id:state.current?.id,tab:state.tab,supplier:state.supplier,agent:state.deskAgent,entry:state.agentEntry,usageCaseId:state.usageFilters.case_id};}
+   const epoch=++state.openEpoch;
+   const route=resolveSettingsRoute(tab,section);
+   state.current=null;state.supplier=null;state.dirty=false;
+   state.settingsTab=route.workspace;state.settingsPage=route.section;
+   state.systemCaseId=route.workspace==='administration'?caseId:null;
+-  if(route.section==='usage') {state.usageFilters={...usageDefaults,...(caseId?{case_id:caseId}:{})};state.usageOffset=0;state.usageSelected=null;state.usageData=null;}
+   showPage('settings');updateUrl(navigate?'push':'replace');
+   if(!state.busy) renderSettings();
+-  if(route.section==='usage') {
+-    await loadUsage();
+-  } else if(route.workspace==='administration') {
++  if(route.workspace==='administration') {
+     let snapshot=null,error=null,record=null,recordError=null;
+     try { snapshot=await api.administration(); } catch(err) {error=err.message;}
+     if(route.section==='operations') {
+@@ -883,12 +882,31 @@
+   if(epoch!==state.openEpoch||state.page!=='settings')return;
+   renderSettings();window.scrollTo(0,0);$('settings-page-title')?.focus({preventScroll:true});
+ }
++async function openUsage(navigate=true,caseId=null) {
++  if(navigate&&!canNavigate())return;
++  saveAgentStartDraft();const epoch=++state.openEpoch;
++  state.current=null;state.supplier=null;state.dirty=false;
++  state.usageFilters={...usageDefaults,...(caseId?{case_id:caseId}:{})};
++  state.usageOffset=0;state.usageSelected=null;state.usageData=null;
++  showPage('usage');updateUrl(navigate?'push':'replace');
++  await loadUsage();
++  if(epoch!==state.openEpoch||state.page!=='usage')return;
++  window.scrollTo(0,0);$('usage-page-title')?.focus({preventScroll:true});
++}
++function renderUsage() {
++  $('secondary-workspace').innerHTML=renderUsageWorkspace({
++    roles:state.session?.principal?.roles||[],values:state.preferences?.values||{},
++    data:state.usageData,error:state.usageError,loading:state.usageLoading,
++    filters:state.usageFilters,selectedId:state.usageSelected,
++  });
++  applySidebarMode();
++}
+ async function loadUsage(focusFilter=null) {
+   const epoch=++state.usageEpoch;
+-  state.usageLoading=true;state.usageError=null;renderSettings();
++  state.usageLoading=true;state.usageError=null;renderUsage();
+   try {
+     const data=await api.modelUsage({...state.usageFilters,offset:state.usageOffset,limit:12});
+-    if(epoch!==state.usageEpoch||state.page!=='settings'||state.settingsPage!=='usage')return;
++    if(epoch!==state.usageEpoch||state.page!=='usage')return;
+     state.usageData=data;state.usageSelected=null;
+   } catch(error) {
+     if(epoch!==state.usageEpoch)return;
+@@ -896,8 +914,8 @@
+   } finally {
+     if(epoch===state.usageEpoch) {
+       state.usageLoading=false;
+-      if(state.page==='settings'&&state.settingsPage==='usage') {
+-        renderSettings();
++      if(state.page==='usage') {
++        renderUsage();
+         if(focusFilter) [...document.querySelectorAll('[data-usage-filter]')].find(el=>el.dataset.usageFilter===focusFilter)?.focus({preventScroll:true});
+       }
+     }
+@@ -918,11 +936,11 @@
+         try {
+           const epoch=++state.usageEpoch;
+           const data=await api.modelUsage({...state.usageFilters,offset:state.usageOffset,limit:12,call_id:call.id});
+-          if(epoch!==state.usageEpoch||state.page!=='settings'||state.settingsPage!=='usage')return;
++          if(epoch!==state.usageEpoch||state.page!=='usage')return;
+           state.usageData=data;
+         } catch(error) {showError(error,$('secondary-workspace'));return;}
+       } else state.usageData.selected=call;
+-      state.usageSelected=call.id;renderSettings();$('usage-call-title')?.focus({preventScroll:true});
++      state.usageSelected=call.id;renderUsage();$('usage-call-title')?.focus({preventScroll:true});
+     }
+     return;
+   }
+@@ -931,7 +949,7 @@
+   }
+   if(button.dataset.usageBreakdown) {await filterUsage(button.dataset.usageBreakdown,button.dataset.usageValue);return;}
+   const action=button.dataset.usageAction;
+-  if(action==='close-call'){state.usageSelected=false;renderSettings();return;}
++  if(action==='close-call'){state.usageSelected=false;renderUsage();return;}
+   if(action==='export'&&state.usageData&&!state.usageError) {
+     const url=URL.createObjectURL(new Blob([usageSummaryCsv(state.usageData)],{type:'text/csv;charset=utf-8'}));
+     const a=document.createElement('a');a.href=url;a.download='usage-analyst-summary.csv';a.click();URL.revokeObjectURL(url);return;
+@@ -1017,6 +1035,7 @@
+     state.deskAgent=origin.agent;state.agentEntry=origin.entry||'lobby';
+     showPage('desk');renderDesk();updateUrl('push');focusAgentWorkspace();
+   }
++  else if(origin?.page==='usage')await openUsage(true,origin.usageCaseId||null);
+   else if (PORTFOLIO_PAGES.has(origin?.page)) await openPortfolio(origin.page);
+   else openDesk();
+ }
+@@ -1653,7 +1672,7 @@
+     $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
+   }
+   $("settings-nav").addEventListener("click", () => openSettings("personal"));
+-  $("usage-analyst-nav").addEventListener("click", () => openSettings("administration",true,null,"usage"));
++  $("usage-analyst-nav").addEventListener("click", () => openUsage());
+   $("ai-project-nav").addEventListener("click", openProjectDocuments);
+   $("back-to-desk").addEventListener("click", () => openDesk());
+   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
+@@ -1940,6 +1959,7 @@
+     const params = new URL(location.href).searchParams; const id = params.get("case");
+     if (shouldShowIntroduction(params, state.preferences?.values)) openIntroduction(false);
+     else if (id) { applyDeskParams(params); openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError); }
++    else if (params.get("view")==="usage") openUsage(false,params.get("case_id"));
+     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
+       query: params.get("q") || "", dataClass: params.get("data_class"),
+       region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+@@ -2044,6 +2064,7 @@
+   const params = new URL(location.href).searchParams; const id = params.get("case");
+   if (shouldShowIntroduction(params, state.preferences.values)) openIntroduction(false);
+   else if (id && state.cases.some((item) => item.id === id)) { applyDeskParams(params); await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier")); }
++  else if (params.get("view")==="usage") await openUsage(false,params.get("case_id"));
+   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
+     query: params.get("q") || "", dataClass: params.get("data_class"),
+     region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+--- before/web/src/settings-center.js
++++ web/src/settings-center.js
+@@ -1,4 +1,4 @@
+-import {renderUsageAnalyst} from './components/usage-analyst.js';
++import {renderUsageWorkspace} from './components/usage-analyst.js';
+ import {renderFamilyIcon} from './icon-library/icons.js';
+ import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
+ import { agentAvatar } from './agents/personas.js?v=20261011-working-sheet';
+@@ -48,7 +48,7 @@
+ }
+ 
+ export function renderSettingsNavigation(page='appearance',query='',roles=[]) {
+-  return searchSettings(query).map(group=>`<section class="nav-group"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="?view=settings&amp;workspace=${group.id}&amp;section=${id}" data-settings-page="${id}" title="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" aria-label="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" ${id===page?'aria-current="page"':''}>${icon(id)}<span class="nav-copy">${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
++  return searchSettings(query).map(group=>`<section class="nav-group"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="${id==='usage'?'?view=usage':'?view=settings&amp;workspace='+group.id+'&amp;section='+id}" data-settings-page="${id}" title="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" aria-label="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" ${id===page?'aria-current="page"':''}>${icon(id)}<span class="nav-copy">${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
+ }
+ function appearance(v,personal) {
+   const options=visualProfiles;
+@@ -126,16 +126,16 @@
+   const {personal,administration:admin,administrationError,academic,academicError,roles=[],principal,systemReducedMotion=false,warning,search='',notice,systemRecord,systemError}=options;
+   const route=resolveSettingsRoute(options.active,options.section),page=route.section,group=settingsGroups.find(g=>g.id===route.workspace),def=settingsPages[page];
+   const v=personal?.values||{},active=activeConfig(admin);
++  if(page==='usage')return renderUsageWorkspace({roles,data:options.usageData,error:options.usageError,loading:options.usageLoading,filters:options.usageFilters,selectedId:options.usageSelected,values:v});
+   let content;
+   if (!canReadSettings(page,roles)) content=note('Permission required',['operations','usage'].includes(page)?'Buyer, Operator or Release Owner access and a case grant are required.':route.workspace==='academic'?'Researcher, Reviewer or Data Owner responsibility is required.':'An administration responsibility is required.','amber');
+-  else if (page==='usage') content=renderUsageAnalyst({data:options.usageData,error:options.usageError,loading:options.usageLoading,filters:options.usageFilters,selectedId:options.usageSelected,values:v});
+   else if (page==='operations') content=systemRecord||systemError?operations(admin,systemRecord,systemError,roles):empty('Loading operations trace…','Reading your permitted System Record.','', 'operations');
+   else if (route.workspace==='administration'&&administrationError) content=note('Administration unavailable',e(administrationError),'amber')+button('Retry','refresh');
+   else if (route.workspace==='administration'&&!admin) content=empty('Loading administration…','Reading the controlled server snapshot.','', 'overview');
+   else if (route.workspace==='academic'&&academicError) content=note('Research unavailable',e(academicError),'amber')+button('Retry','refresh');
+   else if (route.workspace==='academic'&&!academic) content=empty('Loading research evidence…','Reading source-linked findings and the controlled registry.','', 'research');
+   else content=({appearance:()=>appearance(v,personal),branding,comfort:()=>comfort(v,systemReducedMotion),profile:()=>profile(v,personal,principal),overview:()=>overview(admin),people:()=>people(admin),scope:()=>scope(admin),integrations:()=>integrations(admin),release:()=>release(admin),research:()=>research(academic),architecture:architecturePage,datasets:()=>datasets(academic,roles),runs:()=>runs(academic,roles),results:()=>results(academic),sources:()=>sources(academic)})[page]();
+-  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><div class="sidebar-brand-row"><a class="saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32"></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><button type="button" class="return" data-settings-action="back" aria-label="Back to sourcing" title="Back to sourcing">${icon('back')}<span class="nav-copy">Back to sourcing</span></button><button type="button" class="return" data-settings-action="project-documents" aria-label="AI project · All five tabs" title="AI project · All five tabs">${icon('architecture')}<span class="nav-copy">AI project · All five tabs</span></button><nav class="settings-usage-shortcuts" aria-label="Workspace utilities"><a class="nav-link" href="?view=settings&amp;workspace=personal&amp;section=appearance" data-settings-page="appearance" title="Settings" aria-label="Settings">${icon('appearance')}<span class="nav-copy">Settings</span></a><a class="nav-link" href="?view=settings&amp;workspace=administration&amp;section=usage" data-settings-page="usage" title="Usage Analyst" aria-label="Usage Analyst" ${page==='usage'?'aria-current="page"':''}>${icon('usage')}<span class="nav-copy">Usage Analyst</span></a></nav><button type="button" class="sidebar-search-shortcut" data-sidebar-search aria-label="Search Settings" title="Search Settings">${icon('search')}</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button(`${icon('logout')}<span class="nav-copy">Sign out</span>`,'logout','small','aria-label="Sign out" title="Sign out"'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${page==='usage'?'Usage <em>Analyst</em>':e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
++  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><div class="sidebar-brand-row"><a class="saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32"></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><button type="button" class="return" data-settings-action="back" aria-label="Back to sourcing" title="Back to sourcing">${icon('back')}<span class="nav-copy">Back to sourcing</span></button><button type="button" class="return" data-settings-action="project-documents" aria-label="AI project · All five tabs" title="AI project · All five tabs">${icon('architecture')}<span class="nav-copy">AI project · All five tabs</span></button><nav class="settings-usage-shortcuts" aria-label="Workspace utilities"><a class="nav-link" href="?view=settings&amp;workspace=personal&amp;section=appearance" data-settings-page="appearance" title="Settings" aria-label="Settings">${icon('appearance')}<span class="nav-copy">Settings</span></a><a class="nav-link" href="?view=usage" data-settings-page="usage" title="Usage Analyst" aria-label="Usage Analyst" ${page==='usage'?'aria-current="page"':''}>${icon('usage')}<span class="nav-copy">Usage Analyst</span></a></nav><button type="button" class="sidebar-search-shortcut" data-sidebar-search aria-label="Search Settings" title="Search Settings">${icon('search')}</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button(`${icon('logout')}<span class="nav-copy">Sign out</span>`,'logout','small','aria-label="Sign out" title="Sign out"'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
+ }
+ 
+ const field=(title,name,value='',type='text',minimum=null)=>`<label class="field">${title}<input name="${name}" value="${e(value)}" type="${type}" ${minimum!=null?`min="${minimum}"`:''} required></label>`;
+--- before/web/src/components/usage-analyst.js
++++ web/src/components/usage-analyst.js
+@@ -1,8 +1,13 @@
+ import {escapeHtml as e} from '../comparisons/table.js';
+ import {agentAvatar,avatarTheme} from '../agents/personas.js?v=20261011-working-sheet';
+ import {renderFamilyIcon} from '../icon-library/icons.js';
++import {canReadSettings} from '../settings-definition.js';
+ 
+ export const usageDefaults={days:30};
++export function renderUsageWorkspace({roles=[],...options}={}) {
++ const content=canReadSettings('usage',roles)?renderUsageAnalyst(options):'<section class="ua-empty" role="status"><h2>Permission required</h2><p>Buyer, Operator or Release Owner access and a case grant are required.</p></section>';
++ return `<div class="portfolio-workspace usage-workspace" data-page="usage"><header class="portfolio-hero"><div><span class="eyebrow">AI USAGE</span><h1 id="usage-page-title" tabindex="-1">Usage Analyst</h1><p>See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.</p></div></header><p class="form-error" role="alert" hidden></p>${content}</div>`;
++}
+ const roles={brief:'Sourcing Brief Agent',research:'Market Research Agent',qualification:'Qualification Agent',outreach:'Outreach & Negotiation Agent',comparison:'Commercial Intelligence Agent'};
+ const names={brief:'Brief',research:'Research',qualification:'Check suppliers',outreach:'Contact & negotiate',comparison:'Compare offers'};
+ const tasks={research_plan:'Research plan',research_review:'Evidence review',research_intake:'Research intake',agent_conversation:'Agent conversation',commercial_review:'Offer review',commercial_extraction:'Offer extraction',brief:'Brief wording',rfq:'Supplier request',assessment:'Qualification wording',clarification:'Supplier clarification',decision:'Commercial recommendation',intake:'Request interpretation'};
+--- before/web/src/components/usage-analyst.css
++++ web/src/components/usage-analyst.css
+@@ -140,7 +140,6 @@
+ .ua-call summary{font-size:.8em;cursor:pointer}
+ .ua-open-case{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 15px;margin-top:20px;border-radius:7px;background:#f8f6ed;color:#193742;font-weight:600}
+ .ua-open-case span{font-size:1.3em}
+-.settings-v2:has(.usage-analyst) .page-heading h1 em{font-style:normal;color:var(--workspace-brand-accent,var(--gold))}
+ .settings-usage-shortcuts{display:grid;gap:3px;margin:7px 0 12px}
+ .settings-usage-shortcuts .nav-link{padding:10px 13px}
+ .settings-usage-shortcuts .nav-link[aria-current]{background:color-mix(in srgb,var(--teal) 10%,transparent)}
+@@ -172,9 +171,12 @@
+ .ua-metrics strong{white-space:nowrap;overflow-wrap:normal}
+ .ua-call{--saqr-icon-ink:#d0e1eb;--saqr-icon-accent:#99c9c8}
+ 
+-html .settings-v2:has(.usage-analyst) .page-heading h1{font-size:clamp(2.3em,3.4vw,3.9em);line-height:1.05;letter-spacing:-.035em}
+ 
+ .usage-analyst{--saqr-icon-ink:var(--ua-ink);--saqr-icon-accent:var(--ua-accent)}
+ html[data-appearance=dark] .usage-analyst{--ua-ink:color-mix(in srgb,var(--workspace-brand-ink,var(--ink)) 40%,#f4f0e6);--ua-accent:color-mix(in srgb,var(--workspace-brand-accent,var(--gold)) 55%,#f4f0e6);--ua-teal:color-mix(in srgb,var(--teal) 55%,#d5e8e1)}
+ html[data-appearance=dark] .ua-agent.selected>strong{color:var(--ua-teal)}
+-html[data-appearance=dark] .settings-v2:has(.usage-analyst) .page-heading h1 em{color:color-mix(in srgb,var(--workspace-brand-accent,var(--gold)) 55%,#f4f0e6)}
++
++/* Usage Analyst uses the same main shell and page heading as the portfolio workspaces. */
++.usage-workspace .portfolio-hero{grid-template-columns:1fr;min-height:auto;padding-bottom:22px;margin-bottom:12px}
++.usage-workspace .ua-call h2,.usage-workspace .ua-call h3,.usage-workspace .ua-call h4{color:#f6f5ef}
++.usage-workspace #usage-page-title:focus{outline:none}
+--- before/web/src/ai-project/index.html
++++ web/src/ai-project/index.html
+@@ -24,7 +24,7 @@
+ </head>
+ <body class="global-view" data-view="projects">
+   <a class="skip-link" href="#main-content">Skip to project documents</a>
+-  <aside class="ai-project-sidebar" aria-label="Saqr navigation"><div class="sidebar-brand-row"><a id="return-to-saqr" class="saqr-home" href="/?view=desk" aria-label="Saqr home" title="Back to your workspace"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png" alt=""></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><nav aria-label="Saqr workspaces"><a href="/?view=desk" aria-label="Command" title="Command"><span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="viewer-nav-copy">Command</span></a><a href="/?view=cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="viewer-nav-copy">Cases</span></a><a href="/?view=suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="viewer-nav-copy">Suppliers</span></a><a href="/?view=quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="viewer-nav-copy">Quotations</span></a><a href="/?view=knowledge" aria-label="Evidence &amp; knowledge" title="Evidence &amp; knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="viewer-nav-copy">Evidence &amp; knowledge</span></a><a href="/?view=settings&amp;workspace=personal&amp;section=appearance" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="viewer-nav-copy">Settings</span></a><a href="/?view=settings&amp;workspace=administration&amp;section=usage" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="viewer-nav-copy">Usage Analyst</span></a><a href="/?view=about" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="viewer-nav-copy">About</span></a><a href="#view=projects&amp;project=implementation" aria-label="AI project" title="AI project" aria-current="page"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="viewer-nav-copy">AI project</span></a></nav><a class="viewer-return" id="return-to-workspace" href="/?view=desk" title="Back to your workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg><span class="viewer-nav-copy">Back to your workspace</span></a></aside>
++  <aside class="ai-project-sidebar" aria-label="Saqr navigation"><div class="sidebar-brand-row"><a id="return-to-saqr" class="saqr-home" href="/?view=desk" aria-label="Saqr home" title="Back to your workspace"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png" alt=""></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><nav aria-label="Saqr workspaces"><a href="/?view=desk" aria-label="Command" title="Command"><span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="viewer-nav-copy">Command</span></a><a href="/?view=cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="viewer-nav-copy">Cases</span></a><a href="/?view=suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="viewer-nav-copy">Suppliers</span></a><a href="/?view=quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="viewer-nav-copy">Quotations</span></a><a href="/?view=knowledge" aria-label="Evidence &amp; knowledge" title="Evidence &amp; knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="viewer-nav-copy">Evidence &amp; knowledge</span></a><a href="/?view=settings&amp;workspace=personal&amp;section=appearance" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="viewer-nav-copy">Settings</span></a><a href="/?view=usage" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="viewer-nav-copy">Usage Analyst</span></a><a href="/?view=about" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="viewer-nav-copy">About</span></a><a href="#view=projects&amp;project=implementation" aria-label="AI project" title="AI project" aria-current="page"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="viewer-nav-copy">AI project</span></a></nav><a class="viewer-return" id="return-to-workspace" href="/?view=desk" title="Back to your workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg><span class="viewer-nav-copy">Back to your workspace</span></a></aside>
+   <header class="atlas-header ai-project-header">
+     <div class="location-readout"><div class="location-heading"><button id="project-appearance-trigger" type="button" aria-haspopup="dialog" aria-controls="project-appearance" aria-expanded="false" title="Personalize the document view">Document appearance <span aria-hidden="true">⌄</span></button></div><small>Master Proposal · Academic plan · Course proposals · Supporting Appendix</small></div>
+     <span class="ai-project-edition">Reference 1.6<br>Updated 10 October 2026</span>
+--- before/web/tests/usage-analyst.test.js
++++ web/tests/usage-analyst.test.js
+@@ -1,7 +1,8 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+-import {renderUsageAnalyst,usageSummaryCsv} from '../src/components/usage-analyst.js';
++import vm from 'node:vm';
++import {renderUsageAnalyst,usageSummaryCsv,renderUsageWorkspace,usageDefaults} from '../src/components/usage-analyst.js';
+ import {renderSettingsCenter} from '../src/settings-center.js';
+ import {canReadSettings,resolveSettingsRoute} from '../src/settings-definition.js';
+ 
+@@ -49,11 +50,65 @@
+  assert.deepEqual(resolveSettingsRoute('personal','usage'),{workspace:'administration',section:'usage'});
+  assert.equal(canReadSettings('usage',['buyer']),true);assert.equal(canReadSettings('usage',['workspace_admin']),false);
+  const html=renderSettingsCenter({section:'usage',roles:['buyer'],usageData:data,administrationError:'Not permitted',personal:{values:{}}});
+- assert.match(html,/Usage <em>Analyst<\/em>/);assert.match(html,/ua-metrics/);assert.doesNotMatch(html,/Administration unavailable/);
++ assert.match(html,/id="usage-page-title"[^>]*>Usage Analyst/);assert.match(html,/ua-metrics/);assert.doesNotMatch(html,/Administration unavailable|class="settings-v2"/);
+  for(const file of ['src/index.html','src/ai-project/index.html']) {
+    const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    assert.match(source,/title="Settings"[\s\S]*?title="Usage Analyst"/);
+  }
++});
++test('peer workspace retains the role gate and selected appearance without a Settings shell',()=>{
++ const html=renderUsageWorkspace({roles:['buyer'],data,values:{agent_personas:{research:'gen-10'}}});
++ assert.match(html,/portfolio-workspace usage-workspace/);assert.match(html,/saqr-aisha.webp/);
++ assert.doesNotMatch(html,/Settings navigation|Settings \/|Administration/);
++ const denied=renderUsageWorkspace({roles:['workspace_admin'],data});
++ assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/Recorded case|ua-metrics/);
++ const settings=renderSettingsCenter({section:'appearance',roles:['buyer']});
++ assert.match(settings,/href="\?view=usage" data-settings-page="usage"/);
++ assert.match(readFileSync(new URL('../src/ai-project/index.html',import.meta.url),'utf8'),/href="\/\?view=usage" aria-label="Usage Analyst"/);
++});
++
++function navigation(api={modelUsage:async()=>data}) {
++ const nodes={},urls=[],scrolls=[];
++ const node=id=>nodes[id]??=( {dataset:{},attributes:{},hidden:false,innerHTML:'',setAttribute(k,v){this.attributes[k]=v;},contains(){return false;},focus(){},append(){},querySelectorAll(){return [];},querySelector(){return null;}} );
++ const root={dataset:{},classList:{toggle(){}}};
++ const context=vm.createContext({AGENTS:[],api,usageDefaults,renderUsageWorkspace,renderSettingsCenter,resolveSettingsRoute,
++   document:{documentElement:root,getElementById:node,querySelectorAll:()=>[],activeElement:null},
++   window:{matchMedia:()=>({matches:false}),scrollTo(...position){scrolls.push(position);},confirm:()=>false},localStorage:{getItem:()=>null,setItem(){}},
++   history:{state:{},pushState(state,_,url){urls.push({mode:'push',url});},replaceState(state,_,url){urls.push({mode:'replace',url});}},
++   URLSearchParams,setTimeout(){},clearTimeout(){},
++ });
++ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++ vm.runInContext(source+'\nthis.h={state,openUsage,openSettings,showPage,loadUsage,filterUsage};',context);
++ context.h.state.session={principal:{roles:['buyer']}};
++ context.h.state.preferences={values:{last_workspace:'desk',agent_personas:{research:'gen-10'}}};
++ return {...context.h,nodes,root,urls,scrolls};
++}
++test('normal and legacy entry open the main shell with canonical links and case scope',async()=>{
++ const h=navigation();await h.openUsage();
++ assert.equal(h.state.page,'usage');assert.equal(h.root.dataset.page,'usage');
++ assert.equal(h.nodes.app.dataset.settingsOpen,'false');assert.equal(h.nodes['secondary-workspace'].hidden,false);
++ assert.equal(h.nodes['usage-analyst-nav'].attributes['aria-current'],'page');
++ assert.equal(h.nodes['settings-nav'].attributes['aria-current'],'false');
++ assert.match(h.nodes['secondary-workspace'].innerHTML,/saqr-aisha.webp/);
++ assert.deepEqual(h.urls,[{mode:'push',url:'?view=usage'}]);
++ await h.openSettings('administration',false,'case_saved','usage');
++ assert.deepEqual(h.urls.at(-1),{mode:'replace',url:'?view=usage&case_id=case_saved'});
++ assert.equal(h.state.usageFilters.case_id,'case_saved');
++});
++test('busy and unsaved work guards prevent usage navigation and reads',async()=>{
++ let calls=0;const h=navigation({modelUsage:async()=>{calls++;return data;}});
++ h.state.page='case';h.state.busy=true;await h.openUsage();assert.equal(h.state.page,'case');
++ h.state.busy=false;h.state.dirty=true;await h.openSettings('administration',true,null,'usage');
++ assert.equal(h.state.page,'case');assert.equal(calls,0);assert.equal(h.urls.length,0);
++});
++test('a late usage reply cannot replace another workspace or a newer usage request',async()=>{
++ const pending=[];const h=navigation({modelUsage:()=>new Promise(resolve=>pending.push(resolve))});
++ const first=h.openUsage();h.showPage('cases');pending[0](data);await first;
++ assert.equal(h.state.page,'cases');assert.equal(h.state.usageData,null);
++ const older=h.openUsage(false);const newer=h.openUsage(false,'case_saved');
++ const fresh={...data,totals:{...data.totals,calls:2}};pending[2](fresh);await newer;pending[1](data);await older;
++ assert.equal(h.state.usageData.totals.calls,2);assert.equal(h.state.usageLoading,false);
++ assert.equal(h.scrolls.length,1,'Only the newest workspace entry may reset the reading position');
+ });
+ test('summary export contains totals and coverage only, preserving unknown usage',()=>{
+  const csv=usageSummaryCsv(data);assert.match(csv,/"Calls","101"/);assert.match(csv,/Unknown calls/);
+--- before/web/tests/brand-core.test.js
++++ web/tests/brand-core.test.js
+@@ -18,7 +18,7 @@
+   assert.equal(hash(font),'f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34');
+   assert.equal(lock.wordmark.applicationFont.sha256,hash(font));
+   assert.equal(lock.wordmark.applicationFont.file,'../web/src/assets/fonts/Cinzel-Variable.ttf');
+-  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.37.json');
++  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.38.json');
+   assert.equal(lock.previousVersion.sha256,hash(readFileSync(new URL('../../brand/'+lock.previousVersion.file,import.meta.url))));
+   assert.equal(lock.officialAssets.applicationEmblem.sha256,hash(core));
+   const relief=readFileSync(new URL('../../brand/'+lock.officialAssets.applicationDetailedRelief.file,import.meta.url));
+--- before/README.md
++++ README.md
+@@ -96,8 +96,10 @@
+ 
+ ## Usage Analyst · 14 October 2026
+ 
+-Open **Usage Analyst**, directly below Settings, for recorded input/output tokens, failed attempts, explicit retries and coverage across your accessible cases. Filter by case, agent, category, task, model, date, outcome or usage completeness; inspect a call and its saved retry lineage. App totals cover every selected retained record, independently of paginated details. Existing portraits, role symbols and appearance preferences apply.
++Open **Usage Analyst**, directly below Settings, as a peer workspace with the main Command/Cases/Suppliers sidebar. Read recorded input/output tokens, failed attempts, explicit retries and coverage across your accessible cases. Filter by case, agent, category, task, model, date, outcome or usage completeness; inspect a call and its saved retry lineage. App totals cover every selected retained record, independently of paginated details. Existing portraits, role symbols and appearance preferences apply.
+ 
+ The shared Model Service records an attempt before dispatch, preserves returned usage even when output is truncated or rejected, and retains missing usage as unknown. Reasoning and cache counts remain subsets. Existing saved research actions are imported once; reserved/charged estimates never become measured tokens. Older discarded counts and missing historical attribution cannot be reconstructed. Local replay and proven not-sent records are excluded from live-call totals.
+ 
+ The view performs local database reads, with no model call or paid dependency. Summary CSV contains counts and coverage only. Existing case grants, research quality gates, request limits and budget reconciliation policies remain in force. No automatic retries or sixth specialist are introduced.
++
++The canonical Usage Analyst route is `?view=usage`. Earlier Settings usage links open the same workspace, including case context. Existing navigation guards and browser Back/Forward apply; this navigation change does not add a saved starting-workspace preference.
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -186,4 +186,4 @@
+ 
+ `GET /api/model-usage` reuses `system:read` and existing case grants, including own attributed pre-case attempts. A consistent database read supplies aggregates over the full authorized filtered history, paginated call metadata, daily counts, category/case/task/model/agent groups and authorized retry lineage. Missing counts stay null. Valid input/output counts alone form token subtotals; reasoning/cache subsets are displayed without double counting. Provider accounting inconsistencies are flagged. Raw prompts, replies, reasoning, credentials and provider error bodies are not exposed by this API.
+ 
+-The Usage Analyst page is an existing Settings destination with persistent navigation below Settings in all desktop shells. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once; previously discarded counts and absent historical category/role metadata stay unknown. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
++The Usage Analyst page is a peer workspace at `?view=usage`, using the main application sidebar and the existing portfolio header. Its entry remains below Settings in all desktop shells. Earlier Settings usage links redirect to this workspace with case context; guarded navigation and browser history remain in force. This change adds no starting-workspace preference or backend behavior. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once; previously discarded counts and absent historical category/role metadata stay unknown. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
+--- before/brand/BRAND_LOCK.json
++++ brand/BRAND_LOCK.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "14.38",
++  "version": "14.39",
+   "lockedAt": "2026-10-14",
+   "product": "Saqr",
+   "relationship": "Saqr — Autonomous Sourcing Intelligence",
+@@ -10,9 +10,9 @@
+     "record": "docs/governance/agent-case-dashboard-2026-10-11/APPROVED_SCOPE.json"
+   },
+   "previousVersion": {
+-    "version": "14.37",
+-    "file": "history/BRAND_LOCK.v14.37.json",
+-    "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61"
++    "version": "14.38",
++    "file": "history/BRAND_LOCK.v14.38.json",
++    "sha256": "ea624fbcaf78529469844078a39736698759559cf673e2d4b16647b50179aa5d"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -769,6 +769,13 @@
+     "design": "Approved reference composition with existing selected portraits, role symbols, themes and reading preferences",
+     "authority": "Read-only deterministic utility; five specialist roles remain",
+     "data": "Recorded scoped model attempts including failures and explicit retries; partial and unknown usage remain visible",
+-    "approval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json"
++    "approval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json",
++    "navigation": {
++      "destination": "Peer workspace at ?view=usage with the main Command/Cases/Suppliers sidebar and an active Usage Analyst entry directly below Settings",
++      "header": "Existing portfolio workspace header using the selected visual profile",
++      "compatibility": "Previous Settings usage links open the same workspace; navigation guards and browser history retained",
++      "data": "Existing recorded usage, filters, portraits, themes and quality checks preserved",
++      "approval": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/APPROVED_SCOPE.json"
++    }
+   }
+ }
+--- before/docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json
++++ docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json
+@@ -85,12 +85,13 @@
+       "scope": "Preserved prior content/version"
+     },
+     "index.html": {
+-      "sha256": "1a2ce6789b5ecfa3917664b82c9fcce90ab578aaeb3ba1beff3f03491735c74c",
++      "sha256": "2feb30c34d2a5d3e591da2544856b40b02267938831c2794b5d95e35db4f61d1",
+       "previous_sha256": "042c594d6ed7321138e56af53229c9fc0ed986c9bf34dbe6941fe794dc780145",
+-      "scope": "Approved persistent Usage Analyst navigation; academic documents and exports preserved",
++      "scope": "Approved peer-workspace Usage Analyst link; academic documents and exports preserved",
+       "presentation_approval": "docs/governance/implementation/theme-branding-shell-2026-10-10/APPROVED_SCOPE.json",
+       "approval": "docs/governance/implementation/about-navigation-2026-10-10/APPROVED_SCOPE.json",
+-      "usage_analyst_previous_sha256": "407bfee5b627776b8f0437f78f8e6a86c4b8e7b53d8c6cfc4fe8c113d8637a32"
++      "usage_analyst_previous_sha256": "407bfee5b627776b8f0437f78f8e6a86c4b8e7b53d8c6cfc4fe8c113d8637a32",
++      "usage_navigation_previous_sha256": "1a2ce6789b5ecfa3917664b82c9fcce90ab578aaeb3ba1beff3f03491735c74c"
+     },
+     "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": {
+       "sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+@@ -153,5 +154,6 @@
+     }
+   },
+   "integration": "Approved Appearance from origin/main f0ab636 combined with uncommitted Market Research; original sources and exports retained.",
+-  "usageAnalystApproval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json"
++  "usageAnalystApproval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json",
++  "usageNavigationApproval": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/APPROVED_SCOPE.json"
+ }

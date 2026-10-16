@@ -37,6 +37,32 @@ test('Command badges show role-relevant tools and direct avatar access without n
   assert.match(html, /aria-label="Change Market Research Agent avatar"/);
 });
 
+test('Command presents one set of five specialists before the map in visual and keyboard order', () => {
+  for (const view of [{}, {mode:'scenario'}, {loadError:'Saved cases unavailable'}, ...['brief','research','qualification','outreach','comparison'].map(agent => ({agent,mode:'recorded'}))]) {
+    const html = renderSourcingDesk(cases, view);
+    assert.doesNotMatch(html,/<header class="command-welcome">/);
+    const specialists = html.indexOf('<section class="command-specialists"');
+    const dashboard = html.indexOf('<div class="command-dashboard">');
+    assert.ok(specialists >= 0 && specialists < dashboard);
+    assert.equal((html.match(/<section class="command-specialists"/g)||[]).length, 1);
+    const aboveMap = html.slice(specialists, dashboard);
+    assert.equal((aboveMap.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
+    for (const stage of ['brief','research','qualification','outreach','comparison']) {
+      assert.equal((aboveMap.match(new RegExp(`class="badge-launch"[^>]*data-desk-agent="${stage}"`, 'g'))||[]).length, 1);
+    }
+    if (view.agent) {
+      assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
+      assert.match(aboveMap, /aria-label="Close agent workspace"/);
+    }
+    assert.match(html.slice(dashboard), /data-action="expand-map"/);
+    assert.match(html.slice(dashboard), /data-action="new-request"/);
+  }
+  const firstVisit = renderSourcingDesk([]);
+  assert.match(firstVisit, /choose a specialist above\./);
+  assert.match(firstVisit, /Choose a specialist above\./);
+  assert.doesNotMatch(firstVisit, /specialist below\./);
+});
+
 test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
   const agents=agentPortfolio(cases);
   for(const selected of agents) {

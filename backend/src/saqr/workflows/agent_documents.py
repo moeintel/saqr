@@ -89,20 +89,24 @@ def analyse_document(repository, model, case_id, agent, payload):
         try:
             offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
                 buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
-                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'])
+                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'], retry_of=payload.get('retry_of'))
         except (ValueError, TypeError) as exc:
-            attribution = getattr(exc, 'model_attribution', {})
-            _record_model_call(repository, case_id, attribution or {
-                'provider':type(model).__name__, 'model_id':getattr(model,'model_id','unknown'),
-                'prompt_version':'commercial-extraction-v1'}, 'failed', str(exc))
+            attribution = getattr(exc, 'model_attribution', {}) or getattr(exc, 'attribution', {})
+            if not attribution:
+                # Recover only an exact admitted operation, never a likely timestamp/text match.
+                admitted = repository.database.fetch_one("SELECT id FROM model_calls WHERE origin='case_assistance' AND scope_key=? AND operation_key=?", (case_id,'commercial:'+payload['request_key']))
+                attribution = {'attempt_id':admitted['id']} if admitted else {
+                    'provider':type(model).__name__, 'model_id':getattr(model,'model_id','unknown'),
+                    'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v1'}
+            _record_model_call(repository, case_id, attribution, 'failed', str(exc), model=model)
             raise
         body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id))}
         now, analysis_id = utc_now(),new_id('analysis')
         # Preserve the configured attempt separately from a local table fallback.
         if attribution.get('failed_attempt'):
-            _record_model_call(repository, case_id, attribution['failed_attempt'], 'failed', attribution['failed_attempt']['error'])
+            _record_model_call(repository, case_id, attribution['failed_attempt'], 'failed', attribution['failed_attempt']['error'], model=model)
         _record_model_call(repository, case_id, attribution,
-            'fallback' if attribution['provider'] == 'deterministic_table_extraction' else 'succeeded')
+            'fallback' if attribution['provider'] == 'deterministic_table_extraction' else 'succeeded', model=model)
         with repository.database.transaction() as connection:
             if connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped' or fingerprint != repository.context_fingerprint(case_id):
                 raise ValueError('Case changed during analysis. Run the agent with current inputs.')
@@ -122,11 +126,9 @@ def analyse_document(repository, model, case_id, agent, payload):
     return get_analysis(repository,case_id,analysis_id)
 
 
-def _record_model_call(repository, case_id, attribution, status, error=None):
-    repository.database.execute("""INSERT INTO model_calls
-        (id,case_id,provider,model_id,model_version,prompt_version,status,error,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-        (new_id('model'),case_id,attribution['provider'],attribution.get('model_id') or 'not_configured',
-         attribution.get('model_version'),attribution.get('prompt_version','commercial-extraction-v1'),status,
-         error[:800] if error else None,attribution.get('latency_ms'),attribution.get('input_units'),
-         attribution.get('output_units'),attribution.get('cost'),utc_now(),attribution.get('budget_reservation_id')))
+def _record_model_call(repository, case_id, attribution, status, error=None, *, model=None):
+    if model is not None:
+        from saqr.model_service.service import accounted_model
+        return accounted_model(model, repository).record_outcome(case_id, attribution, status, error)
+    from saqr.storage.model_usage import record_outcome
+    return record_outcome(repository, case_id, attribution, status, error)

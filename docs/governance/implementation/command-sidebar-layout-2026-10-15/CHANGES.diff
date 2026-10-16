@@ -1,0 +1,442 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -9,7 +9,7 @@
+ import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+ import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+-import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261015-sidebar-usage";
++import { renderSourcingDesk, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261015-agents-above-map";
+ import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-icon-placement";
+ import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-icon-placement";
+ import {
+@@ -57,6 +57,7 @@
+   administrationError: null, academicSettings: null, academicError: null,
+   usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
+   usageNotice:null, usageReturnFocus:null,
++  sidebarCasesExpanded: false,
+   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
+   portfolioSummary: null, portfolioData: null, portfolioSearch: null,
+   portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
+@@ -72,7 +73,6 @@
+ let sourceReturnFocus;
+ let portfolioSearchTimer;
+ let deskLeaseTimer;
+-let sidebarCaseMotion;
+ let mapExperience;
+ let workspaceAppearance;
+ let portfolioLoadSequence = 0;
+@@ -294,78 +294,30 @@
+   }
+   $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
+   $("usage-analyst-nav").setAttribute("aria-current",state.page === "usage" ? "page" : "false");
+-  $("new-request").hidden = state.page === "desk" || inlineAgentCase();
++  $("new-request").hidden = false;
+   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
+-  const list = $("case-list"), scroll = list.scrollTop;
++  const list = $("case-list"), more = $("case-list-more");
++  const remaining = Math.max(0, state.cases.length - 5);
++  if (!remaining) state.sidebarCasesExpanded = false;
++  more.hidden = !remaining;
++  more.setAttribute('aria-expanded', String(state.sidebarCasesExpanded));
++  more.textContent = state.sidebarCasesExpanded ? 'Show less' : `Show more (${remaining})`;
+   const focusedCase = list.contains(document.activeElement) ? document.activeElement?.closest('[data-case]')?.dataset.case : null;
+-  const markup = state.cases.map((item) => {
++  const cases = state.sidebarCasesExpanded ? state.cases : state.cases.slice(0, 5);
++  const markup = cases.map((item) => {
+     const work = workState(item);
+     return `<button type="button" data-case="${escape(item.id)}" title="${escape(currentTitle(item))} · ${escape(work.label)} · ${item.supplier_count} suppliers" aria-current="${state.current?.id === item.id ? "page" : "false"}"><span class="status-dot ${escape(work.tone)}"></span><span><strong>${escape(currentTitle(item))}</strong><small>${escape(work.label)} · ${item.supplier_count} suppliers</small></span></button>`;
+-  }).join("");
++  }).join("") || '<p class="case-list-empty">No saved cases yet.</p>';
+   if (list.innerHTML !== markup) {
+     list.innerHTML = markup;
+-    list.scrollTop = scroll;
+-    if (focusedCase) [...list.querySelectorAll('[data-case]')].find(button=>button.dataset.case===focusedCase)?.focus({preventScroll:true});
+-  }
+-  sidebarCaseMotion?.update();
+-}
+-
+-// One original, scrollable list. Motion never changes case state or starts work.
+-function bindSidebarCaseMotion() {
+-  const list = $('case-list'), button = $('case-list-motion'), root = document.documentElement;
+-  let paused = false, hovered = false, frame = null, last = 0, position = 0, direction = 1, holdUntil = 0, suspended = false;
+-  function available() {
+-    return !suspended && !document.hidden && root.dataset.sidebarMode !== 'icons' &&
+-      !root.classList.contains('reduced-motion') && !systemMotionPreference?.matches &&
+-      !state.loadError && list.getClientRects().length > 0 && list.scrollHeight > list.clientHeight + 1;
+-  }
+-  function moving() { return available() && !paused && !hovered && !list.contains(document.activeElement); }
+-  function stop() {
+-    if (frame !== null) window.cancelAnimationFrame(frame);
+-    frame = null; last = 0;
+-  }
+-  function tick(now) {
+-    frame = null;
+-    if (!moving()) { update(); return; }
+-    const elapsed = last ? Math.min(now - last, 50) : 0;
+-    last = now;
+-    const end = list.scrollHeight - list.clientHeight;
+-    if (now >= holdUntil && elapsed) {
+-      // Keep fractional progress: browsers can round scrollTop to whole pixels.
+-      position = Math.max(0, Math.min(end, position + direction * elapsed * .018));
+-      list.scrollTop = position;
+-      if (position >= end || position <= 0) { direction *= -1; holdUntil = now + 1000; }
+-    }
+-    frame = window.requestAnimationFrame(tick);
+-  }
+-  function update() {
+-    button.hidden = !available();
+-    button.textContent = paused ? 'Resume' : 'Pause';
+-    button.setAttribute('aria-pressed', String(paused));
+-    const label = `${paused ? 'Resume' : 'Pause'} current cases motion`;
+-    button.setAttribute('aria-label', label); button.title = label;
+-    list.dataset.motion = state.loadError ? 'unavailable' : moving() ? 'moving' : 'paused';
+-    if (!moving()) stop();
+-    else if (frame === null) { last = 0; position = list.scrollTop; frame = window.requestAnimationFrame(tick); }
+-  }
+-  function pause() { paused = true; update(); }
+-  button.addEventListener('click',()=>{ paused = !paused; update(); });
+-  list.addEventListener('mouseenter',()=>{ hovered = true; update(); });
+-  list.addEventListener('mouseleave',()=>{ hovered = false; update(); });
+-  list.addEventListener('focusin',update);
+-  list.addEventListener('focusout',()=>queueMicrotask(update));
+-  list.addEventListener('wheel',pause,{passive:true});
+-  list.addEventListener('pointerdown',event=>{ if (event.target === list) pause(); });
+-  list.addEventListener('keydown',event=>{ if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key)) pause(); });
+-  document.addEventListener('visibilitychange',update);
+-  window.addEventListener('resize',update);
+-  window.addEventListener('pagehide',()=>{ suspended = true; update(); });
+-  window.addEventListener('pageshow',()=>{ suspended = false; update(); });
+-  new ResizeObserver(update).observe(list);
+-  new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['class','data-sidebar-mode','data-page']});
+-  systemMotionPreference?.addEventListener?.('change',update);
+-  update();
+-  return {update};
++    if (focusedCase) ([...list.querySelectorAll('[data-case]')].find(button=>button.dataset.case===focusedCase) || (more.hidden ? $('sourcing-desk') : more)).focus({preventScroll:true});
++  }
++}
++
++function toggleSidebarCases() {
++  if (state.cases.length <= 5) return;
++  state.sidebarCasesExpanded = !state.sidebarCasesExpanded;
++  renderNavigation();
+ }
+ 
+ function bindAgentPersonas() {
+@@ -1731,7 +1683,6 @@
+   openDesk();
+ }
+ function bindEvents() {
+-  sidebarCaseMotion = bindSidebarCaseMotion();
+   mountFamilyIconSlots(document);
+   bindFamilyIconClicks(document);
+   document.addEventListener("click", handleBrandHome);
+@@ -1770,6 +1721,7 @@
+   $("ai-project-nav").addEventListener("click", openProjectDocuments);
+   $("back-to-desk").addEventListener("click", () => openDesk());
+   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
++  $("case-list-more").addEventListener("click", toggleSidebarCases);
+   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
+   $("secondary-workspace").addEventListener("click", async (event) => {
+     const button = event.target.closest("button,[data-settings-page]");
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -631,19 +631,19 @@
+ 
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
++    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2><p>Start a focused task. Your case and its evidence stay together.</p></div></header><div class="staff-grid">${agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])).join("")}</div>
++    ${options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`}</section>
+     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}${renderMapControls("compact")}</div>
+       <div class="command-map-controls">${renderRegionSelect(options.region, "compact")}<p>${escape(regionNote)}</p><small class="command-map-legend">${options.mode === "scenario" ? "Illustrative cases and agent assignments" : "Case counts · saved agent assignments"}</small></div><button type="button" id="command-map-resize" class="command-map-resize" data-map-resize aria-label="Map size" aria-description="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size." title="Drag right or down to enlarge. Arrow keys also work. Home restores the starting size."><span>Drag to enlarge</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M8 13l5-5M13 13h0"/></svg></button></section>
+     </aside><div class="command-work">
+-      <section class="command-brand-hero command-overview-hero" aria-label="Sourcing overview"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button><strong class="overview-wordmark">Saqr</strong></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist below.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl><p class="overview-source">${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}</p>`}</section>
++      <section class="command-brand-hero command-overview-hero" aria-label="Sourcing overview"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button><strong class="overview-wordmark">Saqr</strong></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist above.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl><p class="overview-source">${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}</p>`}</section>
+       ${firstVisit ? `<section class="command-panel command-work-panel command-onboarding"><h2>Start with a sourcing case</h2><p>For example: “An event company for 100 guests, with dinner, AV and a stage.”</p><ol><li><strong>Describe what you need</strong><span>The Sourcing Brief Agent helps clarify requirements.</span></li><li><strong>Find and check suppliers</strong><span>Keep supplier evidence and questions with the case.</span></li><li><strong>Review the commercial offer</strong><span>Compare figures and open conditions. You make the decision.</span></li></ol><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>` : `<section class="command-panel command-work-panel"><header class="command-panel-head"><div><h2>${unavailable ? "Case records unavailable" : needsAttention.length ? "Needs your attention" : "Continue your work"}</h2></div><button type="button" class="text-button" data-action="all-cases">All cases →</button></header>${workRows.map(item => renderWorkRow(item, options)).join("") || `<p class="command-empty">${unavailable ? "Retry loading to see the current state." : "No cases match this view. Try another region or case filter."}</p>`}</section>`}
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+ 
+     <aside class="command-updates" aria-label="${firstVisit ? "Getting started" : "Recent recorded activity"}">
+-      ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist below. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel command-activity-panel"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === "scenario" ? "Illustrative" : "UAE time"}</small></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
++      ${firstVisit ? `<section class="command-panel command-guide"><h2>One specific task?</h2><p>Choose a specialist above. Start a focused task or use a saved case.</p></section>` : `<section class="command-panel command-activity-panel"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === "scenario" ? "Illustrative" : "UAE time"}</small></header><div class="command-recent-activity">${options.mode === "scenario" ? "<p>Scenario activity is illustrative.</p>" : renderRecordedActivity(options.activity) || "<p>No recorded activity available.</p>"}</div></section>`}
+     </aside></div></div>
+-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2><p>Start a focused task. Your case and its evidence stay together.</p></div></header><div class="staff-grid">${agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])).join("")}</div>
+-    ${options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`}</section>
+     ${firstVisit ? "" : `<details class="command-records" data-command-disclosure="cases"${options.filter !== "All" || options.region !== "all" || (options.mode === "scenario" && options.agent !== "all") || options.caseId !== "all" ? " open" : ""}><summary>Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</summary><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><details data-command-disclosure="workflow"><summary>Inspect workflow and case state</summary>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></details></details>`}
+     <footer class="command-footer"><span>Evidence stays with its case. Commercial authority remains with the buyer.</span><div class="regional-mode-switch" aria-label="Command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${options.mode === "recorded"}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${options.mode === "scenario"}">Explore illustrative scenario</button></div></footer>
+     <details class="command-records" data-command-disclosure="activity"><summary>Source and assignment details</summary><p class="command-truth"><strong>${truthLabel}</strong> · ${truthCopy} Saqr does not invent location, progress, savings or confidence.</p><div class="command-assignment-details">${unavailable ? "<p>Assignments will appear when case records load.</p>" : agents.map(agent => renderAgent(agent, options.agent === agent.stage)).join("")}</div></details>
+--- before/web/src/components/case-ticker.css
++++ after/web/src/components/case-ticker.css
+@@ -1,8 +1,8 @@
+-/* Motion belongs to the existing sidebar list. The buttons and saved states stay original. */
++/* Compact saved cases: five initially, with the rest revealed on demand. */
+ .navigation > .nav-label { align-items:center;gap:6px; }
+ .case-list-heading { display:inline-flex;align-items:center;gap:6px;min-width:0; }
+-.navigation #case-list-motion { margin-left:auto;padding:4px 6px;min-height:24px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:500 calc(9px + var(--reading-step,0px))/1.3 Inter,Arial,sans-serif;letter-spacing:0;cursor:pointer; }
+-.navigation #case-list-motion:focus-visible { outline:2px solid var(--workspace-brand-accent);outline-offset:2px; }
+-.navigation #case-list { scroll-behavior:auto!important;overscroll-behavior:contain; }
+-.navigation #case-list[data-motion=unavailable] { opacity:.8; }
+-@media print { #case-list-motion { display:none!important; } }
++.navigation #case-list-more { margin-left:12px;padding:6px 8px;min-height:30px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:500 var(--workspace-support-size)/1.3 Inter,Arial,sans-serif;text-align:left;cursor:pointer; }
++.navigation #case-list-more:focus-visible { outline:2px solid var(--workspace-brand-accent);outline-offset:2px; }
++.navigation .case-list-empty { margin:4px 8px;color:var(--muted);font-size:var(--workspace-support-size); }
++html[data-sidebar-mode='icons'] .navigation #case-list-more { display:none; }
++@media print { #case-list-more { display:none!important; } }
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -9,7 +9,7 @@
+     <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
+     <link rel="stylesheet" href="/src/styles.css?v=20261011-command-overview" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261010-introduction-layout" />
+-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261011-case-desk" />
++    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261015-agents-above-map" />
+     <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-compact-falcon-tiles" />
+     <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-soft-large-pairs" />
+     <link rel="stylesheet" href="/src/agents/workspace.css?v=20261011-working-sheet" />
+@@ -20,7 +20,7 @@
+     <link rel="stylesheet" href="/src/components/usage-analyst.css?v=20261015-sidebar-usage" />
+     <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-sidebar-usage" />
+-    <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-sidebar-usage" />
++    <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -46,7 +46,6 @@
+         </button>
+         <div class="nav-label">
+           <span class="case-list-heading">CURRENT CASES <span id="case-count" class="count">0</span></span>
+-          <button id="case-list-motion" type="button" aria-controls="case-list" aria-pressed="false" aria-label="Pause current cases motion" title="Pause current cases motion" hidden>Pause</button>
+         </div>
+         <select
+           id="mobile-case-select"
+@@ -60,6 +59,7 @@
+           class="case-list"
+           aria-label="Saved sourcing cases"
+         ></nav>
++        <button id="case-list-more" type="button" aria-controls="case-list" aria-expanded="false" hidden>Show more</button>
+         <nav class="utility-nav" aria-label="Saqr tools">
+           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
+           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
+@@ -303,6 +303,6 @@
+     </dialog>
+     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261015-sidebar-usage"></script>
++    <script type="module" src="/src/app.js?v=20261015-agents-above-map"></script>
+   </body>
+ </html>
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -91,11 +91,12 @@
+     font-size:var(--workspace-support-size);
+     color:var(--muted);
+   }
+-  html[data-visual-style] .navigation>.nav-label { margin-top:clamp(16px,calc(100vh - 836px),64px);padding-top:8px;border-top:1px solid var(--line);font-size:calc(9px + var(--reading-step));font-weight:500;letter-spacing:.09em;color:var(--muted); }
++  html[data-visual-style] .navigation>.nav-label { margin-top:16px;margin-bottom:0;padding-top:8px;border-top:1px solid var(--line);font-size:calc(9px + var(--reading-step));font-weight:500;letter-spacing:.09em;color:var(--muted); }
+   html[data-visual-style] .navigation .case-list {
+-    flex:1 1 auto;
+-    min-height:40px;
+-    max-height:36vh;
++    flex:0 0 auto;
++    min-height:0;
++    max-height:none;
++    overflow:visible;
+     margin-left:12px;padding-left:6px;border-left:1px solid var(--line);
+   }
+   html[data-visual-style] .navigation .case-list button {
+@@ -846,7 +847,8 @@
+     font-size:var(--workspace-support-size);
+   }
+   .command-specialists {
+-    margin-top:24px;
++    margin-top:0;
++    margin-bottom:24px;
+   }
+   .command-specialists>header {
+     padding:0 0 12px;
+--- before/web/tests/agent-badges.test.js
++++ after/web/tests/agent-badges.test.js
+@@ -35,6 +35,32 @@
+   assert.doesNotMatch(html, /<button class="command-agent"/);
+   assert.match(html, /Last recorded stage/);
+   assert.match(html, /aria-label="Change Market Research Agent avatar"/);
++});
++
++test('Command presents one set of five specialists before the map in visual and keyboard order', () => {
++  for (const view of [{}, {mode:'scenario'}, {loadError:'Saved cases unavailable'}, ...['brief','research','qualification','outreach','comparison'].map(agent => ({agent,mode:'recorded'}))]) {
++    const html = renderSourcingDesk(cases, view);
++    const header = html.indexOf('<header class="command-welcome">');
++    const specialists = html.indexOf('<section class="command-specialists"');
++    const dashboard = html.indexOf('<div class="command-dashboard">');
++    assert.ok(header < specialists && specialists < dashboard);
++    assert.equal((html.match(/<section class="command-specialists"/g)||[]).length, 1);
++    const aboveMap = html.slice(specialists, dashboard);
++    assert.equal((aboveMap.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
++    for (const stage of ['brief','research','qualification','outreach','comparison']) {
++      assert.equal((aboveMap.match(new RegExp(`class="badge-launch"[^>]*data-desk-agent="${stage}"`, 'g'))||[]).length, 1);
++    }
++    if (view.agent) {
++      assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
++      assert.match(aboveMap, /aria-label="Close agent workspace"/);
++    }
++    assert.match(html.slice(dashboard), /data-action="expand-map"/);
++    assert.match(html.slice(dashboard), /data-action="new-request"/);
++  }
++  const firstVisit = renderSourcingDesk([]);
++  assert.match(firstVisit, /choose a specialist above\./);
++  assert.match(firstVisit, /Choose a specialist above\./);
++  assert.doesNotMatch(firstVisit, /specialist below\./);
+ });
+ 
+ test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
+--- before/web/tests/case-ticker.test.js
++++ after/web/tests/case-ticker.test.js
+@@ -5,83 +5,80 @@
+ import {renderSourcingDesk} from '../src/cases/desk.js';
+ import {currentTitle,workState} from '../src/cases/presentation.js';
+ import {escapeHtml} from '../src/comparisons/table.js';
+-
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+-const motion=source.slice(source.indexOf('function bindSidebarCaseMotion()'),source.indexOf('\nfunction bindAgentPersonas()'));
++const navigation=source.slice(source.indexOf('function renderNavigation()'),source.indexOf('\nfunction bindAgentPersonas()'));
+ const item=(extra={})=>({id:'case-a',title:'Laboratory equipment',category:'Lab equipment',status:'active',jurisdiction:'UAE',data_label:'user_supplied',supplier_count:2,suppliers:[],quotations:[],questions:[],...extra});
+-function harness() {
+- const listeners=new Map(),frames=new Map(),nodes={},classes=new Set();let next=0;
+- const eventTarget=object=>Object.assign(object,{addEventListener(type,fn){const key=[this,type];listeners.set(key,fn);}});
+- const fire=(target,type,event={})=>{for(const [[object,name],fn] of listeners)if(object===target&&name===type)fn({target,...event});};
+- const list=eventTarget({dataset:{},scrollTop:0,scrollHeight:400,clientHeight:200,visible:true,innerHTML:'',getClientRects(){return this.visible?[{}]:[];},contains(node){return node?.inside===true;},querySelectorAll(){return this.buttons||[];}});
+- const button=eventTarget({hidden:true,attributes:{},setAttribute(k,v){this.attributes[k]=v;}});
+- const root={dataset:{},classList:{contains:name=>classes.has(name)}};
+- const document=eventTarget({documentElement:root,hidden:false,activeElement:null,getElementById:id=>id==='case-list'?list:id==='case-list-motion'?button:(nodes[id]??={setAttribute(){},innerHTML:''})});
+- const window=eventTarget({requestAnimationFrame(fn){frames.set(++next,fn);return next;},cancelAnimationFrame(id){frames.delete(id);}});
+- const systemMotionPreference=eventTarget({matches:false}),state={cases:[],page:'usage',loadError:null};
+- const context={document,window,systemMotionPreference,state,queueMicrotask:fn=>fn(),ResizeObserver:class{constructor(fn){this.fn=fn;}observe(){}},MutationObserver:class{constructor(fn){this.fn=fn;}observe(){}},$:document.getElementById};
+- vm.runInNewContext(motion+'\nthis.controller=bindSidebarCaseMotion();',context);
+- const step=now=>{const pending=[...frames.values()];frames.clear();for(const fn of pending)fn(now);};
+- return {...context,list,button,root,classes,frames,fire,step,nodes,context};
++const records=count=>Array.from({length:count},(_,i)=>item({id:`case-${i}`,title:`Saved case ${i}`}));
++function harness(cases=[]) {
++ const nodes={},document={activeElement:null};
++ const node=id=>nodes[id]??={hidden:false,attributes:{},setAttribute(k,v){this.attributes[k]=v;},focus(options){this.focused=options;document.activeElement=this;}};
++ const list=node('case-list');Object.assign(list,{buttons:[],writes:0,contains(n){return this.buttons.includes(n);},querySelectorAll(){return this.buttons;}});
++ const decode=value=>value.replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
++ Object.defineProperty(list,'innerHTML',{get(){return this.html||'';},set(html){this.html=html;this.writes++;this.buttons=[...html.matchAll(/data-case="([^"]*)"/g)].map(m=>({dataset:{case:decode(m[1])},closest(){return this;},focus(options){this.focused=options;document.activeElement=this;}}));}});
++ const state={cases,page:'desk',sidebarCasesExpanded:false,current:null,loadError:null};
++ const context={document,state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,currentTitle,workState,escape:escapeHtml,$:node};
++ vm.runInNewContext(navigation+'\nthis.render=renderNavigation;this.toggle=toggleSidebarCases;',context);
++ return {...context,context,nodes,list,more:node('case-list-more'),request:node('new-request')};
+ }
+-
+-test('one animation loop gently scrolls the original list and reverses at the end',()=>{
+- const h=harness();assert.equal(h.frames.size,1);h.controller.update();h.controller.update();assert.equal(h.frames.size,1);
+- h.step(100);h.step(150);assert.ok(h.list.scrollTop>0&&h.list.scrollTop<1);
+- h.fire(h.button,'click');h.list.scrollTop=199.9;h.fire(h.button,'click');h.step(150);h.step(200);assert.equal(h.list.scrollTop,200);
+- h.step(250);assert.equal(h.list.scrollTop,200);h.step(1250);assert.ok(h.list.scrollTop<200);assert.equal(h.frames.size,1);
+- assert.equal(h.list.innerHTML,'');assert.doesNotMatch(motion,/api\.|fetch\(|setInterval|persist|savePreference/);
+-});
+-test('Pause survives updates; hover and keyboard focus pause temporarily',()=>{
+- const h=harness();h.fire(h.list,'mouseenter');assert.equal(h.frames.size,0);h.fire(h.list,'mouseleave');assert.equal(h.frames.size,1);
+- h.document.activeElement={inside:true};h.fire(h.list,'focusin');assert.equal(h.frames.size,0);
+- h.document.activeElement=null;h.fire(h.list,'focusout');assert.equal(h.frames.size,1);
+- h.fire(h.button,'click');h.controller.update();assert.equal(h.frames.size,0);assert.equal(h.button.textContent,'Resume');assert.equal(h.button.attributes['aria-pressed'],'true');
+- h.fire(h.button,'click');assert.equal(h.frames.size,1);assert.equal(h.button.textContent,'Pause');
+-});
+-test('manual wheel, scroll keys and scrollbar actions pause until explicit Resume',()=>{
+- for(const [type,event] of [['wheel',{}],['keydown',{key:'PageDown'}],['pointerdown',{}]]){
+-  const h=harness();h.fire(h.list,type,event);h.controller.update();assert.equal(h.frames.size,0);assert.equal(h.button.textContent,'Resume');
+-  h.fire(h.button,'click');assert.equal(h.frames.size,1);
++test('zero through many cases show at most five and disclose the exact remaining count',()=>{
++ for(const count of [0,1,5,6,30]) {
++  const saved=records(count),before=JSON.stringify(saved),h=harness(saved);h.render();
++  assert.equal(h.list.buttons.length,Math.min(count,5));assert.equal(h.nodes['case-count'].textContent,count);
++  assert.equal(h.more.hidden,count<=5);assert.equal(h.more.attributes['aria-expanded'],'false');
++  if(count>5)assert.equal(h.more.textContent,`Show more (${count-5})`);
++  if(!count)assert.match(h.list.innerHTML,/No saved cases yet/);
++  assert.equal(JSON.stringify(saved),before);assert.equal(h.request.hidden,false);
+  }
+ });
+-test('Quiet, OS reduced motion, hidden, collapsed, fitting and unavailable lists never animate',()=>{
+- for(const change of [h=>h.classes.add('reduced-motion'),h=>h.systemMotionPreference.matches=true,h=>h.document.hidden=true,h=>h.root.dataset.sidebarMode='icons',h=>h.list.visible=false,h=>h.list.scrollHeight=200,h=>h.list.scrollHeight=0,h=>h.state.loadError='offline']){
+-  const h=harness();change(h);h.controller.update();assert.equal(h.frames.size,0);assert.equal(h.button.hidden,true);
+- }
+- const h=harness();h.fire(h.window,'pagehide');assert.equal(h.frames.size,0);h.fire(h.window,'pageshow');assert.equal(h.frames.size,1);
+- h.document.hidden=true;h.fire(h.document,'visibilitychange');assert.equal(h.frames.size,0);
+- h.document.hidden=false;h.fire(h.document,'visibilitychange');assert.equal(h.frames.size,1);
+- h.state.loadError='offline';h.step(500);assert.equal(h.list.dataset.motion,'unavailable');assert.equal(h.button.hidden,true);
++test('Show more and Show less preserve saved order, case selection and focused disclosure',()=>{
++ const h=harness(records(10));h.state.current=h.state.cases[8];h.render();h.more.focus();
++ h.toggle();assert.equal(h.list.buttons.length,10);assert.equal(h.more.textContent,'Show less');assert.equal(h.more.attributes['aria-expanded'],'true');assert.equal(h.document.activeElement,h.more);
++ assert.deepEqual(h.list.buttons.map(b=>b.dataset.case),h.state.cases.map(c=>c.id));assert.match(h.list.innerHTML,/data-case="case-8"[^>]*aria-current="page"/);
++ h.toggle();assert.equal(h.list.buttons.length,5);assert.equal(h.more.attributes['aria-expanded'],'false');assert.equal(h.document.activeElement,h.more);assert.equal(h.state.current.id,'case-8');
++ assert.deepEqual(h.list.buttons.map(b=>b.dataset.case),h.state.cases.slice(0,5).map(c=>c.id));
+ });
+-test('navigation retains one saved button per case, real statuses, focused case and manual scroll',()=>{
+- const h=harness();Object.assign(h.context,{PORTFOLIO_PAGES:[],inlineAgentCase:()=>false,currentTitle,workState,escape:escapeHtml,sidebarCaseMotion:h.controller});
+- const nav=source.slice(source.indexOf('function renderNavigation()'),source.indexOf('// One original, scrollable list.'));
+- vm.runInNewContext(nav+'\nthis.render=renderNavigation;',h.context);
+- const records=[item(),item({id:'b',status:'stopped'}),item({id:'c',run:{status:'waiting',stage:'outreach'}}),item({id:'d',run:{status:'running',stage:'research'}}),item({id:'e',run:{status:'blocked',stage:'brief'}}),item({id:'case-" onclick="bad()',title:'<script>bad</script>'})];
+- h.state.cases=records;h.list.scrollTop=55;const focused={inside:true,dataset:{case:'b'},closest(){return this;},focus(options){this.restored=options;}};h.document.activeElement=focused;h.list.buttons=[focused];
+- h.context.render();assert.equal((h.list.innerHTML.match(/data-case=/g)||[]).length,records.length);assert.equal(h.list.scrollTop,55);assert.equal(focused.restored.preventScroll,true);
+- for(const record of records){assert.ok(h.list.innerHTML.includes(escapeHtml(currentTitle(record))));assert.ok(h.list.innerHTML.includes(escapeHtml(workState(record).label)));}
+- assert.doesNotMatch(h.list.innerHTML,/<script>| onclick="|inert|aria-hidden="true"/);
+- h.fire(h.button,'click');h.context.render();assert.equal(h.button.textContent,'Resume');assert.equal(h.frames.size,0);
++test('refresh and navigation retain expansion; five or fewer hide the unneeded control',()=>{
++ const h=harness(records(10));h.render();h.toggle();h.state.page='knowledge';h.render();assert.equal(h.list.buttons.length,10);
++ h.state.cases=records(12);h.render();assert.equal(h.list.buttons.length,12);assert.equal(h.more.textContent,'Show less');
++ h.toggle();h.render();assert.equal(h.list.buttons.length,5);assert.equal(h.more.textContent,'Show more (7)');
++ h.toggle();h.state.cases=records(4);h.render();assert.equal(h.list.buttons.length,4);assert.equal(h.more.hidden,true);assert.equal(h.state.sidebarCasesExpanded,false);
++ h.toggle();assert.equal(h.state.sidebarCasesExpanded,false);
+ });
+-test('Command retains saved/scenario filters and no longer renders a separate horizontal ticker',()=>{
+- const records=[item({id:'dubai',title:'Dubai request',location:{region:'dubai'},run:{status:'blocked'}}),item({id:'abudhabi',title:'Abu Dhabi request',location:{region:'abu_dhabi'},run:{status:'waiting'}})];
+- const html=renderSourcingDesk(records,{region:'Dubai',filter:'Needs you'});
+- assert.doesNotMatch(html,/case-ticker|pause-case-ticker/);assert.match(html,/Sourcing overview/);assert.match(html,/command-case-list/);assert.match(html,/Dubai request/);assert.doesNotMatch(html,/Abu Dhabi request/);
+- const scenario=renderSourcingDesk(records,{mode:'scenario'});assert.match(scenario,/data-desk-case="scenario-/);assert.doesNotMatch(scenario,/case-ticker/);
++test('original case navigation retains real statuses and escaped titles and IDs',()=>{
++ const saved=[item(),item({id:'b',status:'stopped'}),item({id:'c',run:{status:'waiting',stage:'outreach'}}),item({id:'d',run:{status:'running',stage:'research'}}),item({id:'e',run:{status:'blocked',stage:'brief'}}),item({id:'case-" onclick="bad()',title:'<script>bad</script>'})];
++ const h=harness(saved);h.render();h.toggle();
++ for(const record of saved){assert.ok(h.list.innerHTML.includes(escapeHtml(currentTitle(record))));assert.ok(h.list.innerHTML.includes(escapeHtml(workState(record).label)));}
++ assert.equal(h.list.buttons.length,saved.length);assert.doesNotMatch(h.list.innerHTML,/<script>| onclick="|inert|aria-hidden="true"/);
++ h.state.loadError='offline';h.render();assert.equal(h.list.buttons.length,saved.length);assert.equal(h.more.textContent,'Show less');
+ });
+-test('sidebar control is accessible and uses existing theme tokens',()=>{
++test('refresh preserves DOM and focus or restores a reachable control when a case disappears',()=>{
++ const h=harness(records(10));h.render();const original=h.list.buttons[1];original.focus();const writes=h.list.writes;h.render();assert.equal(h.list.writes,writes);assert.equal(h.document.activeElement,original);
++ h.state.cases[1].title='Changed title';h.render();assert.equal(h.document.activeElement.dataset.case,'case-1');assert.equal(h.document.activeElement.focused.preventScroll,true);
++ h.state.cases=h.state.cases.filter(c=>c.id!=='case-1');h.render();assert.equal(h.document.activeElement,h.more);
++ h.list.buttons[0].focus();h.state.cases=[];h.render();assert.equal(h.document.activeElement,h.nodes['sourcing-desk']);
++});
++test('New sourcing request remains visible on Command, specialist and portfolio pages',()=>{
++ const h=harness(records(6));
++ for(const page of ['desk','case','cases','suppliers','quotations','knowledge','usage','about']){h.state.page=page;h.render();assert.equal(h.request.hidden,false);}
++ h.context.inlineAgentCase=()=>true;h.state.page='desk';h.render();assert.equal(h.request.hidden,false);
++ assert.match(source,/\$\("new-request"\)\.addEventListener\("click", \(\) => \{ if \(!state.busy\) \$\("request-dialog"\)\.showModal\(\); \}\)/);
++});
++test('static content-sized list has accessible disclosure and retains theme tokens',()=>{
+  const css=readFileSync(new URL('../src/components/case-ticker.css',import.meta.url),'utf8');
++ const layout=readFileSync(new URL('../src/workspace-appearance.css',import.meta.url),'utf8');
+  const index=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
+- assert.match(index,/id="case-list-motion"[^>]*aria-controls="case-list"[^>]*aria-pressed="false"/);
+- assert.match(css,/:focus-visible/);assert.match(css,/var\(--white\)/);assert.match(css,/var\(--ink\)/);assert.doesNotMatch(css,/#[a-f\d]{3,8}\b/i);
++ assert.match(index,/id="case-list-more"[^>]*aria-controls="case-list"[^>]*aria-expanded="false"/);
++ assert.doesNotMatch(index,/case-list-motion/);assert.doesNotMatch(source,/bindSidebarCaseMotion|sidebarCaseMotion/);
++ assert.doesNotMatch(navigation,/api\.|fetch\(|setInterval|setTimeout|requestAnimationFrame|persist|savePreference|\.sort\(/);
++ assert.match(layout,/\.navigation \.case-list \{\s*flex:0 0 auto;\s*min-height:0;\s*max-height:none;\s*overflow:visible;/);
++ assert.match(layout,/\.navigation>\.nav-label \{ margin-top:16px/);
++ assert.match(css,/data-sidebar-mode='icons'.*#case-list-more \{ display:none/);assert.match(css,/:focus-visible/);
++ assert.match(css,/var\(--white\)/);assert.match(css,/var\(--ink\)/);assert.doesNotMatch(css,/#[a-f\d]{3,8}\b/i);
++ assert.match(source,/\$\("case-list-more"\)\.addEventListener\("click", toggleSidebarCases\)/);
+ });
+-
+-test('fractional progress still moves at 60 fps when the browser rounds scrollTop to whole pixels',()=>{
+- const h=harness();let rounded=0;
+- Object.defineProperty(h.list,'scrollTop',{get:()=>rounded,set:value=>{rounded=Math.round(value);}});
+- h.step(100);for(let frame=1;frame<=60;frame++)h.step(100+frame*1000/60);
+- assert.ok(h.list.scrollTop>=17&&h.list.scrollTop<=19);
+- h.fire(h.list,'wheel');h.list.scrollTop=70;h.fire(h.button,'click');h.step(2000);h.step(2050);assert.equal(h.list.scrollTop,71);
++test('Command retains saved and scenario filters and its inline new-case action',()=>{
++ const saved=[item({id:'dubai',title:'Dubai request',location:{region:'dubai'},run:{status:'blocked'}}),item({id:'abudhabi',title:'Abu Dhabi request',location:{region:'abu_dhabi'},run:{status:'waiting'}})];
++ const html=renderSourcingDesk(saved,{region:'Dubai',filter:'Needs you'});
++ assert.doesNotMatch(html,/case-ticker|pause-case-ticker/);assert.match(html,/Sourcing overview/);assert.match(html,/data-action="new-request"/);assert.match(html,/Dubai request/);assert.doesNotMatch(html,/Abu Dhabi request/);
++ const scenario=renderSourcingDesk(saved,{mode:'scenario'});assert.match(scenario,/data-desk-case="scenario-/);assert.doesNotMatch(scenario,/case-ticker/);
+ });

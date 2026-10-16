@@ -355,7 +355,7 @@ def test_explicit_table_facts_and_complete_conditions_are_required(mutation):
     with pytest.raises(ValueError): validate_sources(CommercialOffer.model_validate(raw), pages)
 
 
-def test_table_review_bounds_model_work_and_keeps_facts_in_code():
+def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
     from saqr.language.extraction.commercial import extract_offer
     from saqr.model_service.service import ModelResponse
     class ReviewModel(ReplayModelService):
@@ -369,7 +369,9 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code():
             source = next(item for item in inputs['source_passages'] if 'Minimum 50%' in item['excerpt'])
             return ModelResponse({'observations':[{'dimension':'terms','question':'Confirm the advance payment base?',
                 'source_id':source['source_id']}]}, 'development_replay','fixture','1',1)
-    offer_data, attribution = extract_offer(ReviewModel({}), table_pages(), 'test-case', buyer_questions=['Confirm the required buyer scope'])
+    from conftest import create_case
+    case=create_case(repository)
+    offer_data, attribution = extract_offer(ReviewModel({}), table_pages(), case, repository=repository, operation_key='table-review', buyer_questions=['Confirm the required buyer scope'])
     assert len(offer_data.lines) == 1 and offer_data.lines[0].quantity == '170'
     assert len(offer_data.conditions) == 2 and all('Signature' not in c.text for c in offer_data.conditions)
     assert offer_data.observations[0].dimension == 'terms'
@@ -391,7 +393,7 @@ def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path)
     calls = client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(base.split('/')[-1],))
     assert [(c['status'],c['model_id']) for c in calls] == [('failed','configured-model'),('fallback','not_configured')]
     assert (calls[0]['model_version'],calls[0]['latency_ms'],calls[0]['input_units'],calls[0]['output_units']) == ('resolved-model',57,20,3)
-    assert calls[0]['error'] == 'Configured model test failure'
+    assert calls[0]['error'] == 'model_request_failed'
 
 
 def test_rebuilding_comparison_holds_previously_saved_wrong_source_facts(tmp_path):
@@ -437,12 +439,13 @@ def test_assumed_tax_base_cannot_become_supplier_stated_without_source():
     with pytest.raises(ValueError): validate_sources(CommercialOffer.model_validate(raw),pages)
 
 
-def test_review_cannot_select_a_missing_source_id():
+def test_review_cannot_select_a_missing_source_id(repository):
     from saqr.language.extraction.commercial import extract_offer
     model=ReplayModelService({'commercial_review':{'observations':[
         {'dimension':'terms','question':'Confirm the fee scope?','source_id':'invented_source'}]}})
     with pytest.raises(ValueError,match='unknown source passage'):
-        extract_offer(model,table_pages(),'test-case')
+        from conftest import create_case
+        extract_offer(model,table_pages(),create_case(repository),repository=repository,operation_key='source-review')
 
 
 def test_buyer_currency_date_survive_reopen_without_upgrading_supplier_evidence(tmp_path):

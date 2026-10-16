@@ -36,6 +36,8 @@ class HypotheticalModel(ReplayModelService):
     def complete(self, request):
         self.calls.append(request)
         context=json.loads(request.prompt.split('\n',1)[1])
+        if request.task == 'research_review':
+            return ModelResponse({'items':[{'item_id':item['item_id'],'text_support':'supported','evidence_refs':item['evidence_refs'],'reason':'Hypothetical support verdict; no live quality claimed.'} for item in context['items']]},'development_replay','hypothetical-replay','1',1,120,80)
         if request.task == 'research_intake':
             messages=' '.join(item['text'] for item in context['messages'] if item['role']=='buyer')
             clarified='university event' in messages
@@ -100,7 +102,7 @@ def test_hypothetical_photographers_end_to_end(client):
     saved=client.get(f'/api/cases/{case}').json()
     research=saved['research']
     assert research['status']=='ready_for_qualification', research
-    assert research['usage']['requests']==7 # 2 interpretations, 3 plans, search, owned read
+    assert research['usage']['requests']==9 # 2 interpretations, 3 plans, search, owned read, 2 review batches
     assert research['usage']['cost_aed'] is None
     assert research['state']['plan_history'][0]['reason']
     source=next(source for source in research['state']['sources'] if source['type']=='page')

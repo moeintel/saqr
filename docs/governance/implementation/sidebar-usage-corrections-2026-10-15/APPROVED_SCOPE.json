@@ -1,0 +1,70 @@
+{
+  "status": "implemented_verified",
+  "goal": "Vertical Current cases sidebar; shared header utilities; a consistent Usage Analyst experience for all five agents",
+  "success": [
+    "Only the existing Current cases region moves vertically, with pause and both reduced-motion preferences respected",
+    "Appearance is beside the moon throughout shared page families",
+    "Usage overview width and card geometry are independent of call availability and explicit call inspection",
+    "All five agent clicks preserve focus, use honest selected scope and consistent empty states; closed details stay closed",
+    "Accounting and research quality controls, token history, unknowns, selected themes and personas are unchanged"
+  ],
+  "approval": "approved, implement the combined sidebar, header and Usage Analyst fixes. preserve real token data, unknown usage, selected themes and all quality checks. run required tests, keep it free and make no live AI calls.",
+  "affected_files": [
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/src/cases/desk.js",
+    "web/src/components/case-ticker.css",
+    "web/src/components/workspace-controls.js",
+    "web/src/components/workspace-controls.css",
+    "web/src/components/usage-analyst.js",
+    "web/src/components/usage-analyst.css",
+    "web/tests/case-ticker.test.js",
+    "web/tests/workspace-controls.test.js",
+    "web/tests/usage-analyst.test.js",
+    "web/src/portfolio.js",
+    "web/src/introduction.js",
+    "web/src/settings-center.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/boot.js",
+    "web/tests/token-counts.test.js",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json"
+  ],
+  "required_sync": [
+    "Existing main sidebar and Command ticker removal",
+    "Shared controls in all existing shells, including Introduction and AI project",
+    "Usage renderer, selection/focus lifecycle and styles",
+    "Touched asset cache tags",
+    "Focused offline tests and approved scope/verification record after approval"
+  ],
+  "required_test_sync": [
+    "web/tests/token-counts.test.js: make existing detail assertions explicitly inspect the call; retain exact-count and invalid-count checks"
+  ],
+  "required_manifest_sync": [
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json: two changed shell file hashes; academic sources and exports preserved"
+  ],
+  "optional_work": [],
+  "exclusions": [
+    "backend/model/SQLite/schema or token changes",
+    "research workflow, quality gate or commercial authority changes",
+    "new retry actions",
+    "branding or new images",
+    "phone/tablet layouts",
+    "new dependencies, paid service or live model calls",
+    "unrelated refactor"
+  ],
+  "acceptance_commands": [
+    "cd backend && uv run pytest",
+    "cd web && npm run check && npm test && npm run build"
+  ],
+  "resolved_findings": [
+    "The Appearance click selector matched the html theme attribute. Restricting it to the explicit button fixes unrelated clicks and dismissal.",
+    "The browser rounded subpixel scroll increments to zero. Retaining fractional progress fixes sidebar movement at normal frame rates."
+  ],
+  "live_model_calls": 0,
+  "cost": 0,
+  "implementation_preservation": {
+    "before_files": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/before",
+    "manifest": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/before-manifest.json",
+    "scoped_diff": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/CHANGE.diff"
+  }
+}

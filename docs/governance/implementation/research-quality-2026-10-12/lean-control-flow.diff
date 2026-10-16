@@ -1,0 +1,28 @@
+# LEAN PROPOSAL ONLY — conceptual control-flow diff, not a runnable patch.
+# Existing ResearchFlow, contracts/research.py and case JSON; no new service.
+
+# Current ready path:
+- apply_decision(decision)  # nonempty findings/coverage replace saved lists
+- if decision.action == 'finish': release(decision.outcome)
+
+# Proposed lean path:
++ validate_and_merge_explicit_updates(decision, saved_case)
++ if decision.action == 'finish' and decision.outcome is a ready outcome:
++     final_draft = freeze_existing_structured_findings(saved_case, decision)
++     items = enumerate_all_material_final_statements(final_draft)
++     batches = pack_exact_evidence_once_per_batch(items, max_items=6)
++     queue_counted_review(batches)  # fresh model context; no planner rationale
++     # No separate research_synthesis request.
++     # Complete current support + existing source/coverage gates -> ready.
++     # Valid negative review -> at most one repair; re-review the final set.
++     # Insufficient allowance or unresolved review -> explained partial.
+
+# Contract behavior to define explicitly and test:
++ focus_area / focus_question
++ typed intermediate updates with stable IDs; explicit removal + reason
++ evidence references resolve to retained exact passages, never invented text
++ review records bind final content, entity/conditions, sources, evidence snapshot,
++ requirement version, model identity and review prompt version
+
+# Current interruption, access, buyer-stop and changed-brief rules still apply.
+# Keep existing public findings/candidate shapes and 25,000-byte prompt bound.

@@ -1,0 +1,126 @@
+const jsonHeaders = { "Content-Type": "application/json" };
+const cookie = (name) => document.cookie
+  .split(";")
+  .map((part) => part.trim())
+  .find((part) => part.startsWith(`${name}=`))
+  ?.slice(name.length + 1);
+async function request(path, options = {}) {
+  let response;
+  try {
+    const headers = new Headers(options.headers || {});
+    const method = (options.method || "GET").toUpperCase();
+    if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+      const csrf = cookie("saqr_csrf");
+      if (csrf) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
+    }
+    response = await fetch(path, {
+      ...options,
+      headers,
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new Error(
+      "The Saqr server could not be reached. Your saved case is retained.",
+    );
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = Array.isArray(payload?.detail)
+      ? payload.detail
+          .map((item) => `${item.loc?.slice(1).join(" · ")}: ${item.msg}`)
+          .join("; ")
+      : typeof payload?.detail === "string"
+        ? payload.detail
+        : `Request failed (${response.status}).`;
+    throw new Error(detail);
+  }
+  return payload;
+}
+const send = (path, body, method = "POST") =>
+  request(path, { method, headers: jsonHeaders, body: JSON.stringify(body) });
+const casePath = (id) => `/api/cases/${encodeURIComponent(id)}`;
+const queryPath = (path, params = {}) => {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null && value !== undefined && value !== "") query.set(key, value);
+  }
+  return `${path}${query.size ? `?${query}` : ""}`;
+};
+export const api = {
+  readiness: () => request("/api/health"),
+  authStatus: () => request("/api/auth/status"),
+  logout: () => request("/api/auth/logout", { method: "POST" }),
+  health: () => request("/api/runtime-status"),
+  preferences: () => request("/api/settings/preferences"),
+  updatePreferences: (body) => send("/api/settings/preferences", body, "PUT"),
+  resetPreferences: () => request("/api/settings/preferences", { method: "DELETE" }),
+  administration: () => request("/api/settings/administration"),
+  setMembershipRole: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/role`, body, "PUT"),
+  setCaseAccess: (principal, body) =>
+    send(`/api/settings/memberships/${encodeURIComponent(principal)}/case`, body, "PUT"),
+  createConfiguration: (body) => send("/api/settings/configurations", body),
+  validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
+  activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
+  academicRegistry: () => request("/api/settings/academic"),
+  requestAcademicDataset: (body) => send("/api/settings/academic/datasets", body),
+  decideAcademicDataset: (id, body) =>
+    send(`/api/settings/academic/datasets/${encodeURIComponent(id)}/decision`, body),
+  assignAcademicReviewer: (body) => send("/api/settings/academic/reviewers", body),
+  createAcademicRun: (body) => send("/api/settings/academic/runs", body),
+  freezeAcademicRun: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/freeze`, {}),
+  queueAcademicRun: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/queue`, {}),
+  attachAcademicResult: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/attach-result`, {}),
+  runRecovery: () => send("/api/recovery/run", {}),
+  authorityTemplate: () => request("/api/authority-template"),
+  systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
+  researchEvidence: () => request("/api/research-evidence"),
+  interpretIntake: (body) => send("/api/intake/interpret", body),
+  listCases: () => request("/api/cases"),
+  portfolio: (params = {}) => request(queryPath("/api/portfolio", params)),
+  portfolioSuppliers: (params = {}) => request(queryPath("/api/portfolio/suppliers", params)),
+  portfolioQuotations: (params = {}) => request(queryPath("/api/portfolio/quotations", params)),
+  portfolioActivity: (params = {}) => request(queryPath("/api/portfolio/activity", params)),
+  portfolioKnowledge: (params = {}) => request(queryPath("/api/portfolio/knowledge", params)),
+  search: (q, params = {}) => request(queryPath("/api/search", { ...params, q })),
+  getCase: (id) => request(casePath(id)),
+  getKnowledge: (id) => request(`${casePath(id)}/knowledge`),
+  createCase: (body) => send("/api/cases", body),
+  createDemo: () => send("/api/demo", {}),
+  reviseRequirements: (id, body) =>
+    send(`${casePath(id)}/requirements`, body, "PUT"),
+  reviseAuthority: (id, body) => send(`${casePath(id)}/authority`, body, "PUT"),
+  continue: (id) => send(`${casePath(id)}/continue`, {}),
+  qualify: (id) => send(`${casePath(id)}/qualify`, {}),
+  compare: (id) => send(`${casePath(id)}/compare`, {}),
+  controller: (id) => send(`${casePath(id)}/controller`, {}),
+  stop: (id, reason) => send(`${casePath(id)}/stop`, { reason }),
+  converse: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/conversation`, body),
+  generate: (id, body) => send(`${casePath(id)}/drafts`, body),
+  updateDraft: (id, draft, body) =>
+    send(`${casePath(id)}/drafts/${draft}`, body, "PATCH"),
+  addSupplier: (id, body) => send(`${casePath(id)}/suppliers`, body),
+  addEvidence: (id, body) => send(`${casePath(id)}/evidence`, body),
+  addQuotation: (id, body) => send(`${casePath(id)}/quotations`, body),
+  reconcileBudget: (id, reservation, body) => send(`${casePath(id)}/operating-budget/${encodeURIComponent(reservation)}/reconcile`, body),
+  recordReply: (id, body) => send(`${casePath(id)}/events`, body),
+  sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),
+  reviewMessage: (id, message, body) =>
+    send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
+  resolveQuestion: (id, question, answer) =>
+    send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
+  analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/analyses`, body),
+  prepareResearch: (id, body) => send(`${casePath(id)}/agents/research/prepare`, body),
+  startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
+  controlResearch: (id, body) => send(`${casePath(id)}/agents/research/control`, body),
+  saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),
+  answerResearchQuestion: (id, questionId, evidenceId) => send(`${casePath(id)}/agents/research/questions/${encodeURIComponent(questionId)}/answer`, {evidence_id:evidenceId}),
+  researchSearch: (id, query) => send(`${casePath(id)}/agents/research/search`, { query }),
+  recordOffer: (id, analysis, body) => send(`${casePath(id)}/agent-analyses/${encodeURIComponent(analysis)}/record`, body),
+  uploadDocument: (id, file, options = {}) => {
+    const body = new FormData();
+    body.append("file", file);
+    return request(queryPath(`${casePath(id)}/documents`, options), { method: "POST", body });
+  },
+  document: (id, document) => request(`${casePath(id)}/documents/${document}`),
+};

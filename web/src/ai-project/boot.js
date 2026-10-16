@@ -1,15 +1,44 @@
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
-import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261010-soft-large-pairs';
+import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
+import {api} from '../api.js';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261015-shared-shell';
+import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
-document.getElementById('return-to-saqr').href = '/?view=desk';
+document.getElementById('workspace-navigation').innerHTML = renderWorkspaceNavigation({project:true});
+document.getElementById('ai-project-nav').setAttribute('aria-current','page');
+document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
+syncWorkspaceHeader(document,workspaceHeading({page:'project'}));
+observeWorkspaceHeader();
 document.getElementById('return-to-workspace').href = returnPath;
 // Only the outer Saqr frame follows the main workspace. Document styling stays independent.
 const shellRoot = document.documentElement;
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+let shellThemeSaving = false;
+let documentAppearance;
+let verifiedProfile = null;
+const controlsHost = document.getElementById('workspace-header-controls');
+let savedCases = [], casesExpanded = false, casesError = null;
+function renderSavedCases() {
+  const view = sidebarCaseView(savedCases,{expanded:casesExpanded,error:casesError,project:true});
+  document.getElementById('case-list').innerHTML = view.markup;
+  document.getElementById('case-count').textContent = view.count;
+  const more = document.getElementById('case-list-more');
+  more.hidden = view.moreHidden;
+  more.textContent = view.moreText;
+  more.setAttribute('aria-expanded',String(view.expanded));
+}
+document.getElementById('case-count').textContent = 'Reading…';
+document.getElementById('case-list').innerHTML = '<p class="case-list-empty">Reading your saved cases…</p>';
+document.getElementById('case-list-more').addEventListener('click',()=>{casesExpanded=!casesExpanded;renderSavedCases();});
+function controlsNotice(message) {
+  const notice = document.getElementById('project-controls-notice');
+  notice.textContent = message;
+  notice.hidden = !message;
+}
 function refreshShell() {
   let extra = {}, profile = {};
   try {
@@ -17,16 +46,47 @@ function refreshShell() {
     profile = JSON.parse(localStorage.getItem('saqr.visualProfile') || '{}') || {};
     shellRoot.dataset.sidebarMode = localStorage.getItem('saqr.sidebarMode') === 'icons' ? 'icons' : 'expanded';
   } catch { /* The frame remains usable without browser storage. */ }
+  if (verifiedProfile) profile = {style:verifiedProfile.visual_style,appearance:verifiedProfile.appearance};
+  shellRoot.dataset.visualStyle = ['precision','editorial','command'].includes(profile.style) ? profile.style : 'precision';
+  try { shellRoot.dataset.textScale = ['standard','large','larger'].includes(localStorage.getItem('saqr.textScale')) ? localStorage.getItem('saqr.textScale') : 'standard'; } catch { /* Keep the shared default. */ }
+  if (verifiedProfile && ['standard','large','larger'].includes(verifiedProfile.text_scale)) shellRoot.dataset.textScale = verifiedProfile.text_scale;
   const palette = Object.hasOwn(projectPalettes,extra.palette) ? projectPalettes[extra.palette] : projectPalettes['prussian-oxblood'];
   shellRoot.dataset.workspaceLogo = normalizeLogoTreatment(extra.logo);
   shellRoot.dataset.shellAppearance = extra.appearance === 'system' ? (systemDark.matches ? 'dark' : 'light') : profile.appearance === 'dark' ? 'dark' : 'light';
   shellRoot.style.setProperty('--workspace-brand-ink',extra.swapped === true ? palette.accent : palette.ink);
   shellRoot.style.setProperty('--workspace-brand-accent',extra.swapped === true ? palette.ink : palette.accent);
+  syncWorkspaceControls(controlsHost,shellRoot.dataset.shellAppearance);
   const button = document.querySelector('[data-sidebar-toggle]');
   const expanded = shellRoot.dataset.sidebarMode !== 'icons';
   button.setAttribute('aria-expanded',String(expanded));
   button.setAttribute('aria-label',expanded ? 'Collapse sidebar' : 'Expand sidebar');
   button.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+}
+async function toggleShellAppearance() {
+  if (shellThemeSaving) return;
+  shellThemeSaving = true;
+  const controls = [...controlsHost.querySelectorAll('[data-workspace-theme],[data-workspace-profile]')];
+  controls.forEach(button=>button.disabled=true);
+  controlsNotice('');
+  try {
+    const appearance = shellRoot.dataset.shellAppearance === 'dark' ? 'light' : 'dark';
+    const saved = await api.updatePreferences({appearance});
+    verifiedProfile = saved.values;
+    // Patch only appearance in the shared browser cache. Document preferences are separate.
+    try {
+      const extra = JSON.parse(localStorage.getItem('saqr.workspaceAppearance.v1') || '{}') || {};
+      localStorage.setItem('saqr.workspaceAppearance.v1',JSON.stringify({...extra,appearance}));
+      localStorage.setItem('saqr.visualProfile',JSON.stringify({style:saved.values.visual_style,appearance:saved.values.appearance}));
+    } catch { controlsNotice('Saved to your profile. Browser storage is unavailable.'); }
+    refreshShell();
+    shellRoot.dataset.shellAppearance = saved.values.appearance;
+    syncWorkspaceControls(controlsHost,saved.values.appearance);
+  } catch {
+    controlsNotice('Appearance was not saved. Your previous choice is retained.');
+  } finally {
+    controls.forEach(button=>button.disabled=false);
+    shellThemeSaving = false;
+  }
 }
 refreshShell();
 mountFamilyIconSlots(document);
@@ -43,7 +103,38 @@ document.querySelector('[data-sidebar-toggle]').addEventListener('click',()=>{
   button.setAttribute('aria-label',mode === 'expanded' ? 'Collapse sidebar' : 'Expand sidebar');
   button.title = button.getAttribute('aria-label');
 });
-mountProjectAppearance(document.getElementById('project-appearance-trigger'));
+bindWorkspaceControls({
+  root:document,onTheme:toggleShellAppearance,
+  onAppearance:()=>location.assign('/?view=settings&workspace=personal&section=appearance'),
+  onDocumentAppearance:()=>documentAppearance?.open(),
+  onLogout:async()=>{await api.logout();location.assign('/?view=desk');},
+  onError:()=>controlsNotice('The requested action could not finish. Your saved work is retained.'),
+});
+function mountDocumentAppearance() {
+  documentAppearance = mountProjectAppearance(document.getElementById('project-appearance-trigger'),{anchor:()=>controlsHost.querySelector('[data-workspace-profile]'),bindTrigger:false});
+}
+async function readWorkspaceProfile() {
+  try {
+    const saved = await api.preferences();
+    verifiedProfile = saved.values;
+    try {
+      localStorage.setItem('saqr.visualProfile',JSON.stringify({style:saved.values.visual_style,appearance:saved.values.appearance}));
+      localStorage.setItem('saqr.textScale',saved.values.text_scale);
+    } catch { controlsNotice('Your saved workspace appearance is active. Browser storage is unavailable.'); }
+    refreshShell();
+  } catch { controlsNotice('Workspace preferences could not be refreshed. Cached appearance is retained.'); }
+}
+// Read signed-in identity once. No model, research or supplier request is made.
+api.authStatus().then(async session=>{
+  controlsHost.innerHTML = renderWorkspaceControls({project:true,principal:session.authenticated?session.principal:null,appearance:shellRoot.dataset.shellAppearance});
+  mountFamilyIconSlots(controlsHost);
+  mountDocumentAppearance();
+  document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
+  if (!session.authenticated) { casesError = 'Sign in to read saved cases.'; renderSavedCases(); return; }
+  await readWorkspaceProfile();
+  try { savedCases = await api.listCases(); } catch { casesError = 'Saved cases could not be read.'; }
+  renderSavedCases();
+}).catch(()=>{casesError='Your session could not be verified.';renderSavedCases();mountDocumentAppearance();});
 
 function currentSection() {
   return workspace.sectionId(new URLSearchParams(location.hash.slice(1)).get('project') || 'implementation');

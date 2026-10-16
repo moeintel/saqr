@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: a slow navigation save cannot overwrite a subsequent display choice
+ok 1 - a slow navigation save cannot overwrite a subsequent display choice
+  ---
+  duration_ms: 3.646416
+  type: 'test'
+  ...
+# Subtest: a rejected save retains the last applied choices and does not block reset
+ok 2 - a rejected save retains the last applied choices and does not block reset
+  ---
+  duration_ms: 0.8935
+  type: 'test'
+  ...
+# Subtest: system reduced motion remains effective when the personal switch is off
+ok 3 - system reduced motion remains effective when the personal switch is off
+  ---
+  duration_ms: 0.9605
+  type: 'test'
+  ...
+# Subtest: connection screens distinguish replay and sandbox from a live adapter
+ok 4 - connection screens distinguish replay and sandbox from a live adapter
+  ---
+  duration_ms: 0.888125
+  type: 'test'
+  ...
+# Subtest: boot cache applies saved reading size and reduced motion before the first paint
+ok 5 - boot cache applies saved reading size and reduced motion before the first paint
+  ---
+  duration_ms: 0.434875
+  type: 'test'
+  ...
+# Subtest: document viewer preferences style the controls without recoloring academic pages
+ok 6 - document viewer preferences style the controls without recoloring academic pages
+  ---
+  duration_ms: 0.2715
+  type: 'test'
+  ...
+# Subtest: Command appearance opens the shared reference dialog while Settings retains the profile choices
+ok 7 - Command appearance opens the shared reference dialog while Settings retains the profile choices
+  ---
+  duration_ms: 0.697875
+  type: 'test'
+  ...
+# Subtest: Command preference save holds controls while pending and preserves state after failure
+ok 8 - Command preference save holds controls while pending and preserves state after failure
+  ---
+  duration_ms: 1.699208
+  type: 'test'
+  ...
+# Subtest: all 17 pages resolve uniquely; legacy URLs and anchors retain their destination
+ok 9 - all 17 pages resolve uniquely; legacy URLs and anchors retain their destination
+  ---
+  duration_ms: 1.02475
+  type: 'test'
+  ...
+# Subtest: Settings reads respect independent responsibilities; admin has no trace/research authority
+ok 10 - Settings reads respect independent responsibilities; admin has no trace/research authority
+  ---
+  duration_ms: 1.083458
+  type: 'test'
+  ...
+# Subtest: configuration payload changes only approved editable fields and preserves external gates
+ok 11 - configuration payload changes only approved editable fields and preserves external gates
+  ---
+  duration_ms: 0.116167
+  type: 'test'
+  ...
+# Subtest: run payload uses server allowlist, seed zero and optional exact IDs
+ok 12 - run payload uses server allowlist, seed zero and optional exact IDs
+  ---
+  duration_ms: 0.174875
+  type: 'test'
+  ...
+# Subtest: task pages show saved preferences, complete evidence and no simulated connection controls
+ok 13 - task pages show saved preferences, complete evidence and no simulated connection controls
+  ---
+  duration_ms: 2.168625
+  type: 'test'
+  ...
+# Subtest: each page renders separately without long hidden forms; dialogs perform one reviewed operation
+ok 14 - each page renders separately without long hidden forms; dialogs perform one reviewed operation
+  ---
+  duration_ms: 3.034167
+  type: 'test'
+  ...
+# Subtest: trace retains recorded zeros, missing measurements and protected recovery role
+ok 15 - trace retains recorded zeros, missing measurements and protected recovery role
+  ---
+  duration_ms: 0.258417
+  type: 'test'
+  ...
+# Subtest: academic denial omits approval and execution controls; error text is escaped
+ok 16 - academic denial omits approval and execution controls; error text is escaped
+  ---
+  duration_ms: 0.387208
+  type: 'test'
+  ...
+# Subtest: source definition matches protected Master bytes, responsibilities, exact question and protocol
+ok 17 - source definition matches protected Master bytes, responsibilities, exact question and protocol
+  ---
+  duration_ms: 0.796917
+  type: 'test'
+  ...
+# Subtest: Market Research explanation is inline, access-controlled and separates current behavior from proposals
+ok 18 - Market Research explanation is inline, access-controlled and separates current behavior from proposals
+  ---
+  duration_ms: 0.810125
+  type: 'test'
+  ...
+# Subtest: expanding Market Research preserves navigation and unsaved state without calling the API
+ok 19 - expanding Market Research preserves navigation and unsaved state without calling the API
+  ---
+  duration_ms: 1.848041
+  type: 'test'
+  ...
+# Subtest: standalone research explains the locked design with reviewed location and conversation-led entry
+ok 20 - standalone research explains the locked design with reviewed location and conversation-led entry
+  ---
+  duration_ms: 1.231667
+  type: 'test'
+  ...
+# Subtest: Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+ok 21 - Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+  ---
+  duration_ms: 22.592042
+  type: 'test'
+  ...
+# Subtest: the dialog adapter retains profile reading scales and sends only supported profile fields
+ok 22 - the dialog adapter retains profile reading scales and sends only supported profile fields
+  ---
+  duration_ms: 0.97975
+  type: 'test'
+  ...
+# Subtest: falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+ok 23 - falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+  ---
+  duration_ms: 0.347375
+  type: 'test'
+  ...
+# Subtest: palette, density, System and OS reduced motion apply without changing sidebar state
+ok 24 - palette, density, System and OS reduced motion apply without changing sidebar state
+  ---
+  duration_ms: 0.090458
+  type: 'test'
+  ...
+# Subtest: preview, defaults and Escape do not save or alter the profile
+ok 25 - preview, defaults and Escape do not save or alter the profile
+  ---
+  duration_ms: 0.619167
+  type: 'test'
+  ...
+# Subtest: Save locks controls until the profile succeeds, then retains local presentation extras
+ok 26 - Save locks controls until the profile succeeds, then retains local presentation extras
+  ---
+  duration_ms: 0.266209
+  type: 'test'
+  ...
+# Subtest: a failed Save restores the previous view and never persists local extras
+ok 27 - a failed Save restores the previous view and never persists local extras
+  ---
+  duration_ms: 0.284666
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage keeps the saved profile and session appearance with an honest message
+ok 28 - unavailable browser storage keeps the saved profile and session appearance with an honest message
+  ---
+  duration_ms: 0.141958
+  type: 'test'
+  ...
+# Subtest: logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+ok 29 - logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+  ---
+  duration_ms: 0.183667
+  type: 'test'
+  ...
+# Subtest: the opening list anchors to its trigger, toggles, and rolls back on outside click
+ok 30 - the opening list anchors to its trigger, toggles, and rolls back on outside click
+  ---
+  duration_ms: 0.262917
+  type: 'test'
+  ...
+# Subtest: the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+ok 31 - the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+  ---
+  duration_ms: 0.312625
+  type: 'test'
+  ...
+# Subtest: keyboard focus can leave the list without being pulled back or saving the preview
+ok 32 - keyboard focus can leave the list without being pulled back or saving the preview
+  ---
+  duration_ms: 0.118958
+  type: 'test'
+  ...
+# Subtest: scrolling the trigger out of view closes and rolls back the preview
+ok 33 - scrolling the trigger out of view closes and rolls back the preview
+  ---
+  duration_ms: 0.143
+  type: 'test'
+  ...
+# Subtest: a mid-page Settings trigger retains the complete panel beside its button
+ok 34 - a mid-page Settings trigger retains the complete panel beside its button
+  ---
+  duration_ms: 0.07175
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.866916

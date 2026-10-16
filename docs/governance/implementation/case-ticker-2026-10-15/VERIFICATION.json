@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-15",
+  "result": "Approved moving case ticker implemented on Command using the existing authorized case snapshot and presentation/navigation helpers.",
+  "winning": {
+    "saved_case_statuses": true,
+    "pause_resume": true,
+    "pause_survives_rerenders": true,
+    "keyboard_static_originals": true,
+    "quiet_static": true,
+    "os_reduced_motion_gate": true,
+    "no_new_polling_or_model_calls": true,
+    "existing_cards_map_and_roles_retained": true
+  },
+  "verification": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 490,
+      "failed": 0,
+      "warning": "One existing Starlette httpx deprecation warning."
+    },
+    "web": {
+      "command": "cd web && npm run check && npm test && npm run build",
+      "syntax": "pass",
+      "passed": 321,
+      "failed": 0,
+      "build": "pass"
+    },
+    "focused": {
+      "passed": 32,
+      "failed": 0,
+      "included_in_web_suite": true,
+      "ticker_cases": 8
+    },
+    "browser": [
+      "Nine authorized recorded cases; titles and saved statuses visible",
+      "Pause/resume and pause retained after Command rerender",
+      "Keyboard focus exposes static original cards; duplicate is inert and aria-hidden",
+      "Saved reduced-motion preference produces a static list and suppresses duplicates/pause control",
+      "Dark Command theme inherits selected palette; original light/Command/Prussian Oxblood/dense theme restored",
+      "Original case button opens existing saved case navigation",
+      "Final page has no horizontal overflow and Appearance panel is closed"
+    ]
+  },
+  "preservation": {
+    "protected_files": 576,
+    "protected_changes": [],
+    "backend_and_model_service": "unchanged",
+    "token_accounting_and_usage_analyst": "unchanged",
+    "runtime_token_history": "No ledger or runtime database manipulation; no new live model calls. Only temporary appearance/motion preference changes during UI checks, restored.",
+    "brand_and_existing_selected_theme_code": "unchanged",
+    "quality_checks": "Existing tests and sourcing/evidence/authority controls retained."
+  },
+  "scope": {
+    "files": [
+      "web/src/cases/desk.js",
+      "web/src/app.js",
+      "web/src/index.html",
+      "web/src/components/case-ticker.css",
+      "web/tests/case-ticker.test.js"
+    ],
+    "required_synchronization": [
+      "Command renderer and pause state",
+      "Ticker stylesheet and index stylesheet link",
+      "Changed module cache tags",
+      "Focused tests and governance record"
+    ],
+    "optional": [],
+    "excluded": [
+      "No backend/provider/storage/accounting changes",
+      "No extra polling or model calls",
+      "No mobile/tablet redesign",
+      "No sidebar, map, role or other page redesign",
+      "No retry UI changes"
+    ]
+  },
+  "proof": {
+    "private_directory": "/Users/moe/.codex/isolated/saqr-case-ticker-implementation-2026-10-15",
+    "change_sha256": "55e68cc1a380d63d3bd4eddf5ca75f66a6fa829ddcd6938628e6555d28002fc5",
+    "before_manifest_sha256": "533cf5686bef3f05b5d2347e9a7e31efaf70c668b3a4ef9828e0d999561dd6c9",
+    "after_manifest_sha256": "4a7e5a8805e8ac18bd6efc53deafbda9b3ab200e68a5640b30a8132fb111a578",
+    "test_logs": {
+      "backend-tests.log": "728c4543e1bab883b9a0686b560e22407ad8467232b8b33e9cb590253ffc5adc",
+      "web-tests.log": "9278f6c45b6c4660038668ab8d565360eb23880c35c1652324e8591cae464dc7",
+      "check.log": "85221be77f6d0617df2359d781906e6b5f90e0e3bd771643fe6e8c1abfeb1271",
+      "build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "limitations": [
+    "OS reduced-motion media gate verified in focused CSS checks; the browser OS setting itself was not changed.",
+    "Unsaved Appearance popover previews dismissed during automated interaction, so Quiet was verified through its existing saved Settings preference; Appearance code was not changed.",
+    "Desktop only; checks do not establish production readiness."
+  ],
+  "free": true,
+  "live_app_ai_calls": 0
+}

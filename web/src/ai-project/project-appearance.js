@@ -13,7 +13,7 @@ export function normalizeLogoTreatment(value) {
 // One nonmodal panel for both personal appearance controls. Keep preview rollback
 // in the caller; this helper only handles anchoring, dismissal and focus.
 export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true, {keepAllVisible = false} = {}) {
-  let anchor;
+  let anchor, menuAnchor = false;
   function position() {
     if (!dialog.open) return;
     if (!anchor?.isConnected) { dismiss(false); return; }
@@ -57,9 +57,12 @@ export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true
     position,
     open(button) {
       anchor = button;
-      anchor.setAttribute('aria-haspopup','dialog');
-      anchor.setAttribute('aria-controls',dialog.id);
-      anchor.setAttribute('aria-expanded','true');
+      menuAnchor = anchor.getAttribute?.('aria-haspopup') === 'menu';
+      if (!menuAnchor) {
+        anchor.setAttribute('aria-haspopup','dialog');
+        anchor.setAttribute('aria-controls',dialog.id);
+        anchor.setAttribute('aria-expanded','true');
+      }
       dialog.show();
       position();
       dialog.querySelector('.pa-content').scrollTop = 0;
@@ -67,7 +70,7 @@ export function anchorAppearancePanel(dialog, onDismiss, canDismiss = () => true
     },
     close(restoreFocus = true) {
       dialog.close();
-      anchor?.setAttribute('aria-expanded','false');
+      if (!menuAnchor) anchor?.setAttribute('aria-expanded','false');
       if (anchor?.isConnected && restoreFocus) anchor.focus({preventScroll:true});
     }
   };
@@ -106,7 +109,7 @@ export function renderAppearanceDialog({titleId='project-appearance-title',descr
   <section class="pa-section pa-options"><div><h3>Appearance</h3>${group('appearance',[['light','☀ Light'],['dark','☾ Dark'],['system','▣ System']])}</div><div><h3>Motion</h3>${group('motion',[['quiet','Quiet'],['signature','Signature']])}</div><div><h3>Text size</h3>${group('textSize',textSizes)}</div><div><h3>Information density</h3>${group('density',[['dense','Dense'],['comfortable','Comfortable']])}</div></section>
   <p class="pa-status" role="status">Preview only until you save.</p></div><footer class="pa-footer"><a href="/?view=settings&amp;workspace=personal&amp;section=profile">Account</a><button type="button" data-project-reset>Reset</button><span></span><button type="button" data-project-close>Cancel</button><button type="button" data-project-save>Save for me</button></footer>`;
 }
-export function mountProjectAppearance(trigger) {
+export function mountProjectAppearance(trigger, {anchor = () => trigger, bindTrigger = true} = {}) {
   if (!trigger) return;
   let saved = {...projectAppearanceDefaults};
   try { saved = normalizeProjectAppearance(JSON.parse(localStorage.getItem(projectAppearanceKey) || 'null')); } catch { /* Session defaults remain usable. */ }
@@ -126,10 +129,11 @@ export function mountProjectAppearance(trigger) {
     panel.position();
   }
   function cancel(restoreFocus = true) { applyProjectAppearance(saved); panel.close(restoreFocus); }
-  trigger.addEventListener('click',()=>{
+  function open() {
     if (dialog.open) { cancel(); return; }
-    draft = {...saved}; preview(); status.textContent = 'Preview only until you save.'; panel.open(trigger);
-  });
+    draft = {...saved}; preview(); status.textContent = 'Preview only until you save.'; panel.open(anchor());
+  }
+  if (bindTrigger) trigger.addEventListener('click',open);
   dialog.addEventListener('click',event=>{
     const button = event.target.closest('button');
     if (!button) return;
@@ -145,4 +149,5 @@ export function mountProjectAppearance(trigger) {
     preview(); status.textContent = 'Preview only until you save.';
   });
   for (const query of ['(prefers-color-scheme: dark)','(prefers-reduced-motion: reduce)']) window.matchMedia(query).addEventListener('change',()=>applyProjectAppearance(dialog.open ? draft : saved));
+  return {open};
 }

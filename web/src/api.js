@@ -73,6 +73,7 @@ export const api = {
   attachAcademicResult: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/attach-result`, {}),
   runRecovery: () => send("/api/recovery/run", {}),
   authorityTemplate: () => request("/api/authority-template"),
+  modelUsage: (params = {}) => request(queryPath("/api/model-usage", params)),
   systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
   researchEvidence: () => request("/api/research-evidence"),
   interpretIntake: (body) => send("/api/intake/interpret", body),

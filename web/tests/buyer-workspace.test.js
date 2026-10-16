@@ -6,7 +6,7 @@ import {
   agentPortfolio,
   orderedCases,
   recordedEmirate,
-  renderSourcingDesk,
+  renderSourcingDesk, sourcingDeskHeading,
 } from "../src/cases/desk.js";
 import {
   caseBucket,
@@ -219,7 +219,7 @@ test("regional command presents recorded cases and the next real action", () => 
     execution: { case_processing: false, confirmed_executing_role: null, state: "not_started" },
   });
   const html = renderSourcingDesk([item]);
-  assert.match(html, /Your sourcing work, in focus\./);
+  assert.equal(sourcingDeskHeading([item]).title,'Your sourcing work, in focus.');
   assert.match(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);
   assert.match(html, /Sourcing Brief Agent/);

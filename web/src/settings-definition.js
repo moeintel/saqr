@@ -1,7 +1,7 @@
 // Approved Settings route and source definition. No runtime authority is granted here.
 export const settingsGroups=[
  {id:'personal',name:'My workspace',pages:['appearance','branding','comfort','profile']},
- {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','release']},
+ {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','usage','release']},
  {id:'academic',name:'Research & evidence',pages:['research','architecture','datasets','runs','results','sources']},
 ];
 export const settingsPages={
@@ -13,6 +13,7 @@ export const settingsPages={
  people:{name:'People & access',desc:'Give people a responsibility and explicit access to the cases they need.',keywords:'identity roles permissions case grants sign in session oidc'},
  scope:{name:'Operating configuration',desc:'Inspect the active version. Prepare a change before anyone activates it.',keywords:'category jurisdiction language data retention configuration draft validate'},
  integrations:{name:'Connections',desc:'See what is connected, what it can do, and what is still needed.',keywords:'model service k2 credentials provider discovery market search mailbox email'},
+ usage:{name:'Usage Analyst',desc:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.',keywords:'tokens usage counter input output failed retries agents categories cases models coverage'},
  operations:{name:'Operations & trace',desc:'Follow saved sourcing work from a role action to its supporting record.',keywords:'runtime system record acc intervention action outbox model costs recovery audit'},
  release:{name:'Release & audit',desc:'A clear record of configuration decisions and external release gates.',keywords:'version validation activation history administrator access audit production'},
  research:{name:'Research overview',desc:'The complete sourcing project, with distinct academic contributions.',keywords:'professor university nlp production capstone assessment purpose proposal'},
@@ -56,7 +57,7 @@ export function searchSettings(query = '') {
 }
 export function canReadSettings(section, roles = []) {
   if (settingsGroups[0].pages.includes(section)) return true;
-  if (section === 'operations') return roles.some(r => ['buyer','operator','release_owner'].includes(r));
+  if (['operations','usage'].includes(section)) return roles.some(r => ['buyer','operator','release_owner'].includes(r));
   if (settingsGroups[1].pages.includes(section)) return roles.some(r => ['operator','data_owner','release_owner','workspace_admin'].includes(r));
   return roles.some(r => ['researcher','reviewer','data_owner'].includes(r));
 }
@@ -81,8 +82,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',
-  sha256: '64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',
+  sha256: 'a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],

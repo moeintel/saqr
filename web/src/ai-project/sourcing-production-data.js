@@ -2125,11 +2125,11 @@ window.MAAI_PRODUCTION_PROPOSAL = {
   },
   "fullDetailPages": 28,
   "methodsReference": {
-    "source": "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
-    "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
-    "version": "1.6",
-    "componentSource": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
-    "componentSha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+    "source": "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+    "sha256": "a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8",
+    "version": "1.7",
+    "componentSource": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+    "componentSha256": "1aadc9a8947871739975a16ee349b1884b6feb112894c81da3311e3aee391af9",
     "status": "Approved local research implementation; live quality unvalidated and academic assessment scope unchanged"
   }
 };

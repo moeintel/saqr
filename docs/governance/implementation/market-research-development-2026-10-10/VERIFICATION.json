@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-10",
+  "approval": "APPROVAL_AND_BASELINE.json",
+  "result": "Implemented and locally verified; live discovery quality and category coverage unvalidated",
+  "tests": {
+    "focusedResearch": {
+      "passed": 43,
+      "log": "/tmp/saqr-focused-combined.log"
+    },
+    "backend": {
+      "passed": 239,
+      "warning": "Existing Starlette TestClient/httpx deprecation",
+      "log": "/tmp/saqr-combined-backend.log"
+    },
+    "frontend": {
+      "passed": 125,
+      "syntax": "passed",
+      "build": "passed",
+      "log": "/tmp/saqr-final-web.log"
+    },
+    "gitDiffCheck": "passed"
+  },
+  "hypothetical": {
+    "input": "I need two photographers for five hours each",
+    "clarifications": [
+      "What are they photographing?",
+      "Which city is the event in?"
+    ],
+    "reply": "A university event in Abu Dhabi, date undecided",
+    "result": "One fixture candidate with source-linked findings and open date, availability, deliverables and price; questions saved only by explicit handoff",
+    "countedRequests": {
+      "interpretations": 2,
+      "planning": 3,
+      "discovery": 1,
+      "sourceRead": 1,
+      "total": 7
+    },
+    "realSearchCalls": 0,
+    "emails": 0,
+    "purchaseAuthority": false,
+    "confirmedRequirementsAmended": false,
+    "cost": "Unknown when prices are not configured",
+    "claimLimit": "Fixture behavior, not real supplier suitability or market coverage"
+  },
+  "browser": {
+    "main": "http://127.0.0.1:4310/?view=desk",
+    "isolatedTest": "http://127.0.0.1:4326/?case=case_cf92dea039aa49d6&view=agent-research",
+    "checks": [
+      "Latest Appearance dialog opens and Cancel preserves profile",
+      "Research direct entry has optional title/area and request-first description",
+      "Settings Market Research expands inline with current v1.6 source hash",
+      "Source text/date/hash inspectable; explicit candidate/question handoff tested on isolated fixture",
+      "Architecture has no duplicate IDs or horizontal overflow at 1265px; console error list empty"
+    ],
+    "proofs": [
+      "combined-main-app.png",
+      "combined-appearance.png"
+    ]
+  },
+  "preservation": {
+    "priorWorkingFiles": 364,
+    "missingFiles": [],
+    "remoteAppearanceFilesVerified": 59,
+    "sharedMerge": [
+      "web/src/app.js",
+      "web/src/settings-center.js"
+    ],
+    "mainCasesPreserved": 6,
+    "runtimeSettings": "unchanged",
+    "checkpoint": "/Users/moe/.codex/checkpoints/saqr-20261010-032216",
+    "researchCommitted": false,
+    "pushed": false
+  },
+  "scopeAudit": {
+    "sourceMaster": "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "masterSha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+    "componentCore": {
+      "path": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+      "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+    },
+    "controlledCopiesVerified": 26,
+    "priorSourcesAndExports": "unchanged",
+    "operatingScope": "unchanged",
+    "included": [
+      "Previously approved Market Research core and conversation-led entry",
+      "Controlled page reader; permission-filtered relevant passages; saved plan revisions; supported findings and distinct focused-answer readiness",
+      "Scoped bug fixes, UI/docs/source synchronization and hypothetical tests",
+      "Integration of separately approved Appearance changes from the other chat"
+    ],
+    "excluded": [
+      "Provider selection/activation, live paid comparison and live supplier validation",
+      "Mailbox connection or delivery, automatic qualification, purchasing commitments",
+      "Model training/routing, mobile/tablet design, general crawling or vector database",
+      "Unrelated research questions, other specialist responsibilities and export regeneration"
+    ]
+  }
+}

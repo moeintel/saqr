@@ -18,8 +18,8 @@ from saqr.model_service.service import (
     ModelRequest,
     ModelUnavailable,
     configured_model,
+    accounted_model,
     model_attribution,
-    complete_with_budget,
 )
 from saqr.controls.mandate import validate_action
 from saqr.workflows.actions import record_action
@@ -36,11 +36,19 @@ NARRATIVE_MAX_INPUT_BYTES = 48_000
 
 
 class CaseFlow:
+    @property
+    def model(self):
+        return self._model
+
+    @model.setter
+    def model(self, value):
+        self._model = accounted_model(value, self.repository)
+
     def __init__(
         self, repository: CaseRepository, *, model=None, search=None, mailbox=None
     ) -> None:
         self.repository = repository
-        self.model = model if model is not None else configured_model()
+        self.model = accounted_model(model, repository) if model is not None else configured_model(repository)
         self.search = search if search is not None else configured_search()
         self.mailbox = mailbox
 
@@ -115,6 +123,7 @@ class CaseFlow:
             raise ValueError("There is too much source material for one writing request. Choose one supplier or shorten the wording to review; your saved case is unchanged.")
         parent = self.repository.accepted_draft(case_id, surface, supplier_id)
         draft_id, now = new_id("draft"), utc_now()
+        execution_owner_id = self.model.execution_owner_id
         with self.repository.database.transaction() as connection:
             prior = connection.execute(
                 "SELECT id FROM generation_drafts WHERE case_id=? AND request_key=?",
@@ -124,8 +133,8 @@ class CaseFlow:
                 return self.repository.require_draft(case_id, prior[0])
             connection.execute(
                 """INSERT INTO generation_drafts(id,case_id,supplier_id,surface,request_key,
-                context_fingerprint,parent_id,requirement_version,input_text,status,created_at,updated_at)
-                VALUES (?,?,?,?,?,?,?,?,?,'generating',?,?)""",
+                context_fingerprint,parent_id,requirement_version,input_text,status,created_at,updated_at,model_json)
+                VALUES (?,?,?,?,?,?,?,?,?,'generating',?,?,?)""",
                 (
                     draft_id,
                     case_id,
@@ -138,6 +147,7 @@ class CaseFlow:
                     payload.get("input_text", ""),
                     now,
                     now,
+                    json_text({'execution_owner_id':execution_owner_id}),
                 ),
             )
         instruction = (
@@ -151,6 +161,8 @@ class CaseFlow:
         )
         request = ModelRequest(
             task=surface,
+            agent={'brief':'brief','rfq':'outreach','assessment':'qualification','clarification':'outreach','decision':'comparison'}[surface],
+            retry_of=payload.get('retry_of'),
             case_id=case_id,
             prompt_version="sourcing-narrative-v2-bounded",
             prompt=instruction + prompt_context,
@@ -165,7 +177,7 @@ class CaseFlow:
         )
         response = None
         try:
-            response = complete_with_budget(self.model, request, repository=self.repository, operation_key=draft_id)
+            response = self.model.complete(request, operation_key=draft_id)
             body = (
                 response.content.get("text")
                 if isinstance(response.content, dict)
@@ -191,39 +203,19 @@ class CaseFlow:
                 "UPDATE generation_drafts SET body=?,source_ids_json=?,model_json=?,status='proposed',updated_at=? WHERE id=? AND status='generating'",
                 (body, json_text(cited), json_text(metadata), utc_now(), draft_id),
             )
-            self.repository.database.execute(
-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
-                VALUES (?,?,?,?,?,?,'succeeded',?,?,?,?,?,?)""",
-                (
-                    new_id("model"),
-                    case_id,
-                    response.provider,
-                    response.model_id,
-                    response.model_version,
-                    request.prompt_version,
-                    response.latency_ms,
-                    response.input_units,
-                    response.output_units,
-                    response.cost,
-                    utc_now(),
-                    response.budget_reservation_id,
-                ),
-            )
-        except (ModelUnavailable, ValueError, TypeError) as exc:
+            self.model.record_outcome(case_id, model_attribution(response), 'succeeded')
+        except Exception as exc:
             message = str(exc)[:800]
-            self.repository.database.execute(
-                "UPDATE generation_drafts SET status='failed',error=?,updated_at=? WHERE id=?",
-                (message, utc_now(), draft_id),
-            )
             attribution = model_attribution(response) if response is not None else getattr(exc, "attribution", {})
-            self.repository.database.execute(
-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,error,
-                   latency_ms,input_units,output_units,cost,created_at,budget_reservation_id) VALUES (?,?,?,?,?,?,'failed',?,?,?,?,?,?,?)""",
-                (new_id("model"), case_id, attribution.get("provider", type(self.model).__name__),
-                 attribution.get("model_id", getattr(self.model, "model_id", "not_configured")),
-                 attribution.get("model_version"), request.prompt_version, message, attribution.get("latency_ms"),
-                 attribution.get("input_units"), attribution.get("output_units"), attribution.get("cost"), utc_now(), attribution.get("budget_reservation_id")),
-            )
+            try:
+                self.model.record_outcome(case_id, attribution, 'failed', message)
+            finally:
+                self.repository.database.execute(
+                    "UPDATE generation_drafts SET status='failed',error=?,updated_at=?,model_json=? WHERE id=?",
+                    (message, utc_now(), json_text({'execution_owner_id':execution_owner_id, **attribution}), draft_id),
+                )
+            if not isinstance(exc, (ModelUnavailable, ValueError, TypeError)):
+                raise
         self.repository.audit(
             case_id,
             roles[surface],
@@ -232,7 +224,7 @@ class CaseFlow:
         )
         return self.repository.require_draft(case_id, draft_id)
 
-    def interpret_request(self, request: dict[str, Any]) -> dict[str, Any]:
+    def interpret_request(self, request: dict[str, Any], *, requested_by: str | None = None) -> dict[str, Any]:
         """Propose an editable brief. A buyer still confirms every case input."""
         from saqr.contracts.schemas import IntakeProposal
 
@@ -334,7 +326,7 @@ class CaseFlow:
             )
         )
         model_request = ModelRequest(
-            task="intake",
+            task="intake", agent="brief", requested_by=requested_by,
             prompt=prompt,
             response_schema=schema,
             prompt_version="sourcing-intake-v2",
@@ -344,7 +336,7 @@ class CaseFlow:
         )
         response = None
         try:
-            response = complete_with_budget(self.model, model_request)
+            response = self.model.complete(model_request, operation_key=new_id("intake"))
             proposal = IntakeProposal.model_validate(response.content).model_dump()
             all_keys = [item["key"] for item in proposal["requirements"]] + [
                 item["key"] for item in proposal["unresolved_questions"]
@@ -365,24 +357,7 @@ class CaseFlow:
             ):
                 raise ValueError("Unconfirmed details must be questions; Required conditions need Boolean true")
             metadata = model_attribution(response)
-            self.repository.database.execute(
-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,
-                latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
-                VALUES (?,NULL,?,?,?,?, 'succeeded',?,?,?,?,?,?)""",
-                (
-                    new_id("model"),
-                    response.provider,
-                    response.model_id,
-                    response.model_version,
-                    model_request.prompt_version,
-                    response.latency_ms,
-                    response.input_units,
-                    response.output_units,
-                    response.cost,
-                    utc_now(),
-                    response.budget_reservation_id,
-                ),
-            )
+            self.model.record_outcome(None, metadata, 'succeeded')
             return {
                 **proposal,
                 "description": description,
@@ -391,22 +366,11 @@ class CaseFlow:
                 "attribution": metadata,
                 "notice": "Saqr proposed this structure from the request. The buyer must review and confirm it before a case exists.",
             }
-        except (ModelUnavailable, ValueError, TypeError, KeyError) as exc:
+        except Exception as exc:
             fallback['notice'] += f" Reason: {str(exc)[:800]}"
-            self.repository.database.execute(
-                """INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,error,created_at)
-                VALUES (?,NULL,?,?,?,'failed',?,?)""",
-                (
-                    new_id("model"),
-                    response.provider if response else type(self.model).__name__,
-                    response.model_id
-                    if response
-                    else getattr(self.model, "model_id", "not_configured"),
-                    model_request.prompt_version,
-                    str(exc)[:800],
-                    utc_now(),
-                ),
-            )
+            self.model.record_outcome(None, {**(model_attribution(response) if response else getattr(exc, 'attribution', {})), 'provider': response.provider if response else type(self.model).__name__, 'model_id': response.model_id if response else getattr(self.model, 'model_id', 'not_configured'), 'prompt_version': model_request.prompt_version, 'requested_by': requested_by, 'task': 'intake', 'agent': 'brief'}, 'failed', str(exc))
+            if not isinstance(exc, (ModelUnavailable, ValueError, TypeError, KeyError)):
+                raise
             return fallback
 
     def create_from_request(self, request: dict[str, Any]) -> str:

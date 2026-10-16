@@ -1,0 +1,56 @@
+{
+  "status": "APPROVED_FOR_IMPLEMENTATION",
+  "date_dubai": "2026-10-13",
+  "changes": [
+    "Planning and final-review response ceiling 1800 -> 4096, with matching per-request and closing-work reservations. Intake remains 1800.",
+    "Add the same short exact plan-label instruction to old and lean planners; preserve strict coverage validation."
+  ],
+  "tradeoffs": [
+    "Response ceiling increases by 2296 tokens (2.28x). Actual usage is measured; the larger ceiling is not an automatic charge.",
+    "Longer responses can take longer or encounter the unchanged 30-second timeout or case limits.",
+    "4096 is an unvalidated next test setting; a prompt instruction cannot guarantee compliance. New blockers will be reported rather than silently fixed."
+  ],
+  "required_files": {
+    "backend/src/saqr/workflows/market_research.py": "Runtime ceiling, exact-label prompt, reservations and planner prompt version",
+    "docs/architecture.md": "Operational implementation note shown in the proposed diff",
+    "tests/integration/test_research_runtime_limits.py": "New focused regression tests: planning/review cap, exact output reservation with unequal rates, intake unchanged, coverage mismatch still blocked and exact labels accepted",
+    "docs/governance/implementation/research-runtime-fixes-2026-10-13/": "Approval scope, preserved before snapshots, verification after approval",
+    "External benchmark artifact directory": "New fixed old/lean copies, trace runner, manifest, same-case paired results and one-table preview; originals preserved"
+  },
+  "optional_excluded": [
+    "Frontend/UI/settings/navigation changes; existing text gives no numeric research cap requiring synchronization",
+    "Schemas, database migrations, fuzzy matching or inferred coverage mappings",
+    "Locked master/core references, mirrors, brand and existing source locks; this correction preserves their research method and quality gates",
+    "Provider adapter, model routing, model choice, research intake behavior",
+    "Automatic retries, extra synthesis, looser evidence or mandatory-condition checks",
+    "Increasing the 12-request/5-minute/216000-unit benchmark allowance",
+    "Formal 240-run study or independent-human quality claims",
+    "PDF/PPT export or paid provider activation"
+  ],
+  "rerun": {
+    "pairs": 8,
+    "repeat_count": 1,
+    "variants": "old + common runtime fixes vs lean + common runtime fixes",
+    "case_data_sha256": "0e3b5f9cd49311b42601e7748d1b5ddb3138182ed57b755bb139013f75ba1b1a",
+    "model": "IFM/K2-Horizon-375B-A23B",
+    "tool_evidence": "same frozen hypothetical pages and excerpts",
+    "requests_each": 12,
+    "seconds_each": 300,
+    "model_units_each": 216000,
+    "order": "Same alternating order as original",
+    "no_extra_allowance_for_lean": true,
+    "old_results_preserved": true,
+    "calls_before_approval": 0,
+    "quality_labels": "Provisional assistant audit against existing oracle, separate from model self-review; no independent-human parity claim"
+  },
+  "verification_after_approval": [
+    "Focused runtime-limit and coverage regression tests",
+    "Full backend uv run pytest",
+    "git diff --check and approved-scope audit",
+    "Matched free-endpoint rerun with all failed, review and repair usage counted; unknown usage remains unknown"
+  ],
+  "approval_quote": "approved, implement the two fixes and run the required tests, then rerun the same 8 cases for old vs lean and show actual token savings and quality tradeoffs in one simple table",
+  "approval_date_dubai": "2026-10-13",
+  "proposal_path": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/saqr-research-benchmark-2026-10-13/fix-proposal",
+  "approved_product_diff_sha256": "f3be480f9b553d7491fb7cb73b16182d6483240993dcd4fd6109b1ca77549c19"
+}

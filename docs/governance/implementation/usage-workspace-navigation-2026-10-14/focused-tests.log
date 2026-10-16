@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: real totals cover all pages; unknown output and absent retries stay explicit
+ok 1 - real totals cover all pages; unknown output and absent retries stay explicit
+  ---
+  duration_ms: 13.028875
+  type: 'test'
+  ...
+# Subtest: selected portraits, role symbols and outfit themes reuse existing preferences
+ok 2 - selected portraits, role symbols and outfit themes reuse existing preferences
+  ---
+  duration_ms: 0.708709
+  type: 'test'
+  ...
+# Subtest: untrusted metadata is escaped and malformed old dates do not break the view
+ok 3 - untrusted metadata is escaped and malformed old dates do not break the view
+  ---
+  duration_ms: 0.558958
+  type: 'test'
+  ...
+# Subtest: errors never claim zero usage, loading never invents records, empty history is honest
+ok 4 - errors never claim zero usage, loading never invents records, empty history is honest
+  ---
+  duration_ms: 0.371792
+  type: 'test'
+  ...
+# Subtest: retry lineage and detail close work without inventing success
+ok 5 - retry lineage and detail close work without inventing success
+  ---
+  duration_ms: 1.19025
+  type: 'test'
+  ...
+# Subtest: usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+ok 6 - usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+  ---
+  duration_ms: 1.371542
+  type: 'test'
+  ...
+# Subtest: peer workspace retains the role gate and selected appearance without a Settings shell
+ok 7 - peer workspace retains the role gate and selected appearance without a Settings shell
+  ---
+  duration_ms: 1.801167
+  type: 'test'
+  ...
+# Subtest: normal and legacy entry open the main shell with canonical links and case scope
+ok 8 - normal and legacy entry open the main shell with canonical links and case scope
+  ---
+  duration_ms: 3.345125
+  type: 'test'
+  ...
+# Subtest: busy and unsaved work guards prevent usage navigation and reads
+ok 9 - busy and unsaved work guards prevent usage navigation and reads
+  ---
+  duration_ms: 0.945
+  type: 'test'
+  ...
+# Subtest: a late usage reply cannot replace another workspace or a newer usage request
+ok 10 - a late usage reply cannot replace another workspace or a newer usage request
+  ---
+  duration_ms: 2.005667
+  type: 'test'
+  ...
+# Subtest: summary export contains totals and coverage only, preserving unknown usage
+ok 11 - summary export contains totals and coverage only, preserving unknown usage
+  ---
+  duration_ms: 0.176583
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.949958

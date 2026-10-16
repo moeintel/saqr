@@ -83,3 +83,9 @@ test('inline sources preserve the review position before hiding a long work view
  ctx.h.state.current={research:{state:{sources:[{id:'s1'}]}}};
  assert.equal(ctx.h.openResearchInspection('s1',null),true);assert.equal(researchScroll.scrollTop,0);ctx.h.closeResearchInspection();assert.equal(researchScroll.scrollTop,180);assert.equal(researchContent.hidden,false);
 });
+
+test('research sheet explains the saved draft and pending final review',()=>{
+ const model=sheetModel({...data,research:{status:'running',state:{phase:'review',candidates:[],findings:[]}}},'research');
+ assert.equal(model.status,'Checking evidence');
+ assert.match(model.summary,/Every final statement is being checked/);
+});

@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Any
 
 from saqr.contracts.commercial import CommercialOffer, stated_total_basis, CommercialReview, CommercialObservation
-from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution, complete_with_budget
+from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution, accounted_model
 
 NUMBER_PATTERN = r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?!\w|\.\d)"
 
@@ -123,7 +123,7 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
             raise ValueError('Retain supplier conditions once with their stated percentages and source pages')
 
 
-def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None) -> tuple[CommercialOffer, dict]:
+def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None) -> tuple[CommercialOffer, dict]:
     import json
     if sum(len(p["text"]) for p in pages) > 150000:
         raise ValueError("Offer is too large for this extraction. Split it into coherent sections with their terms.")
@@ -182,14 +182,15 @@ def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, 
         inputs['source_pages'] = [{k:v for k,v in p.items() if k != 'rows'} for p in pages]
         inputs['supplier_conditions_to_retain'] = list(source_terms(pages))
     try:
-        response = complete_with_budget(model, ModelRequest(
+        response = accounted_model(model, repository).complete(ModelRequest(
             task='commercial_review' if explicit_table else 'commercial_extraction',
+            agent='comparison', retry_of=retry_of,
             case_id=case_id, prompt_version=prompt_version,
             prompt=instruction+'\n'+json.dumps(inputs),
             response_schema=schema,
             max_output_tokens=4096 if explicit_table else 16000,
             reasoning_effort='low',
-        ), repository=repository, operation_key=operation_key)
+        ), operation_key=operation_key)
     except ModelUnavailable as exc:
         validate_sources(table, pages)
         attempt = dict(exc.attribution)

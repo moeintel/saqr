@@ -60,3 +60,15 @@ test('current methods reference and preserved predecessor match their source loc
   assert.equal(hash(lock.previousReference.path),lock.previousReference.sha256);
   assert.equal(lock.previousReference.sha256,'24587398a7c89275b52ec8f02a00a7acf735e0c074cde8f949be026ab4b19cf9');
 });
+
+test('saving and Outreach require current complete review while answer linking stays available',()=>{
+ const pending=renderResearchMethods(data);
+ assert.match(pending,/data-research-outreach="0" disabled/);
+ assert.doesNotMatch(pending,/data-research-answer="question" disabled/);
+ const current=renderResearchMethods({...data,research:{...data.research,state:{...data.research.state,review_current:true}}});
+ assert.doesNotMatch(current,/data-research-outreach="0" disabled/);
+ assert.match(current,/Final text-support review complete/);
+ const failed=renderResearchMethods({...data,research:{...data.research,state:{...data.research.state,review:{results:{id:{text_support:'contradicted',reason:'Condition <not met>'}}}}}});
+ assert.match(failed,/contradicted/);
+ assert.match(failed,/Condition &lt;not met&gt;/);
+});

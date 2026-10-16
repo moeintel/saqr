@@ -187,3 +187,15 @@ test('a mid-page Settings trigger retains the complete panel beside its button',
     assert.equal(h.writes.length,0);
   } finally {h.cleanup();}
 });
+
+
+test('the shared Profile menu remains a menu when anchoring the Appearance dialog',()=>{
+  const h=harness(async()=>{});
+  try {
+    h.trigger.attributes['aria-haspopup']='menu';h.trigger.attributes['aria-expanded']='false';
+    h.trigger.getAttribute=key=>h.trigger.attributes[key]??null;
+    h.controller.open(h.trigger);assert.equal(h.dialog.open,true);
+    assert.equal(h.trigger.attributes['aria-haspopup'],'menu');assert.equal(h.trigger.attributes['aria-controls'],undefined);
+    h.escape();assert.equal(h.dialog.open,false);assert.equal(h.trigger.attributes['aria-haspopup'],'menu');assert.equal(h.trigger.attributes['aria-expanded'],'false');assert.equal(h.trigger.focused,true);
+  } finally {h.cleanup();}
+});

@@ -1,0 +1,27 @@
+{
+  "status": "locked approved Market Research development v1.6",
+  "recorded": "2026-10-10",
+  "referenceVersion": "1.6",
+  "canonicalPath": "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+  "canonicalSha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+  "componentCore": {
+    "path": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+    "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca"
+  },
+  "previousReference": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V1_5_2026-10-10.md",
+    "sha256": "c6ceb48c49a5774f212a9f9cace8c54c39ff4239d6908ee1281c1250e6c0370f"
+  },
+  "approvalRecord": "docs/governance/implementation/market-research-development-2026-10-10/APPROVAL_AND_BASELINE.json",
+  "scope": [
+    "Previously approved Market Research component development and conversation-led entry",
+    "Hypothetical end-to-end test and scoped bug fixes",
+    "Synchronize UI architecture, active editable copies and source locks"
+  ],
+  "exclusions": [
+    "Provider selection/activation, paid live comparison, live supplier validation and email",
+    "Other agents, academic questions, brand and appearance changes owned by the other chat",
+    "Operating scope or old category-label migration",
+    "Historical PDF/PPT regeneration"
+  ]
+}

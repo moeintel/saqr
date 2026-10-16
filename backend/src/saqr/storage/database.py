@@ -10,6 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
+from saqr.storage.token_counts import ExactTokenSum
+
 
 def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
@@ -29,6 +31,8 @@ class Database:
     """Own database connections, transactions and schema migration."""
 
     def __init__(self, path: str | Path, migrations_path: str | Path | None = None) -> None:
+        if sqlite3.sqlite_version_info < (3, 51, 3):
+            raise RuntimeError("Saqr requires the validated SQLite runtime (3.51.3 or newer)")
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.migrations_path = Path(migrations_path) if migrations_path else Path(__file__).parents[3] / "migrations"
@@ -39,6 +43,9 @@ class Database:
     def connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.path, timeout=10, check_same_thread=False)
         connection.row_factory = sqlite3.Row
+        connection.create_aggregate("exact_token_sum", -1, ExactTokenSum)
+        connection.execute("PRAGMA synchronous = FULL")
+        connection.execute("PRAGMA busy_timeout = 10000")
         connection.execute("PRAGMA foreign_keys = ON")
         try:
             connection.execute("PRAGMA journal_mode = WAL")

@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-15",
+  "status": "passed",
+  "approved_scope": "APPROVED_SCOPE.json",
+  "tests": [
+    {
+      "command": "cd backend && uv run pytest",
+      "passed": 490,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Existing Starlette TestClient/httpx deprecation",
+      "log": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/backend-tests.log"
+    },
+    {
+      "command": "cd web && npm run check",
+      "status": "passed",
+      "log": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/web-check.log"
+    },
+    {
+      "command": "cd web && npm test",
+      "passed": 329,
+      "failed": 0,
+      "log": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/web-tests.log"
+    },
+    {
+      "command": "cd web && npm run build",
+      "status": "passed",
+      "log": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/web-build.log"
+    }
+  ],
+  "browser_checks": [
+    "All five agent clicks preserve focus and full-width overview; scoped counts and empty states remain honest.",
+    "Inspect explicitly opens details below the overview. Close returns focus; refresh keeps details closed.",
+    "Current cases use original saved case buttons. Vertical scrolling moves, Pause holds after refresh, and Quiet disables motion.",
+    "Moon, Appearance and Profile share the same order across Command, portfolio pages, Settings, Introduction and AI project; checked desktop layouts do not overflow.",
+    "Appearance preview opens and cancels correctly; saved theme, palette, logo and personas are preserved."
+  ],
+  "offline_regressions": [
+    "OS reduced motion, hover/focus/manual pause, hidden/collapsed/fitting/unavailable sidebar lists, bounded frames and fractional scroll progress.",
+    "Explicit call selection, late-response rejection, missing authorized selection, navigation, refresh, pagination, loading/error states and disabled stale export/inspection.",
+    "Exact tokens, failures, receipt states, retry lineage and unknown usage tests remain passing."
+  ],
+  "preserved": {
+    "input_tokens": "22534",
+    "output_tokens": "10173",
+    "recorded_token_sum": "32707",
+    "calls": 28,
+    "failed_calls": 4,
+    "reported_calls": 24,
+    "partial_calls": 0,
+    "unknown_usage_calls": 4,
+    "counts_before_equal_after": true,
+    "selected_themes_equal_before": true,
+    "call_detail_and_csv_functions_equal_before": true,
+    "protected_files_checked": 567,
+    "protected_files_changed": [],
+    "accounting_schema_backend_research_controls_changed": false
+  },
+  "live_app_ai_calls": 0,
+  "paid_services_added": 0,
+  "dependencies_added": 0,
+  "retry_ui": "separate; no actions added",
+  "review": "Scoped local diff and preservation audit completed; no new independent reviewer was requested for this UI change.",
+  "evidence_directory": "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15",
+  "screenshots": [
+    "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/usage-overview.png",
+    "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/explicit-call.png",
+    "/Users/moe/.codex/isolated/saqr-sidebar-usage-combined-implementation-2026-10-15/appearance.png"
+  ],
+  "limits": "Desktop UI and offline application tests. Passing checks do not establish production readiness, research results or live supplier authority."
+}

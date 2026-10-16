@@ -1,0 +1,60 @@
+{
+  "approved_scope": "APPROVED_SCOPE.json",
+  "checks": {
+    "backend": "378 passed; 1 existing Starlette TestClient deprecation warning",
+    "frontend": "286 passed",
+    "syntax": "npm run check passed",
+    "build": "npm run build passed",
+    "diff_whitespace": "git diff --check passed"
+  },
+  "browser": {
+    "tested": [
+      "Command to Usage Analyst",
+      "Settings persistent utilities",
+      "AI project to Usage Analyst",
+      "agent filter",
+      "failed unknown-usage detail",
+      "selection of another call",
+      "pagination with unchanged aggregate totals",
+      "light and isolated dark themes",
+      "selected custom portrait and role symbol",
+      "no horizontal overflow at current 1280px desktop viewport"
+    ],
+    "url": "http://127.0.0.1:4310/?view=settings&workspace=administration&section=usage",
+    "proof": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/usage-analyst-implemented-2026-10-14/usage-analyst-live.png"
+  },
+  "runtime": {
+    "retained_calls": 28,
+    "reported_input_tokens": 22534,
+    "reported_output_tokens": 10173,
+    "unknown_calls": 4,
+    "partial_calls": 0,
+    "new_live_calls_during_work": 0
+  },
+  "quality_preservation": {
+    "research_methods_changed": [
+      "step"
+    ],
+    "meaning": "Only step adds accounting and explicit retry attribution; research prompts, validators, review, source/coverage rules, handoff, repair and allowance methods match the preserved source",
+    "shared_billing_helpers": "AST identical; peer PR56 preserved",
+    "exception_contract": "Recorded failures rethrow the original exception type; existing fallback decisions preserved",
+    "operations_trace": "Existing research cost estimates and charged-unit fields retained separately from actual usage",
+    "historical_error_projection": "Only safe fixed error categories; old raw exception text stays out of the new API"
+  },
+  "synchronized": [
+    "README.md",
+    "docs/architecture.md",
+    "brand/BRAND_LOCK.json with exact v14.37 predecessor",
+    "AI project shell manifest hash only; controlled document and export bytes preserved"
+  ],
+  "exclusions": [
+    "No live model trial, payment, provider/pricing/prompt/sampling change, supplier action, automatic retry, new specialist, formal research change, sensitive runtime export or PDF regeneration",
+    "No edit to the peer worktree, Git pull/switch/stage/commit/merge/push"
+  ],
+  "git": {
+    "branch": "main",
+    "head": "272ec656c92e9696ebe3154b81eee8fe293e428c",
+    "staged": ""
+  },
+  "local_runtime": "Existing API and worker restarted with the existing just dev configuration after confirming no runnable sourcing work; temporary verification servers stopped; private runtime backup is ignored under var/"
+}

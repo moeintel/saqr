@@ -1,0 +1,61 @@
+{
+  "status": "implemented_verified",
+  "approvals": [
+    {
+      "status": "implemented_verified",
+      "approval": "approved, implement the 5-case sidebar with Show more and restore New sourcing request on Command. make surea ll ok, check all ui for any bugs and ensure ui ux is perfect",
+      "required_files": [
+        "web/src/app.js",
+        "web/src/index.html",
+        "web/src/workspace-appearance.css",
+        "web/src/components/case-ticker.css",
+        "web/tests/case-ticker.test.js"
+      ],
+      "goal": "Five static current cases with Show more, plus accessible New sourcing request on Command.",
+      "success": [
+        "Five cases in existing saved order; remaining cases through Show more, Show less returns to five.",
+        "No sidebar auto scrolling, Pause control or large list frame.",
+        "Command sidebar request action visible; existing Sourcing overview request action retained.",
+        "Required tests pass and main desktop UI flows checked."
+      ],
+      "exclusions": [
+        "No accounting, token history, unknown usage, backend, research controls, paid work, live app AI calls or dependencies.",
+        "Broader header and Settings shell redesign requires its own approved preview."
+      ],
+      "preserved_files": "/Users/moe/.codex/isolated/saqr-five-case-sidebar-2026-10-15/before",
+      "protected_count": 609,
+      "combined_verification": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/docs/governance/implementation/command-sidebar-layout-2026-10-15/VERIFICATION.json"
+    },
+    {
+      "status": "implemented_verified",
+      "approval": "Approve this placement",
+      "goal": "Place the five existing Command agent cards above the map, preserving actions, data and themes.",
+      "required_files": [
+        "web/src/cases/desk.js",
+        "web/src/workspace-appearance.css",
+        "web/src/app.js",
+        "web/src/index.html",
+        "web/tests/agent-badges.test.js"
+      ],
+      "required_sync": [
+        "Move existing entire section once in desk.js",
+        "Adjust same section margin to preserve approved preview spacing",
+        "Update first-visit directional hints from below to above",
+        "Invalidate touched app/module/CSS cache tags",
+        "Add focused layout order and preservation regression tests"
+      ],
+      "exclusions": [
+        "No card redesign, new figures or images",
+        "No broader header/Settings shell refactor",
+        "No backend/schema/accounting/history/unknown usage or quality control changes",
+        "No live app AI calls, paid service or new dependencies"
+      ],
+      "preserved_before": "/Users/moe/.codex/isolated/saqr-command-agents-above-map-2026-10-15/before",
+      "combined_verification": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/docs/governance/implementation/command-sidebar-layout-2026-10-15/VERIFICATION.json"
+    }
+  ],
+  "scope_exclusions": [
+    "Page header wrappers still have different offsets and spacing.",
+    "Settings still uses its own sidebar layout; persistent shared shell requires a separate approved change."
+  ]
+}

@@ -1,17 +1,15 @@
 services:
   api:
-    build:
-      context: ..
-      dockerfile: deploy/Dockerfile
+    image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
+    pull_policy: never
     ports:
       - "127.0.0.1:4310:4310"
     volumes:
       - ../var:/app/var
     restart: unless-stopped
   worker:
-    build:
-      context: ..
-      dockerfile: deploy/Dockerfile
+    image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
+    pull_policy: never
     command: ["saqr-worker", "--interval", "2"]
     volumes:
       - ../var:/app/var

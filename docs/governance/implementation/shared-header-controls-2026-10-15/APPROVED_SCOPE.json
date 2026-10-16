@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-15",
+  "user_approval": "approved, implement this across all pages including Introduction. keep the selected themes, token accounting and all quality checks intact, and run the required tests",
+  "scope": {
+    "goal": "One familiar moon/profile pair in every page header. Keep creation separate from preferences.",
+    "winning": [
+      "Moon switches light/dark with the existing personal preference and correct accessible state.",
+      "Profile menu opens existing Profile & defaults, Settings, Appearance and About destinations.",
+      "Command New sourcing case sits on the Sourcing overview heading row.",
+      "Current page actions remain beside the shared controls; Introduction uses the same pair.",
+      "All existing selected themes, document appearance, token history and quality/authority controls remain."
+    ],
+    "required": {
+      "representations": [
+        "Shared utility component and theme/profile interactions",
+        "Command, portfolio, case/specialist, Usage Analyst and Settings headers",
+        "Introduction and AI project outer frame",
+        "Existing appearance/identity/navigation integrations",
+        "Focused web tests, syntax/build and concise architecture notes"
+      ],
+      "files": [
+        "web/src/components/workspace-controls.js (new shared renderer/binding)",
+        "web/src/components/workspace-controls.css (new shared styles)",
+        "web/src/app.js",
+        "web/src/index.html",
+        "web/src/settings-center.js",
+        "web/src/cases/desk.js",
+        "web/src/portfolio.js",
+        "web/src/components/usage-analyst.js",
+        "web/src/introduction.js",
+        "web/src/ai-project/index.html",
+        "web/src/ai-project/boot.js",
+        "web/tests/workspace-controls.test.js (new focused tests)",
+        "web/tests/introduction.test.js",
+        "web/tests/settings-effects.test.js",
+        "web/tests/usage-analyst.test.js",
+        "docs/architecture.md"
+      ]
+    },
+    "optional": "No optional work bundled. Mobile/tablet redesign remains deferred.",
+    "excluded": [
+      "No sourcing/provider/model behavior or new live AI calls",
+      "No token accounting/storage/unknown usage change",
+      "No new staff/role/permissions feature",
+      "No sidebar navigation removal, branding/lettering or avatar redesign",
+      "No change to independent AI project document styles"
+    ],
+    "behavior": {
+      "moon": "Saves through existing appearance preference; shows sun in dark mode, moon in light; failed save retains previous preference; honors busy/dirty guards.",
+      "profile": "Signed-in identity only, no invented staff label. Enter/Space opens; arrows navigate; Escape/outside click closes and returns focus. Existing sign-out only when already allowed.",
+      "creation": "Reuses existing new-case action. Relocated on Command only; other pages retain their own contextual actions.",
+      "project": "Moon/profile added to outer Saqr frame; existing independent Document appearance moves into this menu as an extra item."
+    },
+    "verification": [
+      "Existing component/appearance/navigation/theme tests plus focused keyboard/dropdown/save/failure checks",
+      "npm run check, npm test, npm run build",
+      "Desktop visual checks on all page families, light/dark, shared preferences and profile menu",
+      "Diff/hash check against approved scope; no changes to backend/model/token ledger"
+    ]
+  },
+  "additional_animation": "Separate preview only pending bounded design approval.",
+  "package_check_sync": "Add syntax check for approved new shared component.",
+  "required_synchronization": [
+    "web/package.json syntax check",
+    "AI project document appearance visible anchor",
+    "Existing AI project source integrity manifest: only three changed hashes"
+  ]
+}

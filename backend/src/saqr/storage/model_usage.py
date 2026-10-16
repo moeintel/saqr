@@ -1,0 +1,280 @@
+"""Durable model-attempt records and scoped, deterministic usage projections."""
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+from saqr.storage.database import json_text, read_json, utc_now
+
+AGENTS = ('brief', 'research', 'qualification', 'outreach', 'comparison')
+TASK_AGENTS = {'brief': 'brief', 'intake': 'brief', 'rfq': 'outreach',
+               'assessment': 'qualification', 'clarification': 'outreach', 'decision': 'comparison',
+               'commercial_review': 'comparison', 'commercial_extraction': 'comparison',
+               'research_plan': 'research', 'research_intake': 'research', 'research_review': 'research'}
+
+
+MAX_USAGE_COUNT = (1 << 63) - 1  # SQLite signed INTEGER range.
+
+
+def valid_count(value):
+    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= MAX_USAGE_COUNT
+
+
+def usage_fields(data):
+    """Missing or invalid components stay null; subsets never increase totals."""
+    keys = ('input_units', 'output_units', 'reasoning_units', 'cached_input_units', 'provider_total_units')
+    fields = {key: data.get(key) if valid_count(data.get(key)) else None for key in keys}
+    flags = [f'invalid_{key}' for key in keys if data.get(key) is not None and fields[key] is None]
+    known = [fields[key] is not None for key in ('input_units', 'output_units')]
+    fields['usage_state'] = 'reported' if all(known) else 'partial' if any(known) else 'unknown'
+    if all(known) and fields['provider_total_units'] is not None and fields['provider_total_units'] != fields['input_units'] + fields['output_units']:
+        flags.append('provider_total_mismatch')
+    if fields['reasoning_units'] is not None and fields['output_units'] is not None and fields['reasoning_units'] > fields['output_units']:
+        flags.append('reasoning_exceeds_output')
+    if fields['cached_input_units'] is not None and fields['input_units'] is not None and fields['cached_input_units'] > fields['input_units']:
+        flags.append('cached_input_exceeds_input')
+    if data.get('reasoning_accounting_anomaly'):
+        flags.append('reasoning_present_but_reported_zero')
+    fields['usage_flags_json'] = json_text(flags)
+    return fields
+
+
+def validate_retry(repository, request):
+    if not request.retry_of:
+        return
+    parent = repository.database.fetch_one('SELECT case_id,agent,task,requested_by,status FROM model_calls WHERE id=?', (request.retry_of,))
+    agent = request.agent or TASK_AGENTS.get(request.task)
+    if (not parent or parent['case_id'] != request.case_id or parent['agent'] != agent or parent['task'] != request.task
+            or (not request.case_id and parent['requested_by'] != request.requested_by)
+            or parent['status'] not in {'failed','interrupted'}):
+        raise ValueError('Retry must refer to a failed attempt of the same agent, task and case')
+
+
+def begin_attempt(repository, request, model, operation_key, *, origin='case_assistance', reservation=None, fingerprint=None):
+    from saqr.model_service.service import ModelUnavailable, ReplayModelService, UnavailableModelService
+    case = repository.require_case(request.case_id) if request.case_id else None
+    agent = request.agent or TASK_AGENTS.get(request.task)
+    if agent is not None and agent not in AGENTS:
+        raise ValueError('Unknown usage agent')
+    scope = request.case_id or 'owner:' + (request.requested_by or 'unattributed')
+    key = operation_key or request.operation_key or 'attempt_' + uuid4().hex
+    attempt_id, now = 'model_' + uuid4().hex[:16], utc_now()
+    kind = getattr(model, 'kind', 'replay' if isinstance(model, ReplayModelService) else 'unavailable' if isinstance(model, UnavailableModelService) else 'live')
+    dispatch = 'local' if kind == 'replay' else 'not_sent' if kind == 'unavailable' else 'attempted'
+    with repository.database.transaction() as connection:
+        prior = connection.execute('SELECT id FROM model_calls WHERE origin=? AND scope_key=? AND operation_key=?', (origin, scope, key)).fetchone()
+        if prior:
+            raise ModelUnavailable('This operation already reserved a model attempt; use its saved result instead of calling again',
+                                   attribution={'duplicate_attempt': True})
+        if request.retry_of:
+            parent = connection.execute('SELECT * FROM model_calls WHERE id=?', (request.retry_of,)).fetchone()
+            if (not parent or parent['case_id'] != request.case_id or parent['agent'] != agent or parent['task'] != request.task
+                    or (not request.case_id and parent['requested_by'] != request.requested_by)
+                    or parent['status'] not in {'failed', 'interrupted'}):
+                raise ValueError('Retry must refer to a failed attempt of the same agent, task and case')
+        connection.execute('''INSERT INTO model_calls
+          (id,case_id,provider,model_id,prompt_version,status,created_at,agent,task,category,requirement_version,
+           origin,scope_key,operation_key,requested_by,retry_of,started_at,timeout_seconds,dispatch_state,budget_reservation_id,accounting_version,request_fingerprint,execution_owner_id)
+          VALUES (?,?,?,?,?,'running',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+          (attempt_id,request.case_id,'development_replay' if dispatch=='local' else 'openai_compatible' if dispatch=='attempted' else 'UnavailableModelService',
+           getattr(model,'model_id','fixture' if dispatch=='local' else 'not_configured'),request.prompt_version,now,agent,request.task,
+           case['category'] if case else None,case['active_requirement_version'] if case else None,
+           origin,scope,key,request.requested_by,request.retry_of,now,request.timeout_seconds or getattr(model,'timeout_seconds',60),dispatch,reservation,2 if fingerprint else 1,fingerprint,getattr(model,'execution_owner_id',None)))
+    return attempt_id
+
+
+def finish_attempt(repository, attempt_id, data, *, status, error=None):
+    fields = usage_fields(data)
+    fields.update(model_version=data.get('model_version'),latency_ms=data.get('latency_ms'),
+                  finish_reason=data.get('finish_reason'),cost=data.get('cost'),status=status,finished_at=utc_now())
+    if data.get('provider'):
+        fields['provider'] = data['provider']
+    if data.get('model_id'):
+        fields['model_id'] = data['model_id']
+    if data.get('provider') == 'development_replay':
+        fields['dispatch_state'] = 'local'
+    # Fixed error categories only: do not copy provider URLs, prompts or returned prose.
+    if error:
+        fields['error'] = 'timeout' if 'timeout' in str(error).casefold() or 'timed out' in str(error).casefold() else 'output_limit' if data.get('finish_reason')=='length' else 'model_request_failed'
+    assignments = ','.join(f'{key}=?' for key in fields)
+    repository.database.execute(f'UPDATE model_calls SET {assignments} WHERE id=?', (*fields.values(),attempt_id))
+
+
+def record_outcome(repository, case_id, data, status, error=None):
+    """Update the single attempt after task validation; preserve legacy/no-call records."""
+    if data.get('duplicate_attempt'):
+        return
+    if data.get('attempt_id'):
+        repository.database.execute('UPDATE model_calls SET status=?,error=COALESCE(error,?) WHERE id=? AND case_id IS ?',
+            (status,'task_validation_failed' if error and status=='failed' else None,data['attempt_id'],case_id))
+        return
+    fields=usage_fields(data)
+    dispatch='local' if data.get('provider')=='development_replay' else 'not_sent' if data.get('provider') in {'deterministic_table_extraction','UnavailableModelService'} or data.get('not_sent') else None
+    if dispatch is None:
+        from saqr.model_service.receipts import AccountingUnavailable, UsageReceipts
+        try:
+            UsageReceipts(repository).block()
+        except Exception as exc:
+            raise AccountingUnavailable('Unproven outcome and blocking-marker storage failed') from exc
+        raise AccountingUnavailable('Outcome has no admitted attempt or verified local/not-sent provenance')
+    repository.database.execute('''INSERT INTO model_calls
+      (id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at,
+       budget_reservation_id,agent,task,requested_by,dispatch_state,usage_state,usage_flags_json,started_at,finished_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+      ('model_'+uuid4().hex[:16],case_id,data.get('provider','not_recorded'),data.get('model_id') or 'not_configured',
+       data.get('model_version'),data.get('prompt_version','unknown'),status,data.get('latency_ms'),fields['input_units'],fields['output_units'],data.get('cost'),utc_now(),
+       data.get('budget_reservation_id'),data.get('agent'),data.get('task'),data.get('requested_by'),dispatch,fields['usage_state'],fields['usage_flags_json'],utc_now(),utc_now()))
+
+
+def recover_interrupted(repository):
+    """Called under the receipt lock, after replay; never infer usage or resend."""
+    from saqr.model_service.lifecycle import owner_has_exited
+    from saqr.model_service.receipts import AccountingUnavailable
+    rows = repository.database.fetch_all("SELECT * FROM model_calls WHERE status IN ('running','returned')")
+    for row in rows:
+        if not repository.allows_case(row['case_id']) or not owner_has_exited(repository.database.path, row['execution_owner_id']):
+            continue
+        flags = read_json(row['usage_flags_json'], [])
+        if not row['usage_receipt_sha256']:
+            unobserved = row['status']=='running' and row['finished_at'] is None and row['usage_state']=='unknown' and all(
+                row[key] is None for key in ('input_units','output_units','reasoning_units','cached_input_units',
+                    'provider_total_units','http_status','provider_request_id','provider_response_id',
+                    'provider_outcome','model_version','cost','latency_ms','finish_reason'))
+            if not unobserved:
+                raise AccountingUnavailable('An observed attempt lacks its durable usage receipt')
+            flags = list(dict.fromkeys([*flags, 'response_unobserved']))
+        now = utc_now()
+        with repository.database.transaction() as connection:
+            changed = connection.execute("""UPDATE model_calls SET status='interrupted',interrupted_at=?,
+                finished_at=COALESCE(finished_at,?),error=COALESCE(error,'interrupted'),usage_flags_json=?
+                WHERE id=? AND status IN ('running','returned')""", (now,now,json_text(flags),row['id'])).rowcount
+            if changed:
+                repository._audit(connection, row['case_id'], 'Model Service', 'model_attempt_interrupted',
+                    {'attempt_id':row['id'],'execution_owner_id':row['execution_owner_id'],'basis':'execution_owner_exited'})
+
+
+def recover_pending_work(repository):
+    """Release pending local artifacts only after failed work or proven exit."""
+    from saqr.model_service.lifecycle import owner_has_exited
+    for table, pending, message in (
+        ('agent_conversations','pending','Reply interrupted. Your message and usage remain saved; retry explicitly.'),
+        ('generation_drafts','generating','Generation was interrupted. Accepted text is preserved; retry explicitly.'),
+    ):
+        rows = repository.database.fetch_all(f"""SELECT t.id,t.case_id,t.model_json,
+            m.status attempt_status,m.execution_owner_id attempt_owner FROM {table} t LEFT JOIN model_calls m
+            ON m.origin='case_assistance' AND m.scope_key=t.case_id AND m.operation_key=t.id
+                AND m.operation_key IS NOT NULL WHERE t.status=?""", (pending,))
+        for row in rows:
+            if not repository.allows_case(row['case_id']):
+                continue
+            owner = read_json(row['model_json'],{}).get('execution_owner_id') or row['attempt_owner']
+            failed = row['attempt_status'] in {'failed','interrupted'}
+            if not failed and not owner_has_exited(repository.database.path, owner):
+                continue
+            with repository.database.transaction() as connection:
+                extra = ',updated_at=?' if table=='generation_drafts' else ''
+                params = [message] + ([utc_now()] if extra else []) + [row['id'],pending]
+                changed = connection.execute(f"UPDATE {table} SET status='failed',error=?{extra} WHERE id=? AND status=?",params).rowcount
+                if changed:
+                    repository._audit(connection,row['case_id'],'Model Service','pending_work_interrupted',
+                        {'record_id':row['id'],'source_table':table,'basis':'model_attempt_failed' if failed else 'execution_owner_exited'})
+
+
+def exact_usage_row(row):
+    """Decode the aggregate's decimal text before any addition or sorting."""
+    return {key: int(value or 0) if key in {'input_units','output_units','failed_units'}
+            else value if value is not None or key in {'value','label','day'} else 0
+            for key,value in row.items()}
+
+
+def reconcile_usage(totals, groups, daily):
+    """Every partition must match the same authorized snapshot, including null buckets."""
+    fields = ('calls','input_units','output_units','input_reports','output_reports',
+              'reported','partial','unknown','failed','retries','failed_units')
+    if any(sum(row[field] for row in partition) != totals[field]
+           for partition in [*groups.values(),daily] for field in fields):
+        from saqr.model_service.receipts import AccountingUnavailable
+        raise AccountingUnavailable('Usage totals failed reconciliation; stored records are unchanged')
+
+
+def usage_view(repository, *, principal_id=None, development=False, case_id=None, agent=None, category=None,
+               task=None, model=None, status=None, usage_state=None, days=30, offset=0, limit=50, call_id=None):
+    """All aggregates use the same authorized scope; pagination applies only to detail."""
+    if case_id and case_id != 'not_recorded':
+        repository.require_case(case_id)
+    clauses, params = [], []
+    allowed = repository.allowed_case_ids
+    if allowed is not None:
+        ordered=sorted(allowed)
+        case_clause='m.case_id IN ('+','.join('?' for _ in ordered)+')' if ordered else '0'
+        clauses.append('('+case_clause+' OR (m.case_id IS NULL AND (m.requested_by=?'+(' OR m.requested_by IS NULL' if development else '')+')))')
+        params.extend(ordered);params.append(principal_id)
+    access_scope=' AND '.join(clauses) or '1'
+    access_params=tuple(params)
+    effective_status="m.status"
+    for key,value in [('case_id',case_id),('agent',agent),('category',category),('task',task),('model_id',model),('status',status),('usage_state',usage_state)]:
+        if key=='status' and value in {'succeeded','completed'}:
+            clauses.append("m.status IN ('succeeded','completed')")
+            continue
+        if value is not None:
+            column=effective_status if key=='status' else 'm.'+key
+            clauses.append(column+' IS NULL' if value=='not_recorded' else column+'=?')
+            if value!='not_recorded':params.append(value)
+    if days:
+        clauses.append('m.created_at>=?');params.append((datetime.now(UTC)-timedelta(days=days)).isoformat())
+    scope=' AND '.join(clauses) or '1'
+    live=scope+" AND m.dispatch_state NOT IN ('local','not_sent')"
+    sums="""COUNT(*) calls, COALESCE(exact_token_sum(m.input_units),'0') input_units, COALESCE(exact_token_sum(m.output_units),'0') output_units,
+      COUNT(m.input_units) input_reports, COUNT(m.output_units) output_reports,
+      SUM(CASE WHEN m.usage_state='reported' THEN 1 ELSE 0 END) reported,
+      SUM(CASE WHEN m.usage_state='partial' THEN 1 ELSE 0 END) partial,
+      SUM(CASE WHEN m.usage_state='unknown' THEN 1 ELSE 0 END) unknown,
+      SUM(CASE WHEN m.status IN ('failed','interrupted') THEN 1 ELSE 0 END) failed,
+      SUM(CASE WHEN m.retry_of IS NOT NULL THEN 1 ELSE 0 END) retries,
+      COALESCE(exact_token_sum(CASE WHEN m.status IN ('failed','interrupted') THEN m.input_units END,
+          CASE WHEN m.status IN ('failed','interrupted') THEN m.output_units END),'0') failed_units"""
+    fields='m.id,m.case_id,c.title case_title,m.agent,m.task,m.category,m.requirement_version,m.provider,m.model_id,m.model_version,m.prompt_version,m.status,m.latency_ms,m.input_units,m.output_units,m.created_at,m.started_at,m.finished_at,m.timeout_seconds,m.dispatch_state,m.usage_state,m.retry_of,m.finish_reason,m.reasoning_units,m.cached_input_units,m.provider_total_units,m.usage_flags_json,m.error,m.origin'
+    fields+=',m.accounting_version,m.request_fingerprint,m.provider_request_id,m.provider_response_id,m.http_status,m.provider_outcome,m.usage_receipt_sha256,m.interrupted_at'
+    fields+=",(m.status IN ('running','returned') AND m.execution_owner_id IS NULL) recovery_unconfirmed"
+    fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.id='usage_attribution_'||m.id AND a.event_type='usage_agent_recovered') agent_attribution"
+    sums=sums.replace('m.status',effective_status)
+    fields=fields.replace('m.status,',effective_status+' status,')
+    with repository.database.read_snapshot():
+        total=repository.database.fetch_one(f'SELECT {sums} FROM model_calls m WHERE {live}',params)
+        total=exact_usage_row(total)
+        total['reported_units']=total['input_units']+total['output_units']
+        groups={}
+        for key in ('agent','category','case_id','task','model_id'):
+            label=',MAX((SELECT title FROM cases WHERE id=m.case_id)) label' if key=='case_id' else ''
+            groups[key]=[exact_usage_row(row) for row in repository.database.fetch_all(
+                f'SELECT m.{key} value{label},{sums} FROM model_calls m WHERE {live} GROUP BY m.{key}',params)]
+            groups[key].sort(key=lambda row: row['input_units']+row['output_units'],reverse=True)
+        daily=[exact_usage_row(row) for row in repository.database.fetch_all(
+            f'SELECT substr(m.created_at,1,10) day,{sums} FROM model_calls m WHERE {live} GROUP BY day ORDER BY day',params)]
+        reconcile_usage(total,groups,daily)
+        records=repository.database.fetch_all(f'SELECT {fields} FROM model_calls m LEFT JOIN cases c ON c.id=m.case_id WHERE {live} ORDER BY m.created_at DESC,m.id DESC LIMIT ? OFFSET ?',(*params,limit,offset))
+        selected=records[0] if records else None;lineage=[]
+        if call_id:
+            selected=repository.database.fetch_one(f'SELECT {fields} FROM model_calls m LEFT JOIN cases c ON c.id=m.case_id WHERE {live} AND m.id=?',(*params,call_id))
+            if not selected:
+                raise KeyError('Call not found in the selected usage scope')
+        if selected:
+            lineage=repository.database.fetch_all(f'''WITH RECURSIVE family(id) AS (
+                SELECT ? UNION SELECT m.retry_of FROM model_calls m JOIN family f ON m.id=f.id WHERE m.retry_of IS NOT NULL
+                UNION SELECT m.id FROM model_calls m JOIN family f ON m.retry_of=f.id)
+                SELECT {fields} FROM model_calls m LEFT JOIN cases c ON c.id=m.case_id
+                WHERE {access_scope} AND m.id IN (SELECT id FROM family) ORDER BY m.created_at,m.id''',(selected['id'],*access_params))
+        excluded=repository.database.fetch_one(f"SELECT COUNT(*) count FROM model_calls m WHERE {scope} AND m.dispatch_state IN ('local','not_sent')",params)['count']
+        activation=repository.database.fetch_one("SELECT applied_at FROM schema_migrations WHERE version='016_model_usage'")
+        pending=repository.database.fetch_one(f"SELECT COUNT(*) n FROM model_calls m WHERE {live} AND m.accounting_version=2 AND m.usage_receipt_sha256 IS NULL AND m.interrupted_at IS NULL",params)['n']
+        unconfirmed=repository.database.fetch_one(f"SELECT COUNT(*) n FROM model_calls m WHERE {live} AND m.status IN ('running','returned') AND m.execution_owner_id IS NULL",params)['n']
+        legacy=repository.database.fetch_one(f"SELECT COUNT(*) count FROM model_calls m WHERE {live} AND m.dispatch_state='legacy'",params)['count']
+    for row in records+lineage+([selected] if selected else []):
+        if 'usage_flags_json' in row:
+            row['flags']=read_json(row.pop('usage_flags_json'),[])
+        if row['error'] and row['error'] not in {'timeout','output_limit','model_request_failed','task_validation_failed','interrupted'}:
+            # Old rows may contain raw exception text; keep the new projection safe.
+            row['error']='timeout' if 'timeout' in row['error'].casefold() or 'timed out' in row['error'].casefold() else 'model_request_failed'
+    return {'scope':'accessible_app','case_id':case_id,'totals':total,'groups':groups,'daily':daily,'calls':records,'selected':selected,'lineage':lineage,
+            'pagination':{'offset':offset,'limit':limit,'total':total['calls']},'coverage':{'activation_at':activation['applied_at'] if activation else None,'legacy_calls':legacy,'excluded_local_or_not_sent':excluded,'accounting_pending':pending,'recovery_unconfirmed':unconfirmed,
+            'notice':'Reported token subtotals include known components only. Missing usage is not zero. Older discarded counts cannot be reconstructed.'}}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-14",
+  "approval": "approved, implement the attribution recovery and Unattributed count. don\u2019t guess missing data, keep unknown token usage clear, preserve themes and all quality checks,",
+  "before": "28 recorded historical calls, 1 Research label, 27 missing agent labels; unattributed count omitted beside the five cards.",
+  "after": "Recover only exact unique saved-record matches and verified historical intake workflows, keep ambiguous labels unknown, expose counted Unattributed filter, identify reconstructed labels.",
+  "included": [
+    "One atomic historical migration with existing audit-log provenance and no token changes",
+    "Scoped API recovery evidence in call details",
+    "Unattributed count/filter using existing navigation and selected themes",
+    "Focused offline tests, full repository checks and required documentation synchronization"
+  ],
+  "excluded": [
+    "Token/usage/status/case/category/owner/retry reconstruction",
+    "Provider/model/research/billing or quality policy changes",
+    "Navigation, themes, portraits, branding or proposal changes",
+    "Live model requests, paid dependencies or Git operations"
+  ],
+  "historical_audit": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/usage-attribution-audit-2026-10-14/audit.json",
+  "coordination": "Existing peer finished and archived its worktree, as recorded in prior navigation approval; preserve all existing uncommitted work."
+}

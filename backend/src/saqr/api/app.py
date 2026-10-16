@@ -60,6 +60,7 @@ from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.database import Database, utc_now, json_text, read_json
+from saqr.storage.token_counts import api_token_count_strings
 from saqr.model_service.service import UnavailableModelService, ModelUnavailable
 from saqr.storage.repository import CaseRepository, new_id
 from saqr.workflows.case_flow import CaseFlow
@@ -91,6 +92,12 @@ RESEARCH_ARTIFACTS = {
 ACADEMIC_DATASET_SOURCES = {
     "nlp-fixture": ROOT / "evaluations/nlp/data/development_fixture.json",
 }
+
+
+class ExactTokenJSONResponse(JSONResponse):
+    """All JSON API projections preserve exact token digits, including nested metadata."""
+    def render(self, content):
+        return super().render(api_token_count_strings(content))
 
 
 def create_app(
@@ -132,6 +139,7 @@ def create_app(
     static_path = Path(web_path or os.getenv("SAQR_WEB_PATH", ROOT / "web" / "src"))
 
     app = FastAPI(
+        default_response_class=ExactTokenJSONResponse,
         title="Saqr",
         description="Autonomous Sourcing Intelligence — buyer-controlled sourcing workflow",
         version="0.1.0",
@@ -169,7 +177,7 @@ def create_app(
             return "cases:list", None
         if path in {"/api/authority-template", "/api/intake/interpret"}:
             return "cases:create", None
-        if path == "/api/system-record":
+        if path in {"/api/system-record", "/api/model-usage"}:
             return "system:read", None
         if path.startswith("/api/research-evidence"):
             return "research:read", None
@@ -428,7 +436,7 @@ def create_app(
             "product": "Saqr",
             "database": "sqlite",
             "model": getattr(flow.model, "model_id", "not_configured"),
-            "model_configured": not isinstance(flow.model, UnavailableModelService),
+            "model_configured": flow.model.configured,
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
@@ -505,9 +513,9 @@ def create_app(
                         "retention_applied": False, "scope_source": "config/current-scope.json"},
             "integrations": {
                 "model": {
-                    "configured": not isinstance(flow.model, UnavailableModelService),
+                    "configured": flow.model.configured,
                     "credential_configured": bool(os.getenv("SAQR_MODEL_API_KEY")),
-                    "active": not isinstance(flow.model, UnavailableModelService),
+                    "active": flow.model.configured,
                 },
                 "search": {
                     "provider": getattr(flow.search, "provider", type(flow.search).__name__),
@@ -853,6 +861,26 @@ def create_app(
     def system_record(repository: Repo, case_id: str | None = None) -> dict[str, Any]:
         return repository.system_record(case_id)
 
+    @app.get('/api/model-usage')
+    def model_usage(request: Request, repository: Repo,
+                    case_id: str | None = Query(default=None, max_length=160),
+                    agent: str | None = Query(default=None, pattern='^(brief|research|qualification|outreach|comparison|not_recorded)$'),
+                    category: str | None = Query(default=None, max_length=240),
+                    task: str | None = Query(default=None, max_length=160),
+                    model: str | None = Query(default=None, max_length=240),
+                    status: str | None = Query(default=None, max_length=40),
+                    usage_state: str | None = Query(default=None, pattern='^(reported|partial|unknown)$'),
+                    days: int = Query(default=30, ge=0, le=3665),
+                    offset: int = Query(default=0, ge=0), limit: int = Query(default=50, ge=1, le=100),
+                    call_id: str | None = Query(default=None, max_length=160)):
+        from saqr.storage.model_usage import usage_view
+        principal = request.state.principal
+        result = usage_view(repository, principal_id=principal.id, development=principal.development,
+                            case_id=case_id, agent=agent, category=category, task=task, model=model, status=status,
+                            usage_state=usage_state, days=days, offset=offset, limit=limit, call_id=call_id)
+        result['coverage']['accounting_blocked'] = flow.model.accounting_blocked
+        return result
+
     @app.get("/api/research-evidence")
     def research_evidence() -> dict[str, Any]:
         artifacts = {
@@ -923,9 +951,9 @@ def create_app(
 
     @app.post("/api/intake/interpret")
     def interpret_intake(
-        payload: IntakeInterpretationInput, workflow: Flow
+        payload: IntakeInterpretationInput, workflow: Flow, request: Request
     ) -> dict[str, Any]:
-        return workflow.interpret_request(payload.model_dump())
+        return workflow.interpret_request(payload.model_dump(), requested_by=request.state.principal.id)
 
     @app.post("/api/cases", status_code=201)
     def create_case(

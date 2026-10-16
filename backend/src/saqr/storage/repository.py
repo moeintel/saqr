@@ -1081,17 +1081,11 @@ class CaseRepository:
             "SELECT status,stage,reason,created_at,updated_at FROM case_runs WHERE case_id=?",
             (case_id,),
         )
-        research_calls = []
-        for row in self.database.fetch_all("SELECT * FROM research_actions WHERE case_id=? AND kind='model' ORDER BY started_at DESC LIMIT 100", (case_id,)):
-            result, inputs = read_json(row["result_json"], {}), read_json(row["input_json"], {})
-            model = result.get("model", {})
-            research_calls.append({"id": row["id"], "origin": "market_research", "provider": model.get("provider"),
-                "model_id": model.get("model_id", "Not returned"), "model_version": model.get("model_version"),
-                "prompt_version": inputs.get("prompt_version"), "status": row["status"], "created_at": row["started_at"],
-                "latency_ms": model.get("latency_ms"), "input_units": model.get("input_units"), "output_units": model.get("output_units"),
-                "cost": model.get("cost"), "estimated_cost_aed": row["cost_aed"], "usage_state": row["usage_state"],
-                "charged_units": row["charged_units"]})
-        general_calls = self.database.fetch_all("SELECT id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at FROM model_calls WHERE case_id=? ORDER BY created_at DESC LIMIT 100", (case_id,))
+        general_calls = self.database.fetch_all("""SELECT m.id,m.provider,m.model_id,m.model_version,m.prompt_version,
+            m.status,m.latency_ms,m.input_units,m.output_units,m.cost,m.created_at,m.origin,m.usage_state,m.agent,m.task,
+            a.cost_aed estimated_cost_aed,a.charged_units
+            FROM model_calls m LEFT JOIN research_actions a ON a.model_call_id=m.id
+            WHERE m.case_id=? ORDER BY m.created_at DESC,m.id DESC LIMIT 100""", (case_id,))
         from saqr.controls.budget import budget_view
         with self.database.read_snapshot() as connection:
             case_budget = budget_view(connection, case_id)
@@ -1120,7 +1114,7 @@ class CaseRepository:
                    FROM outbox WHERE case_id=? ORDER BY created_at DESC LIMIT 100""",
                 (case_id,),
             ),
-            "model_calls": sorted(general_calls + research_calls, key=lambda row: row["created_at"], reverse=True)[:100],
+            "model_calls": general_calls,
             "activity": self.database.fetch_all(
                 """SELECT id,actor,event_type,created_at FROM audit_log
                    WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),

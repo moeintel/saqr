@@ -1,3 +1,4 @@
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -38,7 +39,8 @@ function navigation({ confirm = false } = {}) {
 test('both complete brand blocks expose an accessible Home link and decorative image', () => {
   const main = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
   const settings = renderSettingsCenter({ section: 'appearance', roles: ['buyer'] });
-  for (const markup of [main, settings]) {
+  assert.doesNotMatch(settings,/data-brand-home/);assert.match(main,/id="workspace-navigation"/);
+  for (const markup of [renderWorkspaceNavigation(), renderWorkspaceNavigation({project:true})]) {
     assert.match(markup, /<a[^>]+data-brand-home[^>]+href="\/\?view=desk"[^>]+aria-label="Saqr home"/);
     assert.match(markup, /saqr-home-emblem[^>]*><img[^>]+alt=""/);
   }

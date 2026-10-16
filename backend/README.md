@@ -26,3 +26,141 @@ Flat quotations remain saved but cannot become decision-ready until material ter
 The buyer may declare an undiscounted lifecycle horizon and annual/one-time cost components. Each supplier needs current evidence of the component amount, matching currency/period and explicit inclusion across the whole horizon. Included costs are not added twice. Missing components stay unknown. FX, cross-unit normalization and custom utility/discount models remain unimplemented; unlike currencies stay blocked.
 
 Requirement edits retain explicit text/number/Boolean types, absolute numeric tolerances, optional same-case evidence references, buyer/source notes and validity dates in each immutable version. Expired requirements become unknown and need buyer review. Untyped historical requirements retain their existing rule semantics. Source references record the requirement basis and do not confer supplier qualification or authority.
+
+
+## Model Service accounting
+
+All application model work uses the repository-bound `AccountedModelService`.
+It records one attempt before provider transport, captures valid nullable usage
+before answer validation, and preserves the existing budget and research controls.
+The configured OpenAI-compatible adapter rejects direct public transport calls.
+The two compatibility helpers require a repository and also use the accounted
+boundary; they do not provide an unrecorded fallback.
+
+Migration `018_model_service_accounting` adds correlation and receipt metadata;
+it does not rewrite historical token counts, agent attribution or unknown usage.
+SQLite `model_calls` remains the single ledger for totals. Private metadata-only
+receipts in `var/model-usage-receipts/` recover a received usage observation when
+its SQLite write is interrupted. Full receipt verification runs when a Model
+Service starts; routine preflight checks recover unfinished receipts only. Recovery
+never resends a model request or overwrites a final workflow outcome.
+
+Unknown usage remains unknown, including provider timeouts without counts. An
+accounting fault blocks model dispatch. If a receipt exists, restarting after the
+SQLite problem is repaired can replay it. If receipt storage failed, retain the
+ledger and `.blocked` marker, repair storage, reconcile the affected version-2
+rows and receipts in isolation, then clear the marker only after verification.
+Never erase an unknown row or retry automatically to repair accounting. Read-only
+Usage Analyst still shows scoped history and pending-receipt counts.
+
+The validated local candidate is Python 3.14.3 with SQLite 3.51.3, installed via
+an isolated environment using the frozen lock. `Database` refuses older SQLite
+bindings before opening the file. Connections explicitly use WAL, synchronous
+FULL, foreign keys and a 10-second busy timeout. The runtime pin applies to both
+API and worker. No pricing, model inputs, research limits, source checks, ACC,
+buyer authority, navigation, branding or theme policy changes are included.
+
+Do not copy migration 018 into the active source while API or worker is running:
+both apply pending migrations. Cutover requires user approval, draining both
+writers, a consistent backup, original-column/history comparisons and verified
+recovery. Preserve the previous source/environment. After new attempts exist,
+never restore an older DB over them. Keep the upgraded DB and receipts and
+model dispatch disabled during rollback. Private old/new API and worker restart,
+rollback and rollforward were rehearsed on the patched runtime, preserving both
+original history and new synthetic reported/unknown calls. This rehearsal does
+not establish live production readiness or test physical power loss, OIDC/TLS or
+upstream providers.
+
+## Execution ownership and worker lifetime
+
+Migration `019_model_execution_lifecycle` adds two nullable model-call metadata
+columns and four partial indexes without backfilling historical values. Each
+local process/database holds a private execution-owner lock until process exit.
+Owner IDs are saved before model dispatch and in pending chat/draft metadata
+before admission. Forked children close inherited ownership descriptors and
+register their own owners; exec children do not inherit these descriptors.
+
+Recovery replays valid receipts first. Only an existing owner file with a released
+OS lock proves local interruption. It then records one audited `interrupted`
+transition. UI and retry validation read that stored status; age alone never
+changes it. Failed work or confirmed owner exit also releases pending chats and
+drafts while preserving saved text and decisions. Missing ownership proof blocks
+recovery; unowned legacy work needs explicit quiesced review. No request is resent
+automatically, and uncertain spending remains reserved.
+
+An interrupted request with no observed response keeps null token counts and a
+`response_unobserved` flag. It is no longer mislabeled as pending receipt recovery.
+The schema restricts this exception to confirmed, unobserved interruption; received
+usage without its receipt still fails closed. A local process ending does not
+prove an upstream server stopped computing.
+
+The worker owns one CaseFlow and Model Service for its lifetime. Normal polling
+uses indexed unfinished accounting and pending workflow records. Full retained
+receipt checksum verification remains at startup and explicit audit, so cold-start
+audit cost still grows with history. Opening Usage Analyst never starts AI work.
+
+
+## Approved accounting corrections · 15 October 2026
+
+Execution ownership lasts until actual OS process exit; exit handlers do not
+release a still-progressing daemon request. Fork children still close inherited
+owner descriptors. Recovery never resends work or uses elapsed time as exit proof.
+
+The Model Service and callers retain explicit pre-dispatch provenance and failed
+inputs. New no-attempt records need verified local/not-sent provenance; they never
+default to historical `legacy`. Unexpected provenance blocks accounting through
+the existing marker and originating runtime fault. Genuine dispatched failures,
+retry links, conservative reservations and unknown components remain preserved.
+
+Complete received usage is captured once before response cleanup, including HTTP
+errors. Cleanup cannot erase observed tokens or mask an accounting failure. Full
+startup/explicit audits verify expected receipt files and their saved observation
+fields against SQLite while allowing later workflow outcomes and budget links.
+Audit faults persist the blocking marker; review evidence before clearing it.
+Normal worker polling stays incremental and does not reread completed archives.
+
+Usage Analyst retains stored subtotals and displays/exports a safe accounting
+warning when the local runtime or shared marker is blocked. Reading it never runs
+a model or full audit. Completed filters include `succeeded` and `completed` at
+query time without rewriting history. Oversized new token components outside
+SQLite's signed integer range stay null with invalid-component flags; valid
+siblings survive. Storage and settlement use the same predicate.
+
+This is a source-only correction: schema019 and all original history/unknowns
+remain. Retry UI stays separate. Full startup remains linear; unreported upstream
+usage remains unknowable. The six-correction release left extreme aggregate/browser
+precision outside its scope; the separately approved exact-arithmetic change below
+closes that boundary. An unavailable total must not be replaced with a fabricated zero.
+
+
+## Exact token arithmetic · 15 October 2026
+
+Observed token counts remain in the existing SQLite ledger, with nullable
+components and explicit partial/unknown coverage. Individual accepted components
+retain the existing signed64-bit validation; this change does not rewrite history,
+receipts or invalid provider reports, and adds no schema migration or dependency.
+
+SQLite connections register an exact Python integer token aggregate. It returns
+decimal text across the SQLite result boundary; usage projections decode that text
+before exact addition and sorting. This covers totals, daily/group partitions and
+known failed-attempt subtotals. Every partition is reconciled within the existing
+authorized filter/read snapshot, including null/pre-case buckets; a mismatch makes
+the usage read unavailable rather than displaying fabricated zero totals. Model
+admission, budgets, allowances, receipt recovery and research quality gates remain
+unchanged. Each dispatched retry is still a separate counted attempt.
+
+Known observed-token fields at documented JSON API DTO paths are decimal strings
+(`input_units`, `output_units`, `reasoning_units`, `cached_input_units`,
+`provider_total_units`, `reported_units`, `failed_units`); missing values remain
+null. Call counts, pagination, latency, financial values and reserved/charged
+research allowances retain their existing types. This response contract applies
+also to System Record and nested saved model metadata, without changing storage.
+Opaque buyer/source values, quotation terms and agent bodies are not traversed or
+rewritten based on matching field names. The UI uses BigInt for token arithmetic and exact digit formatting. Compact labels
+are presentation only; full values and CSV retain exact decimal digits. Import CSV
+token columns as text in tools that otherwise round large numeric cells. Unsafe
+legacy JavaScript numbers are rejected for review rather than silently rounded.
+
+This closes the formerly excluded aggregate/browser precision boundary for accepted
+known token counts. Unreported upstream usage remains unknown. Retry UI is separate;
+no new live app AI calls or paid services are needed for verification.

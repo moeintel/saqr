@@ -8,6 +8,157 @@ import hashlib
 from saqr.evidence.reuse import find_reusable_knowledge
 from saqr.storage.database import json_text, read_json, utc_now
 
+REVIEW_PROMPT_VERSION = 'market-research-review-v1'
+
+
+def research_item_id(collection, item):
+    return collection + '_' + hashlib.sha256(json_text(item).encode()).hexdigest()[:24]
+
+
+def evidence_reference(source, passage):
+    return 'e_' + hashlib.sha256(json_text([source['id'], hashlib.sha256(source['text'].encode()).hexdigest(), passage]).encode()).hexdigest()[:24]
+
+
+def evidence_packet(source, passage):
+    if not passage or passage not in source['text'] or (source.get('expired') or expired(source.get('valid_until'))):
+        raise ValueError('Evidence reference must resolve to a current exact passage')
+    # Review the complete retained source once per batch: distant conditions matter.
+    context = source['text']
+    return {'evidence_ref': evidence_reference(source, passage), 'source_id': source['id'],
+            'url': source.get('url', ''), 'title': source.get('title', ''), 'type': source['type'],
+            'retrieved_at': source.get('retrieved_at'), 'valid_until': source.get('valid_until'),
+            'evidence_status': source.get('evidence_status'), 'passage': passage, 'context': context}
+
+
+def review_fingerprint(state):
+    fields = ('goal', 'location', 'mode', 'plan', 'coverage', 'findings', 'candidates', 'gaps',
+              'open_points', 'mandatory_keys', 'resolution_history',
+              'requirement_version', 'runtime_model', 'model_binding', 'draft_changed')
+    data = {key: state.get(key) for key in fields}
+    data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
+        'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
+    data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
+        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match')},
+        'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
+    data['review_prompt'] = REVIEW_PROMPT_VERSION
+    return hashlib.sha256(json_text(data).encode()).hexdigest()
+
+
+def without_passages(value):
+    if isinstance(value, dict): return {key: without_passages(item) for key, item in value.items() if key not in {'passage', 'text', 'original_text'}}
+    if isinstance(value, list): return [without_passages(item) for item in value]
+    return value
+
+
+def final_review_items(state):
+    """Enumerate final assertions, not just the nested supplier claim list."""
+    sources = {source['id']: source for source in state.get('sources', [])}
+    packets, items = {}, []
+
+    def packet(source_id, passage):
+        value = evidence_packet(sources[source_id], passage)
+        packets[value['evidence_ref']] = value
+        return value['evidence_ref']
+
+    def add(kind, statement, entity, refs, **conditions):
+        item = {'kind': kind, 'statement': statement, 'entity': entity,
+                'evidence_refs': sorted(set(refs)), 'conditions': without_passages(conditions)}
+        item['item_id'] = research_item_id('review', item)
+        if not any(old['item_id'] == item['item_id'] for old in items): items.append(item)
+
+    for finding in state.get('findings', []):
+        add('finding', finding['statement'], '', [packet(finding['source_id'], finding['passage'])])
+    for candidate in state.get('candidates', []):
+        entity = {'name': candidate['name'], 'website': candidate['website']}
+        refs = [packet(candidate['source_id'], candidate['passage'])]
+        refs += [packet(claim['source_id'], claim['passage']) for claim in candidate.get('claims', [])]
+        add('identity', candidate['name'] + ' — ' + candidate['website'], entity, refs[:1])
+        add('candidate_summary', candidate['summary'], entity, refs, fit=candidate.get('fit'),
+            evidence_state=candidate.get('evidence_state'), questions=candidate.get('questions', []))
+        for claim in candidate.get('claims', []):
+            add('candidate_claim', claim['statement'], entity, [packet(claim['source_id'], claim['passage'])],
+                claim_key=claim['claim_key'], evidence_state=claim.get('evidence_state'))
+    for area in state.get('coverage', []):
+        refs = []
+        for source_id in area['source_ids']:
+            existing = [key for key, value in packets.items() if value['source_id'] == source_id]
+            refs += existing or [packet(source_id, sources[source_id]['text'])]
+        add('coverage', area['area'], '', refs, status=area['status'], requirement_keys=area['requirement_keys'])
+    for point in state.get('open_points', []):
+        if point.get('material', True):
+            add('open_point', point['question'], '', [], owner=point['owner'], next_action=point['next_action'])
+    for resolution in state.get('resolution_history', []):
+        refs = [packet(value['source_id'], value['passage']) for value in resolution.get('evidence', [])]
+        for value in (resolution.get('previous'), resolution.get('replacement')):
+            if isinstance(value, dict) and value.get('source_id') and value.get('passage'):
+                refs.append(packet(value['source_id'], value['passage']))
+        add('resolution', resolution['reason'], '', refs, collection=resolution.get('collection'),
+            previous=resolution.get('previous'), replacement=resolution.get('replacement'))
+    return items, packets
+
+
+def review_is_current(state):
+    review = state.get('review') or {}
+    if not review.get('complete') or review.get('fingerprint') != review_fingerprint(state): return False
+    try: items, _ = final_review_items(state)
+    except (KeyError, ValueError): return False
+    results = review.get('results', {})
+    return bool(items) and set(results) == {item['item_id'] for item in items} and all(
+        result['text_support'] == 'supported' for result in results.values())
+
+
+def merge_research_updates(state, decision):
+    """Explicit patches; legacy snapshot fields retain their distinct semantics."""
+    refs = state.get('evidence_refs', {})
+    sources = {source['id']: source for source in state['sources']}
+
+    def resolve(ref):
+        value = refs.get(ref)
+        source = sources.get(value['source_id']) if value else None
+        if not source or evidence_reference(source, value['passage']) != ref or source.get('expired'):
+            raise ValueError('Update references missing or stale evidence')
+        return source, value['passage']
+
+    for removal in decision.removals:
+        collection = state.setdefault(removal.collection, [])
+        old = next((item for item in collection if research_item_id(removal.collection, item) == removal.item_id), None)
+        if old is None: raise ValueError('Removal references an unknown saved item')
+        evidence = [{'source_id': source['id'], 'passage': passage}
+                    for source, passage in (resolve(ref) for ref in removal.evidence_refs)]
+        state.setdefault('resolution_history', []).append({**removal.model_dump(), 'previous': old, 'evidence': evidence})
+        collection.remove(old)
+    if decision.findings and decision.finding_updates: raise ValueError('Use a findings snapshot or explicit updates, not both')
+    for update in decision.finding_updates:
+        source, passage = resolve(update.evidence_ref)
+        passage = update.passage or passage
+        if len(passage) > 1600 or passage not in source['text']:
+            raise ValueError('Update needs an exact bounded passage; retain its conditions')
+        finding = {'statement': update.statement, 'source_id': source['id'], 'passage': passage}
+        old = next((item for item in state.get('findings', []) if research_item_id('findings', item) == update.item_id), None)
+        if update.item_id and old is None: raise ValueError('Update references an unknown saved finding')
+        if old:
+            state.setdefault('resolution_history', []).append({'collection': 'findings', 'previous': old,
+                'replacement': finding, 'reason': 'Explicit finding update', 'evidence_refs': [update.evidence_ref],
+                'evidence': [{'source_id': source['id'], 'passage': passage}]})
+            state['findings'].remove(old)
+        if finding not in state.setdefault('findings', []): state['findings'].append(finding)
+    if decision.coverage and decision.coverage_updates: raise ValueError('Use a coverage snapshot or explicit updates, not both')
+    for update in decision.coverage_updates:
+        previous = next((area for area in state['coverage'] if area['area'] == update.area), None)
+        if previous and not set(previous['requirement_keys']) <= set(update.requirement_keys):
+            raise ValueError('Coverage update cannot discard mapped mandatory conditions')
+        state['coverage'] = [area for area in state['coverage'] if area['area'] != update.area] + [update.model_dump()]
+    for point in decision.open_point_updates:
+        value = point.model_dump()
+        if value not in state.setdefault('open_points', []): state['open_points'].append(value)
+    if len(state.get('findings', [])) > 10 or len(state['coverage']) > 5 or len(state.get('open_points', [])) > 12:
+        raise ValueError('Saved research updates exceed the existing result bounds')
+
+
+def protect_snapshot(previous, replacement, collection):
+    if previous and not all(item in replacement for item in previous):
+        raise ValueError('A snapshot cannot silently remove saved work; use explicit updates or sourced removals')
+
 
 def expired(value):
     if not value:
@@ -127,7 +278,9 @@ def refresh_answers(repository, case_id, state):
                 origin = repository.database.fetch_one('SELECT category,jurisdiction FROM cases WHERE id=?', (evidence['case_id'],))
                 if evidence['confidentiality'] != 'reusable' or not origin or any(origin[key] != target[key] for key in ('category','jurisdiction')):
                     continue
-            source.update(evidence_status=evidence['evidence_status'], valid_until=evidence.get('valid_until'),
+            source.update(text=evidence['passage'], title=evidence['source_label'], url=evidence.get('source_uri') or '',
+                retrieved_at=evidence.get('observed_at') or evidence['created_at'],
+                evidence_status=evidence['evidence_status'], valid_until=evidence.get('valid_until'),
                 expired=expired(evidence.get('valid_until')) or evidence['evidence_status'] in {'superseded', 'contradicted'})
         retained.append(source)
     state['sources'] = retained

@@ -1,11 +1,5 @@
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
-const titles = {
-  cases: ["CASE COMMAND", "All sourcing cases", "Attention, stage and commercial readiness across the recorded portfolio."],
-  suppliers: ["SUPPLIER FIELD", "Supplier records in context", "Qualification, current quotation and unresolved replies stay tied to the sourcing case."],
-  quotations: ["COMMERCIAL INBOX", "Quotations and supplier replies", "Review changing terms without losing the original message, revision or request context."],
-  knowledge: ["EVIDENCE & KNOWLEDGE", "Permitted sourcing knowledge", "Reusable observations retain their source, scope, age and recheck requirement."],
-};
 
 export function portfolioContentFingerprint(value) {
   return JSON.stringify(value, (key, item) => ["as_of", "next_cursor"].includes(key) ? undefined : item);
@@ -123,7 +117,6 @@ function searchResults(search) {
 }
 
 export function renderPortfolioWorkspace(page, payload, options = {}) {
-  const [kicker, title, description] = titles[page] || titles.cases;
   const summary = payload?.summary;
   const data = page === "cases" ? (payload?.data || summary) : payload?.data;
   const items = data?.items || [];
@@ -131,9 +124,7 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
     : page === "suppliers" ? supplierRows(items)
       : page === "quotations" ? quotationRows(items) : knowledgeRows(items);
   return `<div class="portfolio-workspace" data-page="${e(page)}">
-    <header class="portfolio-hero"><div><span class="eyebrow">${e(kicker)}</span><h1>${e(title)}</h1><p>${e(description)}</p></div>
-      <form class="portfolio-search" role="search"><label for="portfolio-search-input">Search saved sourcing records</label><div><input id="portfolio-search-input" name="q" type="search" minlength="2" maxlength="200" value="${e(options.query || "")}" placeholder="Case, supplier, quotation or evidence"><button type="submit">Search</button></div><small>Searches saved records only. Market discovery remains a controlled case action.</small></form>
-    </header>
+    <div class="page-toolbar"><form class="portfolio-search" role="search"><label for="portfolio-search-input">Search saved sourcing records</label><div><input id="portfolio-search-input" name="q" type="search" minlength="2" maxlength="200" value="${e(options.query || "")}" placeholder="Case, supplier, quotation or evidence"><button type="submit">Search</button></div><small>Searches saved records only. Market discovery remains a controlled case action.</small></form></div>
     ${environmentBar(summary, options.error)}
     ${portfolioFilters(options)}
     ${searchResults(payload?.search)}

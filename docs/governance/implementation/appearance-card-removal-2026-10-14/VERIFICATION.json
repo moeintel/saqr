@@ -1,0 +1,29 @@
+{
+  "approved_result": "Complete Signature & colour card removed; Visual profile and Canvas remain in their original order",
+  "modified_files": [
+    "web/src/settings-center.js",
+    "web/tests/settings-experience.test.js"
+  ],
+  "sha256": {
+    "web/src/settings-center.js": "9db37f3a56f9a356ab097d69ffa536a7dd5052fa00a5fcbe2dc73ceeb133628f",
+    "web/tests/settings-experience.test.js": "70dc5f9cc0a493e753b2cda9793b01b48d7476afcd46d5192ec18c220d23b1ac"
+  },
+  "untouched_verified": [
+    "web/src/app.js",
+    "web/src/components/workspace-appearance.js",
+    "web/src/ai-project/project-appearance.js",
+    "web/tests/workspace-appearance.test.js",
+    "brand/BRAND_LOCK.json"
+  ],
+  "checks": {
+    "focused": "34 passed",
+    "frontend": "286 passed",
+    "syntax": "npm run check passed",
+    "build": "npm run build passed",
+    "whitespace": "git diff --check passed",
+    "backend": "Not applicable: frontend rendering and an existing frontend assertion only"
+  },
+  "browser": "Live Appearance page has sections Visual profile and Canvas; removed card absent",
+  "screenshot": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/appearance-card-removal-2026-10-14/appearance-after.png",
+  "exclusions": "No new controls, branding or preference changes, backend edits, model calls, exports or changes to the other agent files"
+}

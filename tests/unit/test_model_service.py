@@ -2,6 +2,10 @@ import json
 
 import pytest
 
+
+def adapter_complete(provider, request):
+    return provider._complete(request, capture_usage=lambda *_args, **_kwargs: None)
+
 from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
 from saqr.model_service.service import ModelRequest, ModelUnavailable, UnavailableModelService
 
@@ -25,7 +29,7 @@ def test_malformed_provider_output_becomes_recoverable_model_failure(monkeypatch
     monkeypatch.setattr("saqr.model_service.providers.openai_compatible.urlopen", lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url="https://fixture.invalid", api_key="fixture", model_id="fixture")
     with pytest.raises(ModelUnavailable, match="malformed structured output"):
-        provider.complete(ModelRequest("extract", "text", {"type": "object"}))
+        adapter_complete(provider, ModelRequest("extract", "text", {"type": "object"}))
 
 
 def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
@@ -56,7 +60,7 @@ def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
         timeout_seconds=60,
     )
 
-    provider.complete(
+    adapter_complete(provider, 
         ModelRequest(
             "intake",
             "text",
@@ -83,7 +87,7 @@ def test_failed_response_retains_configured_identity_and_observed_usage(monkeypa
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='private-test-key', model_id='configured-model')
     with pytest.raises(ModelUnavailable) as failure:
-        provider.complete(ModelRequest('extract','text',{}))
+        adapter_complete(provider, ModelRequest('extract','text',{}))
     data = failure.value.attribution
     assert (data['model_id'], data['model_version'], data['input_units'], data['output_units']) == ('configured-model','resolved-model',120,45)
     assert data['finish_reason'] == finish_reason
@@ -98,7 +102,7 @@ def test_complete_json_fence_is_parsed_without_repairing_bad_json(monkeypatch):
         def read(self): return json.dumps({'choices':[{'message':{'content':'```json\n{"observations": []}\n```'}}]}).encode()
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id='fixture')
-    assert provider.complete(ModelRequest('review','text',{})).content == {'observations': []}
+    assert adapter_complete(provider, ModelRequest('review','text',{})).content == {'observations': []}
 
 
 def test_timeout_preserves_attempt_identity_without_fabricating_usage(monkeypatch):
@@ -106,7 +110,7 @@ def test_timeout_preserves_attempt_identity_without_fabricating_usage(monkeypatc
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', timeout)
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id='configured-model')
     with pytest.raises(ModelUnavailable) as failure:
-        provider.complete(ModelRequest('review','text',{}))
+        adapter_complete(provider, ModelRequest('review','text',{}))
     assert failure.value.attribution['model_id'] == 'configured-model'
     assert failure.value.attribution['input_units'] is None
 
@@ -125,8 +129,16 @@ def test_only_explicit_k2_final_boundary_is_normalized(monkeypatch, model, conte
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id=model)
     if accepted:
-        result=provider.complete(ModelRequest('review','text',{}))
+        result=adapter_complete(provider, ModelRequest('review','text',{}))
         assert result.content in [{'observations':[]}, {'literal':'</ifm|think>'}]
         assert 'private reasoning' not in json.dumps(result.content)
     else:
-        with pytest.raises(ModelUnavailable): provider.complete(ModelRequest('review','text',{}))
+        with pytest.raises(ModelUnavailable): adapter_complete(provider, ModelRequest('review','text',{}))
+
+
+def test_count_predicate_rejects_out_of_sqlite_range_without_accepting_booleans():
+    from saqr.model_service.service import valid_usage_count
+    from saqr.storage.model_usage import valid_count
+    for invalid in (1<<63,True,False,-1,1.5,'3',None):
+        assert not valid_usage_count(invalid) and not valid_count(invalid)
+    assert valid_usage_count((1<<63)-1) and valid_usage_count(0)
