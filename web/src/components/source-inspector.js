@@ -1,17 +1,44 @@
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
 import { date, label, valueText } from "../cases/presentation.js?v=20261009-buyer-context-2";
 
+function sourceValidityDate(value) {
+  if (!value) return null;
+  let timestamp = String(value).replace(' ', 'T');
+  const parts = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(timestamp);
+  if (!parts) return null;
+  const calendar = new Date(`${parts[1]}-${parts[2]}-${parts[3]}T00:00:00Z`);
+  if (calendar.getUTCFullYear() !== Number(parts[1]) || calendar.getUTCMonth() + 1 !== Number(parts[2]) || calendar.getUTCDate() !== Number(parts[3])) return null;
+  // Preserve the API rule: date-only and timezone-free legacy values mean UTC.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(timestamp)) timestamp += 'T00:00:00Z';
+  else if (!/(Z|[+-]\d{2}:\d{2})$/i.test(timestamp)) timestamp += 'Z';
+  const expiry = new Date(timestamp);
+  return Number.isFinite(expiry.getTime()) ? expiry : null;
+}
+export function sourceValidityLabel(value) {
+  if (!value) return 'Validity not recorded';
+  const expiry = sourceValidityDate(value);
+  return expiry ? `Valid until ${date(expiry)}` : 'Validity could not be read; recheck required.';
+}
+export function sourceValidityWarning(value, atTime = Date.now()) {
+  if (!value) return 'No expiry supplied; recheck required.';
+  const expiry = sourceValidityDate(value);
+  if (!expiry) return 'Validity could not be read; recheck required.';
+  return expiry.getTime() <= Number(atTime) ? 'Recorded validity has expired; recheck required.' : null;
+}
+
 export function renderEvidenceSource(item, caseData) {
+  const warning = sourceValidityWarning(item.valid_until);
+  const validity = sourceValidityDate(item.valid_until);
   const supplier = caseData.suppliers?.find((record) => record.id === item.supplier_id);
   return `<span class="eyebrow">SOURCE INSPECTOR</span><h2>${escape(humanClaim(item.claim_key))}</h2><p class="source-subtitle">${supplier ? `${escape(supplier.name)} · ` : ""}${escape(item.source_label)} · version ${item.version}</p><div class="source-verdict"><div><span>Recorded value</span><strong>${escape(valueText(item.value))}</strong></div><div><span>Evidence state</span><strong class="evidence-status ${escape(item.evidence_status)}">${escape(label(item.evidence_status))}</strong></div><div><span>Applies to</span><strong>${escape(item.scope)}</strong></div></div><div class="source-passage"><span class="eyebrow">RETAINED SOURCE PASSAGE</span><blockquote>${escape(item.passage)}</blockquote></div><h3 class="source-trace-title">Trace and validity</h3><dl class="source-details">${[
     ["Claim value", valueText(item.value)],
     ["Status", label(item.evidence_status)],
     ["Scope", item.scope],
     ["Observed", date(item.observed_at)],
-    ["Valid until", item.valid_until ? date(item.valid_until) : "Not recorded"],
+    ["Valid until", validity ? date(validity) : item.valid_until ? `Unrecognized date: ${item.valid_until}` : "Not recorded"],
     ["Page", item.page || "Source location not recorded"],
     ["Access", item.confidentiality],
-  ].map(([term, value]) => `<dt>${term}</dt><dd>${escape(value)}</dd>`).join("")}</dl>${item.valid_until && new Date(item.valid_until) < new Date() ? '<p class="source-warning">This recorded validity date has passed. Recheck before relying on the claim.</p>' : ""}`;
+  ].map(([term, value]) => `<dt>${term}</dt><dd>${escape(value)}</dd>`).join("")}</dl>${warning ? `<p class="source-warning">${escape(warning)}</p>` : ""}`;
 }
 
 export function renderDocumentSource(document) {

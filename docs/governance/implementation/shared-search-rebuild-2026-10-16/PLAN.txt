@@ -1,0 +1,57 @@
+SAQR SEARCH REBUILD — PROPOSAL ONLY
+
+Goal: every permitted indexed match is reachable; the current query and visible results agree; opening a result retains the exact record and evidence quality.
+
+Before / after
+Search lifecycle
+NOW: Two implementations with different race and failure behavior.
+AFTER: One shared controller and renderer for Command, Cases, Suppliers, Quotations and Evidence & knowledge. Typing, clearing, filter changes and navigation invalidate older requests immediately.
+
+Screen behavior
+NOW: Search results appear above unrelated overview counts and full record lists.
+AFTER: A query opens one search-results workspace. Clear search restores the existing page, selected map region and overview. The shared query and explicit search scope travel across the five tabs.
+
+Result contract
+NOW: Loose dictionaries lose evidence IDs, source identity and warnings.
+AFTER: Typed case, supplier, quotation, reply and evidence results; every result retains its exact target, provenance, freshness and unknown fields.
+
+Result completeness
+NOW: Five displayed per group; twenty returned; no continuation.
+AFTER: Five initially per group, an honest “Showing 5 of 61” count and “Show 5 more”. Cursor pages make every permitted match reachable. Changed datasets prompt refresh instead of silently mixing pages.
+
+Record opening
+NOW: Generic case/view links; stale supplier IDs fall back to the first supplier.
+AFTER: One validated record-opening path. Open the exact supplier, quotation revision, reply or evidence source. Missing or revoked targets show “This record is no longer available” without substituting another record.
+
+Accessibility and copy
+NOW: Focus can land on the body; source warnings disappear; faint helper text and misleading labels.
+AFTER: Focus moves to the opened record; result changes are announced. Source and expiry warnings remain visible. Theme-aware contrast, useful snippets and correct recorded/fixture/singular labels.
+
+Text and read efficiency
+NOW: Unicode/length rules differ; Cases makes duplicate identical reads.
+AFTER: NFC-normalized matching and identical trimmed Unicode code-point validation. Reuse the first Cases read; keep search reads separate from overview polling.
+
+
+Required synchronized representations
+1. Backend contracts: new contracts/search.py for discriminated result/target types, explicit scope, group pages and error codes; schemas.py re-exports the response while the API and frontend migrate together.
+2. Backend reads: storage/repository.py gets one authorized search read path, reusing existing case grants, confidentiality and data-class rules. Normalize query/text centrally, return cursor pages and preserve provenance. api/app.py becomes a thin validated read endpoint. No database schema migration or external index is required for this fix.
+3. Frontend state/transport: new components/saved-search.js owns lifecycle, pagination and the shared result UI. app.js removes both competing search implementations; api.js accepts cancellation and preserves search error status/code without breaking existing callers.
+4. Frontend representation/navigation: portfolio.js and cases/desk.js mount the same search workspace; cases/workspace.js and app.js validate and reveal exact record targets using the existing workbench/source inspector. styles.css/workspace-appearance.css use theme tokens for contrast. URL parsing, restoration and source-drawer closing synchronize target IDs.
+5. Tests, build and approval record: command-search/portfolio/navigation/identity tests plus new controller and contract/pagination tests; build/check script coverage for new modules and cache-version references. Preserve the prior brand lock and update only its implementation record for this approved UI behavior. The formal research proposal, research claims and role names are excluded.
+
+URL migration
+Proposed canonical URL: ?view=desk&q=event&region=abu_dhabi&map_region=Sharjah. The shared search uses region/stage/state/data_class consistently across the five tabs; map_region is only the Command map. Existing Command region=Sharjah/Dubai/etc links migrate to map_region; existing portfolio region=abu_dhabi/etc links retain their meaning. Exact record links preserve supplier, quotation, message or evidence IDs and restore the exact record on Back/refresh. No state is stored in the token ledger.
+
+What passing looks like
+1. Race and failure: delayed old replies never update a changed or cleared query, a changed filter or a different page—even when a transport ignores cancellation. Distinct idle, invalid, loading, ready, empty, failed and loading-more states. Failed reads never masquerade as zero matches. A 15-second local-read deadline and explicit Retry are tested offline; no automatic retry loop.
+2. Completeness: walk at least 61 matches in each of the four result groups through cursor pages; retrieve every authorized ID exactly once while data stays unchanged. A cursor is bound to normalized query, filters, result group, ordering and matching-data fingerprint. Re-check permission on every page. A changed dataset, changed grant or mismatched cursor produces a clear refresh/restart state.
+3. Quality and navigation: source identity, support state and freshness/unknown validity survive API → result row → opened source. A quotation opens its exact saved revision inside the existing supplier workbench; a reply opens its exact retained correspondence record. Permission denial or missing IDs never select a replacement. Preserve all buyer/ACC/commercial controls.
+4. User experience: all five shared search surfaces use the same component and active search mode. Preserve query/scope in URL and browser Back/refresh; keep Command map-region state separate. No unfiltered “matching cases” list appears inside active search. Keyboard activation, focus return, live announcements, reduced motion and contrast pass in the supported desktop theme matrix.
+5. Release: add focused regression tests for all F01–F10, run the full backend suite and web check/test/build in an isolated candidate, and repeat the browser checks without AI calls. Compare the complete token-usage response, preference values and sourcing-case snapshots before/after. Preserve the existing dirty workspace and apply only a passing candidate; report any uncovered gap before expanding scope.
+
+Excluded
+No live AI calls, paid service, embedding/vector search, new framework, provider routing, token-ledger change, token-history rewrite, confidentiality relaxation, model-quality gate removal, phone/tablet redesign, broad visual rebranding, automatic supplier action or unrelated product refactor. Settings capability search and specialist conversation/job search retain their distinct purposes; their existing record links share target validation where applicable. The search corpus retains the current approved boundary: recorded/fixture cases, case-linked suppliers, latest quotations and replies awaiting review, and permitted reusable evidence. Adding private full-document indexing or all historical quotation revisions is a separate scope change.
+
+Migration order: preserve the full current dirty working state; implement contract and cursor regression tests in an isolated copy; migrate the shared controller/renderer and exact navigation; verify all F01–F10 plus existing checks and history/theme invariants; apply only a passing candidate. Preserve a rollback patch and old contract adapter in the isolated candidate during migration, then remove the duplicate production path at final cutover. No runtime data is included in source commits.
+
+Independent-review questions: Is each audit gap closed at the shared contract/lifecycle boundary? Are all results reachable under fixed data and access? Are changed data and access explicit? Is exact record identity preserved through URL and display? Are confidentiality, source uncertainty, buyer authority, themes and token history preserved? Is the candidate verified before cutover?

@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-16",
+  "approval": "User approved the corrected right-aligned Command toolbar, matching the other tabs, with ok.",
+  "goal": "Make the existing saved sourcing-record search available directly on the Command landing page.",
+  "approved_changes": [
+    "Reuse the complete existing .page-toolbar and saved-record form on the recorded Command landing.",
+    "Reuse the existing deterministic local /api/search endpoint and grouped result renderer.",
+    "Keep a separate Command query, unique input ID, 320ms typing delay, immediate Enter/Search, latest-response guard and explicit loading/error/empty states.",
+    "Retain normal search query URL/back/refresh behavior and supplier-aware existing destinations.",
+    "Hide the landing search in specialist workspaces and illustrative scenario.",
+    "Synchronize the approved layout/brand record, preserve its previous version and run focused/full frontend checks."
+  ],
+  "exclusions": [
+    "Backend changes or new search endpoint",
+    "AI/model calls, external market discovery, paid services or new dependencies",
+    "Redesign of the existing search bar",
+    "Changes to specialist workspaces, current filters, sidebar, logo or agent cards",
+    "Runtime-data writes, token-accounting changes, commit or push"
+  ],
+  "preserve": [
+    "Current map and filters; search covers accessible recorded records across all regions.",
+    "Existing portfolio search output and behavior",
+    "Five agent cards and selected portraits/themes",
+    "Reduced-animation logo, 25%-opacity numbers and 8px heading spacing",
+    "All token history, failures, retries and unknown usage",
+    "Existing permissions and buyer/draft/busy navigation guards"
+  ],
+  "backup_files": [
+    "web/src/portfolio.js",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/workspace-appearance.css",
+    "web/src/components/workspace-shell.css",
+    "web/src/brand-home.css",
+    "web/src/agents/badges.css",
+    "web/src/agents/badges.js",
+    "web/tests/brand-core.test.js",
+    "brand/BRAND_LOCK.json"
+  ]
+}

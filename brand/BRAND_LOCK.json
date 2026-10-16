@@ -1,18 +1,18 @@
 {
-  "version": "14.39",
-  "lockedAt": "2026-10-14",
+  "version": "14.45",
+  "lockedAt": "2026-10-16",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
   "scope": "Approved agent dashboard and matching bounded desktop case overview; case-linked conversations, explicit handovers, saved jobs and truthful specialist connections.",
   "approval": {
-    "source": "User approved the hero bar and explicitly instructed: proceed; make conversations and jobs clear with case references; show specialist connections; apply the same concepts to case overviews; limit stretching and squeezing. 11 October 2026.",
-    "record": "docs/governance/agent-case-dashboard-2026-10-11/APPROVED_SCOPE.json"
+    "source": "User instructed fix all three independently reviewed search gaps: exact-target history failure, timezone expiry comparison and shared whitespace normalization. 16 October 2026.",
+    "record": "docs/governance/implementation/search-review-fixes-2026-10-16/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.38",
-    "file": "history/BRAND_LOCK.v14.38.json",
-    "sha256": "ea624fbcaf78529469844078a39736698759559cf673e2d4b16647b50179aa5d"
+    "version": "14.44",
+    "file": "history/BRAND_LOCK.v14.44.json",
+    "sha256": "971ebd1e6d85596d89a9ac56d164538fa944bd310b499ba01d16a0bee1f2caa4"
   },
   "character": {
     "name": "Al-Hurr",
@@ -451,8 +451,14 @@
       "floating or misaligned buildings",
       "generic warehouse clip art"
     ],
-    "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four choices use the exact locked core pixels. Soft falcon and Reversed soft falcon share the same 74x62px faint centered mark behind the name. Large falcon and Reversed colors share the same 63.9326x54px mark beside the name, with a 6px gap and 64px minimum lockup height. Each reversed choice exchanges only the logo color pair independently of global palette Swap. Theme-derived light tints remain readable in dark mode. Wrappers remain transparent. Collapsed navigation retains the original 32px core without a name. Command decorative mark follows the reversed color role when chosen.",
-    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The starting map canvas is 20% shorter than the previous width-based height (272–416px depending on the desktop window, approximately 380px instead of 474px at the reviewed window size). Width and saved enlargement remain unchanged. The map shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative."
+    "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four choices use the exact locked core pixels. Soft falcon and Reversed soft falcon share the same 74x62px centered mark behind the name. Large falcon and Reversed colors share the same 63.9326x54px mark beside the name, with a 6px gap and 64px minimum lockup height. Each reversed choice exchanges only the logo color pair independently of global palette Swap. Theme-derived light tints remain readable in dark mode. Wrappers remain transparent. Collapsed navigation retains the original 32px core without a name. Command decorative mark follows the reversed color role when chosen.",
+    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The starting map canvas is 20% shorter than the previous width-based height (272–416px depending on the desktop window, approximately 380px instead of 474px at the reviewed window size). Width and saved enlargement remain unchanged. The map shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative.",
+    "commandSavedRecordSearch": {
+      "layout": "Recorded Command landing reuses the same right-aligned page-toolbar as Cases, Suppliers, Quotations and Evidence & knowledge: 460px maximum form width and 18px toolbar spacing. Shared selected-theme styling, labels, placeholder and Search button retained.",
+      "behavior": "Existing deterministic local saved-record search across accessible recorded cases, suppliers, quotations and permitted evidence; all regions, independently of map filters. Existing 320ms typing delay, immediate Enter/Search and supplier-aware destinations. Independent Command query/URL and unique input ID; results inline.",
+      "quality": "Explicit pending/error/empty states, latest-response guards and no AI/model calls. Search hidden in specialist workspaces and illustrative scenario. Existing buyer/navigation guards, token history and unknown usage remain unchanged.",
+      "approval": "docs/governance/implementation/command-saved-record-search-2026-10-16/APPROVED_SCOPE.json"
+    }
   },
   "wordmark": {
     "text": "Saqr",
@@ -467,6 +473,20 @@
       "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
       "source": "https://github.com/google/fonts/tree/main/ofl/cinzel",
       "license": "../web/src/assets/fonts/Cinzel-OFL.txt"
+    },
+    "applicationFinish": {
+      "scope": "Shared app, Settings and AI project navigation; existing Appearance logo previews.",
+      "falcon": "Original locked core mask and all four logo geometries retained. Theme-tinted paper fill with fine upper shadow and lower highlight for a subtle engraved finish; separate dark-mode edge tones. No generated or replacement artwork.",
+      "lettering": "Fixed Cinzel Medium 500, 20px, -.02em tracking and existing palette pairing remain unchanged.",
+      "command": "Only the selected specialist helper sentence is removed. Add 8px below Your sourcing specialists compared with the approved preview. Existing raised 25%-opacity ordinals, grey badge falcons, coloured role names and smaller avatar controls retained.",
+      "approval": "docs/governance/implementation/engraved-falcon-spacing-2026-10-16/APPROVED_SCOPE.json",
+      "interaction": {
+        "scope": "Existing shared sidebar Home link in app, Settings and AI project.",
+        "press": "Native CSS :active deepens the falcon engraving immediately. The selected reduced-animation logo variant has no movement or animated release. Saqr lettering and layout stay fixed.",
+        "reducedMotion": "The logo always uses immediate depth feedback only. OS and app-wide saved motion preferences remain unchanged and continue to govern other interface elements.",
+        "navigation": "Original Home anchor and existing busy/draft/modified-click behavior retained. No new action, provider call or product JavaScript.",
+        "approval": "docs/governance/implementation/logo-reduced-animation-2026-10-16/APPROVED_SCOPE.json"
+      }
     }
   },
   "workspacePolicy": {
@@ -621,7 +641,17 @@
       "large": "Exact original core at 54px tall beside fixed 20px name; 6px gap.",
       "reversed": "Exact Large falcon geometry, exchanging the theme-derived falcon/name colors independently of global palette Swap."
     },
-    "legacyLogoMigration": "Prior compact normalizes to watermark-reversed. Prior relief/relief-left still normalize to large. Other appearance values are retained. Earlier elegant/modern/unknown values normalize to the first choice, watermark-reversed."
+    "legacyLogoMigration": "Prior compact normalizes to watermark-reversed. Prior relief/relief-left still normalize to large. Other appearance values are retained. Earlier elegant/modern/unknown values normalize to the first choice, watermark-reversed.",
+    "commandSavedRecordSearch": {
+      "layout": "All five saved-record search tabs reuse one selected-theme toolbar and grouped result renderer. An active query shows explicit search filters/results; Clear restores the normal page and its map selection.",
+      "behavior": "One shared query/scope and cancellable controller. NFC-normalized 2–200 codepoints, immediate stale-result invalidation, 320ms debounce, immediate submit, 15-second read timeout and explicit retry. Typed exact destinations survive reload and Back. Initial five results per group; cursor continuation reaches all permitted matches and detects matching-data/access changes.",
+      "quality": "Local saved records only, preserving existing authorization, data classes and reusable-evidence boundaries. Source/support/expiry metadata and unknown validity stay visible. Unavailable target links never select a replacement record. Keyboard focus and light/dark helper contrast verified. Token history, unknown usage, research methods and buyer controls are unchanged.",
+      "approval": "docs/governance/implementation/shared-search-rebuild-2026-10-16/APPROVED_SCOPE.json",
+      "reviewFixes": {
+        "record": "docs/governance/implementation/search-review-fixes-2026-10-16/APPROVED_SCOPE.json",
+        "scope": "Guarded unavailable destination for failed history links, UTC-aware source freshness and explicit shared whitespace normalization across all five search mounts. Token history, selected appearance and existing controls retained."
+      }
+    }
   },
   "selectedConceptCopy": {
     "route": "/?view=settings&workspace=personal&section=branding",

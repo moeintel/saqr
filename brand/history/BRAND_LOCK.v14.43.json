@@ -1,0 +1,801 @@
+{
+  "version": "14.43",
+  "lockedAt": "2026-10-16",
+  "product": "Saqr",
+  "relationship": "Saqr — Autonomous Sourcing Intelligence",
+  "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+  "scope": "Approved agent dashboard and matching bounded desktop case overview; case-linked conversations, explicit handovers, saved jobs and truthful specialist connections.",
+  "approval": {
+    "source": "User approved the corrected Command saved-record search toolbar matching the other tabs: right-aligned existing toolbar, local saved-record search and inline grouped results. 16 October 2026.",
+    "record": "docs/governance/implementation/command-saved-record-search-2026-10-16/APPROVED_SCOPE.json"
+  },
+  "previousVersion": {
+    "version": "14.42",
+    "file": "history/BRAND_LOCK.v14.42.json",
+    "sha256": "79d6308345a1fec12bbb42c65bf82da1ae4d458a63790f88617698890a78774b"
+  },
+  "character": {
+    "name": "Al-Hurr",
+    "species": "Saker Falcon (Falco cherrug), locally known as Hur",
+    "masterBenchmark": {
+      "file": "reference/al-hurr-master-benchmark.png",
+      "sha256": "b7958472cd973a38912a8a37ff1ebe506d368bc095bb31d1522d4e50193a07a6",
+      "dimensions": "1448x1086",
+      "role": "Sole source of truth for Al-Hurr illustrated anatomy, pale-white and gray-speckled plumage, face, poses and visual style."
+    },
+    "invariants": [
+      "For illustrated uses, follow the approved master: mature, lean falcon proportions; near-white/ivory head, body, tail and wings; sparse delicate charcoal-gray speckles, mainly on the wing coverts and back.",
+      "Keep the master’s alert dark eye, low streamlined crown, strong brow, compact hooked beak and realistic extended talons in relevant flight poses.",
+      "The current Saqr signature is an abstract product emblem, not an anatomical or plumage reference for Al-Hurr.",
+      "The university-to-market artwork must show the approved white Al-Hurr flying through the central air corridor with open wings and extended talons.",
+      "Use only the master benchmark for generating or checking new literal full-character or head-detail falcon imagery.",
+      "Keep the brand premium, calm and controlled; no vivid color, glossy 3D or childish mascot treatment."
+    ],
+    "sourceOfTruth": "The approved white Al-Hurr sheet at masterBenchmark.file is the only authority for any literal falcon depiction. The photographic reference informed this approved sheet but is not a second production master."
+  },
+  "officialAssets": {
+    "signature": {
+      "file": "saqr-signature.svg",
+      "sha256": "2482f5e731132da229c40ec439d43871059b0505822fc0ffb58f7e5833a7adc3",
+      "format": "SVG",
+      "use": "Current portable navy signature: exact embedded core pixels and outlined Newsreader Medium 500.",
+      "provenance": "Exact core copied unchanged; native glyph paths from local OFL Newsreader at weight 500 and optical size 60."
+    },
+    "reverseSignature": {
+      "file": "saqr-signature-ivory.svg",
+      "sha256": "34fcabf798f3e2519a389726e5bc6f7504d3dcbd2eae322cff059d7ed93f0826",
+      "format": "SVG",
+      "use": "Current portable ivory signature: exact embedded core pixels and outlined Newsreader Medium 500.",
+      "provenance": "Exact core copied unchanged; native glyph paths from local OFL Newsreader at weight 500 and optical size 60."
+    },
+    "universityToMarketCatch": {
+      "file": "saqr-university-to-market-al-hurr.png",
+      "sha256": "53997b6d2bd7ed669ad5ca847087f003c99df603194cf50385ddf0aea602c1a9",
+      "dimensions": "2172x724",
+      "mode": "RGB",
+      "use": "Large title artwork and the university-to-market sourcing story."
+    },
+    "applicationEmblem": {
+      "file": "../web/src/assets/saqr-core-icon.png",
+      "sha256": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+      "dimensions": "1254x1254",
+      "mode": "RGBA",
+      "use": "User-locked core, uniformly scaled alpha mask; only the core is visible in collapsed brand blocks."
+    },
+    "agentRoleMedallions": {
+      "file": "../web/src/assets/sourcing-agent-icons.png",
+      "sha256": "bbce58489e2de2688ce6643e9bba9fa458f007fb7b2c57054c0acf5e71db77ac",
+      "dimensions": "2172x724",
+      "mode": "RGBA",
+      "use": "Five non-human role symbols for brief, research, qualification, outreach and negotiation, and commercial comparison."
+    },
+    "regionalWingCycle": {
+      "frames": [
+        {
+          "pose": "full rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-01.webp",
+          "sha256": "bb32999e4d0ede78d6ee9266f50f6056f31a09f5b4922620dd93be97a00f7e42",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "high rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-02.webp",
+          "sha256": "7666bd396cb227d44f6e010491d970a0d12f493d6eeb221f678ea2c483f1feef",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "upper recovery",
+          "file": "../web/src/assets/al-hurr-v13-frame-03.webp",
+          "sha256": "7cb4097c47d5ee68f553526f6cbbb35a0e38f475990e3e480d25b31c24dde0a4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 03 and 04",
+          "file": "../web/src/assets/al-hurr-v14-between-01.webp",
+          "sha256": "526cdec739b63e3d272fd127eaace4c138ed5a358f47286d375b5336dac985f4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "raised",
+          "file": "../web/src/assets/al-hurr-v13-frame-04.webp",
+          "sha256": "ecb96ea1909e494f350ef511c8b712b783531a78a0e3ee63e060750571910636",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "angled rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-05.webp",
+          "sha256": "343a9942853f114e02b60781f0b76602a74114fd82db7faed0361aec2283fc41",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 05 and 06",
+          "file": "../web/src/assets/al-hurr-v14-between-02.webp",
+          "sha256": "4f0cda4c7ed69f37079aa731f8e84d80fe3bc743bcc15b5e56aa4a686ebcacbb",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "upper transition",
+          "file": "../web/src/assets/al-hurr-v13-frame-06.webp",
+          "sha256": "68eb1de7502d2e6b79f87182bb881ae67bfc72b458b43c563c78a09f7516c643",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "mid rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-07.webp",
+          "sha256": "3b8af27d94f61beed58b0420588ad41adfdb77fb93eabcdace4691f2dcf90cca",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 07 and 08",
+          "file": "../web/src/assets/al-hurr-v14-between-03.webp",
+          "sha256": "456131c25c7c0236dd3c9d5fd600e525bae82ace77d5acaf685c5aebb7fabb6f",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "shallow raise",
+          "file": "../web/src/assets/al-hurr-v13-frame-08.webp",
+          "sha256": "d26277e817634999b877c3881742d67129f8c759ceb137df33fb6978d444464c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "raised level",
+          "file": "../web/src/assets/al-hurr-v13-frame-09.webp",
+          "sha256": "657da143dadd543010622bde257673fe6cd0c0ef630b02aaeb62124a85ef28eb",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 09 and 10",
+          "file": "../web/src/assets/al-hurr-v14-between-04.webp",
+          "sha256": "e1ea6164162ce453ce2028d8357ca670063b650b52e74a88efdaa0912433cba9",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "level glide",
+          "file": "../web/src/assets/al-hurr-v13-frame-10.webp",
+          "sha256": "2bb99d71c364c385a244d2dfaeb9fc3b6bcafbd2e9ac8f4092f4256e11733ce7",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "shallow downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-11.webp",
+          "sha256": "ce95250f5a4ba627de5a997c217f92cc708ccc437b9b863e51f8f921dd8e3c0d",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 11 and 12",
+          "file": "../web/src/assets/al-hurr-v14-between-05.webp",
+          "sha256": "c1030b1ab1daefa2ee14e80762262ed18e47ac7558991e047d2ae4378173e4a7",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition one",
+          "file": "../web/src/assets/al-hurr-v13-frame-12.webp",
+          "sha256": "3539c9beb623ab46d1f8192c82e32cb1c74d3808b59782297000315b101f89ec",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "lower transition two",
+          "file": "../web/src/assets/al-hurr-v13-frame-13.webp",
+          "sha256": "fa5ba585cf8959c7daf6cf177108aacf9ecd3840dc9fc3713094a4455f722fda",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 13 and 14",
+          "file": "../web/src/assets/al-hurr-v14-between-06.webp",
+          "sha256": "6c7d40c6f5ce2974cdb5e167eb883af1031de39aa9036be5bf00733ec417c00b",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "deep downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-14.webp",
+          "sha256": "07ff0f1ce7c9f6a4e7988e95b024dc7a3e7ab2c4f136ecf2792944200abcfe9d",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "full downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-15.webp",
+          "sha256": "87784b7ad72bb65e65d2f1526f5db403127151bc814ea01695f796540d5b8a6f",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 15 and 16",
+          "file": "../web/src/assets/al-hurr-v14-between-07.webp",
+          "sha256": "a257d9b391fb1db78999cef31442ad202043d3bd724adeef1056ea2faa1fdb9a",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery low",
+          "file": "../web/src/assets/al-hurr-v13-frame-16.webp",
+          "sha256": "04799f4ca9aed3a40b646cd97a9c31433e65602c70dc28b1b4d2d2f02706218a",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery middle",
+          "file": "../web/src/assets/al-hurr-v13-frame-17.webp",
+          "sha256": "f358607cfa03427b3935d626af5ce2bd0e2c6c8fa989d107a194646d465f9aa3",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 17 and 18",
+          "file": "../web/src/assets/al-hurr-v14-between-08.webp",
+          "sha256": "489aa8917962c74d0eda921acc6dff67325439be0a43fde14f02d7fccb55ad68",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "folded recovery high",
+          "file": "../web/src/assets/al-hurr-v13-frame-18.webp",
+          "sha256": "7f6437e60b547238103bb693cca3104db37b87e27c8a5f7375e815929eea5bb1",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "recovery turn",
+          "file": "../web/src/assets/al-hurr-v13-frame-19.webp",
+          "sha256": "1c5dc25d61419195efa76398db9216ea8bed1617318a7a3504d1ce48b50f5585",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "recovery lift",
+          "file": "../web/src/assets/al-hurr-v13-frame-20.webp",
+          "sha256": "9b122ea6f38f87c8d47bcd70396162a5850bb5dde1fcd46b61a48301b56db46c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure high rise",
+          "file": "../web/src/assets/al-hurr-v13-frame-21.webp",
+          "sha256": "12ee7e19e5635d3eaf40c5ee07c5d817e0c3bfaf80097f1017e802589c0a8ee1",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure full upstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-22.webp",
+          "sha256": "32579cd9a13b396ecc1334b51988517a3010e954ce072c8e6bbc3dc9ee1de2e3",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 22 and 23",
+          "file": "../web/src/assets/al-hurr-v14-between-09.webp",
+          "sha256": "1e04fe01ecb7950a4d3945f2e405f1f34b781bd1aae5e757fb019ad8df976bee",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure early downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-23.webp",
+          "sha256": "9134c89bc51cc02298a7753e70c2ab82939ef0fbda2449b98dfb7680ee534c35",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure level power stroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-24.webp",
+          "sha256": "85357b60af28e490dc62f46f27ff24de1518af7a8048a5116f5879232cb8b0fa",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure deep downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-25.webp",
+          "sha256": "5ad71b03e151c7deac63d79b5f5ede7ae64aaeb5907418550f48f8dc08f5cfe4",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure full downstroke",
+          "file": "../web/src/assets/al-hurr-v13-frame-26.webp",
+          "sha256": "48145f9b676cac0c4b290995c20a0c298ae1af21e4551571f9b4fd0797092870",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "in-between original 26 and 27",
+          "file": "../web/src/assets/al-hurr-v14-between-10.webp",
+          "sha256": "d846a72f6086b84a3c8a2e432dabdc6fc47dca104080e6be09bf1c571fa18bd2",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure recovery",
+          "file": "../web/src/assets/al-hurr-v13-frame-27.webp",
+          "sha256": "ad495b799cfcf8fd5832e09642e9ac9af25e06645e893a0f1756963998faa29c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        },
+        {
+          "pose": "departure glide",
+          "file": "../web/src/assets/al-hurr-v13-frame-28.webp",
+          "sha256": "4079ad777b877467cf3b8571ebb21fb8ec4a77abe70657249022f736dc54791c",
+          "dimensions": "1199x1312",
+          "mode": "RGBA"
+        }
+      ],
+      "use": "Thirty-eight real poses for one fly-in/fly-out on entry or explicit Replay in either map view. All poses decode before flight. Elapsed time survives desk updates. The transient layer is removed on completion; reduced motion shows the original static glide.",
+      "provenance": "Frames 1 through 20 remain the unchanged Version 13.3 assets. Frames 21 through 28 were generated with built-in image generation using the approved master benchmark as the sole anatomy and plumage authority and frame 20 as the initial motion-continuity reference. The eight selected exit poses were normalized to the same transparent canvas and optimized as WebP assets; prompts and exclusions are recorded in the Version 13.4 implementation record. Version 14.20 preserves all 28 original assets byte-for-byte and inserts ten new built-in image_gen poses, each generated against the approved master and its neighboring original poses. Outputs are exact 1199x1312 RGBA; lossless WebP conversion preserves every pixel. Prompt set: docs/governance/implementation/command-overview-map-2026-10-11/GENERATION_PROMPTS.json.",
+      "display": {
+        "previousPixels": "270x296",
+        "currentPixels": "Map height minus 24px, capped at 380px; original 1199:1312 aspect ratio",
+        "scale": "Bound to the actual map height so the complete downstroke fits; original flight path stays in upper-left airspace.",
+        "layer": "upper-left map airspace, within the map canvas; behind geography, labels and controls",
+        "timing": "38 poses, 100ms each: 3.8 seconds after a 220ms delay, beginning after all 38 poses decode. One iteration, no flight loop. Personal or system reduced motion prevents all map animation."
+      }
+    },
+    "paperRelief": {
+      "file": "saqr-paper-relief.png",
+      "sha256": "37b9edc9ae5bee33433f36d537babc243a8e82211c50896e30365a3dc6794478",
+      "dimensions": "1536x1024",
+      "use": "Independent decorative falcon relief and open half-ring; not the core icon or an Al-Hurr anatomy master. Complete and uncropped.",
+      "editableSignature": "saqr-relief-signature.html",
+      "prompt": "../docs/governance/implementation/elegant-brand-crisp-2026-10-10/RELIEF_ARTWORK_PROMPT.json"
+    },
+    "favicon": {
+      "file": "../web/src/assets/saqr-favicon.svg",
+      "sha256": "2ab904138ea60224422e157c7a8f222b425bd6aa58538baaffca552730632f2b",
+      "use": "Exact core embedded unchanged on navy for browser-tab legibility."
+    },
+    "applicationReliefRing": {
+      "file": "../web/src/assets/saqr-relief-ring.svg",
+      "sha256": "20d1e47c26e6fdd4c6439f16dc8f7374bca42953832a56326cd23dffbed56440",
+      "format": "SVG",
+      "use": "Preserved historical simplified relief arc from version 14.5; no longer rendered by the application."
+    },
+    "applicationDetailedRelief": {
+      "file": "../web/src/assets/saqr-detailed-relief-v3.svg",
+      "sha256": "450aafd11a48ff423bedcd3bd37047f2dbd4cf3cfd90d1009b08779605587c62",
+      "dimensions": "1374x1145",
+      "mode": "Transparent neutral engraved detail; regenerated RGBA artwork embedded unchanged",
+      "use": "Preserved historical paper-relief artwork from version 14.9; no longer rendered by the active application.",
+      "provenance": "Built-in image_gen regenerated the ring-free falcon from the exact artwork embedded in the user-supplied selected HTML. Original generated bytes embedded unchanged in SVG; native luminance filters supply neutral transparent recess/highlight detail.",
+      "reference": "../web/src/branding/original-paper-relief-concept.html",
+      "prompt": "../docs/governance/implementation/transparent-branding-2026-10-10/RELIEF_ARTWORK_PROMPT.json",
+      "previousAsset": "../web/src/assets/saqr-detailed-relief-v2.png",
+      "referenceNote": "The supplied saqr-selected-concept.html embeds the original saqr-paper-relief.png (37b9edc9ae5bee33433f36d537babc243a8e82211c50896e30365a3dc6794478). Lettering was not included in the generation.",
+      "format": "SVG with embedded generated RGBA PNG"
+    },
+    "applicationReliefSilhouette": {
+      "file": "../web/src/assets/saqr-detailed-relief-ring-free.png",
+      "format": "PNG",
+      "sha256": "336a27a70200c073acc6ccc7820920772d230abdcd8ffd438bca30c29cef96ae",
+      "dimensions": "1374x1145",
+      "mode": "RGBA",
+      "use": "Preserved historical paper-relief artwork from version 14.9; no longer rendered by the active application."
+    }
+  },
+  "poseLibrary": {
+    "method": "The complete approved white master sheet is the sole pose and appearance authority; active faded crop files remain removed.",
+    "file": "reference/al-hurr-master-benchmark.png",
+    "availablePoses": [
+      "side profile",
+      "front view",
+      "wings spread",
+      "gliding",
+      "banking turn",
+      "catch / landing",
+      "stooping dive",
+      "head detail"
+    ]
+  },
+  "knowledgeCenter": {
+    "officialReferences": [
+      {
+        "file": "reference/kc-official-front.webp",
+        "sha256": "c94ad4adcc445db46be8cdcf44e7b4597d428cf119e094e89faeb93ef9ee792d",
+        "dimensions": "1269x714",
+        "role": "Primary front geometry, facade proportions, full shell returns, glazing and supports."
+      },
+      {
+        "file": "reference/kc-official-side-night.jpg",
+        "sha256": "a8e8cfde05aabed34c21376521d8e381cad51660941edcc470cadd4496a62410",
+        "dimensions": "785x544",
+        "role": "Three-dimensional shell envelope, faceted exterior skin, deep soffit and end return."
+      },
+      {
+        "file": "reference/mbzuai-campus-buildings.png",
+        "sha256": "8d79ff3a377996ed2c02d2612c50c06e7096fb94c4272ce65ffd59685f162652",
+        "dimensions": "600x400",
+        "role": "Secondary MBZUAI building forms and campus context."
+      }
+    ],
+    "userStyleReference": {
+      "file": "reference/kc-shell-style-reference.webp",
+      "sha256": "b54a9187140550990d020452dfe7c34a9261a52337f94c003237e4fd2f32dabd",
+      "dimensions": "1536x1024",
+      "role": "Light walking-student mood, warm ivory atmosphere, airy watercolor/comic finish and spacious forecourt."
+    },
+    "invariants": [
+      "One continuous end-to-end timber shell begins low at the far left, sweeps across the whole facade and descends to the far right.",
+      "The honey timber underside and regular ribs remain visible across the crown and both side returns.",
+      "A thin slate-gray rim traces the full shell.",
+      "The tall gently sloping blue-green glass curtain wall has a fine dark mullion grid.",
+      "Pale angled V supports and the entry strip remain visible at ground level.",
+      "Trees and neighboring campus buildings stay secondary and do not hide either shell return.",
+      "The building must not become a generic stadium, detached roof canopy, round pavilion or dome."
+    ]
+  },
+  "composition": {
+    "signature": "Preserved portable master signatures: exact user-locked core and Newsreader Medium 500; descriptor separate. Current application lettering is defined by applicationLockup.",
+    "universityToMarket": "One full-bleed 3:1 scene with a single ground plane and perspective, Knowledge Center at left, supplier market at right and Al-Hurr flying through the central air corridor.",
+    "forbidden": [
+      "disconnected image panels",
+      "feathered or white fades",
+      "glow or vignette",
+      "diagram icons and connector lines",
+      "floating or misaligned buildings",
+      "generic warehouse clip art"
+    ],
+    "applicationLockup": "Fixed Cinzel Medium 500 at 20px and -.02em tracking. All four choices use the exact locked core pixels. Soft falcon and Reversed soft falcon share the same 74x62px centered mark behind the name. Large falcon and Reversed colors share the same 63.9326x54px mark beside the name, with a 6px gap and 64px minimum lockup height. Each reversed choice exchanges only the logo color pair independently of global palette Swap. Theme-derived light tints remain readable in dark mode. Wrappers remain transparent. Collapsed navigation retains the original 32px core without a name. Command decorative mark follows the reversed color role when chosen.",
+    "regionalCommand": "Warm professional desktop frame with a wider deep-navy UAE map left, approximately 64% of the Command field. Current case work sits above compact recent activity in the narrower right column; five specialist entry cards sit below. The starting map canvas is 20% shorter than the previous width-based height (272–416px depending on the desktop window, approximately 380px instead of 474px at the reviewed window size). Width and saved enlargement remain unchanged. The map shows all emirates, known counts, saved assignment routes and readable role markers. Full map motion includes scan sweep, beacons, moving connections, entry reveal and the complete contained Al-Hurr flight. Activity remains concise and time stamped. Visual movement does not establish live execution; recorded states remain authoritative.",
+    "commandSavedRecordSearch": {
+      "layout": "Recorded Command landing reuses the same right-aligned page-toolbar as Cases, Suppliers, Quotations and Evidence & knowledge: 460px maximum form width and 18px toolbar spacing. Shared selected-theme styling, labels, placeholder and Search button retained.",
+      "behavior": "Existing deterministic local saved-record search across accessible recorded cases, suppliers, quotations and permitted evidence; all regions, independently of map filters. Existing 320ms typing delay, immediate Enter/Search and supplier-aware destinations. Independent Command query/URL and unique input ID; results inline.",
+      "quality": "Explicit pending/error/empty states, latest-response guards and no AI/model calls. Search hidden in specialist workspaces and illustrative scenario. Existing buyer/navigation guards, token history and unknown usage remain unchanged.",
+      "approval": "docs/governance/implementation/command-saved-record-search-2026-10-16/APPROVED_SCOPE.json"
+    }
+  },
+  "wordmark": {
+    "text": "Saqr",
+    "invariants": [
+      "Exact Saqr spelling and exact locked core contour and negative spaces; no regeneration or stretching.",
+      "Fixed Cinzel Medium 500 at 20px and -.02em tracking. Image and name use opposite roles from the chosen palette, reversed by Swap. Dark mode uses light tints of the same two colors. No background plate.",
+      "Autonomous Sourcing Intelligence is a secondary Inter Semibold descriptor, separate from compact logos.",
+      "Original paper relief, generated relief variants and portable master signatures remain preserved as historical artwork. Active UI uses only the exact locked core PNG. Favicon unchanged."
+    ],
+    "applicationFont": {
+      "file": "../web/src/assets/fonts/Cinzel-Variable.ttf",
+      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "source": "https://github.com/google/fonts/tree/main/ofl/cinzel",
+      "license": "../web/src/assets/fonts/Cinzel-OFL.txt"
+    },
+    "applicationFinish": {
+      "scope": "Shared app, Settings and AI project navigation; existing Appearance logo previews.",
+      "falcon": "Original locked core mask and all four logo geometries retained. Theme-tinted paper fill with fine upper shadow and lower highlight for a subtle engraved finish; separate dark-mode edge tones. No generated or replacement artwork.",
+      "lettering": "Fixed Cinzel Medium 500, 20px, -.02em tracking and existing palette pairing remain unchanged.",
+      "command": "Only the selected specialist helper sentence is removed. Add 8px below Your sourcing specialists compared with the approved preview. Existing raised 25%-opacity ordinals, grey badge falcons, coloured role names and smaller avatar controls retained.",
+      "approval": "docs/governance/implementation/engraved-falcon-spacing-2026-10-16/APPROVED_SCOPE.json",
+      "interaction": {
+        "scope": "Existing shared sidebar Home link in app, Settings and AI project.",
+        "press": "Native CSS :active deepens the falcon engraving immediately. The selected reduced-animation logo variant has no movement or animated release. Saqr lettering and layout stay fixed.",
+        "reducedMotion": "The logo always uses immediate depth feedback only. OS and app-wide saved motion preferences remain unchanged and continue to govern other interface elements.",
+        "navigation": "Original Home anchor and existing busy/draft/modified-click behavior retained. No new action, provider call or product JavaScript.",
+        "approval": "docs/governance/implementation/logo-reduced-animation-2026-10-16/APPROVED_SCOPE.json"
+      }
+    }
+  },
+  "workspacePolicy": {
+    "activeFalconImageCount": 46,
+    "activeFalconImages": [
+      "reference/al-hurr-master-benchmark.png",
+      "saqr-university-to-market-al-hurr.png",
+      "../web/src/assets/al-hurr-v13-frame-01.webp",
+      "../web/src/assets/al-hurr-v13-frame-02.webp",
+      "../web/src/assets/al-hurr-v13-frame-03.webp",
+      "../web/src/assets/al-hurr-v14-between-01.webp",
+      "../web/src/assets/al-hurr-v13-frame-04.webp",
+      "../web/src/assets/al-hurr-v13-frame-05.webp",
+      "../web/src/assets/al-hurr-v14-between-02.webp",
+      "../web/src/assets/al-hurr-v13-frame-06.webp",
+      "../web/src/assets/al-hurr-v13-frame-07.webp",
+      "../web/src/assets/al-hurr-v14-between-03.webp",
+      "../web/src/assets/al-hurr-v13-frame-08.webp",
+      "../web/src/assets/al-hurr-v13-frame-09.webp",
+      "../web/src/assets/al-hurr-v14-between-04.webp",
+      "../web/src/assets/al-hurr-v13-frame-10.webp",
+      "../web/src/assets/al-hurr-v13-frame-11.webp",
+      "../web/src/assets/al-hurr-v14-between-05.webp",
+      "../web/src/assets/al-hurr-v13-frame-12.webp",
+      "../web/src/assets/al-hurr-v13-frame-13.webp",
+      "../web/src/assets/al-hurr-v14-between-06.webp",
+      "../web/src/assets/al-hurr-v13-frame-14.webp",
+      "../web/src/assets/al-hurr-v13-frame-15.webp",
+      "../web/src/assets/al-hurr-v14-between-07.webp",
+      "../web/src/assets/al-hurr-v13-frame-16.webp",
+      "../web/src/assets/al-hurr-v13-frame-17.webp",
+      "../web/src/assets/al-hurr-v14-between-08.webp",
+      "../web/src/assets/al-hurr-v13-frame-18.webp",
+      "../web/src/assets/al-hurr-v13-frame-19.webp",
+      "../web/src/assets/al-hurr-v13-frame-20.webp",
+      "../web/src/assets/al-hurr-v13-frame-21.webp",
+      "../web/src/assets/al-hurr-v13-frame-22.webp",
+      "../web/src/assets/al-hurr-v14-between-09.webp",
+      "../web/src/assets/al-hurr-v13-frame-23.webp",
+      "../web/src/assets/al-hurr-v13-frame-24.webp",
+      "../web/src/assets/al-hurr-v13-frame-25.webp",
+      "../web/src/assets/al-hurr-v13-frame-26.webp",
+      "../web/src/assets/al-hurr-v14-between-10.webp",
+      "../web/src/assets/al-hurr-v13-frame-27.webp",
+      "../web/src/assets/al-hurr-v13-frame-28.webp",
+      "saqr-signature.svg",
+      "saqr-signature-ivory.svg",
+      "saqr-paper-relief.png",
+      "../web/src/assets/saqr-core-icon.png",
+      "../web/src/assets/saqr-favicon.svg",
+      "../web/src/assets/saqr-detailed-relief-v1.png"
+    ],
+    "supersededAssets": "Superseded brand assets remain frozen in MoeIntel/AIBrain_2026_Fall under PROJECTS/ARCHIVE. They are historical and are not active Saqr assets.",
+    "buildRecord": "../docs/governance/implementation/SAQR_FALCON_LAYER_V13_4_2026-10-08.json",
+    "reviewPage": "Historical review retained in MoeIntel/AIBrain_2026_Fall: PROJECTS/REVIEWS/SAQR_BRAND_2026-10-06/BRAND.html",
+    "currentInterfaceReview": "Version 14.23: revision-15 compact badges remain. Approved revision-16 adds grouped starting examples and clearer Saved work, Working limits and Connection setup headings, aligned actions and saved-case continuation within Saved work. Existing forms, saved selections and drafts survive refreshes and switching. Brand 14.22 preserved exactly. docs/governance/implementation/workspace-support-formatting-2026-10-11/APPROVED_SCOPE.json"
+  },
+  "researchSources": [
+    {
+      "title": "Saker Falcon",
+      "publisher": "Environment Agency – Abu Dhabi",
+      "url": "https://www.ead.gov.ae/en/Discover-Our-Biodiversity/Birds/Saker-Falcon"
+    },
+    {
+      "title": "MBZUAI Media Center — Knowledge Center photograph",
+      "publisher": "Mohamed bin Zayed University of Artificial Intelligence",
+      "url": "https://mbzuai.ac.ae/news-events/media-center"
+    }
+  ],
+  "repositoryAuthority": {
+    "repository": "https://github.com/moeintel/saqr",
+    "path": "brand/BRAND_LOCK.json",
+    "migrated": "2026-10-06",
+    "note": "Location-only synchronization for the approved standalone private repository."
+  },
+  "interfaceSystem": {
+    "reference": {
+      "file": "reference/command-dashboard-reference.png",
+      "sha256": "54d1b2061e369680bc1dc32dacf58570084d3a2fd33130a2e121526468715e21",
+      "dimensions": "1672x941",
+      "role": "User-supplied inspiration for dark geographic depth, compact operating panels and luminous regional movement; not copied as a room scene."
+    },
+    "defaultProfile": "Precision · Light",
+    "visualGrammars": [
+      "Precision",
+      "Editorial",
+      "Command"
+    ],
+    "appearances": [
+      "Light",
+      "Dark"
+    ],
+    "invariants": [
+      "The regional map remains deep navy under every profile.",
+      "Five recommended Saqr portraits map to the five specialist roles. Users may choose any of 15 portraits or a role symbol; role names, responsibilities and authority remain unchanged.",
+      "Saved appearance choices persist across refresh.",
+      "Presentation choices do not alter data, permissions or sourcing behavior.",
+      "One desktop structure with a 1200px minimum canvas; small windows scroll instead of rearranging.",
+      "Full map motion is allowed within the map: scan, case beacons, assignment connections, entry reveal and a single falcon flight on entry or Replay. Recorded statuses remain authoritative; only scenario or confirmed-running markers breathe. Page chrome stays still except the small confirmed-work status dot on approved specialist cards. Personal or system reduced motion disables all map movement and colour transitions.",
+      "App and Settings share 72px icons-only / 224px expanded sidebar modes. The browser-local switch changes layout instantly and preserves current workspace and unsaved drafts; icons retain accessible labels and hover titles.",
+      "Current cases has a 64px top margin and smaller subdued labels. Command map sets the right-stack height; Recent activity meets its bottom edge, with the branded hero absorbing available space."
+    ],
+    "profileEffects": {
+      "Precision": "Inter headings · 24px page baseline · 16px panel padding · 7px corners",
+      "Editorial": "Source Serif headings · 26px page baseline · shared 16px panel padding and 7px corners",
+      "Command": "Inter headings · 22px page baseline · shared 16px panel padding and 7px corners",
+      "Reading scale": "Standard / Large / Larger add 0 / 2 / 4px to shared text and controls; natural rows accommodate the content.",
+      "Canvas": "Application surfaces and viewer chrome follow Light/Dark; the regional map retains #07141b.",
+      "Body text": "Main workspace and left navigation share 12px body / 11px support. Standard / Large / Larger retain 0 / 2 / 4px increments.",
+      "Settings roles": "Body, prose, inputs and data tables use the shared 12px body; support labels/controls 11px; section headings 15px. Shared text-scale increments retained; panels 7px corners and controls 5px."
+    }
+  },
+  "currentAgentNames": [
+    "Sourcing Brief Agent",
+    "Market Research Agent",
+    "Qualification Agent",
+    "Outreach & Negotiation Agent",
+    "Commercial Intelligence Agent"
+  ],
+  "roleNamingAuthority": "docs/governance/reference-v1.2/SOURCE_LOCK.json",
+  "projectViewerAppearance": {
+    "trigger": "Document appearance header button",
+    "palettes": [
+      "Prussian Oxblood",
+      "Slate Mandarin",
+      "Obsidian Copper"
+    ],
+    "storage": "saqr.projectAppearance.v1",
+    "scope": "Browser-local personal viewer; live preview, rollback on Cancel/Escape, explicit Save. No fine-tuning hierarchy or new authentication.",
+    "sharedDialog": "Shared compact nonmodal anchored Appearance panel, opening beside its trigger with no page-dimming backdrop. Outside click, keyboard focus leaving the panel, Cancel and Escape roll back previews. Document preferences remain independent of the outer app frame.",
+    "outerShell": "Saqr sidebar, logo style, palette and canvas follow main workspace browser preferences. Academic document appearance remains independent."
+  },
+  "mainWorkspaceAppearance": {
+    "trigger": "Command Appearance and Settings → Appearance → Personalize appearance",
+    "palettes": [
+      "Prussian Oxblood",
+      "Slate Mandarin",
+      "Obsidian Copper"
+    ],
+    "profileFields": [
+      "visual_style",
+      "appearance",
+      "text_scale",
+      "reduced_motion"
+    ],
+    "browserStorage": "saqr.workspaceAppearance.v1",
+    "readingLabels": "Default / Large / Larger, mapped directly to existing standard / large / larger profile values.",
+    "scope": "Shared compact no-scroll opening list; four original-core choices. Desktop placement, live preview, explicit Save and rollback retained. App, Settings and AI outer frame share the same transparent theme-colored logo. Backend profile fields unchanged.",
+    "localLogoStyles": {
+      "watermark-reversed": "Same 74x62px faint centered core as Soft falcon, with the logo color pair reversed. Replaces Compact.",
+      "watermark": "Original core enlarged and pale behind the name; unchanged.",
+      "large": "Exact original core at 54px tall beside fixed 20px name; 6px gap.",
+      "reversed": "Exact Large falcon geometry, exchanging the theme-derived falcon/name colors independently of global palette Swap."
+    },
+    "legacyLogoMigration": "Prior compact normalizes to watermark-reversed. Prior relief/relief-left still normalize to large. Other appearance values are retained. Earlier elegant/modern/unknown values normalize to the first choice, watermark-reversed."
+  },
+  "selectedConceptCopy": {
+    "route": "/?view=settings&workspace=personal&section=branding",
+    "file": "web/src/branding/selected-concept.html",
+    "original": "brand/saqr-relief-signature.html",
+    "preview": "Transparent original-core Large falcon beside fixed Cinzel 20px name in paired theme colors. Portable HTML embeds exact core pixels and original fonts; defaults to Prussian Oxblood and follows system dark mode.",
+    "sha256": "36e930193f1cfcaae74f2ef1d9c2de7f9eebbb92fab964bd022be1db44a47bbd",
+    "previous": {
+      "file": "web/src/branding/original-paper-relief-concept.html",
+      "sha256": "2ecfcd036f8c1d4fbbd9412c7c1b1719561f69efad01acead2b5521319d26f03"
+    }
+  },
+  "agentPersonas": {
+    "mapping": {
+      "Reem": "Sourcing Brief Agent",
+      "Emma": "Market Research Agent",
+      "Alex": "Qualification Agent",
+      "Moe": "Outreach & Negotiation Agent",
+      "Ethan": "Commercial Intelligence Agent"
+    },
+    "generation": "docs/governance/implementation/saqr-persona-badges-2026-10-10/GENERATION_PROMPTS.json",
+    "assetManifest": "docs/governance/implementation/saqr-persona-badges-2026-10-10/PERSONA_ASSETS.json",
+    "reference": "User-supplied AgentCTRL starter-agent screenshot and local AgentCTRL originals; selected Alex sample 2 as the style master.",
+    "invariants": [
+      "Professional stylized 3D human/robot characters share the selected Alex finish, proportions and lighting. Robotic anatomy varies coherently across half faces, optical eyes/ears, jaws/necks, hands and forearms. Every character has visible robotic anatomy, true transparent alpha and a Saqr falcon/Cinzel chest badge.",
+      "Printed compact cards place transparent portrait beside specialist role and actual recorded work; purpose remains available as title help. Human persona names are internal asset metadata and do not appear in cards, headings, accessibility labels or avatar option captions.",
+      "Use shared theme surfaces. Portrait selection never changes agent authority or sourcing logic.",
+      "Five role portraits are the defaults; an explicit role-symbol choice remains available."
+    ],
+    "compatibility": "Reuse accepted gen-1 through gen-15 preference IDs, with gen-2 retaining the Brief/Reem slot. Retired gen-16 through gen-20 display the new recommended face for that role without rewriting stored profile data. Explicit role-symbol selection remains authoritative.",
+    "optionCount": 15,
+    "regionalOptions": [
+      "Rashid — Emirati man",
+      "Maryam — Emirati woman",
+      "Karim — Levantine man",
+      "Dima — Levantine woman"
+    ],
+    "clothing": "Five portraits per existing palette: Prussian Oxblood, Slate Mandarin and Obsidian Copper. Shared neutral ivory/white and black permitted. Colors are intrinsic to each portrait; selection does not add theme-dependent image recoloring.",
+    "commandBadgeExperience": {
+      "layout": "Five borderless desktop badges with 30px row insets and 18px gaps. Default badge height about 234px. Each badge has 12px side insets; the portrait/name header retains its usable width. Existing transparent portrait and 15px uppercase Lilita role name, faint falcon and matching coloured step. Two centered case figures, compact animated status/open row, autonomy and connection row. Full task, UAE timestamp and case count move below the conversation. Each role has a distinct theme-aware accent, soft selected shadow and matching underline. The native workspace button covers the free badge surface; inspectors and avatar stay independent.",
+      "controls": [
+        "Existing 15-avatar or role-symbol picker",
+        "Current-case figure explanation, saved work and timestamps",
+        "Existing per-case limits inspector and case controls",
+        "Grouped connection setup inspector with Settings and refresh",
+        "Existing same-page workspace opens from its role, number or free badge surface through one labelled native button; independent inspectors and avatar controls remain accessible; edits survive switching and inspections"
+      ],
+      "authority": "Paused, Prepare only, Within limits and Set per case describe the existing saved-case permission. Display labels only. Commercial commitments remain buyer-only.",
+      "connections": "Grouped Connections plug with count of listed connection types. Setup is distinct from live health and permission; unknown, not-set and test-only states remain explicit and inspectable.",
+      "appearance": "Approved local Lilita One 400 for badge role names, top step numbers and metric figures only. Other card text uses existing About Inter. Shared three palettes, Light/Dark and reading scale. Map, logo, sidebar and global fonts unchanged. Workspace presentation follows the sharedWorkspaceExperience below; role tools retain their behavior.",
+      "work": "Working requires matching confirmed role, case processing and valid lease. Status movement communicates state without implying execution. Full current task and saved UAE time remain accessible.",
+      "scopeDots": "Existing preparation / permitted routine work / commercial commitment dots. Third stays empty. Active dots match the selected portrait outfit family; role symbols use UI palette. Colour changes never grant authority.",
+      "motion": "Confirmed execution loops its role icon and 1.4s working dots. Needs you uses a distinct 2.6s ring; Waiting a 6s clock; Ready a 3.5s ring; Queued a 3s lift. Saved draws a check once and Stopped settles pause bars once, without replaying unchanged records. Other role icons respond briefly to hover/focus; changed figures animate once. Quiet and OS reduced motion suppress all cues. Selected underline drifts left/right over 4.2s; it indicates selection only. Quiet and OS reduced motion keep it static.",
+      "figures": "Deterministic current-case counts from existing saved case views. Missing or stale data shows —. Successfully read unique pages exclude failed actions and excerpts. Checked excludes stale assessments. Offers count suppliers, not revisions. Open conditions count recorded fail/unknown/unresolved rows; no completeness, savings or scores inferred.",
+      "approval": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json",
+      "font": {
+        "file": "../web/src/assets/fonts/LilitaOne-Regular.ttf",
+        "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+        "license": "../web/src/assets/fonts/LilitaOne-OFL.txt"
+      },
+      "hover": "Whole free badge surface has a subtle per-role surface, tactile lift on hover/focus and a short press response. No hover underline. Native overlay button opens conversation choices; independent pencil, metrics, work, autonomy and connection inspectors remain accessible. Quiet and OS reduced motion suppress transforms."
+    },
+    "optionLabels": "Avatar 01 through Avatar 15, with existing descriptive captions; stored gen IDs and portrait choices remain unchanged.",
+    "sharedWorkspaceExperience": {
+      "layout": "Focused same-page workspace in the Saqr shell. Visible case-backed conversation choices, local search and New conversation precede chat. Existing case selection keeps its role work and saved history. Transparent selected portrait, About headings, compact role navigation and separate stable conversation/work scroll areas.",
+      "entry": "Command badge opens full-width saved conversation rows with title, area, actual state, timestamp and factual corner counts. Local search and New conversation keep their existing behavior. Cases without role work remain in Other saved cases; stopped cases remain reviewable. Opening or filtering makes no AI call.",
+      "controls": "Existing form IDs, validation, sources, avatar preferences, draft protection, stop/availability/message limits and role tools remain authoritative. Work, Setup, How it works and Saved shortcuts reveal sections in the right pane. Setup groups working limits, buyer authority and labelled connection status with Review and Configure actions. How it works shows a compact shared architecture and numbered role methods; the detailed Market Research Settings explanation remains unchanged.",
+      "appearance": "Existing themes, Light/Dark, reading scale and Quiet motion. About serif headings and Inter supporting text. Chat body starts at 12.5px plus reading scale; user icon and chosen assistant portrait; smaller satin K2 Horizon mark follows avatar outfit family.",
+      "approval": "docs/governance/implementation/workspace-setup-refinement-2026-10-11/APPROVED_SCOPE.json"
+    }
+  },
+  "introduction": {
+    "route": "/?view=about",
+    "entry": "Bare entry shows About unless Last workspace is selected. Direct workspace/case links retain their destination; Go to Command uses existing same-page navigation.",
+    "design": "Source Serif 4 700 30px/36px; Inter body 14px; 672px content, 448px flow and 40px highlight gap. Typography and layout apply only inside landing content.",
+    "appearance": "Uses the shared saved Saqr palette, light/dark, reading scale and falcon treatment. The top-right moon changes the existing saved appearance preference; no independent theme state.",
+    "provenance": "docs/governance/implementation/introduction-2026-10-10/approved-preview/TOKEN_PROVENANCE.json",
+    "shellPlacement": "Shared logo row retains its 12px top margin. Settings, About and AI project form the main sidebar tool group, followed by smaller commercial-authority and workspace-details notes. About follows Settings in the AI project navigation too.",
+    "label": "About",
+    "legacyRoute": "/?view=introduction remains accepted and is normalized to About"
+  },
+  "caseDeskExperience": {
+    "layout": "Shared paper case frame, About serif title and Inter supporting text; factual supplier/latest-offer/evidence counts. Existing five stages use chosen transparent portraits, Lilita stage names and palette role accents. Brief and next action first, then supplier position and recent activity. Working limits and full recorded workflow remain in disclosures. Forms, history, writing controls and sources are retained.",
+    "motion": "Only Command-confirmed role execution with a fresh lease loops work cues. Stopped has no working cue, changed comparisons retain historical status, user input has an attention ring. Quiet and OS reduced motion suppress cues.",
+    "controls": "Existing case actions, data destinations and form identities retained. Jump links open enclosing details; refresh restores open details; edits retain existing protection. Buyer authority and local sandbox limits unchanged.",
+    "approval": "docs/governance/implementation/case-desk-command-2026-10-11/APPROVED_SCOPE.json",
+    "composition": "Bounded desktop case overview matching Command and the agent desk: tinted title/facts hero, compact five-stage journey, aligned current-brief and next-step panels, grouped supplier/offers and recent activity, then existing controls and history. Generated family icons retain theme colors and click motion.",
+    "desktopSizing": "Case canvas 940–1240 px; agent dashboard 880–1180 px including inner padding. Content stops expanding on wide screens and retains a desktop minimum instead of switching to a mobile layout. Quiet and OS reduced motion are preserved."
+  },
+  "marketResearchConversation": {
+    "scope": "Research workspace presentation only; other specialist workspaces, Command map and buyer authority retained.",
+    "composition": "The shared rounded-message conversation and growing pill input sit beside the existing request, reviewed plan, real activity, findings and inline sources.",
+    "motion": "The shared three-dot pending bubble and one-time incoming message arrival respect Quiet and OS reduced motion. Real research actions and source/query details remain inspectable. No fake streaming, reasoning or progress.",
+    "records": "Rendering recorded findings uses no new model request. Existing cumulative allowance and internal-only review remain. Pause and settle the current request before goal corrections.",
+    "limits": "This presentation does not add arbitrary research Q&A, proactive execution, providers, connections or supplier sends."
+  },
+  "allAgentConversations": {
+    "composition": "All five open a bounded agent dashboard with the approved tinted hero and explicit New conversation action. Separate case-linked conversation and handover cards, saved-job records, specialist connection status and other existing cases precede the unchanged focused chat and working sheet.",
+    "motion": "A three-dot bubble appears only during real pending transport. New incoming messages arrive once; opening or refreshing saved history does not replay motion. A locally sent message animates once while sending; its saved echo does not animate again. Existing real research action cues remain. Quiet and OS reduced motion disable conversation motion. No fake streaming or reasoning.",
+    "navigation": "Branded Back to Command plus Your conversations; compact role selection within the saved case. The full Command badge surface opens its conversation chooser. Draft guards and per-role unsent request preservation retained.",
+    "conversation": "Existing Model Service, context, limits and no-action conversation APIs. Role-specific concise guidance asks at most two material questions. No new tool-calling chat backend or delegated authority.",
+    "portraitControls": "Passive portraits; one 24px pencil button per Command badge and workspace header. Accessible label, no visible Edit avatar text. Reply portraits follow saved personal selection.",
+    "keyboard": "Compact growing pill input and an integrated accessible arrow. Enter submits through the same validated form; Shift+Enter adds a line. Composition, held keys, busy/unavailable states and message limits retain their guards.",
+    "workPane": "Approved Working sheet: current saved result first, factual role-specific counts and up to three preview rows, one next review action, retained tools in place. Work, How it works, Setup and Saved remain reachable at the foot of the same panel. Switching hides existing sections without replacing form nodes. Sources open inline and return to the previous review position. The business/technical method renderer is shared with Settings. No research method or authority change.",
+    "k2": "Small satin gradient Powered by K2 Horizon header mark in the selected avatar outfit family. Reply captions use quiet text with the actual saved/runtime model in the title. Unavailable and non-K2 models are not relabelled as configured K2.",
+    "messages": "All five agents and both chat paths use shared rounded incoming/outgoing messages with passive selected portraits. Quiet captions retain saved model identity and UAE time; header keeps the outfit-coloured Horizon patch. Sources, stale context, failures, stopped records and escaped prose remain available.",
+    "approval": "docs/governance/implementation/conversation-redesign-2026-10-11/APPROVED_SCOPE.json",
+    "workingSheet": {
+      "functionalSymbols": "Ten generated transparent line assets under web/src/assets/work-icons; CSS alpha masks inherit the current role colour. No extra agent illustration.",
+      "presentation": "Quiet paper surface, compact serif title, restrained thematic detail, one visible view at a time; desktop target and existing reading preferences.",
+      "data": "Saved records only. Stale checks are excluded from current fit. Earlier research and offers remain labelled and accessible. Supplier statements, missing currency and buyer assumptions remain separate.",
+      "approval": "docs/governance/implementation/agent-working-sheet-2026-10-11/APPROVED_SCOPE.json"
+    },
+    "entry": "One sourcing case remains the durable record. A real chat and a saved job have distinct counts and timestamps. Cards show the case reference, current brief version and recorded conversation context. Explicit direct starts and handovers are saved in the audit log; legacy origin is unknown rather than inferred. Handovers reuse the case and confer no authority. Opening the desk or a saved item makes no model request.",
+    "dashboard": "Conversation cards show status, origin and last message time. Jobs show their case, saved time and current/earlier/unknown context. Search covers titles and case references. AI/search/mailbox setup uses existing health signals; role document types and shared case evidence are shown without advertising unimplemented integrations."
+  },
+  "iconLibrary": {
+    "version": "1.2",
+    "atlas": "../web/src/icon-library/art/saqr-icon-family-v1.png",
+    "sha256": "61e8256372fe3a0713234146e7a4dac5c862fe179c9a2313cbdefa7b321b61f9",
+    "dimensions": "1374x1145",
+    "mode": "RGBA",
+    "count": 30,
+    "catalog": "../web/src/icon-library/index.html",
+    "renderer": "../web/src/icon-library/icons.js",
+    "colors": "Main strokes and drawn accents inherit the existing workspace palette variables; catalog dark variants lift both toward the shared ivory for contrast. No model calls or saved appearance changes.",
+    "placement": "Matching main sidebar and AI project outer sidebar; matching Settings icons; Command role/connection/status cues; all five agent sheets, setup/method sections and conversation chooser. Brand, avatar, autonomy, utility arrows/close/edit and map artwork remain purpose-built.",
+    "source": "Generated in one sheet with built-in image generation; original PNG preserved byte-for-byte. SVG views select drawings and apply colors while retaining source alpha; geometry remains raster artwork.",
+    "approval": "docs/governance/implementation/icon-family-2026-10-11/APPROVED_SCOPE.json",
+    "motion": {
+      "file": "../web/src/icon-library/motion.js",
+      "behavior": "One 540–880ms meaning-specific gesture per click. Repeat or Replay restarts cleanly; native button keyboard activation follows the same path. Quiet/shared reduced-motion class and OS reduced motion suppress playback. No loops, model calls, work-progress claims or appearance preference writes.",
+      "approval": "docs/governance/implementation/icon-click-motion-2026-10-11/APPROVED_SCOPE.json"
+    },
+    "application": {
+      "helper": "../web/src/icon-library/application.js",
+      "styles": "../web/src/icon-library/application.css",
+      "approval": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json",
+      "behavior": "One native capture listener plays approved one-shot gestures without delaying actions. Every repeated SVG gets unique IDs. Shared palette variables and dark-mode contrast apply. Confirmed-work role motion and state labels remain gated by existing saved execution truth; Quiet and OS reduced motion suppress playback."
+    }
+  },
+  "usageAnalyst": {
+    "name": "Usage Analyst",
+    "entry": "Always below Settings in the main, Settings and AI project shells",
+    "design": "Approved reference composition with existing selected portraits, role symbols, themes and reading preferences",
+    "authority": "Read-only deterministic utility; five specialist roles remain",
+    "data": "Recorded scoped model attempts including failures and explicit retries; partial and unknown usage remain visible",
+    "approval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json",
+    "navigation": {
+      "destination": "Peer workspace at ?view=usage with the main Command/Cases/Suppliers sidebar and an active Usage Analyst entry directly below Settings",
+      "header": "Existing portfolio workspace header using the selected visual profile",
+      "compatibility": "Previous Settings usage links open the same workspace; navigation guards and browser history retained",
+      "data": "Existing recorded usage, filters, portraits, themes and quality checks preserved",
+      "approval": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/APPROVED_SCOPE.json"
+    }
+  }
+}

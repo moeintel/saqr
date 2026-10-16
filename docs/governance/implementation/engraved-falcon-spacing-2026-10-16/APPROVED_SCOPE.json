@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-16",
+  "approval": "User approved the engraved falcon and helper removal, adding: keep a bit of space between Your sourcing specialists and the agent numbers.",
+  "changes": [
+    "Remove only the selected Command specialist helper sentence.",
+    "Add 8px margin below the specialist heading, compared with the reviewed preview.",
+    "Apply the exact reviewed engraving CSS to the original falcon in shared navigation and existing logo preview tiles; keep Saqr lettering fixed.",
+    "Record the approved finish in brand authority, preserving the previous authority."
+  ],
+  "preserve": [
+    "Five specialist roles, data and actions",
+    "Numbers lifted by 8px, at 25% opacity",
+    "Grey agent falcons, coloured role names, small top-right avatar edit buttons",
+    "Selected theme, logo geometry and source pixels",
+    "Real token data, history and unknown usage",
+    "All existing quality controls"
+  ],
+  "excluded": [
+    "Backend changes",
+    "Runtime data writes",
+    "Live AI calls",
+    "New assets, generated imagery or frameworks",
+    "Archival signature/export redesign",
+    "Commit or push"
+  ],
+  "verification": [
+    "Focused existing frontend tests",
+    "npm run check",
+    "npm test",
+    "npm run build",
+    "Read-only UI checks including dark/light, selected palette and four existing logo variants",
+    "Read-only token projection and saved preference equality"
+  ],
+  "backup_files": [
+    "web/src/brand-home.css",
+    "web/src/cases/desk.js",
+    "web/src/agents/badges.css",
+    "web/src/agents/badges.js",
+    "web/tests/brand-core.test.js",
+    "brand/BRAND_LOCK.json"
+  ]
+}

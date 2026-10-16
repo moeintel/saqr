@@ -50,6 +50,7 @@ from saqr.contracts.schemas import (
 from saqr.controls.access import AccessService, Principal
 from saqr.controls.identity import AuthSettings, IdentityService
 from saqr.contracts.schemas import AgentConversationInput
+from saqr.contracts.search import SearchScope, SearchError
 from saqr.workflows.agent_conversation import converse
 from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
@@ -769,78 +770,18 @@ def create_app(
     @app.get("/api/search", response_model=PortfolioSearchResponse)
     def portfolio_search(
         repository: Repo,
-        q: str = Query(min_length=2, max_length=200),
-        data_class: DataClass = "recorded",
-        region: Region | None = None,
-        stage: Stage | None = None,
-        state: PortfolioState | None = None,
-        type: SearchType = "all",
-        case_id: str | None = None,
-        limit: int = Query(default=8, ge=1, le=20),
-    ) -> dict[str, Any]:
-        filters = {
-            "data_class": data_class, "region": region, "stage": stage,
-            "state": state, "q": q, "case_id": case_id, "limit": limit,
-        }
+        q: str = Query(max_length=4000),
+        data_class: DataClass = "recorded", region: Region | None = None,
+        stage: Stage | None = None, state: PortfolioState | None = None,
+        type: SearchType = "all", case_id: str | None = None,
+        limit: int = Query(default=5, ge=1, le=20),
+        cursor: str | None = Query(default=None, max_length=2000),
+    ):
+        scope = SearchScope(data_class=data_class, region=region, stage=stage, state=state, case_id=case_id)
         try:
-            with repository.database.read_snapshot():
-                results = {
-                    "cases": repository.portfolio(**filters),
-                    "suppliers": repository.portfolio_suppliers(**filters),
-                    "quotations": repository.portfolio_quotations(**filters),
-                    "knowledge": repository.portfolio_knowledge(**filters),
-                }
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
-        selected = set(results) if type == "all" else {type}
-        def snippet(value: Any) -> str | None:
-            if value in (None, ""):
-                return None
-            text = " ".join(str(value).split())
-            return text[:237] + "…" if len(text) > 240 else text
-
-        projections = {
-            "cases": lambda item: {
-                key: item.get(key) for key in (
-                    "id", "case_id", "title", "category", "jurisdiction",
-                    "data_label", "updated_at", "execution", "location", "destination",
-                )
-            },
-            "suppliers": lambda item: {
-                key: item.get(key) for key in (
-                    "id", "case_id", "name", "case_title", "website", "data_label",
-                    "updated_at", "identity_status", "destination",
-                )
-            },
-            "quotations": lambda item: {
-                **{key: item.get(key) for key in (
-                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
-                    "item_type", "data_label", "created_at", "received_at", "revision",
-                    "currency", "unit_price", "destination",
-                )},
-                "snippet": snippet(
-                    item.get("body") or item.get("subject") or item.get("terms")
-                ),
-            },
-            "knowledge": lambda item: {
-                **{key: item.get(key) for key in (
-                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
-                    "claim_key", "source_label", "data_label", "observed_at",
-                    "valid_until", "freshness_warning", "destination",
-                )},
-                "snippet": snippet(item.get("passage") or item.get("value")),
-            },
-        }
-        groups = {
-            name: [projections[name](item) for item in result["items"]]
-            if name in selected else []
-            for name, result in results.items()
-        }
-        return {
-            "as_of": utc_now(), "data_class": data_class, "query": q.strip(),
-            "groups": groups,
-            "totals": {name: result["total"] if name in selected else 0 for name, result in results.items()},
-        }
+            return repository.search(q=q, scope=scope, type=type, limit=limit, cursor=cursor)
+        except SearchError as exc:
+            return JSONResponse(status_code=exc.status, content={"code": exc.code, "detail": str(exc)})
 
     @app.get("/api/authority-template")
     def authority_template() -> dict[str, Any]:

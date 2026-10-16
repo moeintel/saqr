@@ -1,6 +1,7 @@
 import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261011-icon-placement';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
 import { renderAgentPanel } from "../agents/workspace.js?v=20261011-icon-placement";
+import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from "../components/saved-search.js?v=20261016-review-fixes";
 import {
   caseBucket,
   currentTitle,
@@ -364,6 +365,7 @@ function normalizeView(view, loadError) {
     healthError: view?.healthError || null,
     agentDetail: view?.agentDetail || null,
     badgeRecords: view?.badgeRecords || {},
+    searchState: view?.searchState || null,
     playFalcon: view?.playFalcon === true && !view?.reducedMotion,
     reducedMotion: view?.reducedMotion === true,
     expandedMap: view?.expandedMap === true,
@@ -632,11 +634,16 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
     ? `${explicitRegions} region-specific ${explicitRegions === 1 ? "case" : "cases"}. UAE-wide cases have no assigned emirate.`
     : `${regions[options.region] || 0} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases in ${options.region}.`;
 
-  return `<section class="command-home" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Sourcing command">
+  const savedSearch = options.mode === "recorded" ? `<section id="command-saved-search" class="command-saved-search portfolio-workspace" aria-label="Search saved sourcing records"${options.agent !== "all" ? " hidden" : ""}>
+    ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]}, "command-search-input")}
+  </section>` : "";
+
+  return `<section class="command-home" data-search-active="${Boolean(options.agent === "all" && normalizeSearchQuery(options.searchState?.query))}" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Sourcing command">
 
     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2><p>Start a focused task. Your case and its evidence stay together.</p></div></header><div class="staff-grid">${agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])).join("")}</div>
+    ${savedSearch}
+    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2></div></header><div class="staff-grid">${agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])).join("")}</div>
     ${options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`}</section>
     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}${renderMapControls("compact")}</div>

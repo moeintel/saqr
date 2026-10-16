@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-16",
+  "approval": "User replied ok to the shared search rebuild preview at http://127.0.0.1:64355/index.html.",
+  "goal": "One consistent deterministic saved-record search across Command, Cases, Suppliers, Quotations and Evidence & knowledge; exact destinations and complete reachable permitted results.",
+  "approved": [
+    "Shared controller and renderer, active search mode, immediate stale-result invalidation, cancellation and explicit 15-second timeout/retry",
+    "Typed case, supplier, quotation revision, reply and evidence targets with URL reload/Back support and no replacement for unavailable records",
+    "Five results per group followed by truthful cursor pagination; changed-data/access detection",
+    "Explicit shared scope, Unicode NFC and trimmed 2\u2013200 codepoint validation, fixture/unknown/expiry labels and accessible contrast/focus",
+    "Remove duplicate initial Cases overview read; preserve previous source and validate in isolation before application"
+  ],
+  "required_synchronization": [
+    "Search API contract/repository",
+    "All five frontend search mounts and exact-target navigation",
+    "Cache versions, focused regression tests and brand implementation record"
+  ],
+  "exclusions": [
+    "No AI calls, paid services, new search provider or index",
+    "No SQLite schema migration, runtime data or token ledger changes",
+    "No expansion to private evidence, all historical quotation revisions or reviewed replies in the search corpus",
+    "No changes to specialist conversation search, Settings search, role names, research methods, controlled actions or buyer authority",
+    "No phone/tablet work; no commit or push"
+  ],
+  "preservation": "The candidate copied all pre-existing tracked and nonignored untracked source. Only approved changed files may be applied after checksum verification. Runtime fixtures stay outside the source tree."
+}

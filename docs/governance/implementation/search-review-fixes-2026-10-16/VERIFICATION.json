@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-16",
+  "status": "Applied; final source matches isolated tested candidate",
+  "approved_scope": "R1-R3 from independent review only, including required validity display synchronization",
+  "tests": {
+    "backend_passed": 524,
+    "frontend_passed": 386,
+    "failed": 0,
+    "syntax_check": "passed",
+    "build": "passed",
+    "backend_warning": "Existing Starlette TestClient/httpx deprecation only"
+  },
+  "independent_review": {
+    "status": "No remaining blocker found in bounded fixes",
+    "main_recheck": "Independent review artifact retained locally outside the repository.",
+    "source_inspector_recheck": "Independent review artifact retained locally outside the repository.",
+    "register_recheck": "Independent review artifact retained locally outside the repository."
+  },
+  "closed": {
+    "R1": "Boot/Back/Forward share guarded parsing/loading. Current failures show a focused unavailable destination, hide previous editable case and close its inspector. Stale failures ignored; new edits preserved with matching prior URL.",
+    "R2": "UTC instants determine expiry across search, portfolio, source inspector and evidence register. Date-only/timezone-free UTC interpretation retained. Malformed/missing validity stays explicit and inspectable. No stored date rewrite.",
+    "R3": "Same explicit whitespace union plus NFC and codepoint validation; all five active-state mounts use it, including whitespace-only queries."
+  },
+  "browser": {
+    "exact_links": 25,
+    "tabs": 5,
+    "evidence_paging": "8 of 8 unique on each tab",
+    "valid_forward_reload": "passed",
+    "unavailable_history": "passed in isolated and product browser",
+    "timezone_search_and_opened_source": "past +04 expired and future -04 valid; warnings agree",
+    "unreadable_legacy_source": "Register and inspector open with original passage, raw unreadable date and explicit warning",
+    "unicode_query_allfive": "passed",
+    "whitespace_only_overview": "passed",
+    "product_console_errors": 0,
+    "restored": "Command, Sharjah map, empty query, Command/light theme"
+  },
+  "preservation": {
+    "usage_unchanged": true,
+    "preferences_unchanged": true,
+    "cases_unchanged": true,
+    "source_files_preserved_or_reviewed": 2636,
+    "all_applied_source_matches_candidate": true,
+    "unrelated_source_unchanged": true,
+    "live_app_ai_calls": 0,
+    "paid_services": false,
+    "runtime_fixtures_copied_to_product": false,
+    "database_schema_changed": false,
+    "commit_or_push": false,
+    "runtime_totals": "Not included in source control; complete before/after evidence retained in the local checkpoint."
+  },
+  "limits": [
+    "Offline and desktop verification; no provider/model calls.",
+    "Existing search corpus, permission boundaries, buyer controls and research methods retained.",
+    "No production readiness, phone/tablet or large-concurrency performance claim."
+  ],
+  "backup": "Retained locally outside the repository."
+}

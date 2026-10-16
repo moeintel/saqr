@@ -1,0 +1,54 @@
+{
+  "at_time": "2026-10-16T12:00:00+00:00",
+  "date_policy": "Date-only and timezone-free values mean midnight/time in UTC, matching the existing EvidenceInput contract; no end-of-day extension or stored-value rewrite.",
+  "cases": [
+    {
+      "value": "2026-10-16T13:00:00+04:00",
+      "state": "expired"
+    },
+    {
+      "value": "2026-10-16T10:00:00-04:00",
+      "state": "valid_until"
+    },
+    {
+      "value": "2026-10-16T16:00:00+04:00",
+      "state": "expired"
+    },
+    {
+      "value": "2026-10-16T12:00:00Z",
+      "state": "expired"
+    },
+    {
+      "value": "2026-10-16T12:00:01+00:00",
+      "state": "valid_until"
+    },
+    {
+      "value": "2026-10-16",
+      "state": "expired"
+    },
+    {
+      "value": "2026-10-17",
+      "state": "valid_until"
+    },
+    {
+      "value": "2026-10-16T10:00:00",
+      "state": "expired"
+    },
+    {
+      "value": "2026-10-16 14:00:00",
+      "state": "valid_until"
+    },
+    {
+      "value": null,
+      "state": "unknown"
+    },
+    {
+      "value": "not-a-date",
+      "state": "unknown"
+    },
+    {
+      "value": "2026-02-30",
+      "state": "unknown"
+    }
+  ]
+}

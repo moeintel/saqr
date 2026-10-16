@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-16",
+  "approval": "User selected the already reviewed reduced-animation logo variant: no i meant for the logo choice i choose reduced animatin.",
+  "before": "Logo has immediate pressed shading, 1px movement and 160ms release when motion is enabled.",
+  "after": "Logo has immediate pressed shading only, with no movement or animated release, regardless of global motion setting.",
+  "changes": [
+    "Remove only the logo-specific normal-motion media block from shared brand CSS.",
+    "Retain the native Home link, light/dark engraving and fixed lettering.",
+    "Synchronize brand authority and preserve the previous version.",
+    "Rebuild static assets and run focused/full frontend checks."
+  ],
+  "preserve": [
+    "App-wide saved Signature motion preference; Appearance panel cancelled without saving.",
+    "Selected palettes, logo geometry and theme",
+    "Existing agent cards, 25% numbers and 8px heading spacing",
+    "Existing Home navigation guards and keyboard behavior",
+    "Real token history, unknown usage and all quality checks"
+  ],
+  "exclusions": [
+    "New motion toggle or preference field",
+    "Changes to other app animations",
+    "Backend changes or runtime data writes",
+    "Live AI calls",
+    "Commit or push"
+  ]
+}

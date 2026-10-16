@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-16",
+  "status": "Applied after isolated checks passed",
+  "backend": {
+    "command": "PYTHONPATH=src UV_NO_SYNC=1 uv run pytest -c pyproject.toml",
+    "passed": 511,
+    "failed": 0,
+    "warning": "Existing Starlette TestClient/httpx deprecation"
+  },
+  "frontend": {
+    "syntax_check": "passed",
+    "passed": 368,
+    "failed": 0,
+    "build": "passed"
+  },
+  "browser": {
+    "five_pages": "Shared query/scope, exactly three visible real-data search results, no unrelated overview in active search",
+    "exact_targets": "15 case/supplier/current-quotation destination checks in isolation, exact saved source/reply/historical-quotation reload checks, product quotation ID/focus and Back verified",
+    "pagination": "All 61 authorized matches reachable in each of four groups in offline integration tests; eight-source continuation verified in isolated browser",
+    "themes": "Precision/Editorial/Command \u00d7 Light/Dark; helper contrast minimum 6.318:1; no horizontal overflow at tested desktop size",
+    "errors": 0,
+    "restored": "Command, Sharjah map, empty query, selected Command/light theme"
+  },
+  "preservation": {
+    "usage_unchanged": true,
+    "theme_preferences_unchanged": true,
+    "case_list_unchanged": true,
+    "unrelated_source_unchanged": true,
+    "all_applied_source_matches_tested_candidate": true,
+    "runtime_fixtures_copied_to_product": false,
+    "live_app_ai_calls": 0,
+    "paid_services": false,
+    "commit_or_push": false,
+    "runtime_totals": "Not included in source control; complete before/after evidence retained in the local checkpoint."
+  },
+  "findings": {
+    "F01": "Immediate invalidation, cancellation and race guards",
+    "F02": "Typed exact evidence identity and provenance/expiry",
+    "F03": "Truthful group cursor continuation with changed-data/access checks",
+    "F04": "Missing explicit supplier/record fails with no replacement",
+    "F05": "Focus destinations and live search announcements",
+    "F06": "Search mode hides unrelated overview; Clear restores it",
+    "F07": "Theme-aware accessible helper and warning colors",
+    "F08": "Shared NFC trimmed codepoint validation",
+    "F09": "Human excerpts and truthful fixture/record labels",
+    "F10": "One initial Cases summary/list read"
+  },
+  "limits": [
+    "Existing corpus boundaries retained: latest quotation per supplier, needs-review replies, reusable supported/supplier-stated evidence. Historical quote links remain exact-openable but search scope was not expanded.",
+    "Cursor continuation refreshes if the matching projected set or access changes; it does not silently merge different datasets.",
+    "Backend candidate selection reuses deterministic repository scans; no large-scale performance claim.",
+    "Desktop verification only. Passing tests does not establish production readiness."
+  ],
+  "backup": "Retained locally outside the repository."
+}

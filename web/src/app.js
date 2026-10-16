@@ -1,4 +1,5 @@
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261015-shared-shell';
+import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261016-review-fixes';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261016-review-fixes';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261011-icon-placement';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
@@ -6,26 +7,26 @@ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, m
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-working-sheet';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
-import { api } from "./api.js?v=20261010-agents";
+import { api } from "./api.js?v=20261016-search-rebuild";
 import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261015-shared-shell";
+import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261016-review-fixes";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-icon-placement";
-import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261011-icon-placement";
+import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
 import {
   decisionState,
   label,
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
-import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261009-integration-repairs";
+import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261016-review-fixes-2";
 import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-icon-placement";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261011-case-desk";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261015-shared-shell";
 import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
-import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261015-shared-shell";
+import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261016-review-fixes";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 import {usageDefaults,usageSummaryCsv,renderUsageWorkspace,findUsageCall} from './components/usage-analyst.js?v=20261015-shared-shell';
@@ -60,8 +61,9 @@ const state = {
   usageNotice:null, usageReturnFocus:null,
   sidebarCasesExpanded: false,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
-  portfolioSummary: null, portfolioData: null, portfolioSearch: null,
-  portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
+  commandSummary: null, recordTarget: null,
+  portfolioSummary: null, portfolioData: null, portfolioLoading:false,
+  portfolioError: null, portfolioDataClass: "recorded",
   portfolioRegion: "", portfolioStage: "", portfolioState: "", portfolioActivity: null,
   portfolioPageNotice: null,
   lastPortfolioSuccess: null, pollFailures: 0, nextPollAt: 0,
@@ -72,7 +74,8 @@ const state = {
 const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
 let toastTimer;
 let sourceReturnFocus;
-let portfolioSearchTimer;
+let closingSourceForNavigation=false;
+let savedSearch;
 let deskLeaseTimer;
 let mapExperience;
 let workspaceAppearance;
@@ -289,7 +292,7 @@ async function savePersonalSetting(key, rawValue) {
 function updateWorkspaceHeader() {
   const stage=state.page==='case'&&state.tab.startsWith('agent-')?state.tab.slice(6):state.page==='desk'?state.deskAgent:null;
   const agentName=AGENTS.find(agent=>agent.stage===stage)?.name;
-  const command=sourcingDeskHeading(state.cases,{mode:state.deskMode,summary:state.portfolioSummary,loadError:state.loadError});
+  const command=sourcingDeskHeading(state.cases,{mode:state.deskMode,summary:state.commandSummary,loadError:state.loadError});
   syncWorkspaceHeader(document,workspaceHeading({...state,agentName},command));
 }
 
@@ -383,7 +386,7 @@ function syncBadgeMotion(rendered = false) {
   for (const stage of badgeStateSnapshots.keys()) if (!currentStages.has(stage)) badgeStateSnapshots.delete(stage);
 }
 function refreshBadgeFigures() {
-  const cases=state.deskMode==='recorded'?(state.portfolioSummary?.items||state.cases):SCENARIO_CASES;
+  const cases=state.deskMode==='recorded'?(state.commandSummary?.items||state.cases):SCENARIO_CASES;
   const records=currentBadgeRecords(cases);
   for(const agent of agentPortfolio(cases)) {
     const card=$('desk-workspace').querySelector(`.staff-badge[data-agent-stage="${agent.stage}"]`);
@@ -401,7 +404,7 @@ function refreshBadgeFigures() {
 }
 async function loadBadgeRecords() {
   if(state.deskMode!=='recorded'||!(state.page==='desk'||inlineAgentCase()))return;
-  const cases=state.portfolioSummary?.items||state.cases;
+  const cases=state.commandSummary?.items||state.cases;
   const current=[...new Map(agentPortfolio(cases).flatMap(a=>a.current?[[a.current.item.id,a.current.item]]:[])).values()];
   const ids=new Set(current.map(item=>item.id));
   for(const id of Object.keys(state.badgeRecords))if(!ids.has(id))delete state.badgeRecords[id];
@@ -426,7 +429,7 @@ function renderBadgeDetails({ focus = false } = {}) {
   if (!panel) return;
   const activeId = panel.contains(document.activeElement) ? document.activeElement.id : null;
   const detail = state.agentBadgeDetail;
-  const cases = state.deskMode === 'recorded' ? state.portfolioSummary?.items || state.cases : SCENARIO_CASES;
+  const cases = state.deskMode === 'recorded' ? state.commandSummary?.items || state.cases : SCENARIO_CASES;
   const caseRecords = state.current ? state.cases.map(c => c.id === state.current.id ? state.current : c) : state.cases;
   panel.hidden = !detail;
   panel.innerHTML = renderAgentBadgeDetails(detail, {
@@ -446,7 +449,7 @@ function renderBadgeContext() {
   const host=$('command-agent-context');
   if(!host)return;
   if(AGENTS.some(agent=>agent.stage===state.deskAgent)){host.innerHTML='';return;}
-  const cases=state.portfolioSummary?.items||state.cases;
+  const cases=state.commandSummary?.items||state.cases;
   const agent=agentPortfolio(cases).find(a=>a.stage===state.deskAgent);
   const html=renderAgentContext(agent,{health:state.health,unavailable:Boolean(state.loadError||state.portfolioError),detail:state.agentBadgeDetail});
   if(host.innerHTML!==html) {
@@ -546,9 +549,12 @@ function renderDeskAgent() {
   }
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
+  if ($("command-saved-search")) $("command-saved-search").hidden = state.deskAgent !== "all";
+  $("desk-workspace").querySelector(".command-home").dataset.searchActive=String(sharedSearchVisible() && getSavedSearch().active());
   document.documentElement.dataset.researchFocus = String(state.deskAgent === "research");
   document.documentElement.dataset.agentFocus = String(AGENTS.some(agent=>agent.stage===state.deskAgent));
   restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails(); updateWorkspaceHeader();
+  if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
 }
 function renderDesk({ playFalcon = false } = {}) {
   updateWorkspaceHeader();
@@ -565,8 +571,8 @@ function renderDesk({ playFalcon = false } = {}) {
   const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
   saveAgentStartDraft();
   $("workspace-content").append($("case-workspace"));
-  const cases = state.deskMode === "recorded" && state.portfolioSummary
-    ? state.portfolioSummary.items
+  const cases = state.deskMode === "recorded" && state.commandSummary
+    ? state.commandSummary.items
     : state.cases;
   $("desk-workspace").innerHTML = renderSourcingDesk(cases, {
     filter: state.filter,
@@ -577,13 +583,14 @@ function renderDesk({ playFalcon = false } = {}) {
     caseId: state.deskCase,
     mode: state.deskMode,
     loadError: state.loadError || state.portfolioError,
-    summary: state.portfolioSummary,
+    summary: state.commandSummary,
     launchCases: state.cases,
     activity: state.portfolioActivity,
     preferences: state.preferences?.values,
     health: state.health, healthAt: state.healthAt, healthError: state.healthError,
     agentDetail: state.agentBadgeDetail,
     badgeRecords: currentBadgeRecords(cases),
+    searchState: getSavedSearch().state,
     playFalcon: flightPlaying,
     reducedMotion: motionIsReduced(),
     expandedMap: mapOpen,
@@ -612,7 +619,7 @@ async function refreshCases({ silent = false } = {}) {
   try {
     const cases = await api.listCases();
     const changed = JSON.stringify(cases) !== JSON.stringify(state.cases);
-    const previousPortfolio = portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const previousPortfolio = portfolioContentFingerprint([state.commandSummary, state.portfolioActivity]);
     const previousPortfolioError = state.portfolioError;
     state.cases = cases;
     const [summaryResult, activityResult] = await Promise.allSettled([
@@ -620,15 +627,15 @@ async function refreshCases({ silent = false } = {}) {
       api.portfolioActivity({ data_class: "recorded", limit: 8 }),
     ]);
     if (summaryResult.status === "fulfilled") {
-      state.portfolioSummary = summaryResult.value;
-      state.lastPortfolioSuccess = state.portfolioSummary.as_of;
+      state.commandSummary = summaryResult.value;
+      state.lastPortfolioSuccess = state.commandSummary.as_of;
       state.portfolioError = null;
     } else {
       state.portfolioError = summaryResult.reason.message;
     }
     if (activityResult.status === "fulfilled") state.portfolioActivity = activityResult.value;
     else if (!state.portfolioError) state.portfolioError = activityResult.reason.message;
-    const portfolioChanged = previousPortfolio !== portfolioContentFingerprint([state.portfolioSummary, state.portfolioActivity]);
+    const portfolioChanged = previousPortfolio !== portfolioContentFingerprint([state.commandSummary, state.portfolioActivity]);
     const errorChanged = previousPortfolioError !== state.portfolioError || previousLoadError !== null;
     state.loadError = null;
     if (changed || !state.hydrated) renderNavigation();
@@ -680,6 +687,9 @@ function renderCase() {
   $("refresh-notice").hidden = true;
 }
 function showPage(page) {
+  if($("evidence-drawer").open){closingSourceForNavigation=true;$("evidence-drawer").close();}
+  savedSearch?.cancel();
+  if(page!=="case")state.recordTarget=null;
   if (page !== "desk" && !(page === "case" && state.tab.startsWith("agent-"))) mapExperience?.stop();
   state.page = page;
   document.documentElement.dataset.page = page;
@@ -694,7 +704,7 @@ function showPage(page) {
   } else if ($("desk-workspace").contains($("case-workspace"))) $("workspace-content").append($("case-workspace"));
   $("desk-workspace").hidden = page !== "desk" && !embedded;
   $("case-workspace").hidden = page !== "case";
-  $("secondary-workspace").hidden = !["settings", "usage", ...PORTFOLIO_PAGES].includes(page);
+  $("secondary-workspace").hidden = !["settings", "usage", "unavailable", ...PORTFOLIO_PAGES].includes(page);
   renderNavigation();
   updateWorkspaceHeader();
   const destination = page === "case" ? "desk" : page;
@@ -707,7 +717,11 @@ function updateUrl(mode = "replace") {
   if (state.page === "case" && state.current) {
     params.set("case", state.current.id); params.set("view", state.tab);
     if ((state.tab === "suppliers" || state.tab.startsWith("agent-")) && state.supplier) params.set("supplier", state.supplier);
-    if (inlineAgentCase() && state.deskRegion !== "all") params.set("region", state.deskRegion);
+    const target=state.recordTarget;
+    if(target?.kind==='evidence')params.set('evidence',target.evidence_id);
+    if(target?.kind==='quotation')params.set('quotation',target.quotation_id);
+    if(target?.kind==='reply')params.set('message',target.message_id);
+    if (inlineAgentCase() && state.deskRegion !== "all") params.set("map_region", state.deskRegion);
   } else {
     params.set("view", state.page);
     if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
@@ -715,20 +729,22 @@ function updateUrl(mode = "replace") {
       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
       if (state.systemCaseId) params.set("case_id", state.systemCaseId);
     }
-    if (PORTFOLIO_PAGES.has(state.page)) {
-      if (state.portfolioQuery) params.set("q", state.portfolioQuery);
-      if (state.portfolioDataClass !== "recorded") params.set("data_class", state.portfolioDataClass);
-      if (state.portfolioRegion) params.set("region", state.portfolioRegion);
-      if (state.portfolioStage) params.set("stage", state.portfolioStage);
-      if (state.portfolioState) params.set("state", state.portfolioState);
+    if (sharedSearchVisible()) {
+      const search=getSavedSearch();const query=normalizeSearchQuery(search.state.query);
+      if(query)params.set('q',query);
+      if(state.portfolioDataClass!=='recorded')params.set('data_class',state.portfolioDataClass);
+      if(state.portfolioRegion)params.set('region',state.portfolioRegion);
+      if(state.portfolioStage)params.set('stage',state.portfolioStage);
+      if(state.portfolioState)params.set('state',state.portfolioState);
+      if(state.deskRegion!=='all')params.set('map_region',state.deskRegion);
     }
     if (state.page === "desk") {
       if (state.deskMode !== "recorded") params.set("mode", state.deskMode);
-      if (state.deskRegion !== "all") params.set("region", state.deskRegion);
+      if (state.deskRegion !== "all") params.set("map_region", state.deskRegion);
       if (state.deskAgent !== "all") params.set("agent", state.deskAgent);
       if (state.deskAgent !== "all" && state.agentEntry === "new") params.set("entry","new");
       if (state.deskCase !== "all") params.set("selected_case", state.deskCase);
-      if (state.filter !== "All") params.set("state", state.filter);
+      if (state.filter !== "All") params.set("map_state", state.filter);
     }
   }
   if(mode === "push") navigationIndex += 1;
@@ -740,6 +756,7 @@ function openDesk(navigate = true) {
   if (navigate) state.deskAgent = "all";
   state.current = null; state.supplier = null; state.workflowExpanded = false; state.dirty = false;
   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
+  if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
   window.scrollTo(0, 0);
   if (state.deskAgent !== "all") focusAgentWorkspace();
   else $("workspace").focus({ preventScroll: true });
@@ -762,15 +779,78 @@ function handleIntroductionGo(event) {
   event.preventDefault(); openDesk();
 }
 function applyDeskParams(params) {
-  state.deskMode = params.get("mode") === "scenario" ? "scenario" : "recorded";
-  state.deskRegion = params.get("region") || "all";
-  state.deskAgent = params.get("agent") || "all";
-  state.agentEntry = params.get("entry") === "new" ? "new" : "lobby";
-  state.deskCase = params.get("selected_case") || "all";
-  state.filter = validDeskFilter(params.get("state"));
+  state.deskMode=params.get('mode')==='scenario'?'scenario':'recorded';
+  const legacyMap=params.get('view')==='desk' && /^[A-Z]/.test(params.get('region')||'');
+  state.deskRegion=params.get('map_region')||(legacyMap?params.get('region'):null)||'all';
+  state.deskAgent=params.get('agent')||'all';state.agentEntry=params.get('entry')==='new'?'new':'lobby';
+  state.deskCase=params.get('selected_case')||'all';
+  state.filter=validDeskFilter(params.get('map_state')||(params.get('view')==='desk'?params.get('state'):null));
+  restoreSearch(params.get('q')||'',{data_class:params.get('data_class')||'recorded',region:legacyMap?null:params.get('region'),stage:params.get('stage'),state:params.get('view')==='desk'&&['All','Needs you','In progress','Ready','Waiting'].includes(params.get('state'))?null:params.get('state')});
 }
 function validDeskFilter(value) {
   return ["All", "Needs you", "In progress", "Ready", "Waiting"].includes(value) ? value : "All";
+}
+function sharedSearchVisible() {
+  return PORTFOLIO_PAGES.has(state.page) || (state.page === "desk" && state.deskMode === "recorded" && state.deskAgent === "all");
+}
+function getSavedSearch() {
+  savedSearch ||= createSavedSearchController({read:(query,params,options)=>api.search(query,params,options),onChange:renderSharedSearch});
+  return savedSearch;
+}
+function searchScope() {
+  return {data_class:state.portfolioDataClass,region:state.portfolioRegion||null,stage:state.portfolioStage||null,state:state.portfolioState||null,case_id:null};
+}
+function restoreSearch(query,scope) {
+  const value={...searchDefaults(),...scope};
+  state.portfolioDataClass=value.data_class==='fixture'?'fixture':'recorded';
+  state.portfolioRegion=value.region||'';state.portfolioStage=value.stage||'';state.portfolioState=value.state||'';
+  getSavedSearch().restore(query,{...value,data_class:state.portfolioDataClass});
+}
+function renderSharedSearch() {
+  if(!sharedSearchVisible())return;
+  const search=getSavedSearch();updateUrl('replace');
+  const host=state.page==='desk'?$('desk-workspace'):$('secondary-workspace');
+  const root=host.querySelector('[data-saved-search]');if(!root)return;
+  root.querySelector('[data-search-workspace]').hidden=!search.active();
+  const results=root.querySelector('[data-search-results]');
+  const focus=document.activeElement;
+  const pendingFocus=focus?.closest('[data-search-results]')?.contains(focus) || (focus===$('workspace') && ['ready','empty','failed'].includes(search.state.status));
+  results.innerHTML=renderSearchResults(search.state);
+  results.setAttribute('aria-busy',String(['loading','loadingMore'].includes(search.state.status)));
+  root.closest(state.page==='desk'?'.command-home':'.portfolio-workspace').dataset.searchActive=String(search.active());
+  if(pendingFocus)results.querySelector('[data-search-heading]')?.focus({preventScroll:true});
+}
+function handleSavedSearchInput(event) {
+  if(!event.target.matches('[data-saved-search-input]'))return false;
+  getSavedSearch().change(event.target.value,searchScope());
+  if(!getSavedSearch().active() && PORTFOLIO_PAGES.has(state.page)) refreshPortfolio({preserve:false}).catch(()=>{});
+  return true;
+}
+function handleSavedSearchSubmit(event) {
+  if(!event.target.matches('[data-saved-search-form]'))return false;
+  event.preventDefault();getSavedSearch().change(String(new FormData(event.target).get('q')||''),searchScope(),{immediate:true});return true;
+}
+function handleSavedSearchScope(event) {
+  if(!event.target.closest('[data-search-scope]'))return false;
+  const data=new FormData(event.target.form);
+  state.portfolioDataClass=data.get('data_class');state.portfolioRegion=data.get('region');state.portfolioStage=data.get('stage');state.portfolioState=data.get('state');
+  state.portfolioData=null;
+  getSavedSearch().change(getSavedSearch().state.query,searchScope(),{immediate:true});return true;
+}
+async function handleSavedSearchClick(event) {
+  const button=event.target.closest('[data-search-clear],[data-search-retry],[data-search-more],[data-search-target]');if(!button)return false;
+  if(button.hasAttribute('data-search-clear')) {
+    getSavedSearch().change('',searchScope());
+    if(PORTFOLIO_PAGES.has(state.page))await refreshPortfolio({preserve:false}).catch(()=>{});
+    else renderDesk();
+    const input=(state.page==='desk'?$('desk-workspace'):$('secondary-workspace')).querySelector('[data-saved-search-input]');input?.focus();
+  } else if(button.hasAttribute('data-search-retry')) await getSavedSearch().submit();
+  else if(button.dataset.searchMore)await getSavedSearch().more(button.dataset.searchMore);
+  else {
+    try {const target=JSON.parse(button.dataset.searchTarget);await openCase(target.case_id,'desk',true,target.supplier_id||null,target);}
+    catch(error){showError(error);}
+  }
+  return true;
 }
 function renderPortfolioPage() {
   const active = document.activeElement;
@@ -779,9 +859,9 @@ function renderPortfolioPage() {
   const scrollY = window.scrollY;
   $("secondary-workspace").innerHTML = renderPortfolioWorkspace(
     state.page,
-    { summary: state.portfolioSummary, data: state.portfolioData, search: state.portfolioSearch },
+    { summary: state.portfolioSummary, data: state.portfolioData },
     {
-      query: state.portfolioQuery, error: state.portfolioError,
+      searchState: getSavedSearch().state, error: state.portfolioError, loading:state.portfolioLoading,
       dataClass: state.portfolioDataClass, region: state.portfolioRegion,
       stage: state.portfolioStage, state: state.portfolioState,
       pageNotice: state.portfolioPageNotice,
@@ -795,7 +875,8 @@ function renderPortfolioPage() {
   }
   window.scrollTo(0, scrollY);
 }
-async function refreshPortfolio({ query = state.portfolioQuery, preserve = true, append = false } = {}) {
+async function refreshPortfolio({ preserve = true, append = false } = {}) {
+  if(getSavedSearch().active()){renderPortfolioPage();return;}
   const page = state.page;
   if (!PORTFOLIO_PAGES.has(page)) return;
   const cursor = append ? state.portfolioData?.next_cursor : null;
@@ -803,7 +884,7 @@ async function refreshPortfolio({ query = state.portfolioQuery, preserve = true,
   const epoch = state.openEpoch;
   const sequence = ++portfolioLoadSequence;
   const previousContent = portfolioContentFingerprint([
-    state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+    state.portfolioSummary, state.portfolioData,
   ]);
   const previousError = state.portfolioError;
   const params = {
@@ -811,18 +892,17 @@ async function refreshPortfolio({ query = state.portfolioQuery, preserve = true,
     stage: state.portfolioStage, state: state.portfolioState, limit: 50,
   };
   portfolioRequests += 1;
+  state.portfolioLoading=true;
+  if(!preserve)renderPortfolioPage();
   try {
     const pageParams = append ? { ...params, cursor } : params;
     const summaryPromise = append ? Promise.resolve(state.portfolioSummary) : api.portfolio(params);
-    const dataPromise = page === "cases" ? api.portfolio(pageParams)
+    const dataPromise = page === "cases" ? (append ? api.portfolio(pageParams) : summaryPromise)
       : page === "suppliers" ? api.portfolioSuppliers(pageParams)
         : page === "quotations" ? api.portfolioQuotations(pageParams)
           : api.portfolioKnowledge(pageParams);
-    const searchPromise = !append && query.trim().length >= 2
-      ? api.search(query.trim(), { ...params, limit: 20 })
-      : Promise.resolve(append ? state.portfolioSearch : null);
-    const [summary, data, search] = await Promise.all([summaryPromise, dataPromise, searchPromise]);
-    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence) return;
+    const [summary, data] = await Promise.all([summaryPromise, dataPromise]);
+    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence || getSavedSearch().active()) return;
     state.portfolioSummary = summary;
     if (append) {
       const merged = new Map();
@@ -836,46 +916,50 @@ async function refreshPortfolio({ query = state.portfolioQuery, preserve = true,
       state.portfolioData = data;
       state.portfolioPageNotice = null;
     }
-    state.portfolioSearch = search;
     state.portfolioError = null;
     state.lastPortfolioSuccess = summary.as_of;
     state.pollFailures = 0;
     state.nextPollAt = 0;
     const contentChanged = previousContent !== portfolioContentFingerprint([
-      state.portfolioSummary, state.portfolioData, state.portfolioSearch,
+      state.portfolioSummary, state.portfolioData,
     ]);
     if (!preserve || contentChanged || previousError !== state.portfolioError) renderPortfolioPage();
   } catch (error) {
-    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence) return;
+    if (epoch !== state.openEpoch || state.page !== page || sequence !== portfolioLoadSequence || getSavedSearch().active()) return;
+    state.portfolioLoading=false;
     state.portfolioError = error.message;
     if (!preserve || !state.portfolioData) state.portfolioData = null;
     if (!preserve || previousError !== state.portfolioError) renderPortfolioPage();
     throw error;
   } finally {
+    if(sequence===portfolioLoadSequence)state.portfolioLoading=false;
     portfolioRequests -= 1;
   }
 }
 async function openPortfolio(page, navigate = true, options = {}) {
   if (!PORTFOLIO_PAGES.has(page)) return;
   if (navigate && !canNavigate()) return;
-  ++state.openEpoch;
+  const epoch=++state.openEpoch;
   state.current = null;
   state.supplier = null;
-  if (Object.hasOwn(options, "query")) state.portfolioQuery = options.query || "";
+  const query=Object.hasOwn(options,"query")?options.query||"":getSavedSearch().state.query;
   if (Object.hasOwn(options, "dataClass")) state.portfolioDataClass = options.dataClass === "fixture" ? "fixture" : "recorded";
   if (Object.hasOwn(options, "region")) state.portfolioRegion = options.region || "";
   if (Object.hasOwn(options, "stage")) state.portfolioStage = options.stage || "";
   if (Object.hasOwn(options, "state")) state.portfolioState = options.state || "";
   state.portfolioData = null;
-  state.portfolioSearch = null;
   state.portfolioPageNotice = null;
+  if(Object.hasOwn(options,"mapRegion"))state.deskRegion=options.mapRegion||"all";
+  restoreSearch(query,searchScope());
   showPage(page);
   updateUrl(navigate ? "push" : "replace");
   $("secondary-workspace").innerHTML = '<div class="desk-loading" role="status">Loading recorded sourcing state…</div>';
-  try { await refreshPortfolio({ preserve: false }); }
+  try { if(getSavedSearch().active()){renderPortfolioPage();await getSavedSearch().submit();}else await refreshPortfolio({ preserve: false }); }
   catch { /* The portfolio renderer shows the bounded failure state. */ }
+  if(epoch!==state.openEpoch || state.page!==page)return;
   window.scrollTo(0, 0);
-  $("workspace").focus({ preventScroll: true });
+  const heading=getSavedSearch().active() ? $("secondary-workspace").querySelector("[data-search-heading]") : null;
+  (heading||$("workspace")).focus({ preventScroll: true });
 }
 async function openSettings(tab="personal", navigate=true, caseId=null, section="") {
   if(section==='usage')return openUsage(navigate,caseId);
@@ -1170,13 +1254,17 @@ function handleSettingsSubmit(form) {
   if(operations[kind]) settingsMutation('Research record saved.',operations[kind]);
 }
 
-async function openCase(id, requested = "desk", navigate = true, supplierId = null) {
+async function openCase(id, requested = "desk", navigate = true, supplierId = null, recordTarget = null) {
   if (navigate && !canNavigate()) return;
   const epoch = ++state.openEpoch;
   const editEpoch = state.editEpoch;
   const [data, knowledge] = await Promise.all([api.getCase(id), api.getKnowledge(id)]);
   if (epoch !== state.openEpoch) return;
   if (editEpoch !== state.editEpoch) { toast("Navigation paused because you started editing. Your edits are still here."); return; }
+  const target=recordTarget||(supplierId?{kind:'supplier',case_id:id,supplier_id:supplierId}:null);
+  const resolved=target?validateRecordTarget(data,target):null;
+  if(resolved){if(recordTarget)requested=resolved.tab;supplierId=resolved.supplier;}
+  state.recordTarget=recordTarget;
   const sameCase = state.current?.id === id;
   state.current = { ...data, reusable_knowledge: knowledge.candidates };
   state.tab = aliases[requested] || requested;
@@ -1186,8 +1274,58 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
   if (inlineAgentCase()) focusAgentWorkspace(); else window.scrollTo(0, 0);
   await refreshCases({ silent: true });
-  const target = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
-  if (target) revealCaseSection(target);
+  if(epoch!==state.openEpoch || state.current?.id!==id)return;
+  const targetSection = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
+  if (targetSection) revealCaseSection(targetSection);
+  $('workspace-title').setAttribute('tabindex','-1');
+  if(recordTarget) revealRecordTarget(recordTarget);
+  else if(!inlineAgentCase()){$('workspace-title').setAttribute('tabindex','-1');$('workspace-title').focus({preventScroll:true});}
+}
+async function openCaseLocation(params) {
+  const requestedUrl = location.href;
+  const editEpoch = state.editEpoch;
+  let epoch = ++state.openEpoch;
+  try {
+    applyDeskParams(params);
+    const target = recordTargetFromParams(params);
+    const request = openCase(params.get("case"), params.get("view") || params.get("tab") || "desk", false, params.get("supplier"), target);
+    epoch = state.openEpoch;
+    await request;
+    if (epoch === state.openEpoch && editEpoch !== state.editEpoch && location.href === requestedUrl) updateUrl("replace");
+  } catch (error) {
+    if (epoch !== state.openEpoch || location.href !== requestedUrl) return;
+    if (editEpoch !== state.editEpoch) {
+      updateUrl("replace");
+      toast("Navigation paused because you started editing. Your edits are still here.");
+      return;
+    }
+    showRecordUnavailable(error);
+  }
+}
+function showRecordUnavailable(error) {
+  ++state.openEpoch;
+  state.current = null;
+  state.supplier = null;
+  state.recordTarget = null;
+  state.workflowExpanded = false;
+  state.dirty = false;
+  showPage("unavailable");
+  $("global-error").hidden = true;
+  $("refresh-notice").hidden = true;
+  $("secondary-workspace").innerHTML = `<section class="saved-search-error" role="alert"><h2 tabindex="-1" data-record-unavailable>Requested record is unavailable</h2><p>${escape(error.message || "The saved record could not be opened.")}</p><p>Use the sidebar to return to saved work.</p></section>`;
+  $("secondary-workspace").querySelector("[data-record-unavailable]").focus();
+}
+
+function revealRecordTarget(target) {
+  if(target.kind==='evidence') {
+    const source=state.current.evidence.find(item=>item.id===target.evidence_id);
+    openSource(renderEvidenceSource(source,state.current),null);
+    const heading=$("evidence-detail").querySelector("h2");heading?.setAttribute("tabindex","-1");heading?.focus({preventScroll:true});return;
+  }
+  const selector=target.kind==='quotation'?`[data-quotation-id="${CSS.escape(target.quotation_id)}"]`:target.kind==='reply'?`[data-message-id="${CSS.escape(target.message_id)}"]`:'#supplier-detail h2';
+  const node=$('tab-content').querySelector(selector);
+  if(node){for(let p=node.parentElement;p&&p!==$('tab-content');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;node.setAttribute('tabindex','-1');node.scrollIntoView({block:'center'});node.focus({preventScroll:true});}
+  else $('workspace-title').focus({preventScroll:true});
 }
 function revealCaseSection(id) {
   const target = $(id);
@@ -1732,13 +1870,17 @@ function bindEvents() {
   $("secondary-workspace").addEventListener("click", async (event) => {
     const button = event.target.closest("button,[data-settings-page]");
     if (!button) return;
+    if(await handleSavedSearchClick(event))return;
     if(button.matches("[data-usage-action],[data-usage-agent],[data-usage-category],[data-usage-case],[data-usage-call],[data-usage-breakdown],[data-usage-open-case]")) {try{await handleUsageClick(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
     if(button.dataset.settingsPage)event.preventDefault();
     if (button.dataset.settingsPage) {state.settingsNotice=null;await openSettings(null,true,state.systemCaseId,button.dataset.settingsPage);return;}
     if (button.dataset.settingsAction) {try{await handleSettingsAction(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
     if (button.dataset.action === "portfolio-retry") { refreshPortfolio({ preserve: false }).catch(() => {}); return; }
     if (button.dataset.action === "portfolio-more") { refreshPortfolio({ append: true }).catch(() => {}); return; }
-    if (button.dataset.case) { openCase(button.dataset.case, button.dataset.view || "desk", true, button.dataset.supplier || null).catch(showError); return; }
+    if (button.dataset.case) {
+      const target=button.dataset.evidence?{kind:'evidence',case_id:button.dataset.case,evidence_id:button.dataset.evidence}:button.dataset.quotation?{kind:'quotation',case_id:button.dataset.case,supplier_id:button.dataset.supplier,quotation_id:button.dataset.quotation}:button.dataset.message?{kind:'reply',case_id:button.dataset.case,supplier_id:button.dataset.supplier,message_id:button.dataset.message}:null;
+      openCase(button.dataset.case,button.dataset.view||'desk',true,button.dataset.supplier||null,target).catch(showError);return;
+    }
     if (button.dataset.systemCase) { await openSettings("administration", true, button.dataset.systemCase,"operations"); return; }
     if (button.dataset.page) {
       const workspace = button.dataset.page === "research" ? "academic" : button.dataset.page === "system" ? "administration" : "personal";
@@ -1747,28 +1889,18 @@ function bindEvents() {
     if (button.dataset.action === "load-demo") {loadDemo(button);return;}
     if (button.dataset.settingKey) await savePersonalSetting(button.dataset.settingKey,button.dataset.settingValue);
   });
-  $("secondary-workspace").addEventListener("submit", (event) => {
-    if (!event.target.matches(".portfolio-search")) return;
-    event.preventDefault();
-    clearTimeout(portfolioSearchTimer);
-    state.portfolioQuery = new FormData(event.target).get("q").trim();
-    updateUrl("replace");
-    refreshPortfolio().catch(() => {});
-  });
+  $("secondary-workspace").addEventListener("submit",handleSavedSearchSubmit);
   $("secondary-workspace").addEventListener("input", (event) => {
     if(event.target.id === "settings-search") {
       state.settingsSearch=event.target.value;
       $("settings-navigation").innerHTML=renderSettingsNavigation(state.settingsPage,state.settingsSearch,state.session.principal.roles);return;
     }
-    if (event.target.id !== "portfolio-search-input") return;
-    clearTimeout(portfolioSearchTimer);
-    state.portfolioQuery = event.target.value;
-    updateUrl("replace");
-    portfolioSearchTimer = setTimeout(() => refreshPortfolio().catch(() => {}), 320);
+    handleSavedSearchInput(event);
   });
   $("secondary-workspace").addEventListener("change", (event) => {
     if(event.target.matches("[data-usage-filter]")) {filterUsage(event.target.dataset.usageFilter,event.target.value);return;}
     if(event.target.matches("[data-settings-case]")) {openSettings("administration",true,event.target.value||null,"operations");return;}
+    if(handleSavedSearchScope(event))return;
     if (!event.target.closest(".portfolio-filters")) return;
     const form = event.target.form;
     state.portfolioDataClass = form.elements.data_class.value;
@@ -1776,15 +1908,17 @@ function bindEvents() {
     state.portfolioStage = form.elements.stage.value;
     state.portfolioState = form.elements.state.value;
     state.portfolioData = null;
-    state.portfolioSearch = null;
-    state.portfolioPageNotice = null;
+      state.portfolioPageNotice = null;
+    restoreSearch(getSavedSearch().state.query,searchScope());
     updateUrl("replace");
     refreshPortfolio({ preserve: false }).catch(() => {});
   });
   bindAgentPersonas();
   $('desk-workspace').addEventListener('input',event=>{if(event.target.id==='agent-conversation-search')filterAgentConversations(event.target);});
+  $("desk-workspace").addEventListener("input", handleSavedSearchInput);
   $("desk-workspace").addEventListener("click", async (event) => {
     if (event.target.closest("#case-workspace")) return;
+    if(await handleSavedSearchClick(event))return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
     if(control.dataset.agentConversations) {openAgentConversations(control.dataset.agentConversations);return;}
     if(control.dataset.agentNew) {
@@ -1800,7 +1934,7 @@ function bindEvents() {
         } else { state.deskAgent=stage; renderDeskAgent(); updateUrl('push'); }
       }
       const same = state.agentBadgeDetail?.kind === control.dataset.agentInfo && state.agentBadgeDetail?.stage === control.dataset.infoAgent;
-      const cases=state.portfolioSummary?.items||state.cases;
+      const cases=state.commandSummary?.items||state.cases;
       const caseId=control.dataset.infoCase||state.current?.id||agentPortfolio(cases).find(a=>a.stage===stage)?.current?.item.id||'';
       state.agentBadgeDetail = same ? null : {kind:control.dataset.agentInfo, stage, caseId};
       badgeReturnFocus = `[data-agent-info="${control.dataset.agentInfo}"][data-info-agent="${control.dataset.infoAgent}"]`;
@@ -1820,7 +1954,7 @@ function bindEvents() {
     if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
     if (control.dataset.case) {
       try {
-        await openCase(control.dataset.case, control.dataset.view || "desk");
+        await openCase(control.dataset.case, control.dataset.view || "desk", true, control.dataset.supplier || null);
         if(control.dataset.agentJob && state.current?.id===control.dataset.case && state.tab===control.dataset.view && !state.dirty) {
           if(state.tab==='agent-research')openWorkSection($('research-work-scroll'),'research-saved-tools');
           else openSource(renderSavedJob(state.current,control.dataset.agentJob),null);
@@ -1833,6 +1967,7 @@ function bindEvents() {
       state.deskMode = control.dataset.deskMode;
       state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all"; state.deskCase = "all";
       renderDesk(); updateUrl("replace");
+      if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
     }
     else if (control.dataset.deskCase) { state.deskCase = control.dataset.deskCase; state.deskRegion = "all"; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
@@ -1870,6 +2005,7 @@ function bindEvents() {
     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
   });
   $("desk-workspace").addEventListener("change", (event) => {
+    if(handleSavedSearchScope(event))return;
     if (event.target.id === 'badge-authority-case' && state.agentBadgeDetail) {
       state.agentBadgeDetail.caseId = event.target.value; renderBadgeDetails();
       $('badge-authority-case')?.focus({preventScroll:true}); return;
@@ -1890,6 +2026,7 @@ function bindEvents() {
   });
   $("desk-workspace").addEventListener("submit", (event) => {
     if (event.target.closest("#case-workspace")) return;
+    if (handleSavedSearchSubmit(event)) return;
     if(event.target.id==='agent-direct-form') {
       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
       if(state.busy)return;state.busy=true;button.disabled=true;
@@ -1982,7 +2119,7 @@ function bindEvents() {
     mutation(event.submitter,form,async()=>{await api.controlResearch(state.current.id,payload);$('evidence-drawer').close();await refreshCurrent();toast('Allowance updated. Research continues only when you choose Continue.');});
   });
   $("close-drawer").addEventListener("click", () => $("evidence-drawer").close());
-  $("evidence-drawer").addEventListener("close", () => { const replacement=sourceReturnFocus?.dataset.researchSource?document.querySelector(`[data-research-source="${CSS.escape(sourceReturnFocus.dataset.researchSource)}"]`):sourceReturnFocus?.dataset.researchDetail?document.querySelector(`[data-research-detail="${CSS.escape(sourceReturnFocus.dataset.researchDetail)}"]`):null;(sourceReturnFocus?.isConnected?sourceReturnFocus:replacement||$('agent-heading'))?.focus({preventScroll:true});sourceReturnFocus=null; });
+  $("evidence-drawer").addEventListener("close", () => { if(closingSourceForNavigation){closingSourceForNavigation=false;sourceReturnFocus=null;return;} if(state.recordTarget?.kind==='evidence'){state.recordTarget=null;updateUrl('replace');$('workspace-title').focus({preventScroll:true});} const replacement=sourceReturnFocus?.dataset.researchSource?document.querySelector(`[data-research-source="${CSS.escape(sourceReturnFocus.dataset.researchSource)}"]`):sourceReturnFocus?.dataset.researchDetail?document.querySelector(`[data-research-detail="${CSS.escape(sourceReturnFocus.dataset.researchDetail)}"]`):null;(sourceReturnFocus?.isConnected?sourceReturnFocus:replacement||$('agent-heading'))?.focus({preventScroll:true});sourceReturnFocus=null; });
   $("dismiss-error").addEventListener("click", () => ($("global-error").hidden = true));
   $('settings-dialog').addEventListener('cancel',event=>{event.preventDefault();closeSettingsDialog();});
   $('settings-dialog').addEventListener('input',()=>{state.settingsDirty=true;});
@@ -2009,11 +2146,11 @@ function bindEvents() {
     navigationIndex=event.state?.saqrIndex ?? navigationIndex;
     const params = new URL(location.href).searchParams; const id = params.get("case");
     if (shouldShowIntroduction(params, state.preferences?.values)) openIntroduction(false);
-    else if (id) { applyDeskParams(params); openCase(id, params.get("view") || "desk", false, params.get("supplier")).catch(showError); }
+    else if (id) openCaseLocation(params);
     else if (params.get("view")==="usage") openUsage(false,params.get("case_id"));
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
       query: params.get("q") || "", dataClass: params.get("data_class"),
-      region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+      region: params.get("region"), stage: params.get("stage"), state: params.get("state"), mapRegion:params.get("map_region"),
     });
     else if (["system", "research", "settings"].includes(params.get("view"))) {
       const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
@@ -2053,7 +2190,7 @@ function observedMotion(previous, fresh) {
   };
 }
 async function poll() {
-  if (state.page === "about" || state.busy || document.hidden || pollInFlight || portfolioRequests) return;
+  if (["about", "unavailable"].includes(state.page) || state.busy || document.hidden || pollInFlight || portfolioRequests || (sharedSearchVisible() && getSavedSearch().active())) return;
   if (Date.now() < state.nextPollAt) return;
   pollInFlight = true;
   try {
@@ -2117,11 +2254,11 @@ async function boot() {
   await refreshCases();
   const params = new URL(location.href).searchParams; const id = params.get("case");
   if (shouldShowIntroduction(params, state.preferences.values)) openIntroduction(false);
-  else if (id && state.cases.some((item) => item.id === id)) { applyDeskParams(params); await openCase(id, params.get("view") || params.get("tab") || "desk", false, params.get("supplier")); }
+  else if (id) await openCaseLocation(params);
   else if (params.get("view")==="usage") await openUsage(false,params.get("case_id"));
   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
     query: params.get("q") || "", dataClass: params.get("data_class"),
-    region: params.get("region"), stage: params.get("stage"), state: params.get("state"),
+    region: params.get("region"), stage: params.get("stage"), state: params.get("state"), mapRegion:params.get("map_region"),
   });
   else if (["system", "research", "settings"].includes(params.get("view"))) {
     const workspace = params.get("view") === "system" ? "administration" : params.get("view") === "research" ? "academic" : params.get("workspace") || "personal";
@@ -2136,4 +2273,8 @@ async function boot() {
   if(requestHandoff(params)&&!state.busy) $("request-dialog").showModal();
   state.hydrated = true; $("app").setAttribute("aria-busy", "false"); setInterval(poll, 3000);
 }
-boot().catch((error) => { showError(error); $("app").setAttribute("aria-busy", "false"); });
+boot().catch((error) => {
+  showError(error);
+  if(new URLSearchParams(location.search).has("case") && state.session?.authenticated && $("workspace-title")) showRecordUnavailable(error);
+  $("app").setAttribute("aria-busy", "false");
+});
