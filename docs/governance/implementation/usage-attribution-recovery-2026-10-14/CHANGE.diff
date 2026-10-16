@@ -1,0 +1,401 @@
+--- before/README.md
++++ after/README.md
+@@ -103,3 +103,5 @@
+ The view performs local database reads, with no model call or paid dependency. Summary CSV contains counts and coverage only. Existing case grants, research quality gates, request limits and budget reconciliation policies remain in force. No automatic retries or sixth specialist are introduced.
+ 
+ The canonical Usage Analyst route is `?view=usage`. Earlier Settings usage links open the same workspace, including case context. Existing navigation guards and browser Back/Forward apply; this navigation change does not add a saved starting-workspace preference.
++
++Historical agent-label recovery uses exact unique saved-record metadata matches or verified legacy intake workflows, with audit evidence. Usage Analyst identifies recovered labels and shows a counted Unattributed filter. Recovery changes no tokens or case/category/owner/retry links; failed calls with absent usage stay unknown.
+--- before/backend/src/saqr/storage/model_usage.py
++++ after/backend/src/saqr/storage/model_usage.py
+@@ -148,6 +148,7 @@
+       SUM(CASE WHEN m.retry_of IS NOT NULL THEN 1 ELSE 0 END) retries,
+       SUM(CASE WHEN m.status IN ('failed','interrupted') THEN COALESCE(m.input_units,0)+COALESCE(m.output_units,0) ELSE 0 END) failed_units"""
+     fields='m.id,m.case_id,c.title case_title,m.agent,m.task,m.category,m.requirement_version,m.provider,m.model_id,m.model_version,m.prompt_version,m.status,m.latency_ms,m.input_units,m.output_units,m.created_at,m.started_at,m.finished_at,m.timeout_seconds,m.dispatch_state,m.usage_state,m.retry_of,m.finish_reason,m.reasoning_units,m.cached_input_units,m.provider_total_units,m.usage_flags_json,m.error,m.origin'
++    fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.id='usage_attribution_'||m.id AND a.event_type='usage_agent_recovered') agent_attribution"
+     sums=sums.replace('m.status',effective_status)
+     fields=fields.replace('m.status,',effective_status+' status,')
+     with repository.database.read_snapshot():
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -186,4 +186,4 @@
+ 
+ `GET /api/model-usage` reuses `system:read` and existing case grants, including own attributed pre-case attempts. A consistent database read supplies aggregates over the full authorized filtered history, paginated call metadata, daily counts, category/case/task/model/agent groups and authorized retry lineage. Missing counts stay null. Valid input/output counts alone form token subtotals; reasoning/cache subsets are displayed without double counting. Provider accounting inconsistencies are flagged. Raw prompts, replies, reasoning, credentials and provider error bodies are not exposed by this API.
+ 
+-The Usage Analyst page is a peer workspace at `?view=usage`, using the main application sidebar and the existing portfolio header. Its entry remains below Settings in all desktop shells. Earlier Settings usage links redirect to this workspace with case context; guarded navigation and browser history remain in force. This change adds no starting-workspace preference or backend behavior. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once; previously discarded counts and absent historical category/role metadata stay unknown. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
++The Usage Analyst page is a peer workspace at `?view=usage`, using the main application sidebar and the existing portfolio header. Its entry remains below Settings in all desktop shells. Earlier Settings usage links redirect to this workspace with case context; guarded navigation and browser history remain in force. This change adds no starting-workspace preference or backend behavior. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once. Migration `017_usage_attribution_recovery.sql` recovers missing historical agent labels only from exact unique saved-response metadata matches in both directions or verified pre-case intake prompt versions. Recovery is restricted to calls predating tracking activation, is recorded in the existing audit log and is identified in call details. Ambiguous labels stay unattributed; missing tokens, case/category/owner/task/retry context stay unknown. The five cards and explicit Unattributed count reconcile to selected call totals; the Unattributed control reuses the null-agent filter. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
+--- before/web/src/components/usage-analyst.css
++++ after/web/src/components/usage-analyst.css
+@@ -180,3 +180,9 @@
+ .usage-workspace .portfolio-hero{grid-template-columns:1fr;min-height:auto;padding-bottom:22px;margin-bottom:12px}
+ .usage-workspace .ua-call h2,.usage-workspace .ua-call h3,.usage-workspace .ua-call h4{color:#f6f5ef}
+ .usage-workspace #usage-page-title:focus{outline:none}
++
++.ua-attribution{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85em}
++.ua-attribution button{border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:var(--paper);color:var(--ua-ink);cursor:pointer}
++.ua-attribution button[aria-pressed=true]{border-color:var(--ua-teal);color:var(--ua-teal)}
++.ua-attribution small{flex-basis:100%;color:var(--muted)}
++.ua-call .ua-recovery-note{font-size:.8em;line-height:1.4}
+--- before/web/src/components/usage-analyst.js
++++ after/web/src/components/usage-analyst.js
+@@ -16,6 +16,7 @@
+ const shortId=id=>id?String(id).slice(-6):'Not recorded';
+ const date=s=>s&&!Number.isNaN(Date.parse(s))?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dubai'}).format(new Date(s)):'Not recorded';
+ const outcome=s=>({succeeded:'Completed',completed:'Completed',failed:'Failed',interrupted:'Interrupted',running:'In progress',returned:'Reply returned'})[s]||s||'Unknown';
++const recoveryNote=call=>({saved_record_metadata:'Agent recovered from a unique match to saved record metadata.',verified_intake_workflow:'Agent recovered from the verified historical intake workflow.'})[call.agent_attribution]||'';
+ const glyph=(name,size=24)=>`<span class="ua-icon" aria-hidden="true">${renderFamilyIcon(name,{size})}</span>`;
+ function options(items,selected,all){const values=[...items];if(selected&&selected!=='all'&&!values.some(x=>String(x.value??'not_recorded')===String(selected)))values.push({value:selected,label:selected});return `<option value="">${e(all)}</option>`+values.map(x=>`<option value="${e(x.value??'not_recorded')}" ${String(x.value??'not_recorded')===String(selected)?'selected':''}>${e(x.label||x.value||'Not recorded')}</option>`).join('')}
+ function select(key,items,filters,all){return `<select data-usage-filter="${key}" aria-label="${e(all)}">${options(items,filters[key],all)}</select>`}
+@@ -23,24 +24,26 @@
+ 
+ function trend(daily){if(!daily.length)return '<p class="ua-muted">No recorded calls in this view.</p>';const points=daily.slice(-90);const max=Math.max(...points.map(x=>x.calls),1);const start=Date.parse(points[0].day),end=Date.parse(points.at(-1).day);const coords=points.map(x=>[35+(Date.parse(x.day)-start)/Math.max(end-start,86400000)*535,125-x.calls/max*100]);const path=coords.map((x,i)=>(i?'L':'M')+x.join(',')).join(' ');return `<svg class="ua-trend" viewBox="0 0 610 155" role="img" aria-label="Daily recorded AI calls, UTC dates"><path d="M35 25H575M35 75H575M35 125H575" class="ua-grid"/><text x="2" y="29">${max}</text><text x="12" y="129">0</text><path d="${path} L${coords.at(-1)[0]},125 L35,125Z" class="ua-area"/><path d="${path}" class="ua-line"/>${coords.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"><title>${e(points[i].day)} · ${points[i].calls} calls</title></circle>`).join('')}<text x="35" y="150">${e(points[0].day)}</text><text x="575" y="150" text-anchor="end">${e(points.at(-1).day)}</text></svg><small class="ua-muted">UTC dates${daily.length>90?' · latest 90 recorded dates':''}. All selected calls remain in the totals.</small>`}
+ 
+-function callDetail(call,lineage){const failed=call.status==='failed'||call.status==='interrupted',known=call.usage_state==='reported';return `<aside class="ua-call" aria-label="One call detail"><header><h2>One call</h2><button data-usage-action="close-call" aria-label="Close call detail">×</button></header><p class="ua-call-ref">${call.case_id?'Case '+e(shortId(call.case_id)):'Before a case'} <span>/</span> Call ${e(shortId(call.id))}</p><h3 id="usage-call-title" tabindex="-1">${e(tasks[call.task]||call.task||'Earlier model call')}</h3><div class="ua-statuses"><span class="${failed?'failed':'completed'}">${e(outcome(call.status))}</span><span>${known?'Reported data':call.usage_state==='partial'?'Partial data':'Usage unknown'}</span></div><section><h4>What was used?</h4><div class="ua-used">${glyph('sources',32)}<div><strong>${number(call.input_units)}</strong><span>Input tokens</span></div></div><div class="ua-used">${glyph('saved',32)}<div><strong>${number(call.output_units)}</strong><span>Output tokens</span></div></div>${!known?'<p class="ua-call-note">Missing usage is unknown. The call may have used more tokens than were returned.</p>':''}</section><section><h4>What happened?</h4><p>${e(call.error==='timeout'?'The response timed out.':call.finish_reason==='length'?'The reply reached its output limit.':call.error==='task_validation_failed'?'The reply failed the task’s existing quality checks.':failed?'The request did not complete successfully.':'This is the recorded request outcome.')}</p><small>${e(date(call.created_at))} · UAE time${call.latency_ms!=null?' · '+number(call.latency_ms)+' ms':''}</small></section><section><h4>Then what?</h4>${lineage.length>1?`<ol class="ua-lineage">${lineage.map((r,i)=>`<li><button data-usage-call="${e(r.id)}" ${r.id===call.id?'aria-current="true"':''}><b>${i+1}</b><span>Call ${e(shortId(r.id))}<strong>${e(outcome(r.status))}</strong></span><span>↗</span></button></li>`).join('')}</ol><p class="ua-call-note">Every linked attempt stays counted. Related calls may be outside the current date or outcome filter.</p>`:'<p>No explicit retry link was saved for this call.</p>'}</section><details><summary>Token breakdown &amp; model</summary><p>Reasoning: ${number(call.reasoning_units)}<br>Cached input: ${number(call.cached_input_units)}<br>Provider total: ${number(call.provider_total_units)}</p><p>Reasoning and cached input are subsets, not extra tokens added again.</p><p>${e(call.provider)} · ${e(call.model_version||call.model_id)}<br>Category at call time: ${e(call.category||'Not recorded')}<br>Requirement version: ${e(call.requirement_version??'Not recorded')}</p>${call.flags?.length?`<p class="ua-call-note">Usage report flags: ${call.flags.map(x=>e(x.replaceAll('_',' '))).join('; ')}.</p>`:''}</details>${call.case_id?`<button class="ua-open-case" data-usage-open-case="${e(call.case_id)}">Open case <span>↗</span></button>`:''}</aside>`}
++function callDetail(call,lineage){const failed=call.status==='failed'||call.status==='interrupted',known=call.usage_state==='reported';return `<aside class="ua-call" aria-label="One call detail"><header><h2>One call</h2><button data-usage-action="close-call" aria-label="Close call detail">×</button></header><p class="ua-call-ref">${call.case_id?'Case '+e(shortId(call.case_id)):'Before a case'} <span>/</span> Call ${e(shortId(call.id))}</p><h3 id="usage-call-title" tabindex="-1">${e(tasks[call.task]||call.task||'Earlier model call')}</h3>${recoveryNote(call)?`<p class="ua-recovery-note">${e(recoveryNote(call))}</p>`:''}<div class="ua-statuses"><span class="${failed?'failed':'completed'}">${e(outcome(call.status))}</span><span>${known?'Reported data':call.usage_state==='partial'?'Partial data':'Usage unknown'}</span></div><section><h4>What was used?</h4><div class="ua-used">${glyph('sources',32)}<div><strong>${number(call.input_units)}</strong><span>Input tokens</span></div></div><div class="ua-used">${glyph('saved',32)}<div><strong>${number(call.output_units)}</strong><span>Output tokens</span></div></div>${!known?'<p class="ua-call-note">Missing usage is unknown. The call may have used more tokens than were returned.</p>':''}</section><section><h4>What happened?</h4><p>${e(call.error==='timeout'?'The response timed out.':call.finish_reason==='length'?'The reply reached its output limit.':call.error==='task_validation_failed'?'The reply failed the task’s existing quality checks.':failed?'The request did not complete successfully.':'This is the recorded request outcome.')}</p><small>${e(date(call.created_at))} · UAE time${call.latency_ms!=null?' · '+number(call.latency_ms)+' ms':''}</small></section><section><h4>Then what?</h4>${lineage.length>1?`<ol class="ua-lineage">${lineage.map((r,i)=>`<li><button data-usage-call="${e(r.id)}" ${r.id===call.id?'aria-current="true"':''}><b>${i+1}</b><span>Call ${e(shortId(r.id))}<strong>${e(outcome(r.status))}</strong></span><span>↗</span></button></li>`).join('')}</ol><p class="ua-call-note">Every linked attempt stays counted. Related calls may be outside the current date or outcome filter.</p>`:'<p>No explicit retry link was saved for this call.</p>'}</section><details><summary>Token breakdown &amp; model</summary><p>Reasoning: ${number(call.reasoning_units)}<br>Cached input: ${number(call.cached_input_units)}<br>Provider total: ${number(call.provider_total_units)}</p><p>Reasoning and cached input are subsets, not extra tokens added again.</p><p>${e(call.provider)} · ${e(call.model_version||call.model_id)}<br>Category at call time: ${e(call.category||'Not recorded')}<br>Requirement version: ${e(call.requirement_version??'Not recorded')}</p>${call.flags?.length?`<p class="ua-call-note">Usage report flags: ${call.flags.map(x=>e(x.replaceAll('_',' '))).join('; ')}.</p>`:''}</details>${call.case_id?`<button class="ua-open-case" data-usage-open-case="${e(call.case_id)}">Open case <span>↗</span></button>`:''}</aside>`}
+ 
+ export function renderUsageAnalyst({data=null,error=null,loading=false,filters=usageDefaults,values={},selectedId=null}={}){
+  const t=data?.totals,groups=data?.groups||{};
+  const controls=`<div class="ua-toolbar"><span>${filters.case_id?'Case view':'Accessible app usage'}</span><label>Period<select data-usage-filter="days" aria-label="Usage period">${[[30,'Last 30 days'],[7,'Last 7 days'],[1,'Last 24 hours'],[0,'All retained history']].map(([v,l])=>`<option value="${v}" ${Number(filters.days??30)===v?'selected':''}>${l}</option>`).join('')}</select></label><button data-usage-action="refresh">↻ Refresh records</button>${data&&!error?'<button data-usage-action="export">↓ Export totals</button>':''}</div>`;
+- const filtersHtml=`<div class="ua-filters">${select('case_id',(groups.case_id||[]).map(x=>({...x,label:x.label||'Before a case'})),filters,'All cases')}${select('agent',Object.entries(roles).map(([value,label])=>({value,label})),filters,'All agents')}${select('category',groups.category||[],filters,'All categories')}<details ${filters.task||filters.model||filters.status||filters.usage_state?'open':''}><summary>${glyph('method',18)} More filters</summary><div>${select('task',(groups.task||[]).map(x=>({...x,label:tasks[x.value]||x.value||'Not recorded'})),filters,'All tasks')}${select('model',groups.model_id||[],filters,'All models')}${select('status',[{value:'failed',label:'Failed'},{value:'succeeded',label:'Completed'},{value:'running',label:'In progress'}],filters,'All outcomes')}${select('usage_state',[{value:'reported',label:'Reported'},{value:'partial',label:'Partial'},{value:'unknown',label:'Unknown'}],filters,'All usage states')}</div></details><button class="ua-clear" data-usage-action="clear">Clear filters</button></div>`;
++ const filtersHtml=`<div class="ua-filters">${select('case_id',(groups.case_id||[]).map(x=>({...x,label:x.label||'Before a case'})),filters,'All cases')}${select('agent',[...Object.entries(roles).map(([value,label])=>({value,label})),{value:'not_recorded',label:'Unattributed'}],filters,'All agents')}${select('category',groups.category||[],filters,'All categories')}<details ${filters.task||filters.model||filters.status||filters.usage_state?'open':''}><summary>${glyph('method',18)} More filters</summary><div>${select('task',(groups.task||[]).map(x=>({...x,label:tasks[x.value]||x.value||'Not recorded'})),filters,'All tasks')}${select('model',groups.model_id||[],filters,'All models')}${select('status',[{value:'failed',label:'Failed'},{value:'succeeded',label:'Completed'},{value:'running',label:'In progress'}],filters,'All outcomes')}${select('usage_state',[{value:'reported',label:'Reported'},{value:'partial',label:'Partial'},{value:'unknown',label:'Unknown'}],filters,'All usage states')}</div></details><button class="ua-clear" data-usage-action="clear">Clear filters</button></div>`;
+  if(error)return `<div class="usage-analyst">${controls}${filtersHtml}<div class="ua-empty" role="alert"><h2>Usage records are unavailable</h2><p>${e(error)}</p><p>This does not mean zero tokens were used.</p><button data-usage-action="refresh">Retry reading records</button></div></div>`;
+  if(loading||!data)return `<div class="usage-analyst" aria-busy="true">${controls}<div class="ua-empty" role="status"><h2>Reading saved usage…</h2><p>No AI work starts when you open this page.</p></div></div>`;
+  const calls=data.calls||[],selected=selectedId===false?null:[...calls,...(data.lineage||[]),...(data.selected?[data.selected]:[])].find(c=>c.id===selectedId)||data.selected||calls[0];
+  const input=t.calls&&!t.input_reports?null:t.input_units,output=t.calls&&!t.output_reports?null:t.output_units;
+  const metric=(label,value,icon,tone,note='')=>`<article><span class="ua-metric-icon ${tone}">${glyph(icon,38)}</span><div><span>${label}</span><strong title="${e(number(value))}">${compact(value)}</strong>${note?`<small>${note}</small>`:''}</div></article>`;
+  const cards=Object.entries(roles).map(([stage,label])=>{const n=(groups.agent||[]).find(g=>g.value===stage)?.calls||0;return `<button class="ua-agent ${filters.agent===stage?'selected':''}" data-usage-agent="${stage}" aria-label="Explore ${e(label)}" aria-pressed="${filters.agent===stage}" data-avatar-theme="${avatarTheme(stage,values)}"><span class="ua-portrait">${agentAvatar(stage,values)}</span><strong>${names[stage]}</strong><b>${number(n)}</b><small>calls</small></button>`}).join('');
++ const unattributed=(groups.agent||[]).find(g=>g.value==null)?.calls||0;
++ const attribution=`<p class="ua-attribution"><span>Attributed: <strong>${number(t.calls-unattributed)}</strong></span><button data-usage-agent="not_recorded" aria-pressed="${filters.agent==='not_recorded'}" aria-label="Explore ${number(unattributed)} unattributed calls">Unattributed: <strong>${number(unattributed)}</strong></button><small>In this view. Missing agent labels stay unattributed; token usage is tracked separately.</small></p>`;
+  const current=selected||calls[0];
+- const context=current?`<section class="ua-explore"><h2>Explore this case</h2><div><button data-usage-agent="${e(current.agent||'not_recorded')}">${glyph('research',28)}<span><small>Agent</small><strong>${e(names[current.agent]||'Not recorded')}</strong></span></button><span class="ua-arrow">⟶</span><button data-usage-category="${e(current.category??'not_recorded')}">${glyph('method',28)}<span><small>Category</small><strong>${e(current.category||'Not recorded')}</strong></span></button><span class="ua-arrow">⟶</span><button ${current.case_id?`data-usage-case="${e(current.case_id)}"`: 'data-usage-case="not_recorded"'}>${glyph('cases',28)}<span><small>Case</small><strong>${e(current.case_title||'Before a case')}</strong><em>${e(shortId(current.case_id))}</em></span></button><span class="ua-arrow">⟶</span><button data-usage-call="${e(current.id)}">${glyph('saved',28)}<span><small>Call</small><strong>${e(shortId(current.id))}</strong></span></button></div></section>`:'';
++ const context=current?`<section class="ua-explore"><h2>Explore this case</h2><div><button data-usage-agent="${e(current.agent||'not_recorded')}">${glyph('research',28)}<span><small>Agent</small><strong>${e(names[current.agent]||'Unattributed')}</strong></span></button><span class="ua-arrow">⟶</span><button data-usage-category="${e(current.category??'not_recorded')}">${glyph('method',28)}<span><small>Category</small><strong>${e(current.category||'Not recorded')}</strong></span></button><span class="ua-arrow">⟶</span><button ${current.case_id?`data-usage-case="${e(current.case_id)}"`: 'data-usage-case="not_recorded"'}>${glyph('cases',28)}<span><small>Case</small><strong>${e(current.case_title||'Before a case')}</strong><em>${e(shortId(current.case_id))}</em></span></button><span class="ua-arrow">⟶</span><button data-usage-call="${e(current.id)}">${glyph('saved',28)}<span><small>Call</small><strong>${e(shortId(current.id))}</strong></span></button></div></section>`:'';
+  const coverage=`<article class="ua-panel ua-coverage"><h2>How much was recorded?</h2><div class="ua-coverage-bar">${['reported','partial','unknown'].map(k=>`<i class="${k}" style="width:${t.calls?(t[k]||0)/t.calls*100:0}%"></i>`).join('')}</div>${coverageRow('Reported','reported',t)}${coverageRow('Partial','partial',t)}${coverageRow('Unknown','unknown',t)}<p>Missing data is never treated as zero.</p></article>`;
+- const table=calls.length?`<section class="ua-panel ua-records"><header><div><h2>Recorded calls</h2><p>Select a call to inspect it.</p></div><span>${number(t.calls)} selected calls · totals cover all pages</span></header><div class="ua-table-wrap"><table><thead><tr><th>Agent / task</th><th>Case / category</th><th>Result</th><th>Input</th><th>Output</th><th>Usage</th><th>Inspect</th></tr></thead><tbody>${calls.map(r=>`<tr><td><strong>${e(names[r.agent]||'Not recorded')}</strong><small>${e(tasks[r.task]||r.task||'Earlier model call')}</small></td><td><strong>${e(r.case_title||'Before a case')}</strong><small>${e(r.category||'Not recorded')}</small></td><td>${e(outcome(r.status))}</td><td>${number(r.input_units)}</td><td>${number(r.output_units)}</td><td>${e(r.usage_state)}</td><td><button data-usage-call="${e(r.id)}" aria-label="Inspect call ${e(shortId(r.id))}">↗</button></td></tr>`).join('')}</tbody></table></div><div class="ua-pagination"><span>Showing ${data.pagination.offset+1}–${data.pagination.offset+calls.length} of ${number(t.calls)}</span><div><button data-usage-action="previous" ${data.pagination.offset===0?'disabled':''}>Previous</button><button data-usage-action="next" ${data.pagination.offset+calls.length>=t.calls?'disabled':''}>Next</button></div></div></section>`:'<div class="ua-panel ua-empty"><h2>No live model calls in this view</h2><p>Try a wider date range or clear the filters. This page reads saved records only.</p></div>';
++ const table=calls.length?`<section class="ua-panel ua-records"><header><div><h2>Recorded calls</h2><p>Select a call to inspect it.</p></div><span>${number(t.calls)} selected calls · totals cover all pages</span></header><div class="ua-table-wrap"><table><thead><tr><th>Agent / task</th><th>Case / category</th><th>Result</th><th>Input</th><th>Output</th><th>Usage</th><th>Inspect</th></tr></thead><tbody>${calls.map(r=>`<tr><td><strong>${e(names[r.agent]||'Unattributed')}</strong><small>${e(tasks[r.task]||r.task||'Earlier model call')}</small>${recoveryNote(r)?'<small>Recovered agent label</small>':''}</td><td><strong>${e(r.case_title||'Before a case')}</strong><small>${e(r.category||'Not recorded')}</small></td><td>${e(outcome(r.status))}</td><td>${number(r.input_units)}</td><td>${number(r.output_units)}</td><td>${e(r.usage_state)}</td><td><button data-usage-call="${e(r.id)}" aria-label="Inspect call ${e(shortId(r.id))}">↗</button></td></tr>`).join('')}</tbody></table></div><div class="ua-pagination"><span>Showing ${data.pagination.offset+1}–${data.pagination.offset+calls.length} of ${number(t.calls)}</span><div><button data-usage-action="previous" ${data.pagination.offset===0?'disabled':''}>Previous</button><button data-usage-action="next" ${data.pagination.offset+calls.length>=t.calls?'disabled':''}>Next</button></div></div></section>`:'<div class="ua-panel ua-empty"><h2>No live model calls in this view</h2><p>Try a wider date range or clear the filters. This page reads saved records only.</p></div>';
+  const breakdowns=`<details class="ua-panel ua-breakdowns"><summary>Categories, cases, tasks &amp; models</summary><div>${[['category','Categories'],['case_id','Cases'],['task','Tasks'],['model_id','Models']].map(([key,label])=>`<section><h3>${label}</h3>${(groups[key]||[]).map(g=>`<button data-usage-breakdown="${key==='model_id'?'model':key}" data-usage-value="${e(g.value??'not_recorded')}"><span>${e(key==='task'?tasks[g.value]||g.value:g.label||g.value||'Not recorded')}</span><strong>${number(g.calls&&!g.input_reports&&!g.output_reports?null:(g.input_units||0)+(g.output_units||0))}</strong><small>${g.calls} calls · ${(g.partial||0)+(g.unknown||0)} incomplete</small></button>`).join('')||'<p>No recorded calls.</p>'}</section>`).join('')}</div></details>`;
+- return `<div class="usage-analyst">${controls}<div class="ua-layout ${selected?'has-call':''}"><div class="ua-main"><section class="ua-metrics" aria-label="AI usage totals">${metric('Text read',input,'sources','teal','input tokens')}${metric('Text produced',output,'saved','purple','output tokens')}${metric('AI calls',t.calls,'working','blue')}${metric('Failed calls',t.failed,'warning','red')}</section><p class="ua-measure-note">Token subtotals include returned usage only · ${(t.partial||0)+(t.unknown||0)} calls have incomplete usage. ${t.retries||0} explicit retries.</p>${filtersHtml}<section class="ua-panel ua-agents"><h2>The five agents</h2><p>Choose an agent to explore.</p><div class="ua-agent-grid">${cards}</div>${(groups.agent||[]).some(g=>g.value==null)?'<p class="ua-measure-note">Some earlier calls have no saved agent label. They remain in the totals.</p>':''}${context}</section><div class="ua-bottom"><article class="ua-panel ua-daily"><h2>Daily activity</h2><p>Recorded AI calls</p>${trend(data.daily||[])}</article>${coverage}</div>${breakdowns}${table}<footer class="ua-footer"><p>${e(data.coverage.notice)}</p><p>Tracking from ${e(date(data.coverage.activation_at))}. ${number(data.coverage.legacy_calls)} historical calls · ${number(data.coverage.excluded_local_or_not_sent)} local or not-sent records excluded from live totals.</p><strong>Opening, filtering or refreshing Usage Analyst makes no model request.</strong></footer></div>${selected?callDetail(selected,data.lineage||[]):''}</div></div>`;
++ return `<div class="usage-analyst">${controls}<div class="ua-layout ${selected?'has-call':''}"><div class="ua-main"><section class="ua-metrics" aria-label="AI usage totals">${metric('Text read',input,'sources','teal','input tokens')}${metric('Text produced',output,'saved','purple','output tokens')}${metric('AI calls',t.calls,'working','blue')}${metric('Failed calls',t.failed,'warning','red')}</section><p class="ua-measure-note">Token subtotals include returned usage only · ${(t.partial||0)+(t.unknown||0)} calls have incomplete usage. ${t.retries||0} explicit retries.</p>${filtersHtml}<section class="ua-panel ua-agents"><h2>The five agents</h2><p>Choose an agent to explore.</p><div class="ua-agent-grid">${cards}</div>${attribution}${context}</section><div class="ua-bottom"><article class="ua-panel ua-daily"><h2>Daily activity</h2><p>Recorded AI calls</p>${trend(data.daily||[])}</article>${coverage}</div>${breakdowns}${table}<footer class="ua-footer"><p>${e(data.coverage.notice)}</p><p>Tracking from ${e(date(data.coverage.activation_at))}. ${number(data.coverage.legacy_calls)} historical calls · ${number(data.coverage.excluded_local_or_not_sent)} local or not-sent records excluded from live totals.</p><strong>Opening, filtering or refreshing Usage Analyst makes no model request.</strong></footer></div>${selected?callDetail(selected,data.lineage||[]):''}</div></div>`;
+ }
+ 
+ export function usageSummaryCsv(data){const rows=[['Usage Analyst','Authorized selected usage summary'],['Calls',data.totals.calls],['Reported input tokens',data.totals.calls&&!data.totals.input_reports?null:data.totals.input_units],['Reported output tokens',data.totals.calls&&!data.totals.output_reports?null:data.totals.output_units],['Fully reported calls',data.totals.reported],['Partly reported calls',data.totals.partial],['Unknown calls',data.totals.unknown],['Failed calls',data.totals.failed],['Explicit retries',data.totals.retries],['Notice',data.coverage.notice]];return rows.map(row=>row.map(v=>`"${String(v??'Not reported').replaceAll('"','""')}"`).join(',')).join('\r\n')+'\r\n';}
+--- before/web/tests/usage-analyst.test.js
++++ after/web/tests/usage-analyst.test.js
+@@ -25,6 +25,38 @@
+  assert.match(html,/saqr-aisha.webp/);
+  assert.match(html,/data-agent-avatar="brief"><span aria-hidden="true">✎/);
+  assert.doesNotMatch(html,/saqr-reem.webp|reference.png/);
++});
++test('unattributed count uses scoped aggregates across pages and stays separate from unknown tokens',()=>{
++ const changed=structuredClone(data);
++ changed.totals={...changed.totals,calls:28,unknown:4,partial:0};
++ changed.groups.agent=[{value:'research',calls:1},{value:null,calls:27}];
++ changed.calls=[{...call,agent:null,input_units:null,output_units:null,usage_state:'unknown'}];
++ changed.selected=changed.calls[0];changed.lineage=[];
++ const html=renderUsageAnalyst({data:changed});
++ assert.match(html,/Attributed: <strong>1<\/strong>/);
++ assert.match(html,/Unattributed: <strong>27<\/strong>/);
++ assert.match(html,/aria-label="Explore 27 unattributed calls"/);
++ assert.match(html,/<option value="not_recorded" >Unattributed<\/option>/);
++ assert.match(html,/4 calls have incomplete usage/);
++ assert.match(html,/Missing usage is unknown/);
++ assert.match(html,/Input tokens[\s\S]*?Not reported/);
++ assert.equal((html.match(/class="ua-agent /g)||[]).length,5);
++ assert.doesNotMatch(html,/Some earlier calls|Recovered agent label/);
++ changed.totals.calls=27;changed.groups.agent=[{value:null,calls:27}];
++ const filtered=renderUsageAnalyst({data:changed,filters:{agent:'not_recorded'}});
++ assert.match(filtered,/Attributed: <strong>0<\/strong>/);
++ assert.match(filtered,/<option value="not_recorded" selected>Unattributed<\/option>/);
++});
++test('zero unattributed count remains explicit and recovered labels identify their evidence',()=>{
++ const changed=structuredClone(data);
++ changed.selected=changed.calls[0]={...call,agent:'brief',agent_attribution:'verified_intake_workflow'};
++ const html=renderUsageAnalyst({data:changed});
++ assert.match(html,/Unattributed: <strong>0<\/strong>/);
++ assert.match(html,/Recovered agent label/);
++ assert.match(html,/Agent recovered from the verified historical intake workflow/);
++ assert.match(html,/Partial data/);
++ changed.selected.agent_attribution='saved_record_metadata';
++ assert.match(renderUsageAnalyst({data:changed}),/Agent recovered from a unique match to saved record metadata/);
+ });
+ test('untrusted metadata is escaped and malformed old dates do not break the view',()=>{
+  const changed=structuredClone(data);changed.calls[0].case_title='<script>bad</script>';changed.selected=changed.calls[0];changed.calls[0].created_at='old invalid date';
+@@ -101,6 +133,13 @@
+  h.state.busy=false;h.state.dirty=true;await h.openSettings('administration',true,null,'usage');
+  assert.equal(h.state.page,'case');assert.equal(calls,0);assert.equal(h.urls.length,0);
+ });
++test('unattributed filter requests the existing null-agent scope and resets pagination',async()=>{
++ const reads=[];const h=navigation({modelUsage:async filters=>{reads.push(filters);return data;}});
++ await h.openUsage();h.state.usageOffset=24;
++ await h.filterUsage('agent','not_recorded');
++ assert.equal(reads.at(-1).agent,'not_recorded');assert.equal(reads.at(-1).offset,0);
++ assert.equal(h.state.page,'usage');assert.equal(h.state.usageFilters.agent,'not_recorded');
++});
+ test('a late usage reply cannot replace another workspace or a newer usage request',async()=>{
+  const pending=[];const h=navigation({modelUsage:()=>new Promise(resolve=>pending.push(resolve))});
+  const first=h.openUsage();h.showPage('cases');pending[0](data);await first;
+--- /dev/null
++++ after/backend/migrations/017_usage_attribution_recovery.sql
+@@ -0,0 +1,75 @@
++-- Reconstruct historical agent labels only. Tokens and other missing context stay untouched.
++-- Successful sources must carry the same complete response metadata as the call ledger.
++CREATE TEMP TABLE usage_agent_sources AS
++ SELECT 'agent_conversations' source_table,id source_id,case_id,agent,model_json metadata
++ FROM agent_conversations WHERE status='succeeded' AND json_valid(model_json)
++ UNION ALL
++ SELECT 'agent_analyses',id,case_id,agent,model_json
++ FROM agent_analyses WHERE status IN ('proposed','recorded') AND json_valid(model_json)
++ UNION ALL
++ SELECT 'generation_drafts',id,case_id,'brief',model_json
++ FROM generation_drafts WHERE surface='brief' AND status IN ('proposed','applied') AND json_valid(model_json);
++
++-- Match against every call, including already-labelled calls, to reject duplicate identities.
++-- No timestamp proximity, case phase, current category or token-size heuristics are used.
++CREATE TEMP TABLE usage_agent_matches AS
++ SELECT m.id model_call_id,s.source_table,s.source_id,s.agent
++ FROM model_calls m JOIN usage_agent_sources s ON m.case_id=s.case_id
++ WHERE s.agent IN ('brief','research','qualification','outreach','comparison')
++ AND m.status='succeeded'
++ AND json_type(s.metadata,'$.provider')='text' AND json_extract(s.metadata,'$.provider')!=''
++ AND json_type(s.metadata,'$.model_id')='text' AND json_extract(s.metadata,'$.model_id')!=''
++ AND json_type(s.metadata,'$.model_version') IS NOT NULL
++ AND json_type(s.metadata,'$.cost') IS NOT NULL
++ AND json_type(s.metadata,'$.latency_ms')='integer' AND json_extract(s.metadata,'$.latency_ms')>=0
++ AND json_type(s.metadata,'$.input_units')='integer' AND json_extract(s.metadata,'$.input_units')>=0
++ AND json_type(s.metadata,'$.output_units')='integer' AND json_extract(s.metadata,'$.output_units')>=0
++ AND m.provider IS json_extract(s.metadata,'$.provider')
++ AND m.model_id IS json_extract(s.metadata,'$.model_id')
++ AND m.model_version IS json_extract(s.metadata,'$.model_version')
++ AND m.latency_ms IS json_extract(s.metadata,'$.latency_ms')
++ AND m.input_units IS json_extract(s.metadata,'$.input_units')
++ AND m.output_units IS json_extract(s.metadata,'$.output_units')
++ AND m.cost IS json_extract(s.metadata,'$.cost')
++ AND (
++   (s.source_table!='generation_drafts' AND json_type(s.metadata,'$.prompt_version')='text'
++       AND m.prompt_version=json_extract(s.metadata,'$.prompt_version'))
++   OR (s.source_table='generation_drafts' AND m.prompt_version IN ('sourcing-narrative-v1','sourcing-narrative-v2-bounded')
++       AND (json_type(s.metadata,'$.prompt_version') IS NULL OR m.prompt_version=json_extract(s.metadata,'$.prompt_version')))
++ );
++
++CREATE TEMP TABLE usage_agent_recovery AS
++ SELECT x.*,'saved_record_metadata' basis
++ FROM usage_agent_matches x JOIN model_calls m ON m.id=x.model_call_id
++ WHERE m.agent IS NULL AND m.origin='legacy' AND m.dispatch_state='legacy'
++ AND m.operation_key IS NULL AND m.retry_of IS NULL AND m.legacy_research_action_id IS NULL
++ AND julianday(m.created_at)<=(SELECT julianday(applied_at) FROM schema_migrations WHERE version='016_model_usage')
++ AND (SELECT COUNT(*) FROM usage_agent_matches other WHERE other.model_call_id=x.model_call_id)=1
++ AND (SELECT COUNT(*) FROM usage_agent_matches other WHERE other.source_table=x.source_table AND other.source_id=x.source_id)=1;
++
++-- These exact historical prompt versions were defined only by the pre-case intake task.
++-- This proves the workflow role, not a case, owner, category, retry or missing token count.
++INSERT INTO usage_agent_recovery
++ SELECT m.id,'historical_workflow',m.prompt_version,'brief','verified_intake_workflow'
++ FROM model_calls m
++ WHERE m.agent IS NULL AND m.task IS NULL AND m.case_id IS NULL
++ AND m.origin='legacy' AND m.dispatch_state='legacy' AND m.status IN ('succeeded','failed')
++ AND m.operation_key IS NULL AND m.retry_of IS NULL AND m.legacy_research_action_id IS NULL
++ AND m.prompt_version IN ('sourcing-intake-v1','sourcing-intake-v2')
++ AND julianday(m.created_at)<=(SELECT julianday(applied_at) FROM schema_migrations WHERE version='016_model_usage')
++ AND NOT EXISTS (SELECT 1 FROM usage_agent_matches x WHERE x.model_call_id=m.id);
++
++-- Durable provenance uses the existing audit log. Source prose and response bodies are not copied.
++INSERT INTO audit_log(id,case_id,actor,event_type,detail_json,created_at)
++ SELECT 'usage_attribution_'||r.model_call_id,m.case_id,'system','usage_agent_recovered',
++ json_object('model_call_id',r.model_call_id,'previous_agent',NULL,'agent',r.agent,
++             'basis',r.basis,'source_table',r.source_table,'source_id',r.source_id),
++ strftime('%Y-%m-%dT%H:%M:%S+00:00','now')
++ FROM usage_agent_recovery r JOIN model_calls m ON m.id=r.model_call_id;
++
++UPDATE model_calls SET agent=(SELECT r.agent FROM usage_agent_recovery r WHERE r.model_call_id=model_calls.id)
++ WHERE id IN (SELECT model_call_id FROM usage_agent_recovery) AND agent IS NULL;
++
++DROP TABLE usage_agent_recovery;
++DROP TABLE usage_agent_matches;
++DROP TABLE usage_agent_sources;
+--- /dev/null
++++ after/tests/integration/test_usage_attribution_recovery.py
+@@ -0,0 +1,185 @@
++"""Historical attribution needs recorded evidence, never inferred missing context."""
++import json
++from pathlib import Path
++import shutil
++
++import pytest
++
++from conftest import create_case
++from saqr.storage.database import Database, json_text
++from saqr.storage.model_usage import usage_view
++from saqr.storage.repository import CaseRepository
++
++MIGRATIONS = Path(__file__).parents[2] / 'backend/migrations'
++OLD_TIME = '2000-01-01T00:00:00+00:00'
++
++
++@pytest.fixture
++def history(tmp_path):
++    old = tmp_path / 'migrations'
++    old.mkdir()
++    for path in MIGRATIONS.glob('*.sql'):
++        if path.name < '017':
++            shutil.copyfile(path, old / path.name)
++    db = Database(tmp_path / 'history.db', migrations_path=old)
++    db.migrate()
++    repo = CaseRepository(db)
++    return db, repo, create_case(repo)
++
++
++def call(db, case, key='call', **changes):
++    row = dict(id=key, case_id=case, provider='offline-fixture', model_id='fixture',
++               model_version=None, prompt_version='agent-conversation-v2', status='succeeded',
++               latency_ms=321, input_units=120, output_units=45, cost=None, created_at=OLD_TIME,
++               dispatch_state='legacy', usage_state='reported', origin='legacy')
++    row.update(changes)
++    db.execute(f"INSERT INTO model_calls ({','.join(row)}) VALUES ({','.join('?' for _ in row)})", tuple(row.values()))
++    return {field: row[field] for field in ('provider', 'model_id', 'model_version', 'prompt_version',
++                                           'latency_ms', 'input_units', 'output_units', 'cost')}
++
++
++def source(db, case, metadata, *, key='source', agent='brief', kind='conversation'):
++    encoded = metadata if isinstance(metadata, str) else json_text(metadata)
++    if kind == 'conversation':
++        db.execute('''INSERT INTO agent_conversations
++          (id,case_id,agent,request_key,message,model_json,context_fingerprint,status,created_at)
++          VALUES (?,?,?,?,'private message',?,'saved','succeeded',?)''',
++          (key, case, agent, key, encoded, OLD_TIME))
++    elif kind == 'analysis':
++        db.execute('''INSERT INTO documents
++          (id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at)
++          VALUES (?,?,'offline.txt','text/plain','offline','hash','private document','complete',?)''',
++          (key, case, OLD_TIME))
++        db.execute('''INSERT INTO agent_analyses
++          (id,case_id,agent,document_id,request_key,context_fingerprint,body_json,model_json,status,created_at)
++          VALUES (?,?,?,?,?,'saved','{}',?,'recorded',?)''',
++          (key, case, agent, key, key, encoded, OLD_TIME))
++    else:
++        db.execute('''INSERT INTO generation_drafts
++          (id,case_id,surface,request_key,context_fingerprint,requirement_version,input_text,status,model_json,created_at,updated_at)
++          VALUES (?,?,'brief',?,'saved',1,'private input','applied',?,?,?)''',
++          (key, case, key, encoded, OLD_TIME, OLD_TIME))
++
++
++def upgrade(db):
++    upgraded = Database(db.path)
++    upgraded.migrate()
++    return CaseRepository(upgraded)
++
++
++@pytest.mark.parametrize(('kind', 'agent', 'prompt'), [
++    ('conversation', 'qualification', 'agent-conversation-v2'),
++    ('analysis', 'comparison', 'commercial-review-v2'),
++    ('draft', 'brief', 'sourcing-narrative-v1'),
++])
++def test_unique_saved_metadata_recovers_only_agent_and_records_its_basis(history, kind, agent, prompt):
++    db, _, case = history
++    metadata = call(db, case, prompt_version=prompt)
++    if kind == 'draft':
++        metadata.pop('prompt_version')  # Historical drafts omitted this one field.
++    source(db, case, metadata, agent=agent, kind=kind)
++    before = db.fetch_one("SELECT * FROM model_calls WHERE id='call'")
++    repo = upgrade(db)
++    after = repo.database.fetch_one("SELECT * FROM model_calls WHERE id='call'")
++    assert after == {**before, 'agent': agent}
++    audit = repo.database.fetch_one("SELECT * FROM audit_log WHERE event_type='usage_agent_recovered'")
++    evidence = json.loads(audit['detail_json'])
++    assert evidence['previous_agent'] is None and evidence['agent'] == agent
++    assert evidence['basis'] == 'saved_record_metadata' and evidence['source_id'] == 'source'
++    view = usage_view(repo, days=0)
++    assert view['selected']['agent_attribution'] == 'saved_record_metadata'
++    assert 'private' not in json.dumps(view) and 'source_id' not in json.dumps(view)
++    repo.database.migrate()
++    assert repo.database.fetch_one("SELECT COUNT(*) n FROM audit_log WHERE event_type='usage_agent_recovered'")['n'] == 1
++    assert repo.database.fetch_one('SELECT COUNT(*) n FROM model_calls')['n'] == 1
++
++
++@pytest.mark.parametrize('ambiguity', ['two_sources', 'conflicting_roles', 'two_calls', 'already_labelled_duplicate'])
++def test_metadata_matches_must_be_unique_in_both_directions(history, ambiguity):
++    db, _, case = history
++    metadata = call(db, case)
++    source(db, case, metadata)
++    if ambiguity in {'two_sources', 'conflicting_roles'}:
++        source(db, case, metadata, key='second', agent='outreach' if ambiguity == 'conflicting_roles' else 'brief')
++    else:
++        call(db, case, 'second', agent='outreach' if ambiguity == 'already_labelled_duplicate' else None)
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT agent FROM model_calls WHERE id='call'")['agent'] is None
++    assert repo.database.fetch_one("SELECT COUNT(*) n FROM audit_log WHERE event_type='usage_agent_recovered'")['n'] == 0
++
++
++@pytest.mark.parametrize('problem', ['absent_field', 'different_model', 'different_usage', 'unknown_usage',
++                                      'boolean_usage', 'invalid_json', 'wrong_case', 'failed_source'])
++def test_missing_conflicting_or_invalid_evidence_stays_unattributed(history, problem):
++    db, repo, case = history
++    metadata = call(db, case)
++    if problem == 'absent_field':
++        metadata.pop('model_version')
++    elif problem == 'different_model':
++        metadata['model_id'] = 'other'
++    elif problem == 'different_usage':
++        metadata['output_units'] += 1
++    elif problem == 'unknown_usage':
++        metadata['input_units'] = metadata['output_units'] = None
++        db.execute("UPDATE model_calls SET input_units=NULL,output_units=NULL,usage_state='unknown'")
++    elif problem == 'boolean_usage':
++        metadata['input_units'] = True
++        db.execute('UPDATE model_calls SET input_units=1')
++    elif problem == 'invalid_json':
++        metadata = '{'
++    source(db, create_case(repo, title='Other case') if problem == 'wrong_case' else case, metadata)
++    if problem == 'failed_source':
++        db.execute("UPDATE agent_conversations SET status='failed'")
++    before = db.fetch_one("SELECT * FROM model_calls WHERE id='call'")
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT * FROM model_calls WHERE id='call'") == before
++    view = usage_view(repo, agent='not_recorded', days=0)
++    assert view['totals']['calls'] == 1 and view['selected']['agent_attribution'] is None
++
++
++@pytest.mark.parametrize('prompt', ['sourcing-intake-v1', 'sourcing-intake-v2'])
++def test_verified_intake_role_does_not_fill_unknown_tokens_or_missing_case_context(history, prompt):
++    db, _, _ = history
++    call(db, None, prompt_version=prompt, status='failed', input_units=None, output_units=None, usage_state='unknown')
++    before = db.fetch_one("SELECT * FROM model_calls WHERE id='call'")
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT * FROM model_calls WHERE id='call'") == {**before, 'agent': 'brief'}
++    view = usage_view(repo, days=0)
++    assert view['totals']['unknown'] == view['totals']['failed'] == 1
++    assert view['totals']['input_reports'] == view['totals']['output_reports'] == 0
++    assert view['selected']['input_units'] is None and view['selected']['output_units'] is None
++    assert view['selected']['agent_attribution'] == 'verified_intake_workflow'
++    assert all(view['selected'][field] is None for field in ('case_id', 'category', 'requirement_version', 'retry_of', 'task'))
++
++
++@pytest.mark.parametrize('changes', [
++    {'prompt_version': 'sourcing-intake-v3'}, {'created_at': '2999-01-01T00:00:00Z'},
++    {'origin': 'case_assistance'}, {'dispatch_state': 'attempted'},
++    {'agent': 'outreach'}, {'task': 'unrelated'}, {'operation_key': 'new-operation'},
++])
++def test_recovery_never_broadens_to_unverified_or_new_calls(history, changes):
++    db, _, _ = history
++    call(db, None, prompt_version='sourcing-intake-v1', **{k:v for k,v in changes.items() if k != 'prompt_version'})
++    if 'prompt_version' in changes:
++        db.execute('UPDATE model_calls SET prompt_version=?', (changes['prompt_version'],))
++    before = db.fetch_one("SELECT * FROM model_calls WHERE id='call'")
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT * FROM model_calls WHERE id='call'") == before
++
++
++@pytest.mark.parametrize('explicit_prompt', [False, True])
++def test_brief_draft_cannot_identify_an_unverified_narrative_workflow(history, explicit_prompt):
++    db, _, case = history
++    metadata = call(db, case, prompt_version='unverified-narrative')
++    if not explicit_prompt:
++        metadata.pop('prompt_version')
++    source(db, case, metadata, kind='draft')
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT agent FROM model_calls WHERE id='call'")['agent'] is None
++
++
++def test_intake_recovery_does_not_assign_a_case_or_use_current_case_state(history):
++    db, _, case = history
++    call(db, case, prompt_version='sourcing-intake-v1')
++    repo = upgrade(db)
++    assert repo.database.fetch_one("SELECT agent FROM model_calls WHERE id='call'")['agent'] is None

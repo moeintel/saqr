@@ -1,0 +1,162 @@
+{
+  "status": "IMPLEMENTED_AND_REQUIRED_LOCAL_CHECKS_PASSED",
+  "date_dubai": "2026-10-12",
+  "approval_record": "docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json",
+  "mental_model": "Research -> draft -> check -> release",
+  "implemented": [
+    "Focused planner context includes current question, all requirements, coverage, material unknowns, saved interpretations and remaining allowance; exact references hydrate updates without a summarizer",
+    "Explicit updates retain unchanged work; candidate identity reused; omitted claims/questions retained; sourced removals/replacements stay traceable",
+    "Existing finish draft reused without synthesis call; fresh same-model review covers all material final statements and resolutions in batches of at most six",
+    "Complete retained source text appears once per batch; batches shrink to fit the existing 25000-byte bound; essential evidence is never truncated to claim readiness",
+    "Readiness/saving/handoff require current complete review and existing gates; discovery leaves closing allowance; one substantive ACC repair then complete re-review",
+    "Interrupted requests retain usage and require explicit continuation; saved reads start no paid work",
+    "Status/method text and active editable v1.7/core v1.2 mirrors synchronized; offline matched development comparison harness added"
+  ],
+  "commands": [
+    {
+      "command": "uv run pytest",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend",
+      "exit_code": 0,
+      "result": "333 passed, 1 existing Starlette/httpx deprecation warning",
+      "log_sha256": "9757f68a6daa0d6d1df83300808f842e09cc274e6a5930bb6fa15734c1fad0ef"
+    },
+    {
+      "command": "npm run check",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web",
+      "exit_code": 0,
+      "result": "passed",
+      "log_sha256": "eecb5ea218242711c2bc1bd24337fddee2a0e9a1a2cdc5c9d2d74a10a4528aec"
+    },
+    {
+      "command": "npm test",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web",
+      "exit_code": 0,
+      "result": "279 passed; 0 failed, skipped or cancelled",
+      "log_sha256": "64260feb9c20a979dbd418baab30f6c23907b004ed391b2f4ff558c187f3d3ce"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web",
+      "exit_code": 0,
+      "result": "Saqr web assets built",
+      "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    {
+      "command": "uv run --project backend pytest tests/integration/test_research_review.py tests/unit/test_research_retrieval.py -q --tb=short",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+      "exit_code": 0,
+      "result": "29 passed (also included in final full backend run)",
+      "log_sha256": "6cc635415eb30a13a8343afa89ea7866d4818153d8e5f00ed049ca9d2d424b77"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "scope_audit": {
+    "unexpected_tracked_changes": [],
+    "changed_tracked_paths": [
+      "AGENTS.md",
+      "README.md",
+      "backend/src/saqr/contracts/research.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/research_retrieval.py",
+      "docs/architecture.md",
+      "tests/integration/test_market_research_loop.py",
+      "tests/integration/test_research_conversation.py",
+      "tests/integration/test_research_methods.py",
+      "web/src/agents/conversation.js",
+      "web/src/agents/market-research-explanation.js",
+      "web/src/agents/research-methods.js",
+      "web/src/agents/research.js",
+      "web/src/agents/working-sheet.js",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/settings-definition.js",
+      "web/tests/agent-workspaces.test.js",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/integration-repairs.test.js",
+      "web/tests/research-experience.test.js",
+      "web/tests/research-methods.test.js",
+      "web/tests/settings-experience.test.js",
+      "web/tests/working-sheet.test.js"
+    ],
+    "new_approved_paths": [
+      "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+      "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+      "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+      "docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json",
+      "docs/governance/implementation/research-quality-2026-10-12/VERIFICATION.json",
+      "evaluations/research/run.py",
+      "evaluations/research/README.md",
+      "tests/unit/test_research_retrieval.py",
+      "tests/integration/test_research_review.py"
+    ],
+    "preserved_baseline_files": 53,
+    "preserved_baseline_hash_mismatches": [],
+    "excluded_originals_verified": [
+      "backend/src/saqr/api/app.py",
+      "backend/src/saqr/workflows/case_flow.py",
+      "backend/src/saqr/workflows/recovery.py",
+      "backend/src/saqr/worker.py",
+      "backend/src/saqr/model_service/service.py",
+      "backend/src/saqr/context/controller.py",
+      "backend/src/saqr/context/assessment.py",
+      "backend/src/saqr/integrations/search/tavily.py",
+      "backend/src/saqr/integrations/search/reader.py",
+      "backend/src/saqr/agents/market_research.py",
+      "backend/migrations/009_market_research.sql",
+      "backend/migrations/011_research_passages.sql",
+      "brand/BRAND_LOCK.json",
+      "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+      "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+      "docs/governance/reference-v1.6/SOURCE_LOCK.json",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+      "evaluations/nlp/README.md",
+      "evaluations/system/README.md",
+      "evaluations/system/results/local_replay_results.json"
+    ],
+    "source_lock": "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+    "source_and_active_copy_hashes_verified": true,
+    "governance_supporting_artifacts": "Original proposal, conceptual diffs, baseline manifest and 53 before snapshots retained in this approval directory."
+  },
+  "regression_coverage": [
+    "Missing/duplicate/extra review items and unknown/omitted citations",
+    "All final item kinds and multi-batch checkpoint/restart",
+    "Unsupported, contradicted and unclear verdicts; one repair maximum",
+    "Changed wording, identity, coverage, evidence, new evidence, runtime identity and review fingerprint invalidate release",
+    "Essential context overflow and shrinkable batches retain distant dates/conditions",
+    "Repair allowance exhaustion and uncertain interrupted review",
+    "Exact/stale delta references, preserved saved work and sourced removal history",
+    "Current review gate in rendered candidate/Outreach controls while answer linking remains available",
+    "Offline comparison rejects evidence/budget mismatch and self labels; unknown usage/cost stays unknown"
+  ],
+  "limitations": [
+    "Fixture tests prove software control paths, not live semantic quality, independent supplier truth or quality parity.",
+    "No paid or reviewed real baseline/lean development comparison was run. Token savings, cost improvement and quality parity remain unmeasured.",
+    "Same-model review can share reasoning errors; independent review and existing formal evaluation remain necessary.",
+    "Full retained source review can require more/smaller batches; conservative closing allowance can stop discovery early.",
+    "Live browser smoke check unavailable because the documented Saqr server at 127.0.0.1:4310 was not running; rendered UI tests and build passed.",
+    "Outer static AI-project frame badge remains v1.6 with historical exports; frame/navigation/export edits are excluded. Current editable method authority is v1.7/core v1.2."
+  ],
+  "exclusions_preserved": [
+    "Separate synthesis stage from the earlier proposal",
+    "Risk-only or sampled review; blind self-confidence routing; cross-run review cache",
+    "New agents, LangGraph migration, vector database, embedding/reranking infrastructure",
+    "Provider/model changes, automatic routing, training, live/paid experiments, supplier contact",
+    "Other roles, phone/tablet layouts, PDF/PPT exports, changes to academic questions/methods/thresholds/main study"
+  ],
+  "production_readiness_established": false,
+  "quality_parity_established": false,
+  "measured_token_savings": null,
+  "formal_study": "Unchanged: 20 held-out cases x 4 variants x 3 repeats = 240 runs"
+}

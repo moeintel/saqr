@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {renderResearch,researchReply,researchStep,researchPending} from '../src/agents/research.js';
+import {renderResearch,researchReply,researchStep,researchPending,researchActionLabel} from '../src/agents/research.js';
 import {renderAgentHeader} from '../src/agents/workspace.js';
 const data={id:'case',title:'Event companies',description:'event companies',category:'Unclassified purchasing need',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],activity:[]};
 const health={model_configured:true,search:{configured:false,provider:'unconfigured'}};
@@ -67,4 +67,10 @@ test('a reader at the end follows new turns; an unsaved detail form survives rem
 test('research motion obeys quiet mode and system reduced motion and uses shared role colours',()=>{
  const css=readFileSync(new URL('../src/agents/conversation.css',import.meta.url),'utf8')+readFileSync(new URL('../src/agents/workspace.css',import.meta.url),'utf8');
  assert.match(css,/html:not\(\.reduced-motion\).*\.typing-dots i/);assert.match(css,/@media\(prefers-reduced-motion:reduce\).*\.agent-workspace/);assert.match(css,/grid-template-rows:minmax\(0,1fr\) auto/);assert.match(css,/--agent-accent:var\(--agent-role/);
+});
+
+test('final review is a recorded evidence check rather than another planning action',()=>{
+ const action={kind:'model',status:'running',input:{task:'research_review'},result:{}};
+ assert.equal(researchActionLabel(action),'Checking final evidence');
+ assert.match(researchStep(action),/Checking final evidence/);
 });

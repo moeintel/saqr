@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-15",
+  "result": "Approved shared header controls implemented across desktop page families, including Introduction and AI project frame.",
+  "tests": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 490,
+      "failed": 0,
+      "warnings": "One existing Starlette httpx deprecation warning."
+    },
+    "web": {
+      "command": "cd web && npm run check && npm test && npm run build",
+      "syntax": "pass",
+      "passed": 313,
+      "failed": 0,
+      "build": "pass"
+    },
+    "focused": {
+      "passed": 56,
+      "failed": 0,
+      "note": "Subset of the full web suite."
+    }
+  },
+  "ui_verified": [
+    "Command and New sourcing case on Sourcing overview row",
+    "Cases, Suppliers, Quotations, Evidence & knowledge",
+    "Usage Analyst",
+    "Settings and Profile & defaults navigation",
+    "Introduction/About",
+    "Case and specialist header controls",
+    "AI project profile menu and Document appearance dialog",
+    "Light/dark saving and persistence; original light appearance restored"
+  ],
+  "preservation": {
+    "protected_files": 94,
+    "protected_changed": [],
+    "implementation_hashes_verified": 19,
+    "selected_visual_style": "command",
+    "selected_palette": "prussian-oxblood",
+    "token_usage_ui": "Only shared header import and wrapper changed; calculations and unknown handling unchanged.",
+    "history": "No runtime database or ledger changes.",
+    "quality_controls": "No backend, model, sourcing, evidence or buyer authority changes."
+  },
+  "scope_audit": {
+    "scoped_diff_sha256": "afea17537676f2e4b31ecaf0ef7cd0f661a402ccd0ebdaf611749c31b7998156",
+    "before_manifest_sha256": "2041dede6d57ffb7d5e532839a26212698baec6da2aa01b969342d1316d3a583",
+    "after_manifest_sha256": "a099b9fcd5de587256d7e0b99df51ec77bb7344664a08103d7f917676071c59b",
+    "required_synchronization": [
+      "Shared component added to syntax checks",
+      "AI project dialog anchored to visible Profile button while preserving menu ARIA",
+      "Three changed AI project source hashes synchronized in existing integrity manifest"
+    ]
+  },
+  "live_app_ai_calls": 0,
+  "paid_work": false,
+  "animation": {
+    "product_changed": false,
+    "status": "Separate editable preview pending bounded approval",
+    "preview": "http://127.0.0.1:8772/case-ticker-proposal-2026-10-15/index.html",
+    "checks": [
+      {
+        "animation": "case-scroll",
+        "duplicateLinks": 0,
+        "originalCases": 4,
+        "overflow": false,
+        "stage": "moving",
+        "transform": "matrix(1, 0, 0, 1, -201.168, 0)"
+      },
+      {
+        "paused": "true",
+        "playState": "paused",
+        "stage": "paused"
+      },
+      {
+        "animation": "none",
+        "copyDisplay": "none",
+        "stage": "quiet"
+      }
+    ]
+  },
+  "private_proof_directory": "/Users/moe/.codex/isolated/saqr-header-controls-implementation-2026-10-15",
+  "limitations": [
+    "Desktop only, as approved. Passing checks do not establish production readiness."
+  ]
+}

@@ -1,3 +1,4 @@
+import {workspaceHeading} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,8 +13,8 @@ const roles=['workspace_admin','operator','data_owner','release_owner','research
 const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
 const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
 
-test('all 16 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
-  assert.equal(Object.keys(settingsPages).length,16);
+test('all 17 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+  assert.equal(Object.keys(settingsPages).length,17);
   for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
   assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
   assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});
@@ -64,7 +65,7 @@ test('task pages show saved preferences, complete evidence and no simulated conn
   assert.doesNotMatch(render('sources'),/href="[^"]*SAQR_MASTER/);
 });
 test('each page renders separately without long hidden forms; dialogs perform one reviewed operation',()=>{
-  for(const section of Object.keys(settingsPages))assert.match(render(section,{systemRecord:{cases:[]}}),new RegExp(settingsPages[section].name.replaceAll('&','&amp;')));
+  for(const section of Object.keys(settingsPages))assert.equal(workspaceHeading({page:'settings',settingsPage:section}).title,settingsPages[section].name);
   assert.doesNotMatch(render('people'),/<form/);
   assert.doesNotMatch(render('scope'),/<form/);
   assert.doesNotMatch(render('datasets'),/<form/);
@@ -89,7 +90,7 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
 test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',import.meta.url));
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
@@ -110,7 +111,7 @@ test('Market Research explanation is inline, access-controlled and separates cur
   const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
   assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  assert.match(html,/Master Proposal v1.6 locks the approved design/);
+  assert.match(html,/Master Proposal v1.7 locks the approved design/);
   assert.match(html,/How it works technically/);
   assert.match(html,/Marketing &amp; Media is the first pilot/);
   assert.match(html,/Local supplier discovery requires an area/);
@@ -164,5 +165,5 @@ test('Branding is available as a personal page and preserves the selected concep
   assert.deepEqual(Buffer.from(original.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1],'base64'),readFileSync(new URL('../src/assets/saqr-paper-relief.png',import.meta.url)));
   assert.equal((portable.match(/data:font\/ttf;base64,/g)||[]).length,2);
   assert.doesNotMatch(portable,/src="\/|url\('\//);
-  assert.match(render('appearance'),/data-settings-action="workspace-appearance"/);
+  assert.doesNotMatch(render('appearance'),/Signature & colour|data-settings-action="workspace-appearance"/);
 });

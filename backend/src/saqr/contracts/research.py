@@ -112,6 +112,22 @@ class ResearchOpenPoint(BaseModel):
     material: bool = True
 
 
+class ResearchFindingUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    item_id: str = Field(default='', max_length=80)
+    statement: str = Field(min_length=3, max_length=800)
+    evidence_ref: str = Field(min_length=3, max_length=80)
+    passage: str = Field(default='', max_length=1600)
+
+
+class ResearchRemoval(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    collection: Literal['findings', 'open_points', 'gaps']
+    item_id: str = Field(min_length=3, max_length=80)
+    reason: str = Field(min_length=10, max_length=400)
+    evidence_refs: list[str] = Field(min_length=1, max_length=6)
+
+
 class ResearchDecision(BaseModel):
     model_config = ConfigDict(extra='forbid')
     action: Literal['search', 'read', 'map', 'finish', 'clarify']
@@ -126,3 +142,22 @@ class ResearchDecision(BaseModel):
     candidates: list[ResearchCandidate] = Field(default_factory=list, max_length=8)
     gaps: list[str] = Field(default_factory=list, max_length=12)
     outcome: Literal['ready_for_qualification', 'answer_ready', 'diminishing_returns', 'no_candidates'] = 'diminishing_returns'
+    focus_area: str = Field(default='', max_length=240)
+    focus_question: str = Field(default='', max_length=500)
+    finding_updates: list[ResearchFindingUpdate] = Field(default_factory=list, max_length=10)
+    coverage_updates: list[ResearchCoverage] = Field(default_factory=list, max_length=5)
+    open_point_updates: list[ResearchOpenPoint] = Field(default_factory=list, max_length=12)
+    removals: list[ResearchRemoval] = Field(default_factory=list, max_length=12)
+
+
+class ResearchReviewItem(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    item_id: str = Field(min_length=3, max_length=80)
+    text_support: Literal['supported', 'unsupported', 'contradicted', 'unclear']
+    evidence_refs: list[str] = Field(default_factory=list, max_length=12)
+    reason: str = Field(min_length=3, max_length=400)
+
+
+class ResearchReview(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    items: list[ResearchReviewItem] = Field(min_length=1, max_length=6)

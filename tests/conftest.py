@@ -63,3 +63,14 @@ def create_case(repository: CaseRepository, *, title: str = "Test sourcing case"
         unresolved=[],
         data_label="development_fixture",
     )
+
+
+@pytest.fixture(autouse=True)
+def offline_network_guard(monkeypatch):
+    """The isolated validation must never reach live providers or suppliers."""
+    import socket
+    def blocked(*args, **kwargs):
+        raise AssertionError("Live network is disabled in isolated tests")
+    monkeypatch.setattr(socket.socket, 'connect', blocked)
+    for key in ('SAQR_MODEL_BASE_URL','SAQR_MODEL_API_KEY','SAQR_MODEL_ID','TAVILY_API_KEY'):
+        monkeypatch.delenv(key, raising=False)

@@ -1,0 +1,352 @@
+{
+  "status": "PROPOSAL_ONLY_AWAITING_APPROVAL",
+  "recorded_date_dubai": "2026-10-12",
+  "root": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+  "git_head": "272ec656c92e9696ebe3154b81eee8fe293e428c",
+  "git_status_before": "?? docs/governance/implementation/market-research-development-2026-10-10/VERIFICATION.json\n?? docs/governance/implementation/market-research-development-2026-10-10/combined-appearance.png\n?? docs/governance/implementation/market-research-development-2026-10-10/combined-main-app.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/ai-project.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/backend-tests.log\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/branding.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/build.log\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/command-maximum-map.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/command.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/frontend-tests.log\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/logo-choices.png\n?? docs/governance/implementation/theme-branding-shell-2026-10-10/syntax.log\n?? docs/reviews/2026-10-09-body-text/command-desktop.png\n?? docs/reviews/2026-10-09-centered-command/command-centered.png\n?? docs/reviews/2026-10-09-centered-command/first-visit-dark-larger.png\n?? docs/reviews/2026-10-09-command-appearance/appearance-on-command.png\n?? docs/reviews/2026-10-09-command-refinement/case-larger-dark.png\n?? docs/reviews/2026-10-09-command-refinement/command-final.png\n?? docs/reviews/2026-10-09-command-refinement/current-command.png\n?? docs/reviews/2026-10-09-command-refinement/document-controls-larger.png\n?? docs/reviews/2026-10-09-command-refinement/first-visit.png\n?? docs/reviews/2026-10-09-command-refinement/proposed-command.png\n?? docs/reviews/2026-10-09-command-refinement/proposed-first-visit.png\n?? docs/reviews/2026-10-09-command-refinement/settings-larger-dark.png\n?? docs/reviews/2026-10-09-command-refinement/source-drawer-larger-dark.png\n?? docs/reviews/2026-10-09-command-stack/command-desktop.png\n?? docs/reviews/2026-10-09-command-stack/first-visit.png\n?? docs/reviews/2026-10-09-fixed-desktop/command-desktop.png\n?? docs/reviews/2026-10-09-map-details/command-desktop.png\n?? docs/reviews/2026-10-09-sidebar-text/command-desktop.png\n?? docs/reviews/2026-10-10-logo-proposals/history/pre-icon-lock/01b-horizon-falcon.png\n?? docs/reviews/2026-10-10-map-animation-retention/foreground-scanner.png\n?? docs/reviews/2026-10-10-map-experience/command-desktop.png\n?? docs/reviews/2026-10-10-map-experience/enlarged-map.png\n?? docs/reviews/2026-10-10-map-experience/expanded-map.png\n?? docs/reviews/2026-10-10-map-experience/flight-desktop.png\n?? docs/reviews/2026-10-10-map-motion/command-desktop.png\n?? docs/reviews/2026-10-10-map-motion/expanded-map.png\n?? docs/reviews/2026-10-10-market-research-foundation/business-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/category-scope-flow.png\n?? docs/reviews/2026-10-10-market-research-foundation/category-scope-menu.png\n?? docs/reviews/2026-10-10-market-research-foundation/continuous-flow-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/current-architecture-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/dark-settings-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/final-scope-flow.png\n?? docs/reviews/2026-10-10-market-research-foundation/final-scope-table.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/before-category-scope/final-scope-flow.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/before-category-scope/final-scope-table.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/continuous-flow-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/current-architecture-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/diagram-rich/retrieval-flow-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/interactive-cards/visual-architecture-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/interactive-cards/visual-business-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/history/text-first/business-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/inline-settings-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/live-settings-approved.png\n?? docs/reviews/2026-10-10-market-research-foundation/locked-core-settings.png\n?? docs/reviews/2026-10-10-market-research-foundation/media-pilot-review.png\n?? docs/reviews/2026-10-10-market-research-foundation/proofread-help-preview.png\n?? docs/reviews/2026-10-10-market-research-foundation/region-entry-review.png\n?? docs/reviews/2026-10-10-market-research-foundation/retrieval-flow-preview.png\n?? docs/reviews/2026-10-10-sidebar-compact-tiles/expanded.png\n?? docs/reviews/2026-10-10-sidebar-compact-tiles/icons-only.png\n?? docs/reviews/2026-10-10-sidebar-compact-tiles/settings-icons.png\n",
+  "files": {
+    "backend/src/saqr/workflows/market_research.py": {
+      "sha256": "70d03da29f8965e5af28f593572c7f8120c581f14c48ccf354de7584df551f19",
+      "bytes": 54765,
+      "snapshot": "baseline/backend/src/saqr/workflows/market_research.py"
+    },
+    "backend/src/saqr/workflows/research_retrieval.py": {
+      "sha256": "6e9675486aa72952ab0ab1926cfb8eebb5a9d85aeeb4e9a76b69e4ab548c04c7",
+      "bytes": 1922,
+      "snapshot": "baseline/backend/src/saqr/workflows/research_retrieval.py"
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "sha256": "9f5f9a7bd0f7b0ce56277e1629e92836005d7f15e304c4c65d9d22b1e5b5add8",
+      "bytes": 12899,
+      "snapshot": "baseline/backend/src/saqr/workflows/research_methods.py"
+    },
+    "backend/src/saqr/contracts/research.py": {
+      "sha256": "b9b9a1bfa9cb52bdb9528643cbee2bb2d2a1b99a8f405435c3b89397e3b58f49",
+      "bytes": 5613,
+      "snapshot": "baseline/backend/src/saqr/contracts/research.py"
+    },
+    "web/src/agents/research.js": {
+      "sha256": "94156c2f2dcca148461c880e3a450bf920706723cdc22c29ce2b07e0da54bfe3",
+      "bytes": 26476,
+      "snapshot": "baseline/web/src/agents/research.js"
+    },
+    "web/src/agents/working-sheet.js": {
+      "sha256": "76e48a694f1bc65d5b172eefc1b297961f684ecb6a101500170a7c2222915173",
+      "bytes": 12605,
+      "snapshot": "baseline/web/src/agents/working-sheet.js"
+    },
+    "web/src/agents/research-methods.js": {
+      "sha256": "a792d937631c611145c887106164ee6fa96454f9c607726066fdabc72ecbe200",
+      "bytes": 5526,
+      "snapshot": "baseline/web/src/agents/research-methods.js"
+    },
+    "web/src/agents/market-research-explanation.js": {
+      "sha256": "e2a88ffdb988ab9a9d8d56f29498658718bfaa11dd03a7355f5bc3bbd960c0c7",
+      "bytes": 68292,
+      "snapshot": "baseline/web/src/agents/market-research-explanation.js"
+    },
+    "web/src/agents/conversation.js": {
+      "sha256": "50a495e4e0c2138978ed54d68471313f6825ddfddad1f38faae9ececad76a719",
+      "bytes": 14858,
+      "snapshot": "baseline/web/src/agents/conversation.js"
+    },
+    "AGENTS.md": {
+      "sha256": "b47a89146ae57b8601726f45a41ccfdb407027aa09de76d883eb9954c07ff5ca",
+      "bytes": 3502,
+      "snapshot": "baseline/AGENTS.md"
+    },
+    "README.md": {
+      "sha256": "e13eed70f7e548e9d8ae93bc0ac5a8d44e6ff2447f8d1716e8ba7b0879dc470f",
+      "bytes": 8299,
+      "snapshot": "baseline/README.md"
+    },
+    "docs/architecture.md": {
+      "sha256": "60f7e8e5249009c3a90041129a2e1a41f0b9ebbaa446a989e9938703b70ad308",
+      "bytes": 23335,
+      "snapshot": "baseline/docs/architecture.md"
+    },
+    "web/src/settings-definition.js": {
+      "sha256": "f1bd554a2e174bb79f819e770cf4c25b0114eab3880d50ed705337b227139c73",
+      "bytes": 8868,
+      "snapshot": "baseline/web/src/settings-definition.js"
+    },
+    "web/src/ai-project/project-data.js": {
+      "sha256": "ee98495ff024a053c80cc680aae8a02b50bff3e72a141cb8e8403e8d87348afa",
+      "bytes": 2236022,
+      "snapshot": "baseline/web/src/ai-project/project-data.js"
+    },
+    "web/src/ai-project/sourcing-production-data.js": {
+      "sha256": "4c31224b588ae178e3aeebff178542996fd50f1d2ca355c1c772889d16fcc1a2",
+      "bytes": 206788,
+      "snapshot": "baseline/web/src/ai-project/sourcing-production-data.js"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": {
+      "sha256": "8149035ccc8b785eebe8f3c363c156155bec99c5e132e874c007ea923dd31e09",
+      "bytes": 34375,
+      "snapshot": "baseline/web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": {
+      "sha256": "32f2a67febd7bc7eb75ba0c430b99953412946c7faadb72ec2e4bdc1d2f84e6b",
+      "bytes": 457293,
+      "snapshot": "baseline/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md": {
+      "sha256": "54b40e8b80d6f9cd921d122cedc70e4c57c689d1cb624f7d4fe035b99c34a147",
+      "bytes": 136683,
+      "snapshot": "baseline/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md"
+    },
+    "tests/integration/test_market_research_loop.py": {
+      "sha256": "50ce99058fc393686a8c1fd7cc1d291bd18ceb0753b4eb1b183fe909472093ed",
+      "bytes": 14591,
+      "snapshot": "baseline/tests/integration/test_market_research_loop.py"
+    },
+    "tests/integration/test_research_methods.py": {
+      "sha256": "023a70658788f2b44ec8426d579de1bbeaf75fb19a221f9468096621173262d9",
+      "bytes": 12499,
+      "snapshot": "baseline/tests/integration/test_research_methods.py"
+    },
+    "tests/integration/test_research_conversation.py": {
+      "sha256": "42a2ba67559df7eefa263144bb2045d3431ff1dd4a3477570b1542464acea8ec",
+      "bytes": 15603,
+      "snapshot": "baseline/tests/integration/test_research_conversation.py"
+    },
+    "tests/integration/test_shared_budget.py": {
+      "sha256": "3034a1a617ce380cdc68964829db94b33a3b77e1e9352adeecfbe230b535a42b",
+      "bytes": 12954,
+      "snapshot": "baseline/tests/integration/test_shared_budget.py"
+    },
+    "tests/recovery/test_restart_and_outbox.py": {
+      "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0",
+      "bytes": 2971,
+      "snapshot": "baseline/tests/recovery/test_restart_and_outbox.py"
+    },
+    "web/tests/research-methods.test.js": {
+      "sha256": "4cbc387bfa2dc03de4833541656d1a6fe097e118dfca9586c8fe5af368dc7272",
+      "bytes": 4031,
+      "snapshot": "baseline/web/tests/research-methods.test.js"
+    },
+    "web/tests/research-experience.test.js": {
+      "sha256": "8d72a539970504c99723dabe930d8e24aed743efd29cfa6aa50c9517c6094ec1",
+      "bytes": 8340,
+      "snapshot": "baseline/web/tests/research-experience.test.js"
+    },
+    "web/tests/working-sheet.test.js": {
+      "sha256": "eaa6bf78947d8d67c9cc6a170ddf968d90f334e911d063e41f537cc7474e04aa",
+      "bytes": 8105,
+      "snapshot": "baseline/web/tests/working-sheet.test.js"
+    },
+    "web/tests/agent-conversations.test.js": {
+      "sha256": "e729e235f53d17468bb471153d86124783b0d8f4636c56089a09d605b06889e5",
+      "bytes": 5777,
+      "snapshot": "baseline/web/tests/agent-conversations.test.js"
+    },
+    "web/tests/agent-workspaces.test.js": {
+      "sha256": "d2bf614fa70ea4ffa322d296395a0ac2a3875e2c278a06e718e49ec25c1a2768",
+      "bytes": 17314,
+      "snapshot": "baseline/web/tests/agent-workspaces.test.js"
+    },
+    "web/tests/settings-experience.test.js": {
+      "sha256": "80a54dc10b23d1b0ff543f2e47e7a2384b0501d35640c94a9d1fa6a9b9de5f37",
+      "bytes": 14188,
+      "snapshot": "baseline/web/tests/settings-experience.test.js"
+    },
+    "web/tests/integration-repairs.test.js": {
+      "sha256": "52c0f469bc7e2ca40189d568f4d7305263dc4a9628d178276a312c55c6bfbedc",
+      "bytes": 4400,
+      "snapshot": "baseline/web/tests/integration-repairs.test.js"
+    },
+    "web/tests/ai-project-copy.test.js": {
+      "sha256": "ceef43cfadd15782889add9928bde0d654f97503fd838e01036ba988c746e15d",
+      "bytes": 6244,
+      "snapshot": "baseline/web/tests/ai-project-copy.test.js"
+    },
+    "web/tests/command-refinement.test.js": {
+      "sha256": "678d0aa4aa5ea183dec5d3c0565decaf365a8e8bd24eeee746537963000f7de1",
+      "bytes": 13788,
+      "snapshot": "baseline/web/tests/command-refinement.test.js"
+    },
+    "backend/src/saqr/api/app.py": {
+      "sha256": "c38a002c72c19c171bb7f81f0b7e2c04fd0b3adb2dffaeb339c6e1edc1b0827e",
+      "bytes": 57749,
+      "snapshot": "baseline/backend/src/saqr/api/app.py"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "sha256": "6a088854f02816799d4b035caf17b9cd057af567c4816e7cf18b5674e6f3665b",
+      "bytes": 63869,
+      "snapshot": "baseline/backend/src/saqr/workflows/case_flow.py"
+    },
+    "backend/src/saqr/workflows/recovery.py": {
+      "sha256": "c50592794391e6612a22df8be4c31cff693141f8837b41eb0911371c6d6471e4",
+      "bytes": 3374,
+      "snapshot": "baseline/backend/src/saqr/workflows/recovery.py"
+    },
+    "backend/src/saqr/worker.py": {
+      "sha256": "f7f3535f1c2bebb8ca0e9e00a49e29d8991e5d26f6f756faea9781227ad2fca1",
+      "bytes": 1211,
+      "snapshot": "baseline/backend/src/saqr/worker.py"
+    },
+    "backend/src/saqr/model_service/service.py": {
+      "sha256": "0b1a0df45963a086624d7ff9f58e11d17c33c5cc9e608fdc933c09edf797474c",
+      "bytes": 7453,
+      "snapshot": "baseline/backend/src/saqr/model_service/service.py"
+    },
+    "backend/src/saqr/context/controller.py": {
+      "sha256": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+      "bytes": 1422,
+      "snapshot": "baseline/backend/src/saqr/context/controller.py"
+    },
+    "backend/src/saqr/context/assessment.py": {
+      "sha256": "70b4b341dbb569b28b24a29d9f933d479f2ec47281108c4d4d0f213c9e0ac280",
+      "bytes": 1957,
+      "snapshot": "baseline/backend/src/saqr/context/assessment.py"
+    },
+    "backend/src/saqr/integrations/search/tavily.py": {
+      "sha256": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+      "bytes": 4775,
+      "snapshot": "baseline/backend/src/saqr/integrations/search/tavily.py"
+    },
+    "backend/src/saqr/integrations/search/reader.py": {
+      "sha256": "4e9359d85e4884097b49057eb0329273f555fe4f45e8be5da227355711d09524",
+      "bytes": 4869,
+      "snapshot": "baseline/backend/src/saqr/integrations/search/reader.py"
+    },
+    "backend/src/saqr/agents/market_research.py": {
+      "sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41",
+      "bytes": 846,
+      "snapshot": "baseline/backend/src/saqr/agents/market_research.py"
+    },
+    "backend/migrations/009_market_research.sql": {
+      "sha256": "efa08fb17f028698b43f294a706a54cd76a956c46f38c2109e8e952e8b81a835",
+      "bytes": 993,
+      "snapshot": "baseline/backend/migrations/009_market_research.sql"
+    },
+    "backend/migrations/011_research_passages.sql": {
+      "sha256": "049384e2db288b71cc013b921cb131e7c846a0bbd31ce740eddac4d35cce04e2",
+      "bytes": 141,
+      "snapshot": "baseline/backend/migrations/011_research_passages.sql"
+    },
+    "brand/BRAND_LOCK.json": {
+      "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61",
+      "bytes": 53343,
+      "snapshot": "baseline/brand/BRAND_LOCK.json"
+    },
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": {
+      "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "bytes": 147600,
+      "snapshot": "baseline/docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md"
+    },
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": {
+      "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+      "bytes": 12048,
+      "snapshot": "baseline/docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md"
+    },
+    "docs/governance/reference-v1.6/SOURCE_LOCK.json": {
+      "sha256": "bab91f20493f77048b2e3dfe32b040cda1af8d6c319c418ab6114a36f32eead7",
+      "bytes": 1320,
+      "snapshot": "baseline/docs/governance/reference-v1.6/SOURCE_LOCK.json"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md": {
+      "sha256": "64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3",
+      "bytes": 147600,
+      "snapshot": "baseline/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md": {
+      "sha256": "9758f783e432f99c745305af627fca99d1d61b15993961141a4812e11bd50cca",
+      "bytes": 12048,
+      "snapshot": "baseline/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md"
+    },
+    "evaluations/nlp/README.md": {
+      "sha256": "a39c41fd3f7bf259185362f9028667b9af5fb7397982f962669576bead908a94",
+      "bytes": 649,
+      "snapshot": "baseline/evaluations/nlp/README.md"
+    },
+    "evaluations/system/README.md": {
+      "sha256": "cd3ec268464e46f0af49d12db864de315500a880232f3bbc997f122636fb6d94",
+      "bytes": 443,
+      "snapshot": "baseline/evaluations/system/README.md"
+    },
+    "evaluations/system/results/local_replay_results.json": {
+      "sha256": "47a57247c732992cde911e77c81e25b0cc1403e910ba821f4894d31f98e1bf1c",
+      "bytes": 1061,
+      "snapshot": "baseline/evaluations/system/results/local_replay_results.json"
+    }
+  },
+  "planned_new_paths_not_created": [
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+    "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+    "docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json",
+    "docs/governance/implementation/research-quality-2026-10-12/VERIFICATION.json",
+    "evaluations/research/run.py",
+    "evaluations/research/README.md",
+    "tests/unit/test_research_retrieval.py",
+    "tests/integration/test_research_review.py"
+  ],
+  "required_groups": {
+    "Backend implementation": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_retrieval.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/contracts/research.py"
+    ],
+    "Buyer-visible status and method": [
+      "web/src/agents/research.js",
+      "web/src/agents/working-sheet.js",
+      "web/src/agents/research-methods.js",
+      "web/src/agents/market-research-explanation.js",
+      "web/src/agents/conversation.js"
+    ],
+    "Editable authority and active mirrors": [
+      "AGENTS.md",
+      "README.md",
+      "docs/architecture.md",
+      "web/src/settings-definition.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md"
+    ],
+    "Focused checks and reference assertions": [
+      "tests/integration/test_market_research_loop.py",
+      "tests/integration/test_research_methods.py",
+      "tests/integration/test_research_conversation.py",
+      "tests/integration/test_shared_budget.py",
+      "tests/recovery/test_restart_and_outbox.py",
+      "web/tests/research-methods.test.js",
+      "web/tests/research-experience.test.js",
+      "web/tests/working-sheet.test.js",
+      "web/tests/agent-conversations.test.js",
+      "web/tests/agent-workspaces.test.js",
+      "web/tests/settings-experience.test.js",
+      "web/tests/integration-repairs.test.js",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/command-refinement.test.js"
+    ]
+  },
+  "verify_unchanged": [
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/workflows/case_flow.py",
+    "backend/src/saqr/workflows/recovery.py",
+    "backend/src/saqr/worker.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/context/controller.py",
+    "backend/src/saqr/context/assessment.py",
+    "backend/src/saqr/integrations/search/tavily.py",
+    "backend/src/saqr/integrations/search/reader.py",
+    "backend/src/saqr/agents/market_research.py",
+    "backend/migrations/009_market_research.sql",
+    "backend/migrations/011_research_passages.sql",
+    "brand/BRAND_LOCK.json",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+    "docs/governance/reference-v1.6/SOURCE_LOCK.json",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+    "evaluations/nlp/README.md",
+    "evaluations/system/README.md",
+    "evaluations/system/results/local_replay_results.json"
+  ]
+}

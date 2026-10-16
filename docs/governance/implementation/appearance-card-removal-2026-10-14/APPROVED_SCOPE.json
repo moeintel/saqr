@@ -1,0 +1,20 @@
+{
+  "approval": "Remove the section entirely",
+  "date": "2026-10-14",
+  "before": "Appearance begins with Signature & colour, explanatory paragraph, Personalize appearance button and brand-concept shortcut",
+  "after": "Remove that complete card; Appearance begins with the existing Visual profile card followed by Canvas",
+  "required_sync": [
+    "web/src/settings-center.js",
+    "web/tests/settings-experience.test.js: update existing removed-shortcut expectation",
+    "approval/verification record"
+  ],
+  "excluded": [
+    "Inline replacement controls",
+    "Changes to logo, colours, saved preferences, shared appearance controller, Branding page or other sections",
+    "Changes to Usage Analyst or research behavior",
+    "PDF/export regeneration"
+  ],
+  "before_sha256": "9c1720e2c58b71049ac1e8a86d193c84626aa0a2b6f10a688ac7fd345bb10352",
+  "after_sha256": "9db37f3a56f9a356ab097d69ffa536a7dd5052fa00a5fcbe2dc73ceeb133628f",
+  "brand_record": "This approval record documents the page simplification; brand designs and the current brand lock are unchanged"
+}

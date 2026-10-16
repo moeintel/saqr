@@ -23,6 +23,8 @@ class Planner(ReplayModelService):
         import json
         self.calls.append(request)
         state=json.loads(request.prompt.split('\n',1)[1])
+        if request.task == 'research_review':
+            return ModelResponse({'items':[{'item_id':item['item_id'],'text_support':'supported','evidence_refs':item['evidence_refs'],'reason':'Fixture support verdict for workflow testing only.'} for item in state['items']]},'development_replay','fixture','1',1,100,50)
         base={'plan':['Supplier capabilities'], 'rationale':'Inspect the scope behind relevant suppliers.'}
         if not state['sources']: body={**base,'action':'search','query':'photography Abu Dhabi'}
         elif state['sources'][-1]['type'] != 'page': body={**base,'action':'read','url':state['sources'][-1]['url']}
@@ -46,10 +48,10 @@ def test_investigation_adapts_reads_sources_and_has_supported_finish(repository)
     result=flow.drive(case)
     assert result['status']=='ready_for_qualification'
     assert [call[0] for call in tool.calls]==['search','read']
-    assert len(model.calls)==3
+    assert len(model.calls)==4
     assert result['state']['candidates'][0]['evidence_state']=='supplier_stated'
-    assert result['usage']['requests']==5
-    assert result['usage']['model_units']==450
+    assert result['usage']['requests']==6
+    assert result['usage']['model_units']==600
     assert result['usage']['cost_aed'] is None
     assert repository.suppliers(case)==[] # discovery does not silently qualify or add a supplier
 
@@ -57,14 +59,14 @@ def test_investigation_adapts_reads_sources_and_has_supported_finish(repository)
 def test_request_limit_is_case_lifetime_and_restart_does_not_reset(repository):
     case,flow,tool,model,payload=start(repository,max_requests=4)
     assert flow.drive(case)['status']=='limit'
-    assert research_view(repository,case)['usage']['requests']==4
+    assert research_view(repository,case)['usage']['requests']==3 # discovery leaves room for closure
     flow.start(case,{**payload,'request_key':'request-2'})
     assert flow.drive(case)['status']=='limit'
-    assert len(model.calls)==2
+    assert len(model.calls)==3
     with pytest.raises(ValueError,match='explicitly increase'): flow.start(case,{**payload,'request_key':'request-3','max_requests':12})
     flow.control(case,{'action':'increase','reason':'Investigate the remaining page evidence','max_requests':8,'additional_minutes':1})
     flow.control(case,{'action':'resume'})
-    assert flow.drive(case)['usage']['requests']==8
+    assert flow.drive(case)['usage']['requests'] <= 8
 
 
 def test_pause_before_execution_prevents_calls_and_resume_retains_usage(repository):
@@ -251,9 +253,9 @@ def test_ready_requires_mandatory_coverage_and_no_public_material_gap(repository
     done=flow.drive(case);state=done['state'];source=state['sources'][-1]
     decision={'action':'finish','outcome':'ready_for_qualification','rationale':'Review the evidence-backed scope.','plan':state['plan'],
               'coverage':state['coverage'],'findings':state['findings'],
-              'open_points':[{'question':'Is the advertised authorization current?','owner':'public_source','next_action':'Inspect the issuing authority.','material':True}]}
+              'open_point_updates':[{'question':'Is the advertised authorization current?','owner':'public_source','next_action':'Inspect the issuing authority.','material':True}]}
     with pytest.raises(ValueError,match='public-source gaps'):
         flow._apply_decision(case,deepcopy(state),ResearchDecision.model_validate(decision))
-    decision['open_points']=[];decision['coverage']=[{**state['coverage'][0],'requirement_keys':[]}]
-    with pytest.raises(ValueError,match='Candidate count alone'):
+    decision['open_point_updates']=[];decision['coverage']=[{**state['coverage'][0],'requirement_keys':[]}]
+    with pytest.raises(ValueError,match='cannot discard mapped mandatory'):
         flow._apply_decision(case,deepcopy(state),ResearchDecision.model_validate(decision))

@@ -171,6 +171,7 @@ class CommercialOffer(CommercialRecord):
 
 
 class AgentAnalysisInput(CommercialRecord):
+    retry_of: str | None = Field(default=None, max_length=160)
     document_id: str
     supplier_id: str | None = None
     request_key: str = Field(min_length=3, max_length=160)

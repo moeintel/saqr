@@ -1,3 +1,4 @@
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,10 +9,10 @@ import {renderAgentSetup,renderAgentMethod} from '../src/agents/conversation.js'
 import {renderSheetNavigation} from '../src/agents/working-sheet.js';
 
 test('both outer sidebars name the same generated drawing without changing navigation labels',()=>{
- for(const path of ['../src/index.html','../src/ai-project/index.html']) {
-  const html=readFileSync(new URL(path,import.meta.url),'utf8');
+ for(const project of [false,true]) {
+  const html=renderWorkspaceNavigation({project});
   const names=[...html.matchAll(/data-saqr-icon="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','settings','method','sources']);
+  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','settings','working','method','sources']);
   assert.match(html,/aria-label="Command"/);assert.match(html,/aria-label="Settings"/);
  }
  const slots=['command','cases','suppliers'].map(name=>({dataset:{saqrIcon:name},innerHTML:''}));

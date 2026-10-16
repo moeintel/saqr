@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: real totals cover all pages; unknown output and absent retries stay explicit
+ok 1 - real totals cover all pages; unknown output and absent retries stay explicit
+  ---
+  duration_ms: 11.931709
+  type: 'test'
+  ...
+# Subtest: selected portraits, role symbols and outfit themes reuse existing preferences
+ok 2 - selected portraits, role symbols and outfit themes reuse existing preferences
+  ---
+  duration_ms: 0.65925
+  type: 'test'
+  ...
+# Subtest: unattributed count uses scoped aggregates across pages and stays separate from unknown tokens
+ok 3 - unattributed count uses scoped aggregates across pages and stays separate from unknown tokens
+  ---
+  duration_ms: 0.691708
+  type: 'test'
+  ...
+# Subtest: zero unattributed count remains explicit and recovered labels identify their evidence
+ok 4 - zero unattributed count remains explicit and recovered labels identify their evidence
+  ---
+  duration_ms: 0.946875
+  type: 'test'
+  ...
+# Subtest: untrusted metadata is escaped and malformed old dates do not break the view
+ok 5 - untrusted metadata is escaped and malformed old dates do not break the view
+  ---
+  duration_ms: 0.524625
+  type: 'test'
+  ...
+# Subtest: errors never claim zero usage, loading never invents records, empty history is honest
+ok 6 - errors never claim zero usage, loading never invents records, empty history is honest
+  ---
+  duration_ms: 0.411
+  type: 'test'
+  ...
+# Subtest: retry lineage and detail close work without inventing success
+ok 7 - retry lineage and detail close work without inventing success
+  ---
+  duration_ms: 1.620584
+  type: 'test'
+  ...
+# Subtest: usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+ok 8 - usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+  ---
+  duration_ms: 1.138625
+  type: 'test'
+  ...
+# Subtest: peer workspace retains the role gate and selected appearance without a Settings shell
+ok 9 - peer workspace retains the role gate and selected appearance without a Settings shell
+  ---
+  duration_ms: 1.1715
+  type: 'test'
+  ...
+# Subtest: normal and legacy entry open the main shell with canonical links and case scope
+ok 10 - normal and legacy entry open the main shell with canonical links and case scope
+  ---
+  duration_ms: 3.160292
+  type: 'test'
+  ...
+# Subtest: busy and unsaved work guards prevent usage navigation and reads
+ok 11 - busy and unsaved work guards prevent usage navigation and reads
+  ---
+  duration_ms: 0.716
+  type: 'test'
+  ...
+# Subtest: unattributed filter requests the existing null-agent scope and resets pagination
+ok 12 - unattributed filter requests the existing null-agent scope and resets pagination
+  ---
+  duration_ms: 1.6335
+  type: 'test'
+  ...
+# Subtest: a late usage reply cannot replace another workspace or a newer usage request
+ok 13 - a late usage reply cannot replace another workspace or a newer usage request
+  ---
+  duration_ms: 1.167583
+  type: 'test'
+  ...
+# Subtest: summary export contains totals and coverage only, preserving unknown usage
+ok 14 - summary export contains totals and coverage only, preserving unknown usage
+  ---
+  duration_ms: 0.091084
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.894667

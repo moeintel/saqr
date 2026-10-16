@@ -1,0 +1,54 @@
+{
+  "status": "approved_for_implementation",
+  "goal": "A stock-market-style case ticker on Command that stays truthful, readable and free.",
+  "winning": [
+    "Same saved title, state and next action as existing case cards",
+    "Pause/resume; static during keyboard focus, Quiet and OS reduced motion",
+    "Zero added model calls or polling",
+    "Current cards, map, themes, token accounting and sourcing authority retained"
+  ],
+  "required_files": [
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/components/case-ticker.css (new)",
+    "web/tests/case-ticker.test.js (new)",
+    "web/src/index.html stylesheet link",
+    "docs/governance/implementation/case-ticker/ approved scope and verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "No sourcing or provider change",
+    "No token data or accounting change",
+    "No fake financial movements or progress",
+    "No mobile/tablet work",
+    "No unrelated page redesign"
+  ],
+  "tests": [
+    "Focused renderer/empty/error/filter/navigation/motion tests",
+    "cd backend && uv run pytest",
+    "cd web && npm run check && npm test && npm run build",
+    "Browser pause/focus/Quiet/dark checks"
+  ],
+  "preserved_current_version": {
+    "web/src/cases/desk.js": "92dcd70de9cef64ed9c27b417691cb252d16b9428a6e3fb10400a2267a03250c",
+    "web/src/app.js": "ffb27b72483de421fb7e701a85465a8f366c1b022f5a8e4eb61782acd0b07798",
+    "web/src/index.html": "d923be772688ee07864fae17148111212d946d29a3ff331036e1455b0043d00c",
+    "web/src/components/case-ticker.css": null,
+    "web/tests/case-ticker.test.js": null
+  },
+  "preview_data": "Illustrative only, no app API requests.",
+  "user_approval": "approved, implement the moving case ticker with real case statuses, pause and reduced motion support. keep selected themes, token accounting and all quality checks intact, and run the required tests.",
+  "implementation_files": [
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/src/components/case-ticker.css",
+    "web/tests/case-ticker.test.js"
+  ],
+  "required_synchronization": [
+    "Command renderer and refresh state",
+    "New isolated stylesheet and index link",
+    "Focused ticker tests",
+    "Approved scope and verification record"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "status": "APPROVED_SCOPE_IMPLEMENTED_TESTED_MATCHED_RERUN_COMPLETED",
+  "date_dubai": "2026-10-13",
+  "approved_changes_applied": [
+    "Research planning and final-review ceiling 1800 -> 4096; per-request and closing-work reservations use the request ceiling.",
+    "Exact short plan-label copying instruction; strict coverage/source validation unchanged."
+  ],
+  "scope": {
+    "changed_existing_files": [
+      "backend/src/saqr/workflows/market_research.py",
+      "docs/architecture.md"
+    ],
+    "added_test": "tests/integration/test_research_runtime_limits.py",
+    "added_governance_directory": "docs/governance/implementation/research-runtime-fixes-2026-10-13",
+    "unrelated_existing_files_checked": 2469,
+    "missing_existing_files": 0,
+    "unexpected_new_files": [],
+    "previous_files_preserved": true,
+    "environment_unchanged": true,
+    "approved_product_diff_reverse_check": true,
+    "git_diff_check": true
+  },
+  "tests": [
+    {
+      "command": "cd backend && uv run pytest ../tests/integration/test_research_runtime_limits.py ../tests/integration/test_market_research_loop.py ../tests/integration/test_research_review.py ../tests/integration/test_shared_budget.py",
+      "passed": 77,
+      "failed": 0,
+      "seconds": 8.39
+    },
+    {
+      "command": "cd backend && uv run pytest",
+      "passed": 344,
+      "failed": 0,
+      "seconds": 66.85,
+      "warnings": 1,
+      "warning_note": "Existing Starlette/httpx TestClient deprecation warning.",
+      "log": "backend-tests.log",
+      "log_sha256": "a0db524756f74a6e8e14c7bad3c9d949b6db0d7160c9ddee2790f19badcb8c77"
+    }
+  ],
+  "frontend_checks": "Not applicable to this bounded backend/doc/test patch; existing frontend files were unchanged from the captured baseline.",
+  "benchmark": {
+    "path": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/saqr-research-benchmark-2026-10-13/rerun-4096-2026-10-13",
+    "matched_pairs": 8,
+    "attempts": 16,
+    "model_requests": 23,
+    "generation_retries": 0,
+    "same_original_cases": true,
+    "frozen_evidence": true,
+    "independent_human_review": false,
+    "aggregate": {
+      "baseline": {
+        "cases": 8,
+        "completed_research": 0,
+        "failed_cases": 8,
+        "total_tokens": null,
+        "reported_tokens_lower_bound": 63426,
+        "reported_input_tokens": 26778,
+        "reported_output_tokens": 36648,
+        "unknown_usage_calls": 1,
+        "model_calls": 12,
+        "tool_calls": 4,
+        "elapsed_seconds_sum": 180.00697941635735,
+        "cases_with_provisional_findings": 1,
+        "blockers": {
+          "output_ceiling": 6,
+          "timeout": 1,
+          "coverage_without_evidence": 1
+        }
+      },
+      "lean": {
+        "cases": 8,
+        "completed_research": 0,
+        "failed_cases": 8,
+        "total_tokens": 66093,
+        "reported_tokens_lower_bound": 66093,
+        "reported_input_tokens": 34079,
+        "reported_output_tokens": 32014,
+        "unknown_usage_calls": 0,
+        "model_calls": 11,
+        "tool_calls": 3,
+        "elapsed_seconds_sum": 124.16767479199916,
+        "cases_with_provisional_findings": 1,
+        "blockers": {
+          "output_ceiling": 5,
+          "coverage_without_evidence": 3
+        }
+      }
+    },
+    "fully_metered_matched_pairs": {
+      "cases": 7,
+      "excluded_cases": [
+        "c03"
+      ],
+      "old_tokens": 63426,
+      "lean_tokens": 59977,
+      "lean_saving_tokens": 3449,
+      "lean_saving_percent": 5.437833065304449,
+      "meaning": "Measured token difference for failed runs only; not completed-research savings or quality parity."
+    },
+    "exact_all_eight_savings": null,
+    "quality_parity_established": false,
+    "completed_research_savings_established": false,
+    "remaining_blockers": [
+      "Eleven runs still hit the 4096-token ceiling.",
+      "Four runs violated the unchanged rule requiring saved sources for non-open coverage.",
+      "One old run timed out without reporting usage."
+    ],
+    "plan_label_mismatch_note": "No mismatch observed among recorded structured responses; this is not a compliance guarantee.",
+    "quality_note": "Only lean c04 and old c05 retained provisional research, on different cases; neither version completed a case. No quality-parity or token-efficiency success claim.",
+    "all_integrity_checks": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/saqr-research-benchmark-2026-10-13/rerun-4096-2026-10-13/integrity-checks.json"
+  },
+  "exclusions_preserved": [
+    "Frontend/UI/settings/navigation changes; existing text gives no numeric research cap requiring synchronization",
+    "Schemas, database migrations, fuzzy matching or inferred coverage mappings",
+    "Locked master/core references, mirrors, brand and existing source locks; this correction preserves their research method and quality gates",
+    "Provider adapter, model routing, model choice, research intake behavior",
+    "Automatic retries, extra synthesis, looser evidence or mandatory-condition checks",
+    "Increasing the 12-request/5-minute/216000-unit benchmark allowance",
+    "Formal 240-run study or independent-human quality claims",
+    "PDF/PPT export or paid provider activation"
+  ],
+  "file_hashes": {
+    "backend/src/saqr/workflows/market_research.py": "c12f2a5844113c4dc89a64aa8ae610ab0529491ac00a1fb14e62f663fb7d918b",
+    "docs/architecture.md": "26c9b500ee850fb0678b728545af8db1871eaf55f1d6870e075be5208a57b5d4",
+    "tests/integration/test_research_runtime_limits.py": "7d3ed197ccd171616f82813ce12cc8527c52764cabf06cea92f085480f3859f4"
+  },
+  "artifact_hashes": {
+    "cases.json": "0e3b5f9cd49311b42601e7748d1b5ddb3138182ed57b755bb139013f75ba1b1a",
+    "source-manifest.json": "037f1058b8f2ca1461308d6e0a6dc2873d09105ac689b7ca95e78b63dae32eab",
+    "comparison.json": "bc837f3dfe19544e717361f018dbcdc5d936624746a2b9709c8f9d3ad5c9d0f8",
+    "failure-audit.json": "5511548072c5fdaac93f41bd85005eda75b7b1e4ca49edffba778d455fb81885",
+    "quality-audit.json": "e23a9b0a11463160078e73f60e70c384d6c6f90061888363f379de7fb34530bd",
+    "protocol.json": "5ff312947c97470f6a824affbf9b590700214c81ae099920860d37efc9a34918",
+    "integrity-checks.json": "c98ba8676cc29a3a6154f2fdfd6987f41004f703ca2e74ba563a1f58c76ee095",
+    "comparison.html": "fb793e6e652e8adc79efb2d7abc678c0589badb39f93fdbe7352c3dd99463aec"
+  }
+}

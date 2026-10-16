@@ -1,0 +1,174 @@
+{
+  "status": "PROPOSAL_ONLY_AWAITING_EXPLICIT_APPROVAL",
+  "title": "Saqr research — lean proposal v1",
+  "date_dubai": "2026-10-12",
+  "mental_model": "Research -> draft in the existing finish call -> separate evidence check -> controlled release",
+  "supersedes_for_review": "Earlier five-change proposal only; no implementation has occurred. Historical PROPOSAL.json and its diffs are retained.",
+  "changes": [
+    {
+      "name": "Focused context without an extra summary call",
+      "current": "The planner receives a broad goal/plan/gaps query and five ranked passages. Saved findings and allowance are absent.",
+      "previous": "Focused retrieval plus current findings, claims, conflicts and allowance.",
+      "lean": "Reuse saved structured fields as a short working note. Include the active question, all mandatory conditions and their coverage, material unknowns/conflicts, remaining allowance, relevant saved claims and exact question-specific passages. Send only needed source metadata. Never treat notes as source evidence.",
+      "quality_guard": "Keep original retained evidence inspectable. Expand exact context to include relevant dates, exceptions, negations and conditions; narrow the question or return partial if essential context exceeds the existing 25,000-byte prompt bound. No new summarizer, embeddings or model routing."
+    },
+    {
+      "name": "Return updates during research",
+      "current": "One response schema can contain plan, findings, coverage and candidates; nonempty findings and coverage replace saved lists.",
+      "previous": "Retains broad planning responses and adds a later synthesis stage.",
+      "lean": "Use explicit validated updates with stable identifiers for intermediate findings and coverage; candidate updates reuse current identity matching. Empty updates retain saved work. Do not regenerate unchanged prose or quoted evidence. Resolve evidence references to exact saved passages in code and keep public result fields compatible.",
+      "quality_guard": "Do not silently reinterpret old snapshot lists as patches. Check IDs, source versions, exact passages and identity. An explicit removal needs a reason, cannot silently discard mandatory coverage or material unknowns, and invalidates dependent final review. Focused tests must cover stale and conflicting updates."
+    },
+    {
+      "name": "Reuse the finish draft; remove the extra synthesis call",
+      "current": "The research decision already writes findings and proposes finish.",
+      "previous": "Every ready proposal adds one research_synthesis call before review.",
+      "lean": "Use the existing finish decision plus accumulated validated findings to freeze the final structured draft. Code assembles the existing findings/candidate view; no extra language-model rewriting step. The reviewer checks the actual final wording. No prose or claim is rewritten after review without re-review.",
+      "quality_guard": "Removing a dedicated writing task may reduce clarity or coherence. Check final clarity and completeness in development evaluation. A draft that is incomplete or cannot fit remains partial; do not hide conditions to save tokens."
+    },
+    {
+      "name": "Keep complete final review, reduce duplicated evidence",
+      "current": "Code checks source passages and coverage, with no separate semantic review call.",
+      "previous": "Separate review of all material final items in batches of at most six.",
+      "lean": "Still review every material final statement in a fresh context with the same model. Within a batch send each exact passage once and let items refer to it. Deduplicate an identical statement only when entity, requirement/conditions and evidence context also match. Return item ID, verdict, supporting evidence IDs and a short reason.",
+      "quality_guard": "Include findings, candidate summaries/claims, identity statements and coverage conclusions, not just the claims list. Never sample only risky claims or trust a model self-score. At most six items per batch, fewer if input requires it. No cross-run review cache. Text support does not establish supplier truth or qualification."
+    },
+    {
+      "name": "Reserve review; release or repair within the same allowance",
+      "current": "Request/time/token/tool/AED limits already apply; the planner does not see remaining allowance.",
+      "previous": "Reserve final synthesis plus review; at most one substantive repair cycle.",
+      "lean": "Account for the outstanding review batches before more discovery. Existing source/coverage checks plus current complete review gate readiness and new handoff. One substantive repair cycle at most; re-review the final set after repair. Missing budget or unresolved negative review yields an explained partial result.",
+      "quality_guard": "All calls and failures count. Interrupted/uncertain requests save and pause, with no automatic retry. Current hashes, evidence snapshot, brief, review prompt/model identity and final wording must match. New evidence or changed wording invalidates review. Reading saved work never starts paid work."
+    }
+  ],
+  "required_groups": {
+    "Backend implementation": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_retrieval.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/contracts/research.py"
+    ],
+    "Buyer-visible status and method": [
+      "web/src/agents/research.js",
+      "web/src/agents/working-sheet.js",
+      "web/src/agents/research-methods.js",
+      "web/src/agents/market-research-explanation.js",
+      "web/src/agents/conversation.js"
+    ],
+    "Editable authority and active mirrors": [
+      "AGENTS.md",
+      "README.md",
+      "docs/architecture.md",
+      "web/src/settings-definition.js",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md"
+    ],
+    "Focused checks and reference assertions": [
+      "tests/integration/test_market_research_loop.py",
+      "tests/integration/test_research_methods.py",
+      "tests/integration/test_research_conversation.py",
+      "tests/integration/test_shared_budget.py",
+      "tests/recovery/test_restart_and_outbox.py",
+      "web/tests/research-methods.test.js",
+      "web/tests/research-experience.test.js",
+      "web/tests/working-sheet.test.js",
+      "web/tests/agent-conversations.test.js",
+      "web/tests/agent-workspaces.test.js",
+      "web/tests/settings-experience.test.js",
+      "web/tests/integration-repairs.test.js",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/command-refinement.test.js"
+    ]
+  },
+  "verify_unchanged": [
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/workflows/case_flow.py",
+    "backend/src/saqr/workflows/recovery.py",
+    "backend/src/saqr/worker.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/context/controller.py",
+    "backend/src/saqr/context/assessment.py",
+    "backend/src/saqr/integrations/search/tavily.py",
+    "backend/src/saqr/integrations/search/reader.py",
+    "backend/src/saqr/agents/market_research.py",
+    "backend/migrations/009_market_research.sql",
+    "backend/migrations/011_research_passages.sql",
+    "brand/BRAND_LOCK.json",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+    "docs/governance/reference-v1.6/SOURCE_LOCK.json",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_1_2026-10-10.md",
+    "evaluations/nlp/README.md",
+    "evaluations/system/README.md",
+    "evaluations/system/results/local_replay_results.json"
+  ],
+  "planned_new_paths": [
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+    "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+    "docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json",
+    "docs/governance/implementation/research-quality-2026-10-12/VERIFICATION.json",
+    "evaluations/research/run.py",
+    "evaluations/research/README.md",
+    "tests/unit/test_research_retrieval.py",
+    "tests/integration/test_research_review.py"
+  ],
+  "development_evaluation": {
+    "scope": "Use the existing 8–12 development cases. Baseline versus lean under the same model, permitted frozen evidence, task scope and total allowance; independent reviewed labels where available. No paid/live run authorized.",
+    "quality": "Inspect unsupported/contradicted material statements, critical-condition coverage, supplier identity, justified ready/partial decisions and final clarity. Do not reduce required output scope or suppress unknowns to make token counts look better. Observed regressions block a quality-preservation claim. Fixture tests establish harness behavior only.",
+    "efficiency": "Count actual reported input/output, model/tool requests, search credits, total AED and latency, including repair and uncertain work. Compare absolute quality and cost for the same brief. Prior full proposal is an arithmetic comparison here, not an implemented benchmark arm.",
+    "formal_study_unchanged": "20 held-out episodes × 4 variants × 3 repeats = 240 main runs; existing research questions, assessment definitions, criteria and thresholds remain fixed."
+  },
+  "illustration": {
+    "measured": false,
+    "planning_calls_each": 5,
+    "material_items": 12,
+    "review_batches_if_six_fit": 2,
+    "planning_per_call_assumed": {
+      "input": 4000,
+      "output": 500
+    },
+    "synthesis_assumed": {
+      "input": 6000,
+      "output": 1000
+    },
+    "review_per_batch_assumed": {
+      "input": 2000,
+      "output": 350
+    },
+    "now": {
+      "calls": 5,
+      "input": 20000,
+      "output": 2500,
+      "total": 22500
+    },
+    "previous": {
+      "calls": 8,
+      "input": 30000,
+      "output": 4200,
+      "total": 34200
+    },
+    "lean": {
+      "calls": 7,
+      "input": 24000,
+      "output": 3200,
+      "total": 27200
+    },
+    "isolated_difference": "Remove one 7,000-token synthesis call: 20.5% fewer example model tokens than earlier proposal; still 20.9% above current example. No savings assumed for focused context, updates or deduplication.",
+    "excluded": "Unchanged intake, tool fees, repair, failed/uncertain requests, larger batches/splits, and any change in planner token use. This is not an AED quote or quality measurement."
+  },
+  "exclusions": [
+    "Separate synthesis stage from the earlier proposal",
+    "Risk-only or sampled review; blind self-confidence routing; cross-run review cache",
+    "New agents, LangGraph migration, vector database, embedding/reranking infrastructure",
+    "Provider/model changes, automatic routing, training, live/paid experiments, supplier contact",
+    "Other roles, phone/tablet layouts, PDF/PPT exports, changes to academic questions/methods/thresholds/main study"
+  ],
+  "approval_scope": "Only the five lean changes, named files/tests, minimal method/status wording and matching new reference versions/active mirrors. Preserve old authorities and baseline. No code, product behavior or authority edits until explicit approval of this lean proposal."
+}

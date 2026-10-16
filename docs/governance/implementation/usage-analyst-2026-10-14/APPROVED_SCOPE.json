@@ -1,0 +1,27 @@
+{
+  "approval": "approved, implement Usage Analyst in the app with real token data. coordinate with the other agent to avoid conflicts, keep it free, preserve all quality checks and run the required tests., for pics make it normally as per the user selected themes,",
+  "date": "2026-10-14",
+  "design": "Standalone Usage Analyst reference preview approved; user-selected existing portrait/theme rendering replaces reference-image portraits",
+  "included": [
+    "Durable shared model attempt records including returned usage on failures, unknown/partial usage, explicit retry linkage and idempotent request protection",
+    "Scoped case/app totals, confirmed category/agent/task/model/time attribution, historical saved usage without invented counts",
+    "Persistent entry below Settings, agent overview, filters, trend, coverage, case/call detail and retry lineage",
+    "Existing user-selected portraits, themes, reading and reduced-motion preferences",
+    "Focused offline tests, required repository checks, docs/brand synchronization and final scope verification"
+  ],
+  "excluded": [
+    "Live model calls, paid services, provider/pricing configuration changes or supplier actions",
+    "Model/prompt/sampling/research quality gates/allowance/budget reconciliation policy changes",
+    "Automatic retries, quotas, alerts, exports of sensitive runtime data, mobile work, new specialist roles",
+    "Git pull/switch/reset/stash/stage/merge or edits to the other agent worktree"
+  ],
+  "coordination": {
+    "peer_thread": "01a12bd6-2117-78e0-83dd-568e97f32860",
+    "confirmed_shared_files_safe": true,
+    "preserve_helpers": [
+      "valid_usage_count",
+      "model_cost_aed"
+    ],
+    "peer_merge": "e491d133d4b41bdb7aeab0df724e9eb057bf6c5a"
+  }
+}

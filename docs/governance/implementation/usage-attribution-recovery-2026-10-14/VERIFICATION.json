@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "approval_scope_verified": true,
+  "backend_tests": {
+    "passed": 405,
+    "new_recovery_tests": 27,
+    "warnings": "Existing Starlette/httpx TestClient deprecation warning"
+  },
+  "frontend": {
+    "syntax_check": "passed",
+    "tests_passed": 293,
+    "build": "passed"
+  },
+  "isolated_recovery": "Final migration and live rows/evidence match; only agent changes on 27 existing call rows. Migration rerun is idempotent.",
+  "negative_tests": [
+    "Duplicate calls and sources, including already labelled duplicate calls, are rejected",
+    "Conflicting roles, incomplete/invalid metadata, wrong case and failed source records stay unattributed",
+    "Unverified prompts, new calls, nonlegacy origins and existing agent labels are preserved",
+    "Unknown tokens and missing task/case/category/requirement/owner/retry information remain unchanged"
+  ],
+  "live_ui": [
+    "28 calls = Brief 26 + Research 1 + Commercial 1; remaining specialists 0",
+    "Unattributed: 0 count and filter present; filtering shows an honest empty result",
+    "Unknown-usage filter shows 4 failed calls with input/output Not reported and recovery evidence",
+    "Recovered call details explain unique saved metadata match or verified intake workflow",
+    "Root appearance attributes and all five selected portraits/themes compare equal before/after",
+    "Cleared filters and left the existing user tab at ?view=usage"
+  ],
+  "preserved_byte_for_byte": [
+    "All pre-existing backend code and migrations except the API metadata projection in storage/model_usage.py",
+    "Model Service, provider, research quality gates and billing controls",
+    "Navigation/app.js, persona assets, theme preferences and brand authority"
+  ],
+  "live_model_calls": 0,
+  "new_call_rows": 0,
+  "private_backup": "Ignored var/saqr-before-attribution-recovery-2026-10-14.db",
+  "runtime_activation": "Existing worker applied the approved migration while offline checks were running; final source was then independently verified on a fresh isolated copy and matched every live call row and evidence record. App services restarted to load the recovery-evidence projection.",
+  "screenshots": {
+    "summary": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/usage-attribution-recovery-2026-10-14/usage-summary.png",
+    "unknown_usage": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/usage-attribution-recovery-2026-10-14/unknown-usage.png"
+  }
+}

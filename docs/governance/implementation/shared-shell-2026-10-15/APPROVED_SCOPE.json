@@ -1,0 +1,59 @@
+{
+  "approval": "aoorived. make sure all ok",
+  "status": "applied_after_isolated_checks",
+  "proposal": "http://127.0.0.1:8772/shared-shell-proposal-2026-10-15/index.html",
+  "goal": "One consistent outer header and sidebar for all Saqr pages, Settings and AI project.",
+  "scope_source": "/Users/moe/.codex/visualizations/2026/10/12/01a13054-9fa0-7303-9a28-c8c4d62d2aa0/model-service-refactor-proposal-2026-10-14/shared-shell-proposal-2026-10-15/plan.json",
+  "exclusions": [
+    "No live app AI calls, paid work or new dependencies",
+    "No backend/accounting/history/unknown usage/brand/document content/export changes",
+    "No mobile work or unrelated refactor"
+  ],
+  "files": [
+    "web/package.json",
+    "web/tests/workspace-shell.test.js",
+    "web/tests/buyer-workspace.test.js",
+    "web/tests/brand-home.test.js",
+    "web/tests/settings-experience.test.js",
+    "web/tests/case-ticker.test.js",
+    "web/tests/usage-analyst.test.js",
+    "web/tests/workspace-controls.test.js",
+    "web/tests/command-refinement.test.js",
+    "web/tests/agent-badges.test.js",
+    "web/tests/icon-application.test.js",
+    "web/tests/ai-project-copy.test.js",
+    "web/tests/introduction.test.js",
+    "web/tests/agent-conversations.test.js",
+    "web/tests/sidebar-layout.test.js",
+    "web/src/index.html",
+    "web/src/styles.css",
+    "web/src/workspace-appearance.css",
+    "web/src/introduction.js",
+    "web/src/introduction.css",
+    "web/src/portfolio.js",
+    "web/src/settings-center.js",
+    "web/src/brand-home.css",
+    "web/src/app.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/host.css",
+    "web/src/ai-project/viewer-shell.css",
+    "web/src/cases/desk.js",
+    "web/src/agents/workspace.css",
+    "web/src/components/usage-analyst.js",
+    "web/src/components/workspace-shell.css",
+    "web/src/components/workspace-shell.js",
+    "web/src/components/workspace-controls.css",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json"
+  ],
+  "required_sync": [
+    "AI project outer-file integrity hashes updated; prior manifest preserved"
+  ],
+  "excluded": [
+    "No backend, model, accounting, token-history, unknown-usage, database or research-quality-control changes.",
+    "No new AI/model calls, paid services, dependencies, images or branding redesign.",
+    "No new application router, framework or general-purpose design system.",
+    "No changes to project document text, exports/print styling, role permissions or buyer authority.",
+    "No phone/tablet layout work."
+  ]
+}

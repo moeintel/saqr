@@ -1,6 +1,6 @@
 {
-  "version": "14.37",
-  "lockedAt": "2026-10-11",
+  "version": "14.39",
+  "lockedAt": "2026-10-14",
   "product": "Saqr",
   "relationship": "Saqr — Autonomous Sourcing Intelligence",
   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
@@ -10,9 +10,9 @@
     "record": "docs/governance/agent-case-dashboard-2026-10-11/APPROVED_SCOPE.json"
   },
   "previousVersion": {
-    "version": "14.36",
-    "file": "history/BRAND_LOCK.v14.36.json",
-    "sha256": "6b9eec4de9a2d97ca3a2d931204d634550968b030f299f0519e6d08440302458"
+    "version": "14.38",
+    "file": "history/BRAND_LOCK.v14.38.json",
+    "sha256": "ea624fbcaf78529469844078a39736698759559cf673e2d4b16647b50179aa5d"
   },
   "character": {
     "name": "Al-Hurr",
@@ -761,6 +761,21 @@
       "styles": "../web/src/icon-library/application.css",
       "approval": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json",
       "behavior": "One native capture listener plays approved one-shot gestures without delaying actions. Every repeated SVG gets unique IDs. Shared palette variables and dark-mode contrast apply. Confirmed-work role motion and state labels remain gated by existing saved execution truth; Quiet and OS reduced motion suppress playback."
+    }
+  },
+  "usageAnalyst": {
+    "name": "Usage Analyst",
+    "entry": "Always below Settings in the main, Settings and AI project shells",
+    "design": "Approved reference composition with existing selected portraits, role symbols, themes and reading preferences",
+    "authority": "Read-only deterministic utility; five specialist roles remain",
+    "data": "Recorded scoped model attempts including failures and explicit retries; partial and unknown usage remain visible",
+    "approval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json",
+    "navigation": {
+      "destination": "Peer workspace at ?view=usage with the main Command/Cases/Suppliers sidebar and an active Usage Analyst entry directly below Settings",
+      "header": "Existing portfolio workspace header using the selected visual profile",
+      "compatibility": "Previous Settings usage links open the same workspace; navigation guards and browser history retained",
+      "data": "Existing recorded usage, filters, portraits, themes and quality checks preserved",
+      "approval": "docs/governance/implementation/usage-workspace-navigation-2026-10-14/APPROVED_SCOPE.json"
     }
   }
 }

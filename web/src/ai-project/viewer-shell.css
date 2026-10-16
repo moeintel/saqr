@@ -1,23 +1,2 @@
-/* Saqr navigation around the existing five documents. No document or print styling. */
-@media screen {
-  :root { --viewer-sidebar-width:224px;--viewer-shell-bg:#f6f3ec;--viewer-shell-text:#273b46;--viewer-shell-muted:#6a7478;--viewer-shell-line:#dddcd4; }
-  html[data-sidebar-mode="icons"] { --viewer-sidebar-width:72px; }
-  html[data-shell-appearance="dark"] { --viewer-shell-bg:#101e25;--viewer-shell-text:#eeeee7;--viewer-shell-muted:#a4b0b4;--viewer-shell-line:#30424b; }
-  .ai-project-sidebar { position:fixed;inset:0 auto 0 0;z-index:180;width:var(--viewer-sidebar-width);padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--viewer-shell-bg);color:var(--viewer-shell-text);border-right:1px solid var(--viewer-shell-line);font:400 12px/1.5 Inter,'Proposal Inter',Arial,sans-serif; }
-  .ai-project-sidebar .sidebar-toggle { display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;padding:4px;border:1px solid var(--viewer-shell-line);border-radius:4px;background:transparent;color:var(--viewer-shell-muted);cursor:pointer; }
-  .ai-project-sidebar svg { display:block;width:17px;height:17px;flex-shrink:0; }
-  .ai-project-sidebar nav { display:grid;gap:6px; }
-  .ai-project-sidebar :is(nav a,.viewer-return) { display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:36px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;text-decoration:none; }
-  .ai-project-sidebar nav a[aria-current="page"] { background:color-mix(in srgb,var(--workspace-brand-ink) 8%,var(--viewer-shell-bg));border-color:var(--viewer-shell-line);font-weight:600; }
-  .ai-project-sidebar :is(a,button):focus-visible { outline:2px solid var(--workspace-brand-accent);outline-offset:3px; }
-  .ai-project-sidebar nav a:hover { background:color-mix(in srgb,var(--viewer-shell-text) 6%,transparent); }
-  .ai-project-sidebar .viewer-return { margin-top:auto;border-top:1px solid var(--viewer-shell-line);border-radius:0;color:var(--viewer-shell-muted);font-size:11px; }
-  .global-view .ai-project-header { left:var(--viewer-sidebar-width);width:calc(100% - var(--viewer-sidebar-width));grid-template-columns:minmax(0,1fr) auto;background:var(--viewer-shell-bg);color:var(--viewer-shell-text);border-bottom-color:var(--viewer-shell-line);padding-inline:24px; }
-  .ai-project-header :is(small,.ai-project-edition) { color:var(--viewer-shell-muted); }
-  body.global-view #main-content { margin-left:var(--viewer-sidebar-width); }
-  html[data-sidebar-mode="icons"] .ai-project-sidebar { padding:12px 10px; }
-  html[data-sidebar-mode="icons"] .ai-project-sidebar :is(.saqr-home strong,.viewer-nav-copy) { display:none; }
-  html[data-sidebar-mode="icons"] .ai-project-sidebar :is(nav a,.viewer-return) { justify-content:center;padding:10px 0; }
-  html[data-sidebar-mode="icons"] .ai-project-sidebar .sidebar-toggle { transform:rotate(180deg); }
-}
-@media print { .ai-project-sidebar { display:none!important; } }
+/* Outer desktop geometry is shared with the app in components/workspace-shell.css. */
+@media screen { .project-frame { min-width:1200px; } }

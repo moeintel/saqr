@@ -1,9 +1,78 @@
 # Local container deployment
 
-From `deploy/`, run `docker compose up --build`. This starts the API and recovery worker with shared local state under `var/`.
+Build once from the repository root, then select that exact local image for both
+services. Compose refuses to start without `SAQR_IMAGE` and never pulls or builds
+an unverified replacement.
+
+```bash
+docker build --target production -f deploy/Dockerfile -t saqr-accounting:local .
+export SAQR_IMAGE=$(docker image inspect saqr-accounting:local --format '{{.Id}}')
+docker compose -f deploy/docker-compose.yml config
+docker compose -f deploy/docker-compose.yml up
+```
+
+This starts the API and recovery worker with shared local state under `var/`.
+The API and worker must use the same validated image ID. Verification and history
+checks below must pass before starting against saved product data. Stop both
+existing writers and make a consistent backup first.
 
 This configuration is an operating artifact for local verification. It is not an external deployment, does not provide production authentication/TLS, and keeps supplier communication in the filesystem sandbox.
 
 The image starts the `create_app` factory. It imports the copied backend source through `PYTHONPATH` so migrations and repository-relative configuration, assessment and evaluation resources resolve inside `/app`. Runtime data and local credentials are excluded from the build context; the image creates empty runtime directories, and Compose mounts the existing `var/` directory. Back up that directory before using real saved records. The API port is published on host loopback only.
 
 Development authentication still accepts only loopback requests. Docker bridge clients do not gain a development identity. Authenticated container use requires the existing OIDC settings passed explicitly to the API container, with `SAQR_ENV=production`, `SAQR_AUTH_MODE=oidc`, issuer, client ID/secret and redirect URI. Do not bypass this boundary to make a container test pass. Health and startup checks can run without an authenticated user; real OIDC/TLS and external integrations remain separate release checks.
+
+
+## Patched SQLite runtime for Model Service accounting
+
+The isolated Docker recipe builds SQLite 3.51.3 from its official archive with
+pinned SHA-256 `81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a`.
+The downloaded archive was checked locally; its sqlite3.c SHA3-256 matches the
+official 3.51.3 release value. The final Python image loads that library explicitly
+and a build assertion checks the actual Python SQLite binding. The app also has
+a startup guard. Python image version alone is not a SQLite guarantee.
+
+The base image is pinned to the verified official Python 3.14.3 digest
+`sha256:5e59aae31ff0e87511226be8e2b94d78c58f05216efda3b07dbbed938ec8583b`.
+SQLite is compiled with FTS5 for the existing source-search migrations. The build
+asserts both the Python binding version and creation of an FTS5 table. Runtime
+packages use hashed exports of the unchanged `backend/uv.lock`; the verification
+stage adds the frozen test packages, and the production target excludes them.
+Build tooling and OS packages are not fully frozen, so retain the tested image
+ID rather than assuming a future rebuild produces identical bytes.
+
+```bash
+docker build --target verification -f deploy/Dockerfile -t saqr-accounting-check:local .
+docker run --rm --network none \
+  --mount type=bind,src="$PWD",dst=/app,readonly --tmpfs /app/var \
+  -w /app/backend saqr-accounting-check:local python -m pytest -p no:cacheprovider
+```
+
+The complete source mount supplies the existing test fixtures and controlled
+assessment files excluded from production. Test transport is blocked and private
+runtime directories are hidden by the temporary mount. Container verification
+must confirm the actual API and worker binding, FTS5, migration 018, offline tests
+and identical Compose image IDs. These are local checks; OIDC/TLS and any external
+activation remain separate release work.
+
+Safe rollback uses the previous source on the patched runtime with model dispatch
+disabled. Retain the upgraded database and receipt directory so new reported and
+unknown calls survive. Never overwrite new usage history with an older backup.
+
+
+## Execution ownership and restart recovery
+
+API and worker retain their process-lifetime owner locks under the shared private
+`var/model-usage-receipts/owners/` directory. Keep these proof files with the database
+and receipt archive; never delete or replace a live owner's file. Use the existing
+local filesystem/same-host volume arrangement required by SQLite WAL and file
+locking. No network filesystem or cross-host ownership coordination is introduced.
+The worker now reuses one runtime. Full receipt checks run at startup; normal
+polling recovers only indexed unfinished work. Rebuild and validate the changed
+image, then select its exact immutable ID for both services as above.
+
+Drain both old writers before migration019. Historical open rows without owner
+metadata need explicit quiesced review; a timestamp is not sufficient. Safe rollback
+retains upgraded DB/receipts/ownership proof and disables model dispatch on the
+patched runtime. Previous code does not provide the new lifecycle protection, so
+repair forward before re-enabling model work.

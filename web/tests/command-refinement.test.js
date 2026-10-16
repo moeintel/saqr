@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {renderSourcingDesk} from '../src/cases/desk.js';
+import {renderSourcingDesk,sourcingDeskHeading} from '../src/cases/desk.js';
 import {nextAction} from '../src/cases/presentation.js';
 
 const item = overrides => ({id:'case-next',title:'Event suppliers',description:'Dinner, AV and stage',category:'events',
@@ -11,7 +11,7 @@ const item = overrides => ({id:'case-next',title:'Event suppliers',description:'
 
 test('first visit explains the case and five direct agents without invented work',()=>{
   const html=renderSourcingDesk([]);
-  assert.match(html,/Start with what you need/);
+  assert.match(sourcingDeskHeading([]).title,/Start with what you need/);
   assert.match(html,/100 guests, with dinner, AV and a stage/);
   assert.equal((html.match(/class="staff-badge"/g)||[]).length,5);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);
@@ -61,8 +61,7 @@ test('brand predecessor is preserved and viewer changes retain controlled source
   for(const file of ['index.html','host.css','boot.js','project-appearance.js','viewer-shell.css']){
     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.files[file].sha256);
-    if(file === 'host.css') assert.equal(manifest.files[file].scope,'Preserved prior content/version');
-    else assert.match(manifest.files[file].scope,/academic documents and exports preserved/);
+    assert.match(manifest.files[file].scope,/academic documents and exports preserved/);
   }
 });
 

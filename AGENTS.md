@@ -6,7 +6,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**. Saqr is the whole product. The five specialist roles remain. Their current names are Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent.
 
-The current locked proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`. Its SHA-256 is recorded in `docs/governance/reference-v1.6/SOURCE_LOCK.json`. The brand authority is `brand/BRAND_LOCK.json`.
+The current locked proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md`. Its SHA-256 is recorded in `docs/governance/reference-v1.7/SOURCE_LOCK.json`. The brand authority is `brand/BRAND_LOCK.json`.
 
 ## Explicit approval before change
 
@@ -34,6 +34,7 @@ Keep implementation lean, explicit and boring.
 6. Add focused tests for changed behavior. Do not refactor unrelated working code.
 7. Keep code and labels readable for a non-specialist without weakening the implementation.
 8. List future improvements separately and do not implement them without approval.
+9. Save important context wisely
 
 Before coding, inspect the relevant files and state what exists and the smallest planned change.
 

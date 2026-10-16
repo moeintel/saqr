@@ -1,0 +1,31 @@
+{
+  "goal": "Preserve all local Saqr work, reconcile the two incoming billing-cleanup commits, validate offline and safely push for review.",
+  "approval": "approved, checkpoint all local changes, reconcile the 2 incoming commits, run required tests and push safely. don’t lose any work or include secrets or runtime data, and make no live AI calls.",
+  "before": {
+    "branch": "main",
+    "head": "272ec656c92e9696ebe3154b81eee8fe293e428c",
+    "behind": 2,
+    "modified": 82,
+    "untracked": 276
+  },
+  "after": {
+    "branch": "codex/checkpoint-reconcile-2026-10-16",
+    "checkpoint": "e8bd2bc",
+    "reconciliation": "152309a",
+    "incoming": "e491d13",
+    "all_original_changed_files_preserved_byte_for_byte": 358
+  },
+  "required_sync": [
+    "All 358 source, test, deployment, brand/reference and review-evidence files in CHECKPOINT_MANIFEST.json",
+    "Git ancestry for PR #56",
+    "This approval, reconciliation and validation record"
+  ],
+  "exclusions": [
+    "No new product features or redesign",
+    "No force push or direct update to remote main",
+    "No .env, database, mailbox, upload, receipt or other runtime files",
+    "No new live model, search or supplier calls",
+    "No unrelated dependency-warning or historical formatting cleanup"
+  ],
+  "backup": "Full pre-operation file copies, patches and Git bundle retained in a private local checkpoint directory; no runtime file was moved or deleted."
+}

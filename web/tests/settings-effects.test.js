@@ -1,3 +1,4 @@
+import {syncWorkspaceControls} from '../src/components/workspace-controls.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ function preferences(api, systemMotion = false) {
   const context = vm.createContext({
     document:{documentElement:root,getElementById:id=>nodes[id],querySelector:()=>({}),querySelectorAll:()=>[]},
     window:{matchMedia:()=>({matches:systemMotion})},localStorage:{getItem:()=>null,setItem(){}},
-    AGENTS:[],api,history:{state:{}},setTimeout(){},clearTimeout(){},
+    syncWorkspaceControls,AGENTS:[],api,history:{state:{}},setTimeout(){},clearTimeout(){},
   });
   const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
   vm.runInContext(source+'\nthis.h={state,persistPreferences,applyPersonalSettings,saveShortcutPreference};',context);

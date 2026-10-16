@@ -36,7 +36,7 @@ def mandate(repository, case, budget):
 
 
 def request(case):
-    return ModelRequest(task='agent_conversation',prompt='Fixture only',response_schema={},case_id=case,max_output_tokens=100)
+    return ModelRequest(task='agent_conversation',agent='brief',prompt='Fixture only',response_schema={},case_id=case,max_output_tokens=100)
 
 
 @pytest.fixture

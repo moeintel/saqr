@@ -407,6 +407,7 @@ class StopInput(BaseModel):
 
 
 class DraftInput(BaseModel):
+    retry_of: str | None = Field(default=None, max_length=160)
     surface: Literal["brief", "rfq", "assessment", "clarification", "decision"]
     supplier_id: str | None = None
     request_key: str = Field(min_length=8, max_length=100)
@@ -423,6 +424,7 @@ class QuestionResolution(BaseModel):
 
 
 class AgentConversationInput(StrictInput):
+    retry_of: str | None = Field(default=None, max_length=160)
     supplier_id: str | None = Field(default=None, max_length=160)
     message: str = Field(min_length=3, max_length=4000)
     request_key: str = Field(min_length=8, max_length=160)

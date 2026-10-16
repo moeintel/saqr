@@ -7,74 +7,29 @@
     <title>Saqr · Autonomous Sourcing Intelligence</title>
     <link rel="icon" type="image/svg+xml" href="/src/assets/saqr-favicon.svg?v=20261010-elegant" />
     <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
-    <link rel="stylesheet" href="/src/styles.css?v=20261011-command-overview" />
-    <link rel="stylesheet" href="/src/brand-home.css?v=20261010-introduction-layout" />
-    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261011-case-desk" />
+    <link rel="stylesheet" href="/src/styles.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/brand-home.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261015-shared-shell" />
     <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-compact-falcon-tiles" />
     <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-soft-large-pairs" />
-    <link rel="stylesheet" href="/src/agents/workspace.css?v=20261011-working-sheet" />
+    <link rel="stylesheet" href="/src/agents/workspace.css?v=20261015-shared-shell" />
     <link rel="stylesheet" href="/src/agents/working-sheet.css?v=20261011-icon-placement" />
     <link rel="stylesheet" href="/src/agents/conversation.css?v=20261011-working-sheet" />
     <link rel="stylesheet" href="/src/agents/badges.css?v=20261011-icon-placement" />
-    <link rel="stylesheet" href="/src/introduction.css?v=20261010-introduction" />
+    <link rel="stylesheet" href="/src/introduction.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/components/usage-analyst.css?v=20261015-sidebar-usage" />
     <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+    <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+    <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
 </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
-    <div id="app" class="app-shell" aria-busy="true">
-      <aside class="navigation" aria-label="Sourcing cases">
-        <div class="sidebar-brand-row"><a class="saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home">
-          <span class="saqr-home-lockup">
-            <span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32" /></span>
-            <strong>Saqr</strong>
-          </span>
-        </a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div>
-        <button id="sourcing-desk" class="desk-nav" type="button" aria-label="Command" title="Command">
-          <span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="nav-copy"><strong>Command</strong><small>Your sourcing work</small></span>
-        </button>
-        <nav class="portfolio-nav" aria-label="Portfolio workspaces">
-          <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
-          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="nav-copy"><strong>Suppliers</strong><small>Records in case context</small></span></button>
-          <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
-          <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
-        </nav>
-        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
-        </button>
-        <div class="nav-label">
-          CURRENT CASES <span id="case-count" class="count">0</span>
-        </div>
-        <select
-          id="mobile-case-select"
-          class="mobile-case-select"
-          aria-label="Saved sourcing case"
-        >
-          <option value="">Choose a case</option>
-        </select>
-        <nav
-          id="case-list"
-          class="case-list"
-          aria-label="Saved sourcing cases"
-        ></nav>
-        <nav class="utility-nav" aria-label="Saqr tools">
-          <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
-          <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
-          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
-        </nav>
-        <div class="nav-foot">
-          <strong>Commercial authority stays with you.</strong>
-          <details class="workspace-details"><summary>Workspace details</summary><p>
-            Local workspace · sandbox mailbox<br />No external supplier sends
-          </p>
-          <span id="runtime-status" class="connection"
-            >Checking model connection…</span
-          ><div id="session-status" class="session-status"></div
-          ><button id="load-demo" class="text-button" type="button">
-            Load labelled development replay
-          </button></details>
-        </div>
-      </aside>
+    <div id="app" class="app-shell workspace-frame" aria-busy="true">
+      <aside id="workspace-navigation" class="navigation" aria-label="Saqr navigation"></aside>
       <main id="workspace" tabindex="-1">
+        <header id="workspace-header" class="workspace-header" aria-label="Workspace header"></header>
+        <div id="workspace-content">
         <div id="global-error" class="global-error" role="alert" hidden>
           <span></span
           ><button class="text-button" id="dismiss-error" type="button">
@@ -100,7 +55,7 @@
             <div class="heading-row">
               <div>
                 <div id="data-label" class="eyebrow"></div>
-                <h1 id="case-title"></h1>
+                <span id="case-title" hidden></span>
               </div>
               <div class="case-controls">
                 <button id="reduce-motion" class="text-button motion-control" type="button" aria-pressed="false">Reduce motion</button
@@ -175,6 +130,7 @@
             ></section>
           </div>
         </section>
+        </div>
       </main>
     </div>
     <dialog id="settings-dialog" class="settings-v2 settings-modal" aria-labelledby="settings-dialog-title"></dialog>
@@ -297,6 +253,6 @@
     </dialog>
     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
     <div id="toast" class="notice" role="status" hidden></div>
-    <script type="module" src="/src/app.js?v=20261011-icon-placement"></script>
+    <script type="module" src="/src/app.js?v=20261015-shared-shell"></script>
   </body>
 </html>

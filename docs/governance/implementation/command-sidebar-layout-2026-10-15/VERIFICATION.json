@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "date": "2026-10-15",
+  "goal": "Compact five-case sidebar, restored Command request shortcut and five existing specialists above the map.",
+  "approved_scope_files": [
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/case-ticker.css",
+    "web/src/index.html",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-badges.test.js",
+    "web/tests/case-ticker.test.js"
+  ],
+  "tests": {
+    "focused": {
+      "command": "node --test tests/agent-badges.test.js tests/agent-workspaces.test.js tests/case-ticker.test.js tests/sidebar-layout.test.js tests/workspace-controls.test.js",
+      "passed": 55,
+      "failed": 0
+    },
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 490,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Existing Starlette TestClient/httpx deprecation"
+    },
+    "web_check": "passed",
+    "web_tests": {
+      "passed": 330,
+      "failed": 0
+    },
+    "web_build": "passed"
+  },
+  "desktop_ui": {
+    "sidebar": {
+      "collapsed_cases": 5,
+      "expanded_cases": 10,
+      "collapsed_height_px": 218.4765625,
+      "static_content_height": true,
+      "saved_order_retained": true,
+      "show_more_less_passed": true,
+      "request_dialog_open_close_passed": true,
+      "pages_checked": [
+        "Command",
+        "Cases",
+        "Suppliers",
+        "Quotations",
+        "Knowledge",
+        "Usage Analyst",
+        "About",
+        "Settings appearance/back"
+      ]
+    },
+    "agents_above_map": {
+      "count": 5,
+      "same_row": true,
+      "DOM_order_matches_visual": true,
+      "gap_px": 24.0,
+      "all_five_agent_workspaces_open_close_passed": true,
+      "keyboard_after_last_agent": "Replay map animation",
+      "map_expand_close_passed": true
+    },
+    "usage_analyst": {
+      "all_five_filters_checked": true,
+      "empty_filters_explained": true,
+      "call_inspector_open_close_passed": true,
+      "saved_totals_unchanged_after_check": true,
+      "unknown_usage_notice_retained": true
+    },
+    "selected_theme_unchanged": true,
+    "appearance_open_cancel_passed": true,
+    "horizontal_overflow_in_exercised_flows": false
+  },
+  "protection": {
+    "baseline_manifest_files": 609,
+    "unchanged_files": 607,
+    "additional_approved_files": [
+      "web/src/cases/desk.js",
+      "web/tests/agent-badges.test.js"
+    ],
+    "backend_brand_accounting_source_unchanged": true,
+    "app_live_AI_calls": 0,
+    "new_paid_services": 0,
+    "new_dependencies": 0,
+    "database_schema_or_history_changes": false
+  },
+  "remaining_separate_gaps": [
+    "Page header wrappers still have different offsets and spacing.",
+    "Settings still uses its own sidebar layout; persistent shared shell requires a separate approved change."
+  ],
+  "limits": [
+    "Desktop UI flows exercised; no claim of perfect or exhaustive UI correctness.",
+    "Passing checks do not establish production readiness, research results, live supplier authority or faculty approval."
+  ],
+  "evidence": {
+    "sidebar": "/Users/moe/.codex/isolated/saqr-five-case-sidebar-2026-10-15",
+    "agent_layout": "/Users/moe/.codex/isolated/saqr-command-agents-above-map-2026-10-15",
+    "screenshot": "/Users/moe/.codex/isolated/saqr-command-agents-above-map-2026-10-15/command.png"
+  },
+  "before_sha256": {
+    "web/src/app.js": "4c47b79e1c83c60ff94222547e53e47c65e8c85d97f5110305fbc9e4a2f41882",
+    "web/src/cases/desk.js": "92dcd70de9cef64ed9c27b417691cb252d16b9428a6e3fb10400a2267a03250c",
+    "web/src/components/case-ticker.css": "6966e5d9f4076933a7c41aa3e34580d714018636ef51680a51473c3ca52c028a",
+    "web/src/index.html": "7b931d9fecc38fdb4fd5db42eb7c77542c210de2aa18709aeebf6d0683a7a79a",
+    "web/src/workspace-appearance.css": "abc6215bcb3e695c7184b86c5f29ccc3ab792d95157aa3ae92d76f7d770614f4",
+    "web/tests/agent-badges.test.js": "7268cd21c1d344a7019efd3442fd170e18d9241c72f8d6b9096deda4c260774b",
+    "web/tests/case-ticker.test.js": "39dd6f54ff3baa305ec0b11231dc2efaf7eea06500156a5702974c51bc80af88"
+  },
+  "after_sha256": {
+    "web/src/app.js": "dd62e6429f3dd99058239c389b7fcc72a8e1b31fb5b903722328ab59824fa244",
+    "web/src/cases/desk.js": "71b536dfd9baf670037f90c2038c9505dae924ff8a6c8ed29698f43ae142a51c",
+    "web/src/components/case-ticker.css": "11506ee969d003e6fea348996647622f7c6776b301fb83acabcf959b6cce9f22",
+    "web/src/index.html": "cf079d7f6fede01dea3966e3c427e17751949f5b9e09a84d024730e486f3ba08",
+    "web/src/workspace-appearance.css": "978c8886bc845c2a3d1b47de08155c5688ec93ca30565a78e9bcfc33f2ebec84",
+    "web/tests/agent-badges.test.js": "22792e24315fa152e2e0aacdfeff5dc5be0773caf6d3de343771f12136255354",
+    "web/tests/case-ticker.test.js": "e0a65b32a25c2f37098b087e717f942dc857295016efe30ca2894ec35661caf5"
+  }
+}

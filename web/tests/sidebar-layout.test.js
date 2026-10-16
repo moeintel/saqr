@@ -1,3 +1,4 @@
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -47,13 +48,13 @@ test('sidebar preference applies before paint but never enters document viewer s
   }
 });
 test('icon navigation retains full labels, titles, permission indicators and real destinations',()=>{
-  const index=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
+  const index=renderWorkspaceNavigation();
   for(const name of ['Command','Cases','Suppliers','Quotations','Evidence & knowledge','Settings','About','AI project']) {
     assert.ok(index.includes(`aria-label="${name}" title="${name}"`));
   }
   const html=renderSettingsCenter({active:'personal',section:'appearance',roles:[]});
-  assert.match(html,/data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar"/);
-  assert.match(html,/data-sidebar-search aria-label="Search Settings"/);
+  assert.match(index,/data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar"/);assert.match(html,/settings-local-nav/);
+  assert.match(html,/id="settings-search"[^>]*aria-label="Search Settings capabilities"/);
   assert.match(html,/data-settings-page="people" title="People &amp; access · Permission required" aria-label="People &amp; access · Permission required"/);
   assert.match(html,/class="nav-lock" aria-label="Permission required"/);
 });

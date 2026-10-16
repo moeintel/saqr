@@ -1,0 +1,914 @@
+--- before/README.md
++++ README.md
+@@ -93,3 +93,11 @@
+ Research → draft → check → release. The existing planner uses focused context and explicit evidence-linked updates; code retains unchanged work and reuses the finish draft. A fresh same-model review covers every final material statement in bounded batches. Readiness, saving and handoff require current complete review plus existing gates. Room for final review is counted before discovery; one substantive ACC repair is permitted before a complete re-review. Unknown or interrupted work remains provisional.
+ 
+ Current component authority: `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md`. Approval and preserved baseline: `docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json`. Fixture tests establish control behavior only; measured quality parity and token savings require the frozen baseline/lean development comparison in `evaluations/research/`.
++
++## Usage Analyst · 14 October 2026
++
++Open **Usage Analyst**, directly below Settings, for recorded input/output tokens, failed attempts, explicit retries and coverage across your accessible cases. Filter by case, agent, category, task, model, date, outcome or usage completeness; inspect a call and its saved retry lineage. App totals cover every selected retained record, independently of paginated details. Existing portraits, role symbols and appearance preferences apply.
++
++The shared Model Service records an attempt before dispatch, preserves returned usage even when output is truncated or rejected, and retains missing usage as unknown. Reasoning and cache counts remain subsets. Existing saved research actions are imported once; reserved/charged estimates never become measured tokens. Older discarded counts and missing historical attribution cannot be reconstructed. Local replay and proven not-sent records are excluded from live-call totals.
++
++The view performs local database reads, with no model call or paid dependency. Summary CSV contains counts and coverage only. Existing case grants, research quality gates, request limits and budget reconciliation policies remain in force. No automatic retries or sixth specialist are introduced.
+--- before/backend/src/saqr/api/app.py
++++ backend/src/saqr/api/app.py
+@@ -169,7 +169,7 @@
+             return "cases:list", None
+         if path in {"/api/authority-template", "/api/intake/interpret"}:
+             return "cases:create", None
+-        if path == "/api/system-record":
++        if path in {"/api/system-record", "/api/model-usage"}:
+             return "system:read", None
+         if path.startswith("/api/research-evidence"):
+             return "research:read", None
+@@ -853,6 +853,24 @@
+     def system_record(repository: Repo, case_id: str | None = None) -> dict[str, Any]:
+         return repository.system_record(case_id)
+ 
++    @app.get('/api/model-usage')
++    def model_usage(request: Request, repository: Repo,
++                    case_id: str | None = Query(default=None, max_length=160),
++                    agent: str | None = Query(default=None, pattern='^(brief|research|qualification|outreach|comparison|not_recorded)$'),
++                    category: str | None = Query(default=None, max_length=240),
++                    task: str | None = Query(default=None, max_length=160),
++                    model: str | None = Query(default=None, max_length=240),
++                    status: str | None = Query(default=None, max_length=40),
++                    usage_state: str | None = Query(default=None, pattern='^(reported|partial|unknown)$'),
++                    days: int = Query(default=30, ge=0, le=3665),
++                    offset: int = Query(default=0, ge=0), limit: int = Query(default=50, ge=1, le=100),
++                    call_id: str | None = Query(default=None, max_length=160)):
++        from saqr.storage.model_usage import usage_view
++        principal = request.state.principal
++        return usage_view(repository, principal_id=principal.id, development=principal.development,
++                          case_id=case_id, agent=agent, category=category, task=task, model=model, status=status,
++                          usage_state=usage_state, days=days, offset=offset, limit=limit, call_id=call_id)
++
+     @app.get("/api/research-evidence")
+     def research_evidence() -> dict[str, Any]:
+         artifacts = {
+@@ -923,9 +941,9 @@
+ 
+     @app.post("/api/intake/interpret")
+     def interpret_intake(
+-        payload: IntakeInterpretationInput, workflow: Flow
+-    ) -> dict[str, Any]:
+-        return workflow.interpret_request(payload.model_dump())
++        payload: IntakeInterpretationInput, workflow: Flow, request: Request
++    ) -> dict[str, Any]:
++        return workflow.interpret_request(payload.model_dump(), requested_by=request.state.principal.id)
+ 
+     @app.post("/api/cases", status_code=201)
+     def create_case(
+--- before/backend/src/saqr/contracts/commercial.py
++++ backend/src/saqr/contracts/commercial.py
+@@ -171,6 +171,7 @@
+ 
+ 
+ class AgentAnalysisInput(CommercialRecord):
++    retry_of: str | None = Field(default=None, max_length=160)
+     document_id: str
+     supplier_id: str | None = None
+     request_key: str = Field(min_length=3, max_length=160)
+--- before/backend/src/saqr/contracts/schemas.py
++++ backend/src/saqr/contracts/schemas.py
+@@ -407,6 +407,7 @@
+ 
+ 
+ class DraftInput(BaseModel):
++    retry_of: str | None = Field(default=None, max_length=160)
+     surface: Literal["brief", "rfq", "assessment", "clarification", "decision"]
+     supplier_id: str | None = None
+     request_key: str = Field(min_length=8, max_length=100)
+@@ -423,6 +424,7 @@
+ 
+ 
+ class AgentConversationInput(StrictInput):
++    retry_of: str | None = Field(default=None, max_length=160)
+     supplier_id: str | None = Field(default=None, max_length=160)
+     message: str = Field(min_length=3, max_length=4000)
+     request_key: str = Field(min_length=8, max_length=160)
+--- before/backend/src/saqr/language/extraction/commercial.py
++++ backend/src/saqr/language/extraction/commercial.py
+@@ -123,7 +123,7 @@
+             raise ValueError('Retain supplier conditions once with their stated percentages and source pages')
+ 
+ 
+-def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None) -> tuple[CommercialOffer, dict]:
++def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None) -> tuple[CommercialOffer, dict]:
+     import json
+     if sum(len(p["text"]) for p in pages) > 150000:
+         raise ValueError("Offer is too large for this extraction. Split it into coherent sections with their terms.")
+@@ -184,6 +184,7 @@
+     try:
+         response = complete_with_budget(model, ModelRequest(
+             task='commercial_review' if explicit_table else 'commercial_extraction',
++            agent='comparison', retry_of=retry_of,
+             case_id=case_id, prompt_version=prompt_version,
+             prompt=instruction+'\n'+json.dumps(inputs),
+             response_schema=schema,
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -24,17 +24,25 @@
+         started = time.perf_counter()
+         payload = None
+ 
++        def observed_usage():
++            data = payload if isinstance(payload, dict) else {}
++            usage = data.get('usage') if isinstance(data.get('usage'), dict) else {}
++            details = usage.get('completion_tokens_details') if isinstance(usage.get('completion_tokens_details'), dict) else {}
++            input_details = usage.get('prompt_tokens_details') if isinstance(usage.get('prompt_tokens_details'), dict) else {}
++            choices = data.get('choices') or []
++            choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
++            message = choice.get('message') if isinstance(choice.get('message'), dict) else {}
++            return dict(input_units=usage.get('prompt_tokens'), output_units=usage.get('completion_tokens'),
++                        provider_total_units=usage.get('total_tokens'), reasoning_units=details.get('reasoning_tokens'),
++                        cached_input_units=input_details.get('cached_tokens'), finish_reason=choice.get('finish_reason'),
++                        reasoning_accounting_anomaly=details.get('reasoning_tokens') == 0 and bool(message.get('reasoning') or message.get('reasoning_content')))
++
+         def failure(message):
+             data = payload if isinstance(payload, dict) else {}
+-            usage = data.get('usage') or {}
+-            choices = data.get('choices') or []
+-            choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+             return ModelUnavailable(message, attribution={
+                 'provider':'openai_compatible', 'model_id':self.model_id,
+                 'model_version':data.get('model'), 'latency_ms':int((time.perf_counter()-started)*1000),
+-                'input_units':usage.get('prompt_tokens') if isinstance(usage, dict) else None,
+-                'output_units':usage.get('completion_tokens') if isinstance(usage, dict) else None,
+-                'cost':None, 'finish_reason':choice.get('finish_reason'),
++                **observed_usage(), 'cost':None,
+             })
+         body = {
+             "model": self.model_id,
+@@ -88,14 +96,11 @@
+                 raise TypeError('Structured response must be an object')
+         except (KeyError, IndexError, TypeError, AttributeError, json.JSONDecodeError) as exc:
+             raise failure("Configured model returned malformed structured output") from exc
+-        usage = payload.get("usage") or {}
+-        if not isinstance(usage, dict): usage = {}
+         return ModelResponse(
+             content=content,
+             provider="openai_compatible",
+             model_id=self.model_id,
+             model_version=payload.get("model"),
+             latency_ms=int((time.perf_counter() - started) * 1000),
+-            input_units=usage.get("prompt_tokens"),
+-            output_units=usage.get("completion_tokens"),
++            **observed_usage(),
+         )
+--- before/backend/src/saqr/model_service/service.py
++++ backend/src/saqr/model_service/service.py
+@@ -20,6 +20,10 @@
+     timeout_seconds: int | None = None
+     reasoning_effort: str | None = None
+     max_output_tokens: int = 2048
++    agent: str | None = None
++    operation_key: str | None = None
++    requested_by: str | None = None
++    retry_of: str | None = None
+ 
+ 
+ @dataclass(frozen=True)
+@@ -34,6 +38,12 @@
+     cost: str | None = None
+     budget_reservation_id: str | None = None
+     cost_aed: str | None = None
++    attempt_id: str | None = None
++    finish_reason: str | None = None
++    reasoning_units: int | None = None
++    cached_input_units: int | None = None
++    provider_total_units: int | None = None
++    reasoning_accounting_anomaly: bool = False
+ 
+ 
+ class ModelService(Protocol):
+@@ -86,6 +96,32 @@
+     return (input_rate * input_units + output_rate * output_units) / 1_000_000
+ 
+ 
++def complete_recorded(model: ModelService, request: ModelRequest, *, repository=None, operation_key=None,
++                      origin='case_assistance', reservation=None) -> ModelResponse:
++    """One durable record per attempt. Recording never changes provider inputs or retries."""
++    if repository is None:
++        return model.complete(request)
++    from saqr.storage.model_usage import begin_attempt, finish_attempt
++    attempt_id = begin_attempt(repository, request, model, operation_key, origin=origin, reservation=reservation)
++    started = time.perf_counter()
++    try:
++        response = model.complete(request)
++    except Exception as exc:
++        data = dict(getattr(exc, 'attribution', {}))
++        data.setdefault('provider', type(model).__name__)
++        data.setdefault('model_id', getattr(model, 'model_id', 'not_configured'))
++        data.setdefault('latency_ms', int((time.perf_counter()-started)*1000))
++        data.update(attempt_id=attempt_id, budget_reservation_id=reservation)
++        finish_attempt(repository, attempt_id, data, status='failed', error=exc)
++        # Preserve the caller's existing exception/fallback contract.
++        exc.attribution = data
++        exc.model_attribution = data
++        raise
++    response = replace(response, attempt_id=attempt_id, budget_reservation_id=reservation or response.budget_reservation_id)
++    finish_attempt(repository, attempt_id, model_attribution(response), status='returned')
++    return response
++
++
+ def complete_with_budget(model: ModelService, request: ModelRequest, *, repository=None, operation_key=None) -> ModelResponse:
+     """Use explicit free replay or reserve the priced case request before calling.
+ 
+@@ -94,7 +130,7 @@
+     """
+     if isinstance(model, (ReplayModelService, UnavailableModelService)):
+         try:
+-            return model.complete(request)
++            return complete_recorded(model, request, repository=repository, operation_key=operation_key)
+         except ModelUnavailable as exc:
+             if isinstance(model, ReplayModelService):
+                 exc.attribution.setdefault('provider', 'development_replay')
+@@ -105,6 +141,9 @@
+     from saqr.controls.budget import amount, reserve, settle
+     from saqr.storage.database import json_text
+     try:
++        if repository and request.retry_of:
++            from saqr.storage.model_usage import validate_retry
++            validate_retry(repository, request)
+         if not isinstance(model, OpenAICompatibleProvider) or not repository or not request.case_id or not operation_key:
+             raise ValueError('A case, operation key and supported provider are required')
+         prices = [amount(os.environ[key]) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
+@@ -119,11 +158,12 @@
+             f"Paid model work is blocked by the case operating budget: {exc}. Use the direct tools or a local development replay.",
+             attribution={"provider": type(model).__name__,
+                          "model_id": getattr(model, "model_id", "not_configured"),
+-                         "input_units": 0, "output_units": 0, "cost": "0"},
++                         "input_units": 0, "output_units": 0, "cost": "0", "not_sent": True,
++                         "agent": request.agent, "task": request.task, "requested_by": request.requested_by},
+         ) from exc
+     response = None
+     try:
+-        response = model.complete(request)
++        response = complete_recorded(model, request, repository=repository, operation_key=operation_key, reservation=reservation)
+         units = (response.input_units, response.output_units)
+         known = all(valid_usage_count(n) for n in units)
+         actual = model_cost_aed(prices[0], prices[1], *units) if known else None
+@@ -173,6 +213,12 @@
+         "cost": response.cost,
+         "cost_aed": response.cost_aed,
+         "budget_reservation_id": response.budget_reservation_id,
++        "attempt_id": response.attempt_id,
++        "finish_reason": response.finish_reason,
++        "reasoning_units": response.reasoning_units,
++        "cached_input_units": response.cached_input_units,
++        "provider_total_units": response.provider_total_units,
++        "reasoning_accounting_anomaly": response.reasoning_accounting_anomaly,
+         "label": "Development replay"
+         if response.provider == "development_replay"
+         else "Powered by K2"
+--- before/backend/src/saqr/storage/repository.py
++++ backend/src/saqr/storage/repository.py
+@@ -1081,17 +1081,11 @@
+             "SELECT status,stage,reason,created_at,updated_at FROM case_runs WHERE case_id=?",
+             (case_id,),
+         )
+-        research_calls = []
+-        for row in self.database.fetch_all("SELECT * FROM research_actions WHERE case_id=? AND kind='model' ORDER BY started_at DESC LIMIT 100", (case_id,)):
+-            result, inputs = read_json(row["result_json"], {}), read_json(row["input_json"], {})
+-            model = result.get("model", {})
+-            research_calls.append({"id": row["id"], "origin": "market_research", "provider": model.get("provider"),
+-                "model_id": model.get("model_id", "Not returned"), "model_version": model.get("model_version"),
+-                "prompt_version": inputs.get("prompt_version"), "status": row["status"], "created_at": row["started_at"],
+-                "latency_ms": model.get("latency_ms"), "input_units": model.get("input_units"), "output_units": model.get("output_units"),
+-                "cost": model.get("cost"), "estimated_cost_aed": row["cost_aed"], "usage_state": row["usage_state"],
+-                "charged_units": row["charged_units"]})
+-        general_calls = self.database.fetch_all("SELECT id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at FROM model_calls WHERE case_id=? ORDER BY created_at DESC LIMIT 100", (case_id,))
++        general_calls = self.database.fetch_all("""SELECT m.id,m.provider,m.model_id,m.model_version,m.prompt_version,
++            m.status,m.latency_ms,m.input_units,m.output_units,m.cost,m.created_at,m.origin,m.usage_state,m.agent,m.task,
++            a.cost_aed estimated_cost_aed,a.charged_units
++            FROM model_calls m LEFT JOIN research_actions a ON a.model_call_id=m.id
++            WHERE m.case_id=? ORDER BY m.created_at DESC,m.id DESC LIMIT 100""", (case_id,))
+         from saqr.controls.budget import budget_view
+         with self.database.read_snapshot() as connection:
+             case_budget = budget_view(connection, case_id)
+@@ -1120,7 +1114,7 @@
+                    FROM outbox WHERE case_id=? ORDER BY created_at DESC LIMIT 100""",
+                 (case_id,),
+             ),
+-            "model_calls": sorted(general_calls + research_calls, key=lambda row: row["created_at"], reverse=True)[:100],
++            "model_calls": general_calls,
+             "activity": self.database.fetch_all(
+                 """SELECT id,actor,event_type,created_at FROM audit_log
+                    WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ backend/src/saqr/workflows/agent_conversation.py
+@@ -108,7 +108,7 @@
+         if len(prompt.encode()) > 48000:
+             raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
+         response = complete_with_budget(model, ModelRequest(
+-            task='agent_conversation', prompt=prompt, case_id=case_id,
++            task='agent_conversation', prompt=prompt, case_id=case_id, agent=agent, retry_of=payload.get('retry_of'),
+             prompt_version='agent-conversation-v2', timeout_seconds=35, max_output_tokens=1024,
+             response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}}},'required':['reply','source_ids'],'additionalProperties':False},
+         ), repository=repository, operation_key=turn_id)
+--- before/backend/src/saqr/workflows/agent_documents.py
++++ backend/src/saqr/workflows/agent_documents.py
+@@ -89,7 +89,7 @@
+         try:
+             offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
+                 buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
+-                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'])
++                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'], retry_of=payload.get('retry_of'))
+         except (ValueError, TypeError) as exc:
+             attribution = getattr(exc, 'model_attribution', {})
+             _record_model_call(repository, case_id, attribution or {
+@@ -123,10 +123,5 @@
+ 
+ 
+ def _record_model_call(repository, case_id, attribution, status, error=None):
+-    repository.database.execute("""INSERT INTO model_calls
+-        (id,case_id,provider,model_id,model_version,prompt_version,status,error,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+-        (new_id('model'),case_id,attribution['provider'],attribution.get('model_id') or 'not_configured',
+-         attribution.get('model_version'),attribution.get('prompt_version','commercial-extraction-v1'),status,
+-         error[:800] if error else None,attribution.get('latency_ms'),attribution.get('input_units'),
+-         attribution.get('output_units'),attribution.get('cost'),utc_now(),attribution.get('budget_reservation_id')))
++    from saqr.storage.model_usage import record_outcome
++    record_outcome(repository, case_id, attribution, status, error)
+--- before/backend/src/saqr/workflows/case_flow.py
++++ backend/src/saqr/workflows/case_flow.py
+@@ -29,6 +29,7 @@
+ from saqr.context.controller import select_response
+ from saqr.context.interventions import record_intervention
+ from saqr.storage.database import json_text, read_json, utc_now
++from saqr.storage.model_usage import record_outcome
+ from saqr.storage.repository import CaseRepository, new_id
+ 
+ 
+@@ -151,6 +152,8 @@
+         )
+         request = ModelRequest(
+             task=surface,
++            agent={'brief':'brief','rfq':'outreach','assessment':'qualification','clarification':'outreach','decision':'comparison'}[surface],
++            retry_of=payload.get('retry_of'),
+             case_id=case_id,
+             prompt_version="sourcing-narrative-v2-bounded",
+             prompt=instruction + prompt_context,
+@@ -191,24 +194,7 @@
+                 "UPDATE generation_drafts SET body=?,source_ids_json=?,model_json=?,status='proposed',updated_at=? WHERE id=? AND status='generating'",
+                 (body, json_text(cited), json_text(metadata), utc_now(), draft_id),
+             )
+-            self.repository.database.execute(
+-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+-                VALUES (?,?,?,?,?,?,'succeeded',?,?,?,?,?,?)""",
+-                (
+-                    new_id("model"),
+-                    case_id,
+-                    response.provider,
+-                    response.model_id,
+-                    response.model_version,
+-                    request.prompt_version,
+-                    response.latency_ms,
+-                    response.input_units,
+-                    response.output_units,
+-                    response.cost,
+-                    utc_now(),
+-                    response.budget_reservation_id,
+-                ),
+-            )
++            record_outcome(self.repository, case_id, model_attribution(response), 'succeeded')
+         except (ModelUnavailable, ValueError, TypeError) as exc:
+             message = str(exc)[:800]
+             self.repository.database.execute(
+@@ -216,14 +202,7 @@
+                 (message, utc_now(), draft_id),
+             )
+             attribution = model_attribution(response) if response is not None else getattr(exc, "attribution", {})
+-            self.repository.database.execute(
+-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,error,
+-                   latency_ms,input_units,output_units,cost,created_at,budget_reservation_id) VALUES (?,?,?,?,?,?,'failed',?,?,?,?,?,?,?)""",
+-                (new_id("model"), case_id, attribution.get("provider", type(self.model).__name__),
+-                 attribution.get("model_id", getattr(self.model, "model_id", "not_configured")),
+-                 attribution.get("model_version"), request.prompt_version, message, attribution.get("latency_ms"),
+-                 attribution.get("input_units"), attribution.get("output_units"), attribution.get("cost"), utc_now(), attribution.get("budget_reservation_id")),
+-            )
++            record_outcome(self.repository, case_id, attribution, 'failed', message)
+         self.repository.audit(
+             case_id,
+             roles[surface],
+@@ -232,7 +211,7 @@
+         )
+         return self.repository.require_draft(case_id, draft_id)
+ 
+-    def interpret_request(self, request: dict[str, Any]) -> dict[str, Any]:
++    def interpret_request(self, request: dict[str, Any], *, requested_by: str | None = None) -> dict[str, Any]:
+         """Propose an editable brief. A buyer still confirms every case input."""
+         from saqr.contracts.schemas import IntakeProposal
+ 
+@@ -334,7 +313,7 @@
+             )
+         )
+         model_request = ModelRequest(
+-            task="intake",
++            task="intake", agent="brief", requested_by=requested_by,
+             prompt=prompt,
+             response_schema=schema,
+             prompt_version="sourcing-intake-v2",
+@@ -344,7 +323,7 @@
+         )
+         response = None
+         try:
+-            response = complete_with_budget(self.model, model_request)
++            response = complete_with_budget(self.model, model_request, repository=self.repository)
+             proposal = IntakeProposal.model_validate(response.content).model_dump()
+             all_keys = [item["key"] for item in proposal["requirements"]] + [
+                 item["key"] for item in proposal["unresolved_questions"]
+@@ -365,24 +344,7 @@
+             ):
+                 raise ValueError("Unconfirmed details must be questions; Required conditions need Boolean true")
+             metadata = model_attribution(response)
+-            self.repository.database.execute(
+-                """INSERT INTO model_calls(id,case_id,provider,model_id,model_version,prompt_version,status,
+-                latency_ms,input_units,output_units,cost,created_at,budget_reservation_id)
+-                VALUES (?,NULL,?,?,?,?, 'succeeded',?,?,?,?,?,?)""",
+-                (
+-                    new_id("model"),
+-                    response.provider,
+-                    response.model_id,
+-                    response.model_version,
+-                    model_request.prompt_version,
+-                    response.latency_ms,
+-                    response.input_units,
+-                    response.output_units,
+-                    response.cost,
+-                    utc_now(),
+-                    response.budget_reservation_id,
+-                ),
+-            )
++            record_outcome(self.repository, None, metadata, 'succeeded')
+             return {
+                 **proposal,
+                 "description": description,
+@@ -393,20 +355,7 @@
+             }
+         except (ModelUnavailable, ValueError, TypeError, KeyError) as exc:
+             fallback['notice'] += f" Reason: {str(exc)[:800]}"
+-            self.repository.database.execute(
+-                """INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,error,created_at)
+-                VALUES (?,NULL,?,?,?,'failed',?,?)""",
+-                (
+-                    new_id("model"),
+-                    response.provider if response else type(self.model).__name__,
+-                    response.model_id
+-                    if response
+-                    else getattr(self.model, "model_id", "not_configured"),
+-                    model_request.prompt_version,
+-                    str(exc)[:800],
+-                    utc_now(),
+-                ),
+-            )
++            record_outcome(self.repository, None, {**(model_attribution(response) if response else getattr(exc, 'attribution', {})), 'provider': response.provider if response else type(self.model).__name__, 'model_id': response.model_id if response else getattr(self.model, 'model_id', 'not_configured'), 'prompt_version': model_request.prompt_version, 'requested_by': requested_by, 'task': 'intake', 'agent': 'brief'}, 'failed', str(exc))
+             return fallback
+ 
+     def create_from_request(self, request: dict[str, Any]) -> str:
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -9,6 +9,7 @@
+ import os
+ from urllib.parse import urlsplit
+ from copy import deepcopy
++from dataclasses import replace
+ from saqr.contracts.research import ResearchDecision, ResearchIntake, ResearchReview
+ from saqr.workflows.research_intake import CATEGORIES, GUIDANCE, intake_request, apply_intake, area_conflicts
+ from saqr.workflows.research_retrieval import select_passages
+@@ -16,7 +17,7 @@
+ from saqr.integrations.search.tavily import public_url
+ from saqr.model_service.service import (
+     ModelRequest, UnavailableModelService, ReplayModelService, model_attribution,
+-    valid_usage_count, model_cost_aed,
++    valid_usage_count, model_cost_aed, complete_recorded,
+ )
+ from saqr.integrations.search.replay import ReplaySearchAdapter
+ from saqr.controls.budget import reserve as reserve_budget, settle as settle_budget, budget_view
+@@ -302,10 +303,14 @@
+         action_id = self._reserve(case_id, token, request_key, kind, action_input, units, credits, state, output_units=output_units)
+         if not action_id: return research_view(self.repository, case_id)
+         result, actual_units, actual_credits, cost, usage_state = {}, units, credits, None, 'estimated'
++        response = None
+         status, reason = 'running', 'Investigating the next useful source.'
+         try:
+             if kind == 'model':
+-                response = self.model.complete(request)
++                request = replace(request, retry_of=state.pop('_retry_model', None))
++                reservation_id = self.database.fetch_one('SELECT budget_reservation_id FROM research_actions WHERE id=?', (action_id,))['budget_reservation_id']
++                response = complete_recorded(self.model, request, repository=self.repository, operation_key=action_id,
++                                             origin='market_research', reservation=reservation_id)
+                 reported_units = (response.input_units, response.output_units)
+                 if any(n is not None and not valid_usage_count(n) for n in reported_units):
+                     raise ValueError('Invalid reported model usage')
+@@ -370,10 +375,20 @@
+             # A response may already be billed. Keep the reservation and do not retry.
+             status, reason = 'failed', 'This research action could not be completed. Findings are saved and uncertain usage is retained. Review the connection and continue explicitly.'
+             result = {'error_type': type(exc).__name__, 'notice': reason}
++            if kind == 'model':
++                attribution = model_attribution(response) if response else getattr(exc, 'attribution', {})
++                result['model'] = attribution
++                if attribution.get('attempt_id'):
++                    state['_retry_model'] = attribution['attempt_id']
++                # Reported tokens remain in the shared call record. Existing
++                # conservative failure allowance and settlement policy stays intact.
+         if actual_units > units or actual_credits > credits:
+             status, reason = 'failed', 'Reported usage exceeded the reserved estimate. Actual usage is retained. Review provider settings before explicitly continuing.'
+             result['notice'] = reason
+         if cost is None: cost = self._cost(state, credits=actual_credits, input_units=max(0, units - output_units) if kind == 'model' else 0, output_units=output_units)
++        if kind == 'model' and result.get('model', {}).get('attempt_id'):
++            from saqr.storage.model_usage import record_outcome
++            record_outcome(self.repository, case_id, result['model'], 'failed' if status == 'failed' else 'succeeded', result.get('error_type'))
+         with self.database.transaction() as connection:
+             budget_row = connection.execute('SELECT budget_reservation_id FROM research_actions WHERE id=?', (action_id,)).fetchone()
+             if budget_row and budget_row['budget_reservation_id']:
+@@ -381,6 +396,8 @@
+                 settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None)
+             connection.execute('UPDATE research_actions SET status=?,result_json=?,charged_units=?,charged_credits=?,cost_aed=?,usage_state=?,finished_at=? WHERE id=?',
+                                ('failed' if status == 'failed' else 'completed', json_text(result), actual_units, actual_credits, cost, usage_state, utc_now(), action_id))
++            if kind == 'model' and result.get('model', {}).get('attempt_id'):
++                connection.execute('UPDATE research_actions SET model_call_id=? WHERE id=?', (result['model']['attempt_id'], action_id))
+             fresh = connection.execute('SELECT * FROM market_research WHERE case_id=? AND lease_token=?', (case_id, token)).fetchone()
+             if fresh:
+                 latest = read_json(fresh['state_json'], {})
+--- before/brand/BRAND_LOCK.json
++++ brand/BRAND_LOCK.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "14.37",
+-  "lockedAt": "2026-10-11",
++  "version": "14.38",
++  "lockedAt": "2026-10-14",
+   "product": "Saqr",
+   "relationship": "Saqr — Autonomous Sourcing Intelligence",
+   "formalResearchTitle": "Autonomous Supply Market Research and Commercial Sourcing",
+@@ -10,9 +10,9 @@
+     "record": "docs/governance/agent-case-dashboard-2026-10-11/APPROVED_SCOPE.json"
+   },
+   "previousVersion": {
+-    "version": "14.36",
+-    "file": "history/BRAND_LOCK.v14.36.json",
+-    "sha256": "6b9eec4de9a2d97ca3a2d931204d634550968b030f299f0519e6d08440302458"
++    "version": "14.37",
++    "file": "history/BRAND_LOCK.v14.37.json",
++    "sha256": "f4414d1f585e66d37a794e35c0481d99715ee0862bdc6a865a173e12797cbc61"
+   },
+   "character": {
+     "name": "Al-Hurr",
+@@ -762,5 +762,13 @@
+       "approval": "docs/governance/implementation/icon-app-placement-2026-10-11/APPROVED_SCOPE.json",
+       "behavior": "One native capture listener plays approved one-shot gestures without delaying actions. Every repeated SVG gets unique IDs. Shared palette variables and dark-mode contrast apply. Confirmed-work role motion and state labels remain gated by existing saved execution truth; Quiet and OS reduced motion suppress playback."
+     }
++  },
++  "usageAnalyst": {
++    "name": "Usage Analyst",
++    "entry": "Always below Settings in the main, Settings and AI project shells",
++    "design": "Approved reference composition with existing selected portraits, role symbols, themes and reading preferences",
++    "authority": "Read-only deterministic utility; five specialist roles remain",
++    "data": "Recorded scoped model attempts including failures and explicit retries; partial and unknown usage remain visible",
++    "approval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json"
+   }
+ }
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -177,3 +177,13 @@
+ ## Research runtime limit and coverage-label fixes — 13 October 2026
+ 
+ Market Research planning and final evidence review use a 4,096-token response ceiling; clarification intake retains its 1,800-token ceiling. Request reservations and unknown-usage estimates use the actual request ceiling, and closing-work reservations include the larger planning/review bounds. Existing total request, time, model-unit and money allowances remain in force. The planner must copy short plan labels exactly into coverage areas; mismatches still fail validation. This runtime correction adds no automatic retry and does not change source, mandatory-condition, review, repair or handoff gates. The matched diagnostic applies the same runtime corrections to isolated old and lean copies using the original frozen hypothetical cases; prior results remain preserved.
++
++## Usage Analyst · approved 14 October 2026
++
++`model_calls` is the shared durable attempt ledger, extended by migration `016_model_usage.sql`. `complete_recorded` in Model Service writes a pending row before each provider invocation. The adapter returns safe usage metadata on failures; the caller finalizes the same row after its existing schema/source/task checks. Market Research links its `research_actions` row and existing budget reservation to that same attempt. Preflight/no-model paths remain separately identified. Failed calls with usage stay counted; a timeout without usage remains unknown, and stale unfinished records project as interrupted without changing workflow recovery.
++
++Each new attempt snapshots case category and requirement version, role, task, provider/model and explicit retry parent. Unique scoped operation keys prevent repeat dispatch of the same recorded operation. An explicit retry must refer to a failed attempt of the same case, agent and task; pre-case retries also require the same owner. This adds observation, not automatic retries or altered quality, prompt, allowance or settlement rules.
++
++`GET /api/model-usage` reuses `system:read` and existing case grants, including own attributed pre-case attempts. A consistent database read supplies aggregates over the full authorized filtered history, paginated call metadata, daily counts, category/case/task/model/agent groups and authorized retry lineage. Missing counts stay null. Valid input/output counts alone form token subtotals; reasoning/cache subsets are displayed without double counting. Provider accounting inconsistencies are flagged. Raw prompts, replies, reasoning, credentials and provider error bodies are not exposed by this API.
++
++The Usage Analyst page is an existing Settings destination with persistent navigation below Settings in all desktop shells. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once; previously discarded counts and absent historical category/role metadata stay unknown. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
+--- before/docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json
++++ docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json
+@@ -85,11 +85,12 @@
+       "scope": "Preserved prior content/version"
+     },
+     "index.html": {
+-      "sha256": "407bfee5b627776b8f0437f78f8e6a86c4b8e7b53d8c6cfc4fe8c113d8637a32",
++      "sha256": "1a2ce6789b5ecfa3917664b82c9fcce90ab578aaeb3ba1beff3f03491735c74c",
+       "previous_sha256": "042c594d6ed7321138e56af53229c9fc0ed986c9bf34dbe6941fe794dc780145",
+-      "scope": "Approved shared icon family in outer Saqr navigation; academic documents and exports preserved",
++      "scope": "Approved persistent Usage Analyst navigation; academic documents and exports preserved",
+       "presentation_approval": "docs/governance/implementation/theme-branding-shell-2026-10-10/APPROVED_SCOPE.json",
+-      "approval": "docs/governance/implementation/about-navigation-2026-10-10/APPROVED_SCOPE.json"
++      "approval": "docs/governance/implementation/about-navigation-2026-10-10/APPROVED_SCOPE.json",
++      "usage_analyst_previous_sha256": "407bfee5b627776b8f0437f78f8e6a86c4b8e7b53d8c6cfc4fe8c113d8637a32"
+     },
+     "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_4_2026-10-09.md": {
+       "sha256": "7eed261c75522d85d129a44ef3325640e297006a9d2e6b848f3a2a7d9ff51836",
+@@ -151,5 +152,6 @@
+       "approval": "docs/governance/implementation/falcon-appearance-2026-10-10/APPROVED_SCOPE.json"
+     }
+   },
+-  "integration": "Approved Appearance from origin/main f0ab636 combined with uncommitted Market Research; original sources and exports retained."
++  "integration": "Approved Appearance from origin/main f0ab636 combined with uncommitted Market Research; original sources and exports retained.",
++  "usageAnalystApproval": "docs/governance/implementation/usage-analyst-2026-10-14/APPROVED_SCOPE.json"
+ }
+--- before/tests/integration/test_commercial_intelligence.py
++++ tests/integration/test_commercial_intelligence.py
+@@ -391,7 +391,7 @@
+     calls = client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(base.split('/')[-1],))
+     assert [(c['status'],c['model_id']) for c in calls] == [('failed','configured-model'),('fallback','not_configured')]
+     assert (calls[0]['model_version'],calls[0]['latency_ms'],calls[0]['input_units'],calls[0]['output_units']) == ('resolved-model',57,20,3)
+-    assert calls[0]['error'] == 'Configured model test failure'
++    assert calls[0]['error'] == 'model_request_failed'
+ 
+ 
+ def test_rebuilding_comparison_holds_previously_saved_wrong_source_facts(tmp_path):
+--- before/web/package.json
++++ web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js",
++    "check": "node --check src/app.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+--- before/web/src/ai-project/index.html
++++ web/src/ai-project/index.html
+@@ -24,7 +24,7 @@
+ </head>
+ <body class="global-view" data-view="projects">
+   <a class="skip-link" href="#main-content">Skip to project documents</a>
+-  <aside class="ai-project-sidebar" aria-label="Saqr navigation"><div class="sidebar-brand-row"><a id="return-to-saqr" class="saqr-home" href="/?view=desk" aria-label="Saqr home" title="Back to your workspace"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png" alt=""></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><nav aria-label="Saqr workspaces"><a href="/?view=desk" aria-label="Command" title="Command"><span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="viewer-nav-copy">Command</span></a><a href="/?view=cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="viewer-nav-copy">Cases</span></a><a href="/?view=suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="viewer-nav-copy">Suppliers</span></a><a href="/?view=quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="viewer-nav-copy">Quotations</span></a><a href="/?view=knowledge" aria-label="Evidence &amp; knowledge" title="Evidence &amp; knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="viewer-nav-copy">Evidence &amp; knowledge</span></a><a href="/?view=settings&amp;workspace=personal&amp;section=appearance" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="viewer-nav-copy">Settings</span></a><a href="/?view=about" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="viewer-nav-copy">About</span></a><a href="#view=projects&amp;project=implementation" aria-label="AI project" title="AI project" aria-current="page"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="viewer-nav-copy">AI project</span></a></nav><a class="viewer-return" id="return-to-workspace" href="/?view=desk" title="Back to your workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg><span class="viewer-nav-copy">Back to your workspace</span></a></aside>
++  <aside class="ai-project-sidebar" aria-label="Saqr navigation"><div class="sidebar-brand-row"><a id="return-to-saqr" class="saqr-home" href="/?view=desk" aria-label="Saqr home" title="Back to your workspace"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png" alt=""></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><nav aria-label="Saqr workspaces"><a href="/?view=desk" aria-label="Command" title="Command"><span class="nav-icon" data-saqr-icon="command" aria-hidden="true"></span><span class="viewer-nav-copy">Command</span></a><a href="/?view=cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="viewer-nav-copy">Cases</span></a><a href="/?view=suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="viewer-nav-copy">Suppliers</span></a><a href="/?view=quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="viewer-nav-copy">Quotations</span></a><a href="/?view=knowledge" aria-label="Evidence &amp; knowledge" title="Evidence &amp; knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="viewer-nav-copy">Evidence &amp; knowledge</span></a><a href="/?view=settings&amp;workspace=personal&amp;section=appearance" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="viewer-nav-copy">Settings</span></a><a href="/?view=settings&amp;workspace=administration&amp;section=usage" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="viewer-nav-copy">Usage Analyst</span></a><a href="/?view=about" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="viewer-nav-copy">About</span></a><a href="#view=projects&amp;project=implementation" aria-label="AI project" title="AI project" aria-current="page"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="viewer-nav-copy">AI project</span></a></nav><a class="viewer-return" id="return-to-workspace" href="/?view=desk" title="Back to your workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg><span class="viewer-nav-copy">Back to your workspace</span></a></aside>
+   <header class="atlas-header ai-project-header">
+     <div class="location-readout"><div class="location-heading"><button id="project-appearance-trigger" type="button" aria-haspopup="dialog" aria-controls="project-appearance" aria-expanded="false" title="Personalize the document view">Document appearance <span aria-hidden="true">⌄</span></button></div><small>Master Proposal · Academic plan · Course proposals · Supporting Appendix</small></div>
+     <span class="ai-project-edition">Reference 1.6<br>Updated 10 October 2026</span>
+--- before/web/src/api.js
++++ web/src/api.js
+@@ -73,6 +73,7 @@
+   attachAcademicResult: (id) => send(`/api/settings/academic/runs/${encodeURIComponent(id)}/attach-result`, {}),
+   runRecovery: () => send("/api/recovery/run", {}),
+   authorityTemplate: () => request("/api/authority-template"),
++  modelUsage: (params = {}) => request(queryPath("/api/model-usage", params)),
+   systemRecord: (caseId = null) => request(`/api/system-record${caseId ? `?case_id=${encodeURIComponent(caseId)}` : ""}`),
+   researchEvidence: () => request("/api/research-evidence"),
+   interpretIntake: (body) => send("/api/intake/interpret", body),
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -26,6 +26,8 @@
+ import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261009-integration-repairs";
+ import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
+ 
++import {usageDefaults,usageSummaryCsv} from './components/usage-analyst.js';
++
+ const $ = (id) => document.getElementById(id);
+ const TABS = ["desk", "suppliers", "evidence", "decision", ...AGENTS.map((item) => `agent-${item.stage}`)];
+ const PORTFOLIO_PAGES = new Set(["cases", "suppliers", "quotations", "knowledge"]);
+@@ -52,6 +54,7 @@
+   preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
+   administrationError: null, academicSettings: null, academicError: null,
++  usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
+   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
+   portfolioSummary: null, portfolioData: null, portfolioSearch: null,
+   portfolioError: null, portfolioQuery: "", portfolioDataClass: "recorded",
+@@ -171,6 +174,7 @@
+     notice:state.settingsNotice, principal:state.session?.principal,
+     systemRecord:state.systemRecord, systemError:state.systemError,
+     personal: state.preferences,
++    usageData:state.usageData, usageError:state.usageError, usageLoading:state.usageLoading, usageFilters:state.usageFilters, usageSelected:state.usageSelected,
+     administration: state.administration,
+     administrationError: state.administrationError,
+     academic: state.academicSettings,
+@@ -288,7 +292,8 @@
+   for (const page of PORTFOLIO_PAGES) {
+     $(`${page}-nav`).setAttribute("aria-current", state.page === page ? "page" : "false");
+   }
+-  $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
++  $("settings-nav").setAttribute("aria-current", state.page === "settings" && state.settingsPage!=="usage" ? "page" : "false");
++  $("usage-analyst-nav").setAttribute("aria-current",state.page === "settings" && state.settingsPage==="usage" ? "page" : "false");
+   $("new-request").hidden = state.page === "desk" || inlineAgentCase();
+   $("mobile-case-select").innerHTML = '<option value="">Sourcing desk</option>' + state.cases.map((item) => `<option value="${item.id}" ${state.current?.id === item.id ? "selected" : ""}>${escape(currentTitle(item))}</option>`).join("");
+   $("case-list").innerHTML = state.cases.map((item) => {
+@@ -854,9 +859,12 @@
+   state.current=null;state.supplier=null;state.dirty=false;
+   state.settingsTab=route.workspace;state.settingsPage=route.section;
+   state.systemCaseId=route.workspace==='administration'?caseId:null;
++  if(route.section==='usage') {state.usageFilters={...usageDefaults,...(caseId?{case_id:caseId}:{})};state.usageOffset=0;state.usageSelected=null;state.usageData=null;}
+   showPage('settings');updateUrl(navigate?'push':'replace');
+   if(!state.busy) renderSettings();
+-  if(route.workspace==='administration') {
++  if(route.section==='usage') {
++    await loadUsage();
++  } else if(route.workspace==='administration') {
+     let snapshot=null,error=null,record=null,recordError=null;
+     try { snapshot=await api.administration(); } catch(err) {error=err.message;}
+     if(route.section==='operations') {
+@@ -874,6 +882,64 @@
+   }
+   if(epoch!==state.openEpoch||state.page!=='settings')return;
+   renderSettings();window.scrollTo(0,0);$('settings-page-title')?.focus({preventScroll:true});
++}
++async function loadUsage(focusFilter=null) {
++  const epoch=++state.usageEpoch;
++  state.usageLoading=true;state.usageError=null;renderSettings();
++  try {
++    const data=await api.modelUsage({...state.usageFilters,offset:state.usageOffset,limit:12});
++    if(epoch!==state.usageEpoch||state.page!=='settings'||state.settingsPage!=='usage')return;
++    state.usageData=data;state.usageSelected=null;
++  } catch(error) {
++    if(epoch!==state.usageEpoch)return;
++    state.usageError=error.message;state.usageData=null;
++  } finally {
++    if(epoch===state.usageEpoch) {
++      state.usageLoading=false;
++      if(state.page==='settings'&&state.settingsPage==='usage') {
++        renderSettings();
++        if(focusFilter) [...document.querySelectorAll('[data-usage-filter]')].find(el=>el.dataset.usageFilter===focusFilter)?.focus({preventScroll:true});
++      }
++    }
++  }
++}
++async function filterUsage(key,value) {
++  if(value==='')delete state.usageFilters[key];else state.usageFilters[key]=key==='days'?Number(value):value;
++  state.usageOffset=0;state.usageSelected=null;await loadUsage(key);
++}
++async function handleUsageClick(button) {
++  if(button.dataset.usageOpenCase) {await openCase(button.dataset.usageOpenCase);return;}
++  if(button.dataset.usageCall) {
++    const rows=[...(state.usageData?.calls||[]),...(state.usageData?.lineage||[])];
++    const call=rows.find(r=>r.id===button.dataset.usageCall);
++    if(call) {
++      // Fetch lineage under the same authorized filters when selecting another page row.
++      if(!(state.usageData.lineage||[]).some(r=>r.id===call.id)) {
++        try {
++          const epoch=++state.usageEpoch;
++          const data=await api.modelUsage({...state.usageFilters,offset:state.usageOffset,limit:12,call_id:call.id});
++          if(epoch!==state.usageEpoch||state.page!=='settings'||state.settingsPage!=='usage')return;
++          state.usageData=data;
++        } catch(error) {showError(error,$('secondary-workspace'));return;}
++      } else state.usageData.selected=call;
++      state.usageSelected=call.id;renderSettings();$('usage-call-title')?.focus({preventScroll:true});
++    }
++    return;
++  }
++  for(const [attr,key] of [['usageAgent','agent'],['usageCategory','category'],['usageCase','case_id']]) {
++    if(button.dataset[attr]) {await filterUsage(key,button.dataset[attr]);return;}
++  }
++  if(button.dataset.usageBreakdown) {await filterUsage(button.dataset.usageBreakdown,button.dataset.usageValue);return;}
++  const action=button.dataset.usageAction;
++  if(action==='close-call'){state.usageSelected=false;renderSettings();return;}
++  if(action==='export'&&state.usageData&&!state.usageError) {
++    const url=URL.createObjectURL(new Blob([usageSummaryCsv(state.usageData)],{type:'text/csv;charset=utf-8'}));
++    const a=document.createElement('a');a.href=url;a.download='usage-analyst-summary.csv';a.click();URL.revokeObjectURL(url);return;
++  }
++  if(action==='clear'){state.usageFilters={...usageDefaults};state.usageOffset=0;}
++  if(action==='previous')state.usageOffset=Math.max(0,state.usageOffset-12);
++  if(action==='next')state.usageOffset+=12;
++  await loadUsage();
+ }
+ function renderSettings(preserveFocus = false, preference = null) {
+   const focus = document.activeElement;
+@@ -1587,6 +1653,7 @@
+     $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
+   }
+   $("settings-nav").addEventListener("click", () => openSettings("personal"));
++  $("usage-analyst-nav").addEventListener("click", () => openSettings("administration",true,null,"usage"));
+   $("ai-project-nav").addEventListener("click", openProjectDocuments);
+   $("back-to-desk").addEventListener("click", () => openDesk());
+   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
+@@ -1594,6 +1661,7 @@
+   $("secondary-workspace").addEventListener("click", async (event) => {
+     const button = event.target.closest("button,[data-settings-page]");
+     if (!button) return;
++    if(button.matches("[data-usage-action],[data-usage-agent],[data-usage-category],[data-usage-case],[data-usage-call],[data-usage-breakdown],[data-usage-open-case]")) {try{await handleUsageClick(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
+     if(button.dataset.settingsPage)event.preventDefault();
+     if (button.dataset.settingsPage) {state.settingsNotice=null;await openSettings(null,true,state.systemCaseId,button.dataset.settingsPage);return;}
+     if (button.dataset.settingsAction) {try{await handleSettingsAction(button);}catch(error){showError(error,$('secondary-workspace'));}return;}
+@@ -1628,6 +1696,7 @@
+     portfolioSearchTimer = setTimeout(() => refreshPortfolio().catch(() => {}), 320);
+   });
+   $("secondary-workspace").addEventListener("change", (event) => {
++    if(event.target.matches("[data-usage-filter]")) {filterUsage(event.target.dataset.usageFilter,event.target.value);return;}
+     if(event.target.matches("[data-settings-case]")) {openSettings("administration",true,event.target.value||null,"operations");return;}
+     if (!event.target.closest(".portfolio-filters")) return;
+     const form = event.target.form;
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -17,6 +17,7 @@
+     <link rel="stylesheet" href="/src/agents/conversation.css?v=20261011-working-sheet" />
+     <link rel="stylesheet" href="/src/agents/badges.css?v=20261011-icon-placement" />
+     <link rel="stylesheet" href="/src/introduction.css?v=20261010-introduction" />
++    <link rel="stylesheet" href="/src/components/usage-analyst.css?v=20261014" />
+     <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+ </head>
+   <body class="editorial-v2">
+@@ -58,6 +59,7 @@
+         ></nav>
+         <nav class="utility-nav" aria-label="Saqr tools">
+           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
++          <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
+           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
+           <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
+         </nav>
+--- before/web/src/settings-center.js
++++ web/src/settings-center.js
+@@ -1,3 +1,4 @@
++import {renderUsageAnalyst} from './components/usage-analyst.js';
+ import {renderFamilyIcon} from './icon-library/icons.js';
+ import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
+ import { agentAvatar } from './agents/personas.js?v=20261011-working-sheet';
+@@ -14,7 +15,7 @@
+  back:'M19 12H5M10 7l-5 5 5 5',
+  logout:'M9 3H3v18h6M12 12h9M16 7l5 5-5 5',
+ };
+-const familyNames = {"appearance":"settings","comfort":"settings","profile":"profile","overview":"command","people":"profile","scope":"brief","integrations":"connections","operations":"working","release":"qualification","research":"research","architecture":"method","datasets":"evidence","runs":"research","results":"commercial","sources":"sources","lock":"locked","check":"complete","mail":"messages","search":"search"};
++const familyNames = {"appearance":"settings","comfort":"settings","profile":"profile","overview":"command","people":"profile","scope":"brief","integrations":"connections","usage":"working","operations":"working","release":"qualification","research":"research","architecture":"method","datasets":"evidence","runs":"research","results":"commercial","sources":"sources","lock":"locked","check":"complete","mail":"messages","search":"search"};
+ const icon = name => familyNames[name] ? `<span class="nav-icon" aria-hidden="true">${renderFamilyIcon(familyNames[name],{size:20})}</span>` : `<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.overview}"/></svg>`;
+ const label = value => value === 'workspace_admin' ? 'Workspace Administrator' : String(value ?? '').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()).replace(/\bNlp\b/g,'NLP').replace(/\bAcc\b/g,'ACC');
+ const time = value => value && !Number.isNaN(Date.parse(value)) ? new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)) : value;
+@@ -126,14 +127,15 @@
+   const route=resolveSettingsRoute(options.active,options.section),page=route.section,group=settingsGroups.find(g=>g.id===route.workspace),def=settingsPages[page];
+   const v=personal?.values||{},active=activeConfig(admin);
+   let content;
+-  if (!canReadSettings(page,roles)) content=note('Permission required',page==='operations'?'Buyer, Operator or Release Owner access and a case grant are required.':route.workspace==='academic'?'Researcher, Reviewer or Data Owner responsibility is required.':'An administration responsibility is required.','amber');
++  if (!canReadSettings(page,roles)) content=note('Permission required',['operations','usage'].includes(page)?'Buyer, Operator or Release Owner access and a case grant are required.':route.workspace==='academic'?'Researcher, Reviewer or Data Owner responsibility is required.':'An administration responsibility is required.','amber');
++  else if (page==='usage') content=renderUsageAnalyst({data:options.usageData,error:options.usageError,loading:options.usageLoading,filters:options.usageFilters,selectedId:options.usageSelected,values:v});
+   else if (page==='operations') content=systemRecord||systemError?operations(admin,systemRecord,systemError,roles):empty('Loading operations trace…','Reading your permitted System Record.','', 'operations');
+   else if (route.workspace==='administration'&&administrationError) content=note('Administration unavailable',e(administrationError),'amber')+button('Retry','refresh');
+   else if (route.workspace==='administration'&&!admin) content=empty('Loading administration…','Reading the controlled server snapshot.','', 'overview');
+   else if (route.workspace==='academic'&&academicError) content=note('Research unavailable',e(academicError),'amber')+button('Retry','refresh');
+   else if (route.workspace==='academic'&&!academic) content=empty('Loading research evidence…','Reading source-linked findings and the controlled registry.','', 'research');
+   else content=({appearance:()=>appearance(v,personal),branding,comfort:()=>comfort(v,systemReducedMotion),profile:()=>profile(v,personal,principal),overview:()=>overview(admin),people:()=>people(admin),scope:()=>scope(admin),integrations:()=>integrations(admin),release:()=>release(admin),research:()=>research(academic),architecture:architecturePage,datasets:()=>datasets(academic,roles),runs:()=>runs(academic,roles),results:()=>results(academic),sources:()=>sources(academic)})[page]();
+-  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><div class="sidebar-brand-row"><a class="saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32"></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><button type="button" class="return" data-settings-action="back" aria-label="Back to sourcing" title="Back to sourcing">${icon('back')}<span class="nav-copy">Back to sourcing</span></button><button type="button" class="return" data-settings-action="project-documents" aria-label="AI project · All five tabs" title="AI project · All five tabs">${icon('architecture')}<span class="nav-copy">AI project · All five tabs</span></button><button type="button" class="sidebar-search-shortcut" data-sidebar-search aria-label="Search Settings" title="Search Settings">${icon('search')}</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button(`${icon('logout')}<span class="nav-copy">Sign out</span>`,'logout','small','aria-label="Sign out" title="Sign out"'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
++  return `<div class="settings-v2"><aside class="sidebar" aria-label="Settings navigation"><div class="sidebar-brand-row"><a class="saqr-home" data-brand-home href="/?view=desk" aria-label="Saqr home" title="Go to Saqr home"><span class="saqr-home-lockup"><span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32"></span><strong>Saqr</strong></span></a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div><button type="button" class="return" data-settings-action="back" aria-label="Back to sourcing" title="Back to sourcing">${icon('back')}<span class="nav-copy">Back to sourcing</span></button><button type="button" class="return" data-settings-action="project-documents" aria-label="AI project · All five tabs" title="AI project · All five tabs">${icon('architecture')}<span class="nav-copy">AI project · All five tabs</span></button><nav class="settings-usage-shortcuts" aria-label="Workspace utilities"><a class="nav-link" href="?view=settings&amp;workspace=personal&amp;section=appearance" data-settings-page="appearance" title="Settings" aria-label="Settings">${icon('appearance')}<span class="nav-copy">Settings</span></a><a class="nav-link" href="?view=settings&amp;workspace=administration&amp;section=usage" data-settings-page="usage" title="Usage Analyst" aria-label="Usage Analyst" ${page==='usage'?'aria-current="page"':''}>${icon('usage')}<span class="nav-copy">Usage Analyst</span></a></nav><button type="button" class="sidebar-search-shortcut" data-sidebar-search aria-label="Search Settings" title="Search Settings">${icon('search')}</button><label class="search">${icon('search')}<input id="settings-search" type="search" placeholder="Find a setting…" aria-label="Search Settings capabilities" value="${e(search)}"></label><nav id="settings-navigation" aria-label="Settings pages">${renderSettingsNavigation(page,search,roles)}</nav><div class="sidebar-foot"><span class="avatar">${e((principal?.display_name||'?').split(' ').map(w=>w[0]).slice(0,2).join(''))}</span><div><strong>${e(principal?.display_name||'Authenticated person')}</strong><small>${principal?.development?'Development · loopback only':'Verified session'}</small></div>${principal&&!principal.development?button(`${icon('logout')}<span class="nav-copy">Sign out</span>`,'logout','small','aria-label="Sign out" title="Sign out"'):''}</div></aside><div class="shell"><header class="topbar"><div><span>Settings</span><span class="separator">/</span><strong>${group.name}</strong></div><div class="topbar-right"><span class="environment"><i></i>${principal?.development?'Local development':'Authenticated workspace'}</span>${active?tag(`Configuration v${active.version}`):''}<button type="button" class="quiet" data-settings-action="refresh" aria-label="Refresh current Settings records">Refresh records ↻</button></div></header><div class="settings-main"><header class="page-heading"><div><span class="eyebrow">${group.name}</span><h1 id="settings-page-title" tabindex="-1">${page==='usage'?'Usage <em>Analyst</em>':e(def.name)}</h1><p>${e(def.desc)}</p></div></header><div class="settings-feedback" role="status" ${notice?'':'hidden'}>${e(notice)}</div><p class="form-error" role="alert" hidden></p>${warning?note('Preference storage',e(warning),'amber'):''}${content}</div></div></div>`;
+ }
+ 
+ const field=(title,name,value='',type='text',minimum=null)=>`<label class="field">${title}<input name="${name}" value="${e(value)}" type="${type}" ${minimum!=null?`min="${minimum}"`:''} required></label>`;
+--- before/web/src/settings-definition.js
++++ web/src/settings-definition.js
+@@ -1,7 +1,7 @@
+ // Approved Settings route and source definition. No runtime authority is granted here.
+ export const settingsGroups=[
+  {id:'personal',name:'My workspace',pages:['appearance','branding','comfort','profile']},
+- {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','release']},
++ {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','usage','release']},
+  {id:'academic',name:'Research & evidence',pages:['research','architecture','datasets','runs','results','sources']},
+ ];
+ export const settingsPages={
+@@ -13,6 +13,7 @@
+  people:{name:'People & access',desc:'Give people a responsibility and explicit access to the cases they need.',keywords:'identity roles permissions case grants sign in session oidc'},
+  scope:{name:'Operating configuration',desc:'Inspect the active version. Prepare a change before anyone activates it.',keywords:'category jurisdiction language data retention configuration draft validate'},
+  integrations:{name:'Connections',desc:'See what is connected, what it can do, and what is still needed.',keywords:'model service k2 credentials provider discovery market search mailbox email'},
++ usage:{name:'Usage Analyst',desc:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.',keywords:'tokens usage counter input output failed retries agents categories cases models coverage'},
+  operations:{name:'Operations & trace',desc:'Follow saved sourcing work from a role action to its supporting record.',keywords:'runtime system record acc intervention action outbox model costs recovery audit'},
+  release:{name:'Release & audit',desc:'A clear record of configuration decisions and external release gates.',keywords:'version validation activation history administrator access audit production'},
+  research:{name:'Research overview',desc:'The complete sourcing project, with distinct academic contributions.',keywords:'professor university nlp production capstone assessment purpose proposal'},
+@@ -56,7 +57,7 @@
+ }
+ export function canReadSettings(section, roles = []) {
+   if (settingsGroups[0].pages.includes(section)) return true;
+-  if (section === 'operations') return roles.some(r => ['buyer','operator','release_owner'].includes(r));
++  if (['operations','usage'].includes(section)) return roles.some(r => ['buyer','operator','release_owner'].includes(r));
+   if (settingsGroups[1].pages.includes(section)) return roles.some(r => ['operator','data_owner','release_owner','workspace_admin'].includes(r));
+   return roles.some(r => ['researcher','reviewer','data_owner'].includes(r));
+ }
+--- before/web/tests/brand-core.test.js
++++ web/tests/brand-core.test.js
+@@ -18,7 +18,7 @@
+   assert.equal(hash(font),'f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34');
+   assert.equal(lock.wordmark.applicationFont.sha256,hash(font));
+   assert.equal(lock.wordmark.applicationFont.file,'../web/src/assets/fonts/Cinzel-Variable.ttf');
+-  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.36.json');
++  assert.equal(lock.previousVersion.file,'history/BRAND_LOCK.v14.37.json');
+   assert.equal(lock.previousVersion.sha256,hash(readFileSync(new URL('../../brand/'+lock.previousVersion.file,import.meta.url))));
+   assert.equal(lock.officialAssets.applicationEmblem.sha256,hash(core));
+   const relief=readFileSync(new URL('../../brand/'+lock.officialAssets.applicationDetailedRelief.file,import.meta.url));
+--- before/web/tests/icon-application.test.js
++++ web/tests/icon-application.test.js
+@@ -11,7 +11,7 @@
+  for(const path of ['../src/index.html','../src/ai-project/index.html']) {
+   const html=readFileSync(new URL(path,import.meta.url),'utf8');
+   const names=[...html.matchAll(/data-saqr-icon="([^"]+)"/g)].map(m=>m[1]);
+-  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','settings','method','sources']);
++  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','settings','working','method','sources']);
+   assert.match(html,/aria-label="Command"/);assert.match(html,/aria-label="Settings"/);
+  }
+  const slots=['command','cases','suppliers'].map(name=>({dataset:{saqrIcon:name},innerHTML:''}));
+--- before/web/tests/settings-experience.test.js
++++ web/tests/settings-experience.test.js
+@@ -12,8 +12,8 @@
+ const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
+ const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
+ 
+-test('all 16 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+-  assert.equal(Object.keys(settingsPages).length,16);
++test('all 17 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
++  assert.equal(Object.keys(settingsPages).length,17);
+   for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
+   assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
+   assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});

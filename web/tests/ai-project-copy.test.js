@@ -1,3 +1,4 @@
+import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,6 +8,7 @@ import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.
 
 const bundle = new URL('../src/ai-project/', import.meta.url);
 const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.7/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -28,7 +30,7 @@ test('copied data retains the complete approved Master Proposal, five tabs and i
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
   const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
-  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md', import.meta.url));
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md', import.meta.url));
   assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
   assert.ok(project.completeProposal.blocks.some(block=>block.kind==='heading'&&block.text==='Market Research: approved component core and implementation boundary'));
   assert.ok(project.completeProposal.blocks.some(block=>block.kind==='table'&&block.headers.includes('How it works technically')&&block.rows.length===5));
@@ -37,7 +39,7 @@ test('copied data retains the complete approved Master Proposal, five tabs and i
   assert.equal(snapshot.tabs.length, 5);
   for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
   assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
-  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md',bundle));
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',bundle));
   assert.equal(hash(source),hash(originalMaster));
 });
 
@@ -77,11 +79,11 @@ test('entry loads only local project modules and the five active PDF targets are
 
 test('AI project frame has the same workspace destinations and current reference without changing documents',()=>{
   const html=readFileSync(new URL('index.html',bundle),'utf8');
-  for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(html.includes('/?view='+view),view);
+  for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
   assert.match(html,/aria-label="Saqr navigation"/);
-  assert.match(html,/data-sidebar-toggle/);
+  assert.match(renderWorkspaceNavigation({project:true}),/data-sidebar-toggle/);
   assert.match(html,/Reference 1.6/);
   assert.doesNotMatch(html,/reference-v14|Reference 1.4/);
-  const shell=readFileSync(new URL('viewer-shell.css',bundle),'utf8');
-  assert.match(shell,/@media print \{ \.ai-project-sidebar \{ display:none!important;/);
+  const shell=readFileSync(new URL('../components/workspace-shell.css',bundle),'utf8');
+  assert.match(shell,/@media print\{#workspace-header,#workspace-navigation,\.project-contextbar\{display:none!important/);
 });

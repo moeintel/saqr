@@ -7,7 +7,7 @@ from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.model_service.service import UnavailableModelService
 from saqr.storage.database import json_text, read_json
 from saqr.workflows.market_research import ResearchFlow, research_view
-from saqr.workflows.research_methods import prepare_records, record_answer
+from saqr.workflows.research_methods import prepare_records, record_answer, refresh_answers
 from test_market_research_loop import start
 
 
@@ -17,6 +17,18 @@ def evidence(repo, case, supplier, **changes):
         'passage':'We can deliver the requested quantity on the requested date.', **changes})
 
 
+def review_saved_state(repo, case, flow, state):
+    state['runtime_model'] = {'provider':'development_replay', 'model_id':'fixture', 'model_version':'1'}
+    state['model_binding'] = flow._model_binding()
+    state['completion_proposal'] = {'outcome':'ready_for_qualification', 'rationale':'Fixture final draft.'}
+    refresh_answers(repo, case, state)
+    flow._begin_review(case, state)
+    repo.database.execute("UPDATE market_research SET status='queued',state_json=? WHERE case_id=?", (json_text(state),case))
+    result = flow.drive(case)
+    assert result['status'] == 'ready_for_qualification', result
+    return result['state']
+
+
 def candidate_with_questions(repo):
     case, flow, _, model, _ = start(repo)
     result = flow.drive(case)
@@ -24,7 +36,7 @@ def candidate_with_questions(repo):
     candidate = state['candidates'][0]
     candidate['questions'] = [{'question':'Can you cover our requested delivery date?',
         'reason':'Current availability is supplier-only information.', 'requirement_key':'lead_time_days'}]
-    repo.database.execute('UPDATE market_research SET state_json=? WHERE case_id=?', (json_text(state),case))
+    review_saved_state(repo, case, flow, state)
     saved = flow.save_candidate(case, **{key:candidate[key] for key in ('source_id','name','website','passage')})
     question = research_view(repo,case)['state']['supplier_questions'][0]
     return case, flow, model, candidate, saved['id'], question['id']
@@ -76,7 +88,7 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
     flow._apply_decision(case,state,decision)
     claim = state['candidates'][0]['claims'][0]
     assert claim['source_id']=='register' and claim['evidence_state']=='unresolved'
-    repository.database.execute('UPDATE market_research SET state_json=? WHERE case_id=?',(json_text(state),case))
+    state = review_saved_state(repository, case, flow, state)
     saved = flow.save_candidate(case,**{k:state['candidates'][0][k] for k in ('source_id','name','website','passage')})
     record = next(e for e in repository.evidence(case) if e['claim_key']=='registration')
     assert record['supplier_id']==saved['id'] and record['evidence_status']=='unresolved'
@@ -175,7 +187,7 @@ def test_changed_saved_evidence_revokes_ready_outcome(repository):
         'candidates':[{'name':'Example Studio','website':'https://example.com','source_id':source_id,
             'passage':sources[0]['text'],'summary':'Current record; other facts need supplier confirmation.','fit':'potential'}]})
     flow._apply_decision(case,state,decision)
-    repository.database.execute("UPDATE market_research SET status='ready_for_qualification',state_json=? WHERE case_id=?",(json_text(state),case))
+    review_saved_state(repository, case, flow, state)
     assert research_view(repository,case)['status']=='ready_for_qualification'
     repository.database.execute("UPDATE evidence SET evidence_status='superseded' WHERE id=?",(source_id,))
     assert research_view(repository,case)['status']=='needs_review'

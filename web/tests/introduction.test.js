@@ -1,3 +1,5 @@
+import {workspaceHeading} from '../src/components/workspace-shell.js';
+import {syncWorkspaceControls} from '../src/components/workspace-controls.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -29,7 +31,8 @@ function navigation({confirm = false, updatePreferences} = {}) {
     'introduction-theme':{attributes:{},setAttribute(key,value){this.attributes[key]=value;}},
   };
   const context = vm.createContext({
-    document:{getElementById:id=>nodes[id],documentElement:{dataset:{appearance:'light'}}},
+    document:{getElementById:id=>nodes[id],documentElement:{dataset:{appearance:'light'}},querySelectorAll:()=>[nodes['introduction-theme']]},
+    syncWorkspaceControls,
     window:{matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>confirm},
     history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],
     api:{updatePreferences:async changes=>{calls.push(changes);return updatePreferences ? updatePreferences(changes) : {values:changes};}},
@@ -40,9 +43,9 @@ function navigation({confirm = false, updatePreferences} = {}) {
   vm.runInContext(source+`
     showPage = page => {state.page=page;calls.push(page);};
     renderDesk=()=>{};updateUrl=mode=>calls.push(mode);
-    applyPersonalSettings=()=>{document.documentElement.dataset.appearance=state.preferences.values.appearance;syncIntroductionAppearance();};
+    applyPersonalSettings=()=>{document.documentElement.dataset.appearance=state.preferences.values.appearance;syncWorkspaceAppearance();};
     workspaceAppearance={setAppearanceMode:mode=>calls.push(mode)};
-    this.navigation={state,openIntroduction,handleIntroductionGo,toggleIntroductionAppearance,root:document.documentElement};
+    this.navigation={state,openIntroduction,handleIntroductionGo,toggleWorkspaceAppearance,root:document.documentElement};
   `,context);
   const event = (overrides={}) => ({button:0,target:{closest:selector=>selector==='[data-introduction-go]'?{}:null},preventDefault(){this.defaultPrevented=true;},...overrides});
   return {...context.navigation,calls,nodes,event};
@@ -72,7 +75,7 @@ test('opening introduction respects busy work and unsaved case guards', () => {
 
 test('introduction offers the approved overview and a native same-origin Go link', () => {
   const html=renderIntroduction();
-  assert.match(html,/Saqr \/ About/);assert.doesNotMatch(html,/Saqr \/ Introduction/);
+  assert.equal(workspaceHeading({page:'about'}).eyebrow,'Saqr / About');assert.doesNotMatch(html,/Saqr \/ Introduction/);
   assert.match(html,/You define what you need\./);assert.match(html,/Saqr brings the market into focus\./);
   assert.match(html,/href="\/\?view=desk" data-introduction-go/);
   assert.match(html,/Define the need/);assert.match(html,/Research the market/);assert.match(html,/Check suppliers/);assert.match(html,/Discuss terms/);assert.match(html,/Compare offers/);
@@ -81,21 +84,21 @@ test('introduction offers the approved overview and a native same-origin Go link
 
 test('the moon saves the existing appearance preference and synchronizes shared controls', async () => {
   const h=navigation();const button=h.nodes['introduction-theme'];
-  await h.toggleIntroductionAppearance(button);
+  await h.toggleWorkspaceAppearance(button);
   assert.equal(h.state.preferences.values.appearance,'dark');
   assert.equal(h.root.dataset.appearance,'dark');
   assert.equal(button.attributes['aria-label'],'Use light appearance');
   assert.equal(button.attributes['aria-pressed'],'true');
   assert.equal(button.disabled,false);assert.equal(h.state.busy,false);
   assert.equal(h.calls.length,2);assert.equal(h.calls[0].appearance,'dark');assert.equal(h.calls[1],'dark');
-  await h.toggleIntroductionAppearance(button);
+  await h.toggleWorkspaceAppearance(button);
   assert.equal(h.state.preferences.values.appearance,'light');
   assert.equal(button.attributes['aria-pressed'],'false');
 });
 
 test('a failed appearance save retains the current theme and releases the moon control', async () => {
   const h=navigation({updatePreferences:()=>{throw new Error('offline');}});
-  const button=h.nodes['introduction-theme'];await h.toggleIntroductionAppearance(button);
+  const button=h.nodes['introduction-theme'];await h.toggleWorkspaceAppearance(button);
   assert.equal(h.root.dataset.appearance,'light');assert.equal(button.attributes['aria-pressed'],'false');
   assert.equal(button.disabled,false);assert.equal(h.state.busy,false);
   assert.match(h.nodes.toast.textContent,/previous choice is retained/);
@@ -104,7 +107,7 @@ test('a failed appearance save retains the current theme and releases the moon c
 
 test('the moon does not change preferences during busy work or unsaved edits', async () => {
   for(const flag of ['busy','dirty']) {
-    const h=navigation();h.state[flag]=true;await h.toggleIntroductionAppearance(h.nodes['introduction-theme']);
+    const h=navigation();h.state[flag]=true;await h.toggleWorkspaceAppearance(h.nodes['introduction-theme']);
     assert.equal(h.root.dataset.appearance,'light');assert.deepEqual(h.calls,[]);
   }
 });

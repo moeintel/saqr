@@ -1,0 +1,24 @@
+{
+  "changed": [
+    "README.md",
+    "backend/src/saqr/storage/model_usage.py",
+    "docs/architecture.md",
+    "web/src/components/usage-analyst.css",
+    "web/src/components/usage-analyst.js",
+    "web/tests/usage-analyst.test.js"
+  ],
+  "added": [
+    "backend/migrations/017_usage_attribution_recovery.sql",
+    "tests/integration/test_usage_attribution_recovery.py"
+  ],
+  "sha256": {
+    "README.md": "fe9e2e0236df3b257219d60d0ba8720e8b0a3cb1458c57c5dc4ff03f1cbdb3ea",
+    "backend/src/saqr/storage/model_usage.py": "25fadf758c9b3f906e70efa18067a0148e16e95c59b80fb7c13c50c7f1e8b4b6",
+    "docs/architecture.md": "aee0495b43933a99e6f6df9a3d061b2584e9ed63541fee2d64348ddb0538959c",
+    "web/src/components/usage-analyst.css": "600d6ba9069dbe1d8e23c63e9afbee7eb8f93153dedccd4335f6c9275effb1f2",
+    "web/src/components/usage-analyst.js": "1ee7833813fb87181d5cf7571d293fc7b42c5ef9e091f68a0a289570b2fbbffb",
+    "web/tests/usage-analyst.test.js": "bfc9619fbd1cf47571f7d88af14a75b35b8fc1174e6c64eb4670e203af2b9524",
+    "backend/migrations/017_usage_attribution_recovery.sql": "db0f68aad57e26674e84dff98984e9ea8f14bf81e7714162eecbbc8f4836f1d7",
+    "tests/integration/test_usage_attribution_recovery.py": "23e8f996182b91a7abc2a814747c5196f18309de9e24e9921f3d7d7701d893cf"
+  }
+}

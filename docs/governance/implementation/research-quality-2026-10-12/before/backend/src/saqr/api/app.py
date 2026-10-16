@@ -1,0 +1,1299 @@
+"""Buyer API and static browser application."""
+
+import hashlib
+import json
+import os
+import re
+from dataclasses import replace
+from zipfile import BadZipFile
+from xml.etree.ElementTree import ParseError
+from pypdf.errors import PdfReadError
+from pathlib import Path
+from typing import Annotated, Any, Literal
+
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
+
+from saqr.agents.outreach_negotiation import draft_clarification
+from saqr.evidence.reuse import find_reusable_knowledge
+from saqr.evidence.academic import AcademicRegistry
+from saqr.contracts.schemas import (
+    AcademicDatasetDecisionInput,
+    AcademicDatasetInput,
+    AcademicReviewerInput,
+    AcademicRunInput,
+    AuthorityRevision,
+    BudgetReconciliationInput,
+    CaseAccessInput,
+    CaseCreate,
+    CompletionInput,
+    DraftInput,
+    DraftUpdate,
+    IntakeInterpretationInput,
+    QuestionResolution,
+    EvidenceInput,
+    EventInput,
+    MessageInput,
+    MessageReviewInput,
+    MandateInput,
+    MembershipRoleInput,
+    OperatingConfigDraftInput,
+    PersonalPreferencesInput,
+    PortfolioResponse,
+    PortfolioSearchResponse,
+    QuotationInput,
+    RequirementRevision,
+    StopInput,
+    SupplierInput,
+)
+from saqr.controls.access import AccessService, Principal
+from saqr.controls.identity import AuthSettings, IdentityService
+from saqr.contracts.schemas import AgentConversationInput
+from saqr.workflows.agent_conversation import converse
+from saqr.controls.settings import SettingsService
+from saqr.controls.mandate import validate_action
+from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
+from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
+from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer
+from fastapi import BackgroundTasks
+from saqr.workflows.agent_documents import analyse_document, get_analysis
+from saqr.integrations.mailbox.sandbox import SandboxMailbox
+from saqr.storage.database import Database, utc_now, json_text, read_json
+from saqr.model_service.service import UnavailableModelService, ModelUnavailable
+from saqr.storage.repository import CaseRepository, new_id
+from saqr.workflows.case_flow import CaseFlow
+from saqr.workflows.outbox import deliver_pending
+from saqr.workflows.recovery import recover
+
+
+ROOT = Path(__file__).parents[4]
+DataClass = Literal["recorded", "fixture"]
+Region = Literal[
+    "abu_dhabi", "dubai", "sharjah", "ajman", "umm_al_quwain",
+    "ras_al_khaimah", "fujairah",
+]
+Stage = Literal["brief", "research", "qualification", "outreach", "comparison"]
+PortfolioState = Literal[
+    "queued", "running", "waiting", "needs_buyer", "blocked", "ready",
+    "recorded", "not_started", "stopped",
+]
+SearchType = Literal["all", "cases", "suppliers", "quotations", "knowledge"]
+RESEARCH_ARTIFACTS = {
+    "nlp-method": ROOT / "docs/assessments/applied_nlp/methods-and-results.md",
+    "nlp-result": ROOT / "evaluations/nlp/results/development_results.json",
+    "production-method": ROOT / "docs/assessments/ai_in_production/methods-and-results.md",
+    "production-result": ROOT / "evaluations/system/results/local_replay_results.json",
+    "acc-protocol": ROOT / "evaluations/acc/variants.json",
+    "reuse-protocol": ROOT / "evaluations/knowledge_reuse/README.md",
+    "assessment-boundaries": ROOT / "docs/assessment-boundaries.md",
+}
+ACADEMIC_DATASET_SOURCES = {
+    "nlp-fixture": ROOT / "evaluations/nlp/data/development_fixture.json",
+}
+
+
+def create_app(
+    *,
+    database_path: str | Path | None = None,
+    document_path: str | Path | None = None,
+    mailbox_path: str | Path | None = None,
+    web_path: str | Path | None = None,
+    model_service: Any = None,
+    search_adapter: Any = None,
+    auth_settings: AuthSettings | None = None,
+) -> FastAPI:
+    database = Database(
+        database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
+    )
+    database.migrate()
+    repository = CaseRepository(database)
+    resolved_auth_settings = auth_settings or AuthSettings.from_env()
+    access = AccessService(database)
+    declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+    settings = SettingsService(database, declared_scope, resolved_auth_settings.session_minutes)
+    resolved_auth_settings = replace(resolved_auth_settings, session_minutes=settings.effective_session_minutes())
+    identity = IdentityService(database, access, resolved_auth_settings)
+    academic = AcademicRegistry(
+        database,
+        dataset_sources=ACADEMIC_DATASET_SOURCES,
+        result_artifacts=RESEARCH_ARTIFACTS,
+    )
+    documents = Path(
+        document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
+    )
+    documents.mkdir(parents=True, exist_ok=True)
+    mailbox = SandboxMailbox(
+        mailbox_path or os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox")
+    )
+    flow = CaseFlow(
+        repository, model=model_service, search=search_adapter, mailbox=mailbox
+    )
+    static_path = Path(web_path or os.getenv("SAQR_WEB_PATH", ROOT / "web" / "src"))
+
+    app = FastAPI(
+        title="Saqr",
+        description="Autonomous Sourcing Intelligence — buyer-controlled sourcing workflow",
+        version="0.1.0",
+        docs_url=None if resolved_auth_settings.environment == "production" else "/docs",
+        redoc_url=None if resolved_auth_settings.environment == "production" else "/redoc",
+        openapi_url=None if resolved_auth_settings.environment == "production" else "/openapi.json",
+    )
+    app.state.database = database
+    app.state.repository = repository
+    app.state.flow = flow
+    app.state.documents = documents
+    app.state.mailbox = mailbox
+    app.state.access = access
+    app.state.identity = identity
+    app.state.auth_settings = resolved_auth_settings
+    app.state.settings = settings
+    app.state.academic = academic
+
+    def repo(request: Request) -> CaseRepository:
+        principal: Principal = request.state.principal
+        return app.state.repository.scoped(
+            app.state.access.allowed_case_ids(principal, "case:view")
+        )
+
+    def case_flow() -> CaseFlow:
+        return app.state.flow
+
+    Repo = Annotated[CaseRepository, Depends(repo)]
+    Flow = Annotated[CaseFlow, Depends(case_flow)]
+
+    def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path == "/api/cases":
+            return ("cases:create" if method == "POST" else "cases:list", None)
+        if path.startswith("/api/portfolio") or path == "/api/search":
+            return "cases:list", None
+        if path in {"/api/authority-template", "/api/intake/interpret"}:
+            return "cases:create", None
+        if path == "/api/system-record":
+            return "system:read", None
+        if path.startswith("/api/research-evidence"):
+            return "research:read", None
+        if path == "/api/recovery/run":
+            return "recovery:run", None
+        if path == "/api/demo":
+            return "fixtures:create", None
+        if path == "/api/settings/preferences":
+            return "authenticated", None
+        if path == "/api/settings/administration":
+            return "administration:read", None
+        if path.startswith("/api/settings/memberships/"):
+            return "membership:manage", None
+        if path == "/api/settings/academic":
+            return "research:read", None
+        if path == "/api/settings/academic/datasets" and method == "POST":
+            return "research:configure", None
+        if re.match(r"^/api/settings/academic/datasets/[^/]+/decision$", path):
+            return "data:approve", None
+        if path == "/api/settings/academic/reviewers" and method == "POST":
+            return "research:configure", None
+        if path == "/api/settings/academic/runs" and method == "POST":
+            return "research:configure", None
+        academic_run_match = re.match(
+            r"^/api/settings/academic/runs/([^/]+)/(freeze|queue|attach-result)$",
+            path,
+        )
+        if academic_run_match:
+            action = academic_run_match.group(2)
+            return (
+                "research:configure" if action == "freeze" else "research:queue",
+                academic_run_match.group(1),
+            )
+        if path == "/api/settings/configurations":
+            return (
+                "config:draft" if method == "POST" else "administration:read",
+                None,
+            )
+        config_match = re.match(
+            r"^/api/settings/configurations/([^/]+)/(validate|activate)$", path
+        )
+        if config_match:
+            action = config_match.group(2)
+            return (
+                "config:validate" if action == "validate" else "release:activate",
+                config_match.group(1),
+            )
+        match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
+        if match:
+            case_id, suffix = match.group(1), match.group(2) or ""
+            if method == "GET":
+                return "case:view", case_id
+            if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
+                return "case:control", case_id
+            return "case:operate", case_id
+        return "authenticated", None
+
+    @app.middleware("http")
+    async def revalidate_application_assets(request: Request, call_next: Any):
+        response = await call_next(request)
+        if request.url.path == "/" or (request.url.path.startswith("/src/") and request.url.path.endswith((".js", ".mjs", ".css", ".html", ".json"))):
+            response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        return response
+
+    @app.middleware("http")
+    async def identity_and_access(request: Request, call_next: Any):
+        nonlocal resolved_auth_settings
+        minutes = settings.effective_session_minutes()
+        if minutes != resolved_auth_settings.session_minutes:
+            resolved_auth_settings = replace(resolved_auth_settings, session_minutes=minutes)
+            identity.settings = resolved_auth_settings
+            app.state.auth_settings = resolved_auth_settings
+        path = request.url.path
+        public = (
+            path == "/api/health"
+            or path in {
+                "/api/auth/status", "/api/auth/login", "/api/auth/callback"
+            }
+            or not path.startswith("/api/")
+            or request.method == "OPTIONS"
+        )
+        if public:
+            return await call_next(request)
+
+        principal, identity_reason = identity.authenticate(request)
+        permission, case_id = permission_for(request.method, path)
+        if principal is None:
+            status = 503 if not resolved_auth_settings.ready else 401
+            access.audit(
+                principal=None,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=identity_reason,
+            )
+            return JSONResponse(
+                status_code=status,
+                content={"detail": identity_reason, "code": "authentication_required"},
+            )
+
+        if permission == "fixtures:create":
+            allowed = principal.development
+            reason = (
+                "Development fixture is restricted to the loopback identity"
+                if not allowed else "Loopback development identity"
+            )
+        elif permission == "authenticated":
+            allowed, reason = True, "Authenticated session"
+        else:
+            allowed, reason = access.permits(principal, permission, case_id)
+        if not allowed:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason=reason,
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "This account is not permitted to perform that action.", "code": "access_denied"},
+            )
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and not identity.csrf_valid(request):
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=False,
+                reason="CSRF validation failed",
+            )
+            return JSONResponse(
+                status_code=403,
+                content={"detail": "The session safety token is missing or stale.", "code": "csrf_failed"},
+            )
+
+        request.state.principal = principal
+        request.state.permission = permission
+        if request.method not in {"GET", "HEAD", "OPTIONS"} or permission in {
+            "recovery:run", "admin:manage", "release:activate"
+        }:
+            access.audit(
+                principal=principal,
+                method=request.method,
+                path=path,
+                action=permission,
+                resource_id=case_id,
+                allowed=True,
+                reason=reason,
+            )
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next: Any):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "same-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
+            "form-action 'self'; object-src 'none'; script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "font-src 'self'; connect-src 'self'"
+        )
+        return response
+
+    @app.exception_handler(KeyError)
+    async def missing_record(_request: Any, exc: KeyError):
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse(status_code=404, content={"detail": str(exc)})
+
+    @app.exception_handler(PermissionError)
+    async def forbidden_record(_request: Any, exc: PermissionError):
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse(status_code=403, content={"detail": str(exc)})
+
+    @app.exception_handler(ValueError)
+    async def invalid_transition(_request: Any, exc: ValueError):
+        from fastapi.responses import JSONResponse
+
+        return JSONResponse(status_code=409, content={"detail": str(exc)})
+
+    @app.exception_handler(ModelUnavailable)
+    async def model_unavailable(_request: Any, exc: ModelUnavailable):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+    @app.get("/api/health")
+    def health() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "product": "Saqr",
+            "authentication": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+            },
+        }
+
+    @app.get("/api/auth/status")
+    def auth_status(request: Request) -> dict[str, Any]:
+        principal, reason = identity.authenticate(request)
+        return {
+            "authenticated": principal is not None,
+            "mode": resolved_auth_settings.mode,
+            "ready": resolved_auth_settings.ready,
+            "principal": principal.public() if principal else None,
+            "csrf_required": bool(
+                principal and resolved_auth_settings.mode != "development"
+            ),
+            "login_url": "/api/auth/login" if resolved_auth_settings.oidc_ready else None,
+            "reason": None if principal else reason,
+        }
+
+    @app.get("/api/auth/login")
+    async def auth_login(return_to: str | None = None) -> RedirectResponse:
+        if not resolved_auth_settings.oidc_ready:
+            raise HTTPException(status_code=503, detail="OIDC is not configured")
+        return await identity.start_oidc(return_to)
+
+    @app.get("/api/auth/callback")
+    async def auth_callback(request: Request, code: str, state: str) -> RedirectResponse:
+        _principal, raw_session, raw_csrf, return_to = await identity.finish_oidc(
+            request, code=code, state=state
+        )
+        response = RedirectResponse(return_to, status_code=303)
+        identity.set_session_cookies(response, raw_session, raw_csrf)
+        response.delete_cookie(
+            "saqr_oidc_transaction",
+            path="/api/auth/callback",
+            secure=resolved_auth_settings.cookie_secure,
+            httponly=True,
+            samesite="lax",
+        )
+        return response
+
+    @app.post("/api/auth/logout", status_code=204)
+    def auth_logout(request: Request) -> Response:
+        identity.revoke(request)
+        response = Response(status_code=204)
+        identity.clear_session_cookies(response)
+        return response
+
+    from saqr.workflows.research_intake import CATEGORIES
+
+    @app.get("/api/runtime-status")
+    def runtime_status() -> dict[str, Any]:
+        return {
+            "status": "ok",
+            "product": "Saqr",
+            "database": "sqlite",
+            "model": getattr(flow.model, "model_id", "not_configured"),
+            "model_configured": not isinstance(flow.model, UnavailableModelService),
+            "mailbox": "sandbox",
+            "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
+            "external_actions": "disabled",
+            "research_categories": list(CATEGORIES),
+            "validated_scope": {
+                "category": declared_scope["category"],
+                "jurisdiction": declared_scope["jurisdiction"],
+                "language": declared_scope["primary_language"],
+            },
+        }
+
+    @app.get("/api/settings/preferences")
+    def personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.preferences(request.state.principal.id)
+
+    @app.put("/api/settings/preferences")
+    def update_personal_preferences(
+        request: Request, payload: PersonalPreferencesInput
+    ) -> dict[str, Any]:
+        return settings.update_preferences(request.state.principal.id, payload)
+
+    @app.delete("/api/settings/preferences")
+    def reset_personal_preferences(request: Request) -> dict[str, Any]:
+        return settings.reset_preferences(request.state.principal.id)
+
+    def administration_snapshot(principal: Principal) -> dict[str, Any]:
+        configurations = settings.configurations(principal.id)
+        visible_case_ids = access.allowed_case_ids(principal, "case:view")
+        people = []
+        for row in database.fetch_all(
+            """SELECT id,issuer,subject,display_name,email,status,created_at,updated_at
+               FROM principals ORDER BY display_name,id"""
+        ):
+            row["roles"] = [
+                item["role"]
+                for item in database.fetch_all(
+                    "SELECT role FROM workspace_roles WHERE principal_id=? ORDER BY role",
+                    (row["id"],),
+                )
+            ]
+            row["case_access"] = [
+                grant for grant in database.fetch_all(
+                """SELECT ca.case_id,c.title AS case_title,ca.access_level,ca.granted_at
+                   FROM case_access ca JOIN cases c ON c.id=ca.case_id
+                   WHERE ca.principal_id=? ORDER BY c.title,c.id""",
+                (row["id"],),
+                ) if grant["case_id"] in visible_case_ids
+            ]
+            people.append(row)
+        active_sessions = database.fetch_one(
+            """SELECT COUNT(*) AS count FROM auth_sessions
+               WHERE revoked_at IS NULL AND expires_at>?""",
+            (utc_now(),),
+        )["count"]
+        return {
+            "permissions": sorted(access.permissions(principal)),
+            "identity": {
+                "mode": resolved_auth_settings.mode,
+                "ready": resolved_auth_settings.ready,
+                "issuer_configured": bool(resolved_auth_settings.issuer),
+                "client_configured": bool(resolved_auth_settings.client_id),
+                "client_secret_configured": bool(resolved_auth_settings.client_secret),
+                "redirect_configured": bool(resolved_auth_settings.redirect_uri),
+                "session_minutes": resolved_auth_settings.session_minutes,
+                "secure_cookie": resolved_auth_settings.cookie_secure,
+            },
+            "people": people,
+            "cases": [
+                {"id": item["id"], "title": item["title"]}
+                for item in repository.scoped(visible_case_ids).list_cases()
+            ],
+            "configurations": configurations,
+            "runtime": {"operating_scope": declared_scope, "session_minutes": resolved_auth_settings.session_minutes,
+                        "retention_applied": False, "scope_source": "config/current-scope.json"},
+            "integrations": {
+                "model": {
+                    "configured": not isinstance(flow.model, UnavailableModelService),
+                    "credential_configured": bool(os.getenv("SAQR_MODEL_API_KEY")),
+                    "active": not isinstance(flow.model, UnavailableModelService),
+                },
+                "search": {
+                    "provider": getattr(flow.search, "provider", type(flow.search).__name__),
+                    "credential_configured": bool(os.getenv("SAQR_SEARCH_API_KEY")),
+                    "active": type(flow.search).__name__ != "DisabledSearchAdapter",
+                },
+                "mailbox": {
+                    "provider": "sandbox",
+                    "credential_configured": False,
+                    "active": False,
+                },
+            },
+            "operations": {
+                "active_sessions": int(active_sessions),
+                "mailbox": "sandbox",
+                "external_actions": "disabled",
+            "research_categories": list(CATEGORIES),
+                "recovery_permission": "operator_only",
+            },
+            "release_gates": [
+                {"phase": "P4", "status": "blocked_external_input", "label": "Provider, permission, mailbox and recipients"},
+                {"phase": "P5", "status": "blocked_external_input", "label": "Host, domain, IdP, owners and retention"},
+                {"phase": "P6", "status": "blocked_external_input", "label": "Genuine cases and pilot release"},
+            ],
+            "access_audit": database.fetch_all(
+                """SELECT principal_id,method,path,action,resource_id,decision,reason,created_at
+                   FROM access_audit ORDER BY created_at DESC,id DESC LIMIT 50"""
+            ),
+        }
+
+    @app.get("/api/settings/administration")
+    def administration_settings(request: Request) -> dict[str, Any]:
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/role")
+    def set_membership_role(
+        request: Request, principal_id: str, payload: MembershipRoleInput
+    ) -> dict[str, Any]:
+        target = database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,))
+        if not target:
+            raise KeyError("Principal was not found")
+        if not payload.enabled and payload.role == "workspace_admin":
+            count = database.fetch_one(
+                "SELECT COUNT(*) AS count FROM workspace_roles WHERE role='workspace_admin'"
+            )["count"]
+            if int(count) <= 1:
+                raise ValueError("Keep at least one Workspace Administrator")
+        if payload.enabled:
+            access.assign_role(
+                principal_id, payload.role, assigned_by=request.state.principal.id
+            )
+        else:
+            access.remove_role(principal_id, payload.role)
+        return administration_snapshot(request.state.principal)
+
+    @app.put("/api/settings/memberships/{principal_id}/case")
+    def set_case_membership(
+        request: Request, principal_id: str, payload: CaseAccessInput
+    ) -> dict[str, Any]:
+        if not database.fetch_one("SELECT id FROM principals WHERE id=?", (principal_id,)):
+            raise KeyError("Principal was not found")
+        if payload.case_id not in access.allowed_case_ids(
+            request.state.principal, "case:view"
+        ):
+            raise PermissionError("Case access can be managed only for a visible case")
+        if not repository.get_case(payload.case_id):
+            raise KeyError("Case was not found")
+        if payload.access_level is None:
+            access.revoke_case(principal_id, payload.case_id)
+        else:
+            access.grant_case(
+                principal_id,
+                payload.case_id,
+                payload.access_level,
+                granted_by=request.state.principal.id,
+            )
+        return administration_snapshot(request.state.principal)
+
+    @app.get("/api/settings/configurations")
+    def operating_configurations(request: Request) -> dict[str, Any]:
+        return {"items": settings.configurations(request.state.principal.id)}
+
+    @app.post("/api/settings/configurations", status_code=201)
+    def create_operating_configuration(
+        request: Request, payload: OperatingConfigDraftInput
+    ) -> dict[str, Any]:
+        return settings.create_draft(
+            request.state.principal.id, payload.config, payload.reason
+        )
+
+    @app.post("/api/settings/configurations/{config_id}/validate")
+    def validate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        return settings.validate(config_id, request.state.principal.id)
+
+    @app.post("/api/settings/configurations/{config_id}/activate")
+    def activate_operating_configuration(
+        request: Request, config_id: str
+    ) -> dict[str, Any]:
+        result = settings.activate(config_id, request.state.principal.id)
+        identity.settings = replace(identity.settings, session_minutes=settings.effective_session_minutes())
+        app.state.auth_settings = identity.settings
+        return result
+
+    @app.get("/api/settings/academic")
+    def academic_settings() -> dict[str, Any]:
+        return academic.snapshot()
+
+    @app.post("/api/settings/academic/datasets", status_code=201)
+    def request_academic_dataset(
+        request: Request, payload: AcademicDatasetInput
+    ) -> dict[str, Any]:
+        return academic.request_dataset(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/datasets/{dataset_id}/decision")
+    def decide_academic_dataset(
+        request: Request,
+        dataset_id: str,
+        payload: AcademicDatasetDecisionInput,
+    ) -> dict[str, Any]:
+        return academic.decide_dataset(
+            dataset_id,
+            request.state.principal.id,
+            payload.decision,
+            payload.permission_basis,
+        )
+
+    @app.post("/api/settings/academic/reviewers", status_code=201)
+    def assign_academic_reviewer(
+        request: Request, payload: AcademicReviewerInput
+    ) -> dict[str, Any]:
+        return academic.assign_reviewer(
+            request.state.principal.id,
+            track=payload.track,
+            reviewer_id=payload.principal_id,
+            review_role=payload.review_role,
+        )
+
+    @app.post("/api/settings/academic/runs", status_code=201)
+    def create_academic_run(
+        request: Request, payload: AcademicRunInput
+    ) -> dict[str, Any]:
+        return academic.create_run(request.state.principal.id, payload)
+
+    @app.post("/api/settings/academic/runs/{run_id}/freeze")
+    def freeze_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.freeze(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/queue")
+    def queue_academic_run(request: Request, run_id: str) -> dict[str, Any]:
+        return academic.queue(run_id, request.state.principal.id)
+
+    @app.post("/api/settings/academic/runs/{run_id}/attach-result")
+    def attach_academic_result(run_id: str) -> dict[str, Any]:
+        return academic.attach_allowlisted_result(run_id)
+
+    @app.get("/api/cases")
+    def list_cases(repository: Repo) -> list[dict[str, Any]]:
+        return repository.list_cases()
+
+    def checked_portfolio(repository: CaseRepository, call: Any) -> dict[str, Any]:
+        try:
+            with repository.database.read_snapshot():
+                return call()
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/api/portfolio", response_model=PortfolioResponse)
+    def portfolio(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/suppliers", response_model=PortfolioResponse)
+    def portfolio_suppliers(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_suppliers(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/quotations", response_model=PortfolioResponse)
+    def portfolio_quotations(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_quotations(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id,
+            limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/activity", response_model=PortfolioResponse)
+    def portfolio_activity(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_activity(
+            data_class=data_class, case_id=case_id,
+            limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/portfolio/knowledge", response_model=PortfolioResponse)
+    def portfolio_knowledge(
+        repository: Repo,
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        case_id: str | None = None,
+        limit: int = Query(default=50, ge=1, le=100),
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        return checked_portfolio(repository, lambda: repository.portfolio_knowledge(
+            data_class=data_class, region=region, stage=stage, state=state,
+            q=q, case_id=case_id, limit=limit, cursor=cursor,
+        ))
+
+    @app.get("/api/search", response_model=PortfolioSearchResponse)
+    def portfolio_search(
+        repository: Repo,
+        q: str = Query(min_length=2, max_length=200),
+        data_class: DataClass = "recorded",
+        region: Region | None = None,
+        stage: Stage | None = None,
+        state: PortfolioState | None = None,
+        type: SearchType = "all",
+        case_id: str | None = None,
+        limit: int = Query(default=8, ge=1, le=20),
+    ) -> dict[str, Any]:
+        filters = {
+            "data_class": data_class, "region": region, "stage": stage,
+            "state": state, "q": q, "case_id": case_id, "limit": limit,
+        }
+        try:
+            with repository.database.read_snapshot():
+                results = {
+                    "cases": repository.portfolio(**filters),
+                    "suppliers": repository.portfolio_suppliers(**filters),
+                    "quotations": repository.portfolio_quotations(**filters),
+                    "knowledge": repository.portfolio_knowledge(**filters),
+                }
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        selected = set(results) if type == "all" else {type}
+        def snippet(value: Any) -> str | None:
+            if value in (None, ""):
+                return None
+            text = " ".join(str(value).split())
+            return text[:237] + "…" if len(text) > 240 else text
+
+        projections = {
+            "cases": lambda item: {
+                key: item.get(key) for key in (
+                    "id", "case_id", "title", "category", "jurisdiction",
+                    "data_label", "updated_at", "execution", "location", "destination",
+                )
+            },
+            "suppliers": lambda item: {
+                key: item.get(key) for key in (
+                    "id", "case_id", "name", "case_title", "website", "data_label",
+                    "updated_at", "identity_status", "destination",
+                )
+            },
+            "quotations": lambda item: {
+                **{key: item.get(key) for key in (
+                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
+                    "item_type", "data_label", "created_at", "received_at", "revision",
+                    "currency", "unit_price", "destination",
+                )},
+                "snippet": snippet(
+                    item.get("body") or item.get("subject") or item.get("terms")
+                ),
+            },
+            "knowledge": lambda item: {
+                **{key: item.get(key) for key in (
+                    "id", "case_id", "supplier_id", "supplier_name", "case_title",
+                    "claim_key", "source_label", "data_label", "observed_at",
+                    "valid_until", "freshness_warning", "destination",
+                )},
+                "snippet": snippet(item.get("passage") or item.get("value")),
+            },
+        }
+        groups = {
+            name: [projections[name](item) for item in result["items"]]
+            if name in selected else []
+            for name, result in results.items()
+        }
+        return {
+            "as_of": utc_now(), "data_class": data_class, "query": q.strip(),
+            "groups": groups,
+            "totals": {name: result["total"] if name in selected else 0 for name, result in results.items()},
+        }
+
+    @app.get("/api/authority-template")
+    def authority_template() -> dict[str, Any]:
+        declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
+        return {
+            "mandate": MandateInput().model_dump(),
+            "completion": CompletionInput().model_dump(),
+            "operating_scope": {
+                "category": declared_scope["category"],
+                "jurisdiction": declared_scope["jurisdiction"],
+                "language": declared_scope["primary_language"],
+                "mailbox": declared_scope["mailbox"],
+                "external_actions": declared_scope["external_actions"],
+            },
+        }
+
+    @app.get("/api/system-record")
+    def system_record(repository: Repo, case_id: str | None = None) -> dict[str, Any]:
+        return repository.system_record(case_id)
+
+    @app.get("/api/research-evidence")
+    def research_evidence() -> dict[str, Any]:
+        artifacts = {
+            key: {
+                "url": f"/api/research-evidence/artifacts/{key}",
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "filename": path.name,
+            }
+            for key, path in RESEARCH_ARTIFACTS.items() if path.is_file()
+        }
+        nlp_path = RESEARCH_ARTIFACTS["nlp-result"]
+        system_path = RESEARCH_ARTIFACTS["production-result"]
+        acc_path = RESEARCH_ARTIFACTS["acc-protocol"]
+        nlp = json.loads(nlp_path.read_text()) if nlp_path.is_file() else None
+        system = json.loads(system_path.read_text()) if system_path.is_file() else None
+        acc = json.loads(acc_path.read_text()) if acc_path.is_file() else None
+        return {
+            "sharing": "Local owner view. Use labelled replay or separately permitted redacted material for a professor.",
+            "artifacts": artifacts,
+            "tracks": [
+                {
+                    "id": "nlp", "title": "Applied NLP · Fall",
+                    "contribution": "Evidence-grounded retrieval, extraction and condition interpretation",
+                    "status": "measured_development_fixture" if nlp else "unavailable",
+                    "finding": (
+                        "Lexical retrieval beat the concept proxy on the small development fixture."
+                        if nlp else "Development result unavailable."
+                    ),
+                    "metrics": {
+                        "lexical_recall_at_3": nlp["retrieval"]["lexical"]["recall_at_3"],
+                        "concept_recall_at_3": nlp["retrieval"]["concept"]["recall_at_3"],
+                    } if nlp else {},
+                    "limit": nlp["claim_limit"] if nlp else "No result file available.",
+                    "sources": ["nlp-method", "nlp-result"],
+                },
+                {
+                    "id": "production", "title": "AI in Production · Fall",
+                    "contribution": "Durable workflow, recovery, monitoring and cost",
+                    "status": "measured_local_replay" if system else "unavailable",
+                    "finding": "Single-process structured replay of 25 local cases." if system else "Local replay result unavailable.",
+                    "metrics": {
+                        "cases": system["declared_load"]["cases"],
+                        "model_calls": system["cost"]["model_calls"],
+                        "queue_final": system["queue"]["depth_after_each_batch"][-1],
+                    } if system else {},
+                    "limit": system["claim_limit"] if system else "No result file available.",
+                    "sources": ["production-method", "production-result", "acc-protocol"],
+                    "protocol_status": acc["status"] if acc else "unavailable",
+                },
+                {
+                    "id": "capstone", "title": "Individual capstone · later",
+                    "contribution": "Fresh integrated evaluation and conditional K2 SFT/DPO specialization",
+                    "status": "future_phase",
+                    "finding": "Training and fresh integrated evaluation remain later capstone work.",
+                    "metrics": {},
+                    "limit": "Authentic grouped cases, frozen protocol, model access, training permission, compute and fresh tests remain gates.",
+                    "sources": ["reuse-protocol", "assessment-boundaries"],
+                },
+            ],
+        }
+
+    @app.get("/api/research-evidence/artifacts/{key}")
+    def research_artifact(key: str) -> FileResponse:
+        path = RESEARCH_ARTIFACTS.get(key)
+        if not path or not path.is_file():
+            raise HTTPException(status_code=404, detail="Research artifact unavailable")
+        return FileResponse(path)
+
+    @app.post("/api/intake/interpret")
+    def interpret_intake(
+        payload: IntakeInterpretationInput, workflow: Flow
+    ) -> dict[str, Any]:
+        return workflow.interpret_request(payload.model_dump())
+
+    @app.post("/api/cases", status_code=201)
+    def create_case(
+        request: Request, payload: CaseCreate, workflow: Flow, repository: Repo
+    ) -> dict[str, Any]:
+        case_id = workflow.create_from_request(payload.model_dump())
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by=request.state.principal.id,
+        )
+        return app.state.repository.get_case_view(case_id)
+
+    @app.put("/api/cases/{case_id}/authority")
+    def revise_authority(
+        case_id: str, payload: AuthorityRevision, repository: Repo
+    ) -> dict[str, Any]:
+        version = repository.revise_authority(
+            case_id,
+            payload.mandate.model_dump(),
+            payload.completion.model_dump(),
+            payload.reason,
+            payload.expected_version,
+        )
+        return {"authority_version": version, "case": repository.get_case_view(case_id)}
+
+    @app.post('/api/cases/{case_id}/operating-budget/{reservation_id}/reconcile')
+    def reconcile_budget(case_id: str, reservation_id: str, payload: BudgetReconciliationInput, repository: Repo):
+        from saqr.controls.budget import reconcile, reconcile_legacy
+        if reservation_id == 'legacy':
+            reconcile_legacy(repository,case_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
+        else:
+            reconcile(repository,case_id,reservation_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
+        return repository.get_case_view(case_id)['operating_budget']
+
+    @app.post("/api/demo", status_code=201)
+    def create_demo(
+        request: Request, workflow: Flow, repository: Repo
+    ) -> dict[str, Any]:
+        case_id = workflow.create_development_scenario()
+        access.grant_case(
+            request.state.principal.id,
+            case_id,
+            "owner",
+            granted_by="development_fixture",
+        )
+        return app.state.repository.get_case_view(case_id)
+
+    @app.get("/api/cases/{case_id}")
+    def get_case(case_id: str, repository: Repo) -> dict[str, Any]:
+        return repository.get_case_view(case_id)
+
+    @app.put("/api/cases/{case_id}/requirements")
+    def revise_requirements(
+        case_id: str, payload: RequirementRevision, repository: Repo
+    ) -> dict[str, Any]:
+        version = repository.revise_requirements(
+            case_id,
+            [item.model_dump() for item in payload.requirements],
+            payload.unresolved_questions,
+            payload.correction_note,
+            payload.expected_version,
+        )
+        return {"version": version, "case": repository.get_case_view(case_id)}
+
+    @app.post("/api/cases/{case_id}/documents", status_code=201)
+    async def upload_document(
+        case_id: str, repository: Repo, file: UploadFile = File(...),
+        agent: Stage | None = Query(default=None), supplier_id: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        if repository.require_case(case_id)["status"] == "stopped":
+            raise ValueError("Stopped cases cannot upload documents")
+        if supplier_id:
+            repository.require_supplier(case_id, supplier_id)
+        safe_name = (
+            re.sub(r"[^A-Za-z0-9._-]+", "-", file.filename or "document").strip("-")
+            or "document"
+        )
+        document_id = new_id("document")
+        case_dir = app.state.documents / case_id
+        case_dir.mkdir(parents=True, exist_ok=True)
+        destination = case_dir / f"{document_id}-{safe_name}"
+        digest = hashlib.sha256()
+        size = 0
+        with destination.open("wb") as output:
+            while chunk := await file.read(1024 * 1024):
+                size += len(chunk)
+                if size > 25 * 1024 * 1024:
+                    destination.unlink(missing_ok=True)
+                    raise HTTPException(status_code=413, detail="Document exceeds the 25 MB upload limit.")
+                digest.update(chunk)
+                output.write(chunk)
+        try:
+            pages = extract_pages(destination, file.content_type or "application/octet-stream")
+            text = '\n\n'.join(p['text'] for p in pages) if destination.suffix.lower() == '.xlsx' else extract_text(destination, file.content_type or "application/octet-stream")
+            status = "extracted"
+        except UnsupportedDocument as exc:
+            text = ""
+            pages = []
+            status = f"unsupported: {exc}"
+        except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError, KeyError, IndexError) as exc:
+            text, pages = '', []
+            status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
+        now = utc_now()
+        repository.database.execute(
+            """INSERT INTO documents(
+                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                document_id,
+                case_id,
+                file.filename or safe_name,
+                file.content_type or "application/octet-stream",
+                str(destination),
+                digest.hexdigest(),
+                text,
+                status,
+                now,
+                json_text(pages), agent, supplier_id,
+            ),
+        )
+        repository.audit(
+            case_id,
+            "buyer",
+            "document_uploaded",
+            {"document_id": document_id, "filename": file.filename, "status": status},
+        )
+        repository.wake_run(case_id)
+        return {
+            "id": document_id,
+            "filename": file.filename,
+            "sha256": digest.hexdigest(),
+            "extraction_status": status,
+            "text_preview": text[:800],
+            "agent": agent, "supplier_id": supplier_id, "page_count": len(pages),
+        }
+
+    @app.get("/api/cases/{case_id}/documents/{document_id}")
+    def read_document(
+        case_id: str, document_id: str, repository: Repo
+    ) -> dict[str, Any]:
+        repository.require_case(case_id)
+        row = repository.database.fetch_one(
+            "SELECT id,filename,sha256,extraction_status,extracted_text,pages_json,agent,supplier_id FROM documents WHERE id=? AND case_id=?",
+            (document_id, case_id),
+        )
+        if not row:
+            raise KeyError("Document not found in this case")
+        row['pages'] = read_json(row.pop('pages_json'), [])
+        return row
+
+    @app.post("/api/cases/{case_id}/agents/{agent}/conversation")
+    def agent_conversation(case_id: str, agent: Stage, payload: AgentConversationInput, repository: Repo, workflow: Flow):
+        return converse(repository, workflow.model, case_id, agent, payload.model_dump())
+
+    @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
+    def run_document_agent(case_id: str, agent: Stage, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
+        return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
+
+    @app.post('/api/cases/{case_id}/agents/research/prepare')
+    def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow):
+        return workflow.research.prepare(case_id, payload.model_dump())
+
+    @app.post('/api/cases/{case_id}/agents/research/start')
+    def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow):
+        result = workflow.research.start(case_id, payload.model_dump())
+        if result['status'] in {'queued', 'running'}:
+            background_tasks.add_task(workflow.research.drive, case_id)
+        return result
+
+    @app.post('/api/cases/{case_id}/agents/research/control')
+    def control_research(case_id: str, payload: ResearchControl, background_tasks: BackgroundTasks, workflow: Flow):
+        result = workflow.research.control(case_id, payload.model_dump())
+        if payload.action == 'resume' and result['status'] in {'queued', 'running'}:
+            background_tasks.add_task(workflow.research.drive, case_id)
+        return result
+
+    @app.post('/api/cases/{case_id}/agents/research/candidates', status_code=201)
+    def save_research_candidate(case_id: str, payload: ResearchCandidate, workflow: Flow):
+        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to)
+
+    @app.post('/api/cases/{case_id}/agents/research/search')
+    def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):
+        return workflow.research_search(case_id, payload.query)
+
+    @app.post('/api/cases/{case_id}/agents/research/questions/{question_id}/answer')
+    def record_research_answer(case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
+        from saqr.workflows.research_methods import record_answer
+        return record_answer(repository, case_id, question_id, payload.evidence_id)
+
+    @app.get('/api/cases/{case_id}/agent-analyses/{analysis_id}')
+    def read_agent_analysis(case_id: str, analysis_id: str, repository: Repo):
+        return get_analysis(repository,case_id,analysis_id)
+
+    @app.post('/api/cases/{case_id}/agent-analyses/{analysis_id}/record',status_code=201)
+    def record_agent_offer(case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):
+        analysis = get_analysis(repository,case_id,analysis_id)
+        if analysis['agent'] != 'comparison':
+            raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
+        quote_id,revision = repository.add_quotation(case_id,{'supplier_id':analysis['supplier_id'],'currency':payload.offer.currency,'commercial':payload.offer.model_dump()},analysis_id=analysis_id,review_note=payload.review_note)
+        view = repository.get_case_view(case_id)
+        if view['requirements'] and view['requirements']['requirements'] and validate_action(action_type='compare_offers', mandate=view['mandate']).allowed:
+            workflow.compare_case(case_id)
+        return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id)}
+
+    @app.post("/api/cases/{case_id}/suppliers", status_code=201)
+    def add_supplier(
+        case_id: str, payload: SupplierInput, repository: Repo
+    ) -> dict[str, Any]:
+        supplier_id = repository.add_supplier(case_id, **payload.model_dump())
+        return repository.require_supplier(case_id, supplier_id)
+
+    @app.post("/api/cases/{case_id}/evidence", status_code=201)
+    def add_evidence(
+        case_id: str, payload: EvidenceInput, repository: Repo
+    ) -> dict[str, Any]:
+        evidence_id = repository.add_evidence(case_id, payload.model_dump())
+        return next(
+            item for item in repository.evidence(case_id) if item["id"] == evidence_id
+        )
+
+    @app.post("/api/cases/{case_id}/quotations", status_code=201)
+    def add_quotation(
+        case_id: str, payload: QuotationInput, repository: Repo
+    ) -> dict[str, Any]:
+        if not payload.source_evidence_id:
+            raise HTTPException(
+                status_code=422,
+                detail="Link the retained source evidence before recording a quotation.",
+            )
+        quote_id, revision = repository.add_quotation(case_id, payload.model_dump())
+        return {
+            "id": quote_id,
+            "revision": revision,
+            "case": repository.get_case_view(case_id),
+        }
+
+    @app.post("/api/cases/{case_id}/messages", status_code=202)
+    def send_sandbox_message(
+        case_id: str, payload: MessageInput, repository: Repo, workflow: Flow
+    ) -> dict[str, Any]:
+        intent_key = workflow.queue_message(
+            case_id,
+            payload.supplier_id,
+            action_type=payload.action_type,
+            subject=payload.subject,
+            body=payload.body,
+            expected_context=payload.context_fingerprint,
+        )
+        deliver_pending(repository, app.state.mailbox)
+        result = repository.database.fetch_one(
+            "SELECT status,provider_id,last_error FROM outbox WHERE intent_key=?",
+            (intent_key,),
+        )
+        return {"intent_key": intent_key, "delivery": result}
+
+    @app.post("/api/cases/{case_id}/messages/{message_id}/review")
+    def review_inbound_message(
+        case_id: str,
+        message_id: str,
+        payload: MessageReviewInput,
+        background: BackgroundTasks,
+        repository: Repo,
+        workflow: Flow,
+    ) -> dict[str, Any]:
+        repository.review_inbound_message(
+            case_id,
+            message_id,
+            payload.note,
+            payload.quotation.model_dump() if payload.quotation else None,
+        )
+        background.add_task(workflow.advance, case_id)
+        return repository.get_case_view(case_id)
+
+    @app.post("/api/cases/{case_id}/continue", status_code=202)
+    def continue_case(
+        case_id: str, background: BackgroundTasks, workflow: Flow
+    ) -> dict[str, Any]:
+        run = workflow.enqueue(case_id)
+        background.add_task(workflow.advance, case_id)
+        return run
+
+    @app.post("/api/cases/{case_id}/drafts", status_code=201)
+    def generate_draft(
+        case_id: str, payload: DraftInput, workflow: Flow
+    ) -> dict[str, Any]:
+        return workflow.generate_draft(case_id, payload.model_dump())
+
+    @app.patch("/api/cases/{case_id}/drafts/{draft_id}")
+    def update_draft(
+        case_id: str, draft_id: str, payload: DraftUpdate, repository: Repo
+    ) -> dict[str, Any]:
+        return repository.update_draft(case_id, draft_id, payload.action, payload.body)
+
+    @app.post("/api/cases/{case_id}/questions/{question_id}/resolve")
+    def resolve_question(
+        case_id: str, question_id: str, payload: QuestionResolution, repository: Repo
+    ) -> dict[str, Any]:
+        repository.resolve_question(case_id, question_id, payload.answer)
+        return repository.get_case_view(case_id)
+
+    @app.post("/api/cases/{case_id}/clarification-draft")
+    def clarification_draft(
+        case_id: str, supplier_id: str, missing: list[str], repository: Repo
+    ) -> dict[str, Any]:
+        case = repository.require_case(case_id)
+        supplier = repository.require_supplier(case_id, supplier_id)
+        return draft_clarification(case, supplier, missing)
+
+    @app.post("/api/cases/{case_id}/events")
+    def process_event(
+        case_id: str, payload: EventInput, background: BackgroundTasks, workflow: Flow
+    ) -> dict[str, Any]:
+        result = workflow.process_event(case_id, **payload.model_dump())
+        background.add_task(workflow.advance, case_id)
+        return result
+
+    @app.post("/api/cases/{case_id}/controller")
+    def run_controller(
+        case_id: str, workflow: Flow, supplier_id: str | None = None
+    ) -> dict[str, Any]:
+        return workflow.assess_and_control(case_id, supplier_id=supplier_id)
+
+    @app.post("/api/cases/{case_id}/qualify")
+    def qualify_case(case_id: str, workflow: Flow) -> dict[str, Any]:
+        return workflow.qualify_case(case_id)
+
+    @app.post("/api/cases/{case_id}/compare")
+    def compare_case(case_id: str, workflow: Flow) -> dict[str, Any]:
+        try:
+            return workflow.compare_case(case_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @app.get("/api/cases/{case_id}/knowledge")
+    def reusable_knowledge(case_id: str, repository: Repo) -> dict[str, Any]:
+        return {
+            "case_id": case_id,
+            "candidates": find_reusable_knowledge(repository, case_id),
+            "rule": "Candidates require a current-source, freshness and request-condition check before use.",
+        }
+
+    @app.post("/api/cases/{case_id}/stop")
+    def stop_case(case_id: str, payload: StopInput, repository: Repo) -> dict[str, Any]:
+        repository.stop_case(case_id, payload.reason)
+        return repository.get_case_view(case_id)
+
+    @app.post("/api/recovery/run")
+    def run_recovery(repository: Repo) -> dict[str, Any]:
+        return recover(repository, app.state.mailbox)
+
+    if static_path.exists():
+        assets = static_path / "assets"
+        if assets.exists():
+            app.mount("/assets", StaticFiles(directory=assets), name="assets")
+        app.mount("/src", StaticFiles(directory=static_path), name="web-source")
+
+        @app.get("/")
+        def index() -> FileResponse:
+            return FileResponse(static_path / "index.html")
+
+    return app
+
+
+
+def run() -> None:
+    """Start the local Saqr API and buyer workspace."""
+    import uvicorn
+
+    uvicorn.run("saqr.api.app:create_app", factory=True, host="127.0.0.1", port=4310, reload=False)
