@@ -33,7 +33,7 @@ test('all page families offer the same controls without moving existing page act
     assert.equal((html.match(/data-workspace-appearance\b/g)||[]).length,1);
     assert.match(html,/data-workspace-theme[\s\S]*data-workspace-appearance[\s\S]*data-workspace-profile/);
     assert.doesNotMatch(html.slice(html.indexOf('class="workspace-profile-menu"')),/data-workspace-appearance/);
-    for(const label of ['Profile &amp; defaults','Settings','Appearance','About Saqr']) assert.ok(html.includes(label));
+    for(const label of ['Profile &amp; start page','Settings','Appearance','About Saqr']) assert.ok(html.includes(label));
     assert.match(html,/Use light appearance/);
   }
   assert.match(command,/<h2>Sourcing overview<\/h2><button[^>]+data-action="new-request"/);

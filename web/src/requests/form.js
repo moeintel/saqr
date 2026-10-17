@@ -126,6 +126,9 @@ export function bindRequestForm({ dialog, form, onInterpret, onAuthorityTemplate
     authorityTemplate = template;
     form.elements.title.value = result.title;
     form.elements.category.value = result.category;
+    let menu=form.querySelector('#intake-category-menu');
+    if(!menu){menu=document.createElement('datalist');menu.id='intake-category-menu';form.append(menu);form.elements.category.setAttribute('list',menu.id);}
+    menu.innerHTML=(template.categories||[]).filter(c=>!c.archived_at).map(c=>`<option value="${escape(c.name)}"></option>`).join('');
     form.elements.jurisdiction.value = result.jurisdiction;
     form.querySelector("#intake-source-text").textContent = result.description;
     form.querySelector("#intake-model-label").textContent = result.attribution?.label || "Model attribution unavailable";

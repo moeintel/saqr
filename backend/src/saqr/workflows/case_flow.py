@@ -28,6 +28,7 @@ from saqr.context.assessment import assess_context
 from saqr.context.builder import build_current_context
 from saqr.context.controller import select_response
 from saqr.context.interventions import record_intervention
+from saqr.storage.catalogue import Catalogue
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.storage.repository import CaseRepository, new_id
 
@@ -317,10 +318,12 @@ class CaseFlow:
             "Buyer workflow instructions and limits are not supplier qualification requirements. "
             "Do not infer a location from AED. If location is unknown, label jurisdiction as unconfirmed and ask for it. "
             "Use ISO YYYY-MM-DD for a stated calendar date. Keep this a concise purchasing brief. "
+            "Choose a category from category_menu when it clearly fits; otherwise retain an unclassified description for buyer review. "
             "Return only JSON.\n"
             + json_text(
                 {
                     "buyer_request": description,
+                    "category_menu": Catalogue(self.repository.database).names(),
                     "language": language,
                 }
             )
@@ -329,7 +332,7 @@ class CaseFlow:
             task="intake", agent="brief", requested_by=requested_by,
             prompt=prompt,
             response_schema=schema,
-            prompt_version="sourcing-intake-v2",
+            prompt_version="sourcing-intake-v3",
             max_output_tokens=4096,
             timeout_seconds=30,
             reasoning_effort="low",
@@ -385,6 +388,7 @@ class CaseFlow:
             title=request["title"],
             description=request["description"],
             category=request["category"],
+            category_id=request.get("category_id"),
             jurisdiction=request["jurisdiction"],
             language=request["language"],
             mandate=request["mandate"],

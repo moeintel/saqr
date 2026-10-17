@@ -33,7 +33,7 @@ test('one persistent header owns all global controls, with content actions retai
 });
 test('all settings and specialist headings use the same header contract',()=>{
  for(const [id,def] of Object.entries(settingsPages)){
-  const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,def.name);assert.equal(h.description,def.desc);assert.ok(h.eyebrow.includes(group.name));
+  const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,'Settings');assert.equal(h.description,'Your workspace, connected services and research controls.');assert.equal(h.eyebrow,'Saqr / Settings');
  }
  for(const name of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach & Negotiation Agent','Commercial Intelligence Agent'])assert.equal(workspaceHeading({page:'case',agentName:name,current:{title:'Saved context'}}).title,name);
  assert.equal(workspaceHeading({page:'desk'},sourcingDeskHeading([])).title,sourcingDeskHeading([]).title);

@@ -13,8 +13,8 @@ const roles=['workspace_admin','operator','data_owner','release_owner','research
 const academic={tracks:[{title:'Applied NLP · Fall',finding:'Negative development result',limit:'Fixture only',status:'measured_development_fixture',sources:[]}],artifacts:{'nlp-result':{filename:'development_results.json',url:'/api/research-evidence/artifacts/nlp-result',sha256:'a'.repeat(64)}},registry:{datasets:[],dataset_sources:[],eligible_reviewers:[],reviewer_assignments:[],allowed_jobs:[{key:'nlp_development_fixture',track:'applied_nlp'},{key:'production_local_replay',track:'ai_in_production'}],runs:[{id:'negative',version:1,track:'applied_nlp',status:'completed',manifest:{random_seed:0},result:{outcome:'negative',summary:'Concept proxy did not beat lexical.',claim_limit:'Fixture only',artifact_sha256:'b'.repeat(64)}}],capstone_training:'disabled'}};
 const render=(section,extra={})=>renderSettingsCenter({section,personal,roles,administration:admin,academic,...extra});
 
-test('all 17 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
-  assert.equal(Object.keys(settingsPages).length,17);
+test('all 18 pages resolve uniquely; legacy URLs and anchors retain their destination',()=>{
+  assert.equal(Object.keys(settingsPages).length,18);
   for(const group of settingsGroups) for(const section of group.pages) assert.deepEqual(resolveSettingsRoute('personal',section),{workspace:group.id,section});
   assert.deepEqual(resolveSettingsRoute(null,null,'system'),{workspace:'administration',section:'operations'});
   assert.deepEqual(resolveSettingsRoute('personal',null,'research'),{workspace:'academic',section:'research'});
@@ -65,7 +65,7 @@ test('task pages show saved preferences, complete evidence and no simulated conn
   assert.doesNotMatch(render('sources'),/href="[^"]*SAQR_MASTER/);
 });
 test('each page renders separately without long hidden forms; dialogs perform one reviewed operation',()=>{
-  for(const section of Object.keys(settingsPages))assert.equal(workspaceHeading({page:'settings',settingsPage:section}).title,settingsPages[section].name);
+  for(const section of Object.keys(settingsPages)){assert.equal(workspaceHeading({page:'settings',settingsPage:section}).title,'Settings');if(section!=='usage')assert.ok(render(section).includes(settingsPages[section].name.replaceAll("&","&amp;")));};
   assert.doesNotMatch(render('people'),/<form/);
   assert.doesNotMatch(render('scope'),/<form/);
   assert.doesNotMatch(render('datasets'),/<form/);

@@ -27,6 +27,7 @@ from saqr.contracts.schemas import (
     BudgetReconciliationInput,
     CaseAccessInput,
     CaseCreate,
+    CategoryInput, CategoryAssignment, LogoAssignment,
     CompletionInput,
     DraftInput,
     DraftUpdate,
@@ -60,6 +61,7 @@ from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchCont
 from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
+from saqr.storage.catalogue import Catalogue
 from saqr.storage.database import Database, utc_now, json_text, read_json
 from saqr.storage.token_counts import api_token_count_strings
 from saqr.model_service.service import UnavailableModelService, ModelUnavailable
@@ -116,6 +118,7 @@ def create_app(
     )
     database.migrate()
     repository = CaseRepository(database)
+    catalogue = Catalogue(database)
     resolved_auth_settings = auth_settings or AuthSettings.from_env()
     access = AccessService(database)
     declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
@@ -172,6 +175,10 @@ def create_app(
     Flow = Annotated[CaseFlow, Depends(case_flow)]
 
     def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path.startswith('/api/categories'):
+            return ('authenticated' if method == 'GET' else 'config:draft', None)
+        if path == '/api/catalogue-assets' and method == 'POST':
+            return ('config:draft',None)
         if path == "/api/cases":
             return ("cases:create" if method == "POST" else "cases:list", None)
         if path.startswith("/api/portfolio") or path == "/api/search":
@@ -231,7 +238,7 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if method == "GET":
                 return "case:view", case_id
-            if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
+            if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "category", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
                 return "case:control", case_id
             return "case:operate", case_id
         return "authenticated", None
@@ -265,6 +272,8 @@ def create_app(
 
         principal, identity_reason = identity.authenticate(request)
         permission, case_id = permission_for(request.method, path)
+        if path == '/api/catalogue-assets' and request.method == 'POST' and request.query_params.get('case_id'):
+            permission, case_id = 'case:operate', request.query_params['case_id']
         if principal is None:
             status = 503 if not resolved_auth_settings.ready else 401
             access.audit(
@@ -428,7 +437,6 @@ def create_app(
         identity.clear_session_cookies(response)
         return response
 
-    from saqr.workflows.research_intake import CATEGORIES
 
     @app.get("/api/runtime-status")
     def runtime_status() -> dict[str, Any]:
@@ -441,7 +449,7 @@ def create_app(
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
-            "research_categories": list(CATEGORIES),
+            "research_categories": catalogue.names(),
             "validated_scope": {
                 "category": declared_scope["category"],
                 "jurisdiction": declared_scope["jurisdiction"],
@@ -533,7 +541,7 @@ def create_app(
                 "active_sessions": int(active_sessions),
                 "mailbox": "sandbox",
                 "external_actions": "disabled",
-            "research_categories": list(CATEGORIES),
+                "research_categories": catalogue.names(),
                 "recovery_permission": "operator_only",
             },
             "release_gates": [
@@ -674,6 +682,53 @@ def create_app(
     def attach_academic_result(run_id: str) -> dict[str, Any]:
         return academic.attach_allowlisted_result(run_id)
 
+    @app.get('/api/categories')
+    def categories(request: Request):
+        rows=catalogue.categories()
+        if 'administration:read' not in access.permissions(request.state.principal):
+            for row in rows:
+                row.pop('usage_count',None)
+        return rows
+
+    @app.post('/api/categories', status_code=201)
+    def create_category(payload: CategoryInput):
+        return catalogue.save(payload.model_dump())
+
+    @app.patch('/api/categories/{category_id}')
+    def edit_category(category_id: str, payload: CategoryInput):
+        return catalogue.save(payload.model_dump(), category_id)
+
+    @app.delete('/api/categories/{category_id}', status_code=204)
+    def remove_category(category_id: str, expected_version: int = Query(ge=1)):
+        catalogue.remove(category_id, expected_version)
+        return Response(status_code=204)
+
+    @app.post('/api/catalogue-assets', status_code=201)
+    async def upload_catalogue_asset(request: Request, file: UploadFile, case_id: str | None = None):
+        if case_id:
+            repository.require_case(case_id)
+        raw = await file.read(1_500_001)
+        return catalogue.upload(raw, file.filename or 'Recorded image', database.path.parent / 'catalogue-assets', request.state.principal.id, case_id)
+
+    @app.get('/api/catalogue-assets/{asset_id}')
+    def read_catalogue_asset(asset_id: str, request: Request):
+        asset = database.fetch_one('SELECT * FROM catalogue_assets WHERE id=?',(asset_id,))
+        if not asset:
+            raise KeyError('Artwork not found')
+        if asset['case_id']:
+            if not access.permits(request.state.principal, 'case:view', asset['case_id'])[0]:
+                raise PermissionError('Artwork is not available in your case scope')
+        path = ROOT / 'web' / asset['local_path'].removeprefix('/') if asset['local_path'].startswith('/src/') else Path(asset['local_path'])
+        return FileResponse(path,media_type=asset['media_type'],headers={'Cache-Control':'private, max-age=3600','X-Content-Type-Options':'nosniff'})
+
+    @app.put('/api/cases/{case_id}/category')
+    def assign_case_category(case_id: str, payload: CategoryAssignment, repository: Repo):
+        return repository.assign_category(case_id,payload.category_id,payload.expected_version)
+
+    @app.put('/api/cases/{case_id}/suppliers/{supplier_id}/logo')
+    def assign_supplier_logo(case_id: str, supplier_id: str, payload: LogoAssignment, repository: Repo):
+        return repository.assign_logo(case_id,supplier_id,payload.logo_asset_id,payload.expected_version)
+
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
         return repository.list_cases()
@@ -692,6 +747,7 @@ def create_app(
         region: Region | None = None,
         stage: Stage | None = None,
         state: PortfolioState | None = None,
+        category_id: str | None = None,
         q: str | None = Query(default=None, max_length=200),
         case_id: str | None = None,
         limit: int = Query(default=50, ge=1, le=100),
@@ -699,7 +755,7 @@ def create_app(
     ) -> dict[str, Any]:
         return checked_portfolio(repository, lambda: repository.portfolio(
             data_class=data_class, region=region, stage=stage, state=state,
-            q=q, case_id=case_id, limit=limit, cursor=cursor,
+            q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
         ))
 
     @app.get("/api/portfolio/suppliers", response_model=PortfolioResponse)
@@ -709,6 +765,7 @@ def create_app(
         region: Region | None = None,
         stage: Stage | None = None,
         state: PortfolioState | None = None,
+        category_id: str | None = None,
         q: str | None = Query(default=None, max_length=200),
         case_id: str | None = None,
         limit: int = Query(default=50, ge=1, le=100),
@@ -716,7 +773,7 @@ def create_app(
     ) -> dict[str, Any]:
         return checked_portfolio(repository, lambda: repository.portfolio_suppliers(
             data_class=data_class, region=region, stage=stage, state=state,
-            q=q, case_id=case_id, limit=limit, cursor=cursor,
+            q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
         ))
 
     @app.get("/api/portfolio/quotations", response_model=PortfolioResponse)
@@ -726,6 +783,7 @@ def create_app(
         region: Region | None = None,
         stage: Stage | None = None,
         state: PortfolioState | None = None,
+        category_id: str | None = None,
         q: str | None = Query(default=None, max_length=200),
         case_id: str | None = None,
         limit: int = Query(default=50, ge=1, le=100),
@@ -733,7 +791,7 @@ def create_app(
     ) -> dict[str, Any]:
         return checked_portfolio(repository, lambda: repository.portfolio_quotations(
             data_class=data_class, region=region, stage=stage, state=state,
-            q=q, case_id=case_id,
+            q=q, case_id=case_id, category_id=category_id,
             limit=limit, cursor=cursor,
         ))
 
@@ -757,6 +815,7 @@ def create_app(
         region: Region | None = None,
         stage: Stage | None = None,
         state: PortfolioState | None = None,
+        category_id: str | None = None,
         q: str | None = Query(default=None, max_length=200),
         case_id: str | None = None,
         limit: int = Query(default=50, ge=1, le=100),
@@ -764,7 +823,7 @@ def create_app(
     ) -> dict[str, Any]:
         return checked_portfolio(repository, lambda: repository.portfolio_knowledge(
             data_class=data_class, region=region, stage=stage, state=state,
-            q=q, case_id=case_id, limit=limit, cursor=cursor,
+            q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
         ))
 
     @app.get("/api/search", response_model=PortfolioSearchResponse)

@@ -11,7 +11,8 @@ from urllib.parse import urlsplit
 from copy import deepcopy
 from dataclasses import replace
 from saqr.contracts.research import ResearchDecision, ResearchIntake, ResearchReview
-from saqr.workflows.research_intake import CATEGORIES, GUIDANCE, intake_request, apply_intake, area_conflicts
+from saqr.storage.catalogue import Catalogue
+from saqr.workflows.research_intake import GUIDANCE, intake_request, apply_intake, area_conflicts
 from saqr.workflows.research_retrieval import select_passages
 from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.tavily import public_url
@@ -160,7 +161,10 @@ class ResearchFlow:
         if case['status'] == 'stopped': raise ValueError('Stopped cases cannot start research')
         goal, location = payload['goal'].strip(), payload.get('location', '').strip()
         mode = payload.get('mode', 'suppliers')
-        if payload.get('category_group') and payload['category_group'] not in CATEGORIES: raise ValueError('Choose a category from the research menu')
+        if payload.get('category_group'):
+            category=Catalogue(self.database).resolve_name(payload['category_group'])
+            if not category: raise ValueError('Choose an active category from the research menu')
+            payload={**payload,'category_group':category}
         confirmed_area = case['jurisdiction']
         if area_conflicts(confirmed_area, location) and not payload.get('area_override_confirmed'):
             raise ValueError('This research area differs from the saved case area. Confirm the research-only override; purchasing requirements will not change.')
@@ -333,7 +337,7 @@ class ResearchFlow:
                 decision = (ResearchIntake if intake else ResearchReview if reviewing else ResearchDecision).model_validate(content)
                 result = {'review' if reviewing else 'decision': decision.model_dump(), 'model': model_attribution(response)}
                 if intake:
-                    apply_intake(state, decision)
+                    apply_intake(state, decision, categories=Catalogue(self.database).names())
                     state['pending'] = None
                     status = 'needs_detail' if decision.questions else 'prepared'
                     reason = ' '.join(decision.questions) if decision.questions else 'Your research goal is ready for review. No search has started.'
@@ -616,7 +620,7 @@ class ResearchFlow:
     def _model_request(self, case_id, state):
         case = self.repository.require_case(case_id)
         if (state.get('pending') or {}).get('action') == 'intake':
-            return intake_request(case_id, state, case, auto_title=self.repository.automatic_title_pending(case_id))
+            return intake_request(case_id, state, case, categories=Catalogue(self.database).names(), auto_title=self.repository.automatic_title_pending(case_id))
         if (state.get('pending') or {}).get('action') == 'review':
             return self._review_request(case_id, state, state['pending']['batch'])
         requirements = self.repository.requirement_versions(case_id)[-1]['requirements']

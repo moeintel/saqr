@@ -48,6 +48,12 @@ const queryPath = (path, params = {}) => {
   return `${path}${query.size ? `?${query}` : ""}`;
 };
 export const api = {
+  categories: () => request('/api/categories'),
+  saveCategory: (body,id=null) => send(id?`/api/categories/${encodeURIComponent(id)}`:'/api/categories',body,id?'PATCH':'POST'),
+  removeCategory: (id,version) => request(queryPath(`/api/categories/${encodeURIComponent(id)}`,{expected_version:version}),{method:'DELETE'}),
+  uploadArtwork: (file,caseId=null) => {const body=new FormData();body.set('file',file);return request(queryPath('/api/catalogue-assets',{case_id:caseId}),{method:'POST',body});},
+  assignCategory: (id,body) => send(`${casePath(id)}/category`,body,'PUT'),
+  assignLogo: (id,supplier,body) => send(`${casePath(id)}/suppliers/${encodeURIComponent(supplier)}/logo`,body,'PUT'),
   readiness: () => request("/api/health"),
   authStatus: () => request("/api/auth/status"),
   logout: () => request("/api/auth/logout", { method: "POST" }),

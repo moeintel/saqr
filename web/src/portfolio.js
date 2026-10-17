@@ -52,76 +52,54 @@ function compactCounts(summary, data, page) {
   return `<dl class="portfolio-counts">${values.map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${value ?? "—"}</dd></div>`).join("")}</dl>`;
 }
 
-function caseRows(items) {
-  return items.map((item) => {
-    const attention = item.buyer_attention?.needs_buyer;
-    const action = item.latest_decision_package?.is_stale
-      ? "Refresh commercial comparison"
-      : item.buyer_attention?.reason || item.run?.reason || (item.latest_decision_package ? "Review decision package" : "Open sourcing case");
-    return `<button class="portfolio-row case-portfolio-row" type="button" data-case="${e(item.id)}" data-view="desk">
-      <span class="portfolio-state-mark" data-tone="${attention ? "attention" : item.execution?.case_processing ? "processing" : "recorded"}" aria-hidden="true"></span>
-      <span><small>${e(item.location?.label || "Location unresolved")} · ${e(item.category)}</small><strong>${e(item.title)}</strong><em>${e(action)}</em></span>
-      <span><small>Workflow</small><strong>${e(stateLabel(item))}</strong><em>${item.supplier_count} supplier ${item.supplier_count === 1 ? "record" : "records"}</em></span>
-      <span><small>Evidence state</small><strong>${item.latest_decision_package ? (item.latest_decision_package.is_stale ? "Comparison stale" : "Decision package current") : "No decision package"}</strong><em>${item.replies_needing_review || 0} replies need review</em></span>
-      <i aria-hidden="true">→</i>
-    </button>`;
-  }).join("");
+const ref = item => item.display_reference || item.id.slice(-8).toUpperCase();
+const initials = name => String(name||'?').split(/\s+/).map(s=>s[0]).slice(0,2).join('').toUpperCase();
+function categoryMark(item) {
+ const c=item.category_metadata;
+ return `<span class="portfolio-category" style="--category-accent:${e(c?.accent||'var(--teal)')}">${c?.artwork_url?`<img src="${e(c.artwork_url)}" alt="">`:'<span aria-hidden="true">◇</span>'}<small>${e(c?.name||item.category_name||item.category||'Unassigned')}</small></span>`;
 }
-
-function supplierRows(items) {
-  return items.map((item) => {
-    const quote = item.latest_quotation;
-    return `<button class="portfolio-row supplier-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="suppliers" data-supplier="${e(item.id)}">
-      <span class="portfolio-state-mark" data-tone="${item.pending_replies ? "attention" : "recorded"}" aria-hidden="true"></span>
-      <span><small>${e(item.case_title)}</small><strong>${e(item.name)}</strong><em>${e(item.website || "Website not recorded")}</em></span>
-      <span><small>Case qualification</small><strong>${e(String(item.qualification_status || "not assessed").replaceAll("_", " "))}</strong><em>Case-linked supplier record</em></span>
-      <span><small>Latest quotation</small><strong>${quote ? `${e(quote.currency)} ${e(quote.commercial?.quoted_grand_total ?? quote.unit_price ?? "terms captured")}${quote.commercial ? ({before_tax:" · before tax",including_tax:" · includes tax",unknown:" · tax basis unconfirmed"}[quote.commercial.quoted_total_basis || "unknown"]) : ""}` : "No quotation captured"}</strong>${buyerPlanningText(quote) ? `<em class="buyer-planning-context">${e(buyerPlanningText(quote))}</em>` : ""}<em>${item.pending_replies} ${item.pending_replies === 1 ? "reply" : "replies"} need review</em></span>
-      <i aria-hidden="true">→</i>
-    </button>`;
-  }).join("");
+function recordColumns(page,item) {
+ if(page==='cases') return [item.title,item.location?.label||'Location unresolved',item.buyer_attention?.reason||'Review sourcing brief',stateLabel(item)];
+ if(page==='suppliers') return [item.name,`${item.case_title||''} · Case-linked supplier record`,[item.website||'Website not recorded',buyerPlanningText(item.latest_quotation)].filter(Boolean).join(' · '),String(item.qualification_status||'Not assessed').replaceAll('_',' ')];
+ if(page==='quotations') return [item.supplier_name,item.case_title,item.item_type==='raw_reply'?item.subject:[`Revision ${item.revision} · ${item.currency} ${item.commercial?.quoted_grand_total??item.unit_price??'Price not supplied'}`,buyerPlanningText(item)].filter(Boolean).join(' · '),item.item_type==='raw_reply'?'Reply needs review':'Terms recorded'];
+ return [item.claim_key?.replaceAll('_',' '),item.supplier_name||item.case_title,item.source_label,item.evidence_status?.replaceAll('_',' ')];
 }
-
-function quotationRows(items) {
-  return items.map((item) => {
-    const reply = item.item_type === "raw_reply";
-    const conditions = reply
-      ? item.subject
-      : [item.lead_time_days != null ? `${item.lead_time_days} days` : null, item.minimum_order_quantity != null ? `MOQ ${item.minimum_order_quantity}` : null].filter(Boolean).join(" · ") || "No delivery conditions captured";
-    return `<button class="portfolio-row quotation-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="suppliers" ${reply ? `data-message="${e(item.id)}"` : `data-quotation="${e(item.id)}"`} ${item.supplier_id ? `data-supplier="${e(item.supplier_id)}"` : ""}>
-      <span class="portfolio-state-mark" data-tone="${reply ? "attention" : "recorded"}" aria-hidden="true"></span>
-      <span><small>${reply ? "SUPPLIER REPLY" : `QUOTATION · REVISION ${item.revision}`}</small><strong>${e(item.supplier_name)}</strong><em>${e(item.case_title)}</em></span>
-      <span><small>Commercial terms</small><strong>${reply ? "Review required" : `${e(item.currency)} ${e(item.commercial?.quoted_grand_total ?? item.unit_price ?? "price not supplied")}${item.commercial ? ({before_tax:" · before tax",including_tax:" · includes tax",unknown:" · tax basis unconfirmed"}[item.commercial.quoted_total_basis || "unknown"]) : ""}`}</strong>${buyerPlanningText(item) ? `<em class="buyer-planning-context">${e(buyerPlanningText(item))}</em>` : ""}<em>${e(conditions)}</em></span>
-      <span><small>Recorded</small><strong>${e(dateTime(item.sort_time || item.created_at))}</strong><em>${reply ? "Original message retained" : item.valid_until ? `Valid until ${e(item.valid_until)}` : "Validity not supplied"}</em></span>
-      <i aria-hidden="true">→</i>
-    </button>`;
-  }).join("");
+function fact(name,value) {return `<div><dt>${e(name)}</dt><dd>${e(value??'Not recorded')}</dd></div>`;}
+function recordExpansion(page,item,expanded,options) {
+ if(expanded.loading)return '<div class="portfolio-fold" role="status">Reading the saved record…</div>';
+ if(expanded.error)return `<div class="portfolio-fold" role="alert">${e(expanded.error)}</div>`;
+ const c=expanded.caseData;
+ if(!c)return '';
+ const target=page==='cases'?'requirements':page==='knowledge'?'evidence':'suppliers';
+ const supplier=c.suppliers?.find(s=>s.id===(item.supplier_id||item.id));
+ let title,description,details;
+ if(page==='cases') {title='Sourcing brief';description=c.description;details=fact('Requirements',c.requirements?.requirements?.length||0)+fact('Suppliers',c.suppliers?.length||0)+fact('Brief version',c.active_requirement_version);}
+ else if(page==='suppliers') {title='Recorded identity';description=item.website||'No website recorded';details=fact('Qualification',item.qualification_status?.replaceAll('_',' '))+fact('Latest quotation',item.latest_quotation?`${item.latest_quotation.currency} · revision ${item.latest_quotation.revision}`:'None captured')+fact('Replies to review',item.pending_replies||0);}
+ else if(page==='quotations') {title=item.item_type==='raw_reply'?'Original supplier reply':'Recorded terms';description=item.item_type==='raw_reply'?item.body:(buyerPlanningText(item)||item.case_title);details=fact('Lead time',item.lead_time_days!=null?`${item.lead_time_days} days`:null)+fact('Minimum order',item.minimum_order_quantity)+fact('Valid until',item.valid_until);}
+ else {title='Source observation';description=item.passage;details=fact('Source',item.source_label)+fact('Observed',dateTime(item.observed_at))+fact('Scope',item.scope);}
+ const canControl=options.roles?.includes('buyer');
+ const canOperate=options.roles?.some(r=>['buyer','operator'].includes(r));
+ return `<div class="portfolio-fold"><div class="portfolio-fold-copy"><span class="eyebrow">${e(title)}</span><p>${e(description||'No detail recorded.')}</p><dl>${details}</dl></div><div class="portfolio-fold-action"><strong>${e(page==='cases'?(item.buyer_attention?.reason||stateLabel(item)):page==='knowledge'?(item.freshness_warning||'Review the retained source'):recordColumns(page,item)[3])}</strong><button type="button" class="button button-secondary" data-portfolio-tools="${e(target)}">${page==='cases'?'Review brief':page==='knowledge'?'Inspect source':'Review record'} →</button><small>${e(c.display_reference||ref(c))} · ${e(c.title)}</small></div><footer><button type="button" data-portfolio-tools="evidence">Sources (${c.evidence?.length||0})</button><button type="button" data-portfolio-tools="suppliers">Suppliers (${c.suppliers?.length||0})</button>${page==='cases'&&canControl&&!options.toolsOpen?`<details class="portfolio-category-edit"><summary>Edit category</summary><form data-category-assignment><label>Category<select name="category_id"><option value="">Unassigned · keep original text</option>${(options.categories||[]).filter(x=>!x.archived_at||x.id===c.category_id).map(x=>`<option value="${e(x.id)}" ${x.id===c.category_id?'selected':''} ${x.archived_at?'disabled':''}>${e(x.name)}</option>`).join('')}</select></label><button type="submit">Save</button></form></details>`:''}${page==='suppliers'&&canOperate&&supplier&&!options.toolsOpen?`<label class="portfolio-logo-edit">Record logo<input type="file" data-supplier-logo="${e(supplier.id)}" accept="image/png,image/jpeg,image/webp"></label>${supplier.logo_asset_id?`<button type="button" data-logo-remove="${e(supplier.id)}">Remove logo</button>`:''}`:''}<span class="form-error" role="alert" hidden></span></footer><div id="portfolio-case-slot" ${options.toolsOpen?'':'hidden'}></div></div>`;
 }
-
-function knowledgeRows(items) {
-  return items.map((item) => `<button class="portfolio-row knowledge-portfolio-row" type="button" data-case="${e(item.case_id)}" data-view="evidence" data-evidence="${e(item.id)}">
-    <span class="portfolio-state-mark" data-tone="${item.freshness_warning ? "warning" : "recorded"}" aria-hidden="true"></span>
-    <span><small>${e(item.category)} · ${e(item.jurisdiction)}</small><strong>${e(item.claim_key.replaceAll("_", " "))}</strong><em>${e(item.supplier_name || item.case_title)}</em></span>
-    <span><small>Source</small><strong>${e(item.source_label)}</strong><em>${e(item.evidence_status.replaceAll("_", " "))} · ${e(item.confidentiality)}</em></span>
-    <span><small>Freshness</small><strong>${e(dateTime(item.observed_at))}</strong><em>${e(item.freshness_warning || `Valid until ${item.valid_until}`)}</em></span>
-    <i aria-hidden="true">→</i>
-  </button>`).join("");
+function portfolioRows(page,items,options) {
+ return items.map(item=>{const cols=recordColumns(page,item),open=options.expanded?.id===item.id;
+ return `<article class="portfolio-record" data-record-id="${e(item.id)}"><button class="portfolio-row" type="button" data-portfolio-record="${e(item.id)}" aria-expanded="${Boolean(open)}" aria-controls="portfolio-fold-${e(item.id)}"><span class="portfolio-reference">${e(ref(item))}</span>${page==='suppliers'?`<span class="portfolio-supplier-logo">${item.logo_url?`<img src="${e(item.logo_url)}" alt="">`:`<span>${e(initials(item.name))}</span>`}</span>`:categoryMark(item)}<span class="portfolio-record-title"><strong>${e(cols[0])}</strong><small>${e(cols[1])}</small></span><span class="portfolio-record-next">${e(cols[2])}</span><span class="portfolio-record-status">${e(cols[3])}</span><time>${e(dateTime(item.updated_at||item.sort_time||item.created_at))}</time><i aria-hidden="true">${open?'⌃':'⌄'}</i></button><div id="portfolio-fold-${e(item.id)}" ${open?'':'hidden'}>${open?recordExpansion(page,item,options.expanded,options):''}</div></article>`;}).join('');
 }
 
 export function renderPortfolioWorkspace(page, payload, options = {}) {
   const summary = payload?.summary;
   const data = page === "cases" ? (payload?.data || summary) : payload?.data;
   const items = data?.items || [];
-  const rows = page === "cases" ? caseRows(items)
-    : page === "suppliers" ? supplierRows(items)
-      : page === "quotations" ? quotationRows(items) : knowledgeRows(items);
+  const rows=portfolioRows(page,items,options);
   return `<div class="portfolio-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
     ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
     ${environmentBar(summary, options.error)}
     ${portfolioFilters(options)}
+    <label class="portfolio-category-filter">Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label>
     ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
     ${compactCounts(summary, data, page)}
     <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} ${page === "knowledge" ? "observations" : page} in this view</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
-      ${rows || `<div class="portfolio-empty"><h3>No recorded ${e(page)} match this view.</h3><p>Change the search or open a sourcing case. Missing data is not replaced with demo content.</p></div>`}
+      <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>No recorded ${e(page)} match this view.</h3><p>Change the search or open a sourcing case. Missing data is not replaced with demo content.</p></div>`}
       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
       ${data?.next_cursor ? `<div class="portfolio-pagination"><span>${items.length} of ${data.total} records shown</span><button type="button" data-action="portfolio-more">Load next 50</button></div>` : ""}
     </section>`}

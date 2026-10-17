@@ -131,7 +131,7 @@ def test_intake_uses_model_service_then_waits_for_buyer_confirmation(client):
     assert requests[0].timeout_seconds == 30
     assert requests[0].reasoning_effort == "low"
     assert requests[0].response_schema["properties"]["requirements"]["items"]["$ref"] == "#/$defs/RequirementInput"
-    assert requests[0].prompt_version == "sourcing-intake-v2"
+    assert requests[0].prompt_version == "sourcing-intake-v3"
     assert client.get("/api/cases").json() == []
 
     created = client.post(

@@ -263,12 +263,33 @@ class IntakeProposal(BaseModel):
     )
 
 
+class CategoryInput(StrictInput):
+    name: str = Field(min_length=1, max_length=120)
+    description: str = Field(default='', max_length=1000)
+    artwork_asset_id: str | None = Field(default=None, max_length=80)
+    accent: str = Field(default='#276a76', pattern=r'^#[0-9a-fA-F]{6}$')
+    sort_order: int = Field(default=0, ge=0, le=10000)
+    archived: bool = False
+    expected_version: int | None = Field(default=None, ge=1)
+
+
+class CategoryAssignment(StrictInput):
+    category_id: str | None = None
+    expected_version: int = Field(ge=1)
+
+
+class LogoAssignment(StrictInput):
+    logo_asset_id: str | None = None
+    expected_version: int = Field(ge=1)
+
+
 class CaseCreate(BaseModel):
     auto_title: bool = False
     entry_agent: Literal["brief", "research", "qualification", "outreach", "comparison"] | None = None
     title: str = Field(min_length=3, max_length=180)
     description: str = Field(min_length=10, max_length=10_000)
     category: str = "event photography services"
+    category_id: str | None = None
     jurisdiction: str = "Abu Dhabi, UAE"
     language: str = "en"
     mandate: MandateInput

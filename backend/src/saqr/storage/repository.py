@@ -73,6 +73,41 @@ class CaseRepository:
     def allows_case(self, case_id: str) -> bool:
         return self.allowed_case_ids is None or case_id in self.allowed_case_ids
 
+    def catalogue_case(self, case):
+        if 'serial_number' not in case:
+            return case  # Historical migration fixtures retain their original schema.
+        category = self.database.fetch_one("""SELECT c.*,CASE WHEN a.local_path LIKE '/src/%' THEN a.local_path ELSE '/api/catalogue-assets/' || a.id END AS artwork_url FROM categories c
+            LEFT JOIN catalogue_assets a ON a.id=c.artwork_asset_id WHERE c.id=?""", (case.get('category_id'),))
+        case['category_metadata'] = category
+        case['category_name'] = category['name'] if category else case['category']
+        case['display_reference'] = f"PR-{case['serial_number']:03d}"
+        return case
+
+    def assign_category(self, case_id, category_id, expected_version):
+        self.require_case(case_id)
+        with self.database.transaction() as conn:
+            case = conn.execute('SELECT * FROM cases WHERE id=?', (case_id,)).fetchone()
+            if case['category_version'] != expected_version:
+                raise ValueError('This assignment changed. Refresh before saving.')
+            if category_id and not conn.execute('SELECT id FROM categories WHERE id=? AND archived_at IS NULL', (category_id,)).fetchone():
+                raise ValueError('Choose an active category')
+            conn.execute('UPDATE cases SET category_id=?,category_version=category_version+1,updated_at=? WHERE id=?', (category_id,utc_now(),case_id))
+            self._audit(conn,case_id,'buyer','category_assigned',{'category_id':category_id})
+        return self.get_case_view(case_id)
+
+    def assign_logo(self, case_id, supplier_id, asset_id, expected_version):
+        self.require_case(case_id)
+        self.require_supplier(case_id,supplier_id)
+        with self.database.transaction() as conn:
+            supplier = conn.execute('SELECT * FROM suppliers WHERE id=? AND case_id=?', (supplier_id,case_id)).fetchone()
+            if supplier['logo_version'] != expected_version:
+                raise ValueError('This supplier logo changed. Refresh before saving.')
+            if asset_id and not conn.execute('SELECT id FROM catalogue_assets WHERE id=? AND (case_id IS NULL OR case_id=?)', (asset_id,case_id)).fetchone():
+                raise ValueError('Choose a recorded logo asset')
+            conn.execute('UPDATE suppliers SET logo_asset_id=?,logo_version=logo_version+1,updated_at=? WHERE id=?', (asset_id,utc_now(),supplier_id))
+            self._audit(conn,case_id,'buyer','supplier_logo_recorded',{'supplier_id':supplier_id,'asset_id':asset_id})
+        return self.require_supplier(case_id,supplier_id)
+
     def _validate_requirement_sources(self, connection, case_id, requirements):
         for requirement in requirements:
             evidence_id = requirement.get('source_evidence_id')
@@ -94,11 +129,23 @@ class CaseRepository:
         data_label: str = "user_supplied",
         entry_agent: str | None = None,
         auto_title: bool = False,
+        category_id: str | None = None,
     ) -> str:
         case_id = new_id("case")
         now = utc_now()
         requirement_id = new_id("req")
         with self.database.transaction() as connection:
+            has_catalogue = connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='categories'").fetchone()
+            if category_id and not has_catalogue:
+                raise ValueError('Category metadata requires the current schema')
+            if category_id:
+                selected = connection.execute('SELECT * FROM categories WHERE id=? AND archived_at IS NULL', (category_id,)).fetchone()
+                if not selected:
+                    raise ValueError('Choose an active category')
+            elif has_catalogue:
+                selected = connection.execute('SELECT * FROM categories WHERE name=? COLLATE NOCASE AND archived_at IS NULL', (category.strip(),)).fetchone()
+            else:
+                selected = None
             self._validate_requirement_sources(connection, case_id, requirements)
             connection.execute(
                 """
@@ -124,6 +171,8 @@ class CaseRepository:
                     now,
                 ),
             )
+            if selected:
+                connection.execute('UPDATE cases SET category_id=? WHERE id=?', (selected['id'], case_id))
             connection.execute(
                 """
                 INSERT INTO requirement_versions(
@@ -292,7 +341,7 @@ class CaseRepository:
         )
         cases: list[dict[str, Any]] = []
         for row in rows:
-            case = self._decode_case(row)
+            case = self.catalogue_case(self._decode_case(row))
             case["current_requirements"] = read_json(
                 case.pop("current_requirements_json"), []
             )
@@ -544,6 +593,7 @@ class CaseRepository:
     def _portfolio_cases(
         self, data_class: str, *, region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
+        category_id: str | None = None,
         case_id: str | None = None,
     ) -> tuple[list[dict[str, Any]], str]:
         as_of = utc_now()
@@ -554,6 +604,8 @@ class CaseRepository:
         output = []
         query = match_text((q or "").strip())
         for case in cases:
+            if category_id and case.get("category_id") != category_id:
+                continue
             if case_id and case["id"] != case_id:
                 continue
             item = dict(case)
@@ -599,7 +651,7 @@ class CaseRepository:
                 continue
             if query and not any(
                 query in match_text(value)
-                for value in (case["id"], case["title"], case["category"], case["jurisdiction"])
+                for value in (case["id"], case["display_reference"], case["title"], case["category_name"], case["category"], case["jurisdiction"])
             ):
                 continue
             output.append(item)
@@ -608,15 +660,16 @@ class CaseRepository:
     def portfolio(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
+        category_id: str | None = None,
         case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
-            data_class, region=region, stage=stage, state=state, q=q,
+            data_class, region=region, stage=stage, state=state, category_id=category_id, q=q,
             case_id=case_id,
         )
         filters = {
             "data_class": data_class, "region": region, "stage": stage,
-            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,"category_id":category_id,
             "limit": limit,
         }
         if _search_rows:
@@ -687,10 +740,11 @@ class CaseRepository:
     def portfolio_suppliers(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
+        category_id: str | None = None,
         case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
-            data_class, region=region, stage=stage, state=state,
+            data_class, region=region, stage=stage, state=state, category_id=category_id,
             case_id=case_id,
         )
         by_id = {case["id"]: case for case in cases}
@@ -723,7 +777,7 @@ class CaseRepository:
                 continue
             if query and not any(
                 query in match_text(value)
-                for value in (row["id"], row["name"], row["website"], row["case_title"])
+                for value in (row["id"], f"SUP-{row['serial_number']:03d}", row["name"], row["website"], row["case_title"])
             ):
                 continue
             items.append({
@@ -732,11 +786,14 @@ class CaseRepository:
                 "case_state": case["execution"]["state"],
                 "location": case["location"],
                 "identity_status": "case_linked_record",
+                "category_metadata": case['category_metadata'], "category_name":case['category_name'],
+                "display_reference": f"SUP-{row['serial_number']:03d}",
+                "logo_url": f"/api/catalogue-assets/{row['logo_asset_id']}" if row['logo_asset_id'] else None,
                 "destination": {"case_id": row["case_id"], "view": "suppliers", "supplier_id": row["id"]},
             })
         filters = {
             "data_class": data_class, "region": region, "stage": stage,
-            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,"category_id":category_id,
             "limit": limit,
         }
         if _search_rows:
@@ -754,10 +811,11 @@ class CaseRepository:
     def portfolio_quotations(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
+        category_id: str | None = None,
         case_id: str | None = None, limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
-            data_class, region=region, stage=stage, state=state,
+            data_class, region=region, stage=stage, state=state, category_id=category_id,
             case_id=case_id,
         )
         by_id = {case["id"]: case for case in cases}
@@ -778,6 +836,8 @@ class CaseRepository:
             supplier = suppliers.get(row["supplier_id"], {})
             items.append({
                 **decoded, "item_type": "quotation", "case_title": case["title"],
+                "category_metadata":case['category_metadata'], "category_name":case['category_name'],
+                "display_reference":f"QT-{row['serial_number']:03d}",
                 "supplier_name": supplier.get("name", "Unknown supplier"),
                 "data_label": case["data_label"],
                 "review_state": "captured",
@@ -793,6 +853,8 @@ class CaseRepository:
             supplier = suppliers.get(row["supplier_id"], {})
             items.append({
                 **row, "item_type": "raw_reply", "case_title": case["title"],
+                "category_metadata":case['category_metadata'], "category_name":case['category_name'],
+                "display_reference":f"MSG-{row['serial_number']:03d}",
                 "supplier_name": supplier.get("name", "Unknown supplier"),
                 "data_label": case["data_label"],
                 "review_state": "needs_review", "received_at": row["created_at"],
@@ -804,14 +866,14 @@ class CaseRepository:
                 item for item in items if any(
                     query in match_text(item.get(key))
                     for key in (
-                        "id", "case_title", "supplier_name", "subject", "body",
+                        "id", "display_reference", "case_title", "supplier_name", "subject", "body",
                         "currency", "unit_price", "terms",
                     )
                 )
             ]
         filters = {
             "data_class": data_class, "region": region, "stage": stage,
-            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,"category_id":category_id,
             "limit": limit,
         }
         for item in items:
@@ -865,11 +927,12 @@ class CaseRepository:
     def portfolio_knowledge(
         self, *, data_class: str = "recorded", region: str | None = None,
         stage: str | None = None, state: str | None = None, q: str | None = None,
+        category_id: str | None = None,
         case_id: str | None = None,
         limit: int = 50, cursor: str | None = None, _search_rows: bool = False,
     ) -> dict[str, Any]:
         cases, as_of = self._portfolio_cases(
-            data_class, region=region, stage=stage, state=state,
+            data_class, region=region, stage=stage, state=state, category_id=category_id,
             case_id=case_id,
         )
         by_id = {case["id"]: case for case in cases}
@@ -888,8 +951,8 @@ class CaseRepository:
                 continue
             decoded = self._decode_json_fields(row, "value_json")
             if query and not any(
-                query in match_text(decoded.get(key))
-                for key in ("claim_key", "source_label", "passage", "value")
+                query in match_text(value)
+                for value in (f"EV-{row['serial_number']:03d}", *(decoded.get(key) for key in ("claim_key", "source_label", "passage", "value")))
             ):
                 continue
             valid_until = row.get("valid_until")
@@ -905,6 +968,8 @@ class CaseRepository:
                     freshness_warning = "Validity could not be read; recheck required."
             items.append({
                 **decoded, "case_title": case["title"],
+                "category_metadata":case['category_metadata'], "category_name":case['category_name'],
+                "display_reference":f"EV-{row['serial_number']:03d}",
                 "category": case["category"], "jurisdiction": case["jurisdiction"],
                 "data_label": case["data_label"],
                 "supplier_name": suppliers.get(row["supplier_id"]),
@@ -913,7 +978,7 @@ class CaseRepository:
             })
         filters = {
             "data_class": data_class, "region": region, "stage": stage,
-            "state": state, "q": (q or "").strip(), "case_id": case_id,
+            "state": state, "q": (q or "").strip(), "case_id": case_id,"category_id":category_id,
             "limit": limit,
         }
         if _search_rows:
@@ -1001,7 +1066,7 @@ class CaseRepository:
             title = row.get("subject") or "Supplier reply"
         return {"key": f"{kind}:{row['id']}", "kind": kind,
                 "title": str(title),
-                "context": str(row.get("case_title") or row.get("category") or "Saved sourcing case"),
+                "context": str(row.get("case_title") or row.get("category_name") or row.get("category") or "Saved sourcing case"),
                 "source_label": row.get("source_label"), "support_state": row.get("evidence_status"),
                 "freshness": freshness, "revision": row.get("revision"), "excerpt": excerpt, "target": target}
 
@@ -1009,7 +1074,7 @@ class CaseRepository:
         if not self.allows_case(case_id):
             return None
         row = self.database.fetch_one("SELECT * FROM cases WHERE id=?", (case_id,))
-        return self._decode_case(row) if row else None
+        return self.catalogue_case(self._decode_case(row)) if row else None
 
     def require_case(self, case_id: str) -> dict[str, Any]:
         case = self.get_case(case_id)
