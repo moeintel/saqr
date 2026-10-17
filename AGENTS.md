@@ -27,7 +27,7 @@ Read-only inspection and separate review artifacts may proceed without changing 
 Keep implementation lean, explicit and boring.
 
 1. Solve only the approved current requirement and reuse existing code first.
-2. Make the smallest safe change. Do not add layers, services, routers, factories or frameworks unless required.
+2. Make the smallest safe change. Do not add layers, services, routers, factories or frameworks unless required, baring in mind to keep it scalable without naive hardcoding.
 3. Keep business logic deterministic where possible. Use a model only for language or reasoning work.
 4. Keep K2 behind `model_service`; do not spread provider-specific logic through the application.
 5. Do not build future-phase features. Leave a clean interface instead of unused infrastructure.
@@ -37,6 +37,10 @@ Keep implementation lean, explicit and boring.
 9. Save important context wisely
 
 Before coding, inspect the relevant files and state what exists and the smallest planned change.
+
+## Interface copy
+
+Put routine explanations in subtle contextual help available on hover and keyboard focus. Keep the main screen concise. Errors, required decisions and current state remain visible.
 
 ## Product boundaries
 

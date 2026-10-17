@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "files": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/orbit.js",
+    "web/tests/agent-orbit.test.js"
+  ],
+  "after_sha256": {
+    "web/src/agents/orbit.css": "8507e313b4eb4088f4070e75766f6531847fb902198c9b5ab788538721208c0e",
+    "web/src/agents/orbit.js": "9d6cbdbe0cf1b49c3a1e4597f8afc6c91c4a66cd465d6936a3603cc66caddd17",
+    "web/tests/agent-orbit.test.js": "e0a9aabf666cc5b34b5ed387cac0db44ab3214cd7f24a17663c14f2ff9a83e5b"
+  },
+  "checks": {
+    "syntax": "passed",
+    "frontend_tests": {
+      "passed": 404,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "Synchronized ivory core, coloured light and soft trail start immediately on hover",
+      "Stronger status strokes and motion verified at live badge size",
+      "Light and dark appearances checked; status labels retain spacing beside the dots",
+      "Quiet mode hides all three moving connector layers and stops every status animation; saved check remains complete",
+      "Light appearance and normal motion restored"
+    ]
+  },
+  "scope_check": "Changes remain within visible connector/status motion. Existing geometry, labels, badge dimensions and case behavior are preserved.",
+  "backend": "Not run; frontend presentation only."
+}

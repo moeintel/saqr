@@ -1,5 +1,5 @@
 import {sourcingDeskHeading} from '../src/cases/desk.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView} from '../src/components/workspace-shell.js';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,currentCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -114,7 +114,7 @@ function navigation(api={modelUsage:async()=>data}) {
   }});
  document.getElementById=id=>id.startsWith('usage-')&&id!=='usage-analyst-nav'?controls.find(n=>n.id===id)||null:node(id);
  const root={dataset:{},classList:{toggle(){}}};
- const context=vm.createContext({AGENTS:[],sidebarCaseView,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading,api,usageDefaults,findUsageCall,renderUsageWorkspace,renderSettingsCenter,resolveSettingsRoute,
+ const context=vm.createContext({AGENTS:[],currentCaseView,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading,api,usageDefaults,findUsageCall,renderUsageWorkspace,renderSettingsCenter,resolveSettingsRoute,
    document:Object.assign(document,{documentElement:root}),
    window:{matchMedia:()=>({matches:false}),scrollTo(...position){scrolls.push(position);},confirm:()=>false},localStorage:{getItem:()=>null,setItem(){}},
    history:{state:{},pushState(state,_,url){urls.push({mode:'push',url});},replaceState(state,_,url){urls.push({mode:'replace',url});}},

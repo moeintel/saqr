@@ -1,0 +1,57 @@
+{
+  "status": "Complete",
+  "checks": {
+    "focused_tests": {
+      "passed": 88,
+      "failed": 0,
+      "log": "focused-tests.log"
+    },
+    "frontend_syntax": "Passed (check.log)",
+    "frontend_tests": {
+      "passed": 398,
+      "failed": 0,
+      "log": "tests.log"
+    },
+    "frontend_build": "Passed (build.log)",
+    "diff_whitespace": "Passed"
+  },
+  "browser": {
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "other_view": "1200x900 dark with larger text; popout flips above lower badge and stays clear",
+    "layouts": "Final Compact only; legacy Original storage ignored",
+    "popouts": "All 10 combinations (5 specialists x limits/setup) stay on Command, fit the viewport and clear their own badge",
+    "controls": "Matching edit/plug glyph size; 4px scope dots; no badge plug count; shape-only hover and pressed feedback",
+    "motion": "16s sweep with faint trailing stroke; real dash progression observed; quiet/OS reduced motion disables both layers",
+    "observed_errors": 0,
+    "fit_files": [
+      "polish-desktop-fit.json",
+      "final-fit.json",
+      "popup-checks.json"
+    ],
+    "interaction_file": "polish-interactions.json",
+    "screenshots": [
+      "after-viewport.png",
+      "after.png",
+      "polish-connections-popout.png",
+      "polish-autonomy-popout.png",
+      "polish-dark-larger-popout.png",
+      "polish-dark-larger.png",
+      "polish-network-motion-a.png",
+      "polish-network-motion-b.png"
+    ],
+    "preview": "Existing in-app Saqr preview tab refreshed and visually confirmed."
+  },
+  "scope_audit": "Compared the preserved sources with the final diff. Earlier screenshots and interaction-checks.json document superseded intermediate states; the polish evidence and final preview describe the signed-off result. No optional product change was bundled.",
+  "limits": [
+    "Backend checks were not rerun because no backend/schema/provider/action implementation changed.",
+    "Empty/unavailable/scenario layouts were staged renderer checks; live recorded-case flows used normal browser input.",
+    "Existing unavailable-banner contrast is outside this bounded UI scope and was not changed.",
+    "No PDF, commit, push or merge in this local revision."
+  ],
+  "preservation": "Pre-existing AGENTS.md coding-rule edit retained. User-requested contextual-help preference added separately.",
+  "cleanup": "QA context/browser closed. Live servers on4310 and4311 and existing user browser tabs retained."
+}

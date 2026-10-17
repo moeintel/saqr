@@ -1,0 +1,43 @@
+{
+  "request": "Double-check for bugs and residuals, run tests, perform housekeeping, push and merge without work loss.",
+  "approved_by": "User request in this chat, 2026-10-17",
+  "base_commit": "c1aa28f8eb46efb4c0c8455119aac69dc2d5fbd8",
+  "scope": "Review, necessary fixes, preserve all pending approved Command work, complete required checks, publish branch and merge PR.",
+  "snapshot": {
+    "location": "/Users/moe/.codex/backups/saqr/2026-10-17-115852-command-pre-merge",
+    "files": 294,
+    "sha256": "e641347f756831cdefb380272fca542958fd61aaf3b1a83b9beb88eaea90fdb0"
+  },
+  "excluded": [
+    "Runtime data, secrets and databases are not published",
+    "No new product features or unrelated redesign",
+    "No destructive cleanup or force push"
+  ],
+  "necessary_fixes": [
+    "Remove unused legacy connector timing variable",
+    "Clear expanded state on replacement popout trigger after a desk rerender",
+    "Keep-editing action focuses the always-visible reason field instead of a hidden input"
+  ],
+  "housekeeping": {
+    "cache_version": "20261017-command-final",
+    "synchronized_modules": [
+      "web/src/index.html",
+      "web/src/portfolio.js",
+      "web/src/settings-center.js",
+      "web/src/app.js",
+      "web/src/ai-project/boot.js",
+      "web/src/ai-project/index.html",
+      "web/src/cases/desk.js",
+      "web/src/cases/workspace.js",
+      "web/src/agents/conversation.js",
+      "web/src/agents/orbit.js",
+      "web/src/agents/workspace.js",
+      "web/src/agents/badges.js",
+      "web/src/components/usage-analyst.js",
+      "web/src/components/k2-brand.js",
+      "web/src/components/workflow-view.js"
+    ],
+    "research_lock": "Preserved; canonical proposal and research core hashes unchanged",
+    "review_artifacts": "All pre-merge files archived locally; generated runtime captures and redundant rollback files remain local."
+  }
+}

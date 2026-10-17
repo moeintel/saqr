@@ -1,0 +1,44 @@
+{
+  "authorization": "Direct user request: small in-page badge-themed plug/avatar/dot panels, compact flat controls without nested expanders; standalone HTML comparing the badge falcon watermark at50%/100% and left/center/right.",
+  "before": "Large centered native dialogs with nested details; approved badge layout and central falcon geometry.",
+  "after": "Nonmodal anchored panels using badge color and typography; flat existing controls and compact avatar grid. Six-option editable HTML comparison, without selecting a watermark option in the product.",
+  "required": [
+    "web/src/app.js",
+    "web/src/agents/badges.js",
+    "web/src/agents/personas.js",
+    "web/src/agents/workspace.js",
+    "web/src/cases/authority.js",
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "web/tests/agent-badges.test.js",
+    "web/tests/avatar-branded-activity.test.js",
+    "docs/reviews/2026-10-17-agent-badge-placement/falcon-options.html",
+    "web/src/portfolio.js",
+    "web/src/settings-center.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/cases/desk.js",
+    "web/src/cases/workspace.js",
+    "web/src/agents/conversation.js",
+    "web/src/agents/orbit.js",
+    "web/src/components/usage-analyst.js",
+    "web/src/components/k2-brand.js",
+    "web/src/components/workflow-view.js",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+    "docs/reviews/2026-10-17-agent-badge-placement/src",
+    "web/tests/badge-inline-controls.test.js"
+  ],
+  "excluded": [
+    "Changing the chosen live watermark size/alignment",
+    "Provider setup APIs, credentials, schema/backend, case workflow semantics",
+    "Phone/tablet, academic documents, PDFs, commit/push"
+  ],
+  "status": "Completed",
+  "followup": "User: more neat and compact, no stretching or scrolling. All panels stay on the page. Limits use four fixed section views with all existing fields retained in the form; no expanders or scroll regions. Avatar and connection panels also fit their contents without scroll.",
+  "sync": [
+    "Existing shared form/API and avatar profile persistence retained.",
+    "Main app and AI-project cache keys and active-copy hashes synchronized.",
+    "Local review source link keeps CSS, masks and fonts on the same origin, preventing blocked cross-origin artwork."
+  ],
+  "verification": "VERIFICATION.json"
+}

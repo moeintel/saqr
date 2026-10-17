@@ -4,34 +4,33 @@ import {orbitGeometry,renderAgentOrbit} from '../src/agents/orbit.js';
 import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
 
-test('both approved placements fit the board and retain specialist order',()=>{
- for(const layout of ['compact','original']){
-  const g=orbitGeometry(layout);assert.equal(g.nodes.length,5);
-  assert.ok(g.nodes.every(n=>n.x>=0&&n.x+n.w<=968&&n.y>=0&&n.y+n.h<=g.height));
-  assert.deepEqual(g.nodes.map(n=>n.i),[0,1,2,3,4]);
+test('final Compact placement fits the board and clears the engraved hub',()=>{
+ const {nodes,centerY,hubSize,height}=orbitGeometry(),overlaps=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ assert.equal(nodes.length,5);assert.deepEqual(nodes.map(n=>n.i),[0,1,2,3,4]);
+ assert.ok(nodes.every(n=>n.x>=0&&n.x+n.w<=968&&n.y>=0&&n.y+n.h<=height));
+ const hub={x:(968-hubSize)/2,y:centerY-hubSize/2,w:hubSize,h:hubSize};
+ for(const [i,node]of nodes.entries()){
+  assert.ok(!overlaps(node,hub),`specialist ${i+1} clears the hub`);
+  for(const other of nodes.slice(i+1))assert.ok(!overlaps(node,other),'specialist badges remain separate');
  }
- assert.ok(orbitGeometry('compact').height<orbitGeometry('original').height);
+ assert.equal(nodes[0].y,12,'the aligned top row uses the board top inset');assert.equal(nodes[1].y,nodes[0].y);assert.equal(nodes[1].y,nodes[3].y,'the first three cards align');
+ assert.equal(height-(nodes[2].y+nodes[2].h),nodes[0].y,'top and bottom insets match');
+ assert.equal(centerY,262.6,'the falcon stays at the approved height as the lower badges rise');
 });
-test('shorter badge placements keep the specialists and central hub separate',()=>{
- const overlaps=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
- for(const layout of ['compact','original']){
-  const {nodes,centerY,hubSize}=orbitGeometry(layout);
-  const hub={x:(968-hubSize)/2,y:centerY-hubSize/2,w:hubSize,h:hubSize};
-  for(const [i,node]of nodes.entries()){
-   assert.ok(!overlaps(node,hub),`${layout}: specialist ${i+1} clears the hub`);
-   for(const other of nodes.slice(i+1))assert.ok(!overlaps(node,other),`${layout}: specialist badges remain separate`);
-  }
- }
-});
-test('both connected-seal options share one live badge set and one connection per specialist',()=>{
- const agents=agentPortfolio([]),badges=agents.map(a=>renderAgentBadge(a));
- const html=renderAgentOrbit(badges);
+test('final Compact has one live badge set and one connection per specialist',()=>{
+ const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
  for(const control of ['badge-launch','badge-metrics','badge-work','badge-autonomy','avatar-edit-icon'])assert.equal((html.match(new RegExp(`class="${control}"`,'g'))||[]).length,5);
- assert.doesNotMatch(html,/<ellipse|orbit-spoke|orbit-track/);
- assert.equal((html.match(/class="connection"/g)||[]).length,10);
- for(let role=1;role<=5;role++)assert.equal((html.match(new RegExp(`class="orbit-route" data-role="${role}"`,'g'))||[]).length,2);
- assert.equal((html.match(/class="hub-seal"/g)||[]).length,2);
+ assert.doesNotMatch(html,/<ellipse|orbit-spoke|orbit-track|data-agent-orbit-choice|Original Orbit|Compact Orbit/);
+ assert.equal((html.match(/class="connection"/g)||[]).length,5);
+ for(const route of html.matchAll(/<g class="orbit-route"[\s\S]*?<\/g>/g)){
+  const paths=[...route[0].matchAll(/<path class="connection(?:-glow|-light)?" d="([^"]+)"/g)];
+  assert.equal(paths.length,3,'each route has a base, a full-route aura and a fine highlight');
+  assert.equal(new Set(paths.map(p=>p[1])).size,1,'the activation layers follow the existing route geometry');
+  assert.doesNotMatch(route[0],/connection-trail|connection-core|pathLength/,'no travelling capsule remains');
+ }
+ for(let role=1;role<=5;role++)assert.equal((html.match(new RegExp(`class="orbit-route" data-role="${role}"`,'g'))||[]).length,1);
+ assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
 });
 test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
  const steps=['Define','Explore','Qualify','Engage','Decide'];
@@ -50,27 +49,12 @@ test('approved badge order keeps steps, original role captions and actionable sa
 });
 
 
-test('the Orbit panel contains both layout buttons without duplicating badges',()=>{
- const html=renderSourcingDesk([]),start=html.indexOf('<div class="agent-orbit-viewport"'),header=html.slice(start,html.indexOf('<div class="agent-orbit"',start));
- assert.ok(start>=0);
- assert.doesNotMatch(html.slice(html.indexOf('<section class="command-specialists"'),start),/data-agent-orbit-choice=/);
- assert.equal((header.match(/data-agent-orbit-choice=/g)||[]).length,2);
- assert.match(header,/role="group" aria-label="Agent Orbit layout"/);
- assert.match(header,/data-agent-orbit-choice="compact"[^>]*>Compact Orbit<\/button>/);
- assert.match(header,/data-agent-orbit-choice="original"[^>]*>Original Orbit<\/button>/);
- assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
-});
-
-
-test('both placements read Define, Explore, Engage above Qualify, Decide',()=>{
- for(const layout of ['compact','original']){
-  const {nodes}=orbitGeometry(layout),top=[nodes[0],nodes[1],nodes[3]],bottom=[nodes[2],nodes[4]];
-  assert.ok(top.every(n=>n.y===top[0].y));
-  assert.ok(bottom.every(n=>n.y===bottom[0].y&&n.y>top[0].y+top[0].h));
-  assert.ok(top[0].x<top[1].x&&top[1].x<top[2].x);
-  assert.ok(bottom[0].x<bottom[1].x);
- }
+test('Compact reads Define, Explore, Engage above Qualify, Decide in keyboard order',()=>{
+ const {nodes}=orbitGeometry(),top=[nodes[0],nodes[1],nodes[3]],bottom=[nodes[2],nodes[4]];
+ assert.ok(bottom.every(n=>n.y===bottom[0].y&&n.y>Math.max(...top.map(t=>t.y+t.h))));
+ assert.ok(top[0].x<top[1].x&&top[1].x<top[2].x);assert.ok(bottom[0].x<bottom[1].x);
  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
  const keyboardOrder=[...html.matchAll(/class="staff-badge(?: is-working)?"[^>]*data-agent-stage="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(keyboardOrder,['brief','research','outreach','qualification','comparison']);
+ assert.deepEqual([...html.matchAll(/<b>(\d\d)<\/b>/g)].map(m=>m[1]),['01','02','03','04','05']);
 });

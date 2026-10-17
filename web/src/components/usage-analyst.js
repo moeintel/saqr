@@ -1,5 +1,5 @@
 import {escapeHtml as e} from '../comparisons/table.js';
-import {agentAvatar,avatarTheme} from '../agents/personas.js?v=20261011-working-sheet';
+import {agentAvatar,avatarTheme} from '../agents/personas.js?v=20261017-command-final';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {canReadSettings} from '../settings-definition.js';
 import {formatTokens,tokenSubtotal,tokenDigits,validateTokenCounts} from './token-counts.js';

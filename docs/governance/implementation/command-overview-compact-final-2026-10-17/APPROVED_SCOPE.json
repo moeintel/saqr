@@ -1,0 +1,85 @@
+{
+  "authorization": "Direct six browser comments: overview beside Search above agents without falcon; nonbold section heading; search explanation in subtle hover help and keep this concept; Compact final with no layout buttons and Explore raised into freed top area; status beside Paused at metric-label size; Decide aligned with other agents.",
+  "required": [
+    "AGENTS.md",
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-appearance.js",
+    "web/src/components/saved-search.js",
+    "web/src/workspace-appearance.css",
+    "web/src/index.html",
+    "web/src/portfolio.js",
+    "web/tests/agent-orbit.test.js",
+    "web/tests/workspace-appearance.test.js",
+    "web/tests/command-search.test.js",
+    "web/tests/command-refinement.test.js",
+    "web/tests/agent-badges.test.js",
+    "web/src/agents/badges.js",
+    "web/src/agents/badges.css"
+  ],
+  "before": "Overview below Orbit, permanent search paragraph, selectable Compact/Original, aligned top row, mode on second line and DECIDE offset left.",
+  "after": "Compact overview beside Search; concise accessible search help; final Compact board with raised Explore and lifted seal; all status labels inline with smaller clickable dots; matching edit/plug glyphs; one local popout for limits and connection setup; plug counts inside popout; coordinated agent colors, slower light sweep, regular section typography and tighter heading gap.",
+  "sync": [
+    "Retire Original from board and Appearance; safely ignore old saved layout preference",
+    "Reuse existing contextual-help dismissal wiring across workspace",
+    "Persist user copy preference in AGENTS.md while preserving its pre-existing edit"
+  ],
+  "excluded": [
+    "Case counts, saved-record search/API semantics, specialist identities and commercial authority",
+    "Map, attention and recent-activity controls/content",
+    "Portrait assets, main role-drawing geometry and seal artwork",
+    "Backend, proposals, phone/tablet, PDFs, commit/push"
+  ],
+  "qa": [
+    "Desktop 1200/1384/1440 widths: bounded overview, no badge/control overlap, shared footer baseline and title alignment",
+    "Light/dark, larger text, interface styles, all role popouts, reduced motion and live connector progression",
+    "Plug/dots remain on Command; direct switching, repeat-click close, Close/Escape/outside/scroll/resize dismissal and focus return",
+    "Connection counts/setup states shown inside popout; async setup refresh preserves focus; avatar chooser retained",
+    "Search/help/Clear, specialist entry/back, new-case dialog, old Original preference ignored, empty/unavailable/scenario renderer fit",
+    "Focused tests plus complete frontend syntax, tests and build"
+  ],
+  "status": "Complete",
+  "followup": {
+    "authorization": "Latest direct comments: restore compact overview width beside Search; all work statuses beside clickable autonomy dots, remove mode text and use a subtle explanation/settings popout; lift the center falcon slightly.",
+    "before": "Overview stretched across its grid fraction; only STOPPED inline with mode text, other statuses above it; dots entered the agent workspace inspector; seal center y300.",
+    "after": "Overview bounded to360px; all statuses beside dots in one row; native anchored popout explains saved limits and links to existing case controls; seal center y276, badge anchors unchanged.",
+    "preserved": "before-followup/",
+    "sync": [
+      "Badge renderer, popup controller/markup, styles, cache imports and focused tests.",
+      "Search tooltip repositioned next to its info control so it does not cover Search/Clear."
+    ],
+    "excluded": [
+      "Commercial permissions and action checks",
+      "Card positions, map and count/search semantics",
+      "Backend, PDFs, commit/push"
+    ]
+  },
+  "popoutPolish": {
+    "authorization": "Latest direct request: dots match edit/plug hover and click; plug and dots open organized inline popouts without page navigation; remove badge plug count; matching edit/plug glyph size and smaller dots; reshuffle each agent theme; refine animated connectors; tighten specialist heading gap.",
+    "before": "Separate dots popout, plug opened workspace inspector, badge connection count, 5px dots, 10px plug/11px edit, original five colors, 9s single stroke sweep, 20px heading-to-board gap.",
+    "after": "One native popout for limits/setup, no navigation actions inside either; counts inside connection popout; 11px edit/plug and4px dots; shared role tokens indigo/petrol/forest/copper/oxblood with dark equivalents; 16s tapered two-stroke sweep; 10px heading gap.",
+    "required": [
+      "web/src/agents/badges.js",
+      "web/src/agents/badges.css",
+      "web/src/agents/orbit.css",
+      "web/src/agents/orbit.js",
+      "web/src/app.js",
+      "web/src/workspace-appearance.css",
+      "web/src/index.html",
+      "web/tests/agent-badges.test.js",
+      "web/tests/agent-orbit.test.js"
+    ],
+    "backup": "before-popout-polish/",
+    "sync": [
+      "Shared role color variables synchronize badges, workspaces, case roles and connectors.",
+      "Common popout controller, renderer, markup, cache versions and tests."
+    ],
+    "excluded": [
+      "Business logic, case permissions, provider setup, sending emails",
+      "Product navigation outside badge inspector triggers",
+      "Phone/tablet, backend, proposals, PDFs, publishing"
+    ]
+  }
+}

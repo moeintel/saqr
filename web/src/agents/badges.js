@@ -1,9 +1,9 @@
 import {renderOrbitRole} from './role-drawings.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import { escapeHtml as e } from '../comparisons/table.js';
-import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-working-sheet';
+import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261017-command-final';
 import { currentTitle, label } from '../cases/presentation.js';
-import { AUTHORITY_ACTIONS } from '../cases/authority.js';
+import { renderAuthorityForm, AUTHORITY_ACTIONS } from '../cases/authority.js?v=20261017-command-final';
 
 const tools = { brief: ['model'], research: ['model', 'search'], qualification: ['model'], outreach: ['model', 'mailbox'], comparison: ['model'] };
 const limits = {
@@ -26,6 +26,8 @@ export function badgeConnections(health = {}) {
 }
 
 const stages = ['brief', 'research', 'qualification', 'outreach', 'comparison'];
+export const AGENT_DISPLAY_ORDER=['brief','research','outreach','qualification','comparison'];
+export const agentDisplayNumber=stage=>AGENT_DISPLAY_ORDER.indexOf(stage)+1;
 const routineActions = { outreach: limits.outreach.actions, comparison: limits.comparison.actions };
 const attention = new Set(['needs_buyer', 'needs_detail', 'blocked', 'incomplete']);
 
@@ -56,13 +58,12 @@ export function badgeWork(agent, unavailable = false, now = Date.now()) {
   };
 }
 
-export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261011-working-sheet';
+export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261017-command-final';
 const plugIcon=()=>`<span class="connection-plug" aria-hidden="true">${renderFamilyIcon('connections',{size:16})}</span>`;
 export function badgeConnectionSummary(stage,health={}) {
  const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);
  const states=items.map(c=>`${c.title}: ${c.state}`).join(' · ');
- const note=items.some(c=>c.state==='Test only')?'test':items.some(c=>c.state==='Not set up')?'not set':items.some(c=>c.state==='Status unavailable')?'unknown':'';
- return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small>${note}</small>`:''}</span></span>`};
+ return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}</span>`};
 }
 const count=(items,test=()=>true)=>Array.isArray(items)?items.filter(test).length:null;
 const unique=(items,key,test=()=>true)=>Array.isArray(items)?new Set(items.filter(test).map(item=>item[key]).filter(Boolean)).size:null;
@@ -92,8 +93,17 @@ export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
 
 function statusIcon(label){
  const cues={Waiting:['history','clock-hand'],Saved:['complete','saved-check'],Stopped:['paused','pause-bars'],Ready:['working','ready-ring'],Queued:['history','queued-lines'],Unavailable:['warning','state-settle'],'Saved state':['saved','state-settle'],'Needs you':['needs-you','attention-bell']};
+ // Editable parts keep status motion distinct from the specialist's working animation.
+ const drawings={
+  'Needs you':'<g class="status-bell"><path d="M17.5 9a5.5 5.5 0 0 0-11 0c0 5.5-2.5 5.5-2.5 7.5h16c0-2-2.5-2-2.5-7.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></g><path class="status-bell-waves" d="m2 8 1 2m19-2-1 2"/><circle class="status-bell-dot" cx="19" cy="4" r="1.4" fill="currentColor" stroke="none"/>',
+  Stopped:'<circle class="status-stop-halo" cx="12" cy="12" r="9"/><g class="status-stop-bars"><path d="M8.5 6v12m7-12v12" stroke-width="2.3"/></g>',
+  Ready:'<circle class="status-ready-track" cx="12" cy="12" r="8.5"/><g class="status-ready-arcs"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5M12 20.5A8.5 8.5 0 0 1 3.5 12"/></g>',
+  Saved:'<circle class="status-save-halo" cx="12" cy="12" r="9"/><path class="status-save-check" pathLength="1" d="m5 12 4.5 4.5L19 7"/>'
+ };
  const cue=cues[label];
- const content=cue?`<span class="state-motion ${cue[1]}">${renderFamilyIcon(cue[0],{size:16})}</span>`:'<i></i><i></i><i></i>';
+ const drawing=drawings[label];
+ const icon=drawing?`<svg class="status-drawing" data-status-icon="${label.toLowerCase().replace(' ','-')}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${drawing}</svg>`:cue?renderFamilyIcon(cue[0],{size:16}):'';
+ const content=cue?`<span class="state-motion ${cue[1]}">${icon}</span>`:'<i></i><i></i><i></i>';
  return `<span class="state-mark" aria-hidden="true">${content}</span>`;
 }
 
@@ -106,16 +116,30 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
  const mode=modeName(work.mode);
  const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
  return `<article class="staff-badge${work.working?' is-working':''}" data-agent-stage="${agent.stage}" data-badge-case="${e(agent.current?.item.id||'')}" data-avatar-theme="${badgeAvatarTheme(agent.stage,preferences)}" data-work-state="${work.label}" data-work-updated="${e(stamp||'')}" data-mode="${work.modeLabel}">
- <span class="compact-id" aria-label="Specialist ${index+1}"><i aria-hidden="true"></i><b>${String(index+1).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
+ <span class="compact-id" aria-label="Specialist ${agentDisplayNumber(agent.stage)}"><i aria-hidden="true"></i><b>${String(agentDisplayNumber(agent.stage)).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
  <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
  <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
- <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button></div>
- <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
+ <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
+ <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" data-badge-popout="connections" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
  <button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"></button></article>`;
 }
 
 const modeName=mode=>mode===null?'Set per case':mode===0?'Paused':mode===1?'Prepare only':'Within limits';
 const descriptions={brief:'Proposes requirements. You confirm what is needed.',research:'Searches within the plan and limits you approve.',qualification:'Checks evidence. You decide any exceptions.',outreach:'Prepares messages. Sending needs case permission.',comparison:'Checks offers. Choosing and buying stay with you.'};
+export function renderBadgeAutonomyPopout(agent,{unavailable=false,cases=[],caseId=''}={}) {
+ if(!agent)return '';
+ const work=badgeWork(agent,unavailable);
+ return `<header><div><small>${e(agent.name)}</small><h3 id="badge-popout-heading" tabindex="-1">Working limits <span class="badge-mode-hint" title="Limits belong to the case and apply across its specialists. Commercial commitments remain yours.">${modeName(work.mode)}</span></h3></div><button type="button" data-close-badge-popout aria-label="Close working limits">×</button></header><label class="badge-case-choice">Saved case<select data-badge-authority-case ${unavailable?'disabled':''}><option value="">Choose a case</option>${cases.map(c=>`<option value="${e(c.id)}" ${c.id===caseId?'selected':''}>${e(currentTitle(c))}${c.status==='stopped'?' · stopped':''}</option>`).join('')}</select></label><div id="badge-authority-editor" class="badge-control-scroll"><p>${unavailable?'Saved limits could not be loaded.':'Choose a saved case to edit its working limits.'}</p></div>`;
+}
+export function renderBadgeAuthorityEditor(record,stage) {
+ if(!record?.mandate)return '<p class="form-error" role="alert">Working limits are unavailable for this case. Choose another case or reopen this editor.</p>';
+ return `<div class="badge-authority-summary"><strong>Version ${e(record.active_authority_version)}</strong><span>${record.status==='stopped'?'Stopped · changes disabled':'Applies to this case'}</span></div>${renderAuthorityForm(record,{id:'badge-authority-form',compact:true,section:stage==='outreach'?'actions':stage==='comparison'?'comparison':'limits'})}<p class="badge-control-feedback" role="status"></p>`;
+}
+export function renderBadgeConnectionsPopout(agent,{health={},error=null}={}) {
+ if(!agent)return '';
+ const connections=badgeConnections(health),items=tools[agent.stage].map(key=>connections[key]);
+ return `<header><div><small>${e(agent.name)}</small><h3 id="badge-popout-heading" tabindex="-1">Connections <span class="badge-mode-hint">${items.length}</span></h3></div><button type="button" data-close-badge-popout aria-label="Close connections">×</button></header><ul class="badge-connection-list">${items.map(c=>`<li title="${e(c.text)}"><span>${c.title}</span><strong data-connection-state="${c.tone}">${c.state}</strong></li>`).join('')}</ul>${error?`<p class="form-error" role="alert">${e(error)}</p>`:''}<footer><button type="button" class="badge-control-refresh" data-badge-refresh>Refresh status</button><span class="badge-info" tabindex="0" aria-label="About connection setup" title="Setup status, not a live test. Provider credentials are configured outside Saqr; this panel cannot enable a live connection.">i</span></footer>`;
+}
 export function renderAgentContext(agent,{health={},unavailable=false,detail=null,savedCases=''}={}) {
  if(!agent)return '';
  const work=badgeWork(agent,unavailable),item=unavailable?null:agent.current?.item;

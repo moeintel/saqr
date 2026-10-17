@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "product_files": [
+    "web/src/agents/orbit.css"
+  ],
+  "after_sha256": "9a050e5291b7e778f847a99c3303b0fbb9db409480daa79c45c9eb5790567a1c",
+  "verification": {
+    "syntax": "passed",
+    "frontend_tests": {
+      "passed": 404,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "All five step names are muted at rest and fully opaque/darker on actual pointer hover",
+      "Each hovered badge immediately focuses its matching route with zero animation delay",
+      "Non-focused traces disappear during active hover",
+      "Quiet preview disables light and endpoint animation",
+      "Normal motion restored and source page remains Command"
+    ]
+  },
+  "scope_check": "Only shared step-name styling and focused connector light/arrival animation changed. Geometry, contents, routing and product behavior preserved.",
+  "backend": "Not run; CSS-only presentation change."
+}

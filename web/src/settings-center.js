@@ -1,8 +1,8 @@
 import {renderUsageWorkspace} from './components/usage-analyst.js?v=20261015-shared-shell';
 import {renderFamilyIcon} from './icon-library/icons.js';
 import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
-import { agentAvatar } from './agents/personas.js?v=20261011-working-sheet';
-import { AGENTS } from './agents/workspace.js?v=20261011-icon-placement';
+import { agentAvatar } from './agents/personas.js?v=20261017-command-final';
+import { AGENTS } from './agents/workspace.js?v=20261017-command-final';
 import {renderMarketResearchExplanation} from './agents/market-research-explanation.js?v=20261011-working-sheet';
 import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261010-branding";
 import {renderAgentConcept} from './agents/concepts.js?v=20261009-research-methods';

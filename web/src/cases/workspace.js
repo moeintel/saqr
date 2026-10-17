@@ -9,8 +9,8 @@ import { renderAssistant } from "../components/assistant-presence.js?v=20261011-
 import { renderK2Field } from "../components/k2-action.js?v=20261009-integration-repairs";
 import { humanClaim, sourceValidityLabel } from "../components/source-inspector.js?v=20261016-review-fixes-2";
 import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-icon-placement";
-import { renderAuthority } from "./authority.js?v=20261011-case-desk";
-import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261011-icon-placement";
+import { renderAuthority } from "./authority.js?v=20261017-command-final";
+import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261017-command-final";
 import { renderResearch } from "../agents/research.js?v=20261011-icon-placement";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {

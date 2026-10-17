@@ -1,0 +1,55 @@
+{
+  "authorization": "Direct user request: connection/dot popup like avatar editor with existing real functionality; align Explore with Define and Engage; number board left-to-right1,2,3 above4,5; reshuffle agent themes; replace Needs your attention with Current cases from sidebar, Recent activity above matching Current cases; remove sidebar case list.",
+  "required": [
+    "web/src/agents/badges.js",
+    "web/src/agents/badges.css",
+    "web/src/agents/orbit.js",
+    "web/src/agents/workspace.js",
+    "web/src/agents/orbit.css",
+    "web/src/app.js",
+    "web/src/cases/authority.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-shell.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/index.html",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-badges.test.js",
+    "web/tests/agent-orbit.test.js",
+    "web/tests/command-refinement.test.js",
+    "web/tests/workspace-shell.test.js",
+    "web/src/cases/workspace.js",
+    "web/src/settings-center.js",
+    "docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json",
+    "web/tests/brand-home.test.js",
+    "web/tests/case-ticker.test.js",
+    "web/tests/icon-application.test.js",
+    "web/tests/sidebar-layout.test.js",
+    "web/tests/usage-analyst.test.js",
+    "web/tests/workspace-controls.test.js",
+    "web/tests/buyer-workspace.test.js"
+  ],
+  "before": "Read-only popouts; raised Explore; visible1,2,4 above3,5; Current cases in sidebar, attention/activity cards beside map.",
+  "after": "Native editable control dialog using existing case authority form/API and supported connection status refresh; aligned top cards and display numbering1..5; permuted shared themes; activity above current case list in dashboard, sidebar navigation only. Seal22px below board center with lower badges brought8px up and14.52px inward; equal12px board insets; smaller metric numerals lowered toward status.",
+  "sync": [
+    "Badge/workspace display ordinals and shared role themes",
+    "Shared shell/main app/AI project sidebar removal",
+    "Current-case renderer and activity matching rows",
+    "Authority form reuse, dialog controller, cache versions and tests",
+    "Document-shell active-copy hashes updated; academic document/export bytes unchanged."
+  ],
+  "excluded": [
+    "New provider configuration API or secret entry",
+    "Case workflow order, automatic authority changes or live provider activation",
+    "Map geometry/artwork, backend/schema, research/proposal, phone/tablet, PDFs, commit/push"
+  ],
+  "qa": [
+    "Existing save payload/version/reason and stale/error/stopped behavior using mocked writes; no real case mutations during QA",
+    "Popouts remain on Command, editable controls preserve drafts and return focus",
+    "Aligned top row,1-2-3/4-5 ordinals and shuffled color synchronization",
+    "No sidebar case list; saved order/Show more/current-case navigation and activity click targets",
+    "Desktop/light/dark/larger text; focused and full frontend checks"
+  ],
+  "status": "Completed; superseded for control presentation by badge-inline-controls-falcon-options-2026-10-17",
+  "followup": "Top three badges aligned at a12px top inset. Latest user clarification: falcon visually central, connectors no longer than necessary, a small top inset. Board bottom inset matches top12px; seal centered exactly in the resulting board, connector routes derive from that geometry. Latest user refinement: falcon6px lower than center, metric numerals13px\u219211.5px, metric rows aligned toward status, respecting avatar bottom boundary. Final placement refinement: another12px lower for the falcon, lower badges8px up and14.52px inward each; equal board insets retained and connectors recomputed. Latest user: lift04/05 another8px. Lower row y310, seal held y262.6. Editor final polish removes inherited half-width labels and shrinking checkboxes, collapses existing save explanation under When limits change, and shortens modal-only recipient option labels."
+}

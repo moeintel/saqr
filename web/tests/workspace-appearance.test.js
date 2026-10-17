@@ -44,7 +44,7 @@ test('palette, density, System and OS reduced motion apply without changing side
 
 function harness(save) {
   const previous={document:globalThis.document,window:globalThis.window,localStorage:globalThis.localStorage};
-  const r=root(), listeners={},documentListeners={},windowListeners={},status={textContent:''},content={scrollTop:100,insertAdjacentHTML(position,html){dialog.innerHTML+=html;}},writes=[],messages=[];
+  const r=root(), listeners={},documentListeners={},windowListeners={},status={textContent:''},content={scrollTop:100},writes=[],messages=[];
   const buttons=[];
   function button(attributes={},dataset={}) {
     const b={dataset,disabled:false,isConnected:true,attributes:{},hasAttribute:k=>Boolean(attributes[k]),setAttribute(k,v){this.attributes[k]=v;},focus(){this.focused=true;document.activeElement=this;},closest(){return this;},contains(target){return target===this;},getBoundingClientRect(){return {left:1000,right:1100,top:40,bottom:70};}};
@@ -56,15 +56,14 @@ function harness(save) {
   const reset=button({'data-project-reset':true});
   const palette=button({}, {projectChoice:'palette',value:'slate-mandarin'});
   const logo=button({}, {projectChoice:'logo',value:'watermark'});
-  const orbit=button({}, {projectChoice:'agentOrbit',value:'original'});
   const trigger=button();
-  const dialog={open:false,style:{},dataset:{},scrollHeight:680,contains:target=>buttons.includes(target)&&target!==trigger, getBoundingClientRect(){return {width:440,height:Math.min(680,parseFloat(this.style.maxHeight)||680)};},querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:s==='[data-project-close]'?cancel:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo,orbit]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},show(){this.open=true;},close(){this.open=false;}};
+  const dialog={open:false,style:{},dataset:{},scrollHeight:680,contains:target=>buttons.includes(target)&&target!==trigger, getBoundingClientRect(){return {width:440,height:Math.min(680,parseFloat(this.style.maxHeight)||680)};},querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:s==='[data-project-close]'?cancel:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},show(){this.open=true;},close(){this.open=false;}};
   globalThis.document={documentElement:r,createElement:()=>dialog,body:{append(){}},querySelector:()=>cancel,addEventListener(k,fn){documentListeners[k]=fn;}};
   globalThis.window={innerWidth:1280,innerHeight:900,addEventListener(k,fn){windowListeners[k]=fn;},matchMedia:()=>({matches:false,addEventListener(){}})};
   globalThis.localStorage={getItem:()=>null,setItem:(k,v)=>writes.push([k,JSON.parse(v)])};
   let values={...profile};
   const controller=createWorkspaceAppearance({readProfile:()=>values,saveProfile:async patch=>{await save(patch);values={...values,...patch};},canOpen:()=>true,onSaved:message=>messages.push(message)});
-  return {r,dialog,controller,status,writes,messages,buttons,trigger,documentListeners,windowListeners,cancel,saveButton,reset,palette,logo,orbit,click:b=>listeners.click({target:b,preventDefault(){}}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
+  return {r,dialog,controller,status,writes,messages,buttons,trigger,documentListeners,windowListeners,cancel,saveButton,reset,palette,logo,click:b=>listeners.click({target:b,preventDefault(){}}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
 }
 test('preview, defaults and Escape do not save or alter the profile',async()=>{
   const h=harness(()=>{throw new Error('Unexpected save');});
@@ -202,74 +201,13 @@ test('the shared Profile menu remains a menu when anchoring the Appearance dialo
 });
 
 
-test('both approved Orbit choices are personal presentation extras, not profile fields',()=>{
+test('retired Orbit preferences cannot change the final Compact presentation',()=>{
+ const old={agentOrbit:'original',palette:'slate-mandarin',density:'comfortable'};
+ const value=workspaceAppearanceFromProfile(profile,old),r=root();r.dataset.agentOrbit='original';
+ assert.equal('agentOrbit' in value,false);assert.equal(value.palette,old.palette);assert.equal(value.density,old.density);
+ applyWorkspaceAppearance(value,r);assert.equal('agentOrbit' in r.dataset,false);
+ assert.equal('agentOrbit' in workspaceProfileChanges(value),false);
  const h=harness(async()=>{});
- const html=h.dialog.innerHTML;h.cleanup();
- assert.equal((html.match(/data-project-choice="agentOrbit"/g)||[]).length,2);
- assert.match(html,/Compact Orbit/);assert.match(html,/Original Orbit/);
- assert.doesNotMatch(renderAppearanceDialog(),/data-project-choice="agentOrbit"/);
- assert.equal(normalizeWorkspaceAppearance({agentOrbit:'injected'}).agentOrbit,'compact');
- assert.equal(workspaceAppearanceFromProfile(profile,{agentOrbit:'original'}).agentOrbit,'original');
- assert.equal('agentOrbit' in workspaceProfileChanges({agentOrbit:'original'}),false);
-});
-test('Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact',async()=>{
- const h=harness(async()=>{});
- try {
-  h.controller.open(h.trigger);await h.click(h.orbit);
-  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.writes.length,0);
-  h.escape();assert.equal(h.r.dataset.agentOrbit,'compact');
-  h.controller.open(h.trigger);await h.click(h.orbit);await h.click(h.saveButton);
-  assert.equal(h.writes[0][1].agentOrbit,'original');assert.equal(h.r.dataset.agentOrbit,'original');
-  h.controller.setAppearanceMode('dark');assert.equal(h.r.dataset.agentOrbit,'original');
-  h.controller.reset();assert.equal(h.r.dataset.agentOrbit,'compact');
- } finally {h.cleanup();}
-});
-test('a failed Orbit save restores the saved placement without persisting the draft',async()=>{
- const h=harness(async()=>{throw new Error('Offline');});
- try {h.controller.open(h.trigger);await h.click(h.orbit);await h.click(h.saveButton);assert.equal(h.r.dataset.agentOrbit,'compact');assert.equal(h.writes.length,0);assert.equal(h.dialog.open,true);}
- finally {h.cleanup();}
-});
-
-
-test('corner Orbit selection saves only the shared local choice and preserves other appearance values',()=>{
- const h=harness(()=>{throw new Error('Corner controls must not save a server profile');});
- try {
-  h.controller.setAppearanceMode('system');const before=h.writes.length;
-  assert.equal(h.controller.setAgentOrbit('original'),true);
-  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.r.dataset.visualStyle,'editorial');assert.equal(h.r.dataset.textScale,'larger');
-  assert.equal(h.writes.length,before+1);assert.equal(h.writes.at(-1)[1].agentOrbit,'original');assert.equal(h.writes.at(-1)[1].appearance,'system');
-  assert.equal(h.controller.setAgentOrbit('injected'),false);assert.equal(h.writes.length,before+1);
-  h.controller.refresh();assert.equal(h.r.dataset.agentOrbit,'original');
- } finally {h.cleanup();}
-});
-test('corner selection discards an unsaved Appearance draft and is retained when Appearance cancels',async()=>{
- const h=harness(()=>{throw new Error('Unexpected server save');});
- try {
-  h.controller.open(h.trigger);await h.click(h.palette);h.controller.setAgentOrbit('original');
-  assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspacePalette,'prussian-oxblood');assert.equal(h.writes.at(-1)[1].palette,'prussian-oxblood');
-  h.controller.open(h.trigger);assert.equal(h.orbit.attributes['aria-pressed'],'true');await h.click(h.palette);h.escape();
-  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.r.dataset.workspacePalette,'prussian-oxblood');
- } finally {h.cleanup();}
-});
-test('pending Appearance save prevents a corner selection from racing the saved preference',async()=>{
- let release;const h=harness(()=>new Promise(resolve=>{release=resolve;}));
- try {
-  h.controller.open(h.trigger);const saving=h.click(h.saveButton);
-  assert.equal(h.controller.setAgentOrbit('original'),false);assert.equal(h.writes.length,0);
-  release();await saving;assert.equal(h.r.dataset.agentOrbit,'compact');
- } finally {h.cleanup();}
-});
-test('corner controls retain a session choice and report unavailable browser storage',()=>{
- const h=harness(()=>{throw new Error('Unexpected server save');});
- try {
-  globalThis.localStorage.setItem=()=>{throw new Error('Storage unavailable');};
-  assert.equal(h.controller.setAgentOrbit('original'),true);assert.equal(h.r.dataset.agentOrbit,'original');
-  assert.match(h.messages.at(-1),/this session.*storage is unavailable/);h.controller.refresh();assert.equal(h.r.dataset.agentOrbit,'original');
- } finally {h.cleanup();}
-});
-test('Appearance applies the same active state to the corner buttons',()=>{
- const r=root(),buttons=['compact','original'].map(agentOrbitChoice=>({dataset:{agentOrbitChoice},setAttribute(k,v){this[k]=v;}}));
- r.querySelectorAll=()=>buttons;
- applyWorkspaceAppearance({agentOrbit:'original'},r);assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','true']);
- applyWorkspaceAppearance({agentOrbit:'compact'},r);assert.deepEqual(buttons.map(b=>b['aria-pressed']),['true','false']);
+ try{assert.doesNotMatch(h.dialog.innerHTML,/data-project-choice="agentOrbit"|Compact Orbit|Original Orbit/);h.controller.setAppearanceMode('dark');assert.equal('agentOrbit' in h.writes.at(-1)[1],false);}
+ finally{h.cleanup();}
 });

@@ -3,9 +3,10 @@
 /* Approved compact printed cards; About typography and shared desktop reading scale. */
 .staff-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
 .staff-badge{--badge-key:var(--workspace-brand-ink);position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:7px;background:color-mix(in srgb,var(--white) 20%,transparent);box-shadow:none;font-family:SaqrIntroSans,Arial,sans-serif}
-:root{--role-brief:#215b80;--role-research:#28766d;--role-qualification:#6b5394;--role-outreach:#8f3954;--role-comparison:#a46732}
-html[data-workspace-palette=slate-mandarin]{--role-brief:#476878;--role-research:#327970;--role-qualification:#6463a0;--role-outreach:#b65736;--role-comparison:#947135}
-html[data-workspace-palette=obsidian-copper]{--role-brief:#485d70;--role-research:#357668;--role-qualification:#79547d;--role-outreach:#a84e44;--role-comparison:#9b6437}
+:root{--role-brief:#276a76;--role-research:#a56541;--role-qualification:#823f57;--role-outreach:#4c5e88;--role-comparison:#49715e}
+html[data-workspace-palette=slate-mandarin]{--role-brief:#327882;--role-research:#ad6c43;--role-qualification:#875064;--role-outreach:#566b88;--role-comparison:#557966}
+html[data-workspace-palette=obsidian-copper]{--role-brief:#3a7377;--role-research:#a66b48;--role-qualification:#8b4d59;--role-outreach:#625f7f;--role-comparison:#58715b}
+html[data-appearance=dark]{--role-brief:#8fbfc5;--role-research:#d0a17e;--role-qualification:#c99aaa;--role-outreach:#a2afd2;--role-comparison:#a4bda8}
 .command-specialists [data-agent-stage=brief]{--role-base:var(--role-brief)}
 .command-specialists [data-agent-stage=research]{--role-base:var(--role-research)}
 .command-specialists [data-agent-stage=qualification]{--role-base:var(--role-qualification)}
