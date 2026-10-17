@@ -7,7 +7,7 @@ const colors=stages.map(stage=>`var(--role-${stage})`);
 const readingOrder=AGENT_DISPLAY_ORDER.map(stage=>stages.indexOf(stage));
 export function orbitGeometry(){
  const w=156*scale,h=108*scale;
- const anchors=[[.17,12],[.5,12],[.285,310],[.83,12],[.715,310]];
+ const anchors=[[.17,12],[.5,12],[.277,310],[.83,12],[.723,310]];
  const nodes=anchors.map(([x,y],i)=>({i,x:x*width-w/2,y,w,h,cx:x*width,cy:y+h/2}));
  const height=nodes[2].y+h+12;
  return{nodes,hubSize:144,centerY:262.6,height};
@@ -41,9 +41,24 @@ export function mountAgentOrbit(scope){
   if(role)board.style.setProperty('--active-color',colors[role-1]);
   for(const el of board.querySelectorAll('.orbit-route'))el.classList.toggle('is-focused',role>0&&(Number(el.dataset.role)===role));
  };
- const enter=event=>focusRole(event.target.closest('.staff-badge')?.dataset.agentStage);
- const leave=event=>focusRole(event.relatedTarget?.closest?.('.staff-badge')?.dataset.agentStage);
+ let hovered=board.querySelector('.staff-badge:hover')?.dataset.agentStage;
+ let focused=board.querySelector('.staff-badge:focus-within')?.dataset.agentStage;
+ const enter=event=>{
+  const stage=event.target.closest('.staff-badge')?.dataset.agentStage;
+  if(event.type==='focusin')focused=stage;else hovered=stage;
+  focusRole(hovered||focused);
+ };
+ const leave=event=>{
+  const stage=event.relatedTarget?.closest?.('.staff-badge')?.dataset.agentStage;
+  if(event.type==='focusout')focused=stage;else hovered=stage;
+  focusRole(hovered||focused);
+ };
  for(const name of ['pointerover','focusin'])board.addEventListener(name,enter);
  for(const name of ['pointerout','focusout'])board.addEventListener(name,leave);
- return()=>observer.disconnect();
+ focusRole(hovered||focused);
+ return()=>{
+  observer.disconnect();
+  for(const name of ['pointerover','focusin'])board.removeEventListener(name,enter);
+  for(const name of ['pointerout','focusout'])board.removeEventListener(name,leave);
+ };
 }
