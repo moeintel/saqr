@@ -1477,11 +1477,13 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .saved-search-root [data-search-retry] { padding:10px 14px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
 
 /* Overview and saved search share one quiet row above the specialists. */
-#workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,288px) minmax(0,1fr);gap:38px;align-items:end;width:100%;max-width:1100px;margin:0 auto 20px}
+#workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,288px);gap:38px;align-items:start;width:100%;max-width:1100px;margin:0 auto 20px}
+#workspace-content .command-topbar:not(:has(>.command-saved-search:not([hidden]))){grid-template-columns:minmax(0,288px) minmax(0,1fr)}
 #workspace-content .command-topbar .command-overview-hero{min-height:0;padding:0;gap:10px;overflow:visible;isolation:auto;flex:none}
 #workspace-content .command-topbar .command-overview-hero::before{display:none}
 #workspace-content .command-topbar .command-overview-hero>header{gap:12px}
-#workspace-content .command-topbar .command-overview-hero h2{margin:0}
+#workspace-content .command-topbar :is(.command-overview-hero h2,.saved-search-label>label){margin:0;color:var(--ink);font:700 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#workspace-content .command-topbar .saved-search-label{min-height:28px}
 #workspace-content .command-topbar .overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #workspace-content .command-topbar .overview-metrics>div{gap:5px}
 #workspace-content .command-topbar .overview-metrics dd{font-size:28px}
@@ -1489,7 +1491,7 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .command-topbar .overview-new-case{padding:7px 10px;font-size:10px;min-height:28px}
 #workspace-content .command-topbar .overview-first h3{max-width:none;font-size:17px}
 #workspace-content .command-topbar .overview-first p{margin-top:3px}
-#workspace-content .command-topbar #command-saved-search{min-width:0;width:100%;max-width:440px;justify-self:end;padding:0;margin:0}
+#workspace-content .command-topbar #command-saved-search{min-width:0;width:100%;max-width:440px;justify-self:start;padding:0;margin:0}
 #workspace-content .command-topbar .page-toolbar{display:block;padding:0;margin:0;min-width:0}
 #workspace-content .command-topbar .portfolio-search{width:100%;max-width:none;margin:0}
 #workspace-content .command-home[data-search-active="true"]>.command-topbar{grid-template-columns:minmax(0,1fr)}

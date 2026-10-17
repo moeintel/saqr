@@ -28,6 +28,12 @@ test('final Compact has one live badge set and one connection per specialist',()
   assert.equal(paths.length,3,'each route has a base, a full-route aura and a fine highlight');
   assert.equal(new Set(paths.map(p=>p[1])).size,1,'the activation layers follow the existing route geometry');
   assert.doesNotMatch(route[0],/connection-trail|connection-core|pathLength/,'no travelling capsule remains');
+  const borders=[...route[0].matchAll(/<rect class="badge-border (connection(?:-glow|-light)?)" ([^>]+)\/>/g)];
+  assert.deepEqual(borders.map(b=>b[1]),['connection','connection-glow','connection-light'],'each border uses the exact connector layers');
+  assert.equal(new Set(borders.map(b=>b[2])).size,1,'all border layers share their badge geometry');
+  const role=Number(route[0].match(/data-role="(\d+)"/)[1]),node=orbitGeometry().nodes[role-1];
+  for(const [key,value] of Object.entries({x:node.x,y:node.y,width:node.w,height:node.h}))assert.ok(borders[0][2].includes(`${key}="${value}"`),'the SVG border follows its badge bounds');
+
  }
  for(let role=1;role<=5;role++)assert.equal((html.match(new RegExp(`class="orbit-route" data-role="${role}"`,'g'))||[]).length,1);
  assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
@@ -71,6 +77,22 @@ test('pointer exit restores the focused specialist color and cleanup removes the
   assert.ok(!classes.has('has-focus'));
   assert.ok(routes.every(r=>!r.classes.has('is-focused')));
   cleanup();assert.ok(disconnected);assert.equal(listeners.size,0);
+ }finally{globalThis.ResizeObserver=previous;}
+});
+test('selected specialist remains the active color after pointer and keyboard focus leave',()=>{
+ const listeners=new Map(),styles=new Map(),classes=new Set();
+ const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-expanded=true]')?{dataset:{agentStage:'comparison'}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
+ const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport},previous=globalThis.ResizeObserver;
+ globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+ try{
+  const cleanup=mountAgentOrbit(scope);
+  assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));
+  listeners.get('pointerover')({type:'pointerover',target:{closest:()=>({dataset:{agentStage:'brief'}})}});
+  assert.equal(styles.get('--active-color'),'var(--role-brief)');
+  listeners.get('pointerout')({type:'pointerout',relatedTarget:null});
+  listeners.get('focusout')({type:'focusout',relatedTarget:null});
+  assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));
+  cleanup();
  }finally{globalThis.ResizeObserver=previous;}
 });
 test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
