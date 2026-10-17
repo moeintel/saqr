@@ -7,10 +7,10 @@ const colors=stages.map(stage=>`var(--role-${stage})`);
 const readingOrder=AGENT_DISPLAY_ORDER.map(stage=>stages.indexOf(stage));
 export function orbitGeometry(){
  const w=156*scale,h=108*scale;
- const anchors=[[.17,12],[.5,12],[.277,310],[.83,12],[.723,310]];
+ const anchors=[[.17,12],[.5,12],[.277,280.64],[.83,12],[.723,280.64]];
  const nodes=anchors.map(([x,y],i)=>({i,x:x*width-w/2,y,w,h,cx:x*width,cy:y+h/2}));
  const height=nodes[2].y+h+12;
- return{nodes,hubSize:144,centerY:262.6,height};
+ return{nodes,hubSize:99.2,centerY:247.92,height};
 }
 function renderLayer(){
  const {nodes,height,centerY,hubSize}=orbitGeometry(),radius=hubSize/2,cx=width/2,padding=5;
@@ -25,7 +25,7 @@ function renderLayer(){
   const border=kind=>`<rect class="badge-border ${kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${10*scale}"/>`;
   return `<g class="orbit-route" ${route}><path class="connection" d="${path}"/><path class="connection-glow" d="${path}"/><path class="connection-light" d="${path}"/>${['connection','connection-glow','connection-light'].map(border).join('')}<rect class="port" x="${q.x-1.8}" y="${q.y-1.8}" width="3.6" height="3.6" transform="rotate(45 ${q.x} ${q.y})"/></g>`;
  }).join('');
- return `<div class="orbit-layer" data-orbit-layout="compact"><svg class="orbit-network" viewBox="0 0 ${width} ${height}" aria-hidden="true">${drawing}</svg><div class="team-center" style="left:${(width-hubSize)/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-seal"></span><span class="team-word">Saqr</span><small>Sourcing team</small></div></div>`;
+ return `<div class="orbit-layer" data-orbit-layout="compact"><svg class="orbit-network" viewBox="0 0 ${width} ${height}" aria-hidden="true">${drawing}</svg><div class="team-center" style="left:${(width-hubSize)/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
 }
 export function renderAgentOrbit(badges){
  const geometry=orbitGeometry();
