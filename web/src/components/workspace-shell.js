@@ -1,7 +1,6 @@
 import {escapeHtml as e} from '../comparisons/table.js';
 import {currentTitle,workState} from '../cases/presentation.js';
 import {renderWorkspaceControls} from './workspace-controls.js?v=20261015-sidebar-usage';
-import {settingsGroups,settingsPages} from '../settings-definition.js';
 
 export const workspaceLinks = [
   ['sourcing-desk','Command','/?view=desk'],
@@ -83,9 +82,7 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
   if (state.page==='case') return {eyebrow:'Saqr / Cases',title:currentTitle(state.current||{}),description:'Saved case · existing evidence, current state and buyer authority.'};
   if (state.page==='settings') {
-    const def=settingsPages[state.settingsPage]||settingsPages.appearance;
-    const group=settingsGroups.find(g=>g.id===state.settingsTab);
-    return {eyebrow:`Saqr / Settings / ${group?.name||'Personal'}`,title:def.name,description:def.desc};
+    return {eyebrow:'Saqr / Settings',title:'Settings',description:'Your workspace, connected services and research controls.'};
   }
   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};

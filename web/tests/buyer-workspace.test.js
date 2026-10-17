@@ -268,9 +268,9 @@ test("portfolio workspaces preserve source context and controlled empty states",
     },
   });
   assert.match(supplierHtml, /Case-linked supplier record/);
-  assert.match(supplierHtml, /data-case="case-1"/);
-  assert.match(supplierHtml, /data-view="suppliers"/);
-  assert.match(supplierHtml, /data-supplier="supplier-1"/);
+  assert.match(supplierHtml, /data-portfolio-record="supplier-1"/);
+  assert.match(supplierHtml, /aria-controls="portfolio-fold-supplier-1"/);
+  assert.match(supplierHtml, /aria-expanded="false"/);
   assert.doesNotMatch(supplierHtml, /AI confidence|savings/i);
 
   const emptyHtml = renderPortfolioWorkspace("knowledge", {

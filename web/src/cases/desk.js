@@ -493,7 +493,7 @@ function renderFieldCase(item, index, options) {
   const action = nextAction(item);
   const region = recordedEmirate(item) || "UAE-wide · emirate not specified";
   const target = `data-desk-case="${item.id}" aria-pressed="${String(options.caseId === item.id)}"`;
-  return `<button class="field-case" type="button" ${target}><span class="field-case-index">${String(index + 1).padStart(2, "0")}</span><span class="field-case-copy"><small>${escape(region)} · ${escape(label(item.category))}</small><strong>${escape(currentTitle(item))}</strong><span>${escape(action.title)}</span></span><span class="field-case-state" data-tone="${escape(work.tone)}">${escape(work.label)}</span><span class="field-case-open" aria-hidden="true">→</span></button>`;
+  return `<button class="field-case" type="button" ${target}><span class="field-case-index">${String(index + 1).padStart(2, "0")}</span><span class="field-case-copy"><small>${escape(region)} · ${escape(item.category_name||label(item.category))}</small><strong>${escape(currentTitle(item))}</strong><span>${escape(action.title)}</span></span><span class="field-case-state" data-tone="${escape(work.tone)}">${escape(work.label)}</span><span class="field-case-open" aria-hidden="true">→</span></button>`;
 }
 
 function focusContent(cases, agents, options) {

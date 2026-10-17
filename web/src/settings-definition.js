@@ -1,27 +1,28 @@
 // Approved Settings route and source definition. No runtime authority is granted here.
 export const settingsGroups=[
- {id:'personal',name:'My workspace',pages:['appearance','branding','comfort','profile']},
- {id:'administration',name:'Administration',pages:['overview','people','scope','integrations','operations','usage','release']},
- {id:'academic',name:'Research & evidence',pages:['research','architecture','datasets','runs','results','sources']},
+ {id:'personal',name:'Personal',aliases:'My workspace',accent:'var(--role-brief)',pages:['appearance','branding','comfort','profile']},
+ {id:'administration',name:'Workspace',aliases:'Administration',accent:'var(--workspace-brand-accent)',pages:['overview','categories','people','scope','integrations','operations','usage','release']},
+ {id:'academic',name:'Research',aliases:'Research & evidence',accent:'var(--role-outreach)',pages:['research','architecture','datasets','runs','results','sources']},
 ];
 export const settingsPages={
+ categories:{name:'Categories & artwork',desc:'Shared categories, their artwork and the records that use them.',keywords:'catalogue taxonomy category icon image colour archive sort'},
  appearance:{name:'Appearance',desc:'Make Saqr feel right for the way you work.',keywords:'theme light dark precision editorial command visual'},
- branding:{name:'Branding',desc:'The selected Saqr identity, kept here for reference.',keywords:'logo brand signature elegant modern selected concept html'},
- comfort:{name:'Reading & companion',desc:'Set your reading comfort, motion and commercial companion.',keywords:'text scale accessibility motion mira rami assistant'},
- profile:{name:'Profile & defaults',desc:'Your preferences, your starting point, and a simple reset.',keywords:'personal privacy language reset start destination'},
- overview:{name:'Workspace overview',desc:'The active operating boundary and the connections that support it.',keywords:'admin system readiness status configured environment'},
+ branding:{name:'Brand & logo',desc:'The selected Saqr identity, kept here for reference.',keywords:'logo brand signature elegant modern selected concept html branding'},
+ comfort:{name:'Comfort & companion',desc:'Set your reading comfort, motion and commercial companion.',keywords:'text scale accessibility motion mira rami assistant reading & companion'},
+ profile:{name:'Profile & start page',desc:'Your preferences, your starting point, and a simple reset.',keywords:'personal privacy language reset start destination profile & defaults'},
+ overview:{name:'Workspace status',desc:'The active operating boundary and the connections that support it.',keywords:'admin system readiness status configured environment workspace overview'},
  people:{name:'People & access',desc:'Give people a responsibility and explicit access to the cases they need.',keywords:'identity roles permissions case grants sign in session oidc'},
- scope:{name:'Operating configuration',desc:'Inspect the active version. Prepare a change before anyone activates it.',keywords:'category jurisdiction language data retention configuration draft validate'},
- integrations:{name:'Connections',desc:'See what is connected, what it can do, and what is still needed.',keywords:'model service k2 credentials provider discovery market search mailbox email'},
- usage:{name:'Usage Analyst',desc:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.',keywords:'tokens usage counter input output failed retries agents categories cases models coverage'},
- operations:{name:'Operations & trace',desc:'Follow saved sourcing work from a role action to its supporting record.',keywords:'runtime system record acc intervention action outbox model costs recovery audit'},
- release:{name:'Release & audit',desc:'A clear record of configuration decisions and external release gates.',keywords:'version validation activation history administrator access audit production'},
+ scope:{name:'Scope & policy',desc:'Inspect the active version. Prepare a change before anyone activates it.',keywords:'category jurisdiction language data retention configuration draft validate operating configuration'},
+ integrations:{name:'Connected services',desc:'See what is connected, what it can do, and what is still needed.',keywords:'model service k2 credentials provider discovery market search mailbox email connections'},
+ usage:{name:'Usage & costs',desc:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.',keywords:'tokens usage counter input output failed retries agents categories cases models coverage usage analyst'},
+ operations:{name:'Activity & recovery',desc:'Follow saved sourcing work from a role action to its supporting record.',keywords:'runtime system record acc intervention action outbox model costs recovery audit operations & trace'},
+ release:{name:'Versions & release',desc:'A clear record of configuration decisions and external release gates.',keywords:'version validation activation history administrator access audit production release & audit'},
  research:{name:'Research overview',desc:'The complete sourcing project, with distinct academic contributions.',keywords:'professor university nlp production capstone assessment purpose proposal'},
- architecture:{name:'Architecture & agents',desc:'How the five specialists, shared model and context controller work together.',keywords:'roles acc seven responses workflow state business controls durable layer'},
- datasets:{name:'Data & reviewers',desc:'Register an exact source snapshot and keep permission separate from research.',keywords:'dataset snapshot hash permission data owner assign reviewer annotator adjudicator'},
- runs:{name:'Experiment registry',desc:'Freeze the inputs, preserve the run, and keep every conclusion tied to evidence.',keywords:'run seed draft freeze queue result nlp production acc protocol jobs'},
- results:{name:'Results & limitations',desc:'What the recorded evidence supports, and what remains untested.',keywords:'negative fixture metrics comparison findings lexical recall local replay'},
- sources:{name:'Source library',desc:'Inspect the controlled references, methods and hashed evidence behind each claim.',keywords:'master proposal locked source sha hash methods files assessment documents'},
+ architecture:{name:'Agents & architecture',desc:'How the five specialists, shared model and context controller work together.',keywords:'roles acc seven responses workflow state business controls durable layer architecture & agents'},
+ datasets:{name:'Datasets & review',desc:'Register an exact source snapshot and keep permission separate from research.',keywords:'dataset snapshot hash permission data owner assign reviewer annotator adjudicator data & reviewers'},
+ runs:{name:'Experiments',desc:'Freeze the inputs, preserve the run, and keep every conclusion tied to evidence.',keywords:'run seed draft freeze queue result nlp production acc protocol jobs experiment registry'},
+ results:{name:'Findings & limitations',desc:'What the recorded evidence supports, and what remains untested.',keywords:'negative fixture metrics comparison findings lexical recall local replay results & limitations'},
+ sources:{name:'Reference library',desc:'Inspect the controlled references, methods and hashed evidence behind each claim.',keywords:'master proposal locked source sha hash methods files assessment documents source library'},
 };
 
 export const roleDescriptions = {
@@ -51,7 +52,7 @@ export function resolveSettingsRoute(workspace = 'personal', section = '', view 
 export function searchSettings(query = '') {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return settingsGroups.map(group => ({...group, pages: group.pages.filter(id => {
-    const text = `${group.name} ${settingsPages[id].name} ${settingsPages[id].keywords}`.toLowerCase();
+    const text = `${group.name} ${group.aliases||''} ${settingsPages[id].name} ${settingsPages[id].keywords}`.toLowerCase();
     return terms.every(term => text.includes(term));
   })})).filter(group => group.pages.length);
 }
