@@ -29,7 +29,9 @@ test('all five badges, setup sections and workspace sections use fresh IDs for e
  ].join('')).join('');
  const ids=[...html.matchAll(/filter id="([^"]+)"/g)].map(m=>m[1]);
  assert.ok(ids.length>100);assert.equal(new Set(ids).size,ids.length,'Repeated plugs and setup drawings cannot share color-filter IDs');
- for(const name of ['brief','research','qualification','outreach','commercial','connections','method','settings','sources','saved','locked'])assert.match(html,new RegExp(`data-family-icon="${name}"`));
+ for(const name of ['connections','method','settings','sources','saved','locked'])assert.match(html,new RegExp(`data-family-icon="${name}"`));
+ for(const drawing of ['write','scan','verify','letter','balance'])assert.match(html,new RegExp(`data-drawing="${drawing}"`));
+ const allIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).filter(id=>id.startsWith('saqr-family-')||id.startsWith('orbit-lens-'));assert.equal(new Set(allIds).size,allIds.length);
  assert.equal((html.match(/class="autonomy-dots"/g)||[]).length,5);
  assert.equal((html.match(/class="avatar-edit-icon"/g)||[]).length,5);
  assert.doesNotMatch(html,/\/assets\/work-icons/);
@@ -41,11 +43,12 @@ test('conversation choices preserve the saved case action and escaped title with
  assert.match(html,/data-family-icon="messages"/);assert.match(html,/Photos &lt;review&gt;/);
 });
 
-test('click gestures run in capture without delaying the native action; disabled and quiet controls remain still',()=>{
+test('click gestures run in capture without delaying the native action; disabled, quiet and Orbit plug controls remain still',()=>{
  const calls=[], handlers={};
  const root={documentElement:{dataset:{},classList:{contains:()=>false}},addEventListener(name,handler,options){handlers[name]=handler;assert.equal(options.capture,true);},removeEventListener(name){delete handlers[name];}};
  const accent={style:{},animate:()=>{throw new Error('Unexpected accent motion');}};
- const svg={dataset:{familyIcon:'connections'},style:{},querySelector:()=>accent,animate(frames,options){calls.push(options);return {playState:'running',effect:{getTiming:()=>options},finished:new Promise(()=>{}),cancel(){calls.push('cancel');}};}};
+ let orbitPlug=false;
+ const svg={closest:()=>orbitPlug?{}:null,dataset:{familyIcon:'connections'},style:{},querySelector:()=>accent,animate(frames,options){calls.push(options);return {playState:'running',effect:{getTiming:()=>options},finished:new Promise(()=>{}),cancel(){calls.push('cancel');}};}};
  const control={matches:selector=>selector.includes(':disabled')?false:false,querySelectorAll:()=>[svg]};
  const event={target:{closest:()=>control},preventDefault(){throw new Error('Action cancelled');},stopPropagation(){throw new Error('Action interrupted');}};
  const previous=globalThis.window;
@@ -53,7 +56,8 @@ test('click gestures run in capture without delaying the native action; disabled
  try {
   const dispose=bindFamilyIconClicks(root);
   handlers.click(event);assert.equal(calls.length,1);assert.equal(svg.dataset.motionState,'running');
-  root.documentElement.dataset.projectMotion='quiet';handlers.click(event);
+  orbitPlug=true;handlers.click(event);assert.equal(calls.length,1,'Orbit plugs keep their native action without a click gesture');
+  orbitPlug=false;root.documentElement.dataset.projectMotion='quiet';handlers.click(event);
   assert.equal(calls.length,2);assert.equal(calls[1],'cancel');assert.equal(svg.dataset.motionState,'quiet');
   control.matches=selector=>selector.includes(':disabled');handlers.click(event);assert.equal(calls.length,2);
   dispose();assert.equal(handlers.click,undefined);

@@ -1,0 +1,49 @@
+{
+  "status": "separate editable preview; live product unchanged",
+  "request": "Place the role icon near the upper step number and Saved/Stopped directly under the agent",
+  "interpretation": "Role icon beside upper 01\u201305; status chip beneath portrait; autonomy and plug/count still aligned to name; both Orbits retain two detail rows",
+  "before_after": {
+    "role_icon": "Supporting row \u2192 x46/y9 beside the source step number, same displayed 18px size before enlargement",
+    "status_chip": "At name inset \u2192 centered in the 64px portrait column beneath the picture",
+    "supporting_row": "Status in portrait column; autonomy/plug in name column, one shared baseline",
+    "metrics": "Unchanged inline metric line below agent name",
+    "badge_bounds": "Unchanged 174\u00d7150px",
+    "horizontal_geometry": "Shorter supporting footprint fits original anchor positions again"
+  },
+  "preserved": [
+    "Original top step numbers, portraits, pencil and name font",
+    "All saved metric/status/autonomy/plug labels and values",
+    "Current role, status and plug icon sizes",
+    "Two detail rows; no frames/arrows/Connections caption",
+    "Both Orbit hubs, vertical spacing and connector stroke styles",
+    "Earlier previews and live product files",
+    "Preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command role icon and supporting-row grid placement",
+    "Measured row footprints and Orbit connector clearance",
+    "Brand layout record and previous-version preservation",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Artwork/font/icon-size/wording changes",
+    "Product data/state/role/click behavior changes",
+    "Extra rows or frames",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Role icon right of top number inside upper header region, same displayed size",
+    "Status chip centered below portrait in all five badges",
+    "Autonomy/plug start at name left edge on same supporting-row baseline",
+    "Metric row, text, source crop and values preserved",
+    "Two detail rows at 125%/140% in Compact/Original",
+    "Desktop widths 1280/1440, no clipping/row overlap/text overflow/line intrusion",
+    "Normal mouse/keyboard layout/size controls and disclosures",
+    "Exploratory scroll/resize",
+    "Direct file loading with fonts and icons"
+  ]
+}

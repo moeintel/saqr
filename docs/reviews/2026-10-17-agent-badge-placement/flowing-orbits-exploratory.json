@@ -1,0 +1,63 @@
+{
+  "seconds": 31.583,
+  "scenarios": [
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1440,
+        "hover": 0,
+        "pause": false,
+        "shot": "moving"
+      },
+      "fit": true
+    },
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1100,
+        "hover": 3,
+        "pause": false,
+        "shot": "hover"
+      },
+      "fit": true
+    },
+    {
+      "scenario": {
+        "layout": "original",
+        "scale": "1.4",
+        "width": 1100,
+        "hover": 0,
+        "pause": false,
+        "shot": "original-moving"
+      },
+      "fit": true
+    },
+    {
+      "scenario": {
+        "layout": "original",
+        "scale": "1.25",
+        "width": 1440,
+        "hover": 0,
+        "pause": true,
+        "shot": "paused"
+      },
+      "fit": true
+    },
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1440,
+        "hover": 0,
+        "pause": false,
+        "shot": "final"
+      },
+      "fit": true
+    }
+  ],
+  "commandContext": true,
+  "errors": [],
+  "pass": true
+}

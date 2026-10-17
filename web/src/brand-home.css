@@ -48,15 +48,15 @@ html :is(.saqr-home,.pa-logo-preview) .saqr-home-lockup .saqr-home-emblem::befor
   filter:drop-shadow(-.7px -.7px .45px #0009) drop-shadow(.6px .8px .3px #ffffff45);
 }
 
-/* Reduced-animation logo choice: immediate depth feedback without movement. */
-html .saqr-home:active .saqr-home-lockup .saqr-home-emblem {
+/* Immediate depth feedback on hover, keyboard focus and press; no movement. */
+html .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem {
   filter:drop-shadow(-1px -1.2px .5px color-mix(in srgb,var(--saqr-mark-ink) 52%,transparent)) drop-shadow(.4px .6px .2px #ffffffa6);
   transition-duration:0ms;
 }
-html .saqr-home:active .saqr-home-lockup .saqr-home-emblem::before {
-  background:color-mix(in srgb,var(--saqr-mark-ink) 22%,var(--paper));
+html .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem::before {
+  background:color-mix(in srgb,var(--saqr-mark-ink) 30%,var(--paper));
   transition-duration:0ms;
 }
-:is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .saqr-home:active .saqr-home-lockup .saqr-home-emblem {
+:is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem {
   filter:drop-shadow(-1px -1.2px .5px #000c) drop-shadow(.4px .6px .2px #ffffff33);
 }

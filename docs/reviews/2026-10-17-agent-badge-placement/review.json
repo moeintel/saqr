@@ -1,0 +1,20 @@
+{
+  "status": "separate review artifact; not approved for implementation",
+  "date": "2026-10-17",
+  "request": "Alternatives for placement of the existing agent badges without changing the badges themselves.",
+  "source": "User supplied Command screenshot, 2525 by 2200 pixels",
+  "badge_preservation": "Every option uses the same five 174 by 260 CSS viewports of the original screenshot at uniform 50% source scale. No badge internal styles, artwork, labels, values or controls are recreated or edited.",
+  "proposals": ["A: tighter top row", "B: 3+2 group beside map", "C: 2+2+1 right rail", "D: row below overview"],
+  "recommendation": "B as the strongest alternative; A for the smallest change",
+  "required_if_approved": ["Command desktop section order and container CSS", "Preserve previous version", "Synchronize brand layout authority and approved scope record", "Focused layout verification and applicable repository checks"],
+  "excluded": ["badge internal markup and design", "badge actions and agent behavior", "agent workspaces", "navigation", "mobile and tablet", "PDF exports", "live implementation"],
+  "qa_inventory": [
+    "All four options and the Before control render through ordinary button clicks",
+    "Exactly one comparison button remains selected; switching back restores the initial option",
+    "All five badge viewports retain identical dimensions, source coordinates and ordering across options",
+    "Inspect screenshot crops for complete numbers, portraits, titles, metrics and foot controls",
+    "Inspect all layouts for overlap, clipping and fit at 1440px and 1280px desktop widths",
+    "Keyboard selection, repeated switching and resize retain the chosen layout",
+    "Only review artifacts appear in the Git diff; original screenshot copy hash matches the attachment"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "separate preview revision; no live product implementation",
+  "request": "Return to previous Compact Orbit, make lower-half text 50% smaller and compact its assets",
+  "base": "compact-orbit.html; previous line style and original screenshot badge artwork restored",
+  "interpretation": "The lower metrics/status/autonomy/connections block is uniformly scaled to 50%, including text, icons and spacing; the resulting freed badge height is removed",
+  "before_after": {"upperBadgeScale":"same 125% or 140%","upperSourceWindow":"same 174x114 pixels at source y284","lowerSourceWindow":"same 174x146 pixels at source y398, scaled 0.5","baseBadgeHeightPx":[260,187]},
+  "preserved": ["Top numbers, names, portraits and pencil", "All labels, values and states", "Existing source image", "Previous Compact Orbit connector style, dots, spokes, guides and team pill", "Earlier review versions", "Live product files"],
+  "required_if_approved": ["Lower badge sizing and compact layout", "Orbit/map vertical reflow", "Approved brand layout record and prior-version preservation", "Focused verification"],
+  "excluded": ["Live product implementation", "Upper badge changes", "Wording/data/state", "Controls or agent behavior", "Architecture", "Navigation/search/workspaces", "Other layouts", "Mobile/tablet", "PDFs"],
+  "qa_inventory": ["Compare baseline with previous Compact Orbit", "Verify upper scale unchanged and lower exact 0.5", "Check source crops and unchanged asset", "No overlap, clipping or line intrusion at 125% and 140%", "Restored five links, five spokes, two guides, ten endpoint circles", "Before/After, size buttons, keyboard and disclosures", "Command map remains below group", "Desktop widths 1280 and 1440; scroll/resize", "Preserve existing AGENTS.md user edit"]
+}

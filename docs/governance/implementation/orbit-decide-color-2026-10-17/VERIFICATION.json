@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "changed_files": {
+    "web/src/agents/orbit.css": "6e5c90a7d9a0c620886794b859c167563360a6e41ede0e7d9ae685f758a3c67f",
+    "web/src/index.html": "bab1c570166c2d0b1d7c0d80843fc15c6037dadabd5fb2dcb36a2a6f8219a536"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/tests/agent-orbit.test.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "scoped_diff": "approved-change.diff",
+  "behavior": {
+    "rest": "Same computed pigment and opacity as05: role color with35% opacity.",
+    "hover": "Original75% role/ink mix, full opacity.",
+    "selected": "Same original dark color, via existing launch aria-expanded=true. No navigation/state changes.",
+    "focus_only": "Pale until activated.",
+    "clear": "Returns pale after pointer leave or selection close."
+  },
+  "checks": {
+    "color_state_checks": 24,
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "real_mouse_selection_paths": 4,
+    "keyboard_selection": "passed",
+    "desktop_layout_checks": 6,
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "position_and_avatar_boundary": "preserved",
+    "browser_errors": [],
+    "focused_tests": 25,
+    "frontend_tests": 400,
+    "frontend_check": "passed",
+    "frontend_build": "passed",
+    "appearance_confirmed_per_state": true
+  },
+  "backend_checks": "Not applicable: two CSS color states and cache reference only.",
+  "exclusions": [
+    "Other step headings, captions, figures, controls, role icons and their motion",
+    "Selection state/navigation behavior; use existing aria-expanded state only",
+    "Avatar, falcon, badge/Orbit geometry, underlying colors and data",
+    "Backend/API/schema, controlled viewer, unrelated changes, phone/tablet, PDFs and commits"
+  ],
+  "qa_note": "Dark appearance reapplied in isolated QA after native workspace actions restored saved light preference; each final state records its actual appearance. Product preferences unchanged."
+}

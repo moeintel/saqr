@@ -1,0 +1,51 @@
+{
+  "status": "separate row-reduction preview; live product unchanged",
+  "request": "Reduce rows",
+  "before_after": {
+    "metrics": "value above label \u2192 value and label inline",
+    "supporting_metadata": "status row plus two-line autonomy/footer \u2192 one row containing status, autonomy mode/dots and plug/count",
+    "autonomy_caption": "visible caption \u2192 hover title and accessible label; mode text retained",
+    "badge_height_px": [
+      187,
+      150
+    ],
+    "badge_width_px": 174
+  },
+  "preserved": [
+    "Upper source step numbers and portraits",
+    "Name font and open layout without frames",
+    "Metric counts below names beside portraits",
+    "All metric labels, values, work states, autonomy modes and plug counts",
+    "Larger role/status/plug icons and half-size text",
+    "Both Orbit hubs and earlier line styles",
+    "Earlier previews and live code",
+    "Existing AGENTS.md user edit"
+  ],
+  "required_if_approved": [
+    "Command metric/supporting row layout and autonomy caption presentation",
+    "Both Orbit geometries/map spacing",
+    "Brand layout record and prior version preservation",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Artwork/typeface changes",
+    "Data/state/role/click behavior changes",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Metric value/label share a baseline; both pairs remain beneath the name",
+    "Status/autonomy/plug share one row for all five badges",
+    "Autonomy caption available as hover/accessibility text",
+    "Same saved values, larger icon sizes, original header crop and no frames",
+    "Compact/Original at 125%/140%, desktop 1280/1440",
+    "No clipping, text/row overlap, horizontal overflow or line intrusion",
+    "Shorter board and map reflow",
+    "Normal layout/size/keyboard/disclosure controls",
+    "Exploratory scrolling and resize",
+    "Direct file preview loads without failed resources"
+  ]
+}

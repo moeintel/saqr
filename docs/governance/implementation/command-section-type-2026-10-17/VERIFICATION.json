@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "changed_files": {
+    "web/src/agents/orbit.css": "a6e86b86027e5ce2e675cd99b2ebbcfb31afd07d8bd84dfb071ee248de75b8be",
+    "web/src/index.html": "ddf62673364edc3c56bcb51df0791b53f6f29a657d2baea0c54ca7a739f61aae"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/components/workspace-shell.css": true,
+    "web/src/brand-home.css": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "behavior": "The two command-section-title headings follow main-header font family and weight, four pixels below its current size with the same reading-scale increment, and italic style.",
+  "checks": {
+    "desktop_layouts": 6,
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "type_scale_combinations": 9,
+    "light_dark_layouts": 4,
+    "badge_boundary_and_DECIDE_color": "preserved",
+    "overlap_or_clipping": false,
+    "horizontal_overflow": false,
+    "browser_errors": [],
+    "focused_tests": 25,
+    "frontend_tests": 400,
+    "frontend_check": "passed",
+    "frontend_build": "passed"
+  },
+  "backend_checks": "Not applicable: scoped heading CSS and cache version only.",
+  "exclusions": [
+    "Main header and global font declarations/assets",
+    "Badge headings, captions, colors, geometry, motion and behavior",
+    "Inner card/map labels, navigation, other pages and controlled viewer",
+    "Backend/API/schema, unrelated changes, phone/tablet, PDFs and commits"
+  ]
+}

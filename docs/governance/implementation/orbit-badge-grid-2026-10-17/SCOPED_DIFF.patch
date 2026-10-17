@@ -1,0 +1,217 @@
+--- a/web/src/agents/orbit.css
++++ b/web/src/agents/orbit.css
+@@ -42,8 +42,8 @@
+ .agent-orbit [data-orbit-layout=compact] .team-center strong{font-size:12px;line-height:14px;margin:1px 0;letter-spacing:-.02em}
+ .agent-orbit [data-orbit-layout=compact] .team-center small{font-size:5.8px;line-height:7px;margin:0;letter-spacing:.06em}
+ /* Match the approved 174 × 150 badge before the common 140% scale. */
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:174px;height:150px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:none!important;--status-ink:#315b86}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{display:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:174px;height:150px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:none!important;--status-ink:#315b86}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{content:'';position:absolute;inset:0;width:auto;height:auto;display:block;pointer-events:none;z-index:0;border-radius:inherit;opacity:0;background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--badge-stat-ink) 15%,transparent),transparent 65%),linear-gradient(145deg,color-mix(in srgb,var(--white) 65%,var(--orbit-paper)),color-mix(in srgb,var(--badge-stat-ink) 7%,var(--orbit-paper)));box-shadow:0 12px 26px -17px color-mix(in srgb,var(--badge-stat-ink) 42%,transparent),inset 0 0 0 .6px color-mix(in srgb,var(--badge-stat-ink) 23%,var(--orbit-paper)),inset 0 1px 0 color-mix(in srgb,var(--white) 85%,transparent)}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#276746}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Stopped]{--status-ink:#914657}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you']{--status-ink:#7a4d0b}
+@@ -52,21 +52,22 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Waiting],html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Queued]{--status-ink:#7a4d0b}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id{position:absolute;left:0;top:0;width:128px;height:128px;pointer-events:none;z-index:0}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id i{display:block;position:absolute;left:-10px;top:13px;width:128px;height:128px;background:var(--ink);opacity:.08;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:0;top:0;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.25}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:46px;top:1px;width:32px;height:32px;display:block;color:var(--badge-stat-ink);pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 30%,var(--workspace-brand-accent))}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:0;top:46px;width:56px;height:64px;pointer-events:none;z-index:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:4px;top:4px;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.25}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:50px;top:5px;width:32px;height:32px;display:block;color:var(--badge-stat-ink);pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 30%,var(--workspace-brand-accent))}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:4px;top:46px;width:56px;height:64px;pointer-events:none;z-index:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .specialist-avatar.compact-photo,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo img{width:56px;height:64px;display:flex;align-items:flex-end;justify-content:center;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:64px;top:36px;width:110px;height:78px;padding-top:8px;box-sizing:border-box;pointer-events:none;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:66px;top:44px;width:102px;height:76px;display:grid;grid-template-rows:18px 25px 19px;gap:7px;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0;min-height:0;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:absolute;left:0;right:0;bottom:4px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:static;display:contents}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;width:110px;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:flex;align-items:baseline;align-content:flex-start;justify-content:flex-start;flex-wrap:wrap;gap:1px 3px;min-width:0}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;width:100%;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:grid;justify-items:start;align-content:start;gap:2px;min-width:0}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 13.5px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 7px/1.3 SaqrIntroSans,Arial,sans-serif;white-space:normal;text-align:left;color:var(--ink)}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:5px 0 0;padding:0;font:400 7px/1.25 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:64px;top:114px;width:110px;min-height:20px;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:0;padding:0;font:700 7px/1.3 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:block}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:66px;top:124px;width:102px;min-height:17px;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-work{display:flex;align-items:center;flex:none;width:100%;max-width:100%;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .work-label{display:flex;align-items:center;gap:2px;width:100%;min-height:17px;padding:1px 3px;box-sizing:border-box;border:.5px solid color-mix(in srgb,var(--status-ink) 30%,var(--orbit-paper));border-radius:2.5px;background:color-mix(in srgb,var(--status-ink) 14%,var(--orbit-paper));color:var(--status-ink)!important;font:500 7px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark svg{width:13px;height:13px;flex:none;--saqr-icon-ink:var(--status-ink);--saqr-icon-accent:color-mix(in srgb,var(--status-ink) 80%,var(--ink))}
+@@ -76,19 +77,19 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i{width:5px;height:5px;box-sizing:border-box;flex:none;border:.5px solid #6e7c86;border-radius:50%;background:transparent}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i.on{background:#526572;border-color:#526572}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value>strong{font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted);white-space:nowrap}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon{position:absolute;left:144px;top:10px;right:auto;bottom:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.65;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon{position:absolute;left:auto;top:12px;right:0;bottom:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.65;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon svg{width:16px;height:16px;transform-origin:center}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon:is(:hover,:focus-visible){opacity:1}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools{position:absolute;left:142px;top:36px;width:32px;min-height:12px;display:flex;align-items:center;justify-content:center;z-index:3}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools>button{display:flex;align-items:center;justify-content:center;min-height:12px!important;width:32px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools{position:absolute;left:auto;right:8px;top:38px;width:44px;min-height:12px;display:flex;align-items:center;justify-content:center;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools>button{display:flex;align-items:center;justify-content:center;min-height:12px!important;width:44px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-caption{display:none}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value{display:flex;align-items:center;flex-direction:row-reverse;gap:1px;white-space:nowrap}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value>span:last-child{display:flex;align-items:baseline;gap:1px;font:400 5px/1.2 SaqrIntroSans,Arial,sans-serif}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{display:flex;width:12px;height:12px;flex:none;color:var(--muted);--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:2px;width:100%;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value>span:last-child{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:baseline;gap:1px;font:400 5px/1.2 SaqrIntroSans,Arial,sans-serif}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{grid-column:2;grid-row:1;display:flex;width:12px;height:12px;flex:none;color:var(--muted);--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools small{font:400 4px/1.2 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch{position:absolute;inset:0;display:block;width:174px;height:150px;z-index:2;outline-offset:4px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::before,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::after{display:none!important}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within){transform:none!important;background:linear-gradient(155deg,color-mix(in srgb,var(--white) 62%,transparent),color-mix(in srgb,var(--badge-stat-ink) 7%,transparent))!important;box-shadow:0 15px 24px -17px color-mix(in srgb,var(--badge-stat-ink) 50%,transparent),inset 0 1px 0 color-mix(in srgb,var(--white) 70%,transparent)!important;border-radius:9px!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within)::before{opacity:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button:focus-visible{outline:1px solid var(--badge-stat-ink)!important;outline-offset:3px}
+ .pa-orbit-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+ .project-appearance .pa-orbit-choices button{text-align:left;padding:9px 10px;border:1px solid var(--color-line);border-radius:5px;background:var(--color-surface)}
+@@ -96,14 +97,15 @@
+ .pa-orbit-choices strong,.pa-orbit-choices small{display:block}
+ .pa-orbit-choices strong{font-size:11px}.pa-orbit-choices small{font-size:9px;line-height:1.4;margin-top:4px;color:var(--color-muted)}
+ @media(prefers-reduced-motion:no-preference){
++ html:not(.reduced-motion) .agent-orbit .staff-badge::before{transition:opacity 180ms ease!important}
+  html:not(.reduced-motion) .agent-orbit .orbit-shimmer{animation:orbit-light 28s linear infinite!important}
+  html:not(.reduced-motion) .agent-orbit .hub-glint{animation:orbit-light 34s linear infinite!important}
+  html:not(.reduced-motion) .agent-orbit .link-shimmer{animation:refined-link-light 16s linear infinite!important;animation-delay:calc(var(--order)*3.2s)!important;animation-fill-mode:both!important}
+- html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within) .connection-plug{animation:orbit-plug-sway 1.5s ease-in-out infinite!important}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within) .connection-plug{animation:orbit-plug-glow 1.8s ease-in-out infinite!important}
+ }
+ @keyframes orbit-light{to{stroke-dashoffset:-1000}}
+ @keyframes refined-link-light{0%{opacity:0;stroke-dashoffset:18}2%{opacity:.88}17%{opacity:.88;stroke-dashoffset:-100}19%,100%{opacity:0;stroke-dashoffset:-100}}
+-@keyframes orbit-plug-sway{0%,100%{transform:none}50%{transform:translateY(-1px) rotate(5deg)}}
++@keyframes orbit-plug-glow{0%,100%{opacity:.65}50%{opacity:1}}
+ html.reduced-motion .agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}
+ html.reduced-motion .agent-orbit .staff-badge *,html.reduced-motion .agent-orbit :is(.connection,.orbit-spoke,.port,.team-center){animation:none!important;transition:none!important}
+ @media(prefers-reduced-motion:reduce){.agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}.agent-orbit *, .agent-orbit *::after{animation:none!important;transition:none!important}}
+--- a/web/src/agents/badges.js
++++ b/web/src/agents/badges.js
+@@ -69,7 +69,7 @@
+ const knownCount=value=>Number.isInteger(value)&&value>=0?value:null;
+ const figure=value=>value===null?'—':String(value);
+ export const badgeCaseKey=item=>JSON.stringify([item.id,item.updated_at,item.context_fingerprint,item.active_requirement_version,item.active_authority_version,item.agent_activity,item.latest_activity,item.run]);
+-// Existing case-view schemas only. Missing collections and outdated research stay unknown.
++// No assignment is a known empty state. Missing assigned records and stale research stay unknown.
+ export function badgeMetrics(stage,item,unavailable=false) {
+  const c=unavailable?null:item;
+  const research=c?.research;
+@@ -83,7 +83,7 @@
+  outreach:[['drafts','drafts',count(c?.messages,m=>m.direction==='outbound'&&m.status==='draft'),'Saved outbound draft messages. Drafts are not sent messages.'],['replies','to review',knownCount(c?.replies_needing_review)??count(c?.messages,m=>m.direction==='inbound'&&m.status==='needs_review'),'Received replies awaiting review. Mailbox setup and permission are separate.']],
+  comparison:[['offers','offers',unique(c?.quotations,'supplier_id'),'Suppliers with a saved offer. Revisions count once; this does not establish suitability or completeness.'],['terms','open term',count(conditions,c=>['unresolved','unknown','fail'].includes(c.status)),'Saved commercial-condition rows that fail or lack support. This is not a complete-offer verdict. Outdated checks show —.']],
+  };
+- return definitions[stage].map(([key,label,value,meaning])=>({key,label,value,meaning}));
++ return definitions[stage].map(([key,label,value,meaning])=>({key,label,value:!unavailable&&item==null?0:value,meaning}));
+ }
+ export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
+  const items=badgeMetrics(agent.stage,record??agent.current?.item,unavailable);
+@@ -108,7 +108,7 @@
+  return `<article class="staff-badge${work.working?' is-working':''}" data-agent-stage="${agent.stage}" data-badge-case="${e(agent.current?.item.id||'')}" data-avatar-theme="${badgeAvatarTheme(agent.stage,preferences)}" data-work-state="${work.label}" data-work-updated="${e(stamp||'')}" data-mode="${work.modeLabel}">
+  <span class="compact-id" aria-label="Specialist ${index+1}"><i aria-hidden="true"></i><b>${String(index+1).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
+  <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
+- <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}<p class="badge-caption">${e(agent.name)}</p></div></div>
++ <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
+  <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button></div>
+  <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
+  <button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"></button></article>`;
+--- a/web/tests/agent-badges.test.js
++++ b/web/tests/agent-badges.test.js
+@@ -214,9 +214,22 @@
+  assert.deepEqual(values('comparison'),[2,null],'stale checks cannot support current condition counts');
+  item.qualifications.pop();assert.deepEqual(values('comparison'),[2,2]);
+  item.research.is_stale=true;assert.deepEqual(values('research'),[3,null]);
+- for(const stage of ['brief','research','qualification','outreach','comparison'])assert.deepEqual(badgeMetrics(stage,undefined).map(m=>m.value),[null,null]);
+  assert.deepEqual(badgeMetrics('research',{supplier_count:0,research:null}).map(m=>m.value),[0,0]);
+  assert.deepEqual(badgeMetrics('brief',item,true).map(m=>m.value),[null,null]);
++});
++test('unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown',()=>{
++ for(const stage of ['brief','research','qualification','outreach','comparison']){
++  for(const item of [undefined,null])assert.deepEqual(badgeMetrics(stage,item).map(m=>m.value),[0,0]);
++  assert.deepEqual(badgeMetrics(stage,undefined,true).map(m=>m.value),[null,null]);
++  assert.deepEqual(badgeMetrics(stage,{id:'assigned-but-incomplete'}).map(m=>m.value),[null,null]);
++ }
++ const agent=agentPortfolio([]).find(a=>a.stage==='outreach');
++ const badge=renderAgentBadge(agent),details=renderAgentBadgeDetails({kind:'metrics',stage:'outreach'},{agents:[agent]});
++ assert.match(badge,/figures: 0 drafts, 0 to review/);
++ assert.match(details,/<strong>0<\/strong> drafts/);
++ assert.match(details,/No recorded assignment/);
++ const failed=renderAgentBadge(agent,{unavailable:true});
++ assert.match(failed,/figures: — drafts, — to review/);
+ });
+ test('avatar colour follows selection without affecting case-specific authority',()=>{
+  assert.equal(badgeAvatarTheme('research',{agent_personas:{research:'gen-10'}}),'oxblood');
+--- a/web/tests/agent-conversations.test.js
++++ b/web/tests/agent-conversations.test.js
+@@ -52,7 +52,8 @@
+   assert.match(html,new RegExp(persona.src));
+  }
+  assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,5);
+- for(const agent of AGENTS)assert.ok(html.includes(`class="badge-caption">${agent.name.replaceAll('&','&amp;')}</p>`));
++ const captions=[...html.matchAll(/class="badge-caption">([\s\S]*?)<\/p>/g)].map(([,content])=>content.replace(/<[^>]+>/g,''));
++ for(const agent of AGENTS)assert.ok(captions.includes(agent.name.replaceAll('&','&amp;')));
+  assert.equal((html.match(/class="compact-title" title=/g)||[]).length,5);
+  assert.match(html,/Open a workspace to start/);
+  assert.doesNotMatch(html,/>(?:AUTONOMY|L3|Idle)</);
+--- a/web/tests/agent-orbit.test.js
++++ b/web/tests/agent-orbit.test.js
+@@ -27,13 +27,14 @@
+  for(const [index,agent] of agentPortfolio([]).entries()){
+   const html=renderAgentBadge(agent),work=badgeWork(agent);
+   assert.match(html,new RegExp(`>${steps[index]}</h2>`));
+-  assert.match(html,new RegExp(`class="badge-caption">${agent.name.replace('&','&amp;')}</p>`));
++  const caption=html.match(/class="badge-caption">([\s\S]*?)<\/p>/)?.[1].replace(/<[^>]+>/g,'');
++  assert.equal(caption,agent.name.replace('&','&amp;'));
+   assert.ok(html.indexOf('class="badge-metrics"')<html.indexOf('class="badge-caption"'));
+   assert.ok(html.indexOf('class="avatar-edit-icon"')<html.indexOf('class="badge-tools"'));
+   assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
+   assert.doesNotMatch(html,/↗|autonomy-caption/);
+   assert.match(html,new RegExp(`data-work-state="${work.label}"`));
+-  assert.deepEqual(badgeMetrics(agent.stage,null).map(m=>m.value),[null,null]);
++  assert.deepEqual(badgeMetrics(agent.stage,null).map(m=>m.value),[0,0]);
+  }
+ });
+ 
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -1,5 +1,5 @@
+ import {renderAgentOrbit} from '../agents/orbit.js';
+-import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-refined-orbits';
++import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-badge-grid';
+ import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
+ import { renderAgentPanel } from "../agents/workspace.js?v=20261011-icon-placement";
+ import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from "../components/saved-search.js?v=20261016-review-fixes";
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -12,8 +12,8 @@
+ import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+ import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-orbit-controls";
+-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-refined-orbits";
++import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-badge-grid";
++import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-badge-grid";
+ import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
+ import {
+   decisionState,
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-label-clarity" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-badge-grid" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -254,6 +254,6 @@
+     </dialog>
+     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261017-orbit-controls"></script>
++    <script type="module" src="/src/app.js?v=20261017-badge-grid"></script>
+   </body>
+ </html>

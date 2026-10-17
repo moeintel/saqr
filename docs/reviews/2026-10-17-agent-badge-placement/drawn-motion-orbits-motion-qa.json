@@ -1,0 +1,1173 @@
+{
+  "motion": [
+    {
+      "layout": "compact",
+      "size": "1.4",
+      "index": 0,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "write-line first",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0.768146px"
+        },
+        {
+          "class": "write-line second",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "write-line third",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "writing-pen icon-accent",
+          "animation": "pen-writing",
+          "transform": "matrix(1, 0, 0, 1, -2.2286, -2)",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 73.0380859375,
+          "top": 1.577392578125,
+          "width": 50.81304931640625,
+          "height": 50.81298828125,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "write-line first",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "write-line second",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "write-line third",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.98639px"
+          },
+          {
+            "class": "writing-pen icon-accent",
+            "animation": "pen-writing",
+            "transform": "matrix(1, 0, 0, 1, -5.91486, 6.84159)",
+            "opacity": "1",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "size": "1.4",
+      "index": 1,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "source-link first",
+          "animation": "reveal-source",
+          "transform": "none",
+          "opacity": "0.260206",
+          "dash": "0.986392px"
+        },
+        {
+          "class": "source-link second",
+          "animation": "reveal-source",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "source-dot first icon-accent-fill",
+          "animation": "source-found",
+          "transform": "matrix(0.65, 0, 0, 0.65, 0, 0)",
+          "opacity": "0.2",
+          "dash": "0px"
+        },
+        {
+          "class": "source-dot second icon-accent-fill",
+          "animation": "source-found",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "scan-beam icon-accent",
+          "animation": "lens-scan",
+          "transform": "matrix(1, 0, 0, 1, 0, 0.871023)",
+          "opacity": "0.514318",
+          "dash": "0px"
+        },
+        {
+          "class": "found-source icon-accent-fill",
+          "animation": "source-found",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 73.03814697265625,
+          "top": 1.577392578125,
+          "width": 50.81292724609375,
+          "height": 50.81298828125,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "source-link first",
+            "animation": "reveal-source",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "source-link second",
+            "animation": "reveal-source",
+            "transform": "none",
+            "opacity": "0.937273",
+            "dash": "0.0836355px"
+          },
+          {
+            "class": "source-dot first icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "source-dot second icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(0.957421, 0, 0, 0.957421, 0, 0)",
+            "opacity": "0.902677",
+            "dash": "0px"
+          },
+          {
+            "class": "scan-beam icon-accent",
+            "animation": "lens-scan",
+            "transform": "matrix(1, 0, 0, 1, 0, 8.4749)",
+            "opacity": "0.8",
+            "dash": "0px"
+          },
+          {
+            "class": "found-source icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(0.674554, 0, 0, 0.674554, 0, 0)",
+            "opacity": "0.256124",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "size": "1.4",
+      "index": 2,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "verify-tick first icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "0",
+          "dash": "1px"
+        },
+        {
+          "class": "verify-tick second icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "verify-tick third icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 73.0380859375,
+          "top": 1.577392578125,
+          "width": 50.81298828125,
+          "height": 50.81298828125,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "verify-tick first icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "verify-tick second icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "0.980281",
+            "dash": "0.019719px"
+          },
+          {
+            "class": "verify-tick third icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "0.225192",
+            "dash": "0.774808px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "size": "1.4",
+      "index": 3,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "opening-flap",
+          "animation": "envelope-open",
+          "transform": "matrix(1, 0, 0, 0.887667, 0, 0)",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "letter-sheet",
+          "animation": "letter-reveal",
+          "transform": "matrix(1, 0, 0, 1, 0, 10)",
+          "opacity": "0",
+          "dash": "0px"
+        },
+        {
+          "class": "letter-line first icon-accent",
+          "animation": "letter-writing",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "1px"
+        },
+        {
+          "class": "letter-line second icon-accent",
+          "animation": "letter-writing",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "1px"
+        },
+        {
+          "class": "closed-flap",
+          "animation": "envelope-fold",
+          "transform": "none",
+          "opacity": "0.904561",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 73.03814697265625,
+          "top": 1.577392578125,
+          "width": 50.81298828125,
+          "height": 50.81298828125,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "opening-flap",
+            "animation": "envelope-open",
+            "transform": "matrix(1, 0, 0, -1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "letter-sheet",
+            "animation": "letter-reveal",
+            "transform": "matrix(1, 0, 0, 1, 0, -2)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "letter-line first icon-accent",
+            "animation": "letter-writing",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.147457px"
+          },
+          {
+            "class": "letter-line second icon-accent",
+            "animation": "letter-writing",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.557377px"
+          },
+          {
+            "class": "closed-flap",
+            "animation": "envelope-fold",
+            "transform": "none",
+            "opacity": "0",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "size": "1.4",
+      "index": 4,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "balance-beam",
+          "animation": "weigh-offers",
+          "transform": "matrix(0.999996, -0.00299575, 0.00299575, 0.999996, 0, 0)",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "offer-weight first icon-accent-fill",
+          "animation": "load-offer",
+          "transform": "matrix(0.414712, 0, 0, 0.414712, 0, 0)",
+          "opacity": "0.0245206",
+          "dash": "0px"
+        },
+        {
+          "class": "offer-weight second icon-accent-fill",
+          "animation": "load-offer",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "decision-check icon-accent",
+          "animation": "decision-verified",
+          "transform": "none",
+          "opacity": "0",
+          "dash": "1px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 73.03814697265625,
+          "top": 1.577392578125,
+          "width": 50.81298828125,
+          "height": 50.81298828125,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "balance-beam",
+            "animation": "weigh-offers",
+            "transform": "matrix(0.995119, 0.0986782, -0.0986782, 0.995119, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "offer-weight first icon-accent-fill",
+            "animation": "load-offer",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "offer-weight second icon-accent-fill",
+            "animation": "load-offer",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "decision-check icon-accent",
+            "animation": "decision-verified",
+            "transform": "none",
+            "opacity": "0",
+            "dash": "1px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "size": "1.25",
+      "index": 0,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "write-line first",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0.768086px"
+        },
+        {
+          "class": "write-line second",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "write-line third",
+          "animation": "write-stroke",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "writing-pen icon-accent",
+          "animation": "pen-writing",
+          "transform": "matrix(1, 0, 0, 1, -2.22797, -2)",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 65.22210693359375,
+          "top": 1.4178466796875,
+          "width": 45.37188720703125,
+          "height": 45.371917724609375,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "write-line first",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "write-line second",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "write-line third",
+            "animation": "write-stroke",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.986381px"
+          },
+          {
+            "class": "writing-pen icon-accent",
+            "animation": "pen-writing",
+            "transform": "matrix(1, 0, 0, 1, -5.9162, 6.84233)",
+            "opacity": "1",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "size": "1.25",
+      "index": 1,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "source-link first",
+          "animation": "reveal-source",
+          "transform": "none",
+          "opacity": "0.260201",
+          "dash": "0.986398px"
+        },
+        {
+          "class": "source-link second",
+          "animation": "reveal-source",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "source-dot first icon-accent-fill",
+          "animation": "source-found",
+          "transform": "matrix(0.65, 0, 0, 0.65, 0, 0)",
+          "opacity": "0.2",
+          "dash": "0px"
+        },
+        {
+          "class": "source-dot second icon-accent-fill",
+          "animation": "source-found",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "scan-beam icon-accent",
+          "animation": "lens-scan",
+          "transform": "matrix(1, 0, 0, 1, 0, 0.870912)",
+          "opacity": "0.514253",
+          "dash": "0px"
+        },
+        {
+          "class": "found-source icon-accent-fill",
+          "animation": "source-found",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 65.22216796875,
+          "top": 1.4178466796875,
+          "width": 45.371826171875,
+          "height": 45.3719482421875,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "source-link first",
+            "animation": "reveal-source",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "source-link second",
+            "animation": "reveal-source",
+            "transform": "none",
+            "opacity": "0.937266",
+            "dash": "0.0836456px"
+          },
+          {
+            "class": "source-dot first icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "source-dot second icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(0.957416, 0, 0, 0.957416, 0, 0)",
+            "opacity": "0.902666",
+            "dash": "0px"
+          },
+          {
+            "class": "scan-beam icon-accent",
+            "animation": "lens-scan",
+            "transform": "matrix(1, 0, 0, 1, 0, 8.47483)",
+            "opacity": "0.8",
+            "dash": "0px"
+          },
+          {
+            "class": "found-source icon-accent-fill",
+            "animation": "source-found",
+            "transform": "matrix(0.67455, 0, 0, 0.67455, 0, 0)",
+            "opacity": "0.256115",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "size": "1.25",
+      "index": 2,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "verify-tick first icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "0",
+          "dash": "1px"
+        },
+        {
+          "class": "verify-tick second icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "verify-tick third icon-accent",
+          "animation": "draw-check",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 65.22210693359375,
+          "top": 1.4178466796875,
+          "width": 45.37188720703125,
+          "height": 45.3719482421875,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "verify-tick first icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "verify-tick second icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "0.980214",
+            "dash": "0.0197857px"
+          },
+          {
+            "class": "verify-tick third icon-accent",
+            "animation": "draw-check",
+            "transform": "none",
+            "opacity": "0.224964",
+            "dash": "0.775036px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "size": "1.25",
+      "index": 3,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "opening-flap",
+          "animation": "envelope-open",
+          "transform": "matrix(1, 0, 0, 0.887634, 0, 0)",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "letter-sheet",
+          "animation": "letter-reveal",
+          "transform": "matrix(1, 0, 0, 1, 0, 10)",
+          "opacity": "0",
+          "dash": "0px"
+        },
+        {
+          "class": "letter-line first icon-accent",
+          "animation": "letter-writing",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "1px"
+        },
+        {
+          "class": "letter-line second icon-accent",
+          "animation": "letter-writing",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "1px"
+        },
+        {
+          "class": "closed-flap",
+          "animation": "envelope-fold",
+          "transform": "none",
+          "opacity": "0.904533",
+          "dash": "0px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 65.22210693359375,
+          "top": 1.4178466796875,
+          "width": 45.371917724609375,
+          "height": 45.3719482421875,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "opening-flap",
+            "animation": "envelope-open",
+            "transform": "matrix(1, 0, 0, -1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "letter-sheet",
+            "animation": "letter-reveal",
+            "transform": "matrix(1, 0, 0, 1, 0, -2)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "letter-line first icon-accent",
+            "animation": "letter-writing",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.147384px"
+          },
+          {
+            "class": "letter-line second icon-accent",
+            "animation": "letter-writing",
+            "transform": "none",
+            "opacity": "1",
+            "dash": "0.557268px"
+          },
+          {
+            "class": "closed-flap",
+            "animation": "envelope-fold",
+            "transform": "none",
+            "opacity": "0",
+            "dash": "0px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "size": "1.25",
+      "index": 4,
+      "rootFixed": true,
+      "partsChanged": true,
+      "first": [
+        {
+          "class": "balance-beam",
+          "animation": "weigh-offers",
+          "transform": "matrix(0.999996, -0.00299306, 0.00299306, 0.999996, 0, 0)",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "offer-weight first icon-accent-fill",
+          "animation": "load-offer",
+          "transform": "matrix(0.414699, 0, 0, 0.414699, 0, 0)",
+          "opacity": "0.0244986",
+          "dash": "0px"
+        },
+        {
+          "class": "offer-weight second icon-accent-fill",
+          "animation": "load-offer",
+          "transform": "none",
+          "opacity": "1",
+          "dash": "0px"
+        },
+        {
+          "class": "decision-check icon-accent",
+          "animation": "decision-verified",
+          "transform": "none",
+          "opacity": "0",
+          "dash": "1px"
+        }
+      ],
+      "later": {
+        "root": {
+          "left": 65.22209167480469,
+          "top": 1.4178466796875,
+          "width": 45.371917724609375,
+          "height": 45.3719482421875,
+          "transform": "none"
+        },
+        "parts": [
+          {
+            "class": "balance-beam",
+            "animation": "weigh-offers",
+            "transform": "matrix(0.995119, 0.0986778, -0.0986778, 0.995119, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "offer-weight first icon-accent-fill",
+            "animation": "load-offer",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "offer-weight second icon-accent-fill",
+            "animation": "load-offer",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "opacity": "1",
+            "dash": "0px"
+          },
+          {
+            "class": "decision-check icon-accent",
+            "animation": "decision-verified",
+            "transform": "none",
+            "opacity": "0",
+            "dash": "1px"
+          }
+        ]
+      },
+      "alignment": true,
+      "fit": true,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "finalTimingCheck": [
+    {
+      "index": 0,
+      "early": [
+        {
+          "class": "write-line first",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "write-line second",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "write-line third",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "writing-pen icon-accent",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        }
+      ],
+      "late": [
+        {
+          "class": "write-line first",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "write-line second",
+          "dash": "0.194447px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "write-line third",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "writing-pen icon-accent",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        }
+      ],
+      "inkChanges": true,
+      "delayedPartsStartCorrectly": true,
+      "frameFixed": true,
+      "pass": true
+    },
+    {
+      "index": 1,
+      "early": [
+        {
+          "class": "source-link first",
+          "dash": "1px",
+          "opacity": "0.25",
+          "fill": "both"
+        },
+        {
+          "class": "source-link second",
+          "dash": "1px",
+          "opacity": "0.25",
+          "fill": "both"
+        },
+        {
+          "class": "source-dot first icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.2",
+          "fill": "both"
+        },
+        {
+          "class": "source-dot second icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.2",
+          "fill": "both"
+        },
+        {
+          "class": "scan-beam icon-accent",
+          "dash": "0px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "found-source icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.2",
+          "fill": "both"
+        }
+      ],
+      "late": [
+        {
+          "class": "source-link first",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "source-link second",
+          "dash": "0.49993px",
+          "opacity": "0.625052",
+          "fill": "both"
+        },
+        {
+          "class": "source-dot first icon-accent-fill",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "source-dot second icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.465569",
+          "fill": "both"
+        },
+        {
+          "class": "scan-beam icon-accent",
+          "dash": "0px",
+          "opacity": "0.8",
+          "fill": "both"
+        },
+        {
+          "class": "found-source icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.2",
+          "fill": "both"
+        }
+      ],
+      "inkChanges": true,
+      "delayedPartsStartCorrectly": true,
+      "frameFixed": true,
+      "pass": true
+    },
+    {
+      "index": 2,
+      "early": [
+        {
+          "class": "verify-tick first icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "verify-tick second icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "verify-tick third icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        }
+      ],
+      "late": [
+        {
+          "class": "verify-tick first icon-accent",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "verify-tick second icon-accent",
+          "dash": "0.426531px",
+          "opacity": "0.573469",
+          "fill": "both"
+        },
+        {
+          "class": "verify-tick third icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        }
+      ],
+      "inkChanges": true,
+      "delayedPartsStartCorrectly": true,
+      "frameFixed": true,
+      "pass": true
+    },
+    {
+      "index": 3,
+      "early": [
+        {
+          "class": "opening-flap",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "letter-sheet",
+          "dash": "0px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "letter-line first icon-accent",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "letter-line second icon-accent",
+          "dash": "1px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "closed-flap",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        }
+      ],
+      "late": [
+        {
+          "class": "opening-flap",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "letter-sheet",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "letter-line first icon-accent",
+          "dash": "0.668014px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "letter-line second icon-accent",
+          "dash": "0.964455px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "closed-flap",
+          "dash": "0px",
+          "opacity": "0",
+          "fill": "both"
+        }
+      ],
+      "inkChanges": true,
+      "delayedPartsStartCorrectly": true,
+      "frameFixed": true,
+      "pass": true
+    },
+    {
+      "index": 4,
+      "early": [
+        {
+          "class": "balance-beam",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "offer-weight first icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "offer-weight second icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0",
+          "fill": "both"
+        },
+        {
+          "class": "decision-check icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        }
+      ],
+      "late": [
+        {
+          "class": "balance-beam",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "offer-weight first icon-accent-fill",
+          "dash": "0px",
+          "opacity": "1",
+          "fill": "both"
+        },
+        {
+          "class": "offer-weight second icon-accent-fill",
+          "dash": "0px",
+          "opacity": "0.975581",
+          "fill": "both"
+        },
+        {
+          "class": "decision-check icon-accent",
+          "dash": "1px",
+          "opacity": "0",
+          "fill": "both"
+        }
+      ],
+      "inkChanges": true,
+      "delayedPartsStartCorrectly": true,
+      "frameFixed": true,
+      "pass": true
+    }
+  ],
+  "reducedMotionPass": true
+}

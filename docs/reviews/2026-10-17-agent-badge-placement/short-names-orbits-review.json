@@ -1,0 +1,144 @@
+{
+  "status": "separate editable review; live product and formal specialist names unchanged",
+  "request": "Remove the word AGENT from the badge names.",
+  "before_after": {
+    "Sourcing Brief Agent": "Sourcing Brief",
+    "Market Research Agent": "Market Research",
+    "Qualification Agent": "Qualification",
+    "Outreach & Negotiation Agent": "Outreach & Negotiation",
+    "Commercial Intelligence Agent": "Commercial Intelligence"
+  },
+  "representations": [
+    "Compact Orbit badge headings and accessible labels",
+    "Original Orbit badge headings and accessible labels",
+    "Optional Command context badges"
+  ],
+  "preserved": [
+    "Previous preview",
+    "All CSS and assets",
+    "Footer layout, font sizes, values, states, colors and hover motion",
+    "Live product and formal proposal role names",
+    "Preexisting AGENTS.md edit"
+  ],
+  "qa_inventory": [
+    "All five shortened labels in both Orbits at 125% and 140%",
+    "Accessible labels match visible names",
+    "No heading clipping or overlap with metrics; footer fits badge",
+    "Visual review of both Orbit layouts",
+    "Command context, scale/layout switches and hover remain working"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "layout": "compact",
+        "size": "1.25",
+        "checks": [
+          {
+            "text": "Sourcing Brief",
+            "pass": true
+          },
+          {
+            "text": "Market Research",
+            "pass": true
+          },
+          {
+            "text": "Qualification",
+            "pass": true
+          },
+          {
+            "text": "Outreach & Negotiation",
+            "pass": true
+          },
+          {
+            "text": "Commercial Intelligence",
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "layout": "compact",
+        "size": "1.4",
+        "checks": [
+          {
+            "text": "Sourcing Brief",
+            "pass": true
+          },
+          {
+            "text": "Market Research",
+            "pass": true
+          },
+          {
+            "text": "Qualification",
+            "pass": true
+          },
+          {
+            "text": "Outreach & Negotiation",
+            "pass": true
+          },
+          {
+            "text": "Commercial Intelligence",
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "layout": "original",
+        "size": "1.25",
+        "checks": [
+          {
+            "text": "Sourcing Brief",
+            "pass": true
+          },
+          {
+            "text": "Market Research",
+            "pass": true
+          },
+          {
+            "text": "Qualification",
+            "pass": true
+          },
+          {
+            "text": "Outreach & Negotiation",
+            "pass": true
+          },
+          {
+            "text": "Commercial Intelligence",
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      {
+        "layout": "original",
+        "size": "1.4",
+        "checks": [
+          {
+            "text": "Sourcing Brief",
+            "pass": true
+          },
+          {
+            "text": "Market Research",
+            "pass": true
+          },
+          {
+            "text": "Qualification",
+            "pass": true
+          },
+          {
+            "text": "Outreach & Negotiation",
+            "pass": true
+          },
+          {
+            "text": "Commercial Intelligence",
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "pass": true
+  }
+}

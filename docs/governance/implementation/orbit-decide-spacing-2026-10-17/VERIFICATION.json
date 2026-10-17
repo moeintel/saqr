@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "changed_files": {
+    "web/src/agents/orbit.css": "c6d1e0a615fa15b4272a7f74ff9026fe58aa82ab7e58124fe3da6351fca61082",
+    "web/src/index.html": "70a7ee22b685f89ae42776f537494886fbaa15e327c8c4cd760e783216838b7a"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/tests/agent-orbit.test.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "change": "DECIDE only: heading x60\u219252; other headings and columns stay at their prior positions.",
+  "visual_gap": "05\u2192DECIDE text gap about5.32px; shared header centerline retained.",
+  "checks": {
+    "desktop_cards": 30,
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "overlap_or_clipping": false,
+    "avatar_boundary_preserved": true,
+    "light_dark_review": "passed",
+    "workspace_launch_clicks": 2,
+    "browser_errors": [],
+    "focused_tests": 25,
+    "frontend_tests": 400,
+    "frontend_check": "passed",
+    "frontend_build": "passed"
+  },
+  "backend_checks": "Not applicable: one CSS position rule and cache version only.",
+  "exclusions": [
+    "Other step headings, number/title/main-icon sizes and positions",
+    "Caption, vertical metrics, status/autonomy, edit/plug/dot column and hover/press",
+    "Avatar, falcon, badge/Orbit geometry, control behavior, data/permissions",
+    "Backend/API/schema, controlled viewer, unrelated changes, phone/tablet, PDFs and commits"
+  ]
+}

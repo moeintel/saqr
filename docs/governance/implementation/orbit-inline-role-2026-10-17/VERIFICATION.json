@@ -1,0 +1,83 @@
+{
+  "status": "Passed",
+  "source_sha256": {
+    "web/src/agents/orbit.css": "335c48f014cbc04e912a62a9f56f6da6e77af8db53506d6f0c4341ccf7e1f4e2",
+    "web/src/agents/orbit.js": "73d0c72f534d043613a9c68a2b0438dbc483fd48a310b3b249117a34243e489b",
+    "web/src/app.js": "182cb895f11ec0cb86167deba238f179fd7533ecf668b3234b116200662421dd",
+    "web/src/cases/desk.js": "3b518d0f68ac6338fc33a14bc213e428894b398dd78753ed5e1cb9ac64187d9f",
+    "web/src/index.html": "1ff0a4e54b1787363600cd89c33a1fed43174dff420ef2e06ce8921871e3106c"
+  },
+  "preserved_files": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "focused_tests": 24,
+    "frontend_tests": 399,
+    "frontend_check": "Passed",
+    "frontend_build": "Passed",
+    "backend": "Not applicable"
+  },
+  "browser": {
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "header_order": [
+      "step number",
+      "step title",
+      "main icon at right corner"
+    ],
+    "header_centerline": "Matched within 0.1px",
+    "number_centered_over_avatar": true,
+    "right_icon_column": "Main icon, edit SVG and plug share x-center 138px",
+    "main_icon_right_inset_px": 4,
+    "badge_size_before_scale": [
+      156,
+      130
+    ],
+    "badge_height_reduction_px": 20,
+    "main_icon_size_px": 28,
+    "edit_target_px": [
+      28,
+      24
+    ],
+    "stress_cases": 86,
+    "native_interaction_checks": 12,
+    "dark": "Passed",
+    "visible_focus": "Passed",
+    "main_role_motion": "Preserved",
+    "plugs": "Static",
+    "errors": []
+  },
+  "reports": [
+    "desktop-fit.json",
+    "stress.json",
+    "interactions.json",
+    "visual-states.json",
+    "dark-fit.json",
+    "browser-errors.json"
+  ],
+  "screenshots": [
+    "compact.png",
+    "original.png",
+    "dark.png",
+    "viewport.png"
+  ],
+  "diff_review": "Five source files reviewed against the direct user request and two header-placement clarifications. Geometry height synchronizes to the 130px badge; app/desk/index changes are asset references. Other roles, data, palettes, drawings, behaviors and working edits preserved.",
+  "notes": [
+    "128px falcon size and opacity preserved; vertical position moved up to fit the shorter card.",
+    "Plain status, larger labels and aligned section edges from the preceding request remain.",
+    "Dark state staged in the isolated QA browser; saved preferences untouched.",
+    "QA browser closed; product servers retained."
+  ],
+  "limitations": "Desktop verification only; no production readiness claim."
+}

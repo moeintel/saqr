@@ -1,0 +1,185 @@
+{
+  "motionAudit": [
+    {
+      "layout": "compact",
+      "stage": "brief",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "write-stroke",
+        "write-stroke",
+        "write-stroke",
+        "pen-writing"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "stage": "research",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "reveal-source",
+        "reveal-source",
+        "source-found",
+        "source-found",
+        "lens-scan",
+        "source-found"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "stage": "qualification",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "draw-check",
+        "draw-check",
+        "draw-check"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "stage": "outreach",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "envelope-open",
+        "letter-reveal",
+        "letter-writing",
+        "letter-writing",
+        "envelope-fold"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "compact",
+      "stage": "comparison",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "weigh-offers",
+        "load-offer",
+        "load-offer",
+        "decision-verified"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "stage": "brief",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "write-stroke",
+        "write-stroke",
+        "write-stroke",
+        "pen-writing"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "stage": "research",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "reveal-source",
+        "reveal-source",
+        "source-found",
+        "source-found",
+        "lens-scan",
+        "source-found"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "stage": "qualification",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "draw-check",
+        "draw-check",
+        "draw-check"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "stage": "outreach",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "envelope-open",
+        "letter-reveal",
+        "letter-writing",
+        "letter-writing",
+        "envelope-fold"
+      ],
+      "pass": true
+    },
+    {
+      "layout": "original",
+      "stage": "comparison",
+      "hover": true,
+      "cardTransform": "none",
+      "animatedParts": [
+        "weigh-offers",
+        "load-offer",
+        "load-offer",
+        "decision-verified"
+      ],
+      "pass": true
+    }
+  ],
+  "visualChecks": [
+    {
+      "state": "dark-fit",
+      "pass": true
+    },
+    {
+      "state": "hover",
+      "connected": true,
+      "paint": "linear-gradient(155deg, color(srgb 1 0.992157 0.972549 / 0.62), color(srgb 0.643137 0.403922 0.196078 / 0.07))",
+      "transform": "none",
+      "roleAnimations": [
+        "weigh-offers",
+        "load-offer",
+        "load-offer",
+        "decision-verified"
+      ],
+      "pass": true
+    },
+    {
+      "state": "internal-motion",
+      "before": "matrix(1, 0, 0, 1, 0, 0)",
+      "after": "matrix(0.992587, -0.121535, 0.121535, 0.992587, 0, 0)",
+      "pass": true
+    },
+    {
+      "state": "OS-reduced-motion",
+      "connected": true,
+      "still": true,
+      "paint": "linear-gradient(155deg, color(srgb 1 0.992157 0.972549 / 0.62), color(srgb 0.643137 0.403922 0.196078 / 0.07))",
+      "transform": "none",
+      "pass": true
+    },
+    {
+      "state": "Quiet",
+      "quiet": true,
+      "still": true,
+      "pass": true
+    },
+    {
+      "state": "keyboard-focus",
+      "info": "autonomy",
+      "stage": "comparison",
+      "focus": true,
+      "outline": "solid",
+      "pass": true
+    }
+  ]
+}

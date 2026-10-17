@@ -1,0 +1,192 @@
+/* Approved refined-orbits.html. Desktop presentation only; one live badge set. */
+.agent-orbit-viewport{--orbit-paper:var(--paper);position:relative;width:100%;max-width:1100px;margin:0 auto 20px;overflow:hidden;border:1px solid #d1c8b6;border-radius:20px;background:var(--orbit-paper);box-shadow:0 18px 46px #19314008,inset 0 1px 0 #fffdf750}
+.agent-orbit{--orbit-scale:1;--orbit-height:var(--compact-height);--active-color:#957e5c;position:relative;width:968px;height:calc(var(--orbit-height)*var(--orbit-scale));font-family:SaqrIntroSans,Arial,sans-serif}
+.agent-orbit>.orbit-layer,.agent-orbit>.staff-grid{position:absolute;left:0;top:0;width:968px;height:var(--orbit-height);transform:scale(var(--orbit-scale));transform-origin:top left}
+.agent-orbit>.staff-grid{display:block;gap:0;pointer-events:none}
+.agent-orbit .orbit-layer{pointer-events:none}
+.agent-orbit .orbit-layer[data-orbit-layout=original]{display:none}
+html[data-agent-orbit=original] .agent-orbit{--orbit-height:var(--original-height)}
+html[data-agent-orbit=original] .agent-orbit .orbit-layer[data-orbit-layout=original]{display:block}
+html[data-agent-orbit=original] .agent-orbit .orbit-layer[data-orbit-layout=compact]{display:none}
+.agent-orbit .orbit-node{position:absolute;left:var(--compact-x);top:var(--compact-y);width:218.4px;height:210px;pointer-events:auto}
+html[data-agent-orbit=original] .agent-orbit .orbit-node{left:var(--original-x);top:var(--original-y)}
+.agent-orbit .orbit-network{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.agent-orbit .orbit-track{fill:none;stroke:#ac9e84;stroke-width:.95;opacity:.72}
+.agent-orbit .orbit-shimmer{fill:none;stroke:#92744b;stroke-linecap:round;stroke-dashoffset:0}
+.agent-orbit .orbit-shimmer.trail{stroke-width:3.2;stroke-dasharray:72 928;opacity:.12}
+.agent-orbit .orbit-shimmer.tip{stroke-width:1.65;stroke-dasharray:30 970;opacity:.88}
+.agent-orbit .connection{fill:none;stroke:#819598;stroke-width:1.1;stroke-linecap:round;opacity:.8;transition:stroke .35s,opacity .35s,stroke-width .35s}
+.agent-orbit .orbit-spoke{fill:none;stroke:#8a9c9f;stroke-width:.85;stroke-linecap:round;opacity:.52;transition:stroke .35s,opacity .35s}
+.agent-orbit .port{fill:var(--orbit-paper);stroke:#829397;stroke-width:1.05;opacity:.88;transition:stroke .35s,opacity .35s}
+.agent-orbit .link-shimmer{fill:none;stroke:#92744b;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:15 85;stroke-dashoffset:18;opacity:0}
+.agent-orbit .hub-finish{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.agent-orbit .hub-glint{fill:none;stroke:#92744b;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:85 915;stroke-dashoffset:0;opacity:.82}
+.agent-orbit.has-focus .connection:not(.is-focused){opacity:.48}
+.agent-orbit.has-focus .orbit-spoke:not(.is-focused){opacity:.3}
+.agent-orbit .connection.is-focused{stroke:var(--route-color);stroke-width:1.4;opacity:.9}
+.agent-orbit .orbit-spoke.is-focused{stroke:var(--route-color);opacity:.72}
+.agent-orbit .port.is-focused{stroke:var(--route-color);opacity:1}
+.agent-orbit .team-center{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #b7aa90;border-radius:50%;background:linear-gradient(150deg,color-mix(in srgb,var(--orbit-paper) 40%,var(--white)),var(--orbit-paper) 68%,color-mix(in srgb,var(--orbit-paper) 94%,#aa9776));color:var(--ink);box-shadow:0 6px 20px #19314008,inset 0 1px 0 #fffdf930,0 0 0 4px var(--orbit-paper);transition:border-color .4s}
+.agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 38%,#c7bda7)}
+.agent-orbit .team-center::before{content:'';position:absolute;inset:6px;border:1px solid #a89a7d24;border-radius:inherit;pointer-events:none}
+.agent-orbit .team-center::after{display:none}
+.agent-orbit .hub-seal{display:block;width:24px;height:24px;margin:0 0 8px;opacity:.68}
+.agent-orbit .hub-seal img{display:block;width:100%;height:100%;object-fit:contain}
+.agent-orbit .team-center .team-word{font:500 8px/10px SaqrIntroSans,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.agent-orbit .team-center strong{font:500 22px/1.14 SaqrIntroSans,Arial,sans-serif;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.agent-orbit .team-center small{font:400 7px/9px SaqrIntroSans,Arial,sans-serif;letter-spacing:.08em;margin:10px 0 0;color:var(--muted)}
+.agent-orbit [data-orbit-layout=compact] .team-center{border-radius:24px}
+.agent-orbit [data-orbit-layout=compact] .team-center::before{inset:3px}
+.agent-orbit [data-orbit-layout=compact] .hub-seal{position:absolute;left:14px;top:13px;width:18px;height:18px;margin:0;opacity:.55}
+.agent-orbit [data-orbit-layout=compact] .team-word{font-size:6.5px;line-height:8px;margin:0;letter-spacing:.2em}
+.agent-orbit [data-orbit-layout=compact] .team-center strong{font-size:12px;line-height:14px;margin:1px 0;letter-spacing:-.02em}
+.agent-orbit [data-orbit-layout=compact] .team-center small{font-size:5.8px;line-height:7px;margin:0;letter-spacing:.06em}
+/* Narrow desktop canvas before the shared 140% scale. */
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:156px;height:150px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;outline:.5px solid color-mix(in srgb,var(--badge-stat-ink) 13%,var(--orbit-paper));outline-offset:-.5px;border-radius:10px!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:none!important;--status-ink:#315b86}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{content:'';position:absolute;inset:0;width:auto;height:auto;display:block;pointer-events:none;z-index:0;border-radius:inherit;opacity:0;background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--badge-stat-ink) 15%,transparent),transparent 65%),linear-gradient(145deg,color-mix(in srgb,var(--white) 65%,var(--orbit-paper)),color-mix(in srgb,var(--badge-stat-ink) 7%,var(--orbit-paper)));box-shadow:0 12px 26px -17px color-mix(in srgb,var(--badge-stat-ink) 42%,transparent),inset 0 0 0 .6px color-mix(in srgb,var(--badge-stat-ink) 23%,var(--orbit-paper)),inset 0 1px 0 color-mix(in srgb,var(--white) 85%,transparent)}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#276746}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Stopped]{--status-ink:#914657}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you']{--status-ink:#7a4d0b}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Working]{--status-ink:#28766d}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Unavailable]{--status-ink:#914657}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Waiting],html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Queued]{--status-ink:#7a4d0b}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id{position:absolute;left:0;top:0;width:128px;height:128px;pointer-events:none;z-index:0}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id i{display:block;position:absolute;left:-10px;top:13px;width:128px;height:128px;background:var(--ink);opacity:.08;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:4px;top:4px;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.25}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:50px;top:5px;width:32px;height:32px;display:block;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 25%,var(--orbit-paper))}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:4px;top:46px;width:52px;height:64px;pointer-events:none;z-index:1}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .specialist-avatar.compact-photo,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo img{width:52px;height:64px;display:flex;align-items:flex-end;justify-content:center;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:60px;top:44px;width:90px;height:76px;display:grid;grid-template-rows:18px 14px 19px;align-content:space-between;gap:0;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0;min-height:0;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:static;display:contents}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{--metric-extra-digits:max(0,calc(var(--metric-digits,1) - 1));position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:4px;width:100%;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:flex;align-items:baseline;flex-wrap:nowrap;gap:1.5px;min-width:0;white-space:nowrap}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 clamp(6.2px,calc(12.5px - 2.5px * var(--metric-extra-digits)),12.5px)/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 clamp(3.8px,calc(5px - .5px * var(--metric-extra-digits)),5px)/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:0;padding:0;white-space:nowrap;font:400 7px/1.3 BadgeLilita,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:block}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:4px;top:114px;width:146px;min-height:15px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:end;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-work{display:flex;align-items:center;align-self:start;flex:none;width:52px;max-width:52px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .work-label{display:flex;align-items:center;justify-content:flex-start;gap:1px;width:100%;height:15px;min-height:15px;padding:1px 2px;box-sizing:border-box;border:.5px solid color-mix(in srgb,var(--status-ink) 30%,var(--orbit-paper));border-radius:2.5px;background:color-mix(in srgb,var(--status-ink) 14%,var(--orbit-paper));color:var(--status-ink)!important;font:400 7px/1 BadgeLilita,Arial,sans-serif;text-transform:uppercase;white-space:nowrap}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state=Unavailable],[data-work-state='Saved state']) .work-label>span:last-child{font-size:6px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark svg{width:10px;height:10px;flex:none;--saqr-icon-ink:var(--status-ink);--saqr-icon-accent:color-mix(in srgb,var(--status-ink) 80%,var(--ink))}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-autonomy{display:flex;align-items:center;justify-content:flex-end;justify-self:end;justify-items:start;align-content:center;gap:0;min-width:0;color:var(--muted);font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value{display:flex;align-items:flex-end;flex-direction:row-reverse;flex-wrap:nowrap;gap:3px;white-space:nowrap}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots{display:flex;align-items:center;gap:2px;flex:none}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i{width:5px;height:5px;box-sizing:border-box;flex:none;border:.5px solid #6e7c86;border-radius:50%;background:transparent}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i.on{background:#526572;border-color:#526572}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value>strong{font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted);white-space:nowrap}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon{position:absolute;left:auto;top:12px;right:0;bottom:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.65;z-index:3}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon svg{width:13px;height:13px;transform-origin:center}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon:is(:hover,:focus-visible){opacity:1}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools{position:absolute;left:auto;right:8px;top:38px;width:44px;min-height:12px;display:flex;align-items:center;justify-content:center;z-index:3}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools>button{display:flex;align-items:center;justify-content:center;min-height:12px!important;width:44px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-caption{display:none}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:2px;width:100%;white-space:nowrap}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value>span:last-child{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:baseline;gap:1px;font:400 5px/1.2 SaqrIntroSans,Arial,sans-serif}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{grid-column:2;grid-row:1;display:flex;width:12px;height:12px;flex:none;color:var(--muted);--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools small{font:400 4px/1.2 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch{position:absolute;inset:0;display:block;width:156px;height:150px;z-index:2;outline-offset:4px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::before,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::after{display:none!important}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within)::before{opacity:1}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button:focus-visible{outline:1px solid var(--badge-stat-ink)!important;outline-offset:3px}
+.pa-orbit-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.project-appearance .pa-orbit-choices button{text-align:left;padding:9px 10px;border:1px solid var(--color-line);border-radius:5px;background:var(--color-surface)}
+.project-appearance .pa-orbit-choices button[aria-pressed=true]{border-color:var(--color-ink);background:color-mix(in srgb,var(--color-ink) 6%,var(--color-surface))}
+.pa-orbit-choices strong,.pa-orbit-choices small{display:block}
+.pa-orbit-choices strong{font-size:11px}.pa-orbit-choices small{font-size:9px;line-height:1.4;margin-top:4px;color:var(--color-muted)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) .agent-orbit .staff-badge::before{transition:opacity 180ms ease!important}
+ html:not(.reduced-motion) .agent-orbit .orbit-shimmer{animation:orbit-light 28s linear infinite!important}
+ html:not(.reduced-motion) .agent-orbit .hub-glint{animation:orbit-light 34s linear infinite!important}
+ html:not(.reduced-motion) .agent-orbit .link-shimmer{animation:refined-link-light 16s linear infinite!important;animation-delay:calc(var(--order)*3.2s)!important;animation-fill-mode:both!important}
+}
+@keyframes orbit-light{to{stroke-dashoffset:-1000}}
+@keyframes refined-link-light{0%{opacity:0;stroke-dashoffset:18}2%{opacity:.88}17%{opacity:.88;stroke-dashoffset:-100}19%,100%{opacity:0;stroke-dashoffset:-100}}
+html.reduced-motion .agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}
+html.reduced-motion .agent-orbit .staff-badge *,html.reduced-motion .agent-orbit :is(.connection,.orbit-spoke,.port,.team-center){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}.agent-orbit *, .agent-orbit *::after{animation:none!important;transition:none!important}}
+html[data-appearance=dark] .agent-orbit-viewport{border-color:#645f52;box-shadow:none}
+html[data-appearance=dark] .agent-orbit .hub-seal img{filter:brightness(1.7)}
+html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge{--status-ink:#8eaed1}
+html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#7db493}
+html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state=Stopped],[data-work-state=Unavailable]){--status-ink:#d18e9e}
+html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state='Needs you'],[data-work-state=Waiting],[data-work-state=Queued]){--status-ink:#ceaa6b}
+
+/* Approved role drawings animate their internal parts. */
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon svg.role-drawing{position:static;inset:auto;display:block;width:32px;height:32px;overflow:visible}
+.role-drawing .icon-accent{stroke:var(--icon-accent)}
+.role-drawing .icon-accent-fill{fill:var(--icon-accent);stroke:var(--icon-accent)}
+.role-drawing .write-line,.role-drawing .source-link,.role-drawing .verify-tick,.role-drawing .letter-line,.role-drawing .decision-check{stroke-dasharray:1;stroke-dashoffset:0}
+.role-drawing .writing-pen{transform-origin:16px 15px}
+.role-drawing .scan-beam{opacity:0}
+.role-drawing .lens-data{opacity:.5}
+.role-drawing .source-dot,.role-drawing .found-source,.role-drawing .offer-weight{transform-box:fill-box;transform-origin:center}
+.role-drawing .opening-flap{transform-origin:16px 11px}
+.role-drawing .letter-sheet{opacity:0}
+.role-drawing .balance-beam{transform-origin:16px 10px}
+
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line{animation:write-stroke 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line.second{animation-delay:.65s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line.third{animation-delay:1.25s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .writing-pen{animation:pen-writing 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .scan-beam{animation:lens-scan 2.8s linear infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-link{animation:reveal-source 2.8s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-link.second{animation-delay:.5s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-dot,html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .found-source{animation:source-found 2.8s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-dot.second{animation-delay:.5s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .found-source{animation-delay:.9s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick{animation:draw-check 2.8s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick.second{animation-delay:.4s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick.third{animation-delay:.8s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .opening-flap{animation:envelope-open 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .closed-flap{animation:envelope-fold 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-sheet{animation:letter-reveal 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-line{animation:letter-writing 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-line.second{animation-delay:.2s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .balance-beam{animation:weigh-offers 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .offer-weight{animation:load-offer 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .offer-weight.second{animation-delay:.5s!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .decision-check{animation:decision-verified 3s ease-in-out infinite!important}
+ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .role-drawing *{animation-fill-mode:both!important}
+}
+@keyframes write-stroke{0%,5%{stroke-dashoffset:1}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes pen-writing{0%{transform:translate(-8px,-2px)}20%{transform:translate(1px,-2px)}25%{transform:translate(-8px,3px)}45%{transform:translate(1px,3px)}50%{transform:translate(-8px,8px)}65%{transform:translate(-1px,8px)}75%,90%{transform:translate(0,0)}100%{transform:translate(-8px,-2px)}}
+@keyframes lens-scan{0%,8%{opacity:0;transform:translateY(0)}15%{opacity:.8}70%{opacity:.8;transform:translateY(12px)}80%,100%{opacity:0;transform:translateY(12px)}}
+@keyframes reveal-source{0%,10%{stroke-dashoffset:1;opacity:.25}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:.25}}
+@keyframes source-found{0%,15%{opacity:.2;transform:scale(.65)}40%,80%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.65)}}
+@keyframes draw-check{0%,15%{stroke-dashoffset:1;opacity:0}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes envelope-open{0%,8%{transform:scaleY(1)}30%,75%{transform:scaleY(-1)}95%,100%{transform:scaleY(1)}}
+@keyframes envelope-fold{0%,8%,95%,100%{opacity:1}25%,80%{opacity:0}}
+@keyframes letter-reveal{0%,18%{opacity:0;transform:translateY(10px)}40%,70%{opacity:1;transform:translateY(-2px)}90%,100%{opacity:0;transform:translateY(10px)}}
+@keyframes letter-writing{0%,30%{stroke-dashoffset:1}55%,75%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:1}}
+@keyframes weigh-offers{0%,10%{transform:rotate(0)}25%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}65%,90%{transform:rotate(0)}100%{transform:rotate(0)}}
+@keyframes load-offer{0%,10%{opacity:0;transform:scale(.4)}25%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+@keyframes decision-verified{0%,50%{stroke-dashoffset:1;opacity:0}70%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
+@media(prefers-reduced-motion:reduce){.role-drawing *{animation:none!important}.role-drawing .scan-beam{opacity:0}.role-drawing .letter-sheet{opacity:0}}
+
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you'] .state-mark::after{display:none}
+
+/* Atlas images have large internal bounds; native buttons own hit testing. */
+.agent-orbit svg,.agent-orbit svg *{pointer-events:none!important}
+
+/* Preserve the focused workspace transition after wrapping the old staff grid. */
+html[data-agent-focus=true] .command-specialists>.agent-orbit-viewport{display:none!important}
+/* Existing badge inspectors remain reachable in the focused workspace. */
+html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
+html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
+
+/* Same saved layout choice, inside the agent panel. */
+.command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;align-items:center;gap:16px}
+.orbit-layout-controls{position:absolute;top:12px;right:14px;z-index:5;display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:7px;flex:none}
+html[data-visual-style] .editorial-v2 .orbit-layout-controls button{min-height:28px;padding:6px 11px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:var(--muted);font:500 10px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+html[data-visual-style] .editorial-v2 .orbit-layout-controls button[aria-pressed=true]{background:var(--workspace-brand-ink);color:#fff}
+html[data-visual-style] .editorial-v2 .orbit-layout-controls button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.orbit-layout-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Shared section typography uses the existing brand face. */
+html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:500 21px/1.25 SaqrWordmark,Georgia,serif;letter-spacing:-.015em;text-transform:none}
+html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-map-title{margin:24px 30px 14px}

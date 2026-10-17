@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: both approved placements fit the board and retain specialist order
+ok 1 - both approved placements fit the board and retain specialist order
+  ---
+  duration_ms: 0.926834
+  type: 'test'
+  ...
+# Subtest: two decorative Orbit options share exactly one live set of controls and unique masks
+ok 2 - two decorative Orbit options share exactly one live set of controls and unique masks
+  ---
+  duration_ms: 2.008834
+  type: 'test'
+  ...
+# Subtest: approved badge order keeps steps, original role captions and actionable saved figures
+ok 3 - approved badge order keeps steps, original role captions and actionable saved figures
+  ---
+  duration_ms: 0.587667
+  type: 'test'
+  ...
+# Subtest: the five-agent section has two corner layout buttons without duplicating badges
+ok 4 - the five-agent section has two corner layout buttons without duplicating badges
+  ---
+  duration_ms: 1.330917
+  type: 'test'
+  ...
+# Subtest: the dialog adapter retains profile reading scales and sends only supported profile fields
+ok 5 - the dialog adapter retains profile reading scales and sends only supported profile fields
+  ---
+  duration_ms: 0.811583
+  type: 'test'
+  ...
+# Subtest: falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+ok 6 - falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+  ---
+  duration_ms: 0.345792
+  type: 'test'
+  ...
+# Subtest: palette, density, System and OS reduced motion apply without changing sidebar state
+ok 7 - palette, density, System and OS reduced motion apply without changing sidebar state
+  ---
+  duration_ms: 0.133
+  type: 'test'
+  ...
+# Subtest: preview, defaults and Escape do not save or alter the profile
+ok 8 - preview, defaults and Escape do not save or alter the profile
+  ---
+  duration_ms: 0.733917
+  type: 'test'
+  ...
+# Subtest: Save locks controls until the profile succeeds, then retains local presentation extras
+ok 9 - Save locks controls until the profile succeeds, then retains local presentation extras
+  ---
+  duration_ms: 0.286333
+  type: 'test'
+  ...
+# Subtest: a failed Save restores the previous view and never persists local extras
+ok 10 - a failed Save restores the previous view and never persists local extras
+  ---
+  duration_ms: 0.26175
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage keeps the saved profile and session appearance with an honest message
+ok 11 - unavailable browser storage keeps the saved profile and session appearance with an honest message
+  ---
+  duration_ms: 0.157959
+  type: 'test'
+  ...
+# Subtest: logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+ok 12 - logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+  ---
+  duration_ms: 0.219208
+  type: 'test'
+  ...
+# Subtest: the opening list anchors to its trigger, toggles, and rolls back on outside click
+ok 13 - the opening list anchors to its trigger, toggles, and rolls back on outside click
+  ---
+  duration_ms: 0.332334
+  type: 'test'
+  ...
+# Subtest: the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+ok 14 - the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+  ---
+  duration_ms: 0.418
+  type: 'test'
+  ...
+# Subtest: keyboard focus can leave the list without being pulled back or saving the preview
+ok 15 - keyboard focus can leave the list without being pulled back or saving the preview
+  ---
+  duration_ms: 0.158917
+  type: 'test'
+  ...
+# Subtest: scrolling the trigger out of view closes and rolls back the preview
+ok 16 - scrolling the trigger out of view closes and rolls back the preview
+  ---
+  duration_ms: 0.154833
+  type: 'test'
+  ...
+# Subtest: a mid-page Settings trigger retains the complete panel beside its button
+ok 17 - a mid-page Settings trigger retains the complete panel beside its button
+  ---
+  duration_ms: 0.079292
+  type: 'test'
+  ...
+# Subtest: the shared Profile menu remains a menu when anchoring the Appearance dialog
+ok 18 - the shared Profile menu remains a menu when anchoring the Appearance dialog
+  ---
+  duration_ms: 0.084459
+  type: 'test'
+  ...
+# Subtest: both approved Orbit choices are personal presentation extras, not profile fields
+ok 19 - both approved Orbit choices are personal presentation extras, not profile fields
+  ---
+  duration_ms: 0.087667
+  type: 'test'
+  ...
+# Subtest: Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact
+ok 20 - Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact
+  ---
+  duration_ms: 0.108375
+  type: 'test'
+  ...
+# Subtest: a failed Orbit save restores the saved placement without persisting the draft
+ok 21 - a failed Orbit save restores the saved placement without persisting the draft
+  ---
+  duration_ms: 0.071958
+  type: 'test'
+  ...
+# Subtest: corner Orbit selection saves only the shared local choice and preserves other appearance values
+ok 22 - corner Orbit selection saves only the shared local choice and preserves other appearance values
+  ---
+  duration_ms: 0.080459
+  type: 'test'
+  ...
+# Subtest: corner selection discards an unsaved Appearance draft and is retained when Appearance cancels
+ok 23 - corner selection discards an unsaved Appearance draft and is retained when Appearance cancels
+  ---
+  duration_ms: 0.090959
+  type: 'test'
+  ...
+# Subtest: pending Appearance save prevents a corner selection from racing the saved preference
+ok 24 - pending Appearance save prevents a corner selection from racing the saved preference
+  ---
+  duration_ms: 0.075708
+  type: 'test'
+  ...
+# Subtest: corner controls retain a session choice and report unavailable browser storage
+ok 25 - corner controls retain a session choice and report unavailable browser storage
+  ---
+  duration_ms: 0.086791
+  type: 'test'
+  ...
+# Subtest: Appearance applies the same active state to the corner buttons
+ok 26 - Appearance applies the same active state to the corner buttons
+  ---
+  duration_ms: 0.119833
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47.574333

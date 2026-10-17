@@ -1,0 +1,12 @@
+{
+  "status": "separate editable refinement preview; no live product implementation",
+  "request": "Compact Orbit at the top while keeping larger badges and leaving the badges themselves unchanged",
+  "before": "Existing Orbit in creative-layouts.html; preserved without edits",
+  "after": "Flatter oval, tighter side positions and lower pair, compact neutral team pill, shorter static connectors",
+  "badge_preservation": "Identical source screenshot viewports, width 174px, height 260px, and the same 125% or 140% transform in both versions; no internal changes",
+  "default": "Compact Orbit at 140% badge size",
+  "scope": ["Separate Orbit review container positions and spacing", "Decorative ellipse, connectors and neutral center shape", "Corresponding map/overview vertical position in the optional Command preview"],
+  "required_synchronization_if_approved": ["Command desktop layout/decorative layer", "Brand layout authority and approval record", "Prior-version preservation and focused layout verification"],
+  "excluded": ["Live product changes", "Badge artwork/content/proportions", "Agent controls or behavior", "Architecture/case context", "Search/navigation/workspaces", "Lattice/Fan", "Mobile/tablet", "PDFs"],
+  "qa_inventory": ["Original/Compact controls at 125% and 140%", "Identical badge source rectangles and equal enlargement across variants", "No overlap, clipping or connector intrusion", "Central pill clears all badges", "Measure actual height reduction at both sizes", "Command context opens/closes and retains selection; map stays below all badges", "Keyboard selection, repeated switching, scrolling and desktop resize", "Desktop widths 1280 and 1440", "Preserve existing AGENTS.md user edit and all earlier studies"]
+}

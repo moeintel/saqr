@@ -1,0 +1,76 @@
+{
+  "status": "Passed",
+  "source_sha256": {
+    "web/src/agents/orbit.css": "190aff6a76bcec616e7217eef42f879fd2ad4d0e1bb2a13f4ce01fcff1625486",
+    "web/src/index.html": "ca7b9fcce243ce5af8f3a92c2f410d2e06c6c998d8796beaaeba631a6f3be526"
+  },
+  "preserved_files": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "focused_tests": 24,
+    "frontend_tests": 399,
+    "frontend_check": "Passed",
+    "frontend_build": "Passed",
+    "backend": "Not applicable"
+  },
+  "browser": {
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "shared_outer_and_heading_edge_offsets": 0,
+    "status_font_px": 8.5,
+    "status_icon_px": 13,
+    "autonomy_font_px": 6,
+    "status_tile": "No background or border",
+    "metric_columns_px": [
+      45,
+      45
+    ],
+    "text_column_px": 92,
+    "caption_aligned_to_portrait_bottom": true,
+    "stress_cases": 86,
+    "interaction_checks": 10,
+    "light_dark": "Passed",
+    "visible_focus": "Passed",
+    "hover_and_main_icon_motion": "Preserved",
+    "plugs": "Static",
+    "errors": []
+  },
+  "reports": [
+    "desktop-fit.json",
+    "stress.json",
+    "interactions.json",
+    "visual-states.json",
+    "dark-fit.json",
+    "browser-errors.json"
+  ],
+  "screenshots": [
+    "compact.png",
+    "original.png",
+    "dark.png",
+    "viewport.png"
+  ],
+  "diff_review": "Reviewed final two-file diff against all four direct browser comments. CSS presentation changes and asset reference only. Preserved source hashes verified.",
+  "notes": [
+    "Existing Source Serif used for natural-case section headings; both headings share the section left edge.",
+    "Caption stack shortened 10px so larger plain statuses remain clear at the existing y114 footer.",
+    "Badge width/height remain 156\u00d7150px before scaling. Four-pixel side padding keeps content contained.",
+    "Focused-workspace padding remains controlled by its existing important rule; observed 0px as before.",
+    "Dark state staged locally in the QA browser; saved preferences untouched."
+  ],
+  "limitations": "Desktop scope only; no production readiness claim."
+}

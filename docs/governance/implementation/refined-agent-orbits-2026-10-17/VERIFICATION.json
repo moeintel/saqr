@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "approved_design": "refined-orbits.html; flowing-orbits excluded",
+  "default": "Compact Orbit, approved 140% badge scale",
+  "appearance": "Compact Orbit and Original Orbit; instant preview, cancel rollback, save/reload and reset; saved in existing browser appearance extras; no backend preference fields added",
+  "frontend": {
+    "check": "passed",
+    "tests": 392,
+    "failed": 0,
+    "build": "passed"
+  },
+  "backend": {
+    "tests": 524,
+    "failed": 0,
+    "source_changes": false
+  },
+  "browser": {
+    "ui-layout-checks.json": true,
+    "ui-interactions.json": true,
+    "ui-exploratory.json": true
+  },
+  "supported_desktop_widths": [
+    1200,
+    1263,
+    1440
+  ],
+  "visual": "Both Orbit placements, all three interface profiles/palettes, light/dark, reading size/density, OS and personal reduced motion, hover, all four inspectors, avatar chooser, whole-badge opening, focus transition and 31.9s exploratory pass. No new overlap, clipping, line intrusion or badge overflow.",
+  "required_integration_repairs": [
+    "Decorative SVGs ignore pointer events so atlas bounds cannot block figures or controls.",
+    "Focused workspace hides the new Orbit container, preserving the prior workspace transition.",
+    "Existing inspector content is visible while open within the focused workspace; closing restores conversations."
+  ],
+  "preserved": [
+    "All case, metric, work-state, authority and connection derivation logic",
+    "Avatar preferences and source artwork",
+    "Academic viewer renderer and controlled-source manifest",
+    "Locked proposal and brand authority",
+    "Previous product snapshots and all previous reviews",
+    "User AGENTS.md edit"
+  ],
+  "excluded": [
+    "Flowing Orbit",
+    "Product scale/pause controls",
+    "Backend/API/schema changes",
+    "Sourcing behavior and authority changes",
+    "Phone/tablet layout changes",
+    "PDFs",
+    "Commits"
+  ],
+  "files": [
+    "web/package.json",
+    "web/src/agents/badges.js",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-appearance.js",
+    "web/src/index.html",
+    "web/tests/agent-badges.test.js",
+    "web/tests/workspace-appearance.test.js",
+    "web/tests/agent-conversations.test.js",
+    "web/tests/icon-application.test.js",
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/agents/role-drawings.js",
+    "web/tests/agent-orbit.test.js"
+  ]
+}

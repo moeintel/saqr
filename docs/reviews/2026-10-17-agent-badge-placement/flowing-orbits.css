@@ -1,0 +1,22 @@
+/* One closed, unmasked path; all badge rules remain inherited unchanged. */
+.flow-orbit .flow-track,.flow-orbit .flow-trail,.flow-orbit .flow-accent{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.flow-orbit .flow-track{stroke:#8a9b9c;stroke-width:1.05;opacity:.82;transition:stroke .4s ease}
+.flow-orbit .flow-tether{stroke:#8a9b9c;stroke-width:.9;opacity:.6}
+.flow-orbit .flow-junction{fill:#f3f1e9;stroke:#859798;stroke-width:.9;opacity:.9;transition:stroke .35s ease}
+.flow-orbit .flow-trail{stroke:#99784c;stroke-width:3;stroke-dasharray:90 910;stroke-dashoffset:90;opacity:.14}
+.flow-orbit .flow-accent{stroke:#977347;stroke-width:1.8;stroke-dasharray:45 955;stroke-dashoffset:0;opacity:.95}
+.flow-orbit .hub-glint{display:none}
+.flow-orbit.has-focus .flow-tether:not(.is-focused){opacity:.45}
+.flow-orbit .flow-tether.is-focused{stroke:var(--route-color);opacity:.85}
+.flow-orbit .flow-junction.is-focused{stroke:var(--route-color)}
+@media(prefers-reduced-motion:no-preference){
+ .flow-orbit .flow-accent{animation:flow-light 18s linear infinite}
+ .flow-orbit .flow-trail{animation:flow-trail 18s linear infinite}
+ .flow-orbit.motion-paused .flow-accent,.flow-orbit.motion-paused .flow-trail{animation-play-state:paused}
+}
+@keyframes flow-light{to{stroke-dashoffset:-1000}}
+@keyframes flow-trail{to{stroke-dashoffset:-910}}
+@media(prefers-reduced-motion:reduce){
+ .flow-orbit .flow-accent,.flow-orbit .flow-trail{animation:none!important;opacity:0!important}
+ .flow-orbit .flow-track,.flow-orbit .flow-tether,.flow-orbit .flow-junction{transition:none}
+}

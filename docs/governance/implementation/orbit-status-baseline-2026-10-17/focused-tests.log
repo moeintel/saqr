@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+ok 1 - badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+  ---
+  duration_ms: 0.555875
+  type: 'test'
+  ...
+# Subtest: Command badges show role-relevant tools and direct avatar access without nested button cards
+ok 2 - Command badges show role-relevant tools and direct avatar access without nested button cards
+  ---
+  duration_ms: 3.474167
+  type: 'test'
+  ...
+# Subtest: Command presents one set of five specialists before the map in visual and keyboard order
+ok 3 - Command presents one set of five specialists before the map in visual and keyboard order
+  ---
+  duration_ms: 7.197125
+  type: 'test'
+  ...
+# Subtest: opening one workspace selects exactly its badge without changing figures, authority or actions
+ok 4 - opening one workspace selects exactly its badge without changing figures, authority or actions
+  ---
+  duration_ms: 2.369625
+  type: 'test'
+  ...
+# Subtest: autonomy reads the selected case version, action permissions, recipient scope and limits
+ok 5 - autonomy reads the selected case version, action permissions, recipient scope and limits
+  ---
+  duration_ms: 0.31125
+  type: 'test'
+  ...
+# Subtest: agent identity stays role-based for custom portraits, role symbols and every inspector
+ok 6 - agent identity stays role-based for custom portraits, role symbols and every inspector
+  ---
+  duration_ms: 14.012542
+  type: 'test'
+  ...
+# Subtest: stopped and unknown case permissions do not become effective authority
+ok 7 - stopped and unknown case permissions do not become effective authority
+  ---
+  duration_ms: 0.154666
+  type: 'test'
+  ...
+# Subtest: connection inspector reports failed status and keeps configured search wording honest
+ok 8 - connection inspector reports failed status and keeps configured search wording honest
+  ---
+  duration_ms: 0.084125
+  type: 'test'
+  ...
+# Subtest: recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+ok 9 - recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+  ---
+  duration_ms: 0.31625
+  type: 'test'
+  ...
+# Subtest: working badge requires a matching role and unexpired execution lease
+ok 10 - working badge requires a matching role and unexpired execution lease
+  ---
+  duration_ms: 0.382333
+  type: 'test'
+  ...
+# Subtest: waiting, saved, human decisions, stopped and unavailable cards never claim execution
+ok 11 - waiting, saved, human decisions, stopped and unavailable cards never claim execution
+  ---
+  duration_ms: 0.126709
+  type: 'test'
+  ...
+# Subtest: scope dots remain separate from work state and never include commercial commitments
+ok 12 - scope dots remain separate from work state and never include commercial commitments
+  ---
+  duration_ms: 0.550291
+  type: 'test'
+  ...
+# Subtest: printed cards have one workspace action, ordered identity and escaped current work
+ok 13 - printed cards have one workspace action, ordered identity and escaped current work
+  ---
+  duration_ms: 0.424875
+  type: 'test'
+  ...
+# Subtest: figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+ok 14 - figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+  ---
+  duration_ms: 0.558
+  type: 'test'
+  ...
+# Subtest: unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+ok 15 - unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+  ---
+  duration_ms: 0.184334
+  type: 'test'
+  ...
+# Subtest: avatar colour follows selection without affecting case-specific authority
+ok 16 - avatar colour follows selection without affecting case-specific authority
+  ---
+  duration_ms: 0.291916
+  type: 'test'
+  ...
+# Subtest: grouped connections retain setup uncertainty and test-only mailbox after refresh
+ok 17 - grouped connections retain setup uncertainty and test-only mailbox after refresh
+  ---
+  duration_ms: 0.053375
+  type: 'test'
+  ...
+# Subtest: each saved state has its own cue without granting execution or commitments
+ok 18 - each saved state has its own cue without granting execution or commitments
+  ---
+  duration_ms: 0.190083
+  type: 'test'
+  ...
+# Subtest: below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+ok 19 - below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+  ---
+  duration_ms: 0.243458
+  type: 'test'
+  ...
+# Subtest: focused research opens visible conversations before a new-request composer
+ok 20 - focused research opens visible conversations before a new-request composer
+  ---
+  duration_ms: 1.13375
+  type: 'test'
+  ...
+# Subtest: both approved placements fit the board and retain specialist order
+ok 21 - both approved placements fit the board and retain specialist order
+  ---
+  duration_ms: 0.812417
+  type: 'test'
+  ...
+# Subtest: two decorative Orbit options share exactly one live set of controls and unique masks
+ok 22 - two decorative Orbit options share exactly one live set of controls and unique masks
+  ---
+  duration_ms: 1.5135
+  type: 'test'
+  ...
+# Subtest: approved badge order keeps steps, original role captions and actionable saved figures
+ok 23 - approved badge order keeps steps, original role captions and actionable saved figures
+  ---
+  duration_ms: 0.596875
+  type: 'test'
+  ...
+# Subtest: the Orbit panel contains both layout buttons without duplicating badges
+ok 24 - the Orbit panel contains both layout buttons without duplicating badges
+  ---
+  duration_ms: 1.750917
+  type: 'test'
+  ...
+# Subtest: both outer sidebars name the same generated drawing without changing navigation labels
+ok 25 - both outer sidebars name the same generated drawing without changing navigation labels
+  ---
+  duration_ms: 1.90475
+  type: 'test'
+  ...
+# Subtest: all five badges, setup sections and workspace sections use fresh IDs for each drawing
+ok 26 - all five badges, setup sections and workspace sections use fresh IDs for each drawing
+  ---
+  duration_ms: 1.703958
+  type: 'test'
+  ...
+# Subtest: conversation choices preserve the saved case action and escaped title with a message symbol
+ok 27 - conversation choices preserve the saved case action and escaped title with a message symbol
+  ---
+  duration_ms: 23.759208
+  type: 'test'
+  ...
+# Subtest: click gestures run in capture without delaying the native action; disabled, quiet and Orbit plug controls remain still
+ok 28 - click gestures run in capture without delaying the native action; disabled, quiet and Orbit plug controls remain still
+  ---
+  duration_ms: 0.315959
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.785

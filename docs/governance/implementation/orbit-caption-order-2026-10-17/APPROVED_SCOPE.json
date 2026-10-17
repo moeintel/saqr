@@ -1,0 +1,36 @@
+{
+  "approval": "Direct user request: make the agent caption slightly larger, color it like the step number, and place it above the two metrics.",
+  "before_after": {
+    "order": "Metrics above caption \u2192 two-line caption above the inline metric row, within the same lower text column beside the controls.",
+    "type": "7\u21927.5px BadgeLilita. A small tracking adjustment and shared 75px column retain both full caption lines.",
+    "color": "Dark role/ink mix \u2192 the step-number role hue mixed with paper at 70% pigment so small text remains legible.",
+    "geometry": "Caption y69\u201389; metrics y90\u2013104. Avatar bottom y104, right-aligned edit/plug column, status/autonomy row and 156\u00d7130px badge unchanged."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/index.html"
+  ],
+  "optional": [],
+  "excluded": [
+    "Caption wording, metric values, step number/title/icon styling",
+    "Edit/plug sizes, alignment, shape-only hover/press and click behavior",
+    "Avatar, badge dimensions, footer, Orbit geometry and animation",
+    "Backend/API/schema, controlled viewer, unrelated changes, phone/tablet, PDFs, commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/badges.js": "f01a2446e19d52fd2464a3abe4fe9be5a8b3968504c41daba0816f380c5a57c6",
+    "web/src/agents/orbit.js": "73d0c72f534d043613a9c68a2b0438dbc483fd48a310b3b249117a34243e489b",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb",
+    "web/src/app.js": "182cb895f11ec0cb86167deba238f179fd7533ecf668b3234b116200662421dd",
+    "web/src/cases/desk.js": "3b518d0f68ac6338fc33a14bc213e428894b398dd78753ed5e1cb9ac64187d9f",
+    "web/src/ai-project/index.html": "f2a8683343319e77d3a89eb7e910489d8ff328092384a40968e65264476c1d0a"
+  },
+  "qa_inventory": [
+    "Both Orbits at 1200/1384/1440: all full two-line captions above inline metrics, slightly larger role tint, contained beside controls",
+    "Light/dark visual review; same right icon/dot edge and avatar/metric bottom alignment",
+    "Exploratory: large/unknown figures and longest role captions fit; metric and tool clicks still work",
+    "Focused badge/orbit tests and frontend check/test/build"
+  ],
+  "status": "Completed and verified before subsequent footer-trim request"
+}

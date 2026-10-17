@@ -1,0 +1,70 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Correct plug placement: under the edit-avatar pencil at the top right, rather than under the portrait.",
+  "before_after": {
+    "plug_location": "portrait column at y=114 → top-right beneath the editor at y=40",
+    "alignment": "plug icon center x=158, matching the editor center",
+    "internal_allocation": "horizontal icon plus stacked count/note → icon above inline count/note",
+    "column_width_base_px": [
+      64,
+      32
+    ]
+  },
+  "preserved": [
+    "12px muted plug and regular text",
+    "All connection counts, notes and tooltips",
+    "4px footer gap and status/autonomy alignment",
+    "Portrait, headings, metrics, captions and falcon tail",
+    "Top internal SVG animations",
+    "Both Orbit geometries",
+    "Previous previews and live source",
+    "User AGENTS.md edit"
+  ],
+  "representations": [
+    "Compact Orbit",
+    "Original Orbit",
+    "Optional Command context"
+  ],
+  "required_if_approved": [
+    "Command connection placement and count/note allocation",
+    "Layout record and focused verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live implementation",
+    "Product behavior",
+    "Source assets",
+    "Other layouts",
+    "Navigation/architecture",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Plug icon horizontally centered exactly beneath editor",
+    "Plug below pencil with no overlap; count/note below plug",
+    "All text and icons remain inside badge width and clear of the step heading",
+    "12px muted regular treatment retained",
+    "Footer gap remains 4px in both layouts/scales",
+    "All source connection values and tooltips retained",
+    "Compact/Original at 125%/140%, desktop widths 1100/1440",
+    "Visual review of both layouts; hover in the new top-right area",
+    "Command context and direct-file loading"
+  ],
+  "verification": {
+    "layoutPass": true,
+    "hoverPass": true,
+    "topAnimationPreserved": true,
+    "command": {
+      "aligned": true,
+      "mapBelow": true
+    },
+    "file": {
+      "pass": true,
+      "failures": []
+    },
+    "dataPreserved": true,
+    "errors": [],
+    "pass": true,
+    "scope": "New edit-plug-orbits review artifacts only. Prior previews, live code, source assets and the user AGENTS.md edit are intact."
+  }
+}

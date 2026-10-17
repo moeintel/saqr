@@ -1,0 +1,47 @@
+{
+  "approval": "keep the option to choose compact or original on the fiirve agents space top corner two bottons to choose from",
+  "before_after": "Layout selection in Appearance only \u2192 two Compact Orbit / Original Orbit buttons at the top-right of the five-agent section; Appearance option retained.",
+  "concrete_diff": {
+    "header": "Your sourcing specialists \u2192 Your sourcing specialists + two native aria-pressed buttons",
+    "controller": "Add setAgentOrbit(compact|original), saving only the existing browser appearance extra and updating both selectors",
+    "render": "Synchronize selected state after Command mounts and after Appearance applies; badge DOM and layout rules unchanged"
+  },
+  "required_synchronization": [
+    "web/src/cases/desk.js",
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/components/workspace-appearance.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/workspace-appearance.test.js",
+    "web/tests/agent-orbit.test.js",
+    "Focused verification and scoped diff"
+  ],
+  "optional": [],
+  "excluded": [
+    "Badge design or data changes",
+    "Orbit geometry or animation changes",
+    "Backend/API/preferences schema changes",
+    "Other settings changes",
+    "Phone/tablet work",
+    "PDFs",
+    "Commits"
+  ],
+  "preserved": {
+    "before": "before/",
+    "user_AGENTS_sha256": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "badge_renderer_sha256": "98c27bbfc8148704006b1ab20c60562e195b6631788b8f3c5ed537937d7e3ca2"
+  },
+  "qa_inventory": [
+    "Two visible native controls, selected state and keyboard activation",
+    "Immediate layout change without badge rerender or case changes",
+    "Same saved browser preference as Appearance, including preview/cancel and reload",
+    "No server preference writes for the corner buttons",
+    "Invalid choices/pending saves ignored; storage failure retains honest session behavior",
+    "Both layouts at supported desktop widths and light/dark",
+    "Header and badge fit, no overlap/clipping",
+    "Focused tests, frontend checks/test/build, exploratory browser pass"
+  ],
+  "verification": "VERIFICATION.json",
+  "status": "Implemented and verified"
+}

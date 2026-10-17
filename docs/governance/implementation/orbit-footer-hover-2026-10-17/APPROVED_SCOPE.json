@@ -1,0 +1,43 @@
+{
+  "approval": "Browser comment: within limits dot should align right; increase Saved tile width so the whole badge feels more square aligned; return the earlier premium hover coloring.",
+  "before_after": {
+    "footer": "Content-sized status and adjacent limits group \u2192 two equal 53px columns separated by 4px in the existing 110px name column",
+    "status": "Saved and other status tiles fill the left column; height, type and semantic colors retained",
+    "limits": "Label followed by dots; dots end at the right edge of the name column",
+    "hover": "Transparent surface \u2192 restore earlier white-to-role tint, soft role-colored shadow and rounded corners; badge remains stationary"
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/index.html",
+    "Focused visual/interaction verification and scoped diff"
+  ],
+  "optional": [],
+  "excluded": [
+    "Badge content, type, avatars, top number/icons, metrics and plug position changes",
+    "Orbit geometry/animation or selector changes",
+    "Status/authority/connection/business logic",
+    "Backend/API/schema changes",
+    "Phone/tablet",
+    "PDFs",
+    "Commits"
+  ],
+  "preserved": {
+    "before": "before/",
+    "user_AGENTS_sha256": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "badge_renderer_sha256": "98c27bbfc8148704006b1ab20c60562e195b6631788b8f3c5ed537937d7e3ca2",
+    "orbit_renderer_sha256": "7141a44773afabfd48ae8bdc7f1dd53d16df6252afd1dfd4e99fe6a1935dfb5b"
+  },
+  "qa_inventory": [
+    "Two equal footer columns across all five badges and both Orbit options",
+    "Status tile fills left column; limits dots end at badge/name-column right edge",
+    "No footer clipping, overlap or extra rows at supported desktop widths",
+    "All work states fit, including Unavailable, Working, Queued and Saved state",
+    "Visible premium hover/focus color, shadow and rounded surface; no badge movement",
+    "Whole-badge opening and independent inspectors still receive clicks",
+    "Light/dark, reduced motion and keyboard focus",
+    "Idle, hover, leave and pressed visual checks; brief exploratory pass",
+    "Frontend check/test/build; no backend source changes"
+  ],
+  "verification": "VERIFICATION.json",
+  "status": "Implemented and verified"
+}

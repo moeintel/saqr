@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "date": "2026-10-17",
+  "changed_files": {
+    "web/src/agents/orbit.css": "5532d2d22b74a3f8fca2d55bf1a01a9beceb67eca04e2296e2aaf6090f399c7f",
+    "web/src/index.html": "29ae9ac5f353665e846347dfca7f882fdd74dad50ea1546bab0d1d6adb339d07"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "layout": {
+    "badge": "156\u00d7130px, unchanged",
+    "metrics": "y70\u201384; x60\u2013135; two content-sized inline metric columns",
+    "caption": "y85\u2013104; x60\u2013134; original full role text/font, two lines; bottom aligns with portrait",
+    "controls": "16px-wide right-side column x136\u2013152; edit y70\u201394 and plug y94\u2013106; SVGs 11px and 10px",
+    "right_edges": "Main icon, edit SVG, plug SVG and final autonomy dot all x152",
+    "footer": "unchanged at y108"
+  },
+  "feedback": "Shape contrast and silhouette shadow only; stronger press. No hover/press tile, transform, animation or transition. Focus outline retained.",
+  "checks": {
+    "desktop": "30 badges across both Orbits at 1200/1384/1440: no overlap, clipping or horizontal overflow",
+    "metric_stress": "35 cases: two/three/four-digit counts, unknown and mixed figures; no overflow/column collision",
+    "normal_clicks": 22,
+    "keyboard": "focus and held Space/release open persona chooser",
+    "cancelled_pointer_press": "no unexpected dialog",
+    "reduced_motion": "static feedback retained",
+    "light_dark": "reviewed resting/hover/pressed states and full Orbit presentation",
+    "browser_errors": [],
+    "focused_tests": "24 passed",
+    "frontend_check": "passed",
+    "frontend_tests": "399 passed",
+    "frontend_build": "passed"
+  },
+  "backend_checks": "Not applicable: presentation CSS and its cache version only.",
+  "approved_scope_verified": true,
+  "exclusions": [
+    "Badge dimensions, header, caption text/fonts, metric values and known-figure font sizes, avatars, status/autonomy, orbit geometry and animation",
+    "Control behavior, accessible labels, routes and connection data",
+    "Backend/API/schema, controlled viewer, unrelated existing changes",
+    "Phone/tablet, PDFs, commits"
+  ]
+}

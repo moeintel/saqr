@@ -1,0 +1,68 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Bring the bottom row closer to the image and caption; put the plug under the avatar with a subtle feel.",
+  "before_after": {
+    "footer_top_base_px": [
+      125,
+      114
+    ],
+    "gap_from_portrait_caption_base_px": [
+      15,
+      4
+    ],
+    "plug_placement": "right end of name strip → centered in 64px portrait column",
+    "plug_size_base_px": [
+      20,
+      12
+    ],
+    "plug_treatment": "quieter slate linework, regular count and note type",
+    "status_autonomy": "retain existing treatments; align under metric columns one and two"
+  },
+  "representations": [
+    "Compact Orbit",
+    "Original Orbit",
+    "Optional Command context"
+  ],
+  "required_if_approved": [
+    "Command footer spacing/columns",
+    "Connection placement/size/tone",
+    "Layout record and focused verification"
+  ],
+  "optional": [],
+  "preserved": [
+    "Caption 6px Inter at portrait bottom",
+    "Full falcon silhouette and unchanged source asset",
+    "Top internal SVG animations and reduced-motion behavior",
+    "Status chips/colors, autonomy dots and labels",
+    "All metric/connection values, notes and tooltips",
+    "Original Orbit geometry and badge size",
+    "Prior previews and live code",
+    "User AGENTS.md edit"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Product behavior",
+    "Source assets",
+    "Other layouts",
+    "Navigation/architecture",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "4px gap below portrait/caption in both layouts and scales",
+    "Status and autonomy align beneath the two metric columns",
+    "Plug centered in portrait column at same supporting-row baseline; 12px icon and quiet regular text",
+    "All counts, notes and tooltips retained",
+    "No overlap with caption/portrait or overflow outside badge",
+    "Both Orbit variants at 125%/140%, desktop widths 1100/1440",
+    "Visual review at idle and badge-hover states",
+    "Top SVG animations and full falcon tail preserved",
+    "Layout/size controls and optional Command context",
+    "Direct-file loading without errors"
+  ],
+  "verification": {
+    "layout": true,
+    "interactionAndData": true,
+    "scope": "Only new close-footer-orbits review artifacts; prior previews, assets, live source and user AGENTS.md edit are preserved."
+  }
+}

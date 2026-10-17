@@ -1,0 +1,24 @@
+--- before/web/src/agents/orbit.css
++++ web/src/agents/orbit.css
+@@ -196,8 +196,8 @@
+ html[data-visual-style] .editorial-v2 .orbit-layout-controls button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+ .orbit-layout-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+ 
+-/* Shared section edges and natural-case editorial headings. */
++/* Shared section edges; section type follows the main heading with a gentle slant. */
+ html:not([data-agent-focus=true]) .editorial-v2 .command-specialists{padding-inline:0}
+ .command-home>.command-dashboard{width:100%;max-width:1100px;margin-inline:auto}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:600 22px/1.2 SourceSerif,Georgia,serif;letter-spacing:-.02em;text-transform:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:italic var(--frame-title-weight) calc(var(--frame-title-size) - 4px + var(--frame-step))/1.25 var(--frame-title-face);letter-spacing:-.02em;text-transform:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-map-title{width:100%;max-width:1100px;margin:24px auto 14px}
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-decide-color" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-section-type" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>

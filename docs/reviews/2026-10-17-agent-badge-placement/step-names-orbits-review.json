@@ -1,0 +1,355 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Restore Agent, make the whole original name smaller below the two metric numbers, and use a step name such as Qualify in the main heading.",
+  "before_after": {
+    "main_heading": "shortened role name → existing product step name",
+    "caption": "none → full original agent name under both metrics, 15px → 7.5px",
+    "step_names": [
+      "Define",
+      "Explore",
+      "Qualify",
+      "Engage",
+      "Decide"
+    ]
+  },
+  "step_wording_source": "web/src/components/workflow-view.js:14",
+  "representations": [
+    "Compact Orbit",
+    "Original Orbit",
+    "Optional Command context",
+    "Accessible badge descriptions"
+  ],
+  "required_if_approved": [
+    "Command heading/caption layout and accessible descriptions",
+    "Layout record and preserved prior version",
+    "Focused verification"
+  ],
+  "optional": [],
+  "preserved": [
+    "Original formal specialist names",
+    "Portraits and source assets",
+    "Top numbers and 32px role icons",
+    "Metric values and label sizes",
+    "Bounded footer including status colors, autonomy and plug/count",
+    "Both Orbit geometries and connectors",
+    "Hover and reduced-motion behavior",
+    "All prior previews",
+    "Live product and preexisting AGENTS.md edit"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Proposal or workflow wording changes",
+    "Navigation/architecture",
+    "Other product wording",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Correct existing step heading for all five roles",
+    "Full original agent name with Agent restored below the two metrics",
+    "Caption uses same font at 7.5px versus former 15px heading",
+    "No caption clipping or text overlap with metrics/footer",
+    "All details remain within badge width and aligned to the name column",
+    "Compact and Original at 125%/140%, desktop widths 1100/1440",
+    "Visual review of both layouts and smaller desktop",
+    "Switches, disclosures, hover and reduced motion",
+    "Preserved saved values and asset references",
+    "Direct file preview and Command context clearance"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "viewport": 1100,
+        "layout": "compact",
+        "size": "1.25",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1100,
+        "layout": "compact",
+        "size": "1.4",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1100,
+        "layout": "original",
+        "size": "1.25",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1100,
+        "layout": "original",
+        "size": "1.4",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1440,
+        "layout": "compact",
+        "size": "1.25",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1440,
+        "layout": "compact",
+        "size": "1.4",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1440,
+        "layout": "original",
+        "size": "1.25",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      },
+      {
+        "viewport": 1440,
+        "layout": "original",
+        "size": "1.4",
+        "labels": [
+          {
+            "step": "Define",
+            "caption": "Sourcing Brief Agent",
+            "pass": true
+          },
+          {
+            "step": "Explore",
+            "caption": "Market Research Agent",
+            "pass": true
+          },
+          {
+            "step": "Qualify",
+            "caption": "Qualification Agent",
+            "pass": true
+          },
+          {
+            "step": "Engage",
+            "caption": "Outreach & Negotiation Agent",
+            "pass": true
+          },
+          {
+            "step": "Decide",
+            "caption": "Commercial Intelligence Agent",
+            "pass": true
+          }
+        ],
+        "fit": true,
+        "pass": true
+      }
+    ],
+    "hoverLabels": true,
+    "command": {
+      "mapBelow": true,
+      "names": [
+        "Sourcing Brief Agent",
+        "Market Research Agent",
+        "Qualification Agent",
+        "Outreach & Negotiation Agent",
+        "Commercial Intelligence Agent"
+      ],
+      "within": true
+    },
+    "scopeKeyboard": true,
+    "reducedMotion": true,
+    "file": {
+      "pass": true,
+      "failures": []
+    },
+    "errors": [],
+    "pass": true
+  }
+}

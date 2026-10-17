@@ -1,18 +1,19 @@
+import {mountAgentOrbit} from './agents/orbit.js?v=20261017-silk-connections';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261016-review-fixes';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261016-review-fixes';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
-import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261011-icon-placement';
+import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
 import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-working-sheet';
-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
+import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-orbit-controls';
 import { api } from "./api.js?v=20261016-search-rebuild";
 import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261016-review-fixes";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-icon-placement";
+import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-silk-connections";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-section-polish";
 import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
 import {
   decisionState,
@@ -79,6 +80,7 @@ let savedSearch;
 let deskLeaseTimer;
 let mapExperience;
 let workspaceAppearance;
+let unmountAgentOrbit=()=>{};
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let portfolioRequests = 0;
@@ -595,6 +597,8 @@ function renderDesk({ playFalcon = false } = {}) {
     reducedMotion: motionIsReduced(),
     expandedMap: mapOpen,
   });
+  unmountAgentOrbit();
+  unmountAgentOrbit=mountAgentOrbit(desk);
   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
   restoreAgentStartDraft(); mountAgentCase();
   renderBadgeDetails();
@@ -1925,6 +1929,7 @@ function bindEvents() {
       if(!canNavigate())return;
       saveAgentStartDraft();state.agentEntry='new';renderDeskAgent();updateUrl('push');focusAgentWorkspace();return;
     }
+    if (control.dataset.agentOrbitChoice) { workspaceAppearance?.setAgentOrbit(control.dataset.agentOrbitChoice); return; }
     if (control.dataset.agentInfo) {
       const stage=control.dataset.infoAgent;
       if(state.deskMode==='recorded'&&state.deskAgent!==stage) {

@@ -1,0 +1,46 @@
+{
+  "approval": "User browser comments: connection text on left; limits text above dots; bigger metric words; bigger Saved/status text; more distinguishable role caption; apply all cleanly. Direct bounded requests authorize these changes.",
+  "before_after": {
+    "connection": "Count/note after plug \u2192 count/note before plug, still inline under edit icon",
+    "limits": "Inline label and dots \u2192 label above right-aligned dots",
+    "metric_labels": "5px \u2192 7px, regular weight",
+    "status_text": "5px \u2192 7px with compact padding",
+    "role_caption": "6px body text \u2192 7px regular role-tinted text, slightly more separation",
+    "metric_layout": "Rigid equal columns \u2192 intrinsic pair widths with safe wrapping for wider counts; numbers remain unchanged",
+    "status_tile": "53px \u2192 62px left tile; remaining limits column stays inside the same 110px name column",
+    "animation_activation": "Previously approved animations were suppressed by the existing global screen animation:none!important rule. Existing Orbit declarations now win that cascade only in no-preference + non-Quiet mode; no new drawing, path, timing or geometry."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/index.html",
+    "Focused browser verification and frontend checks"
+  ],
+  "optional": [],
+  "excluded": [
+    "Orbit geometry, animation paths and timing",
+    "Top number, step title, metric values, avatars and icons",
+    "Premium hover coloring",
+    "Data, status, authority and connection logic",
+    "Backend/API/schema",
+    "Other pre-existing changes",
+    "Phone/tablet",
+    "PDFs",
+    "Commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/badges.js": "98c27bbfc8148704006b1ab20c60562e195b6631788b8f3c5ed537937d7e3ca2",
+    "web/src/agents/orbit.js": "7141a44773afabfd48ae8bdc7f1dd53d16df6252afd1dfd4e99fe6a1935dfb5b"
+  },
+  "qa_inventory": [
+    "Both layouts, all five badges, desktop widths 1200/1384/1440",
+    "Labels fit, role captions clear and regular, image/caption baseline retained",
+    "Count left of plug, limits above dots, footer contained",
+    "Metric/status/connection/autonomy inspectors and whole-badge launch remain usable",
+    "Hover/focus styling, dark mode and reduced motion",
+    "Frontend check/test/build"
+  ],
+  "verification": "VERIFICATION.json",
+  "discovered_fix": "Reported during work: existing global animation suppression. Restored the already-approved internal icon and Orbit animations with scoped declaration priority; Quiet and OS reduced motion verified.",
+  "status": "Implemented and verified"
+}

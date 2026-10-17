@@ -1,0 +1,51 @@
+{
+  "status": "separate correction preview; no product changes",
+  "request": "No name frame; keep top step numbers unchanged; integrate metric counts below names alongside portraits",
+  "before_after": {
+    "incorrect_previous": "Name frame with relocated top step number",
+    "corrected": "Original upper step number restored; no frame; name and metric pair share an open column beside the portrait",
+    "base": "aligned-orbits.html upper source artwork and 174\u00d7187 bounds",
+    "name_allocation": "15px Lilita name starts at x64/y44; metric pair follows the name by 6px, aligned left",
+    "lower_icons": "Keep role/status/plug icons at twice the earlier aligned preview size",
+    "supporting_text": "Retain half-size supporting text; status then autonomy/plug footer",
+    "watermark": "Continue the existing faint falcon behind the editable name column using the same brand asset, size, opacity and measured source position; embed unchanged asset bytes for direct file loading."
+  },
+  "preserved": [
+    "Original source step numbers, portraits and pencil",
+    "All names and saved metric/status/autonomy/plug values",
+    "Both Orbit layouts and their connector styles",
+    "No launch arrow or Connections caption",
+    "Earlier previews and live source",
+    "Preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command name/metric arrangement and metadata/icon sizing",
+    "Both Orbit placements and map spacing",
+    "Brand layout record and preservation of prior version",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Added frames",
+    "Moving or restyling upper step numbers",
+    "Portrait changes",
+    "Data/state/role/click behavior changes",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Original upper source crop and no step-number overlay",
+    "No frame, border, shadow or tint on name column",
+    "Metrics directly follow each name in its portrait-side column",
+    "All five metric pairs and other saved text preserved",
+    "Same font size, no split words or text overflow",
+    "Bigger lower icons and half-size supporting text",
+    "Compact/Original at 125%/140%, widths 1280/1440",
+    "No badge overlap, clipping, connector intrusion or horizontal overflow",
+    "Command map remains below the group",
+    "Mouse/keyboard controls, disclosures, scroll/resize exploration",
+    "Direct file preview loads without fetch"
+  ]
+}

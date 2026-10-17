@@ -1,0 +1,79 @@
+{
+  "seconds": 31.08,
+  "scenarios": [
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1440,
+        "hover": 0,
+        "pause": false,
+        "shot": "idle"
+      },
+      "fitPass": true,
+      "overflow": false
+    },
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1440,
+        "hover": 3,
+        "pause": false,
+        "shot": "hover"
+      },
+      "fitPass": true,
+      "overflow": false
+    },
+    {
+      "scenario": {
+        "layout": "original",
+        "scale": "1.4",
+        "width": 1100,
+        "hover": 0,
+        "pause": false,
+        "shot": "moving"
+      },
+      "fitPass": true,
+      "overflow": false
+    },
+    {
+      "scenario": {
+        "layout": "original",
+        "scale": "1.25",
+        "width": 1100,
+        "hover": 0,
+        "pause": true,
+        "shot": "paused"
+      },
+      "fitPass": true,
+      "overflow": false
+    },
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.25",
+        "width": 1100,
+        "hover": 2,
+        "pause": false,
+        "shot": null
+      },
+      "fitPass": true,
+      "overflow": false
+    },
+    {
+      "scenario": {
+        "layout": "compact",
+        "scale": "1.4",
+        "width": 1440,
+        "hover": 0,
+        "pause": false,
+        "shot": "final"
+      },
+      "fitPass": true,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

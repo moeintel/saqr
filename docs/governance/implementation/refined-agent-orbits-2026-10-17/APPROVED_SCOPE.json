@@ -1,0 +1,62 @@
+{
+  "approval": "approved, and keep both compact and orignal as options in appearance",
+  "approved_preview": "refined-orbits.html",
+  "rejected_and_excluded": "flowing-orbits.html (user requested undo)",
+  "before_after": {
+    "Command": "Five badges in one row \u2192 approved refined Orbit with Compact default and Original option",
+    "badge_layout": "Current live layout \u2192 approved step headings, caption below figures, top animated role icon, edit/inline plug and compact name-aligned footer",
+    "Appearance": "Existing choices \u2192 add Compact Orbit / Original Orbit with immediate preview, cancel rollback and saved browser preference"
+  },
+  "required_synchronization": [
+    "web/package.json",
+    "web/src/agents/badges.js",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-appearance.js",
+    "web/src/index.html",
+    "web/tests/agent-badges.test.js",
+    "web/tests/workspace-appearance.test.js",
+    "web/tests/agent-conversations.test.js",
+    "web/tests/icon-application.test.js",
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/agents/role-drawings.js",
+    "web/tests/agent-orbit.test.js",
+    "Implementation record and focused verification"
+  ],
+  "optional": [],
+  "exclusions": [
+    "Proposal/idea/research/methods/architecture changes",
+    "Case logic, metric definitions, work state, permissions, connection health",
+    "Backend/API/schema changes",
+    "Source artwork/branding changes",
+    "Flowing Orbit variant",
+    "Review-only scale/pause controls in product",
+    "Phone/tablet",
+    "PDFs",
+    "Commits"
+  ],
+  "preserved": {
+    "previous_live_sources": "before/",
+    "previous_reviews": "Original review directory unchanged",
+    "approved_preview_sha256": {
+      "refined-orbits.html": "79aa8438ccc6f5817ef0abf3719295017e6c7052f4bbd856037803eeb86ae860",
+      "refined-orbits.js": "b6e53247dcaa678413a4d323b8e3553252dc3d8d4d15b1fc6fa9998f66f19860",
+      "refined-orbits.css": "ef6a3de51490f9dcf06af1afe0cf3b4f711a51f8a570074e95b274b535c1fc0c"
+    },
+    "user_AGENTS_sha256": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f"
+  },
+  "concrete_diff": {
+    "render": "<div class=\"staff-grid\">five badges</div> \u2192 renderAgentOrbit(five live badges), retaining one set of interactive controls",
+    "preference": "defaults/choices/remember/apply: agentOrbit=compact|original; root data-agent-orbit; no new backend profile field",
+    "badge": "same existing inspector/action data attributes; role SVG above; steps as h2; full role caption under metrics; native whole-badge action without visible arrow"
+  },
+  "verification": "VERIFICATION.json",
+  "implementation_repairs": [
+    "Decorative SVGs ignore pointer events so atlas bounds cannot block figures or controls.",
+    "Focused workspace hides the new Orbit container, preserving the prior workspace transition.",
+    "Existing inspector content is visible while open within the focused workspace; closing restores conversations."
+  ],
+  "shared_viewer": "Shared academic appearance renderer preserved byte-identically; Orbit section is composed in the workspace caller only.",
+  "status": "Implemented and verified"
+}

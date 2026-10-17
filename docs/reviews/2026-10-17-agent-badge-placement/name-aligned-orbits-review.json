@@ -1,0 +1,57 @@
+{
+  "status": "separate editable preview; no live product changes",
+  "request": "Align bottom row with the agent name in both Orbits while retaining two-row layout",
+  "before_after": {
+    "bottom_row_inset_px": [
+      0,
+      64
+    ],
+    "bottom_row_width": "fixed full-badge width \u2192 natural content width",
+    "gap_before_half_scale_px": [
+      10,
+      8
+    ],
+    "rows": "same inline metric row plus one supporting row",
+    "fonts_and_icons": "unchanged",
+    "spacing": "measure row footprints after fonts load; shift right-side agent inward only as needed for canvas clearance",
+    "connector_clearance": "Use the union of the identity box and measured supporting-row box for port placement; 4px endpoint clearance in both variants (previously 4px Compact / 10px Original), same strokes/colors/dots."
+  },
+  "preserved": [
+    "Top source numbers, portraits and name font",
+    "Metric row and saved values/states",
+    "Current text and icon sizes",
+    "Two-row detail layout, no frames/arrows/Connections caption",
+    "Both Orbit hubs and line style",
+    "Vertical geometry and 150px badge height",
+    "Earlier previews and live files",
+    "Preexisting AGENTS.md user edit"
+  ],
+  "required_if_approved": [
+    "Command bottom-row alignment and spacing",
+    "Measured row footprints, horizontal placement and connector clearance in both Orbits",
+    "Brand layout record and previous-version preservation",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Extra detail rows",
+    "Artwork/font/icon-size/wording changes",
+    "Product data/state/role/click behavior changes",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Name, metrics and bottom row left edges match for all five roles",
+    "Bottom row remains one line at unchanged sizes",
+    "Long Research row stays inside canvas with no badge/header/row overlaps",
+    "Original header source crop and all labels, values, states and hover titles preserved",
+    "Compact and Original at 125%/140%, desktop widths 1280/1440",
+    "No clipping, text overflow or connector intrusion into actual header/row regions",
+    "Vertical heights and map reflow match prior two-row preview",
+    "Normal mouse/keyboard size/layout controls and disclosures",
+    "Exploratory scrolling and resizing",
+    "Direct file preview loads without failed resources"
+  ]
+}

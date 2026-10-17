@@ -1,0 +1,37 @@
+{
+  "approval": "Direct user request: section headers should use the main header font with an italic or subtly special treatment.",
+  "before_after": {
+    "targets": "Your sourcing specialists and Your sourcing landscape only, through existing command-section-title class.",
+    "font": "Fixed SourceSerif600 at22px \u2192 main-header family/weight variables, four pixels below its size, same reading-scale increment, italic treatment.",
+    "layout": "Keep wording, color, casing, shared edges and margins. Section line-height1.25 matches main header."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/index.html"
+  ],
+  "optional": [],
+  "excluded": [
+    "Main header and global font declarations/assets",
+    "Badge headings, captions, colors, geometry, motion and behavior",
+    "Inner card/map labels, navigation, other pages and controlled viewer",
+    "Backend/API/schema, unrelated changes, phone/tablet, PDFs and commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/components/workspace-shell.css": "45f93bc005b7f1e5a01252c4ae562db53863f2bebb389aa2a7986c727830c1c4",
+    "web/src/brand-home.css": "5aec42ebf7bb1afe0b2952e0dde4e955cc1631563ca659bd1129ef376747b9de",
+    "web/src/agents/badges.js": "f01a2446e19d52fd2464a3abe4fe9be5a8b3968504c41daba0816f380c5a57c6",
+    "web/src/agents/orbit.js": "090588bcd3662a8aa2498e91a5b4d221a15122624370b6257391b41f89f5584e",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb",
+    "web/src/app.js": "740f627269e6e05bf01c3e51640f56983b1c131a9cd8397d58b88e38cf590510",
+    "web/src/cases/desk.js": "3fdabff10734245cb24101775cd5d774b0284422b359e6a433916023853b2203",
+    "web/src/ai-project/index.html": "f2a8683343319e77d3a89eb7e910489d8ff328092384a40968e65264476c1d0a"
+  },
+  "qa_inventory": [
+    "Both section headings use the same computed font family/weight as main heading, visible italic style and size4px below it",
+    "Both Orbits at1200/1384/1440: section edges remain shared, no wrap/clip/overlap or horizontal overflow; badge boundary and DECIDE color behavior retained",
+    "Light/dark visual review; typography styles/text scales track existing main-header variables in isolated QA",
+    "Focused frontend tests and check/test/build"
+  ],
+  "status": "Completed and verified"
+}

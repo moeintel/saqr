@@ -1,0 +1,31 @@
+@font-face{font-family:SaqrIntroSans;src:url('assets/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:BadgeLilita;src:url('assets/LilitaOne-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+.aligned-badge{--name-inset:64px;position:absolute;left:0;top:0;width:174px;height:187px;transform-origin:top left;background:#f3f1e9}
+.aligned-badge>.header-piece{position:absolute;left:0;top:0;width:174px;height:114px;background-position:calc(-1px * var(--source-x)) -284px}
+.detail-column{position:absolute;left:var(--name-inset);top:114px;width:calc((174px - var(--name-inset))*2);padding-top:8px;transform:scale(.5);transform-origin:top left;font:400 10px/1.4 SaqrIntroSans,Arial,sans-serif;color:#6e7c86;text-align:left}
+.mini-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:44px}
+.mini-metrics .metric-item{display:grid;justify-items:start;align-content:start;gap:4px;min-width:0}
+.mini-metrics .metric-value{font:400 27px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--role-color);font-variant-numeric:tabular-nums}
+.mini-metrics .metric-item>span{font:400 10px/1.3 SaqrIntroSans,Arial,sans-serif;text-align:left;white-space:nowrap}
+.mini-operating{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px;margin-top:10px}
+.mini-status{display:flex;align-items:center;gap:5px;min-width:0;flex:none}
+.mini-status .activity-icon{display:flex;align-items:center;justify-content:center;width:18px;height:20px;color:var(--role-color);flex:none}
+.mini-status .role-motion,.mini-status .state-motion{display:flex;align-items:center;justify-content:center}
+.mini-status .work-label{display:flex;align-items:center;gap:4px;min-height:20px;padding:3px 4px;border-radius:4px;background:#6e7c8614;color:#6e7c86;font:500 10px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap}
+.detail-column[data-state='Needs you'] .work-label{color:var(--role-color);background:color-mix(in srgb,var(--role-color) 12%,transparent)}
+.detail-column[data-state='Saved'] .work-label{color:#2b554b;background:#2b554b1c}
+.mini-status .state-mark{display:flex;align-items:center;justify-content:center;width:13px;height:13px;flex:none}
+.mini-connections{flex:none;color:#6e7c86;font:400 10px/1.4 SaqrIntroSans,Arial,sans-serif}
+.mini-connections .connection-value{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.mini-connections .connection-plug{display:flex;width:15px;height:15px;flex:none;color:#455b69}
+.mini-connections small{font-size:8px;font-weight:400}
+.mini-autonomy{display:flex;align-items:center;gap:8px;min-height:14px;margin-top:10px;white-space:nowrap}
+.mini-autonomy .autonomy-caption{font-size:9px;line-height:1.3}
+.mini-autonomy .autonomy-value{display:flex;align-items:center;gap:5px}
+.mini-autonomy .autonomy-dots{display:flex;align-items:center;gap:3px}
+.mini-autonomy .autonomy-dots i{width:5px;height:5px;border:1px solid #6e7c86;border-radius:50%;flex:none}
+.mini-autonomy .autonomy-dots i.on{background:#526572;border-color:#526572}
+.mini-autonomy strong{font-size:10px;font-weight:400;color:#193140}
+.detail-column svg.saqr-family-icon{position:static;inset:auto;width:18px;height:18px;overflow:hidden;--saqr-icon-ink:currentColor;--saqr-icon-accent:color-mix(in srgb,currentColor 40%,#742d3e)}
+.mini-status .state-mark svg.saqr-family-icon{width:13px;height:13px}
+.mini-connections svg.saqr-family-icon{width:15px;height:15px}

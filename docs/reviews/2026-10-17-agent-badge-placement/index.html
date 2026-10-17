@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saqr · Agent badge placement options</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="review-head">
+    <div><p class="eyebrow">SAQR / DESKTOP PLACEMENT STUDY</p><h1>Same badges. Four placements.</h1></div>
+    <span class="review-tag">Separate review · product unchanged</span>
+  </header>
+  <nav class="options" aria-label="Compare badge placements">
+    <button type="button" data-layout="current" aria-pressed="false">Before</button>
+    <button type="button" data-layout="top" aria-pressed="false">A · Top row</button>
+    <button type="button" data-layout="group" aria-pressed="true">B · 3 + 2 group <span>Recommended</span></button>
+    <button type="button" data-layout="rail" aria-pressed="false">C · Right rail</button>
+    <button type="button" data-layout="bottom" aria-pressed="false">D · Below overview</button>
+  </nav>
+  <section class="option-copy" aria-live="polite">
+    <div><h2 id="option-title"></h2><p id="option-reason"></p></div>
+    <div class="tradeoff"><strong>Trade-off</strong><p id="option-tradeoff"></p></div>
+  </section>
+  <div class="screen-label"><span id="screen-caption"></span><span>Exact screenshot badges · same size in every option</span></div>
+  <main class="screen-wrap" aria-label="Desktop layout preview">
+    <div class="screen" data-layout="group">
+      <img class="before-image" src="assets/source-screen.png" alt="The existing Saqr Command screen supplied for this placement study" width="1262.5" height="1100">
+      <div class="proposed">
+        <aside class="crop sidebar" aria-label="Existing Saqr navigation"></aside>
+        <header class="crop command-header" aria-label="Existing Command page header"></header>
+        <div class="crop search" aria-label="Existing saved sourcing record search"></div>
+        <h2 class="specialists-title">Your sourcing specialists</h2>
+        <section class="badge-group" aria-label="Five unchanged specialist badges in sourcing order">
+          <div class="crop badge" data-badge="1" role="img" aria-label="01 Sourcing Brief Agent, unchanged badge from the supplied screenshot"></div>
+          <div class="crop badge" data-badge="2" role="img" aria-label="02 Market Research Agent, unchanged badge from the supplied screenshot"></div>
+          <div class="crop badge" data-badge="3" role="img" aria-label="03 Qualification Agent, unchanged badge from the supplied screenshot"></div>
+          <div class="crop badge" data-badge="4" role="img" aria-label="04 Outreach and Negotiation Agent, unchanged badge from the supplied screenshot"></div>
+          <div class="crop badge" data-badge="5" role="img" aria-label="05 Commercial Intelligence Agent, unchanged badge from the supplied screenshot"></div>
+        </section>
+        <section class="map-area" aria-label="Existing UAE regional map, fitted proportionally"><div class="crop map"></div></section>
+        <section class="overview-area" aria-label="Existing sourcing overview and attention list, fitted proportionally"><div class="crop overview"></div></section>
+        <p class="study-note">Placement concept · static screen · existing record values shown only for visual comparison</p>
+      </div>
+    </div>
+  </main>
+  <details class="scope">
+    <summary>What would change if you approve a placement?</summary>
+    <div class="scope-grid">
+      <p><strong>Required:</strong> Command section order and desktop container spacing in <code>web/src/cases/desk.js</code> and its layout CSS; the corresponding approved layout record in <code>brand/BRAND_LOCK.json</code> and a preserved before-version.</p>
+      <p><strong>Excluded:</strong> badge markup, typography, art, figures, states, controls, role order, agent workspaces, navigation, product behavior, phone/tablet layouts and PDFs. Search remains above the main content; the map and overview are fitted proportionally in this study.</p>
+    </div>
+    <p>These are screenshot-based placement studies. Only the comparison buttons work. The screenshot is copied byte-for-byte; each badge is an identical CSS viewport onto it. No live product files have been edited.</p>
+  </details>
+</body>
+</html>

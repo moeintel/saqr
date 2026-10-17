@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {orbitGeometry,renderAgentOrbit} from '../src/agents/orbit.js';
+import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
+import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
+
+test('both approved placements fit the board and retain specialist order',()=>{
+ for(const layout of ['compact','original']){
+  const g=orbitGeometry(layout);assert.equal(g.nodes.length,5);
+  assert.ok(g.nodes.every(n=>n.x>=0&&n.x+n.w<=968&&n.y>=0&&n.y+n.h<=g.height));
+  assert.deepEqual(g.nodes.map(n=>n.i),[0,1,2,3,4]);
+ }
+ assert.ok(orbitGeometry('compact').height<orbitGeometry('original').height);
+});
+test('two decorative Orbit options share exactly one live set of controls and unique masks',()=>{
+ const agents=agentPortfolio([]),badges=agents.map(a=>renderAgentBadge(a));
+ const html=renderAgentOrbit(badges);
+ assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
+ for(const control of ['badge-launch','badge-metrics','badge-work','badge-autonomy','avatar-edit-icon'])assert.equal((html.match(new RegExp(`class="${control}"`,'g'))||[]).length,5);
+ assert.equal((html.match(/<mask /g)||[]).length,2);
+ assert.match(html,/id="agent-orbit-compact"/);assert.match(html,/id="agent-orbit-original"/);
+ assert.equal((html.match(/class="connection"/g)||[]).length,10);
+ assert.equal((html.match(/class="orbit-spoke"/g)||[]).length,10);
+});
+test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
+ const steps=['Define','Explore','Qualify','Engage','Decide'];
+ for(const [index,agent] of agentPortfolio([]).entries()){
+  const html=renderAgentBadge(agent),work=badgeWork(agent);
+  assert.match(html,new RegExp(`>${steps[index]}</h2>`));
+  assert.match(html,new RegExp(`class="badge-caption">${agent.name.replace('&','&amp;')}</p>`));
+  assert.ok(html.indexOf('class="badge-metrics"')<html.indexOf('class="badge-caption"'));
+  assert.ok(html.indexOf('class="avatar-edit-icon"')<html.indexOf('class="badge-tools"'));
+  assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
+  assert.doesNotMatch(html,/↗|autonomy-caption/);
+  assert.match(html,new RegExp(`data-work-state="${work.label}"`));
+  assert.deepEqual(badgeMetrics(agent.stage,null).map(m=>m.value),[null,null]);
+ }
+});
+
+
+test('the five-agent section has two corner layout buttons without duplicating badges',()=>{
+ const html=renderSourcingDesk([]),header=html.slice(html.indexOf('<section class="command-specialists"'),html.indexOf('<div class="agent-orbit-viewport"'));
+ assert.equal((header.match(/data-agent-orbit-choice=/g)||[]).length,2);
+ assert.match(header,/role="group" aria-label="Agent Orbit layout"/);
+ assert.match(header,/data-agent-orbit-choice="compact"[^>]*>Compact Orbit<\/button>/);
+ assert.match(header,/data-agent-orbit-choice="original"[^>]*>Original Orbit<\/button>/);
+ assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
+});

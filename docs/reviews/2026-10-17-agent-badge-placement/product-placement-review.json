@@ -1,0 +1,13 @@
+{
+  "status": "separate recommendation preview; awaiting approval before any product implementation",
+  "request": "Review product idea and core, then recommend placement that permits larger unchanged badges",
+  "sources": ["docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md sections 3 and 5", "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md", "docs/architecture.md", "web/src/cases/desk.js agentPortfolio", "brand/BRAND_LOCK.json commandBadgeExperience"],
+  "source_locks_verified": true,
+  "recommendation": "Equal enlarged 3+2 at the top, with 125% uniform badge scale as a proposed starting size",
+  "grouping": {"first_row": ["Sourcing Brief Agent", "Market Research Agent", "Qualification Agent"], "second_row": ["Outreach & Negotiation Agent", "Commercial Intelligence Agent"]},
+  "interpretation": "Visual grouping of responsibilities, not new workflow phases, role hierarchy or execution dependencies",
+  "reason_to_omit_network": "Command chooses a current saved case independently per role; a central case hub could misleadingly suggest every displayed figure refers to one selected case",
+  "scope": ["Command badge container arrangement and uniform badge enlargement", "Resulting map and overview vertical position", "Approved layout representation synchronization after approval and prior-version preservation"],
+  "excluded": ["badge internal design/content", "product behavior", "case context changes", "architecture", "role names/order", "agent workspaces", "search", "navigation", "mobile/tablet", "PDFs", "live product edits"],
+  "qa_inventory": ["Before and all three proposed sizes work through normal button clicks", "All five source crops and proportions preserved", "All five use the same requested scale", "No badge overlap or clipping at 1280 and 1440 desktop widths", "Map and overview stay below all badge content", "Keyboard activation and scope disclosure", "Repeated switching, scroll and resize preserve selection", "Only separate review artifacts changed"]
+}

@@ -1,0 +1,8 @@
+/* Keep the combined pair centered under the pencil and inside the badge. */
+.integrated-badge>.mini-connections{top:36px;min-height:24px}
+.mini-connections .connection-value{flex-direction:row;align-items:center;gap:2px}
+.mini-connections .connection-value>span:last-child{gap:2px}
+/* Close inline groups in the existing 110px name column. */
+.detail-column{display:flex;gap:8px}
+.mini-autonomy .autonomy-value{flex-direction:row;align-items:center;gap:3px}
+.mini-autonomy strong{color:#526571}

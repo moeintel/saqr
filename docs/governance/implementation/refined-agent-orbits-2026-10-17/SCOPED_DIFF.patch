@@ -1,0 +1,628 @@
+diff --git a/web/package.json b/web/package.json
+index 29d396f..1eec58e 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js",
++    "check": "node --check src/app.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+diff --git a/web/src/agents/badges.js b/web/src/agents/badges.js
+index c463d68..9a94a3c 100644
+--- a/web/src/agents/badges.js
++++ b/web/src/agents/badges.js
+@@ -1,3 +1,4 @@
++import {renderOrbitRole} from './role-drawings.js';
+ import {renderFamilyIcon} from '../icon-library/icons.js';
+ import { escapeHtml as e } from '../comparisons/table.js';
+ import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-working-sheet';
+@@ -61,7 +62,7 @@ export function badgeConnectionSummary(stage,health={}) {
+  const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);
+  const states=items.map(c=>`${c.title}: ${c.state}`).join(' · ');
+  const note=items.some(c=>c.state==='Test only')?'test':items.some(c=>c.state==='Not set up')?'not set':items.some(c=>c.state==='Status unavailable')?'unknown':'';
+- return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small> · ${note}</small>`:''}</span></span>`};
++ return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small>${note}</small>`:''}</span></span>`};
+ }
+ const count=(items,test=()=>true)=>Array.isArray(items)?items.filter(test).length:null;
+ const unique=(items,key,test=()=>true)=>Array.isArray(items)?new Set(items.filter(test).map(item=>item[key]).filter(Boolean)).size:null;
+@@ -89,11 +90,6 @@ export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
+  return `<button type="button" class="badge-metrics" data-agent-info="metrics" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.kind==='metrics'&&detail.stage===agent.stage}" aria-label="Inspect ${e(agent.name)} figures: ${items.map(m=>`${figure(m.value)} ${m.label}`).join(', ')}">${items.map(m=>`<span class="metric-item"><strong class="metric-value" data-metric-key="${m.key}">${figure(m.value)}</strong><span>${e(m.label)}</span></span>`).join('')}</button>`;
+ }
+ 
+-function roleIcon(stage){
+- const name=stage==='comparison'?'commercial':stage;
+- return `<span class="activity-icon" aria-hidden="true"><span class="role-motion">${renderFamilyIcon(name,{size:18})}</span></span>`;
+-}
+-
+ function statusIcon(label){
+  const cues={Waiting:['history','clock-hand'],Saved:['complete','saved-check'],Stopped:['paused','pause-bars'],Ready:['working','ready-ring'],Queued:['history','queued-lines'],Unavailable:['warning','state-settle'],'Saved state':['saved','state-settle'],'Needs you':['needs-you','attention-bell']};
+  const cue=cues[label];
+@@ -108,13 +104,14 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
+  const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-expanded="${selected}"`;
+  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
+  const mode=modeName(work.mode);
++ const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
+  return `<article class="staff-badge${work.working?' is-working':''}" data-agent-stage="${agent.stage}" data-badge-case="${e(agent.current?.item.id||'')}" data-avatar-theme="${badgeAvatarTheme(agent.stage,preferences)}" data-work-state="${work.label}" data-work-updated="${e(stamp||'')}" data-mode="${work.modeLabel}">
+- <div class="compact-portrait"><span class="compact-id" aria-label="Specialist ${stages.indexOf(agent.stage)+1}"><i aria-hidden="true"></i><b>${String(stages.indexOf(agent.stage)+1).padStart(2,'0')}</b></span><div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div><h2 class="compact-title" title="${e(job)}">${e(agent.name)}</h2>${avatarEdit(agent.stage,agent.name)}</div>
+- <div class="compact-body">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}
+- <div class="badge-workbar"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}">${roleIcon(agent.stage)}<span class="work-line"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></span></button><button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"><span aria-hidden="true">↗</span></button></div>
+- <div class="badge-meta"><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-caption">Autonomy level</span><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button>
+- <div class="badge-connections"><div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div></div></div>
+- </div></article>`;
++ <span class="compact-id" aria-label="Specialist ${index+1}"><i aria-hidden="true"></i><b>${String(index+1).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
++ <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
++ <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}<p class="badge-caption">${e(agent.name)}</p></div></div>
++ <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button></div>
++ <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
++ <button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"></button></article>`;
+ }
+ 
+ const modeName=mode=>mode===null?'Set per case':mode===0?'Paused':mode===1?'Prepare only':'Within limits';
+diff --git a/web/src/app.js b/web/src/app.js
+index 0858426..99fa4f9 100644
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -1,3 +1,4 @@
++import {mountAgentOrbit} from './agents/orbit.js';
+ import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261016-review-fixes';
+ import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261016-review-fixes';
+ import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
+@@ -6,13 +7,13 @@ import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placeme
+ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
+ import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
+ import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-working-sheet';
+-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261010-soft-large-pairs';
++import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-refined-orbits';
+ import { api } from "./api.js?v=20261016-search-rebuild";
+ import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+ import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261016-review-fixes";
+-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261011-icon-placement";
++import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-refined-orbits";
++import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-refined-orbits";
+ import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
+ import {
+   decisionState,
+@@ -79,6 +80,7 @@ let savedSearch;
+ let deskLeaseTimer;
+ let mapExperience;
+ let workspaceAppearance;
++let unmountAgentOrbit=()=>{};
+ let portfolioLoadSequence = 0;
+ let pollInFlight = false;
+ let portfolioRequests = 0;
+@@ -595,6 +597,8 @@ function renderDesk({ playFalcon = false } = {}) {
+     reducedMotion: motionIsReduced(),
+     expandedMap: mapOpen,
+   });
++  unmountAgentOrbit();
++  unmountAgentOrbit=mountAgentOrbit(desk);
+   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
+   restoreAgentStartDraft(); mountAgentCase();
+   renderBadgeDetails();
+diff --git a/web/src/cases/desk.js b/web/src/cases/desk.js
+index 5783c25..0a10fa5 100644
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -1,4 +1,5 @@
+-import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261011-icon-placement';
++import {renderAgentOrbit} from '../agents/orbit.js';
++import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-refined-orbits';
+ import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
+ import { renderAgentPanel } from "../agents/workspace.js?v=20261011-icon-placement";
+ import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from "../components/saved-search.js?v=20261016-review-fixes";
+@@ -643,7 +644,7 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+     ${savedSearch}
+-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2></div></header><div class="staff-grid">${agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])).join("")}</div>
++    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])))}
+     ${options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`}</section>
+     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}${renderMapControls("compact")}</div>
+diff --git a/web/src/components/workspace-appearance.js b/web/src/components/workspace-appearance.js
+index 5ab96e4..b7ecbfe 100644
+--- a/web/src/components/workspace-appearance.js
++++ b/web/src/components/workspace-appearance.js
+@@ -1,8 +1,8 @@
+ import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-soft-large-pairs';
+ 
+ export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
+-export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'watermark-reversed',swapped:false};
+-const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
++export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'watermark-reversed',agentOrbit:'compact',swapped:false};
++const choices = {agentOrbit:['compact','original'],style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
+ export function normalizeWorkspaceAppearance(input) {
+   const result = {...workspaceAppearanceDefaults};
+   for (const [key,allowed] of Object.entries(choices)) if (allowed.includes(input?.[key])) result[key] = input[key];
+@@ -21,7 +21,7 @@ export function applyWorkspaceAppearance(input, root, system = {dark:false,reduc
+   const value = normalizeWorkspaceAppearance(input);
+   const profile = workspaceProfileChanges(value,system.dark);
+   const palette = projectPalettes[value.palette];
+-  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo});
++  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo,agentOrbit:value.agentOrbit});
+   root.classList.toggle('reduced-motion',profile.reduced_motion || system.reduced);
+   root.style.setProperty('--workspace-brand-ink',value.swapped ? palette.accent : palette.ink);
+   root.style.setProperty('--workspace-brand-accent',value.swapped ? palette.ink : palette.accent);
+@@ -38,6 +38,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
+   dialog.className = 'project-appearance workspace-appearance';
+   dialog.setAttribute('aria-labelledby','workspace-appearance-title');
+   dialog.innerHTML = renderAppearanceDialog({titleId:'workspace-appearance-title',description:'Preview instantly. Save your personal Saqr view.',logoOptions:true,textSizes:[['standard','Default'],['large','Large'],['larger','Larger']]});
++  dialog.querySelector('.pa-options').insertAdjacentHTML('beforebegin',`<section class="pa-section pa-orbit-options"><h3>Agent Orbit</h3><div class="pa-orbit-choices" role="group" aria-label="Agent Orbit">${[['compact','Compact Orbit','Keeps the specialists close at the top.'],['original','Original Orbit','Gives the specialists more space around the center.']].map(([value,title,note])=>`<button type="button" data-project-choice="agentOrbit" data-value="${value}" aria-pressed="false"><strong>${title}</strong><small>${note}</small></button>`).join('')}</div></section>`);
+   document.body.append(dialog);
+   const status = dialog.querySelector('[role="status"]');
+   let saved, draft, saving = false;
+@@ -55,7 +56,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
+     panel.close(restoreFocus); refresh();
+   }
+   function remember(value) {
+-    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo};
++    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo,agentOrbit:value.agentOrbit};
+     try { localStorage.setItem(workspaceAppearanceKey,JSON.stringify(extra)); return true; } catch { return false; }
+   }
+   dialog.addEventListener('click',async event=>{
+@@ -72,7 +73,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
+         await saveProfile(workspaceProfileChanges(draft,dark.matches));
+         const persistent = remember(draft);
+         saving = false; close();
+-        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour, logo and density will last for this session; browser storage is unavailable.');
++        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour, logo, density and Orbit will last for this session; browser storage is unavailable.');
+       } catch {
+         draft = {...saved}; preview();
+         status.textContent = 'Could not save. Your previous choices are retained. Try again.';
+diff --git a/web/src/index.html b/web/src/index.html
+index 2821cab..4098655 100644
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -22,6 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-refined-orbits" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -253,6 +254,6 @@
+     </dialog>
+     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261016-review-fixes-2"></script>
++    <script type="module" src="/src/app.js?v=20261017-refined-orbits"></script>
+   </body>
+ </html>
+diff --git a/web/tests/agent-badges.test.js b/web/tests/agent-badges.test.js
+index 415be55..dd5ac69 100644
+--- a/web/tests/agent-badges.test.js
++++ b/web/tests/agent-badges.test.js
+@@ -225,7 +225,7 @@ test('avatar colour follows selection without affecting case-specific authority'
+  const agent=workExample('comparison','needs_buyer');
+  for(const selection of PERSONAS.map(p=>p.id)){
+   const html=renderAgentBadge(agent,{preferences:{agent_personas:{comparison:selection}}});
+-  assert.match(html,/Autonomy level/);assert.match(html,/Within limits/);
++  assert.match(html,/autonomy level:/);assert.match(html,/Within limits/);
+   assert.equal((html.match(/<i class="on"><\/i>/g)||[]).length,2);
+  }
+ });
+diff --git a/web/tests/agent-conversations.test.js b/web/tests/agent-conversations.test.js
+index b5b5684..3a26b4f 100644
+--- a/web/tests/agent-conversations.test.js
++++ b/web/tests/agent-conversations.test.js
+@@ -52,10 +52,10 @@ test('five printed badges retain role identity, purpose help and recorded status
+   assert.match(html,new RegExp(persona.src));
+  }
+  assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,5);
+- for(const agent of AGENTS)assert.ok(html.includes(`${agent.name.replaceAll('&','&amp;')}</h2>`));
++ for(const agent of AGENTS)assert.ok(html.includes(`class="badge-caption">${agent.name.replaceAll('&','&amp;')}</p>`));
+  assert.equal((html.match(/class="compact-title" title=/g)||[]).length,5);
+  assert.match(html,/Open a workspace to start/);
+- assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
++ assert.doesNotMatch(html,/>(?:AUTONOMY|L3|Idle)</);
+ });
+ 
+ test('persona choices can cross roles, and discontinued choices use the mapped portrait',()=>{
+diff --git a/web/tests/icon-application.test.js b/web/tests/icon-application.test.js
+index dc0c954..60086c0 100644
+--- a/web/tests/icon-application.test.js
++++ b/web/tests/icon-application.test.js
+@@ -29,7 +29,9 @@ test('all five badges, setup sections and workspace sections use fresh IDs for e
+  ].join('')).join('');
+  const ids=[...html.matchAll(/filter id="([^"]+)"/g)].map(m=>m[1]);
+  assert.ok(ids.length>100);assert.equal(new Set(ids).size,ids.length,'Repeated plugs and setup drawings cannot share color-filter IDs');
+- for(const name of ['brief','research','qualification','outreach','commercial','connections','method','settings','sources','saved','locked'])assert.match(html,new RegExp(`data-family-icon="${name}"`));
++ for(const name of ['connections','method','settings','sources','saved','locked'])assert.match(html,new RegExp(`data-family-icon="${name}"`));
++ for(const drawing of ['write','scan','verify','letter','balance'])assert.match(html,new RegExp(`data-drawing="${drawing}"`));
++ const allIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]).filter(id=>id.startsWith('saqr-family-')||id.startsWith('orbit-lens-'));assert.equal(new Set(allIds).size,allIds.length);
+  assert.equal((html.match(/class="autonomy-dots"/g)||[]).length,5);
+  assert.equal((html.match(/class="avatar-edit-icon"/g)||[]).length,5);
+  assert.doesNotMatch(html,/\/assets\/work-icons/);
+diff --git a/web/tests/workspace-appearance.test.js b/web/tests/workspace-appearance.test.js
+index 4d31794..1093421 100644
+--- a/web/tests/workspace-appearance.test.js
++++ b/web/tests/workspace-appearance.test.js
+@@ -44,7 +44,7 @@ test('palette, density, System and OS reduced motion apply without changing side
+ 
+ function harness(save) {
+   const previous={document:globalThis.document,window:globalThis.window,localStorage:globalThis.localStorage};
+-  const r=root(), listeners={},documentListeners={},windowListeners={},status={textContent:''},content={scrollTop:100},writes=[],messages=[];
++  const r=root(), listeners={},documentListeners={},windowListeners={},status={textContent:''},content={scrollTop:100,insertAdjacentHTML(position,html){dialog.innerHTML+=html;}},writes=[],messages=[];
+   const buttons=[];
+   function button(attributes={},dataset={}) {
+     const b={dataset,disabled:false,isConnected:true,attributes:{},hasAttribute:k=>Boolean(attributes[k]),setAttribute(k,v){this.attributes[k]=v;},focus(){this.focused=true;document.activeElement=this;},closest(){return this;},contains(target){return target===this;},getBoundingClientRect(){return {left:1000,right:1100,top:40,bottom:70};}};
+@@ -56,14 +56,15 @@ function harness(save) {
+   const reset=button({'data-project-reset':true});
+   const palette=button({}, {projectChoice:'palette',value:'slate-mandarin'});
+   const logo=button({}, {projectChoice:'logo',value:'watermark'});
++  const orbit=button({}, {projectChoice:'agentOrbit',value:'original'});
+   const trigger=button();
+-  const dialog={open:false,style:{},dataset:{},scrollHeight:680,contains:target=>buttons.includes(target)&&target!==trigger, getBoundingClientRect(){return {width:440,height:Math.min(680,parseFloat(this.style.maxHeight)||680)};},querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:s==='[data-project-close]'?cancel:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},show(){this.open=true;},close(){this.open=false;}};
++  const dialog={open:false,style:{},dataset:{},scrollHeight:680,contains:target=>buttons.includes(target)&&target!==trigger, getBoundingClientRect(){return {width:440,height:Math.min(680,parseFloat(this.style.maxHeight)||680)};},querySelector:s=>s==='[role="status"]'?status:s==='[data-project-swap]'?swap:s==='[data-project-close]'?cancel:content,querySelectorAll:s=>s==='[data-project-choice]'?[palette,logo,orbit]:buttons,setAttribute(){},addEventListener(k,fn){listeners[k]=fn;},show(){this.open=true;},close(){this.open=false;}};
+   globalThis.document={documentElement:r,createElement:()=>dialog,body:{append(){}},querySelector:()=>cancel,addEventListener(k,fn){documentListeners[k]=fn;}};
+   globalThis.window={innerWidth:1280,innerHeight:900,addEventListener(k,fn){windowListeners[k]=fn;},matchMedia:()=>({matches:false,addEventListener(){}})};
+   globalThis.localStorage={getItem:()=>null,setItem:(k,v)=>writes.push([k,JSON.parse(v)])};
+   let values={...profile};
+   const controller=createWorkspaceAppearance({readProfile:()=>values,saveProfile:async patch=>{await save(patch);values={...values,...patch};},canOpen:()=>true,onSaved:message=>messages.push(message)});
+-  return {r,dialog,controller,status,writes,messages,buttons,trigger,documentListeners,windowListeners,cancel,saveButton,reset,palette,logo,click:b=>listeners.click({target:b,preventDefault(){}}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
++  return {r,dialog,controller,status,writes,messages,buttons,trigger,documentListeners,windowListeners,cancel,saveButton,reset,palette,logo,orbit,click:b=>listeners.click({target:b,preventDefault(){}}),escape:()=>listeners.cancel({preventDefault(){}}),cleanup(){Object.assign(globalThis,previous);}};
+ }
+ test('preview, defaults and Escape do not save or alter the profile',async()=>{
+   const h=harness(()=>{throw new Error('Unexpected save');});
+@@ -199,3 +200,32 @@ test('the shared Profile menu remains a menu when anchoring the Appearance dialo
+     h.escape();assert.equal(h.dialog.open,false);assert.equal(h.trigger.attributes['aria-haspopup'],'menu');assert.equal(h.trigger.attributes['aria-expanded'],'false');assert.equal(h.trigger.focused,true);
+   } finally {h.cleanup();}
+ });
++
++
++test('both approved Orbit choices are personal presentation extras, not profile fields',()=>{
++ const h=harness(async()=>{});
++ const html=h.dialog.innerHTML;h.cleanup();
++ assert.equal((html.match(/data-project-choice="agentOrbit"/g)||[]).length,2);
++ assert.match(html,/Compact Orbit/);assert.match(html,/Original Orbit/);
++ assert.doesNotMatch(renderAppearanceDialog(),/data-project-choice="agentOrbit"/);
++ assert.equal(normalizeWorkspaceAppearance({agentOrbit:'injected'}).agentOrbit,'compact');
++ assert.equal(workspaceAppearanceFromProfile(profile,{agentOrbit:'original'}).agentOrbit,'original');
++ assert.equal('agentOrbit' in workspaceProfileChanges({agentOrbit:'original'}),false);
++});
++test('Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact',async()=>{
++ const h=harness(async()=>{});
++ try {
++  h.controller.open(h.trigger);await h.click(h.orbit);
++  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.writes.length,0);
++  h.escape();assert.equal(h.r.dataset.agentOrbit,'compact');
++  h.controller.open(h.trigger);await h.click(h.orbit);await h.click(h.saveButton);
++  assert.equal(h.writes[0][1].agentOrbit,'original');assert.equal(h.r.dataset.agentOrbit,'original');
++  h.controller.setAppearanceMode('dark');assert.equal(h.r.dataset.agentOrbit,'original');
++  h.controller.reset();assert.equal(h.r.dataset.agentOrbit,'compact');
++ } finally {h.cleanup();}
++});
++test('a failed Orbit save restores the saved placement without persisting the draft',async()=>{
++ const h=harness(async()=>{throw new Error('Offline');});
++ try {h.controller.open(h.trigger);await h.click(h.orbit);await h.click(h.saveButton);assert.equal(h.r.dataset.agentOrbit,'compact');assert.equal(h.writes.length,0);assert.equal(h.dialog.open,true);}
++ finally {h.cleanup();}
++});
+diff --git a/web/src/agents/orbit.js b/web/src/agents/orbit.js
+new file mode 100644
+index 0000000..a4aebdf
+--- /dev/null
++++ b/web/src/agents/orbit.js
+@@ -0,0 +1,53 @@
++// Approved refined Orbit: one live badge set, two decorative placements.
++const width=968,scale=1.4;
++const stages=['brief','research','qualification','outreach','comparison'];
++const colors=stages.map(stage=>`var(--role-${stage})`);
++export function orbitGeometry(key){
++ const w=174*scale,h=150*scale;
++ const side=key==='original'?96+.72*h:58,bottom=key==='original'?side+h+72:side+h+24;
++ const anchors=key==='original'?[[.5,48],[.86,side],[.72,bottom],[.28,bottom],[.14,side]]:[[.5,12],[.83,side],[.67,bottom],[.33,bottom],[.17,side]];
++ const nodes=anchors.map(([x,y],i)=>({i,x:x*width-w/2,y,w,h,cx:x*width,cy:y+h/2}));
++ return{nodes,height:Math.ceil(Math.max(...nodes.map(n=>n.y+n.h))+(key==='original'?64:20)),centerY:(nodes[0].y+h+nodes[2].y)/2};
++}
++function port(a,b,padding){
++ const dx=b.cx-a.cx,dy=b.cy-a.cy,regions=[{left:a.cx-a.w/2,right:a.cx+a.w/2,top:a.cy-a.h/2,bottom:a.cy+a.h/2}];if(a.footer)regions.push(a.footer);
++ const axis=(origin,delta,min,max)=>{if(!delta)return origin>=min&&origin<=max?[-Infinity,Infinity]:[Infinity,-Infinity];const p=(min-origin)/delta,q=(max-origin)/delta;return[Math.min(p,q),Math.max(p,q)];};
++ let exit=0;for(const r of regions){const x=axis(a.cx,dx,r.left-padding,r.right+padding),y=axis(a.cy,dy,r.top-padding,r.bottom+padding),enter=Math.max(x[0],y[0],0),leave=Math.min(x[1],y[1]);if(leave>=enter)exit=Math.max(exit,leave);}
++ return{x:a.cx+dx*exit,y:a.cy+dy*exit};
++}
++function connection(a,b,padding){const p=port(a,b,padding),q=port(b,a,padding),horizontal=Math.abs(b.cx-a.cx)>Math.abs(b.cy-a.cy);return{p,q,path:horizontal?`M${p.x} ${p.y} C${(p.x+q.x)/2} ${p.y},${(p.x+q.x)/2} ${q.y},${q.x} ${q.y}`:`M${p.x} ${p.y} C${p.x} ${(p.y+q.y)/2},${q.x} ${(p.y+q.y)/2},${q.x} ${q.y}`};}
++function renderLayer(key){
++ const {nodes,height,centerY}=orbitGeometry(key),compact=key==='compact',hubW=compact?168:194,hubH=compact?44:194,padding=4,rx=compact?width*.33:348,ry=compact?(nodes[2].cy-nodes[0].cy)/2+nodes[0].h*.12:height*.365;
++ const maskID=`agent-orbit-${key}`;
++ let drawing=`<defs><mask id="${maskID}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="white"/>${nodes.map(n=>`<rect x="${n.x-8}" y="${n.y-8}" width="${n.w+16}" height="${n.h+16}" rx="6" fill="black"/>`).join('')}</mask></defs><g class="orbital-field" mask="url(#${maskID})"><ellipse class="orbit-track" cx="484" cy="${centerY}" rx="${rx}" ry="${ry}"/><ellipse class="orbit-shimmer trail" pathLength="1000" cx="484" cy="${centerY}" rx="${rx}" ry="${ry}"/><ellipse class="orbit-shimmer tip" pathLength="1000" cx="484" cy="${centerY}" rx="${rx}" ry="${ry}"/></g>`;
++ for(const n of nodes){let path;if(compact&&(n.i===1||n.i===4)){const direction=n.cx>484?1:-1,p={x:484+direction*(hubW/2+padding),y:centerY},q={x:n.cx,y:n.y+n.h+padding};path=`M${p.x} ${p.y} C${p.x} ${q.y},${(p.x+q.x)/2} ${q.y},${q.x} ${q.y}`;}else{const dx=n.cx-484,dy=n.cy-centerY,distance=Math.hypot(dx,dy),p=compact?port({cx:484,cy:centerY,w:hubW,h:hubH},n,padding):{x:484+dx*(hubW/2+padding)/distance,y:centerY+dy*(hubH/2+padding)/distance},q=port(n,{cx:484,cy:centerY},padding);path=`M${p.x} ${p.y} L${q.x} ${q.y}`;}
++  drawing+=`<path class="orbit-spoke" data-role="${n.i+1}" style="--route-color:${colors[n.i]}" d="${path}"/>`;
++ }
++ const links=[[0,1],[1,2],[2,3],[3,4],[4,0]];
++ for(const [order,[from,to]]of links.entries()){const {p,q,path}=connection(nodes[from],nodes[to],padding),route=`data-from="${from+1}" data-to="${to+1}" style="--route-color:${colors[from]};--order:${order}"`;
++  drawing+=`<path class="connection" ${route} d="${path}"/><path class="link-shimmer" ${route} pathLength="100" d="${path}"/><circle class="port" data-role="${from+1}" style="--route-color:${colors[from]}" cx="${p.x}" cy="${p.y}" r="2.3"/><circle class="port" data-role="${to+1}" style="--route-color:${colors[to]}" cx="${q.x}" cy="${q.y}" r="2.3"/>`;
++ }
++
++ return `<div class="orbit-layer" data-orbit-layout="${key}"><svg class="orbit-network" viewBox="0 0 ${width} ${height}" aria-hidden="true">${drawing}</svg><div class="team-center" style="left:${(width-hubW)/2}px;top:${centerY-hubH/2}px;width:${hubW}px;height:${hubH}px"><svg class="hub-finish" viewBox="0 0 ${hubW} ${hubH}" aria-hidden="true"><rect class="hub-glint" x="1" y="1" width="${hubW-2}" height="${hubH-2}" rx="${hubH/2-1}" pathLength="1000"/></svg><span class="hub-seal" aria-hidden="true"><img src="/src/assets/saqr-core-icon.png" alt="" width="24" height="24"></span><span class="team-word">Saqr</span><strong>${compact?'Sourcing team':'Sourcing<br>team'}</strong><small>FIVE SPECIALIST WORKSPACES</small></div></div>`;
++}
++export function renderAgentOrbit(badges){
++ const compact=orbitGeometry('compact'),original=orbitGeometry('original');
++ return `<div class="agent-orbit-viewport"><div class="agent-orbit" style="--compact-height:${compact.height}px;--original-height:${original.height}px">${renderLayer('compact')}${renderLayer('original')}<div class="staff-grid">${badges.map((badge,i)=>`<div class="orbit-node" style="--compact-x:${compact.nodes[i].x}px;--compact-y:${compact.nodes[i].y}px;--original-x:${original.nodes[i].x}px;--original-y:${original.nodes[i].y}px">${badge}</div>`).join('')}</div></div></div>`;
++}
++export function mountAgentOrbit(scope){
++ const viewport=scope.querySelector('.agent-orbit-viewport');
++ if(!viewport)return ()=>{};
++ const board=viewport.querySelector('.agent-orbit');
++ const observer=new ResizeObserver(()=>board.style.setProperty('--orbit-scale',String(viewport.clientWidth/width)));
++ observer.observe(viewport);
++ const focusRole=stage=>{
++  const role=stages.indexOf(stage)+1;board.classList.toggle('has-focus',role>0);
++  if(role)board.style.setProperty('--active-color',colors[role-1]);
++  for(const el of board.querySelectorAll('.orbit-network [data-role],.orbit-network [data-from]'))el.classList.toggle('is-focused',role>0&&(Number(el.dataset.role)===role||Number(el.dataset.from)===role||Number(el.dataset.to)===role));
++ };
++ const enter=event=>focusRole(event.target.closest('.staff-badge')?.dataset.agentStage);
++ const leave=event=>focusRole(event.relatedTarget?.closest?.('.staff-badge')?.dataset.agentStage);
++ for(const name of ['pointerover','focusin'])board.addEventListener(name,enter);
++ for(const name of ['pointerout','focusout'])board.addEventListener(name,leave);
++ return()=>observer.disconnect();
++}
+diff --git a/web/src/agents/orbit.css b/web/src/agents/orbit.css
+new file mode 100644
+index 0000000..788df03
+--- /dev/null
++++ b/web/src/agents/orbit.css
+@@ -0,0 +1,180 @@
++/* Approved refined-orbits.html. Desktop presentation only; one live badge set. */
++.agent-orbit-viewport{--orbit-paper:var(--paper);position:relative;width:100%;max-width:1100px;margin:0 auto 20px;overflow:hidden;border:1px solid #d1c8b6;border-radius:20px;background:var(--orbit-paper);box-shadow:0 18px 46px #19314008,inset 0 1px 0 #fffdf750}
++.agent-orbit{--orbit-scale:1;--orbit-height:var(--compact-height);--active-color:#957e5c;position:relative;width:968px;height:calc(var(--orbit-height)*var(--orbit-scale));font-family:SaqrIntroSans,Arial,sans-serif}
++.agent-orbit>.orbit-layer,.agent-orbit>.staff-grid{position:absolute;left:0;top:0;width:968px;height:var(--orbit-height);transform:scale(var(--orbit-scale));transform-origin:top left}
++.agent-orbit>.staff-grid{display:block;gap:0;pointer-events:none}
++.agent-orbit .orbit-layer{pointer-events:none}
++.agent-orbit .orbit-layer[data-orbit-layout=original]{display:none}
++html[data-agent-orbit=original] .agent-orbit{--orbit-height:var(--original-height)}
++html[data-agent-orbit=original] .agent-orbit .orbit-layer[data-orbit-layout=original]{display:block}
++html[data-agent-orbit=original] .agent-orbit .orbit-layer[data-orbit-layout=compact]{display:none}
++.agent-orbit .orbit-node{position:absolute;left:var(--compact-x);top:var(--compact-y);width:243.6px;height:210px;pointer-events:auto}
++html[data-agent-orbit=original] .agent-orbit .orbit-node{left:var(--original-x);top:var(--original-y)}
++.agent-orbit .orbit-network{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
++.agent-orbit .orbit-track{fill:none;stroke:#ac9e84;stroke-width:.95;opacity:.72}
++.agent-orbit .orbit-shimmer{fill:none;stroke:#92744b;stroke-linecap:round;stroke-dashoffset:0}
++.agent-orbit .orbit-shimmer.trail{stroke-width:3.2;stroke-dasharray:72 928;opacity:.12}
++.agent-orbit .orbit-shimmer.tip{stroke-width:1.65;stroke-dasharray:30 970;opacity:.88}
++.agent-orbit .connection{fill:none;stroke:#819598;stroke-width:1.1;stroke-linecap:round;opacity:.8;transition:stroke .35s,opacity .35s,stroke-width .35s}
++.agent-orbit .orbit-spoke{fill:none;stroke:#8a9c9f;stroke-width:.85;stroke-linecap:round;opacity:.52;transition:stroke .35s,opacity .35s}
++.agent-orbit .port{fill:var(--orbit-paper);stroke:#829397;stroke-width:1.05;opacity:.88;transition:stroke .35s,opacity .35s}
++.agent-orbit .link-shimmer{fill:none;stroke:#92744b;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:15 85;stroke-dashoffset:18;opacity:0}
++.agent-orbit .hub-finish{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
++.agent-orbit .hub-glint{fill:none;stroke:#92744b;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:85 915;stroke-dashoffset:0;opacity:.82}
++.agent-orbit.has-focus .connection:not(.is-focused){opacity:.48}
++.agent-orbit.has-focus .orbit-spoke:not(.is-focused){opacity:.3}
++.agent-orbit .connection.is-focused{stroke:var(--route-color);stroke-width:1.4;opacity:.9}
++.agent-orbit .orbit-spoke.is-focused{stroke:var(--route-color);opacity:.72}
++.agent-orbit .port.is-focused{stroke:var(--route-color);opacity:1}
++.agent-orbit .team-center{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #b7aa90;border-radius:50%;background:linear-gradient(150deg,color-mix(in srgb,var(--orbit-paper) 40%,var(--white)),var(--orbit-paper) 68%,color-mix(in srgb,var(--orbit-paper) 94%,#aa9776));color:var(--ink);box-shadow:0 6px 20px #19314008,inset 0 1px 0 #fffdf930,0 0 0 4px var(--orbit-paper);transition:border-color .4s}
++.agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 38%,#c7bda7)}
++.agent-orbit .team-center::before{content:'';position:absolute;inset:6px;border:1px solid #a89a7d24;border-radius:inherit;pointer-events:none}
++.agent-orbit .team-center::after{display:none}
++.agent-orbit .hub-seal{display:block;width:24px;height:24px;margin:0 0 8px;opacity:.68}
++.agent-orbit .hub-seal img{display:block;width:100%;height:100%;object-fit:contain}
++.agent-orbit .team-center .team-word{font:500 8px/10px SaqrIntroSans,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
++.agent-orbit .team-center strong{font:500 22px/1.14 SaqrIntroSans,Arial,sans-serif;letter-spacing:-.035em;margin:0;color:var(--ink)}
++.agent-orbit .team-center small{font:400 7px/9px SaqrIntroSans,Arial,sans-serif;letter-spacing:.08em;margin:10px 0 0;color:var(--muted)}
++.agent-orbit [data-orbit-layout=compact] .team-center{border-radius:24px}
++.agent-orbit [data-orbit-layout=compact] .team-center::before{inset:3px}
++.agent-orbit [data-orbit-layout=compact] .hub-seal{position:absolute;left:14px;top:13px;width:18px;height:18px;margin:0;opacity:.55}
++.agent-orbit [data-orbit-layout=compact] .team-word{font-size:6.5px;line-height:8px;margin:0;letter-spacing:.2em}
++.agent-orbit [data-orbit-layout=compact] .team-center strong{font-size:12px;line-height:14px;margin:1px 0;letter-spacing:-.02em}
++.agent-orbit [data-orbit-layout=compact] .team-center small{font-size:5.8px;line-height:7px;margin:0;letter-spacing:.06em}
++/* Match the approved 174 × 150 badge before the common 140% scale. */
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:174px;height:150px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:none!important;--status-ink:#315b86}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{display:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#276746}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Stopped]{--status-ink:#914657}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you']{--status-ink:#7a4d0b}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Working]{--status-ink:#28766d}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Unavailable]{--status-ink:#914657}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Waiting],html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Queued]{--status-ink:#7a4d0b}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id{position:absolute;left:0;top:0;width:128px;height:128px;pointer-events:none;z-index:0}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id i{display:block;position:absolute;left:-10px;top:13px;width:128px;height:128px;background:var(--ink);opacity:.08;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:0;top:0;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.25}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:46px;top:1px;width:32px;height:32px;display:block;color:var(--badge-stat-ink);pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 30%,var(--workspace-brand-accent))}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:0;top:46px;width:56px;height:64px;pointer-events:none;z-index:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .specialist-avatar.compact-photo,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo img{width:56px;height:64px;display:flex;align-items:flex-end;justify-content:center;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:64px;top:36px;width:110px;height:78px;padding-top:8px;box-sizing:border-box;pointer-events:none;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0;min-height:0;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:absolute;left:0;right:0;bottom:4px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:110px;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:flex;align-items:baseline;justify-content:flex-start;gap:3px;min-width:0}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;font:400 13.5px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 5px/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:4px 0 0;padding:0;font:400 6px/1.25 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--body);text-align:left}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:64px;top:114px;width:110px;min-height:20px;display:flex;align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-work{display:flex;align-items:center;flex:none;width:auto;max-width:110px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .work-label{display:flex;align-items:center;gap:1.5px;min-height:17px;padding:1px;box-sizing:border-box;border:.5px solid color-mix(in srgb,var(--status-ink) 30%,var(--orbit-paper));border-radius:2.5px;background:color-mix(in srgb,var(--status-ink) 14%,var(--orbit-paper));color:var(--status-ink)!important;font:500 5px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark svg{width:13px;height:13px;flex:none;--saqr-icon-ink:var(--status-ink);--saqr-icon-accent:color-mix(in srgb,var(--status-ink) 80%,var(--ink))}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-autonomy{display:flex;align-items:center;justify-items:start;align-content:center;gap:0;min-width:0;color:var(--muted);font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value{display:flex;align-items:center;flex-direction:row;flex-wrap:nowrap;gap:1.5px;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots{display:flex;align-items:center;gap:2px;flex:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i{width:5px;height:5px;box-sizing:border-box;flex:none;border:.5px solid #6e7c86;border-radius:50%;background:transparent}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i.on{background:#526572;border-color:#526572}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value>strong{font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted);white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon{position:absolute;left:144px;top:10px;right:auto;bottom:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);opacity:.65;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon svg{width:16px;height:16px;transform-origin:center}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .avatar-edit-icon:is(:hover,:focus-visible){opacity:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools{position:absolute;left:142px;top:36px;width:32px;min-height:12px;display:flex;align-items:center;justify-content:center;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools>button{display:flex;align-items:center;justify-content:center;min-height:12px!important;width:32px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-caption{display:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value{display:flex;align-items:center;gap:1px;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value>span:last-child{display:flex;align-items:baseline;gap:1px;font:400 5px/1.2 SaqrIntroSans,Arial,sans-serif}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{display:flex;width:12px;height:12px;flex:none;color:var(--muted);--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools small{font:400 4px/1.2 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch{position:absolute;inset:0;display:block;width:174px;height:150px;z-index:2;outline-offset:4px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::before,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::after{display:none!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:has(.badge-launch:is(:hover,:focus-visible,:active)){transform:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button:focus-visible{outline:1px solid var(--badge-stat-ink)!important;outline-offset:3px}
++.pa-orbit-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
++.project-appearance .pa-orbit-choices button{text-align:left;padding:9px 10px;border:1px solid var(--color-line);border-radius:5px;background:var(--color-surface)}
++.project-appearance .pa-orbit-choices button[aria-pressed=true]{border-color:var(--color-ink);background:color-mix(in srgb,var(--color-ink) 6%,var(--color-surface))}
++.pa-orbit-choices strong,.pa-orbit-choices small{display:block}
++.pa-orbit-choices strong{font-size:11px}.pa-orbit-choices small{font-size:9px;line-height:1.4;margin-top:4px;color:var(--color-muted)}
++@media(prefers-reduced-motion:no-preference){
++ html:not(.reduced-motion) .agent-orbit .orbit-shimmer{animation:orbit-light 28s linear infinite}
++ html:not(.reduced-motion) .agent-orbit .hub-glint{animation:orbit-light 34s linear infinite}
++ html:not(.reduced-motion) .agent-orbit .link-shimmer{animation:refined-link-light 16s linear infinite;animation-delay:calc(var(--order)*3.2s);animation-fill-mode:both}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within) .connection-plug{animation:orbit-plug-sway 1.5s ease-in-out infinite}
++}
++@keyframes orbit-light{to{stroke-dashoffset:-1000}}
++@keyframes refined-link-light{0%{opacity:0;stroke-dashoffset:18}2%{opacity:.88}17%{opacity:.88;stroke-dashoffset:-100}19%,100%{opacity:0;stroke-dashoffset:-100}}
++@keyframes orbit-plug-sway{0%,100%{transform:none}50%{transform:translateY(-1px) rotate(5deg)}}
++html.reduced-motion .agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}
++html.reduced-motion .agent-orbit .staff-badge *,html.reduced-motion .agent-orbit :is(.connection,.orbit-spoke,.port,.team-center){animation:none!important;transition:none!important}
++@media(prefers-reduced-motion:reduce){.agent-orbit :is(.orbit-shimmer,.hub-glint,.link-shimmer){animation:none!important;opacity:0!important}.agent-orbit *, .agent-orbit *::after{animation:none!important;transition:none!important}}
++html[data-appearance=dark] .agent-orbit-viewport{border-color:#645f52;box-shadow:none}
++html[data-appearance=dark] .agent-orbit .hub-seal img{filter:brightness(1.7)}
++html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge{--status-ink:#8eaed1}
++html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#7db493}
++html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state=Stopped],[data-work-state=Unavailable]){--status-ink:#d18e9e}
++html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state='Needs you'],[data-work-state=Waiting],[data-work-state=Queued]){--status-ink:#ceaa6b}
++
++/* Approved role drawings animate their internal parts. */
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 30%,#742d3e)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon svg.role-drawing{position:static;inset:auto;display:block;width:32px;height:32px;overflow:visible}
++.role-drawing .icon-accent{stroke:var(--icon-accent)}
++.role-drawing .icon-accent-fill{fill:var(--icon-accent);stroke:var(--icon-accent)}
++.role-drawing .write-line,.role-drawing .source-link,.role-drawing .verify-tick,.role-drawing .letter-line,.role-drawing .decision-check{stroke-dasharray:1;stroke-dashoffset:0}
++.role-drawing .writing-pen{transform-origin:16px 15px}
++.role-drawing .scan-beam{opacity:0}
++.role-drawing .lens-data{opacity:.5}
++.role-drawing .source-dot,.role-drawing .found-source,.role-drawing .offer-weight{transform-box:fill-box;transform-origin:center}
++.role-drawing .opening-flap{transform-origin:16px 11px}
++.role-drawing .letter-sheet{opacity:0}
++.role-drawing .balance-beam{transform-origin:16px 10px}
++
++@media(prefers-reduced-motion:no-preference){
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line{animation:write-stroke 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line.second{animation-delay:.65s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .write-line.third{animation-delay:1.25s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .writing-pen{animation:pen-writing 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .scan-beam{animation:lens-scan 2.8s linear infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-link{animation:reveal-source 2.8s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-link.second{animation-delay:.5s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-dot,html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .found-source{animation:source-found 2.8s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .source-dot.second{animation-delay:.5s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .found-source{animation-delay:.9s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick{animation:draw-check 2.8s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick.second{animation-delay:.4s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .verify-tick.third{animation-delay:.8s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .opening-flap{animation:envelope-open 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .closed-flap{animation:envelope-fold 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-sheet{animation:letter-reveal 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-line{animation:letter-writing 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .letter-line.second{animation-delay:.2s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .balance-beam{animation:weigh-offers 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .offer-weight{animation:load-offer 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .offer-weight.second{animation-delay:.5s}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .decision-check{animation:decision-verified 3s ease-in-out infinite}
++ html:not(.reduced-motion) .agent-orbit .staff-badge:is(:hover,:focus-within,.is-working) .role-drawing *{animation-fill-mode:both}
++}
++@keyframes write-stroke{0%,5%{stroke-dashoffset:1}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
++@keyframes pen-writing{0%{transform:translate(-8px,-2px)}20%{transform:translate(1px,-2px)}25%{transform:translate(-8px,3px)}45%{transform:translate(1px,3px)}50%{transform:translate(-8px,8px)}65%{transform:translate(-1px,8px)}75%,90%{transform:translate(0,0)}100%{transform:translate(-8px,-2px)}}
++@keyframes lens-scan{0%,8%{opacity:0;transform:translateY(0)}15%{opacity:.8}70%{opacity:.8;transform:translateY(12px)}80%,100%{opacity:0;transform:translateY(12px)}}
++@keyframes reveal-source{0%,10%{stroke-dashoffset:1;opacity:.25}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:.25}}
++@keyframes source-found{0%,15%{opacity:.2;transform:scale(.65)}40%,80%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.65)}}
++@keyframes draw-check{0%,15%{stroke-dashoffset:1;opacity:0}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
++@keyframes envelope-open{0%,8%{transform:scaleY(1)}30%,75%{transform:scaleY(-1)}95%,100%{transform:scaleY(1)}}
++@keyframes envelope-fold{0%,8%,95%,100%{opacity:1}25%,80%{opacity:0}}
++@keyframes letter-reveal{0%,18%{opacity:0;transform:translateY(10px)}40%,70%{opacity:1;transform:translateY(-2px)}90%,100%{opacity:0;transform:translateY(10px)}}
++@keyframes letter-writing{0%,30%{stroke-dashoffset:1}55%,75%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:1}}
++@keyframes weigh-offers{0%,10%{transform:rotate(0)}25%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}65%,90%{transform:rotate(0)}100%{transform:rotate(0)}}
++@keyframes load-offer{0%,10%{opacity:0;transform:scale(.4)}25%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
++@keyframes decision-verified{0%,50%{stroke-dashoffset:1;opacity:0}70%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
++@media(prefers-reduced-motion:reduce){.role-drawing *{animation:none!important}.role-drawing .scan-beam{opacity:0}.role-drawing .letter-sheet{opacity:0}}
++
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you'] .state-mark::after{display:none}
++
++/* Atlas images have large internal bounds; native buttons own hit testing. */
++.agent-orbit svg,.agent-orbit svg *{pointer-events:none!important}
++
++/* Preserve the focused workspace transition after wrapping the old staff grid. */
++html[data-agent-focus=true] .command-specialists>.agent-orbit-viewport{display:none!important}
++/* Existing badge inspectors remain reachable in the focused workspace. */
++html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
++html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
+diff --git a/web/src/agents/role-drawings.js b/web/src/agents/role-drawings.js
+new file mode 100644
+index 0000000..260b13b
+--- /dev/null
++++ b/web/src/agents/role-drawings.js
+@@ -0,0 +1,27 @@
++// Original editable preview drawings. The outer icon stays fixed; its parts tell the story.
++export function renderOrbitRole(index,prefix){
++ const lens=`orbit-lens-${prefix}`;
++ const drawings=[
++  `<path class="icon-frame" d="M21 4H6a2 2 0 0 0-2 2v22a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1V10"/>
++   <path class="write-line first" pathLength="1" d="M8 13h10"/><path class="write-line second" pathLength="1" d="M8 18h10"/><path class="write-line third" pathLength="1" d="M8 23h7"/>
++   <g class="writing-pen icon-accent"><path fill="var(--icon-paper)" d="m16 15 1-5 9-9 4 4-9 9-5 1Z"/><path d="m25 2 4 4M17 10l4 4M16 15l2-1"/></g>`,
++  `<defs><clipPath id="${lens}"><circle cx="12" cy="13" r="7.5"/></clipPath></defs>
++   <path class="source-link first" pathLength="1" d="m19 9 6-4"/><path class="source-link second" pathLength="1" d="m20 15 6 2"/>
++   <circle class="source-dot first icon-accent-fill" cx="27" cy="4" r="2"/><circle class="source-dot second icon-accent-fill" cx="28" cy="18" r="2"/>
++   <circle class="icon-frame" cx="12" cy="13" r="8"/><path class="icon-frame" d="m18 19 8 9m-7-10 1-1"/>
++   <g clip-path="url(#${lens})"><path class="lens-data" d="M7 10h7M7 13h9M7 16h5"/><path class="scan-beam icon-accent" d="M4 7h16"/><circle class="found-source icon-accent-fill" cx="15" cy="16" r="1.6"/></g>`,
++  `<path class="icon-frame" d="M19 3H5a1 1 0 0 0-1 1v24h12M19 3l5 5v6M19 3v5h5"/>
++   <path d="M7 10h4v4H7zM7 18h4v4H7zM14 11h5M14 19h2"/>
++   <path class="verify-tick first icon-accent" pathLength="1" d="m7.5 11.5 1.3 1.3 3-3.5"/><path class="verify-tick second icon-accent" pathLength="1" d="m7.5 19.5 1.3 1.3 3-3.5"/>
++   <circle class="verification-seal" cx="23" cy="23" r="8" fill="var(--icon-paper)"/><path class="verify-tick third icon-accent" pathLength="1" d="m18.5 23 3 3 5.5-6"/>`,
++  `<path class="opening-flap" d="M3 11 16 20 29 11Z" fill="var(--icon-paper)"/>
++   <g class="letter-sheet"><rect x="7" y="5" width="18" height="20" rx="1.5" fill="var(--icon-paper)"/><path class="letter-line first icon-accent" pathLength="1" d="M11 9h10"/><path class="letter-line second icon-accent" pathLength="1" d="M11 13h7"/></g>
++   <path class="icon-frame" d="M3 11h26v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="var(--icon-paper)"/>
++   <path d="m3 28 10-9m16 9-10-9"/><path class="closed-flap" d="m3 11 13 9 13-9"/>`,
++  `<path class="icon-frame" d="M16 5v22m-6 2h12m-9-2h6"/><circle cx="16" cy="6" r="1.5" fill="var(--icon-paper)"/>
++   <g class="balance-beam"><path d="M3 10h26M6 10v9m20-9v9"/><path class="balance-pan" d="M1 19h10q-5 8-10 0Zm20 0h10q-5 8-10 0Z" fill="var(--icon-paper)"/>
++    <rect class="offer-weight first icon-accent-fill" x="4" y="15" width="4" height="4" rx=".7"/><rect class="offer-weight second icon-accent-fill" x="24" y="15" width="4" height="4" rx=".7"/></g>
++   <path class="decision-check icon-accent" pathLength="1" d="m22 27 2 2 6-6"/>`
++ ];
++ return `<svg xmlns="http://www.w3.org/2000/svg" class="role-drawing" data-drawing="${['write','scan','verify','letter','balance'][index]}" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${drawings[index]}</svg>`;
++}
+diff --git a/web/tests/agent-orbit.test.js b/web/tests/agent-orbit.test.js
+new file mode 100644
+index 0000000..b05bc5c
+--- /dev/null
++++ b/web/tests/agent-orbit.test.js
+@@ -0,0 +1,38 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {orbitGeometry,renderAgentOrbit} from '../src/agents/orbit.js';
++import {agentPortfolio} from '../src/cases/desk.js';
++import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
++
++test('both approved placements fit the board and retain specialist order',()=>{
++ for(const layout of ['compact','original']){
++  const g=orbitGeometry(layout);assert.equal(g.nodes.length,5);
++  assert.ok(g.nodes.every(n=>n.x>=0&&n.x+n.w<=968&&n.y>=0&&n.y+n.h<=g.height));
++  assert.deepEqual(g.nodes.map(n=>n.i),[0,1,2,3,4]);
++ }
++ assert.ok(orbitGeometry('compact').height<orbitGeometry('original').height);
++});
++test('two decorative Orbit options share exactly one live set of controls and unique masks',()=>{
++ const agents=agentPortfolio([]),badges=agents.map(a=>renderAgentBadge(a));
++ const html=renderAgentOrbit(badges);
++ assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
++ for(const control of ['badge-launch','badge-metrics','badge-work','badge-autonomy','avatar-edit-icon'])assert.equal((html.match(new RegExp(`class="${control}"`,'g'))||[]).length,5);
++ assert.equal((html.match(/<mask /g)||[]).length,2);
++ assert.match(html,/id="agent-orbit-compact"/);assert.match(html,/id="agent-orbit-original"/);
++ assert.equal((html.match(/class="connection"/g)||[]).length,10);
++ assert.equal((html.match(/class="orbit-spoke"/g)||[]).length,10);
++});
++test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
++ const steps=['Define','Explore','Qualify','Engage','Decide'];
++ for(const [index,agent] of agentPortfolio([]).entries()){
++  const html=renderAgentBadge(agent),work=badgeWork(agent);
++  assert.match(html,new RegExp(`>${steps[index]}</h2>`));
++  assert.match(html,new RegExp(`class="badge-caption">${agent.name.replace('&','&amp;')}</p>`));
++  assert.ok(html.indexOf('class="badge-metrics"')<html.indexOf('class="badge-caption"'));
++  assert.ok(html.indexOf('class="avatar-edit-icon"')<html.indexOf('class="badge-tools"'));
++  assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
++  assert.doesNotMatch(html,/↗|autonomy-caption/);
++  assert.match(html,new RegExp(`data-work-state="${work.label}"`));
++  assert.deepEqual(badgeMetrics(agent.stage,null).map(m=>m.value),[null,null]);
++ }
++});

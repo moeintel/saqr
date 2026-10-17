@@ -1,0 +1,6 @@
+/* Share the metric grid: 110px at half scale, ending at the badge's 174px edge. */
+.detail-column{width:220px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.mini-meta{gap:0}
+/* Use the portrait column for connections, on the same supporting-row baseline. */
+.integrated-badge>.mini-connections{position:absolute;left:0;top:125px;width:116px;min-height:40px;display:flex;align-items:center;justify-content:center;transform:scale(.5);transform-origin:top left}
+.mini-connections svg.saqr-family-icon{position:static;inset:auto;overflow:hidden;--saqr-icon-ink:currentColor;--saqr-icon-accent:color-mix(in srgb,currentColor 40%,#742d3e)}

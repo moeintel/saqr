@@ -12,7 +12,7 @@ export function bindFamilyIconClicks(root) {
   const onClick = event => {
     const control = event.target.closest?.('button,a,summary');
     if (!control || control.matches(':disabled,[aria-disabled="true"]')) return;
-    const icons = [...control.querySelectorAll('svg.saqr-family-icon')];
+    const icons = [...control.querySelectorAll('svg.saqr-family-icon')].filter(svg => !svg.closest('.agent-orbit .connection-plug'));
     if (!icons.length && control.matches('[data-desk-agent]')) {
       const role = control.closest('.staff-badge')?.querySelector('.activity-icon svg.saqr-family-icon');
       if (role) icons.push(role);

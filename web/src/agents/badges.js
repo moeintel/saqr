@@ -1,3 +1,4 @@
+import {renderOrbitRole} from './role-drawings.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import { escapeHtml as e } from '../comparisons/table.js';
 import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261011-working-sheet';
@@ -61,14 +62,14 @@ export function badgeConnectionSummary(stage,health={}) {
  const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);
  const states=items.map(c=>`${c.title}: ${c.state}`).join(' · ');
  const note=items.some(c=>c.state==='Test only')?'test':items.some(c=>c.state==='Not set up')?'not set':items.some(c=>c.state==='Status unavailable')?'unknown':'';
- return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small> · ${note}</small>`:''}</span></span>`};
+ return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}<span>${items.length}${note?`<small>${note}</small>`:''}</span></span>`};
 }
 const count=(items,test=()=>true)=>Array.isArray(items)?items.filter(test).length:null;
 const unique=(items,key,test=()=>true)=>Array.isArray(items)?new Set(items.filter(test).map(item=>item[key]).filter(Boolean)).size:null;
 const knownCount=value=>Number.isInteger(value)&&value>=0?value:null;
 const figure=value=>value===null?'—':String(value);
 export const badgeCaseKey=item=>JSON.stringify([item.id,item.updated_at,item.context_fingerprint,item.active_requirement_version,item.active_authority_version,item.agent_activity,item.latest_activity,item.run]);
-// Existing case-view schemas only. Missing collections and outdated research stay unknown.
+// No assignment is a known empty state. Missing assigned records and stale research stay unknown.
 export function badgeMetrics(stage,item,unavailable=false) {
  const c=unavailable?null:item;
  const research=c?.research;
@@ -82,16 +83,11 @@ export function badgeMetrics(stage,item,unavailable=false) {
  outreach:[['drafts','drafts',count(c?.messages,m=>m.direction==='outbound'&&m.status==='draft'),'Saved outbound draft messages. Drafts are not sent messages.'],['replies','to review',knownCount(c?.replies_needing_review)??count(c?.messages,m=>m.direction==='inbound'&&m.status==='needs_review'),'Received replies awaiting review. Mailbox setup and permission are separate.']],
  comparison:[['offers','offers',unique(c?.quotations,'supplier_id'),'Suppliers with a saved offer. Revisions count once; this does not establish suitability or completeness.'],['terms','open term',count(conditions,c=>['unresolved','unknown','fail'].includes(c.status)),'Saved commercial-condition rows that fail or lack support. This is not a complete-offer verdict. Outdated checks show —.']],
  };
- return definitions[stage].map(([key,label,value,meaning])=>({key,label,value,meaning}));
+ return definitions[stage].map(([key,label,value,meaning])=>({key,label,value:!unavailable&&item==null?0:value,meaning}));
 }
 export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
  const items=badgeMetrics(agent.stage,record??agent.current?.item,unavailable);
- return `<button type="button" class="badge-metrics" data-agent-info="metrics" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.kind==='metrics'&&detail.stage===agent.stage}" aria-label="Inspect ${e(agent.name)} figures: ${items.map(m=>`${figure(m.value)} ${m.label}`).join(', ')}">${items.map(m=>`<span class="metric-item"><strong class="metric-value" data-metric-key="${m.key}">${figure(m.value)}</strong><span>${e(m.label)}</span></span>`).join('')}</button>`;
-}
-
-function roleIcon(stage){
- const name=stage==='comparison'?'commercial':stage;
- return `<span class="activity-icon" aria-hidden="true"><span class="role-motion">${renderFamilyIcon(name,{size:18})}</span></span>`;
+ return `<button type="button" class="badge-metrics" style="--metric-digits:${Math.max(...items.map(m=>figure(m.value).length))}" data-agent-info="metrics" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.kind==='metrics'&&detail.stage===agent.stage}" aria-label="Inspect ${e(agent.name)} figures: ${items.map(m=>`${figure(m.value)} ${m.label}`).join(', ')}">${items.map(m=>`<span class="metric-item"><strong class="metric-value" data-metric-key="${m.key}">${figure(m.value)}</strong><span>${e(m.label)}</span></span>`).join('')}</button>`;
 }
 
 function statusIcon(label){
@@ -108,13 +104,14 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
  const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-expanded="${selected}"`;
  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
  const mode=modeName(work.mode);
+ const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
  return `<article class="staff-badge${work.working?' is-working':''}" data-agent-stage="${agent.stage}" data-badge-case="${e(agent.current?.item.id||'')}" data-avatar-theme="${badgeAvatarTheme(agent.stage,preferences)}" data-work-state="${work.label}" data-work-updated="${e(stamp||'')}" data-mode="${work.modeLabel}">
- <div class="compact-portrait"><span class="compact-id" aria-label="Specialist ${stages.indexOf(agent.stage)+1}"><i aria-hidden="true"></i><b>${String(stages.indexOf(agent.stage)+1).padStart(2,'0')}</b></span><div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div><h2 class="compact-title" title="${e(job)}">${e(agent.name)}</h2>${avatarEdit(agent.stage,agent.name)}</div>
- <div class="compact-body">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}
- <div class="badge-workbar"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}">${roleIcon(agent.stage)}<span class="work-line"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></span></button><button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"><span aria-hidden="true">↗</span></button></div>
- <div class="badge-meta"><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-caption">Autonomy level</span><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button>
- <div class="badge-connections"><div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div></div></div>
- </div></article>`;
+ <span class="compact-id" aria-label="Specialist ${index+1}"><i aria-hidden="true"></i><b>${String(index+1).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
+ <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
+ <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable,detail)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
+ <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" ${info('autonomy')} title="Prepare / permitted routine work / commercial commitments. Commitments stay with you." aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span><strong>${mode}</strong></span></button></div>
+ <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" ${info('connections')} title="${e(connection.title)}" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
+ <button type="button" class="badge-launch" ${open} aria-label="Open ${e(agent.name)} workspace"></button></article>`;
 }
 
 const modeName=mode=>mode===null?'Set per case':mode===0?'Paused':mode===1?'Prepare only':'Within limits';

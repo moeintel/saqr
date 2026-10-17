@@ -1,0 +1,28 @@
+{
+  "focused_tests": 48,
+  "frontend_tests": 401,
+  "check": "passed",
+  "build": "passed",
+  "desktop_layouts": 6,
+  "appearance_layouts": 4,
+  "visual_review": [
+    "Light and dark, Compact and Original, smallest 1200px desktop, initial viewport",
+    "Hover finish on both modes; engraved falcon and moving light frames",
+    "No badge overlap, no lines crossing badges, no clipping or horizontal overflow"
+  ],
+  "interactions": [
+    "All five agents highlight their own route in each layout",
+    "Tab order matches new left-to-right order",
+    "Native badge launch and Back to Command",
+    "Avatar chooser and connection inspector open and close unchanged",
+    "Appearance preview, Quiet motion, Cancel rollback, corner choice survives reload",
+    "OS reduced motion stops all route/seal animation"
+  ],
+  "exploratory_checks": [
+    "Switch layouts while focused or hovered; correct role remains highlighted",
+    "Cancel unsaved layout/motion preview and reload retained corner selection"
+  ],
+  "browser_errors": [],
+  "badge_boundary": "All five remain inside avatar bottom and badge width",
+  "cleanup": "QA browser closed; existing product and review servers kept running"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Make the Orbit more premium, classy, elegant and animated.",
+  "before_after": {
+    "linework": "double/dotted guides and thicker colored links \u2192 one fine champagne track, light spokes and smaller ports",
+    "center": "flat pill/circle \u2192 warm ivory surface, engraved keyline, refined type and small original falcon seal in both layouts",
+    "ambient_motion": "static network \u2192 36s orbital highlight, 42s center-rim highlight and 20s sequential connection light",
+    "hover": "badge icon motion only \u2192 matching link/spoke/port emphasis with stationary badges",
+    "review_control": "Pause Orbit / Resume Orbit freezes ambient network effects",
+    "original_hub_spokes": "rectangular port calculation around a circular hub \u2192 exact circular-rim endpoints with the same 4px clearance"
+  },
+  "preserved": [
+    "Badge artwork, fonts, positions and sizes",
+    "Tight inline plug and last row, 4px footer gap",
+    "Caption and metric alignment; full falcon tail",
+    "All saved values, statuses, connection notes and tooltips",
+    "Top role SVG animations",
+    "Compact and Original badge placement, board dimensions and hub sizes",
+    "Original assets and previous previews",
+    "Live source and user AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Orbit track, connectors, ports and hub treatment",
+    "Decorative motion and hover emphasis",
+    "Layout record and focused verification"
+  ],
+  "optional": [
+    "Decide separately whether a motion pause control belongs in the product"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Badge/source-asset changes",
+    "Product/data/status behavior",
+    "Navigation/architecture",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Preserved badge values, CSS geometry and inline/detail alignment",
+    "Single fine track with smaller ports and restrained hub finish in both layouts",
+    "Moving orbital and center-rim highlights plus one sequential link light; no badge movement",
+    "Hover emphasizes exactly two links, one spoke and two ports; restores on leave",
+    "Pause/resume, persistent pause when layout/size switches",
+    "Reduced-motion static network and static badge icons; pause control hidden",
+    "Compact/Original at 125%/140%, widths 1100/1440",
+    "No clipping, text overlap, connector intrusion or page overflow",
+    "Visual review of idle, ambient-motion phases, hover and paused state",
+    "All controls, keyboard disclosures and optional Command context",
+    "Direct-file load without missing assets/IDs/errors",
+    "30-second exploratory resize/switch/hover/pause pass",
+    "Original hub-spoke endpoints have exactly 4px clearance from the circular rim"
+  ],
+  "verification": {
+    "layout": true,
+    "motion_hover_pause_reduced_motion": true,
+    "exploratory_command_file": true,
+    "badge_renderer_unchanged": true,
+    "badge_placement_geometry_unchanged": true,
+    "scope": "New premium-orbits review artifacts only. Prior previews, source assets, live product and the user AGENTS.md edit remain intact."
+  }
+}
