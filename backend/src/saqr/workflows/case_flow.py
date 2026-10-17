@@ -392,6 +392,7 @@ class CaseFlow:
             requirements=requirements,
             unresolved=unresolved,
             entry_agent=request.get("entry_agent"),
+            auto_title=request.get("auto_title", False),
         )
 
     def process_event(

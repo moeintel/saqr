@@ -164,11 +164,13 @@ Master v1.7 and `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md` lo
 
 ## Direct specialist workspaces
 
-Choosing one of the five roles opens its focused workspace immediately. One natural-language request creates a durable exploratory case and receives role-specific language help. Existing cases can be continued in the same workspace. Optional AgentCTRL portraits are personal presentation preferences; role names and authority remain explicit.
+Choosing one of the five roles expands its workspace inside the Command agent canvas. The same five badges condense into one rail above the specialist, with connections beside its avatar. Your work with this agent groups conversations, current work and saved outputs by durable case; the separate inline picker brings unused cases into the role. Each list initially shows five records. One natural-language request creates a durable exploratory case and receives role-specific language help. Existing cases and their retained outputs open inside the same workspace. Full agents view restores the original board and preserves the mounted case and unsent composer. Role switching follows the original connectors through the center seal, and reduced motion skips the decorative sequence. Optional AgentCTRL portraits remain personal presentation preferences; role names and authority remain explicit.
 
 Market Research retains its existing conversation and shared research allowance. Other specialist conversations reserve each request before invoking the shared Model Service, retain failed attempts and enforce 20 messages per role per case, 48 KB input and 1,024 output tokens per reply. Only the latest six matching supplier-context turns enter the prompt. Interrupted requests remain counted. Conversations explain or propose; they cannot change requirements, qualify suppliers, record commercial facts or send correspondence. Those actions remain in the existing reviewed role tools. The selected supplier is validated against the case and saved with each message.
 
-The locked master proposal and Market Research core remain unchanged. This implementation experience is governed by `docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json`.
+New agent-created cases opt into one automatic display title. The existing first successful conversation reply or research intake also returns a concise rephrasing; no separate model call is added. The original request is retained. A creation audit marker, unchanged initial title and one-time title audit protect explicit, legacy and concurrently changed titles. Requirements, commercial controls and material fingerprints do not change.
+
+The locked master proposal and Market Research core remain unchanged. The initial experience is governed by `docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json`; the approved inline workspace and title refinements are recorded in `docs/governance/implementation/inline-agent-workspaces-2026-10-18/APPROVED_SCOPE.json`.
 
 ## Lean Market Research implementation · 12 October 2026
 

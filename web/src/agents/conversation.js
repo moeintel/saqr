@@ -25,6 +25,10 @@ export function renderPending(label=replyWork,stage='research',values={}) {
 export function renderChatInput({id,placeholder,disabled=false,value=''}) {
   return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="3" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="Send message" title="Send message" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
 }
+export function renderConversationHeading(stage) {
+  const id=`${stage}-conversation-help`;
+  return `<header class="agent-conversation-head"><h3>Conversation</h3><span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.</span></span></header>`;
+}
 export function sizeChatInput(input) {
   if(!input?.matches?.('.chat-input-shell textarea'))return;
   input.style.height='auto';

@@ -87,3 +87,16 @@ test('modified and secondary clicks keep native link behavior', () => {
     assert.deepEqual(h.calls, []);
   }
 });
+
+
+test('navigation and circle falcons share one light animation with the same timing and motion preferences',()=>{
+ const brand=readFileSync(new URL('../src/brand-home.css',import.meta.url),'utf8');
+ const orbit=readFileSync(new URL('../src/agents/orbit.css',import.meta.url),'utf8');
+ const shared=brand.slice(brand.lastIndexOf('@media(prefers-reduced-motion:no-preference)'));
+ assert.match(shared,/html:not\(\.reduced-motion\) \.navigation \.saqr-home \.saqr-home-emblem::before,/);
+ assert.match(shared,/html:not\(\.reduced-motion\) \.agent-orbit \.team-center \.hub-seal::before,/);
+ assert.match(shared,/html:not\(\.reduced-motion\) \.agent-orbit \.team-center \.hub-seal::after \{ animation:saqr-signature-light 14s ease-in-out infinite!important/);
+ assert.equal((brand.match(/@keyframes saqr-signature-light/g)||[]).length,1);
+ assert.doesNotMatch(orbit,/@keyframes seal-light|@keyframes seal-activate|animation:seal-light|animation:seal-activate/);
+ assert.match(orbit,/@media\(prefers-reduced-motion:reduce\)/);
+});

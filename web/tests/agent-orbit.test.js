@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {orbitGeometry,renderAgentOrbit,mountAgentOrbit} from '../src/agents/orbit.js';
+import {orbitGeometry,renderAgentOrbit,mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from '../src/agents/orbit.js';
 import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
 
@@ -64,8 +64,9 @@ test('pointer exit restores the focused specialist color and cleanup removes the
  for(const route of routes)route.classList=classList(route.classes);
  const board={classList:classList(classes),style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:()=>null,querySelectorAll:()=>routes,addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:(name,handler)=>{assert.equal(listeners.get(name),handler);listeners.delete(name);}};
  const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport};
- const previous=globalThis.ResizeObserver;let disconnected=false;
+ const previous=globalThis.ResizeObserver,previousSelectionObserver=globalThis.MutationObserver;let disconnected=false;
  globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;}observe(){this.callback();}disconnect(){disconnected=true;}};
+ globalThis.MutationObserver=class{observe(){}disconnect(){}};
  const badge=stage=>({closest:()=>({dataset:{agentStage:stage}})});
  try{
   const cleanup=mountAgentOrbit(scope);
@@ -83,13 +84,15 @@ test('pointer exit restores the focused specialist color and cleanup removes the
   assert.ok(!classes.has('has-focus'));
   assert.ok(routes.every(r=>!r.classes.has('is-focused')));
   cleanup();assert.ok(disconnected);assert.equal(listeners.size,0);
- }finally{globalThis.ResizeObserver=previous;}
+ }finally{globalThis.ResizeObserver=previous;globalThis.MutationObserver=previousSelectionObserver;}
 });
-test('selected specialist remains the active color after pointer and keyboard focus leave',()=>{
+test('live selected specialist drives the falcon after tab changes, pointer exit and collapse',()=>{
  const listeners=new Map(),styles=new Map(),classes=new Set();
- const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-expanded=true]')?{dataset:{agentStage:'comparison'}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
- const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport},previous=globalThis.ResizeObserver;
+ let selected='comparison',selectionChanged,selectionDisconnected=false;
+ const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-expanded=true]')&&selected?{dataset:{agentStage:selected}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
+ const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport},previous=globalThis.ResizeObserver,previousSelectionObserver=globalThis.MutationObserver;
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+ globalThis.MutationObserver=class{constructor(callback){selectionChanged=callback;}observe(node,options){assert.equal(node,board);assert.deepEqual(options.attributeFilter,['aria-expanded']);assert.equal(options.subtree,true);}disconnect(){selectionDisconnected=true;}};
  try{
   const cleanup=mountAgentOrbit(scope);
   assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));
@@ -98,8 +101,11 @@ test('selected specialist remains the active color after pointer and keyboard fo
   listeners.get('pointerout')({type:'pointerout',relatedTarget:null});
   listeners.get('focusout')({type:'focusout',relatedTarget:null});
   assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));
-  cleanup();
- }finally{globalThis.ResizeObserver=previous;}
+  selected='research';selectionChanged();
+  assert.equal(styles.get('--active-color'),'var(--role-research)');assert.ok(classes.has('has-focus'));
+  selected=null;selectionChanged();assert.ok(!classes.has('has-focus'));
+  cleanup();assert.equal(selectionDisconnected,true);
+ }finally{globalThis.ResizeObserver=previous;globalThis.MutationObserver=previousSelectionObserver;}
 });
 test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
  const steps=['Define','Explore','Qualify','Engage','Decide'];
@@ -126,4 +132,73 @@ test('Compact reads Define, Explore, Engage above Qualify, Decide in keyboard or
  const keyboardOrder=[...html.matchAll(/class="staff-badge(?: is-working)?"[^>]*data-agent-stage="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(keyboardOrder,['brief','research','outreach','qualification','comparison']);
  assert.deepEqual([...html.matchAll(/<b>(\d\d)<\/b>/g)].map(m=>m[1]),['01','02','03','04','05']);
+});
+
+
+test('the orbit hosts the mounted specialist inside its own frame without duplicating badges or falcons',()=>{
+ const badges=agentPortfolio([]).map(a=>renderAgentBadge(a));
+ const panel='<section id="command-agent-panel"><input value="Draft stays mounted"></section>';
+ const html=renderAgentOrbit(badges,{panel,expanded:true});
+ assert.match(html,/^<div class="agent-orbit-viewport" data-agent-view="workspace">/);
+ assert.ok(html.endsWith(panel+'</div>'));
+ assert.equal((html.match(/class="agent-orbit"/g)||[]).length,1);
+ assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
+ assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
+ assert.match(renderAgentOrbit(badges,{panel}),/data-agent-view="roster"/);
+});
+
+
+test('connector geometry follows live badge bounds between the falcon and the compact rail',()=>{
+ const geometry=orbitGeometry(),stages=['brief','research','qualification','outreach','comparison'];
+ const attributes=()=>({values:{},setAttribute(key,value){this.values[key]=value;}});
+ const routes=geometry.nodes.map((node,i)=>{const lines=Array.from({length:3},attributes),borders=Array.from({length:3},attributes),port=attributes();return{dataset:{role:String(i+1)},lines,borders,port,querySelectorAll:s=>s==='path'?lines:borders,querySelector:()=>port};});
+ const svg={...attributes(),style:{},querySelectorAll:()=>routes};let dx=0,dy=0;
+ const board={getBoundingClientRect:()=>({left:11,top:21,bottom:453}),querySelector:selector=>{
+  if(selector==='.orbit-network')return svg;
+  const stage=selector.match(/data-agent-stage="([^"]+)"/)?.[1],n=geometry.nodes[stages.indexOf(stage)];
+  return n?{getBoundingClientRect:()=>({left:11+n.x+dx,top:21+n.y+dy,right:11+n.x+n.w+dx,bottom:21+n.y+n.h+dy,width:n.w,height:n.h})}:null;
+ }};
+ const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:()=>board};
+ const full=captureAgentNetwork(frame);syncAgentNetwork(frame);
+ assert.equal(svg.values.viewBox,`0 0 968 ${geometry.height}`);assert.equal(svg.style.left,'0px');
+ const initial=routes[0].lines[0].values.d;
+ assert.equal(new Set(routes[0].lines.map(line=>line.values.d)).size,1,'light, aura and base share one live route');
+ frame.dataset.agentView='workspace';const compact=captureAgentNetwork(frame);dx=37;dy=-18;
+ syncAgentNetwork(frame,{from:full,to:compact,progress:.5});
+ assert.notEqual(routes[0].lines[0].values.d,initial);
+ assert.equal(Number(routes[0].borders[0].values.x),geometry.nodes[0].x+37);
+ assert.equal(Number(routes[0].port.values.x)+1.8,geometry.nodes[0].cx+37,'the port follows the moving badge');
+ syncAgentNetwork(frame);assert.match(routes[0].lines[0].values.d,new RegExp(`^M484 ${compact.starts[0].y} `));
+});
+
+test('the transition has one falcon ring and keeps the original five routes',()=>{
+ const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
+ assert.equal((html.match(/class="hub-transition-ring"/g)||[]).length,1);
+ assert.equal((html.match(/class="hub-destination-layer"/g)||[]).length,1);
+ assert.ok(html.indexOf('class="hub-destination-layer"')<html.indexOf('class="hub-seal"'),'the destination layer sits inside the circle, underneath the falcon');
+ assert.equal((html.match(/class="orbit-route"/g)||[]).length,5);
+ assert.ok(html.indexOf('class="orbit-network"')<html.indexOf('class="orbit-layer"'),'the live network is independent of the falcon fade');
+});
+
+
+test('both handoff badges retain hover lighting while only one connector is focused',()=>{
+ const toggleSet=()=>{const values=new Set();return{values,toggle(key,on){on?values.add(key):values.delete(key);}};};
+ const stages=['brief','research','qualification','outreach','comparison'];
+ const badges=stages.map(stage=>({dataset:{agentStage:stage},classList:toggleSet()}));
+ const routes=stages.map((_,i)=>({dataset:{role:String(i+1)},classList:toggleSet()}));
+ const board={classList:toggleSet(),style:{setProperty(){}},querySelectorAll:selector=>selector==='.staff-badge'?badges:routes};
+ const frame={dataset:{agentMotion:'returning'},querySelector:()=>board};
+ const lit=()=>badges.filter(b=>b.classList.values.has('is-transfer-active')).map(b=>b.dataset.agentStage);
+ for(const source of stages)for(const destination of stages){
+  frame.dataset.transferSource=source;frame.dataset.transferDestination=destination;
+  for(const focused of [source,null,destination]){
+   focusAgentNetwork(frame,focused);
+   assert.deepEqual(lit(),stages.filter(stage=>stage===source||stage===destination));
+   assert.equal(routes.filter(route=>route.classList.values.has('is-focused')).length,focused?1:0);
+  }
+ }
+ // First opening and return to the board have only one participant.
+ frame.dataset.transferSource='none';frame.dataset.transferDestination='research';focusAgentNetwork(frame,null);assert.deepEqual(lit(),['research']);
+ frame.dataset.transferSource='brief';frame.dataset.transferDestination='none';focusAgentNetwork(frame,null);assert.deepEqual(lit(),['brief']);
+ delete frame.dataset.agentMotion;focusAgentNetwork(frame,'research');assert.deepEqual(lit(),[]);
 });

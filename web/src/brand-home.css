@@ -73,6 +73,8 @@ html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { z-index:0;filt
 html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 30%,var(--orbit-paper)) 0%,color-mix(in srgb,var(--ink) 13%,var(--orbit-paper)) 40%,color-mix(in srgb,var(--orbit-paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--ink) 20%,var(--orbit-paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
 :is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { filter:drop-shadow(-.45px -.65px .4px #000a) drop-shadow(.55px .85px .3px #ffffff35); }
 @media(prefers-reduced-motion:no-preference) {
-  html:not(.reduced-motion) .navigation .saqr-home .saqr-home-emblem::before { animation:saqr-signature-light 14s ease-in-out infinite!important; }
+  html:not(.reduced-motion) .navigation .saqr-home .saqr-home-emblem::before,
+  html:not(.reduced-motion) .agent-orbit .team-center .hub-seal::before,
+  html:not(.reduced-motion) .agent-orbit .team-center .hub-seal::after { animation:saqr-signature-light 14s ease-in-out infinite!important; }
 }
 @keyframes saqr-signature-light { 0%,100% { background-position:0% 0%; } 50% { background-position:100% 100%; } }

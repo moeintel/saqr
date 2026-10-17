@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, renderAgentContext, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, agentDisplayNumber } from '../src/agents/badges.js';
+import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, renderAgentContext, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails, renderBadgeMetricsPopout, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, agentDisplayNumber } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
 import { PERSONAS } from '../src/agents/personas.js';
 
@@ -52,7 +52,7 @@ test('Command presents one set of five specialists before the map in visual and 
     }
     if (view.agent) {
       assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
-      assert.match(aboveMap, /aria-label="Close agent workspace"/);
+      assert.match(aboveMap, /aria-label="Collapse agent workspace"/);
     }
     assert.match(html.slice(dashboard), /data-action="expand-map"/);
     assert.match(html.slice(0,specialists), /data-action="new-request"/);
@@ -71,9 +71,9 @@ test('opening one workspace selects exactly its badge without changing figures, 
     const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
     const stableIds=html=>html.replace(/saqr-family-\d+/g,'saqr-family-ID');
-    assert.equal(stableIds(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('Workspace open','Open workspace')),stableIds(closed));
+    assert.equal(stableIds(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
     for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
-    assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Open ${selected.name.replace('&','&amp;')} workspace"`));
+    assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Current ${selected.name.replace('&','&amp;')} workspace"`));
     assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
   }
 });
@@ -263,9 +263,9 @@ test('unassigned agents have zero figures while failed loads and incomplete assi
   assert.deepEqual(badgeMetrics(stage,{id:'assigned-but-incomplete'}).map(m=>m.value),[null,null]);
  }
  const agent=agentPortfolio([]).find(a=>a.stage==='outreach');
- const badge=renderAgentBadge(agent),details=renderAgentBadgeDetails({kind:'metrics',stage:'outreach'},{agents:[agent]});
+ const badge=renderAgentBadge(agent),details=renderBadgeMetricsPopout(agent);
  assert.match(badge,/figures: 0 drafts, 0 to review/);
- assert.match(details,/<strong>0<\/strong> drafts/);
+ assert.match(details,/<strong>0<\/strong><span>drafts/);
  assert.match(details,/No recorded assignment/);
  const failed=renderAgentBadge(agent,{unavailable:true});
  assert.match(failed,/figures: — drafts, — to review/);
@@ -294,11 +294,26 @@ test('each saved state has its own cue without granting execution or commitments
   assert.match(html,new RegExp(cue));assert.doesNotMatch(html,/staff-badge is-working/);
  }
  const current=workExample('research','needs_buyer');
- const html=renderAgentBadgeDetails({kind:'metrics',stage:'research'},{agents:[current],cases:[]});
- assert.match(html,/Saved figures/);assert.match(html,/missing or outdated/);
+ const html=renderBadgeMetricsPopout(current);
+ assert.match(html,/>Figures<\/h3>/);assert.match(html,/missing or outdated/);
  const item={id:'one',updated_at:'old',context_fingerprint:'a',agent_activity:{research:{updated_at:'first'}}};
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,agent_activity:{research:{updated_at:'second'}}}));
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,context_fingerprint:'changed'}));
+});
+
+test('all five figure controls use the anchored panel and retire the full workspace inspector',()=>{
+ for(const agent of agentPortfolio(cases)){
+  const badge=renderAgentBadge(agent),panel=renderBadgeMetricsPopout(agent);
+  assert.match(badge,/class="badge-metrics"[^>]*data-badge-popout="metrics"[^>]*aria-controls="agent-badge-popout"[^>]*aria-haspopup="dialog"/);
+  assert.doesNotMatch(badge,/data-agent-info="metrics"/);
+  assert.equal(renderAgentBadgeDetails({kind:'metrics',stage:agent.stage},{agents:[agent]}),'');
+  assert.equal((panel.match(/<li>/g)||[]).length,2);
+  assert.match(panel,/tabindex="0" aria-label=/);assert.match(panel,/data-close-badge-popout/);
+  assert.doesNotMatch(panel,/<form|data-desk-agent|data-case=|data-agent-info/);
+ }
+ const agent=agentPortfolio(cases).find(a=>a.stage==='outreach');
+ assert.match(renderBadgeMetricsPopout(agent),/Photography &lt;brief&gt;/);
+ assert.match(renderBadgeMetricsPopout(agent,{unavailable:true}),/<strong>—<\/strong>/);
 });
 
 test('attention, stopped, ready and saved symbols expose distinct editable parts without changing work state',()=>{
@@ -344,7 +359,7 @@ test('focused research opens visible conversations before a new-request composer
  const fresh=renderSourcingDesk(cases,{agent:'research',agentEntry:'new',mode:'recorded',launchCases:cases});
  assert.match(fresh,/agent-direct-form/);assert.match(fresh,/Try a starting point/);
  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
- assert.doesNotMatch(inCase,/agent-conversation-lobby|agent-direct-form/);
+ assert.match(inCase,/agent-conversation-lobby/);assert.match(inCase,/id="agent-open-case-slot"/);assert.doesNotMatch(inCase,/agent-direct-form/);
  assert.match(inCase,/data-agent-conversations="research"/);
 });
 
@@ -391,5 +406,19 @@ test('compact working limits retain all fields across four fixed sections withou
   assert.match(html,new RegExp(`data-badge-limit-tab="${active}"[^>]*aria-pressed="true"`));
   for(const field of ['allowed_action','recipient_mode','allowed_recipients','max_follow_ups','max_negotiation_rounds','minimum_qualified_suppliers','minimum_comparable_quotes','operating_budget','price_weight','tco_years','tco_components','reason'])assert.ok(html.includes(`name="${field}"`),field);
   assert.doesNotMatch(html,/<details|<summary|name="purchase_authority"/);
+ }
+});
+
+
+test('condensed status is read-only and retains the full-board inspectors and workspace launcher',()=>{
+ for(const agent of agentPortfolio(cases)){
+  const html=renderAgentBadge(agent);
+  const state=html.match(/<span class="badge-rail-state">([\s\S]*?)<\/span>\s*<button[^>]*class="badge-launch"/)?.[1];
+  assert.ok(state,'Every condensed badge has a recorded status');
+  assert.doesNotMatch(state,/<button|<a |tabindex=/);
+  const work=html.match(/<strong class="work-label">([\s\S]*?)<\/strong>/)[1];
+  assert.equal(state.replace(/saqr-family-\d+/g,'saqr-family-ID'),work.replace(/saqr-family-\d+/g,'saqr-family-ID'));
+  for(const control of ['badge-work','badge-autonomy','connection-plug','avatar-edit-icon','badge-launch'])
+   assert.equal((html.match(new RegExp(`class="${control}"`,'g'))||[]).length,1);
  }
 });

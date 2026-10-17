@@ -2,12 +2,14 @@ import {renderWorkspaceHeader,workspaceHeading} from '../src/components/workspac
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentConversation,renderAgentHeader,renderAgentPanel,AGENTS} from '../src/agents/workspace.js';
+import {renderResearch} from '../src/agents/research.js';
 import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
 const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
 test('each agent expands a natural-language workspace inside Command with one roster',()=>{
- for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/New conversation/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.match(html,/agent-workspace-nav/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
+ for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/Start a task/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
  assert.match(renderSourcingDesk([]),/command-map-canvas/);
 });
 test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
@@ -46,9 +48,9 @@ test('compact avatar edges follow the selected cutout across roles and leave oth
 
 test('inline agent panel reuses the saved case host without a second launcher',()=>{
  const html=renderSourcingDesk([],{agent:'research',agentCase:true});
- assert.match(html,/id="command-agent-content"><\/div>/);
+ assert.match(html,/id="agent-open-case-slot" class="agent-open-case-slot"><\/div>/);
  assert.doesNotMatch(html,/agent-direct-form/);
- assert.match(html,/Close agent workspace/);
+ assert.match(html,/Collapse agent workspace/);
  assert.match(renderAgentPanel([],'all'),/hidden/);
  const themed=renderAgentPanel([],'brief',{agent_personas:{brief:'gen-2'}});
  assert.match(themed,/saqr-reem.webp/);
@@ -109,5 +111,38 @@ test('every selectable portrait resolves to a local transparent WebP asset',()=>
   assert.equal(image.subarray(0,4).toString(),'RIFF',persona.name);
   assert.equal(image.subarray(8,16).toString(),'WEBPVP8X',persona.name);
   assert.ok(image[20]&0x10,`${persona.name} needs transparent alpha`);
+ }
+});
+
+
+test('all five case conversations keep one accessible heading and the existing composer',()=>{
+ for(const {stage} of AGENTS){
+  const html=stage==='research'?renderResearch(data,{model_configured:true}):renderAgentConversation(data,stage,{model_configured:true});
+  assert.equal((html.match(/<h3>Conversation<\/h3>/g)||[]).length,1);
+  assert.match(html,new RegExp(`aria-describedby="${stage}-conversation-help"`));
+  assert.match(html,new RegExp(`id="${stage}-conversation-help" class="saved-search-hint" role="tooltip"`));
+  assert.match(html,/Enter sends; Shift\+Enter adds a line/);
+  assert.match(html,stage==='research'?/id="research-prepare-form"/:/id="agent-conversation-form"/);
+  assert.match(html,/name="message" required minlength="3" maxlength="4000"/);
+  assert.equal((html.match(/aria-label="Send message"/g)||[]).length,1);
+  assert.doesNotMatch(html,/agent-workspace-nav/);
+ }
+});
+
+
+test('a new agent task opts into first-reply titling while an explicit title is preserved',()=>{
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const start=source.indexOf('  $("desk-workspace").addEventListener("submit", (event) => {');
+ const end=source.indexOf('  $("tab-content").addEventListener("keydown"',start);
+ for(const {stage} of AGENTS)for(const title of ['', 'My chosen title']){
+  let submit,payload;
+  const ctx=vm.createContext({$:()=>({addEventListener:(_name,handler)=>submit=handler}),state:{busy:false},handleSavedSearchSubmit:()=>false,
+   FormData:class{get(name){return {title,description:'i need 20 laptops 2 mouses and 2 keyboard',jurisdiction:''}[name];}},
+   api:{createCase:value=>{payload=value;return {then:()=>({catch:()=>({finally:()=>{}})})};}}});
+  vm.runInContext(source.slice(start,end),ctx);
+  submit({preventDefault(){},submitter:{disabled:false},target:{id:'agent-direct-form',dataset:{agent:stage},closest:()=>null}});
+  assert.equal(payload.auto_title,!title);assert.equal(payload.entry_agent,stage);
+  assert.equal(payload.description,'i need 20 laptops 2 mouses and 2 keyboard');
+  assert.equal(payload.title,title||payload.description);
  }
 });

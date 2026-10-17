@@ -40,9 +40,9 @@ test('saved findings carry sources; stopped and revised findings cannot be hande
  const changed=renderResearch({...data,research:research('prepared',{...additions,draft_changed:true})},health);
  assert.doesNotMatch(changed,/data-action="research-handoff"/);assert.match(changed,/revised goal has not been researched/);
 });
-test('research header has a task stage and one selected role; other headers retain their frame',()=>{
+test('case headers retain task context without repeating the five-agent switcher',()=>{
  const html=renderAgentHeader({...data,research:research('prepared')},'research',{agent_personas:{research:'gen-8'}},health);
- assert.match(html,/Your research plan/);assert.match(html,/Event companies/);assert.match(html,/Saved records available/);assert.match(html,/Case overview →/);assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+ assert.match(html,/id="agent-heading" tabindex="-1">Event companies<\/h2>/);assert.match(html,/Saved records available/);assert.match(html,/Case overview →/);assert.doesNotMatch(html,/agent-workspace-nav|Choose an agent/);
  assert.match(renderAgentHeader(data,'brief'),/agent-focus-heading/);
 });
 // Execute real refresh/inspection handlers with small DOM doubles, including scroll reset on remount.

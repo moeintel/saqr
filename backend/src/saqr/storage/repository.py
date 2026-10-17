@@ -93,6 +93,7 @@ class CaseRepository:
         unresolved: list[str],
         data_label: str = "user_supplied",
         entry_agent: str | None = None,
+        auto_title: bool = False,
     ) -> str:
         case_id = new_id("case")
         now = utc_now()
@@ -156,11 +157,38 @@ class CaseRepository:
                     (new_id("question"), case_id, question, "material", "open", now),
                 )
             self._audit(
-                connection, case_id, "buyer", "case_created", {"data_label": data_label}
+                connection, case_id, "buyer", "case_created", {"data_label": data_label, **({"auto_title": True, "initial_title": title} if auto_title and entry_agent else {})}
             )
             if entry_agent:
                 self.record_agent_entry(connection, case_id, entry_agent, "user_direct_new", requirement_version=1)
         return case_id
+
+    def automatic_title_pending(self, case_id):
+        case = self.require_case(case_id)
+        created = self.database.fetch_one("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='case_created' ORDER BY rowid LIMIT 1", (case_id,))
+        detail = read_json(created['detail_json'], {}) if created else {}
+        return bool(detail.get('auto_title') and detail.get('initial_title') == case['title'] and not self.database.fetch_one(
+            "SELECT id FROM audit_log WHERE case_id=? AND event_type='conversation_titled'", (case_id,)))
+
+    def save_automatic_title(self, case_id, title, agent, expected_title):
+        """One display-only rename; legacy, explicit and concurrently changed titles stay intact."""
+        self.require_case(case_id)
+        if not isinstance(title, str):
+            return False
+        title = title.strip().strip('\"“”').strip()
+        if not 3 <= len(title) <= 100 or any(unicodedata.category(c).startswith('C') for c in title) or any(c in title for c in '<>\n\r'):
+            return False
+        with self.database.transaction() as connection:
+            created = connection.execute("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='case_created' ORDER BY rowid LIMIT 1", (case_id,)).fetchone()
+            detail = read_json(created['detail_json'], {}) if created else {}
+            if not detail.get('auto_title') or detail.get('initial_title') != expected_title or connection.execute("SELECT id FROM audit_log WHERE case_id=? AND event_type='conversation_titled'", (case_id,)).fetchone():
+                return False
+            saved = connection.execute('SELECT title,status FROM cases WHERE id=?', (case_id,)).fetchone()
+            if saved['title'] != expected_title or saved['status'] == 'stopped':
+                return False
+            connection.execute('UPDATE cases SET title=? WHERE id=?', (title, case_id))
+            self._audit(connection, case_id, agent, 'conversation_titled', {'before': expected_title, 'after': title})
+        return True
 
     def record_agent_entry(self, connection, case_id, agent, kind, *, source_agent=None, reference=None, requirement_version=None):
         """Record an explicit entry, never infer a legacy handover from agent activity."""

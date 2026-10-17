@@ -34,8 +34,11 @@
   #workspace-navigation :is(.desk-nav,.portfolio-nav button,.portfolio-nav a,.utility-nav button,.utility-nav a):is(:hover,[aria-current=page]){background:color-mix(in srgb,var(--ink) 7%,var(--paper));border-left-color:var(--workspace-brand-accent,#742d3e);color:var(--ink)}
   #workspace-navigation .nav-copy{min-width:0}
   #workspace-navigation .nav-icon{width:18px;height:18px;flex:0 0 18px}
+  #workspace-navigation .nav-icon>.saqr-family-icon{width:24px;height:24px}
   #workspace-navigation .sidebar-toggle{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;padding:4px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
   #workspace-navigation .sidebar-toggle svg{display:block;width:18px;height:18px}
+  #workspace-navigation .sidebar-icon-rail{opacity:.28}
+  #workspace-navigation .sidebar-toggle[aria-expanded=false] .sidebar-icon-rail{opacity:.06}
   #workspace-navigation .sidebar-new-request{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;margin:0 0 12px;padding:9px 8px;border:1px solid var(--workspace-brand-accent,#742d3e);border-radius:5px;background:var(--workspace-brand-accent,#742d3e);color:#fffdf8;font:600 11px/1.3 Inter,Arial,sans-serif;text-decoration:none;box-shadow:none;box-sizing:border-box}
   #workspace-navigation>.nav-label{margin:16px 0 0;padding:8px 0 0;border-top:1px solid var(--line);color:var(--muted);font:500 calc(9px + var(--frame-step))/1.5 Inter,Arial,sans-serif;letter-spacing:.09em}
   #workspace-navigation .count{display:inline;padding:2px 5px;margin-left:5px;border:0;border-radius:3px;background:color-mix(in srgb,var(--ink) 5%,var(--paper));color:inherit;font:inherit;letter-spacing:normal}
@@ -67,7 +70,7 @@
   html[data-sidebar-mode=icons] #workspace-navigation :is(.nav-copy,.nav-label,.case-list,#case-list-more,.nav-foot){display:none}
   html[data-sidebar-mode=icons] #workspace-navigation :is(.desk-nav,.portfolio-nav button,.portfolio-nav a,.utility-nav button,.utility-nav a,.sidebar-new-request){justify-content:center;padding:10px;gap:0;min-height:40px;margin:0}
   html[data-sidebar-mode=icons] #workspace-navigation .portfolio-nav{margin-bottom:0}
-  html[data-sidebar-mode=icons] #workspace-navigation .sidebar-toggle svg{transform:rotate(180deg)}
+  html[data-sidebar-mode=icons] #workspace-navigation .sidebar-toggle svg{transform:none}
   #workspace-content :is(.command-home,.portfolio-workspace){padding:0;margin:0;max-width:none}
   #workspace-content .page-toolbar{display:flex;justify-content:flex-end;margin-bottom:18px}
   #workspace-content .portfolio-search{width:min(460px,100%)}
@@ -86,7 +89,6 @@
   .settings-v2 .content-grid>.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .settings-v2 .theme-options{grid-template-columns:repeat(3,minmax(0,1fr))}
   .settings-v2 .source-code{max-width:100%}
-  html[data-agent-focus=true] #workspace-content{padding:0}
   #workspace-content #case-workspace.case-refresh:not(.agent-mode) .case-header{margin:0 0 20px}
   .project-frame #workspace-content{padding:24px 30px 40px;--header-h:var(--workspace-header-height)}
   .project-frame #main-content{margin:0;padding:0;width:100%;max-width:none;min-width:0}
