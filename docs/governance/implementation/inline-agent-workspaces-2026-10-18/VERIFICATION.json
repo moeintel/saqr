@@ -1,0 +1,30 @@
+{
+  "verified_at": "2026-10-18T01:54:50+04:00",
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 538,
+    "failed": 0,
+    "existing_warning": "Starlette TestClient httpx deprecation"
+  },
+  "frontend": {
+    "syntax": "npm --prefix web run check: passed",
+    "tests": 456,
+    "failed": 0,
+    "build": "npm --prefix web run build: passed"
+  },
+  "browser": [
+    "All five roles open inside the same canvas with one connection block and no duplicate inner agent bar",
+    "First opening, switching, full board and resume settle with no stuck inert state or invalid connector paths",
+    "Inline task draft survives close/reopen; existing-case picker expands from five to seven records and back",
+    "Saved case opens with one case host and conversation header; figures stay anchored without opening a Saved figures page",
+    "Unsent case message survives Full agents view, figures inspection and resume; only temporary QA input was cleared",
+    "Sidebar icons are 24px with original 40px rows and 54px label alignment in expanded mode; collapsed rail remains centered"
+  ],
+  "additional_checks": [
+    "Locked proposal and method SHA-256 values match source lock",
+    "No pending runtime database, environment, private key or mailbox files",
+    "No credential patterns found in pending sources",
+    "git diff --check passed"
+  ],
+  "test_boundaries": "Isolated replay fixtures and read-only saved-work browsing. No live model request, supplier send or change to the user\u2019s saved cases was used for verification."
+}

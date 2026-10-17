@@ -7,6 +7,7 @@ from saqr.model_service.service import ModelRequest, model_attribution, accounte
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.agent_documents import ROLES, _record_model_call
+from saqr.workflows.conversation_title import with_conversation_title
 
 MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
 ROLE_GUIDANCE = {
@@ -79,6 +80,7 @@ def converse(repository, model, case_id, agent, payload):
         connection.execute('INSERT INTO agent_conversations(id,case_id,agent,supplier_id,request_key,message,context_fingerprint,status,created_at,model_json) VALUES (?,?,?,?,?,?,?,?,?,?)', (turn_id, case_id, agent, supplier_id, key, message, fingerprint, 'pending', utc_now(), json_text({'execution_owner_id':model.execution_owner_id})))
     attribution = {}
     invoked_model = False
+    request = None
     try:
         view = repository.get_case_view(case_id)
         evidence = view['evidence'][:20]
@@ -112,16 +114,19 @@ def converse(repository, model, case_id, agent, payload):
             'For brief changes, explain a proposed brief and direct the buyer to Review requirements to confirm it.\n'
             + json_text({'case': context, 'recent_conversation': history, 'buyer_message': message})
         )
-        if len(prompt.encode()) > 48000:
-            raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
-        invoked_model = True
-        response = model.complete(ModelRequest(
+        request = ModelRequest(
             task='agent_conversation', prompt=prompt, case_id=case_id, agent=agent, retry_of=payload.get('retry_of'),
             prompt_version='agent-conversation-v2', timeout_seconds=35, max_output_tokens=1024,
             response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}}},'required':['reply','source_ids'],'additionalProperties':False},
-        ), operation_key=turn_id)
+        )
+        if repository.automatic_title_pending(case_id):
+            request = with_conversation_title(request)
+        if len(request.prompt.encode()) > 48000:
+            raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
+        invoked_model = True
+        response = model.complete(request, operation_key=turn_id)
         attribution = model_attribution(response)
-        attribution['prompt_version'] = 'agent-conversation-v2'
+        attribution['prompt_version'] = request.prompt_version
         content = response.content
         reply, sources = content.get('reply'), content.get('source_ids')
         if not isinstance(reply, str) or not reply.strip() or len(reply) > 8000:
@@ -130,12 +135,14 @@ def converse(repository, model, case_id, agent, payload):
             raise ValueError('The reply cited an unavailable source. Your message is saved; no case facts were changed.')
         _record_model_call(repository, case_id, attribution, 'succeeded', model=model)
         repository.database.execute("UPDATE agent_conversations SET reply=?,source_ids_json=?,model_json=?,status='succeeded' WHERE id=? AND status='pending'", (reply.strip(), json_text(list(dict.fromkeys(sources))), json_text(attribution), turn_id))
+        if 'conversation_title' in request.response_schema['properties']:
+            repository.save_automatic_title(case_id, content.get('conversation_title'), agent, case['title'])
     except Exception as exc:
         # Record failure, including timeouts; retrying does not silently erase usage.
         attribution = attribution or getattr(exc, 'attribution', {}) or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'agent':agent, 'task':'agent_conversation'}
         if not invoked_model:
             attribution['not_sent'] = True
-        attribution['prompt_version'] = 'agent-conversation-v2'
+        attribution['prompt_version'] = request.prompt_version if request else 'agent-conversation-v2'
         error = str(exc)[:800]
         try:
             _record_model_call(repository, case_id, attribution, 'failed', error, model=model)

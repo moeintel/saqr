@@ -16,7 +16,7 @@ test('every specialist has a clear strength and inline current method in workspa
   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));
   assert.ok(settings.includes(`aria-controls="agent-architecture-${agent.stage}"`));assert.ok(settings.includes(`id="agent-architecture-${agent.stage}"`));
  }
- assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-mark/);assert.match(renderAgentPanel([],'brief'),/Back to Command/);
+ assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Collapse agent workspace/);
  assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-architecture-brief/);
 });
 test('formatted replies remain inert and support short paragraphs, emphasis and numbered questions',()=>{

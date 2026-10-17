@@ -1,4 +1,4 @@
-import {mountAgentOrbit} from './agents/orbit.js?v=20261017-command-final';
+import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261017-command-final';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261017-command-final';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
@@ -10,10 +10,10 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-co
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
 import { api } from "./api.js?v=20261016-search-rebuild";
 import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261017-command-final";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-command-final";
-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, renderAgentContext } from "./agents/badges.js?v=20261017-command-final";
+import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderBadgeMetricsPopout, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, renderAgentContext } from "./agents/badges.js?v=20261017-command-final";
 import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261017-command-final";
 import {
   decisionState,
@@ -53,7 +53,7 @@ const savePreference = (key, value) => {
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
 const state = {
-  agentEntry: 'lobby', agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
+  agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
   preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
@@ -298,7 +298,8 @@ function updateWorkspaceHeader() {
   const stage=state.page==='case'&&state.tab.startsWith('agent-')?state.tab.slice(6):state.page==='desk'?state.deskAgent:null;
   const agentName=AGENTS.find(agent=>agent.stage===stage)?.name;
   const command=sourcingDeskHeading(state.cases,{mode:state.deskMode,summary:state.commandSummary,loadError:state.loadError});
-  syncWorkspaceHeader(document,workspaceHeading({...state,agentName},command));
+  const headerState=state.page==='desk'||inlineAgentCase()?{...state,page:'desk',current:null,agentName:null}:{...state,agentName};
+  syncWorkspaceHeader(document,workspaceHeading(headerState,command));
 }
 
 function renderNavigation() {
@@ -381,12 +382,14 @@ function refreshBadgeFigures() {
     const values=[...button.querySelectorAll('.metric-value')];
     const metrics=badgeMetrics(agent.stage,records[agent.current?.item.id]??agent.current?.item,Boolean(state.loadError||state.portfolioError));
     if(metrics.every((metric,index)=>values[index]?.textContent===(metric.value===null?'—':String(metric.value))))continue;
-    button.outerHTML=renderBadgeMetrics(agent,records[agent.current?.item.id],Boolean(state.loadError||state.portfolioError),state.agentBadgeDetail);
+    const expanded=button.getAttribute('aria-expanded');
+    button.outerHTML=renderBadgeMetrics(agent,records[agent.current?.item.id],Boolean(state.loadError||state.portfolioError));
+    card.querySelector('.badge-metrics').setAttribute('aria-expanded',expanded);
     if(focused)card.querySelector('.badge-metrics').focus({preventScroll:true});
   }
   syncBadgeMotion();
   renderBadgeContext();
-  if(state.agentBadgeDetail?.kind==='metrics')renderBadgeDetails();
+  if($('agent-badge-popout').open&&badgePopoutReturnFocus?.dataset.badgePopout==='metrics')renderBadgePopout();
 }
 async function loadBadgeRecords() {
   if(state.deskMode!=='recorded'||!(state.page==='desk'||inlineAgentCase()))return;
@@ -409,6 +412,8 @@ async function loadBadgeRecords() {
   }));
 }
 function renderBadgeDetails({ focus = false } = {}) {
+  // Retire the legacy figures inspector; figure clicks never replace a workspace.
+  if(state.agentBadgeDetail?.kind==='metrics')state.agentBadgeDetail=null;
   if(state.deskMode==='recorded'&&state.agentBadgeDetail?.stage!==state.deskAgent)state.agentBadgeDetail=null;
   renderBadgeContext();
   const panel = $('command-agent-details');
@@ -421,7 +426,7 @@ function renderBadgeDetails({ focus = false } = {}) {
   panel.innerHTML = renderAgentBadgeDetails(detail, {
     agents: agentPortfolio(cases), cases: state.deskMode === 'recorded' ? caseRecords : [],
     preferences: state.preferences?.values, health: state.health, healthAt: state.healthAt,
-    error: state.healthError, unavailable: Boolean(state.loadError || state.portfolioError), records:currentBadgeRecords(cases),
+    error: state.healthError, unavailable: Boolean(state.loadError || state.portfolioError),
   });
   $('desk-workspace').querySelectorAll('[data-agent-info]').forEach(button => button.setAttribute('aria-expanded', String(button.dataset.agentInfo === detail?.kind && button.dataset.infoAgent === detail?.stage)));
   if (activeId) $(activeId)?.focus({preventScroll:true});
@@ -463,7 +468,9 @@ function renderBadgePopout() {
   panel.dataset.kind=badgePopoutReturnFocus.dataset.badgePopout;
   panel.innerHTML=(panel.dataset.kind==='connections'
     ?renderBadgeConnectionsPopout(agent,{health:state.health,error:state.healthError})
-    :renderBadgeAutonomyPopout(agent,{unavailable:Boolean(state.loadError||state.portfolioError),cases:state.cases,caseId:badgeControlCaseId}))
+    :panel.dataset.kind==='metrics'
+      ?renderBadgeMetricsPopout(agent,{record:currentBadgeRecords(cases)[agent.current?.item.id],unavailable:Boolean(state.loadError||state.portfolioError)})
+      :renderBadgeAutonomyPopout(agent,{unavailable:Boolean(state.loadError||state.portfolioError),cases:state.cases,caseId:badgeControlCaseId}))
     +'<div class="badge-discard-bar" data-badge-discard-bar hidden><p>Discard unsaved working limits?</p><button type="button" data-badge-keep>Keep editing</button><button type="button" data-badge-discard>Discard changes</button></div>';
   if(active)panel.querySelector(active.hasAttribute('data-badge-refresh')?'[data-badge-refresh]':'#badge-popout-heading')?.focus({preventScroll:true});
   placeBadgePanel(panel,badgePopoutReturnFocus);
@@ -482,7 +489,9 @@ async function loadBadgeAuthority(caseId) {
 }
 function showBadgePopout(button) {
   if($('agent-badge-popout').open&&badgePopoutReturnFocus?.dataset.badgePopout===button.dataset.badgePopout&&badgePopoutReturnFocus?.dataset.infoAgent===button.dataset.infoAgent){closeBadgePopout();return;}
-  if(!canNavigate())return;
+  // Inspecting figures does not leave the case or discard its unsaved edits.
+  if(button.dataset.badgePopout==='metrics'){if(!closeBadgePopout())return;}
+  else if(!canNavigate())return;
   badgePopoutReturnFocus=button;badgeControlDirty=false;badgeControlCase=null;
   const cases=state.deskMode==='recorded'?state.commandSummary?.items||state.cases:SCENARIO_CASES;
   const agent=agentPortfolio(cases).find(a=>a.stage===button.dataset.infoAgent);
@@ -491,7 +500,7 @@ function showBadgePopout(button) {
   button.setAttribute('aria-expanded','true');
   $('agent-badge-popout').show();placeBadgePanel($('agent-badge-popout'),button);$('badge-popout-heading').focus({preventScroll:true});
   if(button.dataset.badgePopout==='connections')refreshBadgeConnections();
-  else loadBadgeAuthority(badgeControlCaseId);
+  else if(button.dataset.badgePopout==='autonomy')loadBadgeAuthority(badgeControlCaseId);
 }
 function selectBadgeLimitSection(key) {
   const panel=$('agent-badge-popout');
@@ -573,7 +582,6 @@ function saveAgentStartDraft() {
   const scope=launcher?.closest('#command-agent-panel')||launcher;
   if (stage) state.agentStartDrafts[stage] = {
     fields: [...scope.querySelectorAll("#agent-direct-form input,#agent-direct-form textarea")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
-    open: Boolean(launcher.querySelector(".agent-task-details[open]")),
   };
 }
 function restoreAgentStartDraft() {
@@ -586,43 +594,273 @@ function restoreAgentStartDraft() {
     const node = $("desk-workspace").querySelector(`#${CSS.escape(field.form)} [name="${CSS.escape(field.name)}"]`);
     if (node) node.value = field.value;
   }
-  if (saved.open) $("desk-workspace").querySelector(".agent-task-details")?.setAttribute("open", "");
 }
 function mountAgentCase() {
-  if (inlineAgentCase()) $("command-agent-content").append($("case-workspace"));
+  if (inlineAgentCase()) ($('agent-open-case-slot')||$("command-agent-content")).append($("case-workspace"));
 }
-function focusAgentWorkspace() {
-  $('command-agent-panel')?.scrollIntoView({block:'nearest'});
-  $(inlineAgentCase() ? "agent-heading" : "agent-start-heading")?.focus({preventScroll:true});
+function focusAgentWorkspace({reveal=false}={}) {
+  const panel=$('command-agent-panel');
+  const target=panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
+  const rect=target?.getBoundingClientRect();
+  const top=rect?.top;
+  const headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
+  if(panel&&(reveal||top<headerBottom||top>window.innerHeight/2||(inlineAgentCase()&&rect.bottom>window.innerHeight))) {
+    target.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+  }
+  $(inlineAgentCase() ? "agent-heading" : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
 }
-function openAgentConversations(stage) {
+function toggleAgentStart(stage) {
+  const slot=$('agent-new-conversation-slot'),panel=$('command-agent-panel');
+  if(!slot||stage!==state.deskAgent||inlineAgentCase()||!canNavigate())return;
+  saveAgentStartDraft();
+  state.agentEntry=state.agentEntry==='new'?'lobby':'new';
+  panel.dataset.entry=state.agentEntry;
+  if(state.agentEntry==='new') {
+    const picker=$('agent-existing-case-slot');
+    if(picker)picker.hidden=true;
+    panel.querySelector('.agent-lobby-actions [data-agent-existing]')?.setAttribute('aria-expanded','false');
+    const masthead=panel.querySelector('.agent-lobby-masthead');
+    const overlap=(masthead?.getBoundingClientRect().bottom||0)-slot.getBoundingClientRect().top;
+    if(overlap>0)window.scrollBy(0,-overlap);
+  }
+  slot.innerHTML=state.agentEntry==='new'?renderAgentNewConversation(stage):'';
+  const trigger=panel.querySelector('.agent-lobby-summary [data-agent-new]');
+  trigger?.setAttribute('aria-expanded',String(state.agentEntry==='new'));
+  restoreAgentStartDraft();updateUrl('push');
+  (state.agentEntry==='new'?$('agent-start-message'):trigger)?.focus({preventScroll:true});
+}
+function toggleAgentPicker(stage) {
+  const picker=$('agent-existing-case-slot'),panel=$('command-agent-panel');
+  if(!picker||stage!==state.deskAgent||inlineAgentCase()||!canNavigate())return;
+  if(state.agentEntry==='new')toggleAgentStart(stage);
+  picker.hidden=!picker.hidden;
+  const trigger=panel.querySelector('.agent-lobby-actions [data-agent-existing]');
+  trigger?.setAttribute('aria-expanded',String(!picker.hidden));
+  (!picker.hidden?$('agent-existing-case-search'):trigger)?.focus({preventScroll:true});
+}
+function syncAgentCanvas() {
+  const desk=$('desk-workspace');
+  const expanded=state.deskMode==='recorded'&&AGENTS.some(agent=>agent.stage===state.deskAgent)&&!state.agentRosterVisible;
+  const frame=desk.querySelector('.agent-orbit-viewport');
+  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)syncAgentNetwork(frame);}
+  for(const button of desk.querySelectorAll('.staff-badge [data-desk-agent]')) {
+    const selected=button.dataset.deskAgent===state.deskAgent;
+    button.setAttribute('aria-expanded',String(selected&&expanded));
+    const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
+    button.setAttribute('aria-current',String(selected&&expanded));
+    button.setAttribute('aria-label',`${selected?(expanded?'Current':'Resume'):'Open'} ${name} workspace`);
+  }
+}
+async function showAgentRoster() {
+  const epoch=state.openEpoch;
+  const transition=await foldAgentWorkspace();
+  if(epoch!==state.openEpoch){transition?.cancel();return;}
+  state.agentRosterVisible=true;transition?.cancel();syncAgentCanvas();
+  const desk=$('desk-workspace');
+  $('agent-roster-heading')?.focus({preventScroll:true});
+  if(!transition)desk.querySelector('.command-specialists')?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+}
+async function openAgentConversations(stage,{reveal=false}={}) {
   if(!canNavigate())return;
-  saveAgentStartDraft(); ++state.openEpoch;
-  state.deskAgent=stage;state.agentEntry='lobby';state.agentBadgeDetail=null;
+  saveAgentStartDraft();const epoch=++state.openEpoch;
+  const transition=stage!==state.deskAgent?await foldAgentWorkspace({target:stage}):null;
+  try {
+    if(epoch!==state.openEpoch)return;
+    state.deskAgent=stage;state.agentEntry='lobby';state.agentRosterVisible=false;state.agentBadgeDetail=null;
+    state.current=null;state.supplier=null;state.dirty=false;
+    showPage('desk');renderDeskAgent();updateUrl('push');await transition?.open();
+    if(epoch===state.openEpoch)focusAgentWorkspace({reveal:reveal&&!transition});
+  } finally {transition?.cancel();}
+}
+async function collapseAgentWorkspace() {
+  if(!canNavigate())return;
+  saveAgentStartDraft();
+  const epoch=++state.openEpoch;
+  const transition=await foldAgentWorkspace();
+  if(epoch!==state.openEpoch){transition?.cancel();return;}
+  state.deskAgent='all';state.agentEntry='lobby';state.agentRosterVisible=false;state.agentBadgeDetail=null;
   state.current=null;state.supplier=null;state.dirty=false;
-  showPage('desk');renderDeskAgent();updateUrl('push');focusAgentWorkspace();
+  try {showPage('desk');renderDeskAgent();updateUrl('push');}finally{transition?.cancel();}
+  const searchActive=$('desk-workspace').querySelector('.command-home')?.dataset.searchActive==='true';
+  const focusTarget=searchActive?$('command-search-input'):$('agent-roster-heading');
+  focusTarget?.focus({preventScroll:true});
+  const section=searchActive?$('command-saved-search'):$('desk-workspace').querySelector('.command-specialists');
+  if(!transition||searchActive)section?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+}
+async function foldAgentWorkspace({target=null}={}) {
+  const frame=$('desk-workspace')?.querySelector('.agent-orbit-viewport');
+  const panel=$('command-agent-panel');
+  if(!frame||!['workspace','roster'].includes(frame.dataset.agentView)||!panel?.animate||!frame.animate||motionIsReduced())return;
+  const board=frame.querySelector('.agent-orbit');
+  const nodes=[...frame.querySelectorAll('.orbit-node')];
+  const layer=board.querySelector('.orbit-layer');
+  const animations=[];
+  const previousAgent=frame.dataset.agentView==='workspace'?state.deskAgent:null;
+  const overflow=frame.style.overflow,layerLeft=layer?.style.left,layerTop=layer?.style.top;
+  let networkFrame=0;
+  const capture=()=>({height:frame.getBoundingClientRect().height,rects:nodes.map(node=>node.getBoundingClientRect()),network:captureAgentNetwork(frame)});
+  const play=(node,frames,options)=>{
+    const animation=node.animate(frames,options);animations.push(animation);return animation.finished;
+  };
+  const clear=()=>{cancelAnimationFrame(networkFrame);networkFrame=0;for(const animation of animations.splice(0))animation.cancel();};
+  const release=()=>{
+    clear();frame.inert=false;frame.style.overflow=overflow;delete frame.dataset.agentMotion;delete frame.dataset.transferAgent;delete frame.dataset.agentTransfer;delete frame.dataset.transferDestination;delete frame.dataset.transferSource;
+    if(layer){layer.style.left=layerLeft;layer.style.top=layerTop;}
+    syncAgentCanvas();
+  };
+  const move=(from,duration,opening=false)=>{
+    const ease='cubic-bezier(.22,1,.36,1)';
+    const style=getComputedStyle(frame);
+    const inset=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
+    const targetNetwork=captureAgentNetwork(frame);
+    const started=performance.now();
+    const track=now=>{const progress=Math.min(1,(now-started)/duration);syncAgentNetwork(frame,{from:from.network,to:targetNetwork,progress:1-Math.pow(1-progress,3)});if(progress<1)networkFrame=requestAnimationFrame(track);};
+    const waits=[play(frame,[{height:`${from.height-inset}px`},{height:`${frame.getBoundingClientRect().height-inset}px`}],{duration,easing:ease,fill:'both'})];
+    nodes.forEach((node,i)=>{
+      const next=node.getBoundingClientRect(),previous=from.rects[i];
+      const zoom=parseFloat(getComputedStyle(node.parentElement).zoom)||1;
+      // Positions are measured in screen pixels; transforms use the destination grid's scale.
+      const x=(previous.left-next.left)/zoom,y=(previous.top-next.top)/zoom,sx=previous.width/next.width,sy=previous.height/next.height;
+      const keyframes=[{transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${sx},${sy})`}];
+      // The lower pair clears the top row before travelling sideways; it rises last on return.
+      if(i>2)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
+      keyframes.push({transformOrigin:'0 0',transform:'none',offset:opening?1:.9});
+      const delay=opening?(i>2?160:0):(i>2?0:160);
+      waits.push(play(node,keyframes,{duration:duration-delay,delay,easing:ease,fill:'both'}));
+    });
+    track(started);
+    return Promise.all(waits);
+  };
+  const transfer=async()=>{
+    const route=stage=>board.querySelector(`.orbit-route[data-role="${['brief','research','qualification','outreach','comparison'].indexOf(stage)+1}"]`);
+    const illuminate=(stage,entering)=>{
+      const branch=route(stage);
+      const waits=[...(branch?.querySelectorAll?.('path.connection-light')||[])].map(line=>{
+        const length=Math.max(1,line.getTotalLength()),dash=`${length} ${length}`;
+        const start=entering?length:0,end=entering?0:length;
+        // A single colored stroke retracts toward the seal or extends to the badge.
+        // The grey route stays in place; no glow or separate object travels over it.
+        return play(line,[
+          {strokeDasharray:dash,strokeDashoffset:start,strokeWidth:2.4,opacity:entering?0:1},
+          {strokeDasharray:dash,strokeDashoffset:start+(end-start)*.12,strokeWidth:2.4,opacity:1,offset:.12},
+          {strokeDasharray:dash,strokeDashoffset:start+(end-start)*.65,strokeWidth:2.8,opacity:1,offset:.65},
+          {strokeDasharray:dash,strokeDashoffset:end,strokeWidth:2.2,opacity:entering?1:0},
+        ],{duration:1100,easing:'linear',fill:'both'});
+      });
+      const port=branch?.querySelector?.('.port');
+      if(port)waits.push(play(port,[
+        {opacity:entering?.25:1,strokeWidth:1.1,fill:entering?'var(--orbit-paper)':'var(--route-color)'},
+        {opacity:1,strokeWidth:2.4,fill:'var(--route-color)',offset:.5},
+        {opacity:entering?1:.25,strokeWidth:1.1,fill:entering?'var(--route-color)':'var(--orbit-paper)'},
+      ],{duration:280,delay:entering?820:0,easing:'ease-in-out',fill:'both'}));
+      return Promise.all(waits);
+    };
+    if(previousAgent){frame.dataset.agentTransfer='inward';await illuminate(previousAgent,false);}
+    frame.dataset.agentTransfer='center';frame.dataset.transferAgent='none';focusAgentNetwork(frame,null);
+    const ring=board.querySelector('.hub-transition-ring');
+    if(ring)await play(ring,[{opacity:.7},{opacity:1,offset:.5},{opacity:.7}],{duration:240,easing:'ease-in-out',fill:'both'});
+    if(target){frame.dataset.agentTransfer='outward';frame.dataset.transferAgent=target;focusAgentNetwork(frame,target);await illuminate(target,true);}
+  };
+  const bounds=frame.getBoundingClientRect(),headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
+  if(bounds.top<headerBottom||bounds.top>window.innerHeight/2)frame.scrollIntoView({block:'start',behavior:'smooth'});
+  frame.inert=true;frame.style.overflow='hidden';frame.dataset.agentMotion='closing';frame.dataset.transferAgent=previousAgent||'none';frame.dataset.transferSource=previousAgent||'none';frame.dataset.transferDestination=target||'none';focusAgentNetwork(frame,previousAgent);
+  try {
+    if(frame.dataset.agentView==='workspace') {
+      await play(panel,[{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'},{opacity:0,transform:'translateY(-12px)',clipPath:'inset(0 0 8% 0)'}],{duration:360,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+      const compact=capture();
+      frame.dataset.agentView='roster';frame.dataset.agentMotion='returning';
+      syncAgentNetwork(frame);
+      const returning=move(compact,760);
+      const seal=layer?play(layer,[{opacity:0},{opacity:1,offset:.72},{opacity:1}],{duration:760,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+      await Promise.all([returning,seal]);
+      // Finish the board movement before measuring and illuminating its stable routes.
+      syncAgentNetwork(frame);await transfer();
+    } else {frame.dataset.agentMotion='returning';syncAgentNetwork(frame);await transfer();}
+    const roster=capture();
+    return {
+      cancel:release,
+      async open() {
+        clear();frame.dataset.agentMotion='opening';
+        try {
+          if(motionIsReduced())return;
+          const incoming=$('command-agent-panel');
+          if(layer){const box=board.getBoundingClientRect(),outer=frame.getBoundingClientRect();layer.style.left=`${outer.left+(frame.clientLeft||0)-box.left}px`;layer.style.top=`${outer.top+(frame.clientTop||0)-box.top}px`;}
+          const fadingSeal=layer?play(layer,[{opacity:1},{opacity:0}],{duration:440,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+          const network=board.querySelector('.orbit-network');
+          const fadingNetwork=network?play(network,[{opacity:1},{opacity:0}],{duration:440,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+          const moving=move(roster,840,true);
+          const revealing=play(incoming,[{opacity:0,transform:'translateY(14px)',clipPath:'inset(0 0 6% 0)'},{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'}],{duration:460,delay:380,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+          await Promise.all([moving,revealing,fadingSeal,fadingNetwork]);
+        } catch {
+          // Interrupted motion leaves the newly selected workspace usable.
+        } finally {release();}
+      },
+    };
+  } catch {
+    // Visual interruption must not block navigation or leave the canvas inert.
+    release();
+  }
+}
+async function activateAgentWorkspace(stage,source) {
+  if(stage==='all')return collapseAgentWorkspace();
+  // Condensed badges switch the mounted workspace like its specialist navigation.
+  if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
+  if(stage===state.deskAgent) {
+    if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition});}finally{transition?.cancel();}return;}
+    if(source==='badge')collapseAgentWorkspace();
+    else if(source==='map')focusAgentWorkspace({reveal:true});
+    return;
+  }
+  if(source==='badge')return openAgentConversations(stage,{reveal:true});
+  if(inlineAgentCase())return openCase(state.current.id,`agent-${stage}`).catch(showError);
+  if(!canNavigate())return;
+  saveAgentStartDraft();const epoch=++state.openEpoch;
+  const transition=source==='strip'?await foldAgentWorkspace({target:stage}):null;
+  try {
+    if(epoch!==state.openEpoch)return;
+    state.deskAgent=stage;state.agentEntry='lobby';state.agentRosterVisible=false;
+    if(state.deskMode==='recorded')renderDeskAgent();else renderDesk();
+    updateUrl('push');await transition?.open();
+    if(epoch!==state.openEpoch)return;
+    focusAgentWorkspace({reveal:source==='map'});
+  } finally {transition?.cancel();}
+}
+function toggleAgentRecords(button) {
+  const expanded=button.getAttribute('aria-expanded')!=='true';
+  button.setAttribute('aria-expanded',String(expanded));
+  button.textContent=expanded?'Show less':`Show more (${Number(button.dataset.recordCount)-5})`;
+  filterAgentConversations($(button.closest?.('.agent-case-picker')?'agent-existing-case-search':'agent-conversation-search'));
 }
 function filterAgentConversations(input) {
-  state.agentConversationQueries[state.deskAgent]=input.value;
+  if(!input)return;
+  const picker=input.id==='agent-existing-case-search';
+  if(!picker)state.agentConversationQueries[state.deskAgent]=input.value;
   const query=input.value.trim().toLowerCase();
-  const host=input.closest('.agent-conversation-lobby');
+  const host=input.closest(picker?'.agent-case-picker':'.agent-conversation-lobby');
   let matches=0;
-  host.querySelectorAll('[data-conversation-title]').forEach(button=>{button.hidden=!button.dataset.conversationTitle.toLowerCase().includes(query);if(!button.hidden)matches++;});
-  host.querySelectorAll('.agent-conversation-group').forEach(group=>{group.hidden=Boolean(query)&&![...group.querySelectorAll('[data-conversation-title]')].some(button=>!button.hidden);});
-  host.querySelector('#agent-conversation-no-match').hidden=!query||matches>0;
+  host.querySelectorAll(picker?'.agent-conversation-group':'.agent-saved-cases>.agent-conversation-group').forEach(group=>{
+    const more=group.querySelector?.('[data-agent-more]');
+    const expanded=more?.getAttribute('aria-expanded')==='true';
+    let found=0;
+    group.querySelectorAll('[data-conversation-title]').forEach(row=>{
+      const matching=row.dataset.conversationTitle.toLowerCase().includes(query);
+      row.hidden=!matching||(!query&&!expanded&&Number(row.dataset.agentRecordIndex||0)>=5);
+      if(matching)found++;
+    });
+    matches+=found;
+    group.hidden=Boolean(query)&&!found;
+    if(more)more.hidden=Boolean(query);
+  });
+  host.querySelector(picker?'#agent-picker-no-match':'#agent-conversation-no-match').hidden=!query||matches>0;
 }
 function renderDeskAgent() {
   saveAgentStartDraft();
   // Move the existing case node before replacing the panel so its listeners survive.
   $("workspace-content").append($("case-workspace"));
   $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase(), state.agentEntry, state.health);
-  for (const button of $("desk-workspace").querySelectorAll(".staff-badge [data-desk-agent]")) {
-    const selected = button.dataset.deskAgent === state.deskAgent;
-    button.setAttribute("aria-expanded", String(selected));
-  }
+  syncAgentCanvas();
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
-  if ($("command-saved-search")) $("command-saved-search").hidden = state.deskAgent !== "all";
   $("desk-workspace").querySelector(".command-home").dataset.searchActive=String(sharedSearchVisible() && getSavedSearch().active());
   document.documentElement.dataset.researchFocus = String(state.deskAgent === "research");
   document.documentElement.dataset.agentFocus = String(AGENTS.some(agent=>agent.stage===state.deskAgent));
@@ -654,6 +892,7 @@ function renderDesk({ playFalcon = false } = {}) {
     agent: state.deskAgent,
     agentCase: inlineAgentCase(),
     agentEntry: state.agentEntry,
+    agentRoster: state.agentRosterVisible,
     casesExpanded:state.currentCasesExpanded,
     caseId: state.deskCase,
     mode: state.deskMode,
@@ -670,6 +909,7 @@ function renderDesk({ playFalcon = false } = {}) {
     reducedMotion: motionIsReduced(),
     expandedMap: mapOpen,
   });
+  syncAgentCanvas();
   unmountAgentOrbit();
   unmountAgentOrbit=mountAgentOrbit(desk);
   for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
@@ -807,15 +1047,6 @@ function updateUrl(mode = "replace") {
       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
       if (state.systemCaseId) params.set("case_id", state.systemCaseId);
     }
-    if (sharedSearchVisible()) {
-      const search=getSavedSearch();const query=normalizeSearchQuery(search.state.query);
-      if(query)params.set('q',query);
-      if(state.portfolioDataClass!=='recorded')params.set('data_class',state.portfolioDataClass);
-      if(state.portfolioRegion)params.set('region',state.portfolioRegion);
-      if(state.portfolioStage)params.set('stage',state.portfolioStage);
-      if(state.portfolioState)params.set('state',state.portfolioState);
-      if(state.deskRegion!=='all')params.set('map_region',state.deskRegion);
-    }
     if (state.page === "desk") {
       if (state.deskMode !== "recorded") params.set("mode", state.deskMode);
       if (state.deskRegion !== "all") params.set("map_region", state.deskRegion);
@@ -825,13 +1056,22 @@ function updateUrl(mode = "replace") {
       if (state.filter !== "All") params.set("map_state", state.filter);
     }
   }
+  if (sharedSearchVisible()) {
+    const search=getSavedSearch();const query=normalizeSearchQuery(search.state.query);
+    if(query)params.set('q',query);
+    if(state.portfolioDataClass!=='recorded')params.set('data_class',state.portfolioDataClass);
+    if(state.portfolioRegion)params.set('region',state.portfolioRegion);
+    if(state.portfolioStage)params.set('stage',state.portfolioStage);
+    if(state.portfolioState)params.set('state',state.portfolioState);
+    if(state.deskRegion!=='all')params.set('map_region',state.deskRegion);
+  }
   if(mode === "push") navigationIndex += 1;
   history[`${mode}State`]({...history.state,saqrIndex:navigationIndex}, "", `?${params}`);
 }
 function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   ++state.openEpoch;
-  if (navigate) state.deskAgent = "all";
+  if (navigate) {state.deskAgent = "all";state.agentRosterVisible=false;}
   state.current = null; state.supplier = null; state.workflowExpanded = false; state.dirty = false;
   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
   if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
@@ -860,6 +1100,7 @@ function applyDeskParams(params) {
   state.deskMode=params.get('mode')==='scenario'?'scenario':'recorded';
   const legacyMap=params.get('view')==='desk' && /^[A-Z]/.test(params.get('region')||'');
   state.deskRegion=params.get('map_region')||(legacyMap?params.get('region'):null)||'all';
+  state.agentRosterVisible=false;
   state.deskAgent=params.get('agent')||'all';state.agentEntry=params.get('entry')==='new'?'new':'lobby';
   state.deskCase=params.get('selected_case')||'all';
   state.filter=validDeskFilter(params.get('map_state')||(params.get('view')==='desk'?params.get('state'):null));
@@ -869,7 +1110,7 @@ function validDeskFilter(value) {
   return ["All", "Needs you", "In progress", "Ready", "Waiting"].includes(value) ? value : "All";
 }
 function sharedSearchVisible() {
-  return PORTFOLIO_PAGES.has(state.page) || (state.page === "desk" && state.deskMode === "recorded" && state.deskAgent === "all");
+  return PORTFOLIO_PAGES.has(state.page) || ((state.page === "desk" || inlineAgentCase()) && state.deskMode === "recorded");
 }
 function getSavedSearch() {
   savedSearch ||= createSavedSearchController({read:(query,params,options)=>api.search(query,params,options),onChange:renderSharedSearch});
@@ -887,7 +1128,8 @@ function restoreSearch(query,scope) {
 function renderSharedSearch() {
   if(!sharedSearchVisible())return;
   const search=getSavedSearch();updateUrl('replace');
-  const host=state.page==='desk'?$('desk-workspace'):$('secondary-workspace');
+  const onCommand=state.page==='desk'||inlineAgentCase();
+  const host=onCommand?$('desk-workspace'):$('secondary-workspace');
   const root=host.querySelector('[data-saved-search]');if(!root)return;
   root.querySelector('[data-search-workspace]').hidden=!search.active();
   const results=root.querySelector('[data-search-results]');
@@ -895,7 +1137,7 @@ function renderSharedSearch() {
   const pendingFocus=focus?.closest('[data-search-results]')?.contains(focus) || (focus===$('workspace') && ['ready','empty','failed'].includes(search.state.status));
   results.innerHTML=renderSearchResults(search.state);
   results.setAttribute('aria-busy',String(['loading','loadingMore'].includes(search.state.status)));
-  root.closest(state.page==='desk'?'.command-home':'.portfolio-workspace').dataset.searchActive=String(search.active());
+  root.closest(onCommand?'.command-home':'.portfolio-workspace').dataset.searchActive=String(search.active());
   if(pendingFocus)results.querySelector('[data-search-heading]')?.focus({preventScroll:true});
 }
 function handleSavedSearchInput(event) {
@@ -1342,6 +1584,9 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   const target=recordTarget||(supplierId?{kind:'supplier',case_id:id,supplier_id:supplierId}:null);
   const resolved=target?validateRecordTarget(data,target):null;
   if(resolved){if(recordTarget)requested=resolved.tab;supplierId=resolved.supplier;}
+  const transition=inlineAgentCase()&&requested.startsWith('agent-')&&requested!==state.tab?await foldAgentWorkspace({target:requested.slice(6)}):null;
+  if(epoch!==state.openEpoch||editEpoch!==state.editEpoch){transition?.cancel();return;}
+  state.agentRosterVisible=false;
   state.recordTarget=recordTarget;
   const sameCase = state.current?.id === id;
   state.current = { ...data, reusable_knowledge: knowledge.candidates };
@@ -1349,7 +1594,11 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   if (!TABS.includes(state.tab)) state.tab = "desk";
   state.supplier = supplierId || (sameCase ? state.supplier : null);
   state.workflowExpanded = sameCase ? state.workflowExpanded : false;
-  showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
+  try {
+    showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
+    await transition?.open();
+  } finally {transition?.cancel();}
+  if(epoch!==state.openEpoch)return;
   if (inlineAgentCase()) focusAgentWorkspace(); else window.scrollTo(0, 0);
   await refreshCases({ silent: true });
   if(epoch!==state.openEpoch || state.current?.id!==id)return;
@@ -1625,6 +1874,10 @@ function closeResearchInspection() {
 async function contentClick(event) {
   const button = event.target.closest("button");
   if (!button || !state.current || state.busy) return;
+  if(button.dataset.agentJob){
+    if((state.current.agent_jobs||[]).some(job=>job.id===button.dataset.agentJob&&job.agent===state.tab.slice(6)))openSource(renderSavedJob(state.current,button.dataset.agentJob),button);
+    return;
+  }
   if(button.dataset.agentSection) {
     const pane=button.closest('.agent-work-column');
     if(!pane)return;
@@ -1696,6 +1949,7 @@ async function contentClick(event) {
     state.supplier = supplierId; state.tab = "suppliers"; renderCase(); updateUrl("replace"); return;
   }
   if (button.dataset.view) {
+    if(button.closest('.agent-workspace-nav')&&button.dataset.view===state.tab)return;
     await openCase(state.current.id, button.dataset.view, true, button.dataset.supplier || null); return;
   }
   const action = button.dataset.action;
@@ -2028,7 +2282,7 @@ function bindEvents() {
     refreshPortfolio({ preserve: false }).catch(() => {});
   });
   bindAgentPersonas();
-  $('desk-workspace').addEventListener('input',event=>{if(event.target.id==='agent-conversation-search')filterAgentConversations(event.target);});
+  $('desk-workspace').addEventListener('input',event=>{if(['agent-conversation-search','agent-existing-case-search'].includes(event.target.id))filterAgentConversations(event.target);});
   $("desk-workspace").addEventListener("input", handleSavedSearchInput);
   $("desk-workspace").addEventListener("click", async (event) => {
     if (event.target.closest("#case-workspace")) return;
@@ -2037,19 +2291,27 @@ function bindEvents() {
     if(await handleSavedSearchClick(event))return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
     if(control.hasAttribute("data-current-cases-more")){state.currentCasesExpanded=!state.currentCasesExpanded;renderDesk();$("command-case-list-more")?.focus({preventScroll:true});return;}
-    if(control.dataset.agentConversations) {openAgentConversations(control.dataset.agentConversations);return;}
+    if(control.dataset.agentConversations) {await openAgentConversations(control.dataset.agentConversations);return;}
+    if(control.dataset.agentMore) {toggleAgentRecords(control);return;}
+    if(control.hasAttribute('data-agent-roster')) {await showAgentRoster();return;}
     if(control.dataset.agentNew) {
-      if(!canNavigate())return;
-      saveAgentStartDraft();state.agentEntry='new';renderDeskAgent();updateUrl('push');focusAgentWorkspace();return;
+      if(inlineAgentCase())await openAgentConversations(control.dataset.agentNew);
+      toggleAgentStart(control.dataset.agentNew);return;
+    }
+    if(control.dataset.agentExisting) {
+      if(inlineAgentCase())await openAgentConversations(control.dataset.agentExisting);
+      toggleAgentPicker(control.dataset.agentExisting);return;
     }
     if (control.dataset.agentInfo) {
       const stage=control.dataset.infoAgent;
       if(state.deskMode==='recorded'&&state.deskAgent!==stage) {
         if(!canNavigate())return;
+        state.agentRosterVisible=false;
         if(inlineAgentCase()) {
           try { await openCase(state.current.id,`agent-${stage}`); } catch(error) { showError(error); return; }
         } else { state.deskAgent=stage; renderDeskAgent(); updateUrl('push'); }
       }
+      if(state.agentRosterVisible){state.agentRosterVisible=false;syncAgentCanvas();}
       const same = state.agentBadgeDetail?.kind === control.dataset.agentInfo && state.agentBadgeDetail?.stage === control.dataset.infoAgent;
       const cases=state.commandSummary?.items||state.cases;
       const caseId=control.dataset.infoCase||state.current?.id||agentPortfolio(cases).find(a=>a.stage===stage)?.current?.item.id||'';
@@ -2072,10 +2334,6 @@ function bindEvents() {
     if (control.dataset.case) {
       try {
         await openCase(control.dataset.case, control.dataset.view || "desk", true, control.dataset.supplier || null);
-        if(control.dataset.agentJob && state.current?.id===control.dataset.case && state.tab===control.dataset.view && !state.dirty) {
-          if(state.tab==='agent-research')openWorkSection($('research-work-scroll'),'research-saved-tools');
-          else openSource(renderSavedJob(state.current,control.dataset.agentJob),null);
-        }
       } catch(error) {showError(error);}
     }
     else if (control.dataset.deskMode) {
@@ -2090,27 +2348,7 @@ function bindEvents() {
     else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.deskAgent) {
       if (control.closest("#command-map-dialog")) $("command-map-dialog").close();
-      if(control.closest('.staff-badge')&&control.dataset.deskAgent!=='all') {openAgentConversations(control.dataset.deskAgent);return;}
-      if (inlineAgentCase()) {
-        if (control.dataset.deskAgent === "all") {
-          const stage = state.deskAgent;
-          openDesk();
-          if (state.page === "desk") {
-            $("desk-workspace").querySelector(".command-specialists")?.scrollIntoView({block:"start"});
-            $("desk-workspace").querySelector(`.badge-launch[data-desk-agent="${stage}"]`)?.focus({preventScroll:true});
-          }
-        }
-        else openCase(state.current.id, `agent-${control.dataset.deskAgent}`).catch(showError);
-        return;
-      }
-      if (!canNavigate()) return;
-      ++state.openEpoch;
-      state.deskAgent = control.dataset.deskAgent;
-      state.agentEntry = "lobby";
-      if (state.deskMode === "recorded") renderDeskAgent(); else renderDesk();
-      updateUrl("push");
-      if (state.deskAgent !== "all") focusAgentWorkspace();
-      else $("desk-workspace").querySelector(".badge-launch")?.focus({preventScroll:true});
+      await activateAgentWorkspace(control.dataset.deskAgent,control.closest('.staff-badge')?'badge':control.closest('.agent-workspace-nav')?'switcher':'map');
     }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.action === "new-request") $("request-dialog").showModal();
@@ -2148,7 +2386,7 @@ function bindEvents() {
       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
       if(state.busy)return;state.busy=true;button.disabled=true;
       const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
-      api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+      api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
         .then(async created=>{
           delete state.agentStartDrafts[stage]; form.reset();
           await openCase(created.id,`agent-${stage}`,false);

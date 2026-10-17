@@ -28,7 +28,7 @@ test('five specialist workspaces expose their own jobs; only commercial uses the
 
 test('agents start a new task separately from visible saved-case choices', () => {
   assert.doesNotMatch(renderAgentLauncher([data],'research'),/agent-launch-form/);
-  assert.match(renderAgentSavedCases([data],'research'),/data-case="case" data-view="agent-research"/);
+  assert.match(renderAgentSavedCases([{...data,conversation_activity:{research:{status:'succeeded'}}}],'research'),/data-case="case" data-view="agent-research"/);
   assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
   assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
   assert.match(renderAgentLauncher([],'research'),/Your request is saved as a case/);
@@ -45,11 +45,10 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.ok(html.includes(`data-agent-persona="${agent.stage}"`));
     assert.match(html,/id="agent-direct-form"/);
     assert.match(html,/name="description" required minlength="10" maxlength="4000"/);
-    assert.match(html,/<details class="agent-task-details"><summary>Task details · optional/);
-    assert.match(html,/name="title" maxlength="180"/);
-    assert.match(html,/name="jurisdiction" maxlength="120"/);
+    assert.doesNotMatch(html,/agent-task-details|name="title"|name="jurisdiction"/);
+    assert.equal((html.match(/<textarea/g)||[]).length,1);
     assert.equal((html.match(/data-agent-example=/g)||[]).length,2);
-    const continuation=renderAgentSavedCases(cases,agent.stage);
+    const continuation=renderAgentSavedCases(cases.map(item=>({...item,conversation_activity:{[agent.stage]:{status:'succeeded'}}})),agent.stage);
     assert.doesNotMatch(continuation,/<select|<details/);
     assert.match(continuation,/data-case="case"/);
     assert.match(continuation,/Photography &lt;brief&gt;/);
@@ -57,10 +56,10 @@ test('each redesigned launcher retains its task controls, examples and active sa
     assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved case/);
     assert.equal((continuation.match(/data-case="case"/g)||[]).length,1);
   }
-  assert.match(renderAgentPanel([],'research'),/Close agent workspace/);
+  assert.match(renderAgentPanel([],'research'),/Collapse agent workspace/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
   assert.match(renderAgentPanel([],'research',{},true),/command-agent-context/);
-  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Close agent workspace"/);
+  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Collapse agent workspace"/);
 });
 
 test('the saved shared frame retains every role tool and conversation controls', () => {

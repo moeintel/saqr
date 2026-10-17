@@ -273,7 +273,7 @@ class ResearchFlow:
             row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
             if not row or row['status'] not in ACTIVE: return None
             if row['lease_until'] and row['lease_until'] > now.isoformat(): return {'status': row['status'], 'busy': True}
-            case = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+            case = connection.execute('SELECT status,active_requirement_version,title FROM cases WHERE id=?', (case_id,)).fetchone()
             status, reason = None, None
             if case['status'] == 'stopped': status, reason = 'stopped', 'The buyer stopped the case.'
             elif case['active_requirement_version'] != row['requirement_version']: status, reason = 'changed', 'The brief changed. Start a current investigation after reviewing the new requirements.'
@@ -312,6 +312,7 @@ class ResearchFlow:
         if not action_id: return research_view(self.repository, case_id)
         result, actual_units, actual_credits, cost, usage_state = {}, units, credits, None, 'estimated'
         response = None
+        automatic_title = None
         status, reason = 'running', 'Investigating the next useful source.'
         try:
             if kind == 'model':
@@ -327,7 +328,9 @@ class ResearchFlow:
                     usage_state = 'reported'
                 cost = self._cost(state, credits=0, input_units=response.input_units if response.input_units is not None else units - request.max_output_tokens,
                                   output_units=response.output_units if response.output_units is not None else request.max_output_tokens)
-                decision = (ResearchIntake if intake else ResearchReview if reviewing else ResearchDecision).model_validate(response.content)
+                content = dict(response.content)
+                automatic_title = content.pop('conversation_title', None) if intake and 'conversation_title' in request.response_schema['properties'] else None
+                decision = (ResearchIntake if intake else ResearchReview if reviewing else ResearchDecision).model_validate(content)
                 result = {'review' if reviewing else 'decision': decision.model_dump(), 'model': model_attribution(response)}
                 if intake:
                     apply_intake(state, decision)
@@ -419,6 +422,8 @@ class ResearchFlow:
                 connection.execute('UPDATE market_research SET status=?,reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=? AND lease_token=?',
                                    (status, reason, json_text(state), utc_now(), case_id, token))
                 self.repository._audit(connection, case_id, 'Market Research Agent', 'research_action_saved', {'action_id': action_id, 'kind': kind, 'status': status})
+        if fresh and intake and status in {'needs_detail', 'prepared'}:
+            self.repository.save_automatic_title(case_id, automatic_title, 'research', case['title'])
         if status == 'failed' and result.get('error_type') in {'ValueError', 'ValidationError'}:
             from saqr.context.controller import select_response
             from saqr.context.interventions import record_intervention
@@ -611,7 +616,7 @@ class ResearchFlow:
     def _model_request(self, case_id, state):
         case = self.repository.require_case(case_id)
         if (state.get('pending') or {}).get('action') == 'intake':
-            return intake_request(case_id, state, case)
+            return intake_request(case_id, state, case, auto_title=self.repository.automatic_title_pending(case_id))
         if (state.get('pending') or {}).get('action') == 'review':
             return self._review_request(case_id, state, state['pending']['batch'])
         requirements = self.repository.requirement_versions(case_id)[-1]['requirements']
