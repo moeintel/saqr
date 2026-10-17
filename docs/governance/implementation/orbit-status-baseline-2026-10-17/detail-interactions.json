@@ -1,0 +1,46 @@
+[
+  {
+    "layout": "compact",
+    "check": "Hover: main icon moves internally, plug stays still",
+    "roleMotion": true,
+    "plugStill": true
+  },
+  {
+    "layout": "compact",
+    "check": "Static plug still opens Connections",
+    "heading": "Connections",
+    "plugAnimationCalls": 0
+  },
+  {
+    "layout": "compact",
+    "check": "Smaller edit icon opens avatar chooser",
+    "pass": true
+  },
+  {
+    "layout": "compact",
+    "check": "Whole badge opens workspace",
+    "pass": true
+  },
+  {
+    "layout": "original",
+    "check": "Hover: main icon moves internally, plug stays still",
+    "roleMotion": true,
+    "plugStill": true
+  },
+  {
+    "layout": "original",
+    "check": "Static plug still opens Connections",
+    "heading": "Connections",
+    "plugAnimationCalls": 0
+  },
+  {
+    "layout": "original",
+    "check": "Smaller edit icon opens avatar chooser",
+    "pass": true
+  },
+  {
+    "layout": "original",
+    "check": "Whole badge opens workspace",
+    "pass": true
+  }
+]

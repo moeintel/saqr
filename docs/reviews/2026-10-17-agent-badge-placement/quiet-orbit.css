@@ -1,0 +1,19 @@
+@font-face{font-family:SaqrIntroSans;src:url('assets/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--reading-step:0px;--workspace-brand-ink:#173b57;--workspace-brand-accent:#742d3e;--ink:#193140;--body:#455b69;--muted:#6e7c86;--paper:#f3f1e9;--white:#fffdf7;--teal:#2b554b}
+.orbit-wrap{background:#f3f1e9}.artboard>.orbit-flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.orbit-flow .elegant-link{fill:none;stroke:#829ba5;stroke-width:1.15;opacity:.63;stroke-linecap:round;stroke-linejoin:round}
+.editable-badge.command-specialists{position:absolute;left:0;top:0;width:174px;height:260px;padding:0;transform-origin:top left;background:transparent}
+.editable-badge .body-cover{position:absolute;left:0;top:114px;width:174px;height:146px;background:#f3f1e9}
+.editable-badge .staff-badge{width:174px;height:260px;min-height:0;background:transparent!important;overflow:visible;padding:0 12px 6px}
+.editable-badge .heading-spacer{position:relative;flex:0 0 114px;height:114px}
+.editable-badge .compact-body{margin-top:4px}
+.command-specialists .editable-figures .metric-value{font-size:19px;line-height:1}
+.command-specialists .editable-figures .metric-item>span{font-size:8.5px;line-height:1.3}
+.editable-badge.command-specialists .work-label{font-size:8.5px;line-height:1.2}
+.editable-badge.command-specialists .badge-autonomy,.editable-badge.command-specialists .badge-tools>button{font-size:8.5px;line-height:1.4}
+.editable-badge.command-specialists .autonomy-caption,.editable-badge.command-specialists .connection-caption{font-size:7.5px;line-height:1.3}
+.editable-badge.command-specialists .badge-tools small{font-size:7px}
+.editable-badge.command-specialists .badge-launch{font-size:12px}
+.editable-badge svg.saqr-family-icon{position:static;inset:auto;width:18px;height:18px;overflow:hidden;--saqr-icon-ink:currentColor;--saqr-icon-accent:color-mix(in srgb,currentColor 40%,#742d3e)}
+.editable-badge .state-mark svg.saqr-family-icon{width:13px;height:13px}.editable-badge .connection-plug svg.saqr-family-icon{width:15px;height:15px}
+.editable-badge .role-motion,.editable-badge .state-motion{display:flex;align-items:center;justify-content:center}
+.editable-badge .staff-badge::before,.editable-badge .staff-badge::after{display:none!important}

@@ -1,0 +1,16 @@
+/* One bounded strip, aligned with the name: 220px at half scale = 110px. */
+.detail-column{width:220px;display:grid;grid-template-columns:86px 60px minmax(0,1fr);gap:2px;align-items:center;min-height:40px}
+.mini-status{flex:none;min-height:40px}
+.mini-status .work-label{gap:3px;min-height:34px;padding:2px;border:1px solid color-mix(in srgb,var(--status-ink) 30%,#f3f1e9);border-radius:5px;background:color-mix(in srgb,var(--status-ink) 14%,#f3f1e9)}
+.integrated-badge[data-state='Needs you']{--status-ink:#7a4d0b}
+.mini-status .state-mark,.mini-status .state-mark svg.saqr-family-icon{width:26px;height:26px}
+.mini-meta{display:contents}
+.mini-autonomy{justify-self:center}
+.mini-connections{justify-self:start}
+.mini-autonomy .autonomy-value{flex-direction:column;align-items:center;gap:2px}
+.mini-connections .connection-value{gap:2px}
+.mini-connections .connection-value>span:last-child{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.mini-connections small{display:block;line-height:1.2}
+/* Same role drawing, larger beside the original step number. */
+.number-icon{left:46px;top:1px;width:32px;height:32px}
+.number-icon .role-motion,.number-icon svg.saqr-family-icon{width:32px;height:32px}

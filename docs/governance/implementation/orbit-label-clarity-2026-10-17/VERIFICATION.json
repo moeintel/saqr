@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "frontend": {
+    "check": "passed",
+    "tests": 398,
+    "failed": 0,
+    "build": "passed"
+  },
+  "desktop": {
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "badge_count": 5,
+    "overflow_or_overlap": false,
+    "details": "desktop-fit.json"
+  },
+  "text_stress": {
+    "counts": [
+      "9",
+      "99",
+      "999"
+    ],
+    "status_labels": 9,
+    "passed": true,
+    "details": [
+      "count-stress.json",
+      "status-fit.json"
+    ]
+  },
+  "interactions": {
+    "passed": true,
+    "details": "interactions.json"
+  },
+  "visual_and_motion": {
+    "passed": true,
+    "details": "motion-focus.json",
+    "screenshots": [
+      "compact.png",
+      "original.png",
+      "compact-hover.png",
+      "compact-dark.png"
+    ],
+    "quiet_and_os_reduced_motion": "No animation; premium hover paint retained"
+  },
+  "exploration": {
+    "passed": true,
+    "details": "exploration.json"
+  },
+  "browser_errors": [],
+  "preserved_sources": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true
+  },
+  "scope": "Only orbit.css and its index.html cache version; separate governance/QA artifacts",
+  "backend": "Not applicable: no backend, data or behavior changes"
+}

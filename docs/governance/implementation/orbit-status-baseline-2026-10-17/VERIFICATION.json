@@ -1,0 +1,65 @@
+{
+  "status": "Passed",
+  "source_sha256": {
+    "web/src/agents/orbit.css": "3998488be6fc3f923688d5b703a618aa9bed92cd0ab416c1f20615ee43705428",
+    "web/src/index.html": "1cc4e45f89f149174d481b99f677881b5669ca8448389a044080b8630446e745",
+    "web/src/app.js": "c6631cda0e3f1ff8efa199e46218ea6a89550a27581ad0247cd3d65efbfc7f87",
+    "web/src/icon-library/application.js": "69688241d0916116ff6032c725b74c0feacbfd541cbbc858957327dab84be31d",
+    "web/tests/icon-application.test.js": "95fb3279a834b271b4815df255e1b79a685fa7cc392344923ba89f952f8f922a"
+  },
+  "preserved_files": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "focused_tests": 28,
+    "frontend_tests": 399,
+    "frontend_check": "Passed",
+    "frontend_build": "Passed",
+    "backend": "Not applicable"
+  },
+  "browser": {
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "widths": [
+      1200,
+      1384
+    ],
+    "status_fixtures": 9,
+    "status_and_autonomy_inspectors": 4,
+    "detail_interactions": 8,
+    "plug_click_animation_calls": 0,
+    "main_icon_motion_retained": true,
+    "light_dark_palette_match": true,
+    "caption_font": "BadgeLilita, same as status",
+    "errors": []
+  },
+  "reports": [
+    "desktop-fit.json",
+    "detail-fit.json",
+    "dark-fit.json",
+    "status-stress.json",
+    "interactions.json",
+    "detail-interactions.json",
+    "browser-errors.json"
+  ],
+  "screenshots": [
+    "compact.png",
+    "original.png",
+    "dark.png",
+    "viewport.png"
+  ],
+  "diff_review": "Five source/test files reviewed against the two direct user requests. Badge dimensions and renderer data unchanged. Preserved hashes verified; unrelated edits retained.",
+  "notes": [
+    "Long uppercase UNAVAILABLE and SAVED STATE labels use 6px type inside the fixed tile; other labels use 7px.",
+    "Dark palette staged only in the QA browser; no saved appearance preferences changed.",
+    "Icon inset verification accounts for border rounding at the existing zoom.",
+    "No clipping, footer/caption overlap or browser errors found."
+  ],
+  "limitations": "Desktop scope only; no production readiness claim."
+}

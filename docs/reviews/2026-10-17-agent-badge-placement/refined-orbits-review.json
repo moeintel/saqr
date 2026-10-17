@@ -1,0 +1,53 @@
+{
+  "status": "Separate editable review; no live product changes",
+  "request": "Make Orbit lines and animation more visible, classy and subtle; keep badges unchanged.",
+  "previous": "premium-orbits.html",
+  "before_after": {
+    "connections": "faint warm gray .85px / .55 opacity \u2192 defined slate 1.1px / .8 opacity",
+    "guide": "faint .7px / .43 opacity \u2192 lighter champagne .95px / .72 opacity",
+    "spokes": "barely visible .65px / .23 opacity \u2192 secondary slate .85px / .52 opacity",
+    "ring_motion": "10/1000-length accent at .55 opacity, 36s \u2192 30/1000 at .88 opacity, 28s, with a longer restrained trail",
+    "link_motion": "9/100-length light at .64 opacity, 20s cycle \u2192 15/100 at .88 opacity, 16s cycle; one active link at a time",
+    "rim_motion": "52/1000-length .6-opacity glint, 42s \u2192 85/1000-length .82-opacity glint, 34s"
+  },
+  "preserved": [
+    "All badges, artwork, data, typography, sizes, positions, detail rows, tooltips and role-icon animations",
+    "All network geometry and clearance masks",
+    "Hub surface, text, seal and dimensions",
+    "Both Orbit placements, scale options, pause and reduced-motion controls",
+    "Original source assets, previous previews and user AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Network-only stroke/style/timing values",
+    "Focused visual and motion verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live product implementation",
+    "Badge or hub redesign",
+    "Source asset changes",
+    "Product behavior/data",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Both orbits \u00d7 125/140% \u00d7 1100/1440 desktop widths",
+    "Numeric badge/layout parity with previous preview; no line intrusion or overflow",
+    "Visual inspection at idle, moving, hover and paused phases",
+    "One sequential connection highlight; visible ring and rim movement",
+    "Pause/resume and reduced-motion handling",
+    "30-second exploratory layout/size/hover/control pass",
+    "No browser errors; static source badges unchanged"
+  ],
+  "verification": {
+    "qa": true,
+    "motion-qa": true,
+    "exploratory": true,
+    "badge_renderer_and_geometry_unchanged": true,
+    "badge_snapshot_parity": "All 8 desktop layout/scale/width cases match premium-orbits exactly.",
+    "visual_review": "Inspected both layouts, 1100/1440px desktop widths, idle, moving, hover and paused frames. No clipping, overlap or connector intrusion.",
+    "scope": "Only separate refined-orbits review artifacts created. Previous previews, live product, original assets and user AGENTS.md edit preserved."
+  }
+}

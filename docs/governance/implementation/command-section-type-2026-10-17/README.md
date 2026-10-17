@@ -1,0 +1,7 @@
+# Main-header font with italic section treatment
+
+Direct request: section headers should use the main header font with an italic or subtly special treatment. “Your sourcing specialists” and “Your sourcing landscape” now use the existing main-header font family and weight variables, with italic styling. Their size follows the main header at four pixels smaller and respects the same reading-scale increment. Wording, natural case, color, margins and shared section edges stay unchanged.
+
+The active Command style renders Inter600 at18px for the section titles beneath the22px main heading. Precision and Editorial choices follow their own existing main-header font and size. No new font files or global font declarations were added. Only the shared section-heading CSS rule/comment and stylesheet cache version changed. Protected source hashes match; baseline and exact diff are preserved here.
+
+Verified both Orbits at1200/1384/1440px, all nine typography/text-scale combinations, and both appearances. Visual screenshots confirm the italic treatment; numeric checks confirm matching family/weight, consistent hierarchy, shared edges and no overlap, clipping or horizontal overflow. Avatar-boundary layout and DECIDE rest/hover colors remain intact. No browser errors. All25 focused/400 frontend tests, check and build passed. No backend change, PDF or commit. QA browser closed; live servers retained.

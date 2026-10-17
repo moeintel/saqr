@@ -1,0 +1,27 @@
+{
+  "status": "Prior interpretation verified, then superseded",
+  "changed_files": {
+    "web/src/agents/orbit.css": "0383c6ab76b855ab69da8be26df41c63809140fba5f2cab71af265748dd34429",
+    "web/src/agents/orbit.js": "dcb6cf8ec59567584b76a9d3f0e44a03e7a50dfc67826f0790d04500a13334e2",
+    "web/src/app.js": "2e3d716628e3b4e562cdab94bf57923125c678bd2d3ef2c3fa1480856c11b4a1",
+    "web/src/cases/desk.js": "8b745b2276798d5e037de7c8cf516853a0863d3c667fb0f5870384c5aa4f6e97",
+    "web/src/index.html": "bdcd9471b3c46323fcecd41aabd36eff6b1080ac782f33fe71b9f52d43384007",
+    "web/tests/agent-orbit.test.js": "cbe47b49134ddbbcbb9561be4abe01daba4d83bb1e6227554cec99500db2fedd"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "desktop_cards": 30,
+    "normal_clicks": 10,
+    "focused_tests": 25,
+    "frontend_tests": 400,
+    "frontend_check": "passed",
+    "build": "passed"
+  },
+  "limitation": "Footer was placed directly below the portrait; the user clarified it must fit beside the portrait with nothing below its bottom."
+}

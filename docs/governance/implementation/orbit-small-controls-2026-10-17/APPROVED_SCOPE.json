@@ -1,0 +1,39 @@
+{
+  "approval": "Direct user request: make the right-side edit-avatar and plug controls smaller and make hover and click feedback clearer. Latest direct request: metrics/caption down beside the right-side controls; remove hover/press tiles and use icon-shape feedback.",
+  "before_after": {
+    "size": "Edit 13\u219211px; plug 12\u219210px, count unchanged.",
+    "feedback": "Rest remains muted. Hover/focus increases contrast and adds a 0.3px shadow following only the icon silhouette. Press uses foreground ink and a 0.6px silhouette shadow. No mini tile, background, movement or plug animation. Keyboard focus outline retained.",
+    "allocation": "Metrics return to y70\u201384 and two-line caption y85\u2013104 beside the controls, aligned to avatar bottom. Metrics use 75px of width with content-sized inline columns; caption uses 74px. Right-side targets narrow to 16px to prevent them overlapping metrics/caption; edit y70\u201394 and plug y94\u2013106 remain. Right drawing edge stays x152. Unknown figures reserve one extra digit of spacing through the existing compact type scale; known figures and all captions retain their font sizes."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/index.html"
+  ],
+  "optional": [],
+  "excluded": [
+    "Badge dimensions, header, caption text/fonts, metric values and known-figure font sizes, avatars, status/autonomy, orbit geometry and animation",
+    "Control behavior, accessible labels, routes and connection data",
+    "Backend/API/schema, controlled viewer, unrelated existing changes",
+    "Phone/tablet, PDFs, commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/badges.js": "f01a2446e19d52fd2464a3abe4fe9be5a8b3968504c41daba0816f380c5a57c6",
+    "web/src/agents/orbit.js": "73d0c72f534d043613a9c68a2b0438dbc483fd48a310b3b249117a34243e489b",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb",
+    "web/src/icon-library/application.js": "69688241d0916116ff6032c725b74c0feacbfd541cbbc858957327dab84be31d",
+    "web/src/app.js": "182cb895f11ec0cb86167deba238f179fd7533ecf668b3234b116200662421dd",
+    "web/src/cases/desk.js": "3b518d0f68ac6338fc33a14bc213e428894b398dd78753ed5e1cb9ac64187d9f",
+    "web/src/ai-project/index.html": "f2a8683343319e77d3a89eb7e910489d8ff328092384a40968e65264476c1d0a"
+  },
+  "qa_inventory": [
+    "Both Orbits, all five badges at 1200/1384/1440: smaller SVGs, shared right edges, lower inline metrics/two-line caption to the left of controls; no overlap or clipping",
+    "Rest, hover, focus and held pointer/Space press: distinct shape feedback, no mini tile or movement; light/dark screenshot review",
+    "Normal edit/connection clicks open the correct existing panel in both layouts; close/cancel then repeat works",
+    "Exploratory: canceled pointer press, reduced motion and large metric values remain clear and contained",
+    "Focused badge/orbit tests and frontend check/test/build"
+  ],
+  "status": "Completed and verified",
+  "latest_steering": "Keep the two metrics and full agent caption down to the left of edit and plug. Hover/press must affect icon shapes only, with no tile.",
+  "preserved_intermediate": "before-layout-steering/ preserves the small-controls interpretation before the user requested the lower text allocation and shape-only feedback."
+}

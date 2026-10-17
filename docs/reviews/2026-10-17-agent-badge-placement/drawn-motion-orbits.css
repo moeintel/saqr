@@ -1,0 +1,60 @@
+/* The visible portrait ends at 110px, inside the original 114px screenshot window. */
+.name-stack{height:78px;overflow:visible}
+.name-stack>.metric-caption{position:absolute;left:0;right:0;bottom:4px}
+.metric-caption .metric-slot{margin-top:0}
+.metric-caption .agent-name{position:relative;margin:4px 0 0;padding:0;color:#455b69;font:400 6px/1.25 SaqrIntroSans,Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:left}
+/* Reconstruct only the covered name-column area and the missing tail below the source crop. */
+.name-stack::before{clip-path:polygon(74px 0,128px 0,128px 128px,0 128px,0 101px,74px 101px)}
+
+.number-icon{--icon-paper:#f3f1e9;--icon-accent:color-mix(in srgb,var(--role-color) 30%,#742d3e)}
+.number-icon svg.role-drawing{position:static;inset:auto;display:block;width:32px;height:32px;overflow:visible}
+.role-drawing .icon-accent{stroke:var(--icon-accent)}
+.role-drawing .icon-accent-fill{fill:var(--icon-accent);stroke:var(--icon-accent)}
+.role-drawing .write-line,.role-drawing .source-link,.role-drawing .verify-tick,.role-drawing .letter-line,.role-drawing .decision-check{stroke-dasharray:1;stroke-dashoffset:0}
+.role-drawing .writing-pen{transform-origin:16px 15px}
+.role-drawing .scan-beam{opacity:0}
+.role-drawing .lens-data{opacity:.5}
+.role-drawing .source-dot,.role-drawing .found-source,.role-drawing .offer-weight{transform-box:fill-box;transform-origin:center}
+.role-drawing .opening-flap{transform-origin:16px 11px}
+.role-drawing .letter-sheet{opacity:0}
+.role-drawing .balance-beam{transform-origin:16px 10px}
+
+@media(prefers-reduced-motion:no-preference){
+ .integrated-badge:hover .write-line{animation:write-stroke 3s ease-in-out infinite}
+ .integrated-badge:hover .write-line.second{animation-delay:.65s}
+ .integrated-badge:hover .write-line.third{animation-delay:1.25s}
+ .integrated-badge:hover .writing-pen{animation:pen-writing 3s ease-in-out infinite}
+ .integrated-badge:hover .scan-beam{animation:lens-scan 2.8s linear infinite}
+ .integrated-badge:hover .source-link{animation:reveal-source 2.8s ease-in-out infinite}
+ .integrated-badge:hover .source-link.second{animation-delay:.5s}
+ .integrated-badge:hover .source-dot,.integrated-badge:hover .found-source{animation:source-found 2.8s ease-in-out infinite}
+ .integrated-badge:hover .source-dot.second{animation-delay:.5s}
+ .integrated-badge:hover .found-source{animation-delay:.9s}
+ .integrated-badge:hover .verify-tick{animation:draw-check 2.8s ease-in-out infinite}
+ .integrated-badge:hover .verify-tick.second{animation-delay:.4s}
+ .integrated-badge:hover .verify-tick.third{animation-delay:.8s}
+ .integrated-badge:hover .opening-flap{animation:envelope-open 3s ease-in-out infinite}
+ .integrated-badge:hover .closed-flap{animation:envelope-fold 3s ease-in-out infinite}
+ .integrated-badge:hover .letter-sheet{animation:letter-reveal 3s ease-in-out infinite}
+ .integrated-badge:hover .letter-line{animation:letter-writing 3s ease-in-out infinite}
+ .integrated-badge:hover .letter-line.second{animation-delay:.2s}
+ .integrated-badge:hover .balance-beam{animation:weigh-offers 3s ease-in-out infinite}
+ .integrated-badge:hover .offer-weight{animation:load-offer 3s ease-in-out infinite}
+ .integrated-badge:hover .offer-weight.second{animation-delay:.5s}
+ .integrated-badge:hover .decision-check{animation:decision-verified 3s ease-in-out infinite}
+ .integrated-badge:hover .role-drawing *{animation-fill-mode:both}
+}
+@keyframes write-stroke{0%,5%{stroke-dashoffset:1}25%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes pen-writing{0%{transform:translate(-8px,-2px)}20%{transform:translate(1px,-2px)}25%{transform:translate(-8px,3px)}45%{transform:translate(1px,3px)}50%{transform:translate(-8px,8px)}65%{transform:translate(-1px,8px)}75%,90%{transform:translate(0,0)}100%{transform:translate(-8px,-2px)}}
+@keyframes lens-scan{0%,8%{opacity:0;transform:translateY(0)}15%{opacity:.8}70%{opacity:.8;transform:translateY(12px)}80%,100%{opacity:0;transform:translateY(12px)}}
+@keyframes reveal-source{0%,10%{stroke-dashoffset:1;opacity:.25}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:.25}}
+@keyframes source-found{0%,15%{opacity:.2;transform:scale(.65)}40%,80%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.65)}}
+@keyframes draw-check{0%,15%{stroke-dashoffset:1;opacity:0}40%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes envelope-open{0%,8%{transform:scaleY(1)}30%,75%{transform:scaleY(-1)}95%,100%{transform:scaleY(1)}}
+@keyframes envelope-fold{0%,8%,95%,100%{opacity:1}25%,80%{opacity:0}}
+@keyframes letter-reveal{0%,18%{opacity:0;transform:translateY(10px)}40%,70%{opacity:1;transform:translateY(-2px)}90%,100%{opacity:0;transform:translateY(10px)}}
+@keyframes letter-writing{0%,30%{stroke-dashoffset:1}55%,75%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:1}}
+@keyframes weigh-offers{0%,10%{transform:rotate(0)}25%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}65%,90%{transform:rotate(0)}100%{transform:rotate(0)}}
+@keyframes load-offer{0%,10%{opacity:0;transform:scale(.4)}25%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+@keyframes decision-verified{0%,50%{stroke-dashoffset:1;opacity:0}70%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:1;opacity:0}}
+@media(prefers-reduced-motion:reduce){.role-drawing *{animation:none!important}.role-drawing .scan-beam{opacity:0}.role-drawing .letter-sheet{opacity:0}}

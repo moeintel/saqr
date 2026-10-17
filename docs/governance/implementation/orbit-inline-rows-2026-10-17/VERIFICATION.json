@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "frontend": {
+    "syntax_check": "passed",
+    "tests": 399,
+    "failed": 0,
+    "build": "passed"
+  },
+  "desktop": {
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "badge_count": 5,
+    "overflow_or_overlap": false,
+    "details": "desktop-fit.json"
+  },
+  "inline_stress": {
+    "checks": 50,
+    "counts": [
+      "0",
+      "9",
+      "99",
+      "999",
+      "\u2014"
+    ],
+    "passed": true,
+    "details": "count-stress.json"
+  },
+  "interaction": {
+    "checks": 12,
+    "passed": true,
+    "details": "interactions.json"
+  },
+  "visual_states": {
+    "passed": true,
+    "details": "visual-states.json",
+    "coverage": [
+      "single-line captions and inline pairs",
+      "dark",
+      "hover surface",
+      "stable edit/plug alignment",
+      "keyboard focus",
+      "OS reduced motion"
+    ]
+  },
+  "exploration": "Longer values and unknown dashes in every role, then controls in both layouts. No clipping or overlap.",
+  "browser_errors": [],
+  "preserved_sources": {
+    "AGENTS.md": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/tests/agent-badges.test.js": true,
+    "web/tests/agent-orbit.test.js": true,
+    "web/tests/agent-conversations.test.js": true
+  },
+  "scope": "Only shared layout/type rules, a presentation-only digit count on metric rows, and asset versions changed. Counting logic, other styles and all tests preserved.",
+  "backend": "Not applicable: no backend/API/schema or data changes"
+}

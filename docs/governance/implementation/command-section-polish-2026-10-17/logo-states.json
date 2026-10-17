@@ -1,0 +1,84 @@
+{
+  "logoIdle": {
+    "background": "color(srgb 0.818196 0.830902 0.822118)",
+    "filter": "drop-shadow(color(srgb 0.0901961 0.231373 0.341176 / 0.38) -0.65px -0.65px 0.35px) drop-shadow(color(srgb 1 1 1 / 0.82) 0.7px 0.9px 0.3px)",
+    "box": {
+      "x": 14,
+      "y": 26,
+      "width": 195,
+      "height": 76,
+      "top": 26,
+      "right": 209,
+      "bottom": 102,
+      "left": 14
+    },
+    "hover": false,
+    "focus": false,
+    "active": false
+  },
+  "logoHover": {
+    "background": "color(srgb 0.696863 0.73098 0.741961)",
+    "filter": "drop-shadow(color(srgb 0.0901961 0.231373 0.341177 / 0.52) -1px -1.2px 0.5px) drop-shadow(rgba(255, 255, 255, 0.65) 0.4px 0.6px 0.2px)",
+    "box": {
+      "x": 14,
+      "y": 26,
+      "width": 195,
+      "height": 76,
+      "top": 26,
+      "right": 209,
+      "bottom": 102,
+      "left": 14
+    },
+    "hover": true,
+    "focus": false,
+    "active": false
+  },
+  "logoPressed": {
+    "background": "color(srgb 0.696863 0.73098 0.741961)",
+    "filter": "drop-shadow(color(srgb 0.0901961 0.231373 0.341177 / 0.52) -1px -1.2px 0.5px) drop-shadow(rgba(255, 255, 255, 0.65) 0.4px 0.6px 0.2px)",
+    "box": {
+      "x": 14,
+      "y": 26,
+      "width": 195,
+      "height": 76,
+      "top": 26,
+      "right": 209,
+      "bottom": 102,
+      "left": 14
+    },
+    "hover": true,
+    "focus": false,
+    "active": true
+  },
+  "logoFocus": {
+    "background": "color(srgb 0.696863 0.73098 0.741961)",
+    "filter": "drop-shadow(color(srgb 0.0901961 0.231373 0.341177 / 0.52) -1px -1.2px 0.5px) drop-shadow(rgba(255, 255, 255, 0.65) 0.4px 0.6px 0.2px)",
+    "box": {
+      "x": 14,
+      "y": 26,
+      "width": 195,
+      "height": 76,
+      "top": 26,
+      "right": 209,
+      "bottom": 102,
+      "left": 14
+    },
+    "hover": false,
+    "focus": true,
+    "active": false
+  },
+  "logoChecks": [
+    {
+      "state": "hover",
+      "pass": true
+    },
+    {
+      "state": "pressed",
+      "pass": true
+    },
+    {
+      "state": "keyboard focus",
+      "pass": true
+    }
+  ]
+}

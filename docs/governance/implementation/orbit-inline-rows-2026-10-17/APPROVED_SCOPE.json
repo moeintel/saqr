@@ -1,0 +1,53 @@
+{
+  "approval": "User explicitly requests inline numbers/labels, single-line agent caption, fewer rows and contained alignment in both Orbits.",
+  "before_after": {
+    "metrics": "Stacked number/label \u2192 inline pairs in two shared columns; type tightens for longer values so text stays contained. Figures and labels unchanged.",
+    "caption": "Two bold lines \u2192 one bold line with slightly tighter type.",
+    "spacing": "Text grid height 76 \u2192 66px; footer y124 \u2192 y114, keeping caption at the portrait bottom."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/badges.js",
+    "web/src/app.js",
+    "web/src/cases/desk.js",
+    "web/src/index.html",
+    "Browser QA and frontend checks"
+  ],
+  "optional": [],
+  "excluded": [
+    "Metric counting and zero/unknown behavior",
+    "Names and avatars",
+    "Edit/plug placement",
+    "Premium hover/animation design",
+    "Orbit geometry and layout controls",
+    "Backend/API/schema",
+    "Other uncommitted work",
+    "Phone/tablet",
+    "PDFs and commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/orbit.js": "7141a44773afabfd48ae8bdc7f1dd53d16df6252afd1dfd4e99fe6a1935dfb5b",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb",
+    "web/tests/agent-badges.test.js": "be6e39698cde80a4a41c4c450dfb31b48396c1ab0e1073945e870f55e250314f",
+    "web/tests/agent-orbit.test.js": "3f51f46142a13ec9d5eaf48d46ac9454a2429820709bf3733a6de796d246c671",
+    "web/tests/agent-conversations.test.js": "50b042fcb14a4272b836cd8d229f5b0734a145d495f2cabe241297ac0b04b775"
+  },
+  "qa_inventory": [
+    "Both layouts and all five badges at 1200/1384/1440",
+    "Each value and label inline, same columns and baseline, no clipping or overlap",
+    "Full bold caption is a single contained line, same left/right bounds and bottom alignment to portrait",
+    "Footer closer, plug/edit alignment and premium hover retained",
+    "Current values, unknown dash and two-/three-digit counts",
+    "Metric/footer/plug/avatar/workspace controls, keyboard focus and layout switches",
+    "Dark and reduced motion",
+    "Frontend check/test/build"
+  ],
+  "status": "Implemented and verified",
+  "verification": "VERIFICATION.json",
+  "verified_implementation": {
+    "metrics": "Two 49px columns, separated by 4px. Each number/label pair is inline with a 2px gap. A renderer-provided digit count tightens type only for wider values; counts and labels are unchanged.",
+    "caption": "Full role caption remains bold, 6.5px before shared scaling, on one line within the 102px text column.",
+    "spacing": "Shared text height 66px with caption bottom aligned to portrait bottom y110; footer begins y114."
+  }
+}

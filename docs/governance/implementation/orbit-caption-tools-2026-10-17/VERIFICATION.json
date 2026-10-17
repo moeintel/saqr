@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "date": "2026-10-17",
+  "changed_files": {
+    "web/src/agents/orbit.css": "6e1da5691223fce814ce3f51ca64e125ba9c0b601dfa35ba21d956c1323dca5a",
+    "web/src/index.html": "b9a9e3dae43f92be181fe26a723c4f83b1562299d1837f214edd2f5fc964c230"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/app.js": true,
+    "web/src/cases/desk.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "scoped_diff": "approved-change.diff",
+  "desktop_layouts": [
+    "compact",
+    "original"
+  ],
+  "desktop_widths": [
+    1200,
+    1384,
+    1440
+  ],
+  "badge_dimensions": "156\u00d7130px, unchanged",
+  "shared_right_edge": "152px (4px inset): main icon, edit SVG, plug, final autonomy dot",
+  "vertical_allocation": "caption ends y68; edit target y70\u201394; connection target y94\u2013106; footer begins y108",
+  "layout_audits": {
+    "combinations": 6,
+    "cards": 30,
+    "failures": 0,
+    "page_overflow": false
+  },
+  "interactions": {
+    "normal_clicks": 28,
+    "failures": 0,
+    "controls": "All five edit and connection controls in both layouts; metrics, status, autonomy and portrait workspace launch in both layouts"
+  },
+  "presentation": {
+    "dark_original": true,
+    "hover": true,
+    "focus_visible": true,
+    "browser_errors": []
+  },
+  "checks": {
+    "focused_tests": "24 passed",
+    "frontend_check": "passed",
+    "frontend_tests": "399 passed",
+    "frontend_build": "passed"
+  },
+  "backend_checks": "Not applicable: presentation CSS and asset cache version only.",
+  "scope_verified": "Only name-stack row allocation and edit/connection placement changed; CSS asset version synchronized. Other product changes from prior work preserved.",
+  "exclusions": [
+    "Data, identities, counts, permissions and control behavior",
+    "Badge dimensions and Orbit geometry",
+    "Main icon corner, step-number placement, palette and animation",
+    "Status/autonomy styling, typography, section headings and edges",
+    "Backend/API/schema, controlled viewer, unrelated changes",
+    "Phone/tablet, PDFs and commits"
+  ]
+}

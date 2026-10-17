@@ -1,0 +1,52 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "The text and plug at the right must not exceed the overall badge width.",
+  "before_after": {
+    "supporting_grid": "unrestricted footer extending to 190\u2013220px \u2192 two 52px columns and 6px gap, ending at 174px",
+    "connections": "after autonomy beyond the name \u2192 beneath the portrait on the same bottom baseline",
+    "status_autonomy": "remain aligned beneath metric columns one and two"
+  },
+  "preserved": [
+    "Two detail rows",
+    "All saved labels, notes, values and tooltips",
+    "Top numbers, portraits, names and font sizes",
+    "Large icon sizes, semantic colors and hover motion",
+    "Compact and Original layouts",
+    "Prior preview and live code",
+    "Preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command supporting grid placement",
+    "Both Orbit footprints and connector placement",
+    "Layout record and prior version preservation",
+    "Focused verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live product changes",
+    "Badge assets/name/data/state changes",
+    "New rows or frames",
+    "Other layouts",
+    "Navigation or architecture",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Both layouts at 125% and 140%, desktop widths 1280 and 1440",
+    "Every visible label and icon stays inside its own badge at idle and hover",
+    "Supporting status/autonomy columns align exactly with metric columns",
+    "Connection uses portrait column and same row baseline",
+    "All text and icon sizes unchanged; no truncation, clipping or hidden fields",
+    "No badge-to-badge overlap or connector intrusion",
+    "Reduced-motion settings disable animation",
+    "Switches, keyboard, disclosures, resizing and direct-file loading",
+    "Visual inspection of both layouts, smaller desktop and hover states",
+    "30-second exploratory interaction pass"
+  ],
+  "verification": {
+    "fit": true,
+    "hover_and_smaller_desktop": true,
+    "exploratory_and_file": true,
+    "scope": "Only new contained-orbits review artifacts. Prior previews, production files and the user AGENTS.md edit are preserved."
+  }
+}

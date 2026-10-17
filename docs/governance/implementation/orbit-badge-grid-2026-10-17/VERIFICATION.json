@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "frontend": {
+    "focused_tests": "passed",
+    "syntax_check": "passed",
+    "tests": 399,
+    "failed": 0,
+    "build": "passed"
+  },
+  "desktop": {
+    "widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "badge_count": 5,
+    "checks": "desktop-fit.json",
+    "overflow_or_overlap": false
+  },
+  "stress": {
+    "checks": 54,
+    "passed": true,
+    "coverage": [
+      "three-digit counts",
+      "all work states",
+      "configured/test/not-set/unknown connection notes"
+    ],
+    "details": "stress.json"
+  },
+  "interaction": {
+    "checks": 16,
+    "passed": true,
+    "details": "interactions.json"
+  },
+  "visual_and_motion": {
+    "passed": true,
+    "exploratory_duration_ms": 30643,
+    "details": "motion-focus.json",
+    "coverage": [
+      "10 role/layout hover cycles",
+      "stable edit/plug alignment during motion",
+      "hover/focus surface",
+      "light/dark",
+      "Quiet",
+      "OS reduced motion",
+      "alternate portrait and role symbol",
+      "keyboard focus"
+    ]
+  },
+  "browser_errors": [],
+  "preserved_sources": {
+    "AGENTS.md": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true
+  },
+  "scope": "Badge layout/hover and known-empty figures, focused tests and asset versions only. Other pre-existing edits retained.",
+  "backend": "Not applicable: no backend/API/schema changes"
+}

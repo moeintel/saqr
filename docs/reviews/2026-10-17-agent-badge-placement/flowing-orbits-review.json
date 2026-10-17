@@ -1,0 +1,56 @@
+{
+  "status": "Separate editable review; no live product changes",
+  "request": "Make disconnected lines flow as one elegant Orbit; make subtle animation easier to notice; badges unchanged.",
+  "previous": "refined-orbits.html",
+  "before_after": {
+    "structure": "Masked outer guide + separate neighbor links + hub spokes \u2192 one closed unmasked curve around the center with five attached links",
+    "animation": "Highlights disappear behind badge cutouts and several effects compete \u2192 one always-visible accent and trail following the entire curve in 18s",
+    "badge_design": "Unchanged, including exact positions, sizes, markup, assets, captions, metrics and detail rows",
+    "hub": "Same dimensions, position and finish; competing rim animation hidden"
+  },
+  "preserved": [
+    "Badge renderer and placement geometry",
+    "All source assets, values, captions, tooltips, status styles and hover icons",
+    "Both Orbit layouts and badge scales",
+    "Center surface, seal, labels and dimensions",
+    "Previous previews, live product and user AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Orbit-only path generation and five attached links",
+    "Continuous accent, trail and hover styles",
+    "Focused layout/motion verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live product implementation",
+    "Badge changes",
+    "Product behavior/data",
+    "Source assets",
+    "Architecture/navigation",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Both layouts \u00d7 125/140% \u00d7 1100/1440 desktop widths",
+    "Exact badge snapshot parity with previous review",
+    "One closed path; no mask; no curve/link intrusion into badges or hub",
+    "Five links meet the curve without gaps",
+    "Accent remains visible during every animation phase",
+    "Actual movement; stationary badges; one continuous 18s loop",
+    "Hover/pause/resume/pause persistence/reduced motion",
+    "Visual idle, moving, hover and paused review; 30s exploration",
+    "No browser errors or horizontal overflow"
+  ],
+  "verification": {
+    "qa": true,
+    "motion-qa": true,
+    "exploratory": true,
+    "badge_renderer_and_geometry_unchanged": true,
+    "badge_parity": "Exact rendered badge snapshots match the previous review in all 8 layout/scale/viewport combinations.",
+    "continuity": "One closed unmasked path. All five tether starts meet junctions on the curve; sampled path clearance passes for badges and hub in both placements and sizes.",
+    "motion": "Real movement, 18-second loop, visible accent through all sampled phases, fixed badge boxes, hover, pause/resume and pause persistence all pass. Reduced motion retains the static curve.",
+    "visual": "Inspected both placements at 1100/1440 desktop widths, moving/hover/paused states and complete compact preview. No clipping, overlap or horizontal overflow.",
+    "exploration": "31.6 seconds: layout and size changes, resizing, hover, pause/resume, disclosures and Command context. No browser errors.",
+    "scope": "Only separate flowing-orbits review artifacts created; original source assets, live product, previous reviews and user AGENTS.md edit remain unchanged."
+  }
+}

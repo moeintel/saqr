@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-17",
+  "status": "separate round-two review; no product implementation",
+  "request": "Keep badges at the top; explore 3+2, 2+3 and a creative network arrangement without changing badges.",
+  "before": "Original single top row; first study preserved at index.html",
+  "after_options": ["A: centered top 3+2", "B: centered top 2+3", "C: top 3+2 around an existing shared sourcing case", "D: top shallow staggered wave with a quiet connecting line"],
+  "preserved": ["all five exact badge screenshot crops and dimensions", "01–05 sourcing order", "header", "search", "map and overview at original study sizes", "all product source and governance files"],
+  "required_if_approved": ["Command desktop badge-container layout", "Map and overview vertical position", "Prior-version preservation and approved layout record synchronization"],
+  "optional_option_specific": {"C": ["central shared-case label", "decorative connecting lines"], "D": ["decorative connecting line"]},
+  "excluded": ["badge internals", "agent or product behavior", "architecture", "navigation", "workspaces", "phone/tablet", "PDF production", "live implementation"],
+  "qa_inventory": ["Click all four layouts and Before; restore default", "Keyboard activation and scope disclosure", "Compare badge dimensions, source coordinates and ordering across options", "Inspect all arrangements, connector endpoints and main content for overlap/clipping", "Check desktop widths 1280 and 1440", "Repeated switching after scrolling and resize", "Ensure only separate review files changed"]
+}

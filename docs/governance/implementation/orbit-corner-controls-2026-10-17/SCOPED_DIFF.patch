@@ -1,0 +1,188 @@
+diff --git a/web/src/cases/desk.js b/web/src/cases/desk.js
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -644,7 +644,7 @@
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+     ${savedSearch}
+-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])))}
++    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2>Your sourcing specialists</h2></div><div class="orbit-layout-controls" role="group" aria-label="Agent Orbit layout"><button type="button" data-agent-orbit-choice="compact" aria-pressed="true">Compact Orbit</button><button type="button" data-agent-orbit-choice="original" aria-pressed="false">Original Orbit</button></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded", unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])))}
+     ${options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`}</section>
+     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
+       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Expand ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents)}${renderMapControls("compact")}</div>
+diff --git a/web/src/agents/orbit.js b/web/src/agents/orbit.js
+--- a/web/src/agents/orbit.js
++++ b/web/src/agents/orbit.js
+@@ -35,6 +35,7 @@
+  return `<div class="agent-orbit-viewport"><div class="agent-orbit" style="--compact-height:${compact.height}px;--original-height:${original.height}px">${renderLayer('compact')}${renderLayer('original')}<div class="staff-grid">${badges.map((badge,i)=>`<div class="orbit-node" style="--compact-x:${compact.nodes[i].x}px;--compact-y:${compact.nodes[i].y}px;--original-x:${original.nodes[i].x}px;--original-y:${original.nodes[i].y}px">${badge}</div>`).join('')}</div></div></div>`;
+ }
+ export function mountAgentOrbit(scope){
++ for(const button of scope.querySelectorAll('[data-agent-orbit-choice]'))button.setAttribute('aria-pressed',String(button.dataset.agentOrbitChoice===(document.documentElement.dataset.agentOrbit||'compact')));
+  const viewport=scope.querySelector('.agent-orbit-viewport');
+  if(!viewport)return ()=>{};
+  const board=viewport.querySelector('.agent-orbit');
+diff --git a/web/src/agents/orbit.css b/web/src/agents/orbit.css
+--- a/web/src/agents/orbit.css
++++ b/web/src/agents/orbit.css
+@@ -178,3 +178,11 @@
+ /* Existing badge inspectors remain reachable in the focused workspace. */
+ html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
+ html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
++
++/* Same saved layout choice, available at the top-right of the agent section. */
++.command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;align-items:center;gap:16px}
++.orbit-layout-controls{display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:7px;flex:none}
++html[data-visual-style] .editorial-v2 .orbit-layout-controls button{min-height:28px;padding:6px 11px;border:0;border-radius:4px;background:transparent;box-shadow:none;color:var(--muted);font:500 10px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;cursor:pointer}
++html[data-visual-style] .editorial-v2 .orbit-layout-controls button[aria-pressed=true]{background:var(--workspace-brand-ink);color:#fff}
++html[data-visual-style] .editorial-v2 .orbit-layout-controls button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
++.orbit-layout-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+diff --git a/web/src/components/workspace-appearance.js b/web/src/components/workspace-appearance.js
+--- a/web/src/components/workspace-appearance.js
++++ b/web/src/components/workspace-appearance.js
+@@ -22,6 +22,7 @@
+   const profile = workspaceProfileChanges(value,system.dark);
+   const palette = projectPalettes[value.palette];
+   Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo,agentOrbit:value.agentOrbit});
++  for (const button of root.querySelectorAll?.('[data-agent-orbit-choice]') || []) button.setAttribute('aria-pressed',String(button.dataset.agentOrbitChoice === value.agentOrbit));
+   root.classList.toggle('reduced-motion',profile.reduced_motion || system.reduced);
+   root.style.setProperty('--workspace-brand-ink',value.swapped ? palette.accent : palette.ink);
+   root.style.setProperty('--workspace-brand-accent',value.swapped ? palette.ink : palette.accent);
+@@ -91,6 +92,15 @@
+     open(button) { if (!canOpen() || saving) return;if(dialog.open){close();return;}refresh();draft={...saved};preview();status.textContent='Preview only until you save.';panel.open(button); },
+     refresh,
+     setAppearanceMode(value) { extra.appearance=value;remember({...workspaceAppearanceFromProfile(readProfile(),extra),appearance:value});refresh(); },
++    setAgentOrbit(value) {
++      if (!choices.agentOrbit.includes(value) || saving || !canOpen()) return false;
++      if (dialog.open) close(false);
++      const next = workspaceAppearanceFromProfile(readProfile(),{...extra,agentOrbit:value});
++      const persistent = remember(next);
++      refresh();
++      if (!persistent) onSaved('Orbit changed for this session; browser storage is unavailable.');
++      return true;
++    },
+     reset() { remember(workspaceAppearanceDefaults);refresh(); }
+   };
+ }
+diff --git a/web/src/app.js b/web/src/app.js
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -7,12 +7,12 @@
+ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
+ import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
+ import { personaDialog, avatarContent } from './agents/personas.js?v=20261011-working-sheet';
+-import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-refined-orbits';
++import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-orbit-controls';
+ import { api } from "./api.js?v=20261016-search-rebuild";
+ import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+ import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-refined-orbits";
++import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-orbit-controls";
+ import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-refined-orbits";
+ import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
+ import {
+@@ -1929,6 +1929,7 @@
+       if(!canNavigate())return;
+       saveAgentStartDraft();state.agentEntry='new';renderDeskAgent();updateUrl('push');focusAgentWorkspace();return;
+     }
++    if (control.dataset.agentOrbitChoice) { workspaceAppearance?.setAgentOrbit(control.dataset.agentOrbitChoice); return; }
+     if (control.dataset.agentInfo) {
+       const stage=control.dataset.infoAgent;
+       if(state.deskMode==='recorded'&&state.deskAgent!==stage) {
+diff --git a/web/src/index.html b/web/src/index.html
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-refined-orbits" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-orbit-controls" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -254,6 +254,6 @@
+     </dialog>
+     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261017-refined-orbits"></script>
++    <script type="module" src="/src/app.js?v=20261017-orbit-controls"></script>
+   </body>
+ </html>
+diff --git a/web/tests/workspace-appearance.test.js b/web/tests/workspace-appearance.test.js
+--- a/web/tests/workspace-appearance.test.js
++++ b/web/tests/workspace-appearance.test.js
+@@ -229,3 +229,47 @@
+  try {h.controller.open(h.trigger);await h.click(h.orbit);await h.click(h.saveButton);assert.equal(h.r.dataset.agentOrbit,'compact');assert.equal(h.writes.length,0);assert.equal(h.dialog.open,true);}
+  finally {h.cleanup();}
+ });
++
++
++test('corner Orbit selection saves only the shared local choice and preserves other appearance values',()=>{
++ const h=harness(()=>{throw new Error('Corner controls must not save a server profile');});
++ try {
++  h.controller.setAppearanceMode('system');const before=h.writes.length;
++  assert.equal(h.controller.setAgentOrbit('original'),true);
++  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.r.dataset.visualStyle,'editorial');assert.equal(h.r.dataset.textScale,'larger');
++  assert.equal(h.writes.length,before+1);assert.equal(h.writes.at(-1)[1].agentOrbit,'original');assert.equal(h.writes.at(-1)[1].appearance,'system');
++  assert.equal(h.controller.setAgentOrbit('injected'),false);assert.equal(h.writes.length,before+1);
++  h.controller.refresh();assert.equal(h.r.dataset.agentOrbit,'original');
++ } finally {h.cleanup();}
++});
++test('corner selection discards an unsaved Appearance draft and is retained when Appearance cancels',async()=>{
++ const h=harness(()=>{throw new Error('Unexpected server save');});
++ try {
++  h.controller.open(h.trigger);await h.click(h.palette);h.controller.setAgentOrbit('original');
++  assert.equal(h.dialog.open,false);assert.equal(h.r.dataset.workspacePalette,'prussian-oxblood');assert.equal(h.writes.at(-1)[1].palette,'prussian-oxblood');
++  h.controller.open(h.trigger);assert.equal(h.orbit.attributes['aria-pressed'],'true');await h.click(h.palette);h.escape();
++  assert.equal(h.r.dataset.agentOrbit,'original');assert.equal(h.r.dataset.workspacePalette,'prussian-oxblood');
++ } finally {h.cleanup();}
++});
++test('pending Appearance save prevents a corner selection from racing the saved preference',async()=>{
++ let release;const h=harness(()=>new Promise(resolve=>{release=resolve;}));
++ try {
++  h.controller.open(h.trigger);const saving=h.click(h.saveButton);
++  assert.equal(h.controller.setAgentOrbit('original'),false);assert.equal(h.writes.length,0);
++  release();await saving;assert.equal(h.r.dataset.agentOrbit,'compact');
++ } finally {h.cleanup();}
++});
++test('corner controls retain a session choice and report unavailable browser storage',()=>{
++ const h=harness(()=>{throw new Error('Unexpected server save');});
++ try {
++  globalThis.localStorage.setItem=()=>{throw new Error('Storage unavailable');};
++  assert.equal(h.controller.setAgentOrbit('original'),true);assert.equal(h.r.dataset.agentOrbit,'original');
++  assert.match(h.messages.at(-1),/this session.*storage is unavailable/);h.controller.refresh();assert.equal(h.r.dataset.agentOrbit,'original');
++ } finally {h.cleanup();}
++});
++test('Appearance applies the same active state to the corner buttons',()=>{
++ const r=root(),buttons=['compact','original'].map(agentOrbitChoice=>({dataset:{agentOrbitChoice},setAttribute(k,v){this[k]=v;}}));
++ r.querySelectorAll=()=>buttons;
++ applyWorkspaceAppearance({agentOrbit:'original'},r);assert.deepEqual(buttons.map(b=>b['aria-pressed']),['false','true']);
++ applyWorkspaceAppearance({agentOrbit:'compact'},r);assert.deepEqual(buttons.map(b=>b['aria-pressed']),['true','false']);
++});
+diff --git a/web/tests/agent-orbit.test.js b/web/tests/agent-orbit.test.js
+--- a/web/tests/agent-orbit.test.js
++++ b/web/tests/agent-orbit.test.js
+@@ -1,7 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {orbitGeometry,renderAgentOrbit} from '../src/agents/orbit.js';
+-import {agentPortfolio} from '../src/cases/desk.js';
++import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
+ import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
+ 
+ test('both approved placements fit the board and retain specialist order',()=>{
+@@ -36,3 +36,13 @@
+   assert.deepEqual(badgeMetrics(agent.stage,null).map(m=>m.value),[null,null]);
+  }
+ });
++
++
++test('the five-agent section has two corner layout buttons without duplicating badges',()=>{
++ const html=renderSourcingDesk([]),header=html.slice(html.indexOf('<section class="command-specialists"'),html.indexOf('<div class="agent-orbit-viewport"'));
++ assert.equal((header.match(/data-agent-orbit-choice=/g)||[]).length,2);
++ assert.match(header,/role="group" aria-label="Agent Orbit layout"/);
++ assert.match(header,/data-agent-orbit-choice="compact"[^>]*>Compact Orbit<\/button>/);
++ assert.match(header,/data-agent-orbit-choice="original"[^>]*>Original Orbit<\/button>/);
++ assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
++});

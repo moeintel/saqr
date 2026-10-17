@@ -1,0 +1,94 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Plug and count inline and closer together directly beneath the edit-avatar icon; do the same for the last row, keeping everything subtle and within badge width in both Orbits.",
+  "before_after": {
+    "plug": "icon over count → 12px icon/count/note inline, 1px internal gaps, centered as a pair under pencil",
+    "plug_vertical": "y=40px in a 20px-high box → y=36px in a 12px-high box, 4px below the visible pencil",
+    "last_row": "two separated grid cells and stacked autonomy dots/label → close inline status/autonomy groups, 4px group gap and 1.5px dots/label gap",
+    "tone": "autonomy label uses the same muted slate as the plug count"
+  },
+  "representations": [
+    "Compact Orbit",
+    "Original Orbit",
+    "Optional Command context"
+  ],
+  "preserved": [
+    "Same 4px footer gap",
+    "12px muted plug, status chips and semantic colors",
+    "All saved values, connection notes and tooltips",
+    "Portraits, titles, metrics, regular small caption and complete falcon tail",
+    "Top SVG hover animations and reduced motion",
+    "Both Orbit geometries",
+    "Prior previews and live source",
+    "User AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command inline plug/autonomy allocation and spacing/tone",
+    "Layout record and focused verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live implementation",
+    "Product behavior",
+    "Assets",
+    "Other layouts",
+    "Navigation/architecture",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Plug, count and any note share one horizontal row with 1px gaps",
+    "Combined pair centered beneath pencil, 4px below its visible SVG",
+    "Entire top-right pair inside badge; clear of step title and edit drawing",
+    "Status and autonomy share the last row; dots/label inline with tighter gaps",
+    "Last row aligned with name and inside its 110px width; caption gap stays 4px",
+    "Regular muted type; status chips/colors and all saved values/tooltips retained",
+    "Compact/Original at 125%/140%, desktop widths 1100/1440",
+    "Visual inspection of both layouts and smaller desktop",
+    "Hover new inline groups: no overlap, existing top animation works",
+    "Command context, size/layout controls and direct-file loading"
+  ],
+  "verification": {
+    "layoutPass": true,
+    "hoverChecks": [
+      {
+        "role": "research",
+        "top": {
+          "clear": true,
+          "inside": true,
+          "animated": true
+        },
+        "bottom": {
+          "clear": true,
+          "inside": true
+        },
+        "pass": true
+      },
+      {
+        "role": "outreach",
+        "top": {
+          "clear": true,
+          "inside": true,
+          "animated": true
+        },
+        "bottom": {
+          "clear": true,
+          "inside": true
+        },
+        "pass": true
+      }
+    ],
+    "command": {
+      "mapBelow": true,
+      "inline": true
+    },
+    "file": {
+      "pass": true,
+      "failures": []
+    },
+    "dataPreserved": true,
+    "errors": [],
+    "pass": true,
+    "scope": "New tight-inline-orbits review artifacts only; prior previews, live source, assets and the user AGENTS.md edit remain intact."
+  }
+}

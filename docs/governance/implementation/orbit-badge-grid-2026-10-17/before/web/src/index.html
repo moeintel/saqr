@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-visual-style="precision" data-appearance="light" data-sidebar-mode="expanded">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <title>Saqr · Autonomous Sourcing Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/saqr-favicon.svg?v=20261010-elegant" />
+    <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
+    <link rel="stylesheet" href="/src/styles.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/brand-home.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261016-search-rebuild" />
+    <link rel="stylesheet" href="/src/ai-project/project-appearance.css?v=20261010-compact-falcon-tiles" />
+    <link rel="stylesheet" href="/src/appearance-reference.css?v=20261010-soft-large-pairs" />
+    <link rel="stylesheet" href="/src/agents/workspace.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/agents/working-sheet.css?v=20261011-icon-placement" />
+    <link rel="stylesheet" href="/src/agents/conversation.css?v=20261011-working-sheet" />
+    <link rel="stylesheet" href="/src/agents/badges.css?v=20261011-icon-placement" />
+    <link rel="stylesheet" href="/src/introduction.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/components/usage-analyst.css?v=20261015-sidebar-usage" />
+    <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+    <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+    <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-label-clarity" />
+</head>
+  <body class="editorial-v2">
+    <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+    <div id="app" class="app-shell workspace-frame" aria-busy="true">
+      <aside id="workspace-navigation" class="navigation" aria-label="Saqr navigation"></aside>
+      <main id="workspace" tabindex="-1">
+        <header id="workspace-header" class="workspace-header" aria-label="Workspace header"></header>
+        <div id="workspace-content">
+        <div id="global-error" class="global-error" role="alert" hidden>
+          <span></span
+          ><button class="text-button" id="dismiss-error" type="button">
+            Dismiss
+          </button>
+        </div>
+        <div id="refresh-notice" class="refresh-notice" hidden>
+          <span>The saved case changed. Your edits are still here.</span
+          ><button class="text-button" id="refresh-state" type="button">
+            Refresh saved state
+          </button>
+        </div>
+        <section id="introduction-workspace" aria-label="About Saqr" hidden></section>
+        <section id="desk-workspace" class="desk-workspace">
+          <div class="desk-loading" role="status">Opening your Saqr workspace…</div>
+        </section>
+        <section id="secondary-workspace" class="secondary-workspace" hidden></section>
+        <section id="case-workspace" class="case-refresh" hidden>
+          <header class="case-header">
+            <div class="breadcrumb">
+              <button id="back-to-desk" class="text-button" type="button">Command</button><span>/</span> <span id="case-reference"></span>
+            </div>
+            <div class="heading-row">
+              <div>
+                <div id="data-label" class="eyebrow"></div>
+                <span id="case-title" hidden></span>
+              </div>
+              <div class="case-controls">
+                <button id="reduce-motion" class="text-button motion-control" type="button" aria-pressed="false">Reduce motion</button
+                ><button
+                  id="more-actions"
+                  class="icon-button"
+                  type="button"
+                  aria-label="More case actions"
+                  aria-expanded="false"
+                >
+                  •••
+                </button>
+                <div id="action-menu" class="action-menu" hidden>
+                  <button id="stop-case" type="button">Stop this case</button>
+                </div>
+              </div>
+            </div>
+            <div class="case-states"><span id="case-work-status" class="state-badge"></span><span id="case-decision-status" class="state-badge"></span></div>
+            <div id="case-facts" class="case-facts"></div>
+          </header>
+          <div id="case-journey" class="case-journey"></div>
+          <nav
+            id="case-tabs"
+            class="case-tabs"
+            aria-label="Case views"
+            role="tablist"
+          >
+            <button
+              id="tab-desk"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="true"
+              data-tab="desk"
+            >
+              Case desk</button
+            ><button id="tab-agent-brief" role="tab" aria-controls="tab-content" aria-selected="false" data-tab="agent-brief" tabindex="-1">Agents</button
+            ><button
+              id="tab-suppliers"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="suppliers"
+              tabindex="-1"
+            >
+              Suppliers</button
+            ><button
+              id="tab-evidence"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="evidence"
+              tabindex="-1"
+            >
+              Evidence</button
+            ><button
+              id="tab-decision"
+              role="tab"
+              aria-controls="tab-content"
+              aria-selected="false"
+              data-tab="decision"
+              tabindex="-1"
+            >
+              Decision
+            </button>
+          </nav>
+          <div class="case-layout">
+            <section
+              id="tab-content"
+              class="work-content"
+              role="tabpanel"
+              aria-labelledby="tab-desk"
+            ></section>
+          </div>
+        </section>
+        </div>
+      </main>
+    </div>
+    <dialog id="settings-dialog" class="settings-v2 settings-modal" aria-labelledby="settings-dialog-title"></dialog>
+    <dialog id="request-dialog" class="request-dialog">
+      <form id="request-form" method="dialog">
+        <header class="request-dialog-head">
+          <div>
+            <span class="eyebrow">NEW SOURCING CASE / INTENT TO BRIEF</span>
+            <h2>From intent to brief.</h2>
+            <p>Tell Saqr what the market must deliver. Review every commercial fact before a case is created.</p>
+          </div>
+          <button
+            class="icon-button"
+            value="cancel"
+            type="submit"
+            formnovalidate
+            aria-label="Close new request"
+          >
+            ×
+          </button>
+        </header>
+        <nav class="request-progress" aria-label="Request creation steps">
+          <span class="current" data-intake-progress="request"><b>01</b><strong>Tell Saqr</strong><small>Your outcome</small></span>
+          <span data-intake-progress="review"><b>02</b><strong>Review brief</strong><small>Facts and gaps</small></span>
+          <span data-intake-progress="confirm"><b>03</b><strong>Set case authority</strong><small>You confirm</small></span>
+        </nav>
+        <p id="request-error" class="form-error request-error" role="alert" hidden></p>
+        <section class="request-entry" data-intake-stage="request">
+          <div class="request-composer">
+            <label for="request-description">Tell Saqr what the market must deliver</label>
+            <p>Write naturally. Include the outcome, timing, location, constraints and anything that must not change.</p>
+            <textarea
+            id="request-description"
+            name="description"
+            required
+            minlength="10"
+            rows="8"
+            placeholder="For example: We need two professional photographers for a leadership event in Abu Dhabi on 12 November…"
+            ></textarea>
+            <div class="request-composer-actions">
+              <label class="request-attachment">＋ Attach brief or scope (TXT, MD, JSON, CSV, PDF, DOCX)<input name="file" type="file" accept=".txt,.md,.json,.csv,.pdf,.docx"></label>
+              <button id="interpret-request" class="button button-primary" type="button">Structure my request →</button>
+            </div>
+          </div>
+          <div class="request-guidance">
+            <span class="eyebrow">USEFUL DETAIL</span>
+            <p>Outcome · timing · location · mandatory conditions · budget, if fixed · authority limits.</p>
+            <div class="request-trust"><b>K2</b><span><strong>Mira structures with K2</strong><small>If K2 is unavailable, Saqr labels the deterministic fallback. No supplier work starts here.</small></span></div>
+          </div>
+        </section>
+        <section class="request-review" data-intake-stage="review" hidden>
+          <aside class="request-source">
+            <span class="eyebrow">YOUR REQUEST</span>
+            <p id="intake-source-text"></p>
+            <button id="edit-request" class="text-button" type="button">← Edit the request</button>
+          </aside>
+          <div class="request-brief">
+            <div class="request-brief-scroll">
+              <header class="request-brief-head">
+                <div><span class="eyebrow">SAQR UNDERSTOOD</span><h3>Review the proposed sourcing brief</h3><p id="intake-notice"></p></div>
+                <div class="request-assistant"><img src="/src/assets/mira-idle.png" alt="Mira"><span><strong>Mira structured the brief</strong><small id="intake-model-label">Model attribution</small></span></div>
+              </header>
+              <div class="request-identity-fields">
+                <label>Request title<input name="title" required minlength="3" maxlength="180"></label>
+                <label>Category<input name="category" required maxlength="120"></label>
+                <label>Jurisdiction<input name="jurisdiction" required maxlength="120"></label>
+              </div>
+              <section class="request-document-section"><span>Known requirements</span><div id="intake-requirements" class="intake-requirements"></div></section>
+              <section class="request-questions"><h3 id="intake-question-heading">Questions needing your judgment</h3><p>Answer what you know. Unanswered questions stay explicit in requirement version 1.</p><div id="intake-questions"></div></section>
+            </div>
+            <footer class="request-confirmation"><p>Check the brief first. Next, set the case authority before anything is saved.</p><div><button id="return-to-request" class="button button-secondary" type="button">Edit request</button><button id="advance-to-authority" class="button button-primary" type="button">Continue to case authority →</button></div></footer>
+          </div>
+        </section>
+        <section class="request-review request-authority-stage" data-intake-stage="authority" hidden>
+          <aside class="request-source"><span class="eyebrow">YOUR REVIEWED BRIEF</span><p id="intake-authority-brief"></p><button id="return-to-brief" class="text-button" type="button">← Return to brief</button></aside>
+          <div class="request-brief">
+            <div class="request-brief-scroll"><header class="request-brief-head"><div><span class="eyebrow">BUYER DECISION</span><h3 tabindex="-1">Set case authority</h3><p>Choose the routine work Saqr may carry out and the conditions for a decision-ready result.</p></div></header><section class="request-authority"><span>Case authority</span><div><strong>Saqr may perform the selected routine sourcing actions after you start the case.</strong><p>Creating the case alone sends no message. Messages go to the local sandbox only. Saqr cannot award, purchase, pay or sign.</p><p id="intake-scope" class="small-note"></p><div id="intake-authority-fields"></div></div></section></div>
+            <footer class="request-confirmation"><p>Confirmation saves requirement and authority version 1. Sourcing starts only when you continue the case.</p><div><button id="return-to-brief-bottom" class="button button-secondary" type="button">Review brief</button><button class="button button-primary" type="submit" value="create">Confirm brief and authority</button></div></footer>
+          </div>
+        </section>
+      </form>
+    </dialog>
+    <dialog id="evidence-drawer" class="source-drawer" aria-label="Source detail">
+      <div class="source-toolbar">
+        <button id="close-drawer" class="button button-secondary" type="button">
+          Close source
+        </button>
+      </div>
+      <div id="evidence-detail"></div>
+    </dialog>
+    <dialog id="stop-dialog">
+      <form id="stop-form" method="dialog">
+        <h2>Stop this sourcing case</h2>
+        <p>
+          Stop further case work and cancel pending outbound intents. Evidence
+          and history remain saved.
+        </p>
+        <label
+          >Reason<textarea
+            name="reason"
+            required
+            minlength="3"
+            rows="3"
+          ></textarea>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="action-row">
+          <button type="submit" value="stop" class="button button-primary">
+            Stop case</button
+          ><button
+            type="submit"
+            value="cancel"
+            formnovalidate
+            class="button button-secondary"
+          >
+            Keep working
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+    <div id="toast" class="notice" role="status" hidden></div>
+    <script type="module" src="/src/app.js?v=20261017-orbit-controls"></script>
+  </body>
+</html>

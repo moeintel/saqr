@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "date": "2026-10-17",
+  "changed_files": {
+    "web/src/agents/orbit.css": "be1b3862b1f95358f911c1073ea6b2208b64ec24361dacc7710b2f9983bba69c",
+    "web/src/agents/orbit.js": "090588bcd3662a8aa2498e91a5b4d221a15122624370b6257391b41f89f5584e",
+    "web/src/app.js": "740f627269e6e05bf01c3e51640f56983b1c131a9cd8397d58b88e38cf590510",
+    "web/src/cases/desk.js": "3fdabff10734245cb24101775cd5d774b0284422b359e6a433916023853b2203",
+    "web/src/index.html": "8f3c5a2e2210c9c47fea7361b0dd587663aa9079e9b231a7a9bdd4677cd9b91d"
+  },
+  "preserved_files_match": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/ai-project/index.html": true,
+    "web/tests/agent-orbit.test.js": true
+  },
+  "scoped_diff": "approved-change.diff",
+  "final_layout": {
+    "badge": "156\u00d7108px",
+    "avatar": "Unchanged: x4,y40,52\u00d764; bottom104",
+    "caption": "Two lines,7.5px role tint; y33\u201353",
+    "metrics": "Two vertical13px rows y54\u201380, each number+label inline",
+    "status": "Original8.5px type/13px icon; right of portrait,y81\u201394",
+    "autonomy": "Label inline to left of dots; row94\u2013104, dots and label end at104",
+    "icon_column": "Edit/plug/dot SVG centers75/88/101.5; right edge152 shared with main icon",
+    "falcon": "Original128px art, shifted up7px; nonzero alpha bottom111\u2192104. No resizing/cropping",
+    "empty_bottom_padding": "4px; no visible content below avatar edge104",
+    "geometry": "Orbit nodes, connections, canvas and launch area use108px badge height; layout styles/animations retained"
+  },
+  "checks": {
+    "desktop_cards": 30,
+    "desktop_widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "content_below_avatar": false,
+    "overlap_or_clipping": false,
+    "horizontal_page_overflow": false,
+    "status_mode_combinations": 36,
+    "metric_stress_cases": 30,
+    "normal_click_paths": 10,
+    "light_dark_review": "passed",
+    "browser_errors": [],
+    "focused_tests": "25 passed",
+    "frontend_check": "passed",
+    "frontend_tests": "400 passed",
+    "frontend_build": "passed"
+  },
+  "backend_checks": "Not applicable: presentation layout/geometry and cache references only.",
+  "scope_verified": "Only CSS allocation, badge geometry, launcher height and required module/CSS cache references changed. Existing source/data/control logic preserved.",
+  "exclusions": [
+    "Avatar dimensions/position, number/title/main icon, caption/metric typography/colors/content",
+    "Icon sizes and shape-only hover/press, control behavior, data/permissions",
+    "Full falcon size/art, Orbit layout styles and animation",
+    "Backend/API/schema, controlled viewer, unrelated changes, phone/tablet, PDFs and commits"
+  ]
+}

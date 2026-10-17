@@ -1,0 +1,23 @@
+--- before/web/src/agents/orbit.css
++++ web/src/agents/orbit.css
+@@ -59,7 +59,8 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:60px;top:4px;width:92px;height:76px;display:grid;grid-template-rows:28px 20px 26px;align-content:start;gap:1px;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0 32px 0 0;box-sizing:border-box;align-self:center;min-height:0;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=comparison] .compact-title{left:-8px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=comparison] .compact-title{left:-8px;color:var(--badge-stat-ink);opacity:.35}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=comparison]:is(:hover,:has(.badge-launch[aria-expanded=true])) .compact-title{color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));opacity:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:static;display:contents}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{grid-row:3;--metric-extra-digits:max(0,calc(var(--metric-digits,1) - 1));position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,13px);align-items:baseline;gap:0;width:75px;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-decide-spacing" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-decide-color" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>

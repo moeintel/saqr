@@ -1,0 +1,55 @@
+{
+  "approval": "User browser comments explicitly request darker logo on hover, Orbit controls inside the agents area, distinctive section typography and a map section name, narrower badges with status under the avatar and very light borders.",
+  "before_after": {
+    "logo": "Pressed-only recessed feedback \u2192 stronger mark on hover, keyboard focus and press; original artwork and wordmark preserved.",
+    "controls": "Outside section header \u2192 upper-right inside the Orbit viewport; same two buttons and saved setting.",
+    "headings": "Standard UI heading \u2192 existing Cinzel face for Your sourcing specialists and new Your sourcing landscape heading above the map/dashboard.",
+    "badges": "174px \u2192 final 156px wide; 52px portrait and matching 52\u00d715px status tile. Tile uses BadgeLilita like the step name. Captions are two bold lines, metrics remain inline. Faint border and premium hover retained."
+  },
+  "required_synchronization": [
+    "web/src/brand-home.css",
+    "web/src/agents/orbit.css",
+    "web/src/agents/orbit.js",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "web/tests/agent-orbit.test.js",
+    "Frontend and focused browser verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Metric values, counting and zero/unknown behavior",
+    "Specialist role names and artwork",
+    "Business logic, authority and connection behavior",
+    "Orbit anchor/vertical placement and motion design; widths/ports synchronize to narrower cards",
+    "Other uncommitted work",
+    "Backend/API/schema",
+    "Phone/tablet",
+    "PDFs and commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/badges.js": "f01a2446e19d52fd2464a3abe4fe9be5a8b3968504c41daba0816f380c5a57c6",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb",
+    "web/src/components/workspace-appearance.js": "c833fa48fcecf955269cf65a0d0cec85e0f10df394ddd58c9d81c224159fb978",
+    "web/src/ai-project/index.html": "f2a8683343319e77d3a89eb7e910489d8ff328092384a40968e65264476c1d0a"
+  },
+  "qa_inventory": [
+    "Logo idle/hover/focus/pressed, light/dark and original Home navigation",
+    "Controls visually inside both Orbit viewports, aria-pressed/persistence/Appearance sync",
+    "Shared Cinzel headings, new map heading, map controls and expanded map remain usable",
+    "All five cards narrower, faint idle border, status under portrait, inline metrics and two-line captions",
+    "All count/status/connection text contained, larger counts and unavailable states",
+    "Both layouts at 1200/1384/1440, no clipping/overlap, ports meet new widths",
+    "Badge inspectors, avatars, workspace opening and keyboard focus",
+    "Hover and motion retained, Quiet/OS reduced motion",
+    "Focused tests and frontend check/test/build",
+    "Every work state uses a 52\u00d715px fixed tile aligned exactly beneath the 52px avatar; BadgeLilita font, single-line text",
+    "Both caption lines fit the 90px name column; working-limit details sit below the caption without overlap"
+  ],
+  "status": "Completed",
+  "verification": "VERIFICATION.json; focused and full frontend checks passed; final desktop browser checks and scoped diff reviewed.",
+  "discovered_synchronization": "The document viewer uses shared brand-home.css. A cache-reference edit was reverted after the integrity check identified this HTML as controlled source. The viewer HTML and its manifest are preserved; shared CSS provides the logo feedback.",
+  "followup_approval": "User steering: status tiles should be one fixed compact size aligned with the avatar, use the same font as Define/Decide, allow two caption lines and make badges a bit narrower.",
+  "preserved_intermediate": "before-followup/ contains the 162px version before the latest steering."
+}

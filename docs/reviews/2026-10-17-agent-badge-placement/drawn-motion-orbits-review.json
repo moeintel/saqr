@@ -1,0 +1,64 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Bottom-align the metric pair and full name to the portrait, make the caption smaller and non-bold, restore the falcon tail, and give the five top icons actual internal animation.",
+  "before_after": {
+    "alignment": "metrics/caption flow below heading \u2192 combined block anchored to the visible portrait bottom at 110px, inside its 114px screenshot window",
+    "caption": "7.5px Lilita \u2192 6px Inter, weight 400, natural case",
+    "falcon": "cropped lower silhouette \u2192 original full silhouette, same asset/position/scale/opacity",
+    "top_icons": "flattened atlas with whole-icon movement \u2192 editable original SVGs with internal drawing/part animation at the same 32px size"
+  },
+  "representations": [
+    "Compact Orbit",
+    "Original Orbit",
+    "Optional Command context",
+    "New SVG preview asset and CSS"
+  ],
+  "required_if_approved": [
+    "Command alignment and caption typography",
+    "Falcon crop correction",
+    "Five top SVG icons and hover animation",
+    "Layout record and preserved prior version",
+    "Focused verification"
+  ],
+  "optional": [],
+  "preserved": [
+    "Portraits and unchanged original brand assets",
+    "Full roles, step names and top numbers",
+    "Metrics and saved values",
+    "Bounded footer, status chips/colors, autonomy and plugs",
+    "Both Orbit geometries and connector styles",
+    "Previous previews",
+    "Live code and preexisting AGENTS.md edit"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Source brand asset changes",
+    "Product behavior",
+    "Other layouts",
+    "Navigation/architecture",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "All metric/caption blocks end exactly at the visible portrait edge (110px inside the 114px screenshot window)",
+    "6px Inter caption with computed weight 400 and no uppercase/bold styling",
+    "All text stays in badge width; no caption/metrics/footer overlap",
+    "Falcon original mask, 128px size, 8% opacity, full lower silhouette visible without doubled source upper area",
+    "Five SVGs at 32px, stationary root, role-specific internal drawing/part motion on whole badge hover",
+    "Inspect idle, mid-animation and completed phase; no element clipping or neighboring text overlap",
+    "Reduced motion disables animation and restores static readable drawings",
+    "Both Orbit layouts at 125%/140%, desktop widths 1100/1440",
+    "Preserved source portraits/data/footer and no connector intrusion",
+    "Layout/size buttons, keyboard disclosures, optional Command view and direct-file loading",
+    "30-second exploratory hover/switch/resize pass"
+  ],
+  "portrait_alignment_evidence": "Original screenshot visible portrait foreground ends at local y=107.5\u2013109.5px across the five badges; align the shared portrait edge at 110px.",
+  "verification": {
+    "fit": true,
+    "internal_motion_and_reduced_motion": true,
+    "controls_exploration_and_file": true,
+    "brand_mask_matches_live_source": true,
+    "brand_mask_sha256": "7943344e61096f47a7738bea3274930ffb61c58db269c2f5af70c6bf2728e590",
+    "scope": "Only new drawn-motion-orbits review artifacts and the new editable SVG preview asset. Live source, all previous previews and the user AGENTS.md edit remain intact."
+  }
+}

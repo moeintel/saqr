@@ -1,0 +1,79 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Browser comments 1\u20134: status and metadata follow the metric layout; bigger icons and badge-hover animation; better status colors",
+  "before_after": {
+    "supporting_columns": "status under portrait + metadata at name inset \u2192 status under metric one, metadata under metric two",
+    "status_presentation": "boxed chip \u2192 inline cue and label like the metric pairs",
+    "icon_base_px": {
+      "role": [
+        18,
+        24
+      ],
+      "status": [
+        13,
+        18
+      ],
+      "plug": [
+        15,
+        20
+      ],
+      "dots": [
+        4,
+        5
+      ],
+      "pencil": [
+        11,
+        16
+      ]
+    },
+    "status_colors": {
+      "Saved": "#276746",
+      "Ready": "#315b86",
+      "Stopped": "#914657",
+      "Needs you": "#8a5b12"
+    },
+    "hover": "role-specific repeating motion, status/pencil entrance cues, plug sway and staggered autonomy dots; labels remain fixed",
+    "reduced_motion": "all hover animation disabled",
+    "preview_scaling": "Use layout zoom for badge enlargement (same measured dimensions within 0.04px) so animated SVG layers do not soften the static name/portrait."
+  },
+  "preserved": [
+    "Two detail rows and inline metrics",
+    "Original top numbers and portraits",
+    "Name font, specialist palette and all saved labels/values/states",
+    "Both Orbit hubs and connector stroke styles",
+    "Earlier previews and live code",
+    "Preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command supporting columns and status treatment",
+    "Icon sizes, hover motion and semantic status colors",
+    "Both Orbit footprint and connector spacing",
+    "Brand layout record and prior-version preservation",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Role/portrait/number/name-font changes",
+    "Data/state/wording/click behavior changes",
+    "Extra rows or frames",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Status left edge matches first metric; metadata matches second in all five badges",
+    "Inline status cue without chip; unchanged saved text, values, autonomy/plug context",
+    "Bigger role/status/plug/pencil/dots at requested base sizes",
+    "Semantic color mapping and readable contrast for all four statuses",
+    "Whole-badge hover activates role-specific motion and status/plug/dot/pencil cues; stop on mouseleave",
+    "Inspect initial, mid-animation and settled hover states; labels remain fixed",
+    "Reduced-motion media disables all animated effects",
+    "Compact/Original at 125%/140%, widths 1280/1440",
+    "No clipping, text/row overlap, animated glyph overflow into neighbors or connector intrusion",
+    "Normal layout/size controls, keyboard and disclosures",
+    "Exploratory hover while switching/resizing and scrolling",
+    "Direct file preview loads fonts and SVG atlas without failures"
+  ],
+  "verification_note": "Darken Needs you amber after its first contrast check (4.455:1) was just below 4.5:1."
+}

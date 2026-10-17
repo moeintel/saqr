@@ -1,0 +1,80 @@
+--- a/web/src/agents/orbit.css
++++ b/web/src/agents/orbit.css
+@@ -57,17 +57,17 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:4px;top:46px;width:56px;height:64px;pointer-events:none;z-index:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .specialist-avatar.compact-photo,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo img{width:56px;height:64px;display:flex;align-items:flex-end;justify-content:center;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:66px;top:44px;width:102px;height:76px;display:grid;grid-template-rows:18px 25px 19px;gap:7px;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:66px;top:44px;width:102px;height:66px;display:grid;grid-template-rows:18px 14px 9px;align-content:space-between;gap:0;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0;min-height:0;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:static;display:contents}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;width:100%;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:grid;justify-items:start;align-content:start;gap:2px;min-width:0}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 13.5px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 7px/1.3 SaqrIntroSans,Arial,sans-serif;white-space:normal;text-align:left;color:var(--ink)}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:0;padding:0;font:700 7px/1.3 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:block}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:66px;top:124px;width:102px;min-height:17px;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{--metric-extra-digits:max(0,calc(var(--metric-digits,1) - 1));position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:4px;width:100%;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:flex;align-items:baseline;flex-wrap:nowrap;gap:2px;min-width:0;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 clamp(6.5px,calc(13px - 2.5px * var(--metric-extra-digits)),13px)/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 clamp(4.3px,calc(5.8px - .5px * var(--metric-extra-digits)),5.8px)/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:0;padding:0;white-space:nowrap;font:700 6.5px/1.3 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:inline}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:66px;top:114px;width:102px;min-height:17px;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-work{display:flex;align-items:center;flex:none;width:100%;max-width:100%;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .work-label{display:flex;align-items:center;gap:2px;width:100%;min-height:17px;padding:1px 3px;box-sizing:border-box;border:.5px solid color-mix(in srgb,var(--status-ink) 30%,var(--orbit-paper));border-radius:2.5px;background:color-mix(in srgb,var(--status-ink) 14%,var(--orbit-paper));color:var(--status-ink)!important;font:500 7px/1.2 SaqrIntroSans,Arial,sans-serif;white-space:nowrap}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark svg{width:13px;height:13px;flex:none;--saqr-icon-ink:var(--status-ink);--saqr-icon-accent:color-mix(in srgb,var(--status-ink) 80%,var(--ink))}
+--- a/web/src/agents/badges.js
++++ b/web/src/agents/badges.js
+@@ -87,7 +87,7 @@
+ }
+ export function renderBadgeMetrics(agent,record,unavailable=false,detail=null) {
+  const items=badgeMetrics(agent.stage,record??agent.current?.item,unavailable);
+- return `<button type="button" class="badge-metrics" data-agent-info="metrics" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.kind==='metrics'&&detail.stage===agent.stage}" aria-label="Inspect ${e(agent.name)} figures: ${items.map(m=>`${figure(m.value)} ${m.label}`).join(', ')}">${items.map(m=>`<span class="metric-item"><strong class="metric-value" data-metric-key="${m.key}">${figure(m.value)}</strong><span>${e(m.label)}</span></span>`).join('')}</button>`;
++ return `<button type="button" class="badge-metrics" style="--metric-digits:${Math.max(...items.map(m=>figure(m.value).length))}" data-agent-info="metrics" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.kind==='metrics'&&detail.stage===agent.stage}" aria-label="Inspect ${e(agent.name)} figures: ${items.map(m=>`${figure(m.value)} ${m.label}`).join(', ')}">${items.map(m=>`<span class="metric-item"><strong class="metric-value" data-metric-key="${m.key}">${figure(m.value)}</strong><span>${e(m.label)}</span></span>`).join('')}</button>`;
+ }
+ 
+ function statusIcon(label){
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -12,8 +12,8 @@
+ import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+ import { AGENTS, reviewedOffer, renderAgentPanel, renderSavedJob } from "./agents/workspace.js?v=20261011-icon-placement";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-badge-grid";
+-import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-badge-grid";
++import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-inline-rows";
++import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderAgentBadgeDetails, renderAgentContext } from "./agents/badges.js?v=20261017-inline-rows";
+ import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261016-review-fixes-2";
+ import {
+   decisionState,
+--- a/web/src/cases/desk.js
++++ b/web/src/cases/desk.js
+@@ -1,5 +1,5 @@
+ import {renderAgentOrbit} from '../agents/orbit.js';
+-import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-badge-grid';
++import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-inline-rows';
+ import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
+ import { renderAgentPanel } from "../agents/workspace.js?v=20261011-icon-placement";
+ import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from "../components/saved-search.js?v=20261016-review-fixes";
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-badge-grid" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-inline-rows" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+@@ -254,6 +254,6 @@
+     </dialog>
+     <dialog id="agent-persona-dialog" class="agent-persona-dialog" aria-labelledby="persona-title"></dialog>
+     <div id="toast" class="notice" role="status" hidden></div>
+-    <script type="module" src="/src/app.js?v=20261017-badge-grid"></script>
++    <script type="module" src="/src/app.js?v=20261017-inline-rows"></script>
+   </body>
+ </html>

@@ -1,0 +1,67 @@
+{
+  "status": "Passed",
+  "source_sha256": {
+    "web/src/agents/orbit.css": "b41f97d4202063c6716efa88888725e975b28b6b4f5cfa6f26a4a9288c5c6aed",
+    "web/src/index.html": "3fba16e337f39a6366674f329c0701985ca4649a84d6005ad83f1369d945ec9e"
+  },
+  "preserved_files": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/orbit.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/icon-library/application.js": true,
+    "web/src/app.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "focused_tests": 24,
+    "frontend_tests": 399,
+    "frontend_check": "Passed",
+    "frontend_build": "Passed",
+    "backend": "Not applicable"
+  },
+  "browser": {
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "widths": [
+      1200,
+      1384
+    ],
+    "status_autonomy_text_center_offset": 0,
+    "maximum_dot_center_offset": 0.005610601116566744,
+    "visible_connection_values": [
+      "1",
+      "2"
+    ],
+    "mask_source_declaration_matches_before": true,
+    "mask_size": 128,
+    "step_number_opacity": 0.35,
+    "icon_body_matches_step_number": true,
+    "animated_accents_match_step_title": true,
+    "light_dark_checks": "Passed",
+    "inspector_and_workspace_interactions": 7,
+    "role_motion_retained": true,
+    "errors": []
+  },
+  "reports": [
+    "desktop-fit.json",
+    "dark-fit.json",
+    "interactions.json",
+    "browser-errors.json"
+  ],
+  "screenshots": [
+    "compact.png",
+    "original.png",
+    "dark.png",
+    "viewport.png"
+  ],
+  "notes": [
+    "Caption clearance checked against actual text fragments, rather than the full-width paragraph box.",
+    "Watermark source declaration exactly matches the preserved original. Measured zoom dimensions use a 0.01px tolerance.",
+    "Dark appearance staged in the QA browser only; saved preferences unchanged."
+  ],
+  "diff_review": "Only Orbit CSS and its main stylesheet version reference changed. Final scoped diff reviewed against all user steering. Original falcon artwork, size and placement restored; darker body/number color retained with swapped accents.",
+  "limitations": "Desktop scope only; no production readiness claim."
+}

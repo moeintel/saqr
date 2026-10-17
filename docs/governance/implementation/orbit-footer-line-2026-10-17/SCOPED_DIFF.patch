@@ -1,0 +1,50 @@
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -52,8 +52,8 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Waiting],html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Queued]{--status-ink:#7a4d0b}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id{position:absolute;left:0;top:0;width:128px;height:128px;pointer-events:none;z-index:0}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id i{display:block;position:absolute;left:-10px;top:13px;width:128px;height:128px;background:var(--ink);opacity:.08;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:4px;top:4px;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.25}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:50px;top:5px;width:32px;height:32px;display:block;color:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink));pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 25%,var(--orbit-paper))}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-id b{position:absolute;left:4px;top:4px;font:400 32px/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.06em;color:var(--badge-stat-ink);opacity:.35}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .number-icon{position:absolute;left:50px;top:5px;width:32px;height:32px;display:block;color:color-mix(in srgb,var(--badge-stat-ink) 35%,var(--orbit-paper));pointer-events:none;--icon-paper:var(--orbit-paper);--icon-accent:color-mix(in srgb,var(--badge-stat-ink) 75%,var(--ink))}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-face{position:absolute;left:4px;top:46px;width:52px;height:64px;pointer-events:none;z-index:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .specialist-avatar.compact-photo,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo img{width:52px;height:64px;display:flex;align-items:flex-end;justify-content:center;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+@@ -67,13 +67,13 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 clamp(3.8px,calc(5px - .5px * var(--metric-extra-digits)),5px)/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{margin:0;padding:0;white-space:nowrap;font:400 7px/1.3 BadgeLilita,Arial,sans-serif;letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 65%,var(--ink));text-align:left}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:block}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:4px;top:114px;width:146px;min-height:15px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:end;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:4px;top:114px;width:146px;height:15px;min-height:15px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-work{display:flex;align-items:center;align-self:start;flex:none;width:52px;max-width:52px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .work-label{display:flex;align-items:center;justify-content:flex-start;gap:1px;width:100%;height:15px;min-height:15px;padding:1px 2px;box-sizing:border-box;border:.5px solid color-mix(in srgb,var(--status-ink) 30%,var(--orbit-paper));border-radius:2.5px;background:color-mix(in srgb,var(--status-ink) 14%,var(--orbit-paper));color:var(--status-ink)!important;font:400 7px/1 BadgeLilita,Arial,sans-serif;text-transform:uppercase;white-space:nowrap}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is([data-work-state=Unavailable],[data-work-state='Saved state']) .work-label>span:last-child{font-size:6px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .state-mark svg{width:10px;height:10px;flex:none;--saqr-icon-ink:var(--status-ink);--saqr-icon-accent:color-mix(in srgb,var(--status-ink) 80%,var(--ink))}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-autonomy{display:flex;align-items:center;justify-content:flex-end;justify-self:end;justify-items:start;align-content:center;gap:0;min-width:0;color:var(--muted);font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value{display:flex;align-items:flex-end;flex-direction:row-reverse;flex-wrap:nowrap;gap:3px;white-space:nowrap}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-autonomy{display:flex;height:15px;align-items:center;justify-content:flex-end;justify-self:end;justify-items:start;align-content:center;gap:0;min-width:0;color:var(--muted);font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-value{display:flex;align-items:center;flex-direction:row-reverse;flex-wrap:nowrap;gap:3px;white-space:nowrap}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots{display:flex;align-items:center;gap:2px;flex:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i{width:5px;height:5px;box-sizing:border-box;flex:none;border:.5px solid #6e7c86;border-radius:50%;background:transparent}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .autonomy-dots i.on{background:#526572;border-color:#526572}
+@@ -87,7 +87,7 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:2px;width:100%;white-space:nowrap}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-value>span:last-child{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:baseline;gap:1px;font:400 5px/1.2 SaqrIntroSans,Arial,sans-serif}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{grid-column:2;grid-row:1;display:flex;width:12px;height:12px;flex:none;color:var(--muted);--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools small{font:400 4px/1.2 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-tools small{display:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch{position:absolute;inset:0;display:block;width:156px;height:150px;z-index:2;outline-offset:4px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::before,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::after{display:none!important}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within)::before{opacity:1}
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -22,7 +22,7 @@
+     <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/components/case-ticker.css?v=20261015-five-cases" />
+     <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell" />
+-    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-status-details" />
++    <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-footer-line-final" />
+ </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "before_after": "Content-sized footer \u2192 two equal columns, full-width status tile on the left and limits text followed by right-edge dots. Transparent hover \u2192 earlier premium gradient/shadow/rounding restored.",
+  "frontend": {
+    "check": "passed",
+    "tests": 398,
+    "failed": 0,
+    "build": "passed"
+  },
+  "browser": {
+    "ui-footer-fit.json": true,
+    "ui-hover-exploratory.json": true,
+    "ui-interactions-dark-motion.json": true
+  },
+  "visual": "Both Orbit options; all five badges; widths 1200/1384/1440; idle, hover, leave, focus and pressed states; light/dark and reduced motion. No footer overflow, overlap or badge movement.",
+  "fit": "53px status tile and 53px limits column with 4px gap. Dots end at x174, aligned with the existing name-column right edge. All nine current work-state labels fit.",
+  "interaction": "The widened blank status area opens Recorded work, dots open working limits, and the whole badge opens conversations.",
+  "reduced_motion": "Verified after initial load with reduced motion enabled; hover paint remains visible and role animations are static. The first dynamic media-toggle measurement occurred during the app redraw and was superseded by a stable connected-element check.",
+  "preserved": [
+    "Badge and Orbit renderers byte-identical",
+    "Type, captions, metrics, avatar artwork, top icons and plugs",
+    "Case data, state derivation, authority and connections",
+    "Orbit layout, animation and both selection controls",
+    "All preexisting work and user AGENTS.md edit"
+  ],
+  "backend": "No backend/API/schema changes; backend suite not rerun for CSS-only work."
+}

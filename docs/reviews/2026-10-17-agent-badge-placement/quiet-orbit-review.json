@@ -1,0 +1,11 @@
+{
+  "status": "separate typography and connector refinement; no product implementation",
+  "request": "Smaller badge text except top step numbers and agent names; more elegant, less crowded connections",
+  "preserved": ["Original header pixels: step numbers, portraits, names, pencil and falcon", "125% and 140% header enlargement", "Compact Orbit positions and center pill", "Original screenshot metric values, labels and states", "Existing body markup and icon artwork", "All earlier previews and live source"],
+  "typography_before_after_px": {"metricFigures":[27,19],"metricLabels":[10,8.5],"status":[10,8.5],"autonomyAndConnections":[10,8.5],"captions":[9,7.5],"connectionNotes":[8,7]},
+  "connector_before_after": {"before":"five links, five spokes, two guide ellipses and ten endpoint circles", "after":"five smooth peripheral curves, one quiet stroke color, no spokes, ellipses or dots"},
+  "related_spacing": "20px additional lower canvas clearance for the graceful bottom curve; badge positions unchanged",
+  "required_if_approved": ["Command badge typography and Orbit layout/decorative layer", "Approved brand typography/layout record", "Preserve previous source and verification evidence"],
+  "excluded": ["Live product implementation", "Step-number or name styling", "Portraits", "Data/state/role changes", "Controls or agent behavior", "Architecture", "Navigation/search/workspaces", "Other layouts", "Phone/tablet", "PDFs"],
+  "qa_inventory": ["Before/Refined at both sizes", "Exact preserved header crop dimensions and source positions", "Smaller body fonts with matching saved screenshot text/values", "No badge overlap, clipping or text overflow", "Exactly five refined curves and no decorative spokes/dots/rings", "No curve intersects badge or center pill", "Command context and scope disclosures", "Keyboard, scroll and resize", "Desktop widths 1280 and 1440", "Preserve preexisting AGENTS.md edit and all live files"]
+}

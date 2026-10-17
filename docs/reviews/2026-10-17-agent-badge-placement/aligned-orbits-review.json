@@ -1,0 +1,57 @@
+{
+  "status": "separate editable review; live product unchanged",
+  "request": "Align the lower details to each agent name, remove visible workspace arrow and Connections caption, allocate details smartly, and include Original Orbit",
+  "before_after": {
+    "alignment": "centered scaled screenshot \u2192 left-aligned editable details at the name column",
+    "rows": [
+      "two left-aligned metrics",
+      "status plus plug/count",
+      "autonomy caption, dots and current mode"
+    ],
+    "removed": [
+      "visible workspace arrow",
+      "Connections caption"
+    ],
+    "supporting_scale": 0.5,
+    "upper_artwork": "same 174\u00d7114 source crop at y284, same 125%/140% enlargement",
+    "placements": [
+      "Compact Orbit with its pill",
+      "Original Orbit with the earlier circular hub, ring positions reflowed to shorter badges"
+    ]
+  },
+  "preserved": [
+    "Original source artwork",
+    "All remaining source labels, values and states",
+    "Earlier connector styles",
+    "All previous previews",
+    "Preexisting AGENTS.md edit",
+    "Live product files"
+  ],
+  "required_if_approved": [
+    "Command lower badge layout and visible arrow removal, retain workspace click behavior",
+    "Both Orbit placements and map spacing",
+    "Brand layout record and prior version preservation",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Upper artwork changes",
+    "Data/state/role changes",
+    "Click behavior changes",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Both Orbit options at 125% and 140%, desktop widths 1280 and 1440",
+    "Lower column aligns at name left edge with left-aligned metrics",
+    "Exact 0.5 detail transform and preserved upper source crop",
+    "Arrow and Connections caption absent; plug/count retained",
+    "All five metric pairs, statuses and autonomy modes preserved",
+    "No badge overlap, clipping, horizontal overflow, text spill or connector intrusion",
+    "Original circular hub and Compact pill visible, map below group",
+    "Normal mouse and keyboard on layout/size controls and disclosures",
+    "Exploratory scroll while switching options and resize with Command disclosure open"
+  ]
+}

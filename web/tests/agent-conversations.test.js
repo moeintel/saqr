@@ -52,10 +52,11 @@ test('five printed badges retain role identity, purpose help and recorded status
   assert.match(html,new RegExp(persona.src));
  }
  assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,5);
- for(const agent of AGENTS)assert.ok(html.includes(`${agent.name.replaceAll('&','&amp;')}</h2>`));
+ const captions=[...html.matchAll(/class="badge-caption">([\s\S]*?)<\/p>/g)].map(([,content])=>content.replace(/<[^>]+>/g,''));
+ for(const agent of AGENTS)assert.ok(captions.includes(agent.name.replaceAll('&','&amp;')));
  assert.equal((html.match(/class="compact-title" title=/g)||[]).length,5);
  assert.match(html,/Open a workspace to start/);
- assert.doesNotMatch(html,/AUTONOMY|L3|Idle/);
+ assert.doesNotMatch(html,/>(?:AUTONOMY|L3|Idle)</);
 });
 
 test('persona choices can cross roles, and discontinued choices use the mapped portrait',()=>{

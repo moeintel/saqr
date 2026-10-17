@@ -1,0 +1,56 @@
+{
+  "approval": "User browser comments: 0 instead of dash for drafts; align edit and plug; consistent right-of-image text with reasonable spacing and boundaries; bold role caption; richer premium hover and padding on all sides. Apply consistently in both Orbit options.",
+  "before_after": {
+    "empty_metrics": "Unassigned agents show \u2014 \u2192 known-empty unassigned agents show 0. Failed loads and missing/stale assigned records remain unknown.",
+    "layout": "Content-sized inline metrics/caption \u2192 fixed two-column metrics and reserved caption rows beside the image, with an inset right edge and common vertical boundaries.",
+    "tools": "Variable-width centered plug/count group \u2192 plug in a fixed slot directly below edit icon; count/note sits left. Plug opacity can pulse without shifting position.",
+    "caption": "Regular content-sized caption \u2192 bold, consistent two-line caption: role name, then Agent. Full role identity preserved in visible/accessibility text.",
+    "hover": "Unpadded edge-to-edge tint \u2192 inset contents and a richer layered role-colored surface, restrained outline/shadow and opacity transition. Badge stays stationary."
+  },
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/badges.js",
+    "web/tests/agent-badges.test.js",
+    "web/tests/agent-conversations.test.js",
+    "web/tests/agent-orbit.test.js",
+    "web/src/cases/desk.js",
+    "web/src/app.js",
+    "web/src/index.html",
+    "Focused browser QA and governance record"
+  ],
+  "optional": [],
+  "excluded": [
+    "Orbit geometry, positions, lines and role-icon animation design",
+    "Avatars and role/step names",
+    "Assigned-case metric counting, staleness and unavailable-data rules",
+    "Case/authority/connection behavior",
+    "Backend/API/schema",
+    "Phone/tablet",
+    "Other uncommitted edits",
+    "PDFs and commits"
+  ],
+  "preserved_sha256": {
+    "AGENTS.md": "f224879e04d0a0ffbc3b5954ecc59b6c0b076d44c967166201ada4108d81813f",
+    "web/src/agents/orbit.js": "7141a44773afabfd48ae8bdc7f1dd53d16df6252afd1dfd4e99fe6a1935dfb5b",
+    "web/src/agents/role-drawings.js": "083b13fdd5f8774b9b20f0b4230a86a07f40cfa1357a296b47f399ccc80daccb"
+  },
+  "qa_inventory": [
+    "Both layouts and all five badges at 1200/1384/1440 desktop widths",
+    "Common text left/right edges, fixed metric columns, bold caption and shared vertical bounds",
+    "Edit/plug centers match with configured, not-set, test and unknown notes; stable while hovered",
+    "Known empty zero vs assigned missing/stale/unavailable dash in badge and inspector",
+    "Premium hover/focus with all-side padding, no lift, no clipping and no line collisions",
+    "Metric/status/autonomy/connection/avatar controls, workspace launch, Orbit toggles",
+    "Dark mode, Quiet, OS reduced motion, keyboard focus",
+    "Exploration: three-digit counts, all work states, alternate avatars and connection uncertainty",
+    "Focused tests plus frontend check/test/build"
+  ],
+  "status": "Implemented and verified",
+  "verification": "VERIFICATION.json",
+  "verified_implementation": {
+    "text_column": "x66\u2013168, y44\u2013141 on the existing 174\u00d7150 canvas",
+    "rows": "Step at y44; fixed metric columns at y69, labels below; two-line bold caption at y101; status/limits at y124",
+    "plug": "Fixed x160 center shared with edit SVG, text 2px to its left; opacity-only glow keeps position stable",
+    "hover": "Contents inset on all sides. Full-canvas layered paint + subtle edge and shadow fade in; no badge movement. Quiet and OS reduced motion disable animation/fade."
+  }
+}

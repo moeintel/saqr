@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "behavior": "Two top-right corner buttons switch and save the existing browser Orbit preference immediately. Appearance remains available and synchronized.",
+  "frontend": {
+    "focused_tests": 26,
+    "full_tests": 398,
+    "check": "passed",
+    "build": "passed"
+  },
+  "browser": {
+    "ui-interactions.json": true,
+    "ui-fit-exploratory.json": true,
+    "ui-dark.json": true
+  },
+  "checked": "Selected state, direct switch, DOM badge identity, reload persistence, Appearance preview/cancel, Enter activation, no server writes for corner buttons, desktop widths 1200/1263/1440, light/dark and 30.5-second exploratory switching/resizing.",
+  "visual": "Controls align with the top-right of the agent section. No heading/button overlap, clipping, horizontal overflow or duplicate badges.",
+  "preserved": [
+    "Badge renderer and all existing badge/Orbit CSS rules",
+    "Orbit geometry and motion",
+    "All preexisting work, settings, data and uncommitted changes",
+    "User AGENTS.md edit"
+  ],
+  "backend": "No backend/API/schema changes; backend suite not rerun for these presentation controls."
+}

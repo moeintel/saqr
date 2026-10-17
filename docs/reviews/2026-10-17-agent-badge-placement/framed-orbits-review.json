@@ -1,0 +1,72 @@
+{
+  "status": "separate editable preview; no live changes",
+  "request": "Enhance both Orbit variants, embed step number below the name in a name frame, allocate other components better and enlarge icons",
+  "before_after": {
+    "identity": "top floating step number + name image \u2192 editable name frame with step number below",
+    "name_font": "preserved 15px Lilita at 125%/140%",
+    "portrait": "same original source crop, only repositioned",
+    "supporting_text": "same half-size text",
+    "rows": [
+      "two metrics",
+      "dedicated work status",
+      "autonomy plus plug/count footer"
+    ],
+    "lower_icons": "role 9\u219218px; status 6.5\u219213px; plug 7.5\u219215px before overall enlargement",
+    "pencil": "11\u219216px before enlargement",
+    "autonomy_dots": "2.5\u21924px",
+    "badge_bounds": [
+      {
+        "width": 174,
+        "height": 187
+      },
+      {
+        "width": 190,
+        "height": 198
+      }
+    ],
+    "frame_style": "Subtle role-colored outline and tint; step-number opacity 0.25\u21920.36, font size remains 32px"
+  },
+  "preserved": [
+    "All five role names, counts, status and autonomy text",
+    "Source artwork",
+    "Compact pill and Original circular hub",
+    "Five neighbor links, five spokes, two guides, ten ports",
+    "Arrow and Connections caption stay removed",
+    "Earlier preview files and live code",
+    "Preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command badge identity and metadata layout",
+    "Both Orbit geometries/map spacing",
+    "Brand layout record and preserved previous version",
+    "Focused verification"
+  ],
+  "excluded": [
+    "Live implementation",
+    "Portrait artwork changes",
+    "Product behavior/data/state changes",
+    "Architecture/navigation",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "Number appears below name within its frame for all five roles",
+    "Same name font and source portrait crop, no split words",
+    "Bigger role/status/plug/pencil/dots while lower text stays half-size",
+    "All figures/status/autonomy/plug counts preserved",
+    "Both placements and 125%/140% at desktop widths 1280/1440",
+    "No overlap, clipping, overflow, text spill or connector intrusion",
+    "Command map below both layouts",
+    "Mouse/keyboard size and placement controls; disclosures",
+    "Exploratory scroll/resize with layout changes",
+    "File URL works without fetch/server dependency"
+  ],
+  "verification": {
+    "layout_cases": 8,
+    "result": "All passed",
+    "interaction_pass": "Layout/size buttons, keyboard Enter, Command/scope disclosures, scrolling and resize; no overlap, clipping, text spill or connector intrusion",
+    "file_preview": "Loads directly from file with fonts and all five badges; no failed requests",
+    "scope": "Only new review files added; previous previews and live product preserved"
+  }
+}

@@ -214,9 +214,22 @@ test('figures use current saved records, exclude failed reads, duplicates, revis
  assert.deepEqual(values('comparison'),[2,null],'stale checks cannot support current condition counts');
  item.qualifications.pop();assert.deepEqual(values('comparison'),[2,2]);
  item.research.is_stale=true;assert.deepEqual(values('research'),[3,null]);
- for(const stage of ['brief','research','qualification','outreach','comparison'])assert.deepEqual(badgeMetrics(stage,undefined).map(m=>m.value),[null,null]);
  assert.deepEqual(badgeMetrics('research',{supplier_count:0,research:null}).map(m=>m.value),[0,0]);
  assert.deepEqual(badgeMetrics('brief',item,true).map(m=>m.value),[null,null]);
+});
+test('unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown',()=>{
+ for(const stage of ['brief','research','qualification','outreach','comparison']){
+  for(const item of [undefined,null])assert.deepEqual(badgeMetrics(stage,item).map(m=>m.value),[0,0]);
+  assert.deepEqual(badgeMetrics(stage,undefined,true).map(m=>m.value),[null,null]);
+  assert.deepEqual(badgeMetrics(stage,{id:'assigned-but-incomplete'}).map(m=>m.value),[null,null]);
+ }
+ const agent=agentPortfolio([]).find(a=>a.stage==='outreach');
+ const badge=renderAgentBadge(agent),details=renderAgentBadgeDetails({kind:'metrics',stage:'outreach'},{agents:[agent]});
+ assert.match(badge,/figures: 0 drafts, 0 to review/);
+ assert.match(details,/<strong>0<\/strong> drafts/);
+ assert.match(details,/No recorded assignment/);
+ const failed=renderAgentBadge(agent,{unavailable:true});
+ assert.match(failed,/figures: — drafts, — to review/);
 });
 test('avatar colour follows selection without affecting case-specific authority',()=>{
  assert.equal(badgeAvatarTheme('research',{agent_personas:{research:'gen-10'}}),'oxblood');
@@ -225,7 +238,7 @@ test('avatar colour follows selection without affecting case-specific authority'
  const agent=workExample('comparison','needs_buyer');
  for(const selection of PERSONAS.map(p=>p.id)){
   const html=renderAgentBadge(agent,{preferences:{agent_personas:{comparison:selection}}});
-  assert.match(html,/Autonomy level/);assert.match(html,/Within limits/);
+  assert.match(html,/autonomy level:/);assert.match(html,/Within limits/);
   assert.equal((html.match(/<i class="on"><\/i>/g)||[]).length,2);
  }
 });

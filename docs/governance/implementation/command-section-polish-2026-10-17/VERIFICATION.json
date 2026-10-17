@@ -1,0 +1,62 @@
+{
+  "status": "Passed",
+  "source_files": {
+    "web/src/brand-home.css": "5aec42ebf7bb1afe0b2952e0dde4e955cc1631563ca659bd1129ef376747b9de",
+    "web/src/agents/orbit.css": "8803fa4456d934ac820c2bc43752056dab988b0aaddfe2517c0d73a57ce68478",
+    "web/src/agents/orbit.js": "cd6427cf5758f8fc1f9fbb078e75213bd28b56467a9009248a17bb59be462a88",
+    "web/src/cases/desk.js": "092a1e17d826a287103d3acf68a174fd8ae85ef6a0d422a76ce54449747d48aa",
+    "web/src/app.js": "41619bf49efaea7a7b93a60be240a78bd37149cffa718c4beca923242aa6f8fa",
+    "web/src/index.html": "c2db43543f547e864e822de9cd523be7ce1ed110f03fdf84d332252fbb8709a3",
+    "web/tests/agent-orbit.test.js": "56612e7998061820ccc3699f3e90999e6b87b6cefb4fd1a737f3e22d78b20141"
+  },
+  "preserved_files": {
+    "AGENTS.md": true,
+    "web/src/agents/badges.js": true,
+    "web/src/agents/role-drawings.js": true,
+    "web/src/components/workspace-appearance.js": true,
+    "web/src/ai-project/index.html": true
+  },
+  "checks": {
+    "focused_tests": "20 passed",
+    "frontend_check": "Passed",
+    "frontend_tests": "399 passed, 0 failed",
+    "frontend_build": "Passed",
+    "backend": "Not applicable; no backend changes"
+  },
+  "browser": {
+    "layouts": [
+      "compact",
+      "original"
+    ],
+    "desktop_widths": [
+      1200,
+      1384,
+      1440
+    ],
+    "geometry_cases": 6,
+    "metric_and_status_fixtures": 59,
+    "interaction_checks": 18,
+    "errors": [],
+    "reports": [
+      "desktop-fit.json",
+      "stress.json",
+      "interactions.json",
+      "logo-states.json",
+      "visual-states.json",
+      "browser-errors.json"
+    ],
+    "scope": "All five badge columns and bounds, fixed status dimensions/font, two-line captions, inline values/labels, inspectors, avatar selection, workspace launch, inside layout buttons, persistence and Appearance synchronization, headings, logo feedback, hover and reduced motion. Motion checks from the intermediate 162px version remain applicable because those rules are unchanged; premium hover and role motion also repeated at final 156px width."
+  },
+  "final_previews": [
+    "compact.png",
+    "original.png",
+    "command-viewport.png",
+    "compact-minimum-viewport.png",
+    "original-minimum-viewport.png",
+    "dark-orbit.png",
+    "logo-hover.png"
+  ],
+  "diff_review": "SCOPED_DIFF.patch reviewed against the user requests. Seven source/test files changed. Controlled document viewer HTML restored; its integrity manifest untouched. Existing unrelated working changes and recorded preserved files retained.",
+  "runtime_preferences": "Settings mocked only in the QA browser; no server preference updates. Production desktop servers left running.",
+  "limitations": "Desktop verification only, consistent with repository scope; no production readiness claim."
+}

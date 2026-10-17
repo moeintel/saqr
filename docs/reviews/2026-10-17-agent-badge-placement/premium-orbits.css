@@ -1,0 +1,47 @@
+.orbit-wrap{border-color:#d1c8b6;border-radius:20px;box-shadow:0 18px 46px #19314008,inset 0 1px 0 #fffdf7}
+.premium-orbit{--orbit-metal:#aa9776;--orbit-ink:#8e9da3;--active-color:#957e5c}
+.premium-orbit .orbit-track{fill:none;stroke:#b8b09c;stroke-width:.7;opacity:.43}
+.premium-orbit .orbit-shimmer{fill:none;stroke:#99815a;stroke-linecap:round;stroke-dashoffset:0}
+.premium-orbit .orbit-shimmer.trail{stroke-width:2.4;stroke-dasharray:35 965;opacity:.08}
+.premium-orbit .orbit-shimmer.tip{stroke-width:1.1;stroke-dasharray:10 990;opacity:.55}
+.premium-orbit .connection{stroke:#a7a596;stroke-width:.85;opacity:.55;transition:stroke .35s ease,opacity .35s ease,stroke-width .35s ease}
+.premium-orbit .orbit-spoke{stroke:#8e9da3;stroke-width:.65;opacity:.23;transition:stroke .35s ease,opacity .35s ease}
+.premium-orbit .port{fill:#f3f1e9;stroke:#9ca7a7;stroke-width:.85;opacity:.65;transition:stroke .35s ease,opacity .35s ease}
+.premium-orbit .link-shimmer{fill:none;stroke:#92764f;stroke-width:1.45;stroke-linecap:round;stroke-dasharray:9 91;stroke-dashoffset:12;opacity:0}
+.premium-orbit .hub-finish{overflow:visible;pointer-events:none}
+.premium-orbit .hub-glint{fill:none;stroke:#a98e63;stroke-width:.95;stroke-linecap:round;stroke-dasharray:52 948;stroke-dashoffset:0;opacity:.6}
+.premium-orbit.has-focus .connection:not(.is-focused){opacity:.22}
+.premium-orbit.has-focus .orbit-spoke:not(.is-focused){opacity:.1}
+.premium-orbit .connection.is-focused{stroke:var(--route-color);stroke-width:1.1;opacity:.7}
+.premium-orbit .orbit-spoke.is-focused{stroke:var(--route-color);opacity:.48}
+.premium-orbit .port.is-focused{stroke:var(--route-color);opacity:1}
+.premium-orbit[data-variant] .team-center{border-color:#b7aa90;background:linear-gradient(150deg,#fffdf7 0%,#f3f1e9 68%,#eeeae0 100%);color:#284b5c;box-shadow:0 6px 20px #19314008,inset 0 1px 0 #fffdf9,0 0 0 4px #f3f1e9;transition:border-color .4s ease}
+.premium-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 38%,#c7bda7)}
+.premium-orbit[data-variant] .team-center::before{content:'';display:block;position:absolute;inset:6px;left:6px;top:6px;right:6px;bottom:6px;width:auto;height:auto;background:transparent;border:1px solid #a89a7d24;border-radius:inherit;pointer-events:none}
+.premium-orbit[data-variant] .team-center::after{display:none}
+.premium-orbit .hub-seal{display:block;width:24px;height:24px;margin:0 0 8px;opacity:.68}
+.premium-orbit .hub-seal img{display:block;width:100%;height:100%;object-fit:contain}
+.premium-orbit .team-center .team-word{font:500 8px/10px ReviewInter,Arial,sans-serif;letter-spacing:.24em;color:#65777e;margin:0 0 6px}
+.premium-orbit .team-center strong{font:500 22px/1.14 ReviewInter,Arial,sans-serif;letter-spacing:-.035em;margin:0;color:#284b5c}
+.premium-orbit .team-center small{font:400 7px/9px ReviewInter,Arial,sans-serif;letter-spacing:.08em;margin:10px 0 0;color:#596e77}
+.premium-orbit[data-variant=compact] .team-center::before{inset:3px;left:3px;top:3px;right:3px;bottom:3px}
+.premium-orbit[data-variant=compact] .hub-seal{display:block;position:absolute;left:14px;top:13px;width:18px;height:18px;margin:0;opacity:.55}
+.premium-orbit[data-variant=compact] .team-center .team-word{font-size:6.5px;line-height:8px;margin:0;letter-spacing:.2em}
+.premium-orbit[data-variant=compact] .team-center strong{font-size:12px;line-height:14px;margin:1px 0;letter-spacing:-.02em}
+.premium-orbit[data-variant=compact] .team-center small{font-size:5.8px;line-height:7px;margin:0;letter-spacing:.06em}
+.orbit-motion-toggle{font:500 10px/1.2 ReviewInter,Arial,sans-serif;color:#596e77;border:1px solid #c8c7bb;border-radius:20px;background:#f3f1e9;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.orbit-motion-toggle:hover{border-color:#ad9d80;color:#284b5c}
+.orbit-motion-toggle:focus-visible{outline:2px solid #957e5c;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .premium-orbit .orbit-shimmer{animation:orbit-light 36s linear infinite}
+ .premium-orbit .hub-glint{animation:orbit-light 42s linear infinite}
+ .premium-orbit .link-shimmer{animation:link-light 20s linear infinite;animation-delay:calc(var(--order) * 4s);animation-fill-mode:both}
+ .premium-orbit.motion-paused .orbit-shimmer,.premium-orbit.motion-paused .hub-glint,.premium-orbit.motion-paused .link-shimmer{animation-play-state:paused}
+}
+@keyframes orbit-light{to{stroke-dashoffset:-1000}}
+@keyframes link-light{0%{opacity:0;stroke-dashoffset:12}2%{opacity:.64}17%{opacity:.64;stroke-dashoffset:-100}19%,100%{opacity:0;stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){
+ .premium-orbit .orbit-shimmer,.premium-orbit .hub-glint,.premium-orbit .link-shimmer{animation:none!important;opacity:0!important}
+ .premium-orbit .connection,.premium-orbit .orbit-spoke,.premium-orbit .port,.premium-orbit .team-center{transition:none}
+ .orbit-motion-toggle{display:none}
+}

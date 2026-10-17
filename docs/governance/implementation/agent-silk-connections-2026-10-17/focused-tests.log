@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+ok 1 - badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+  ---
+  duration_ms: 0.490917
+  type: 'test'
+  ...
+# Subtest: Command badges show role-relevant tools and direct avatar access without nested button cards
+ok 2 - Command badges show role-relevant tools and direct avatar access without nested button cards
+  ---
+  duration_ms: 2.359125
+  type: 'test'
+  ...
+# Subtest: Command presents one set of five specialists before the map in visual and keyboard order
+ok 3 - Command presents one set of five specialists before the map in visual and keyboard order
+  ---
+  duration_ms: 5.733208
+  type: 'test'
+  ...
+# Subtest: opening one workspace selects exactly its badge without changing figures, authority or actions
+ok 4 - opening one workspace selects exactly its badge without changing figures, authority or actions
+  ---
+  duration_ms: 2.012208
+  type: 'test'
+  ...
+# Subtest: autonomy reads the selected case version, action permissions, recipient scope and limits
+ok 5 - autonomy reads the selected case version, action permissions, recipient scope and limits
+  ---
+  duration_ms: 0.262583
+  type: 'test'
+  ...
+# Subtest: agent identity stays role-based for custom portraits, role symbols and every inspector
+ok 6 - agent identity stays role-based for custom portraits, role symbols and every inspector
+  ---
+  duration_ms: 11.39425
+  type: 'test'
+  ...
+# Subtest: stopped and unknown case permissions do not become effective authority
+ok 7 - stopped and unknown case permissions do not become effective authority
+  ---
+  duration_ms: 0.153791
+  type: 'test'
+  ...
+# Subtest: connection inspector reports failed status and keeps configured search wording honest
+ok 8 - connection inspector reports failed status and keeps configured search wording honest
+  ---
+  duration_ms: 0.069291
+  type: 'test'
+  ...
+# Subtest: recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+ok 9 - recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+  ---
+  duration_ms: 0.280416
+  type: 'test'
+  ...
+# Subtest: working badge requires a matching role and unexpired execution lease
+ok 10 - working badge requires a matching role and unexpired execution lease
+  ---
+  duration_ms: 0.261083
+  type: 'test'
+  ...
+# Subtest: waiting, saved, human decisions, stopped and unavailable cards never claim execution
+ok 11 - waiting, saved, human decisions, stopped and unavailable cards never claim execution
+  ---
+  duration_ms: 0.100292
+  type: 'test'
+  ...
+# Subtest: scope dots remain separate from work state and never include commercial commitments
+ok 12 - scope dots remain separate from work state and never include commercial commitments
+  ---
+  duration_ms: 0.135708
+  type: 'test'
+  ...
+# Subtest: printed cards have one workspace action, ordered identity and escaped current work
+ok 13 - printed cards have one workspace action, ordered identity and escaped current work
+  ---
+  duration_ms: 0.227
+  type: 'test'
+  ...
+# Subtest: figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+ok 14 - figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+  ---
+  duration_ms: 0.475375
+  type: 'test'
+  ...
+# Subtest: unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+ok 15 - unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+  ---
+  duration_ms: 0.155584
+  type: 'test'
+  ...
+# Subtest: avatar colour follows selection without affecting case-specific authority
+ok 16 - avatar colour follows selection without affecting case-specific authority
+  ---
+  duration_ms: 0.510208
+  type: 'test'
+  ...
+# Subtest: grouped connections retain setup uncertainty and test-only mailbox after refresh
+ok 17 - grouped connections retain setup uncertainty and test-only mailbox after refresh
+  ---
+  duration_ms: 0.063083
+  type: 'test'
+  ...
+# Subtest: each saved state has its own cue without granting execution or commitments
+ok 18 - each saved state has its own cue without granting execution or commitments
+  ---
+  duration_ms: 0.156417
+  type: 'test'
+  ...
+# Subtest: below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+ok 19 - below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+  ---
+  duration_ms: 0.230666
+  type: 'test'
+  ...
+# Subtest: focused research opens visible conversations before a new-request composer
+ok 20 - focused research opens visible conversations before a new-request composer
+  ---
+  duration_ms: 0.898708
+  type: 'test'
+  ...
+# Subtest: both approved placements fit the board and retain specialist order
+ok 21 - both approved placements fit the board and retain specialist order
+  ---
+  duration_ms: 0.673375
+  type: 'test'
+  ...
+# Subtest: shorter badge placements keep the specialists and central hub separate
+ok 22 - shorter badge placements keep the specialists and central hub separate
+  ---
+  duration_ms: 0.176833
+  type: 'test'
+  ...
+# Subtest: both connected-seal options share one live badge set and one connection per specialist
+ok 23 - both connected-seal options share one live badge set and one connection per specialist
+  ---
+  duration_ms: 1.365709
+  type: 'test'
+  ...
+# Subtest: approved badge order keeps steps, original role captions and actionable saved figures
+ok 24 - approved badge order keeps steps, original role captions and actionable saved figures
+  ---
+  duration_ms: 0.754791
+  type: 'test'
+  ...
+# Subtest: the Orbit panel contains both layout buttons without duplicating badges
+ok 25 - the Orbit panel contains both layout buttons without duplicating badges
+  ---
+  duration_ms: 1.5375
+  type: 'test'
+  ...
+# Subtest: both placements read Define, Explore, Engage above Qualify, Decide
+ok 26 - both placements read Define, Explore, Engage above Qualify, Decide
+  ---
+  duration_ms: 0.215958
+  type: 'test'
+  ...
+# Subtest: the dialog adapter retains profile reading scales and sends only supported profile fields
+ok 27 - the dialog adapter retains profile reading scales and sends only supported profile fields
+  ---
+  duration_ms: 0.796125
+  type: 'test'
+  ...
+# Subtest: falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+ok 28 - falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+  ---
+  duration_ms: 0.352083
+  type: 'test'
+  ...
+# Subtest: palette, density, System and OS reduced motion apply without changing sidebar state
+ok 29 - palette, density, System and OS reduced motion apply without changing sidebar state
+  ---
+  duration_ms: 0.108625
+  type: 'test'
+  ...
+# Subtest: preview, defaults and Escape do not save or alter the profile
+ok 30 - preview, defaults and Escape do not save or alter the profile
+  ---
+  duration_ms: 0.733416
+  type: 'test'
+  ...
+# Subtest: Save locks controls until the profile succeeds, then retains local presentation extras
+ok 31 - Save locks controls until the profile succeeds, then retains local presentation extras
+  ---
+  duration_ms: 0.30175
+  type: 'test'
+  ...
+# Subtest: a failed Save restores the previous view and never persists local extras
+ok 32 - a failed Save restores the previous view and never persists local extras
+  ---
+  duration_ms: 0.269041
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage keeps the saved profile and session appearance with an honest message
+ok 33 - unavailable browser storage keeps the saved profile and session appearance with an honest message
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+ok 34 - logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+  ---
+  duration_ms: 0.216583
+  type: 'test'
+  ...
+# Subtest: the opening list anchors to its trigger, toggles, and rolls back on outside click
+ok 35 - the opening list anchors to its trigger, toggles, and rolls back on outside click
+  ---
+  duration_ms: 0.41475
+  type: 'test'
+  ...
+# Subtest: the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+ok 36 - the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+  ---
+  duration_ms: 0.452417
+  type: 'test'
+  ...
+# Subtest: keyboard focus can leave the list without being pulled back or saving the preview
+ok 37 - keyboard focus can leave the list without being pulled back or saving the preview
+  ---
+  duration_ms: 0.147666
+  type: 'test'
+  ...
+# Subtest: scrolling the trigger out of view closes and rolls back the preview
+ok 38 - scrolling the trigger out of view closes and rolls back the preview
+  ---
+  duration_ms: 0.153791
+  type: 'test'
+  ...
+# Subtest: a mid-page Settings trigger retains the complete panel beside its button
+ok 39 - a mid-page Settings trigger retains the complete panel beside its button
+  ---
+  duration_ms: 0.078583
+  type: 'test'
+  ...
+# Subtest: the shared Profile menu remains a menu when anchoring the Appearance dialog
+ok 40 - the shared Profile menu remains a menu when anchoring the Appearance dialog
+  ---
+  duration_ms: 0.389
+  type: 'test'
+  ...
+# Subtest: both approved Orbit choices are personal presentation extras, not profile fields
+ok 41 - both approved Orbit choices are personal presentation extras, not profile fields
+  ---
+  duration_ms: 0.122375
+  type: 'test'
+  ...
+# Subtest: Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact
+ok 42 - Orbit preview rolls back, saves locally, survives canvas changes, and resets to Compact
+  ---
+  duration_ms: 0.153375
+  type: 'test'
+  ...
+# Subtest: a failed Orbit save restores the saved placement without persisting the draft
+ok 43 - a failed Orbit save restores the saved placement without persisting the draft
+  ---
+  duration_ms: 0.099416
+  type: 'test'
+  ...
+# Subtest: corner Orbit selection saves only the shared local choice and preserves other appearance values
+ok 44 - corner Orbit selection saves only the shared local choice and preserves other appearance values
+  ---
+  duration_ms: 0.101208
+  type: 'test'
+  ...
+# Subtest: corner selection discards an unsaved Appearance draft and is retained when Appearance cancels
+ok 45 - corner selection discards an unsaved Appearance draft and is retained when Appearance cancels
+  ---
+  duration_ms: 0.108916
+  type: 'test'
+  ...
+# Subtest: pending Appearance save prevents a corner selection from racing the saved preference
+ok 46 - pending Appearance save prevents a corner selection from racing the saved preference
+  ---
+  duration_ms: 0.073416
+  type: 'test'
+  ...
+# Subtest: corner controls retain a session choice and report unavailable browser storage
+ok 47 - corner controls retain a session choice and report unavailable browser storage
+  ---
+  duration_ms: 0.095167
+  type: 'test'
+  ...
+# Subtest: Appearance applies the same active state to the corner buttons
+ok 48 - Appearance applies the same active state to the corner buttons
+  ---
+  duration_ms: 0.131625
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.187166

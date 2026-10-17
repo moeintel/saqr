@@ -1,0 +1,70 @@
+{
+  "status": "separate editable review; no live product changes",
+  "request": "Keep the plug under the name, fit all footer groups inside each badge in both Orbits, enlarge the top role icon and return the old status chips with meaningful colors.",
+  "before_after": {
+    "footer": "plug under portrait \u2192 all three groups in a name-aligned 110px strip",
+    "allocation": "inline autonomy dots/label and connection count/note \u2192 dots above label, count above note within the same second detail row",
+    "status": "unboxed 18px cue \u2192 original compact chip and 13px cue, semantic tint/border",
+    "role_icon": "24px \u2192 32px",
+    "footer_columns_base_px": {
+      "status": 43,
+      "autonomy": 30,
+      "connections": 35,
+      "gaps": [
+        1,
+        1
+      ]
+    }
+  },
+  "preserved": [
+    "Two detail rows",
+    "All labels, font sizes, metric and connection values, notes and tooltips",
+    "Top numbers, portraits and names",
+    "20px plugs and hover motion",
+    "Both Orbit layouts and previous previews",
+    "Live product and preexisting AGENTS.md edit"
+  ],
+  "required_if_approved": [
+    "Command footer layout",
+    "Status chips and top role icon sizing",
+    "Both Orbit footprints/connectors",
+    "Layout record and preserved previous version",
+    "Focused verification"
+  ],
+  "optional": [],
+  "excluded": [
+    "Live implementation",
+    "Asset/name/data/state changes",
+    "Extra detail rows or frames",
+    "Navigation/architecture",
+    "Other layouts",
+    "Phone/tablet",
+    "PDFs"
+  ],
+  "qa_inventory": [
+    "All footer groups begin at or after the name left edge and end by the badge right edge",
+    "All labels/icons visible without clipping, truncation or overlap",
+    "Same two main detail rows; internal autonomy/connection stacks fit the second row height",
+    "Original status-chip shape and all four meaningful colors with text contrast >=4.5:1",
+    "Top role icon is 32px; name/portrait/number/label fonts and 20px plug unchanged",
+    "Compact/Original at 125%/140%, desktop widths 1100/1280/1440",
+    "Whole badge hover, intermediate and settled icon states; no overflow and fixed labels",
+    "Reduced motion disables animations",
+    "No connector intrusion or badge overlap",
+    "Controls, keyboard disclosures, Command context and map clearance",
+    "Direct file load and no page errors",
+    "30-second exploration switching layout/scale while hovering and resizing"
+  ],
+  "status_colors": {
+    "Saved": "#276746",
+    "Ready": "#315b86",
+    "Stopped": "#914657",
+    "Needs you": "#7a4d0b"
+  },
+  "verification": {
+    "fit": true,
+    "hover": true,
+    "exploratory_and_file": true,
+    "scope": "New name-contained-orbits review files only. Previous previews, live code, assets and the user AGENTS.md edit are preserved."
+  }
+}
