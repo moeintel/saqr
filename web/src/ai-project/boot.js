@@ -2,7 +2,7 @@ import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/applica
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,sidebarCaseView,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261015-shared-shell';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261017-command-final';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 
 const host = document.getElementById('main-content');
@@ -21,19 +21,6 @@ let shellThemeSaving = false;
 let documentAppearance;
 let verifiedProfile = null;
 const controlsHost = document.getElementById('workspace-header-controls');
-let savedCases = [], casesExpanded = false, casesError = null;
-function renderSavedCases() {
-  const view = sidebarCaseView(savedCases,{expanded:casesExpanded,error:casesError,project:true});
-  document.getElementById('case-list').innerHTML = view.markup;
-  document.getElementById('case-count').textContent = view.count;
-  const more = document.getElementById('case-list-more');
-  more.hidden = view.moreHidden;
-  more.textContent = view.moreText;
-  more.setAttribute('aria-expanded',String(view.expanded));
-}
-document.getElementById('case-count').textContent = 'Reading…';
-document.getElementById('case-list').innerHTML = '<p class="case-list-empty">Reading your saved cases…</p>';
-document.getElementById('case-list-more').addEventListener('click',()=>{casesExpanded=!casesExpanded;renderSavedCases();});
 function controlsNotice(message) {
   const notice = document.getElementById('project-controls-notice');
   notice.textContent = message;
@@ -130,11 +117,9 @@ api.authStatus().then(async session=>{
   mountFamilyIconSlots(controlsHost);
   mountDocumentAppearance();
   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
-  if (!session.authenticated) { casesError = 'Sign in to read saved cases.'; renderSavedCases(); return; }
+  if (!session.authenticated) return;
   await readWorkspaceProfile();
-  try { savedCases = await api.listCases(); } catch { casesError = 'Saved cases could not be read.'; }
-  renderSavedCases();
-}).catch(()=>{casesError='Your session could not be verified.';renderSavedCases();mountDocumentAppearance();});
+}).catch(()=>{controlsNotice('Your session could not be verified.');mountDocumentAppearance();});
 
 function currentSection() {
   return workspace.sectionId(new URLSearchParams(location.hash.slice(1)).get('project') || 'implementation');

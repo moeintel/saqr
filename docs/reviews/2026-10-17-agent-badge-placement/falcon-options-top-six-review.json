@@ -1,0 +1,64 @@
+{
+  "request": "No controls; give top six choices for the gray falcon size and position in the badge.",
+  "scope": "Separate static review artifact only; product files unchanged.",
+  "previous": "docs/reviews/2026-10-17-agent-badge-placement/falcon-options-six-grid.html",
+  "before_sha256": "4ea91309c405911e8918b4963ddfb89a53181b4c001adc654f4c2e08a4dc78c6",
+  "after_sha256": "7baa8a29b05b5e2568a54c00d4d958dc4c7cb457bb4ce2ae7f7b1794758a21b8",
+  "recommended": 1,
+  "choices": [
+    {
+      "rank": 1,
+      "name": "Quiet right",
+      "size": 60,
+      "x": 74,
+      "y": 58,
+      "opacity": 6,
+      "reason": "My pick. Clear of the portrait, with a quiet mark behind the content."
+    },
+    {
+      "rank": 2,
+      "name": "Centered compact",
+      "size": 55,
+      "x": 50,
+      "y": 57,
+      "opacity": 5,
+      "reason": "The safest balance. Small enough to support the whole badge."
+    },
+    {
+      "rank": 3,
+      "name": "Lower right",
+      "size": 55,
+      "x": 76,
+      "y": 74,
+      "opacity": 5.5,
+      "reason": "A discreet corner signature, with more space around the agent name."
+    },
+    {
+      "rank": 4,
+      "name": "Edge crop",
+      "size": 90,
+      "x": 87,
+      "y": 56,
+      "opacity": 4.5,
+      "reason": "A larger silhouette cut by the edge. More graphic and expressive."
+    },
+    {
+      "rank": 5,
+      "name": "Portrait backdrop",
+      "size": 75,
+      "x": 30,
+      "y": 58,
+      "opacity": 6,
+      "reason": "Keeps the falcon mainly behind the avatar and the left side."
+    },
+    {
+      "rank": 6,
+      "name": "Large ghost",
+      "size": 100,
+      "x": 50,
+      "y": 50,
+      "opacity": 3.5,
+      "reason": "Keeps the full-size emblem, softened so it sits further back."
+    }
+  ]
+}

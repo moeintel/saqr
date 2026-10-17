@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "files": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/orbit.js",
+    "web/tests/agent-orbit.test.js"
+  ],
+  "after_sha256": {
+    "web/src/agents/orbit.css": "069a8438b326ad8015e4dff456575207c68dc58ce7d4b28365dc08347214c2f6",
+    "web/src/agents/orbit.js": "cc2df96e701636c27be246189f045709118e1e4098b34b29edf65b52ada8d703",
+    "web/tests/agent-orbit.test.js": "5377654fff77b767405a6efbac4211b6708826eb7a74ecf4cc908fdefce9d9e2"
+  },
+  "checks": {
+    "syntax": "passed",
+    "frontend_tests": {
+      "passed": 404,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "No moving dash, core capsule or idle route loop remains",
+      "All five pointer hovers activate their matching full route once",
+      "Aura fades completely and highlight settles after the 1.8-second activation",
+      "Subtle endpoint acknowledgement and no badge movement",
+      "Light/dark checked and Quiet mode disables connector animation; normal light preview restored"
+    ]
+  },
+  "scope_check": "Only connector presentation and matching render assertions changed. Status animation CSS is byte-for-byte preserved; route geometry, badge layout and case behavior remain unchanged.",
+  "backend": "Not run; frontend presentation only."
+}

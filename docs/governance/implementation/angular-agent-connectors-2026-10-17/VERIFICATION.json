@@ -1,0 +1,19 @@
+{
+  "focused_tests": 48,
+  "frontend_tests": 401,
+  "check": "passed",
+  "build": "passed",
+  "layout_fit": "6 desktop layouts at 1200/1384/1440px; no overlap, clipping or routes crossing badges",
+  "appearance_fit": "Both options in light and dark; screenshots reviewed",
+  "signals": "10 native hover checks and keyboard focus; each highlights its own role",
+  "motion": "Traveling stroke changes offset along continuous angular paths; Quiet and OS reduce stop it",
+  "exploratory_checks": [
+    "Switching layouts after badge hover clears old role focus",
+    "Resize Original and Compact at minimum desktop width while animation runs"
+  ],
+  "scope_audit": "Geometry, badge markup/style, falcon seal, ordering and behavior unchanged. Only path geometry, port marker and line join added; entry files only cache keys.",
+  "backend": "Not applicable to connector presentation",
+  "git": "No commit or push requested for this revision; pre-existing AGENTS.md edit preserved",
+  "browser_errors": [],
+  "cleanup": "QA browser closed; product and review servers remain running"
+}

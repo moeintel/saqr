@@ -50,3 +50,21 @@ function overviewHarness(read){
 test('Cases overview performs one shared summary/list read',async()=>{let calls=0;const value={as_of:'now',items:[{id:'c1'}]};const h=overviewHarness(async()=>{calls++;return value});await h.refreshPortfolio();assert.equal(calls,1);assert.equal(h.state.portfolioData,value);assert.equal(h.state.portfolioSummary,value);});
 test('late overview read cannot replace an active search',async()=>{let resolve;const h=overviewHarness(()=>new Promise(done=>{resolve=done}));const work=h.refreshPortfolio();h.getSavedSearch().restore('chairs',searchDefaults());resolve({items:[{id:'old'}]});await work;assert.equal(h.state.portfolioData,null);assert.equal(h.getSavedSearch().state.query,'chairs');});
 test('explicit missing supplier renders an unavailable state rather than a different supplier',()=>{const record={id:'c1',title:'Saved case',suppliers:[{id:'s1',name:'First supplier'}],quotations:[],messages:[],evidence:[],drafts:[],conditions:[],questions:[],supplier_checks:[]};const html=renderTab(record,'suppliers','missing');assert.match(html,/no longer available/i);assert.doesNotMatch(html,/id="supplier-detail"/);});
+
+
+test('overview and saved search precede the specialists without duplicating counts or actions',()=>{
+ const html=renderSourcingDesk([{id:'c1',status:'active',title:'Saved case'}]);
+ const top=html.indexOf('class="command-topbar"'),overview=html.indexOf('class="command-overview-hero"'),search=html.indexOf('id="command-saved-search"'),specialists=html.indexOf('class="command-specialists"');
+ assert.ok(top>=0&&top<overview&&overview<search&&search<specialists);
+ assert.equal((html.match(/class="overview-metrics"/g)||[]).length,1);
+ assert.equal((html.match(/overview-new-case" data-action="new-request"/g)||[]).length,1);
+ assert.doesNotMatch(html,/overview-wordmark|command-brand-hero command-overview-hero/);
+});
+test('shared search keeps its scope explanation in linked contextual help',()=>{
+ const html=renderSavedSearch({query:'',scope:searchDefaults(),status:'idle',groups:[]},'help-search');
+ assert.match(html,/aria-label="About saved-record search" aria-describedby="help-search-hint"/);
+ assert.match(html,/id="help-search-hint" class="saved-search-hint" role="tooltip"/);
+ assert.equal((html.match(/id="help-search-hint"/g)||[]).length,1);
+ assert.doesNotMatch(html,/<small[^>]*>Searches saved records only/);
+ assert.match(html,/aria-describedby="help-search-hint" placeholder=/);
+});

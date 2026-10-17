@@ -12,20 +12,19 @@ const item = overrides => ({id:'case-next',title:'Event suppliers',description:'
 test('first visit explains the case and five direct agents without invented work',()=>{
   const html=renderSourcingDesk([]);
   assert.match(sourcingDeskHeading([]).title,/Start with what you need/);
-  assert.match(html,/100 guests, with dinner, AV and a stage/);
+  assert.match(html,/Describe what you need/);
   assert.equal((html.match(/class="staff-badge"/g)||[]).length,5);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);
   assert.match(html,/Create your first case/);
 });
 
-test('attention rows use the existing next-action destination and escape case names',()=>{
-  const record=item({title:'Event <script> & dinner',open_question_count:1});
-  const html=renderSourcingDesk([record]);
-  const row=html.match(/<button class="command-work-row"[\s\S]*?<\/button>/)[0];
-  assert.match(row,new RegExp(`data-view="${nextAction(record).view}"`));
-  assert.match(row,/Event &lt;script&gt; &amp; dinner/);
-  assert.doesNotMatch(row,/<script>/);
-  assert.match(html,/Needs your attention/);
+test('current cases replace attention rows, preserve saved order and escape case names',()=>{
+ const records=[item({id:'first',title:'Event <script> & dinner'}),item({id:'second'})];
+ const html=renderSourcingDesk(records),list=html.match(/<nav class="command-current-list"[\s\S]*?<\/nav>/)[0];
+ assert.match(list,/data-case="first"/);assert.ok(list.indexOf('data-case="first"')<list.indexOf('data-case="second"'));
+ assert.match(list,/Event &lt;script&gt; &amp; dinner/);assert.doesNotMatch(list,/<script>/);
+ assert.doesNotMatch(html,/Needs your attention|command-work-row/);
+ assert.ok(html.indexOf('Recent activity')<html.indexOf('Current cases'));
 });
 
 test('both map views retain all seven region choices and use distinct accessible IDs',()=>{
@@ -69,10 +68,10 @@ test('brand predecessor is preserved and viewer changes retain controlled source
 test('compact activity preserves case destinations, full context and exact timestamp metadata',()=>{
   const event={case_id:'case-next',event_type:'brief_updated',case_title:'Dinner <review>',created_at:'2026-10-09T10:00:00Z'};
   const html=renderSourcingDesk([item()],{activity:{items:[event]}});
-  assert.equal((html.match(/class="regional-audit-event"/g)||[]).length,1);
-  assert.match(html,/class="command-updates" aria-label="Recent recorded activity"/);
+  assert.equal((html.match(/class="command-list-row regional-audit-event"/g)||[]).length,1);
+  assert.match(html,/class="command-panel command-activity-panel" aria-label="Recent recorded activity"/);
   assert.match(html,/data-case="case-next" data-view="desk" title="Brief updated · Dinner &lt;review&gt; · 2026-10-09T10:00:00Z"/);
-  assert.match(html,/<strong>Brief updated<\/strong><span> · Dinner &lt;review&gt;<\/span>/);
+  assert.match(html,/<strong>Brief updated<\/strong><small><span>Dinner &lt;review&gt;<\/span>/);
   assert.match(html,/<time datetime="2026-10-09T10:00:00Z">9 Oct · 14:00<\/time>/);
   assert.match(html,/<small>UAE time<\/small>/);
   assert.doesNotMatch(html,/Dinner <review>/);
@@ -83,7 +82,7 @@ test('compact activity preserves case destinations, full context and exact times
 test('activity keeps missing or malformed times unknown and retains a bounded recent list',()=>{
   const events=Array.from({length:4},(_,index)=>({case_id:`case-${index}`,event_type:'brief_updated',case_title:'Event',created_at:index===0?null:index===1?'invalid': '2026-10-09T10:00:00Z'}));
   const html=renderSourcingDesk([item()],{activity:{items:events}});
-  assert.equal((html.match(/class="regional-audit-event"/g)||[]).length,3);
+  assert.equal((html.match(/class="command-list-row regional-audit-event"/g)||[]).length,3);
   assert.equal((html.match(/<time>Time not recorded<\/time>/g)||[]).length,2);
   assert.doesNotMatch(html,/<time datetime="invalid"|data-case="case-3"/);
 });
@@ -156,20 +155,12 @@ test('halo stagger survives the important animation override in both map views',
 });
 
 
-test('compact work rows preserve complete quoted context in accessible labels and hover titles',()=>{
-  const record=item({title:'Event "Dinner" & stage'});
-  const html=renderSourcingDesk([record]);
-  const row=html.match(/<button class="command-work-row"[\s\S]*?<\/button>/)[0];
-  assert.match(row,/class="command-work-copy"/);
-  assert.match(row,/class="command-work-arrow" aria-hidden="true"/);
-  const title=row.match(/title="([^"]+)"/)[1];
-  const label=row.match(/aria-label="([^"]+)"/)[1];
-  assert.equal(title,label);
-  assert.match(title,/Event &quot;Dinner&quot; &amp; stage/);
-  assert.ok(title.endsWith(nextAction(record).title));
-  assert.match(title,/Emirate not specified/);
+test('current-case rows retain quoted titles and honest saved work metadata',()=>{
+ const html=renderSourcingDesk([item({title:'Event "Dinner" & stage'})]);
+ const row=html.match(/<button type="button" class="command-list-row"[\s\S]*?<\/button>/)[0];
+ assert.match(row,/Event &quot;Dinner&quot; &amp; stage/);assert.match(row,/title="/);assert.match(row,/aria-current="false"/);
+ assert.match(row,/Suppliers not reported/);assert.doesNotMatch(row,/undefined/);
 });
-
 
 test('map label alignment honors the existing end anchor at tall desktop sizes',()=>{
   const html=renderSourcingDesk([item()]);
@@ -184,13 +175,13 @@ test('overview replaces the duplicate strip and keeps portfolio counts when the 
     item({id:'stopped',status:'stopped'})];
   for(const region of ['all','Dubai','Fujairah']){
     const html=renderSourcingDesk(cases,{region});
-    const overview=html.match(/<section class="command-brand-hero command-overview-hero"[\s\S]*?<\/section>/)[0];
+    const overview=html.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0];
     assert.match(overview,/<dt>Needs you<\/dt><dd>1<\/dd>/);
     assert.match(overview,/<dt>Open cases<\/dt><dd>2<\/dd>/);
     assert.match(overview,/<dt>Processing cases<\/dt><dd>1<\/dd>/);
     assert.match(overview,/All saved cases · across all regions/);
     assert.doesNotMatch(html,/class="command-metrics"/);
-    assert.ok(html.indexOf(overview)<html.indexOf('class="command-panel command-work-panel"'));
+    assert.ok(html.indexOf(overview)<html.indexOf('class="command-panel command-case-panel"'));
   }
   const unavailable=renderSourcingDesk([],{},'Unavailable');
   const overview=unavailable.match(/<dl class="overview-metrics">[\s\S]*?<\/dl>/)[0];

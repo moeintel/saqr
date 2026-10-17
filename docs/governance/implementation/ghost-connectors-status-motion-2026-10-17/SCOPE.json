@@ -1,0 +1,23 @@
+{
+  "request": "Ghost/faded grey connector bases; app-font uppercase status labels; animated NEEDS YOU notification, slow red STOPPED pulse, suitable READY and SAVED motion.",
+  "approved_by": "User request in this chat, 2026-10-17",
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/badges.js",
+    "web/tests/agent-badges.test.js",
+    "Normal frontend build output"
+  ],
+  "before": "26% grey routes, display-face status labels, whole-image status cues.",
+  "after": "14% grey route base; 600-weight app sans uppercase labels; editable status parts with slow, distinct motion and static reduced-motion variants.",
+  "excluded": [
+    "No route geometry, badge layout, falcon or theme changes",
+    "No state calculations, permissions, notifications service or backend changes",
+    "No generated icon atlas modification",
+    "No Git publication or PDF export"
+  ],
+  "before_sha256": {
+    "web/src/agents/orbit.css": "fe990f19d981dafd6f9410bc0ca541a7845d582b14a7dda39e4567ada59a67db",
+    "web/src/agents/badges.js": "9485ddff4eaacf836e147dedd9ac24a000de4c99fb0a50339297476e7dacf532",
+    "web/tests/agent-badges.test.js": "111d1dd8a10405558a54160d1842f3bda4ac3e5b73ffa3684df84a642b52dad5"
+  }
+}

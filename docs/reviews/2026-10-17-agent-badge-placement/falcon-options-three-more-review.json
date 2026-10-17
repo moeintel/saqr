@@ -1,0 +1,39 @@
+{
+  "request": "Three more static options: large ghost left, exact original at large ghost opacity, and one agent choice.",
+  "scope": "Review artifacts only. No product code, watermark, branding or Git publication changes.",
+  "previous": "docs/reviews/2026-10-17-agent-badge-placement/falcon-options-top-six.html",
+  "before_sha256": "7baa8a29b05b5e2568a54c00d4d958dc4c7cb457bb4ce2ae7f7b1794758a21b8",
+  "after_sha256": "f3f147a73a4942e6922fdd266a3118d961b459ed1ce663b0f8e2aa8f54dd931d",
+  "recommended_new_choice": 9,
+  "choices": [
+    {
+      "id": 7,
+      "name": "Large ghost left",
+      "size": 128,
+      "x": "64px",
+      "y": "54px",
+      "opacity": 0.035,
+      "reason": "Full size, aligned to the left edge. The portrait sits within the silhouette."
+    },
+    {
+      "id": 8,
+      "name": "Original, softened",
+      "size": 128,
+      "x": "-10px",
+      "y": "-7px",
+      "opacity": 0.035,
+      "reason": "The exact original size and position, with the large ghost’s softer transparency.",
+      "original": true
+    },
+    {
+      "id": 9,
+      "name": "Right ghost",
+      "size": 128,
+      "x": "92px",
+      "y": "62.64px",
+      "opacity": 0.035,
+      "reason": "My pick here. A full-size ghost shifted right and slightly down, away from the portrait.",
+      "recommended": true
+    }
+  ]
+}

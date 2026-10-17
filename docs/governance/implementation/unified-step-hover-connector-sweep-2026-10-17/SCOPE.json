@@ -1,0 +1,16 @@
+{
+  "request": "All step names should use DECIDE\u2019s darker hover treatment; hovering a badge should animate connector light from falcon to that badge.",
+  "approved_by": "User request in this chat, 2026-10-17",
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "Normal frontend build output"
+  ],
+  "before": "Only DECIDE starts at 35% opacity and darkens on hover; connectors have ambient staggered motion but no immediate focused sweep.",
+  "after": "All five names use the same muted rest, dark hover/focus/selected rule; focused connector immediately sweeps outward with a trailing light and quiet endpoint arrival. Other traces rest during focus. Reduced-motion keeps the static emphasis.",
+  "excluded": [
+    "No layout, connector geometry, badge content or case behavior changes",
+    "No backend, branding assets or palette changes",
+    "No Git publication or PDF export"
+  ],
+  "before_sha256": "eb3baf5dd067aa69f619fe8f6ba3684a9bcf403b7508b6bfd2f12d1ae57e93c1"
+}

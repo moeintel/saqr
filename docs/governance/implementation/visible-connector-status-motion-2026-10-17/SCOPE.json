@@ -1,0 +1,21 @@
+{
+  "request": "Make selected connector color/motion more visible, and likewise STOPPED, NEEDS YOU and the other status icons.",
+  "approved_by": "User request in this chat, 2026-10-17",
+  "required_synchronization": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/orbit.js",
+    "web/tests/agent-orbit.test.js",
+    "Normal frontend build output"
+  ],
+  "before": "Small focused light dash and thin status strokes; modest status amplitudes.",
+  "after": "Longer higher-contrast focused light with a wider visible trail and steady outward pace; stronger status strokes, bell swing, slow stopped halo/pulse, ready breathing and saved check motion. A thin ivory core sits inside the coloured sweep. Status symbols stay legible throughout their movement.",
+  "excluded": [
+    "No badge dimensions, layout, state labels or case behavior changes",
+    "No connector geometry, idle grey color or palette changes",
+    "No backend, asset, Git publication or PDF export changes"
+  ],
+  "before_sha256": "9a050e5291b7e778f847a99c3303b0fbb9db409480daa79c45c9eb5790567a1c",
+  "latest_steering": "User requested a more premium, visible and bold result during implementation.",
+  "before_sha256_web/src/agents/orbit.js": "f00e5405df4eac48ed61ceb4425ac6e60a6609f6441deeccb738a61ba71f2d98",
+  "before_sha256_web/tests/agent-orbit.test.js": "6132bba649bf158655da2ada2f891157675464d098452c080c2fe4a00aa24890"
+}

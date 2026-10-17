@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "files": [
+    "web/src/agents/orbit.css",
+    "web/src/agents/badges.js",
+    "web/tests/agent-badges.test.js"
+  ],
+  "after_sha256": {
+    "web/src/agents/orbit.css": "eb3baf5dd067aa69f619fe8f6ba3684a9bcf403b7508b6bfd2f12d1ae57e93c1",
+    "web/src/agents/badges.js": "8bd8b10567920c3b45e6d84ee4901b2583e67e93a8ab39d4a9ea8d76c648423b",
+    "web/tests/agent-badges.test.js": "1a402100326034ac4c596d0a64bdaf09e6983f08019a8778f66b30db258913c1"
+  },
+  "checks": {
+    "syntax": "passed",
+    "frontend_tests": {
+      "passed": 404,
+      "failed": 0
+    },
+    "build": "passed",
+    "browser": [
+      "All four requested states render their distinct native SVG parts with running animations",
+      "App font and uppercase labels confirmed; labels and dots fit beside the avatar bottom",
+      "Light and dark finishes checked",
+      "Quiet preview disables every status animation; saved check remains fully drawn",
+      "Light appearance and normal motion restored"
+    ]
+  },
+  "scope_check": "Only connector base contrast/weight, status label typography/red tone and status symbol presentation changed. Workflow state and case permissions unchanged.",
+  "backend": "Not run; frontend presentation only."
+}

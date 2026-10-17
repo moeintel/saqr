@@ -1,8 +1,8 @@
 import {projectPalettes,renderAppearanceDialog,logoTreatments,normalizeLogoTreatment,anchorAppearancePanel} from '../ai-project/project-appearance.js?v=20261010-soft-large-pairs';
 
 export const workspaceAppearanceKey = 'saqr.workspaceAppearance.v1';
-export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'watermark-reversed',agentOrbit:'compact',swapped:false};
-const choices = {agentOrbit:['compact','original'],style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
+export const workspaceAppearanceDefaults = {style:'precision',palette:'prussian-oxblood',appearance:'light',motion:'signature',textSize:'standard',density:'dense',logo:'watermark-reversed',swapped:false};
+const choices = {style:['precision','editorial','command'],palette:Object.keys(projectPalettes),appearance:['light','dark','system'],motion:['quiet','signature'],textSize:['standard','large','larger'],density:['dense','comfortable'],logo:logoTreatments.map(([key])=>key)};
 export function normalizeWorkspaceAppearance(input) {
   const result = {...workspaceAppearanceDefaults};
   for (const [key,allowed] of Object.entries(choices)) if (allowed.includes(input?.[key])) result[key] = input[key];
@@ -21,8 +21,8 @@ export function applyWorkspaceAppearance(input, root, system = {dark:false,reduc
   const value = normalizeWorkspaceAppearance(input);
   const profile = workspaceProfileChanges(value,system.dark);
   const palette = projectPalettes[value.palette];
-  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo,agentOrbit:value.agentOrbit});
-  for (const button of root.querySelectorAll?.('[data-agent-orbit-choice]') || []) button.setAttribute('aria-pressed',String(button.dataset.agentOrbitChoice === value.agentOrbit));
+  Object.assign(root.dataset,{visualStyle:profile.visual_style,appearance:profile.appearance,textScale:profile.text_scale,workspacePalette:value.palette,workspaceDensity:value.density,workspaceAppearance:value.appearance,workspaceLogo:value.logo});
+  delete root.dataset.agentOrbit;
   root.classList.toggle('reduced-motion',profile.reduced_motion || system.reduced);
   root.style.setProperty('--workspace-brand-ink',value.swapped ? palette.accent : palette.ink);
   root.style.setProperty('--workspace-brand-accent',value.swapped ? palette.ink : palette.accent);
@@ -39,7 +39,6 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
   dialog.className = 'project-appearance workspace-appearance';
   dialog.setAttribute('aria-labelledby','workspace-appearance-title');
   dialog.innerHTML = renderAppearanceDialog({titleId:'workspace-appearance-title',description:'Preview instantly. Save your personal Saqr view.',logoOptions:true,textSizes:[['standard','Default'],['large','Large'],['larger','Larger']]});
-  dialog.querySelector('.pa-options').insertAdjacentHTML('beforebegin',`<section class="pa-section pa-orbit-options"><h3>Agent Orbit</h3><div class="pa-orbit-choices" role="group" aria-label="Agent Orbit">${[['compact','Compact Orbit','Keeps the specialists close at the top.'],['original','Original Orbit','Gives the specialists more space around the center.']].map(([value,title,note])=>`<button type="button" data-project-choice="agentOrbit" data-value="${value}" aria-pressed="false"><strong>${title}</strong><small>${note}</small></button>`).join('')}</div></section>`);
   document.body.append(dialog);
   const status = dialog.querySelector('[role="status"]');
   let saved, draft, saving = false;
@@ -57,7 +56,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
     panel.close(restoreFocus); refresh();
   }
   function remember(value) {
-    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo,agentOrbit:value.agentOrbit};
+    extra = {palette:value.palette,density:value.density,swapped:value.swapped,appearance:value.appearance,logo:value.logo};
     try { localStorage.setItem(workspaceAppearanceKey,JSON.stringify(extra)); return true; } catch { return false; }
   }
   dialog.addEventListener('click',async event=>{
@@ -74,7 +73,7 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
         await saveProfile(workspaceProfileChanges(draft,dark.matches));
         const persistent = remember(draft);
         saving = false; close();
-        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour, logo, density and Orbit will last for this session; browser storage is unavailable.');
+        onSaved(persistent ? 'Appearance saved for you.' : 'Profile saved. Colour, logo and density will last for this session; browser storage is unavailable.');
       } catch {
         draft = {...saved}; preview();
         status.textContent = 'Could not save. Your previous choices are retained. Try again.';
@@ -92,15 +91,6 @@ export function createWorkspaceAppearance({readProfile,saveProfile,canOpen,onSav
     open(button) { if (!canOpen() || saving) return;if(dialog.open){close();return;}refresh();draft={...saved};preview();status.textContent='Preview only until you save.';panel.open(button); },
     refresh,
     setAppearanceMode(value) { extra.appearance=value;remember({...workspaceAppearanceFromProfile(readProfile(),extra),appearance:value});refresh(); },
-    setAgentOrbit(value) {
-      if (!choices.agentOrbit.includes(value) || saving || !canOpen()) return false;
-      if (dialog.open) close(false);
-      const next = workspaceAppearanceFromProfile(readProfile(),{...extra,agentOrbit:value});
-      const persistent = remember(next);
-      refresh();
-      if (!persistent) onSaved('Orbit changed for this session; browser storage is unavailable.');
-      return true;
-    },
     reset() { remember(workspaceAppearanceDefaults);refresh(); }
   };
 }

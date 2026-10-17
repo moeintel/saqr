@@ -1,10 +1,10 @@
-import {badgeConnections} from './badges.js';
+import {badgeConnections,agentDisplayNumber} from './badges.js?v=20261017-command-final';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {renderWorkingSheet,renderSheetHeader,sheetBack} from './working-sheet.js?v=20261011-icon-placement';
 import {researchActionLabel} from './research.js?v=20261011-icon-placement';
 import {renderK2Brand} from '../components/k2-brand.js?v=20261011-working-sheet';
 import {formatReply, renderPending, renderMessage, renderChatInput, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation} from './conversation.js?v=20261011-icon-placement';
-import { agentAvatar, avatarEdit } from './personas.js?v=20261011-working-sheet';
+import { agentAvatar, avatarEdit } from './personas.js?v=20261017-command-final';
 import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
 
 export const AGENTS = [
@@ -104,7 +104,7 @@ export function renderAgentLobby(cases,stage,values={},health={}) {
   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
   const usable=cases.filter(item=>item.data_label!=='illustrative_scenario'),states=usable.map(item=>conversationState(item,stage));
   const jobs=usable.flatMap(item=>(item.agent_jobs||[]).filter(job=>job.agent===stage));
-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard">${renderAgentSwitcher(stage,values,true)}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role">YOUR SPECIALIST · ${String(AGENTS.indexOf(agent)+1).padStart(2,'0')}</span><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2><p>${e(agent.job)}</p><button class="button button-primary" type="button" data-agent-new="${stage}">+ New conversation</button></div><dl class="agent-lobby-metrics"><div><dt>conversations</dt><dd>${states.filter(s=>s.started).length}</dd></div><div><dt>need you</dt><dd>${states.filter(s=>s.tone==='attention').length}</dd></div><div><dt>saved jobs</dt><dd>${jobs.length}</dd></div></dl>${workspacePortrait(stage,values)}</header><div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a conversation, job or case" aria-label="Find a conversation, job or case"></label><span>Saved work · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(usable,stage)}</div>${renderSpecialistConnections(stage,health)}</div><p class="small-note">One case keeps the request, sources and history together. Opening saved work makes no AI request.</p></section>`;
+  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard">${renderAgentSwitcher(stage,values,true)}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role">YOUR SPECIALIST · ${String(agentDisplayNumber(stage)).padStart(2,'0')}</span><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2><p>${e(agent.job)}</p><button class="button button-primary" type="button" data-agent-new="${stage}">+ New conversation</button></div><dl class="agent-lobby-metrics"><div><dt>conversations</dt><dd>${states.filter(s=>s.started).length}</dd></div><div><dt>need you</dt><dd>${states.filter(s=>s.tone==='attention').length}</dd></div><div><dt>saved jobs</dt><dd>${jobs.length}</dd></div></dl>${workspacePortrait(stage,values)}</header><div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a conversation, job or case" aria-label="Find a conversation, job or case"></label><span>Saved work · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(usable,stage)}</div>${renderSpecialistConnections(stage,health)}</div><p class="small-note">One case keeps the request, sources and history together. Opening saved work makes no AI request.</p></section>`;
 }
 export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
   const agent=AGENTS.find(item=>item.stage===stage);

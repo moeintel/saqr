@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, renderAgentContext, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails } from '../src/agents/badges.js';
+import { badgeConnections, badgeConnectionSummary, badgeAvatarTheme, badgeMetrics, renderAgentContext, badgeCaseKey, badgeWork, renderAgentBadge, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, agentDisplayNumber } from '../src/agents/badges.js';
 import { agentPortfolio, renderSourcingDesk } from '../src/cases/desk.js';
 import { PERSONAS } from '../src/agents/personas.js';
 
@@ -55,12 +55,12 @@ test('Command presents one set of five specialists before the map in visual and 
       assert.match(aboveMap, /aria-label="Close agent workspace"/);
     }
     assert.match(html.slice(dashboard), /data-action="expand-map"/);
-    assert.match(html.slice(dashboard), /data-action="new-request"/);
+    assert.match(html.slice(0,specialists), /data-action="new-request"/);
   }
   const firstVisit = renderSourcingDesk([]);
-  assert.match(firstVisit, /choose a specialist above\./);
-  assert.match(firstVisit, /Choose a specialist above\./);
-  assert.doesNotMatch(firstVisit, /specialist below\./);
+  assert.match(firstVisit, /choose a specialist below\./);
+  assert.match(firstVisit, /Current cases/);
+  assert.doesNotMatch(firstVisit.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0], /specialist above\./);
 });
 
 test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
@@ -87,6 +87,45 @@ test('autonomy reads the selected case version, action permissions, recipient sc
   assert.match(html, /Only: Supplier &lt;A&gt;/);
   assert.match(html, /does not change it/);
   assert.doesNotMatch(html, /type="checkbox"|type="range"/);
+});
+
+test('badge autonomy shows only dots and opens an independently named working-limit popout', () => {
+  for(const agent of agentPortfolio(cases)) {
+    const html=renderAgentBadge(agent);
+    const control=html.match(/<button[^>]*class="badge-autonomy"[\s\S]*?<\/button>/)[0];
+    assert.match(control,/data-badge-popout="autonomy"/);
+    assert.match(control,new RegExp(`data-info-agent="${agent.stage}"`));
+    assert.doesNotMatch(control,/popovertarget=/);
+    assert.match(control,/aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false"/);
+    assert.match(control,/autonomy level:/);
+    assert.equal((control.match(/<i class=/g)||[]).length,3);
+    assert.doesNotMatch(control,/<strong>|data-agent-info=/);
+  }
+});
+
+test('working-limit popout keeps case permission in its compact flat header', () => {
+  const agent=agentPortfolio(cases).find(a=>a.stage==='outreach');
+  const html=renderBadgeAutonomyPopout(agent);
+  assert.match(html,/Within limits/);
+  assert.match(html,/Commercial commitments remain yours/);
+  assert.doesNotMatch(html,/<details|<summary/);
+  assert.doesNotMatch(html,/data-badge-authority=|data-case=|href=/);
+  assert.match(html,/<select data-badge-authority-case/);
+  assert.equal(renderBadgeAutonomyPopout(null),'');
+});
+
+test('working-limit popout keeps paused, unset, unavailable and illustrative limits distinct', () => {
+  const paused=agentPortfolio([{...cases[0],status:'stopped'}]).find(a=>a.stage==='outreach');
+  const html=renderBadgeAutonomyPopout(paused);
+  assert.match(html,/Paused/);
+  assert.match(renderBadgeAuthorityEditor({...cases[0],status:'stopped'}),/Stopped · changes disabled/);
+  assert.doesNotMatch(html,/class="on"/);
+  assert.match(renderBadgeAutonomyPopout(agentPortfolio([])[0]),/Set per case/);
+  const unavailable=renderBadgeAutonomyPopout(paused,{unavailable:true});
+  assert.match(unavailable,/Saved limits could not be loaded/);
+  assert.doesNotMatch(unavailable,/data-badge-authority=/);
+  const fixture=agentPortfolio([{...cases[0],data_label:'development_fixture'}]).find(a=>a.stage==='outreach');
+  assert.doesNotMatch(renderBadgeAutonomyPopout(fixture),/data-badge-authority=/);
 });
 
 test('agent identity stays role-based for custom portraits, role symbols and every inspector', () => {
@@ -243,10 +282,10 @@ test('avatar colour follows selection without affecting case-specific authority'
  }
 });
 test('grouped connections retain setup uncertainty and test-only mailbox after refresh',()=>{
- assert.match(badgeConnectionSummary('research').html,/unknown/);
- assert.match(badgeConnectionSummary('research',{model_configured:true,search:{configured:false}}).html,/not set/);
+ assert.match(badgeConnectionSummary('research').title,/Status unavailable/);
+ assert.match(badgeConnectionSummary('research',{model_configured:true,search:{configured:false}}).title,/Not set up/);
  const mailbox=badgeConnectionSummary('outreach',{model_configured:true,mailbox:'sandbox'});
- assert.match(mailbox.html,/connection-plug/);assert.match(mailbox.html,/test/);
+ assert.match(mailbox.html,/connection-plug/);assert.doesNotMatch(mailbox.html.replace(/<[^>]*>/g,''),/\d|test|unknown/);
  assert.match(mailbox.title,/Test only/);assert.match(mailbox.title,/not a live connectivity test/);
 });
 test('each saved state has its own cue without granting execution or commitments',()=>{
@@ -260,6 +299,24 @@ test('each saved state has its own cue without granting execution or commitments
  const item={id:'one',updated_at:'old',context_fingerprint:'a',agent_activity:{research:{updated_at:'first'}}};
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,agent_activity:{research:{updated_at:'second'}}}));
  assert.notEqual(badgeCaseKey(item),badgeCaseKey({...item,context_fingerprint:'changed'}));
+});
+
+test('attention, stopped, ready and saved symbols expose distinct editable parts without changing work state',()=>{
+ const examples=[
+  [workExample('research','needs_buyer'),'Needs you','status-bell','status-bell-dot'],
+  [workExample('research','stopped'),'Stopped','status-stop-bars','status-stop-halo'],
+  [{...workExample('research'),current:null,assignments:[]},'Ready','status-ready-track','status-ready-arcs'],
+  [workExample('research','answer_ready'),'Saved','status-save-check','pathLength="1"']
+ ];
+ for(const [agent,label,...parts] of examples){
+  const html=renderAgentBadge(agent),status=html.match(/<strong class="work-label">([\s\S]*?)<\/strong>/)?.[1];
+  assert.equal(badgeWork(agent,false,workNow).label,label);
+  assert.match(html,new RegExp(`data-work-state="${label}"`));
+  assert.match(status,/class="status-drawing"[^>]*aria-hidden="true"/);
+  for(const part of parts)assert.ok(status.includes(part),`${label} includes ${part}`);
+  assert.match(status,new RegExp(`<span>${label}</span>`));
+  assert.doesNotMatch(html,/staff-badge is-working/);
+ }
 });
 
 test('below-chat context identifies saved work, keeps uncertainty and uses existing inspectors',()=>{
@@ -289,4 +346,50 @@ test('focused research opens visible conversations before a new-request composer
  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
  assert.doesNotMatch(inCase,/agent-conversation-lobby|agent-direct-form/);
  assert.match(inCase,/data-agent-conversations="research"/);
+});
+
+test('plug opens a local popout with its count and setup states, without navigation controls',()=>{
+ for(const agent of agentPortfolio(cases)){
+  const badge=renderAgentBadge(agent);
+  const control=badge.match(/<div class="badge-tools"[\s\S]*?<\/button>/)[0];
+  assert.match(control,/data-badge-popout="connections"/);
+  assert.match(control,/aria-controls="agent-badge-popout" aria-haspopup="dialog"/);
+  assert.doesNotMatch(control,/data-agent-info=| title=/);
+  const popout=renderBadgeConnectionsPopout(agent,{health:{model_configured:true,search:{configured:false},mailbox:'sandbox'}});
+  assert.match(popout,/id="badge-popout-heading"[^>]*>Connections/);
+  assert.match(popout,new RegExp(`class="badge-mode-hint">${['research','outreach'].includes(agent.stage)?2:1}<`));
+  assert.doesNotMatch(popout,/<details|<summary/);
+  assert.match(popout,/Configured/);
+  if(agent.stage==='research')assert.match(popout,/Not set up/);
+  if(agent.stage==='outreach')assert.match(popout,/Test only/);
+  assert.doesNotMatch(popout,/data-badge-settings|data-case=|data-badge-authority|href=/);
+ }
+ const unknown=renderBadgeConnectionsPopout(agentPortfolio([])[0],{error:'Setup <unavailable>'});
+ assert.match(unknown,/Status unavailable/);assert.match(unknown,/Setup &lt;unavailable&gt;/);
+ assert.equal(renderBadgeConnectionsPopout(null),'');
+});
+
+test('editable working limits reuse the existing versioned form, keeping purchase authority and advanced fields intact',()=>{
+ const record={...cases[0],completion:{minimum_qualified_suppliers:2,minimum_comparable_quotes:2}};
+ const html=renderBadgeAuthorityEditor(record);
+ assert.match(html,/id="badge-authority-form"/);assert.match(html,/Reason for change/);
+ assert.match(html,/name="allowed_action"/);assert.match(html,/name="operating_budget"/);
+ assert.match(html,/Working-limit sections/);assert.match(html,/Save v4/);
+ assert.doesNotMatch(html,/<details|<summary/);assert.match(html,/aria-label="About saving limits"/);
+ assert.doesNotMatch(html,/name="purchase_authority"|id="authority-form"/);
+ assert.match(renderBadgeAuthorityEditor(null),/Working limits are unavailable/);
+ const chooser=renderBadgeAutonomyPopout(agentPortfolio(cases)[0],{cases,caseId:'saved-case'});
+ assert.match(chooser,/value="saved-case" selected/);assert.match(chooser,/Photography &lt;brief&gt;/);
+ assert.deepEqual(['brief','research','outreach','qualification','comparison'].map(agentDisplayNumber),[1,2,3,4,5]);
+});
+
+test('compact working limits retain all fields across four fixed sections without nested disclosure',()=>{
+ const record={...cases[0],completion:{minimum_qualified_suppliers:2,minimum_comparable_quotes:2}};
+ for(const [stage,active] of [['brief','limits'],['research','limits'],['qualification','limits'],['outreach','actions'],['comparison','comparison']]){
+  const html=renderBadgeAuthorityEditor(record,stage);
+  assert.equal((html.match(/data-badge-limit-tab=/g)||[]).length,4);
+  assert.match(html,new RegExp(`data-badge-limit-tab="${active}"[^>]*aria-pressed="true"`));
+  for(const field of ['allowed_action','recipient_mode','allowed_recipients','max_follow_ups','max_negotiation_rounds','minimum_qualified_suppliers','minimum_comparable_quotes','operating_budget','price_weight','tco_years','tco_components','reason'])assert.ok(html.includes(`name="${field}"`),field);
+  assert.doesNotMatch(html,/<details|<summary|name="purchase_authority"/);
+ }
 });

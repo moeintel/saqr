@@ -1,4 +1,4 @@
-import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261016-review-fixes';
+import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261017-command-final';
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 

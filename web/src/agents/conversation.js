@@ -1,6 +1,6 @@
 import {workSymbol,renderSheetNavigation} from './working-sheet.js?v=20261011-icon-placement';
 import {badgeConnections} from './badges.js?v=20261011-icon-placement';
-import {replyIdentity,buyerIdentity} from './personas.js?v=20261011-working-sheet';
+import {replyIdentity,buyerIdentity} from './personas.js?v=20261017-command-final';
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
 // Escaping precedes the small formatting subset: model HTML is never executable.

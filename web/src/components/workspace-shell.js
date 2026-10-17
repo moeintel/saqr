@@ -42,22 +42,6 @@ export function renderWorkspaceNavigation({project=false}={}) {
         <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
         </button>
-        <div class="nav-label">
-          <span class="case-list-heading">CURRENT CASES <span id="case-count" class="count">0</span></span>
-        </div>
-        <select
-          id="mobile-case-select"
-          class="mobile-case-select"
-          aria-label="Saved sourcing case"
-        >
-          <option value="">Choose a case</option>
-        </select>
-        <nav
-          id="case-list"
-          class="case-list"
-          aria-label="Saved sourcing cases"
-        ></nav>
-        <button id="case-list-more" type="button" aria-controls="case-list" aria-expanded="false" hidden>Show more</button>
         <nav class="utility-nav" aria-label="Saqr tools">
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
@@ -95,7 +79,7 @@ export function renderWorkspaceHeader(options={}) {
 export function workspaceHeading(state,commandHeading={}) {
   const agent=state.agentName;
   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
-  if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Saved work remains available from the sidebar.'};
+  if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
   if (state.page==='case') return {eyebrow:'Saqr / Cases',title:currentTitle(state.current||{}),description:'Saved case · existing evidence, current state and buyer authority.'};
   if (state.page==='settings') {
     const def=settingsPages[state.settingsPage]||settingsPages.appearance;
@@ -112,14 +96,14 @@ export function syncWorkspaceHeader(root,heading) {
   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
   for (const [id,text] of Object.entries(fields)) {const node=root.getElementById(id);if(node&&node.textContent!==text)node.textContent=text;}
 }
-export function sidebarCaseView(cases=[],{expanded=false,currentId=null,error=null,project=false}={}) {
+export function currentCaseView(cases=[],{expanded=false,currentId=null,error=null,project=false,scenario=false}={}) {
   const remaining=Math.max(0,cases.length-5),open=Boolean(remaining&&expanded);
   const markup=(open?cases:cases.slice(0,5)).map(item=>{
     const work=workState(item),title=currentTitle(item),suppliers=item.supplier_count==null?'Suppliers not reported':`${item.supplier_count} suppliers`;
     const content=`<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)} · ${e(suppliers)}</small></span>`;
-    const attrs=`data-case="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
-    return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" ${attrs}>${content}</button>`;
-  }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Return to Command to retry.':'No saved cases yet.'}</p>`;
+    const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
+    return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
+  }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
   return {markup,count:error&&!cases.length?'Unavailable':cases.length,expanded:open,moreHidden:!remaining,moreText:open?'Show less':`Show more (${remaining})`};
 }
 export function requestHandoff(params) {return params.get('view')==='desk'&&params.get('request')==='new'&&!params.has('case');}

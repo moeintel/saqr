@@ -220,7 +220,8 @@ test("regional command presents recorded cases and the next real action", () => 
   });
   const html = renderSourcingDesk([item]);
   assert.equal(sourcingDeskHeading([item]).title,'Your sourcing work, in focus.');
-  assert.match(html, /Needs your attention/);
+  assert.match(html, /Current cases/);
+  assert.doesNotMatch(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);
   assert.match(html, /Sourcing Brief Agent/);
   assert.match(html, /Market Research Agent/);
