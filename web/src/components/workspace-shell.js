@@ -28,6 +28,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <span class="saqr-home-lockup">
             <span class="saqr-home-emblem"><img src="/src/assets/saqr-core-icon.png?v=20261010-elegant" alt="" width="38" height="32" /></span>
             <strong>Saqr</strong>
+            <small class="saqr-home-caption">Sourcing team</small>
           </span>
         </a><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button></div>
         <button id="sourcing-desk" class="desk-nav" type="button" aria-label="Command" title="Command">

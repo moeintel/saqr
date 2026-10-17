@@ -44,6 +44,7 @@ test('both complete brand blocks expose an accessible Home link and decorative i
   for (const markup of [renderWorkspaceNavigation(), renderWorkspaceNavigation({project:true})]) {
     assert.match(markup, /<a[^>]+data-brand-home[^>]+href="\/\?view=desk"[^>]+aria-label="Saqr home"/);
     assert.match(markup, /saqr-home-emblem[^>]*><img[^>]+alt=""/);
+    assert.match(markup, /<small class="saqr-home-caption">Sourcing team<\/small>/);
   }
 });
 

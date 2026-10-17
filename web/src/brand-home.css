@@ -4,7 +4,7 @@
 html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark'] { --saqr-logo-mark:color-mix(in srgb,var(--workspace-brand-accent,#742d3e) 55%,white);--saqr-wordmark-ink:color-mix(in srgb,var(--workspace-brand-ink,#173b57) 28%,white); }
 .navigation .sidebar-brand-row { display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:0;margin-top:12px;margin-bottom:10px;flex-shrink:0; }
 .navigation .saqr-home { display:grid;place-items:center;grid-column:1/-1;grid-row:1;min-width:0;width:100%;margin:0;padding:10px 34px;border:0;border-radius:4px;background:transparent;text-decoration:none;cursor:pointer; }
-.saqr-home,.pa-logo-preview,.command-brand-hero { --saqr-mark-ink:var(--saqr-logo-mark);--saqr-name-ink:var(--saqr-wordmark-ink); }
+.saqr-home,.pa-logo-preview,.command-brand-hero,.agent-orbit .team-center { --saqr-mark-ink:var(--saqr-logo-mark);--saqr-name-ink:var(--saqr-wordmark-ink); }
 .saqr-home-lockup { position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;width:128px;max-width:128px;min-height:56px;margin:0;background:transparent;text-align:center;text-transform:none;mix-blend-mode:normal;filter:none; }
 .saqr-home-lockup .saqr-home-emblem { position:relative;display:block;flex:0 0 37.886px;width:37.886px;height:32px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--saqr-mark-ink);box-shadow:none; }
 .saqr-home-lockup .saqr-home-emblem::before { content:'';position:absolute;left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
@@ -23,13 +23,13 @@ html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appear
 :is(html[data-workspace-logo='large'] .saqr-home,html[data-workspace-logo='reversed'] .saqr-home,.pa-logo-large,.pa-logo-reversed) .saqr-home-emblem::before { left:-7.4183px;top:-14.2695px;width:78.8312px;height:78.8312px; }
 
 /* This choice reverses only the logo pair, independently of the global palette swap. */
-:is(html[data-workspace-logo='reversed'] .saqr-home,html[data-workspace-logo='watermark-reversed'] .saqr-home,html[data-workspace-logo='reversed'] .command-brand-hero,html[data-workspace-logo='watermark-reversed'] .command-brand-hero,.pa-logo-reversed,.pa-logo-watermark-reversed) { --saqr-mark-ink:var(--saqr-wordmark-ink);--saqr-name-ink:var(--saqr-logo-mark); }
+:is(html[data-workspace-logo='reversed'] .saqr-home,html[data-workspace-logo='watermark-reversed'] .saqr-home,html[data-workspace-logo='reversed'] .command-brand-hero,html[data-workspace-logo='watermark-reversed'] .command-brand-hero,html[data-workspace-logo='reversed'] .agent-orbit .team-center,html[data-workspace-logo='watermark-reversed'] .agent-orbit .team-center,.pa-logo-reversed,.pa-logo-watermark-reversed) { --saqr-mark-ink:var(--saqr-wordmark-ink);--saqr-name-ink:var(--saqr-logo-mark); }
 
 /* Every collapsed treatment retains the same legible, exact Home symbol. */
 html[data-sidebar-mode='icons'] .navigation .sidebar-brand-row { grid-template-columns:1fr;gap:8px;justify-items:center; }
 html[data-sidebar-mode='icons'] .navigation .saqr-home { padding:6px; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup { width:37.886px;min-height:40px;background:transparent;mix-blend-mode:normal;filter:none; }
-html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup::after,html[data-sidebar-mode='icons'] .saqr-home strong { display:none; }
+html[data-sidebar-mode='icons'] .saqr-home .saqr-home-lockup::after,html[data-sidebar-mode='icons'] .saqr-home strong,html[data-sidebar-mode='icons'] .saqr-home .saqr-home-caption { display:none; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem { position:relative;display:block;left:auto;top:auto;flex-basis:37.886px;width:37.886px;height:32px;transform:none;opacity:1;filter:none;mix-blend-mode:normal; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::before { left:-4.396px;top:-8.456px;width:46.7148px;height:46.7148px;background:currentColor;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;-webkit-mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat; }
 html[data-sidebar-mode='icons'] .saqr-home .saqr-home-emblem::after { display:none; }
@@ -63,8 +63,16 @@ html .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-e
 
 /* Enlarge the navigation signature as one unit, retaining its chosen lockup. */
 html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup { transform:scale(1.18);transform-origin:center; }
-html .navigation .saqr-home .saqr-home-lockup strong { font-weight:700;color:color-mix(in srgb,var(--saqr-name-ink) 82%,var(--ink)); }
-html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--saqr-mark-ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent)); }
-html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--saqr-mark-ink) 30%,var(--paper)) 0%,color-mix(in srgb,var(--saqr-mark-ink) 13%,var(--paper)) 40%,color-mix(in srgb,var(--paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--saqr-mark-ink) 20%,var(--paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
-html .navigation .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--saqr-mark-ink) 38%,var(--paper)) 0%,color-mix(in srgb,var(--saqr-mark-ink) 20%,var(--paper)) 40%,color-mix(in srgb,var(--paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--saqr-mark-ink) 28%,var(--paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
+/* The former center signature now occupies the navigation brand slot. */
+html .navigation .saqr-home { --orbit-paper:var(--paper); }
+html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { position:absolute;left:50%;top:-11px;width:62px;height:62px;transform:translateX(-50%) scale(1.35); }
+html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { left:0;top:0;width:100%;height:100%; }
+html .navigation .saqr-home .saqr-home-lockup strong { position:absolute;left:50%;bottom:11px;transform:translateX(-50%);font:700 18.7px/1 SaqrWordmark,Georgia,serif;color:color-mix(in srgb,var(--saqr-name-ink) 70%,var(--ink));text-shadow:none; }
+.navigation .saqr-home .saqr-home-caption { position:absolute;left:0;bottom:0;width:100%;font:400 8.25px/1.2 SaqrIntroSans,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted); }
+html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { z-index:0;filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent)); }
+html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 30%,var(--orbit-paper)) 0%,color-mix(in srgb,var(--ink) 13%,var(--orbit-paper)) 40%,color-mix(in srgb,var(--orbit-paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--ink) 20%,var(--orbit-paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
 :is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { filter:drop-shadow(-.45px -.65px .4px #000a) drop-shadow(.55px .85px .3px #ffffff35); }
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduced-motion) .navigation .saqr-home .saqr-home-emblem::before { animation:saqr-signature-light 14s ease-in-out infinite!important; }
+}
+@keyframes saqr-signature-light { 0%,100% { background-position:0% 0%; } 50% { background-position:100% 100%; } }

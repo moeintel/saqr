@@ -15,7 +15,9 @@ test('final Compact placement fits the board and clears the engraved hub',()=>{
  }
  assert.equal(nodes[0].y,12,'the aligned top row uses the board top inset');assert.equal(nodes[1].y,nodes[0].y);assert.equal(nodes[1].y,nodes[3].y,'the first three cards align');
  assert.equal(height-(nodes[2].y+nodes[2].h),nodes[0].y,'top and bottom insets match');
- assert.equal(centerY,262.6,'the falcon stays at the approved height as the lower badges rise');
+ const gap=nodes[2].y-(nodes[0].y+nodes[0].h);
+ assert.ok(Math.abs(gap/146.8-.8)<1e-9,'the vertical row gap is reduced by 20%');
+ assert.ok(Math.abs(centerY-((nodes[0].y+nodes[0].h+nodes[2].y)/2+26))<1e-9,'the falcon keeps its approved offset while following the tighter rows');
 });
 test('final Compact has one live badge set and one connection per specialist',()=>{
  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
@@ -27,6 +29,8 @@ test('final Compact has one live badge set and one connection per specialist',()
   const paths=[...route[0].matchAll(/<path class="connection(?:-glow|-light)?" d="([^"]+)"/g)];
   assert.equal(paths.length,3,'each route has a base, a full-route aura and a fine highlight');
   assert.equal(new Set(paths.map(p=>p[1])).size,1,'the activation layers follow the existing route geometry');
+  const start=paths[0][1].match(/^M([\d.-]+) ([\d.-]+)/),{hubSize,centerY}=orbitGeometry();
+  assert.ok(Math.abs(Math.hypot(Number(start[1])-968/2,Number(start[2])-centerY)-hubSize/2)<1e-9,'every connector starts on the current circle edge');
   assert.doesNotMatch(route[0],/connection-trail|connection-core|pathLength/,'no travelling capsule remains');
   const borders=[...route[0].matchAll(/<rect class="badge-border (connection(?:-glow|-light)?)" ([^>]+)\/>/g)];
   assert.deepEqual(borders.map(b=>b[1]),['connection','connection-glow','connection-light'],'each border uses the exact connector layers');
@@ -37,6 +41,8 @@ test('final Compact has one live badge set and one connection per specialist',()
  }
  for(let role=1;role<=5;role++)assert.equal((html.match(new RegExp(`class="orbit-route" data-role="${role}"`,'g'))||[]).length,1);
  assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
+ assert.match(html,/<span class="team-word">Saqr<\/span>/);
+ assert.doesNotMatch(html,/<small>Sourcing team<\/small>/,'the stacked caption moves to the navigation signature');
 });
 test('lower badges stay symmetric and connector endpoints follow their inner edges',()=>{
  const {nodes}=orbitGeometry(),left=nodes[2],right=nodes[4];
