@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {orbitGeometry,renderAgentOrbit} from '../src/agents/orbit.js';
+import {orbitGeometry,renderAgentOrbit,mountAgentOrbit} from '../src/agents/orbit.js';
 import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
 
@@ -31,6 +31,47 @@ test('final Compact has one live badge set and one connection per specialist',()
  }
  for(let role=1;role<=5;role++)assert.equal((html.match(new RegExp(`class="orbit-route" data-role="${role}"`,'g'))||[]).length,1);
  assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
+});
+test('lower badges stay symmetric and connector endpoints follow their inner edges',()=>{
+ const {nodes}=orbitGeometry(),left=nodes[2],right=nodes[4];
+ assert.ok(Math.abs(left.cx+right.cx-968)<1e-9,'the lower pair stays centered around the falcon');
+ assert.equal(left.y,right.y);
+ const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
+ for(const [node,side] of [[left,'right'],[right,'left']]){
+  const route=html.match(new RegExp(`<g class="orbit-route" data-role="${node.i+1}"[\\s\\S]*?<\\/g>`))[0];
+  const endpoint=[...route.match(/<path class="connection" d="([^"]+)"/)[1].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].at(-1);
+  const edge=side==='right'?node.x+node.w:node.x;
+  assert.ok(Math.abs(Math.abs(Number(endpoint[1])-edge)-5)<1e-9,'the connector keeps a small gap from its badge');
+  assert.ok(Number(endpoint[2])>=node.y&&Number(endpoint[2])<=node.y+node.h,'the endpoint remains beside its badge');
+ }
+});
+test('pointer exit restores the focused specialist color and cleanup removes the handlers',()=>{
+ const listeners=new Map(),styles=new Map(),classes=new Set();
+ const classList=set=>({toggle(name,on){if(on)set.add(name);else set.delete(name);}});
+ const routes=Array.from({length:5},(_,i)=>({dataset:{role:String(i+1)},classes:new Set()}));
+ for(const route of routes)route.classList=classList(route.classes);
+ const board={classList:classList(classes),style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:()=>null,querySelectorAll:()=>routes,addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:(name,handler)=>{assert.equal(listeners.get(name),handler);listeners.delete(name);}};
+ const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport};
+ const previous=globalThis.ResizeObserver;let disconnected=false;
+ globalThis.ResizeObserver=class{constructor(callback){this.callback=callback;}observe(){this.callback();}disconnect(){disconnected=true;}};
+ const badge=stage=>({closest:()=>({dataset:{agentStage:stage}})});
+ try{
+  const cleanup=mountAgentOrbit(scope);
+  listeners.get('focusin')({type:'focusin',target:badge('qualification')});
+  assert.equal(styles.get('--active-color'),'var(--role-qualification)');
+  listeners.get('pointerover')({type:'pointerover',target:badge('research')});
+  assert.equal(styles.get('--active-color'),'var(--role-research)');
+  listeners.get('pointerout')({type:'pointerout',relatedTarget:null});
+  assert.equal(styles.get('--active-color'),'var(--role-qualification)');
+  assert.ok(classes.has('has-focus'));
+  assert.deepEqual(routes.filter(r=>r.classes.has('is-focused')).map(r=>r.dataset.role),['3']);
+  listeners.get('pointerover')({type:'pointerover',target:{closest:()=>null}});
+  assert.equal(styles.get('--active-color'),'var(--role-qualification)');
+  listeners.get('focusout')({type:'focusout',relatedTarget:null});
+  assert.ok(!classes.has('has-focus'));
+  assert.ok(routes.every(r=>!r.classes.has('is-focused')));
+  cleanup();assert.ok(disconnected);assert.equal(listeners.size,0);
+ }finally{globalThis.ResizeObserver=previous;}
 });
 test('approved badge order keeps steps, original role captions and actionable saved figures',()=>{
  const steps=['Define','Explore','Qualify','Engage','Decide'];

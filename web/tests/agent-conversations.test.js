@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentConversation,renderAgentHeader,renderAgentPanel,AGENTS} from '../src/agents/workspace.js';
-import {PERSONAS,personaFor,personaDialog} from '../src/agents/personas.js';
+import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
 const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
 test('each agent expands a natural-language workspace inside Command with one roster',()=>{
  for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/New conversation/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.match(html,/agent-workspace-nav/);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
@@ -23,6 +23,25 @@ test('personas remain optional and never replace a specialist role name',()=>{
  assert.match(renderAgentHeader(data,'brief',values),/saqr-reem.webp/);
  assert.match(renderAgentHeader(data,'brief',values),/Sourcing Brief Agent/);
  assert.match(personaDialog(AGENTS[0],values),/data-persona-choice="gen-2"[^>]+aria-pressed="true"/);
+});
+
+test('compact avatar edges follow the selected cutout across roles and leave other portraits unchanged',()=>{
+ for(const stage of AGENTS.map(agent=>agent.stage)){
+  for(const [selection,edge] of [['gen-6','flat'],['gen-7','flat'],['gen-9','flat'],['gen-11','flat'],['gen-5','natural']]){
+   const values={agent_personas:{[stage]:selection}};
+   const html=agentAvatar(stage,values,'compact-photo');
+   assert.match(html,new RegExp(`data-avatar-edge="${edge}"`));
+   assert.ok(html.includes(personaFor(stage,values).src));
+   const inset=Number(html.match(/--avatar-bottom-inset:([^;"]+)/)?.[1]);
+   assert.ok(Number.isFinite(inset)&&inset>=0&&inset<.1);
+   if(selection==='gen-6')assert.equal(inset,13/267);
+   const leftInset=Number(html.match(/--avatar-left-inset:([^;"]+)/)?.[1]);
+   assert.ok(Number.isFinite(leftInset)&&leftInset>0&&leftInset<.1);
+   if(selection==='gen-7')assert.equal(leftInset,8/267);
+   assert.doesNotMatch(agentAvatar(stage,values,'reply-avatar'),/data-avatar-edge|--avatar-(?:bottom|left)-inset/);
+  }
+  assert.doesNotMatch(agentAvatar(stage,{agent_personas:{[stage]:'role'}},'compact-photo'),/data-avatar-edge|--avatar-(?:bottom|left)-inset/);
+ }
 });
 
 test('inline agent panel reuses the saved case host without a second launcher',()=>{

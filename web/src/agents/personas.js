@@ -1,21 +1,22 @@
 import { escapeHtml as e } from '../comparisons/table.js';
 
+// Cutout padding is a fraction of native image width; only compact badges use it.
 export const PERSONAS=[
-  {id:'gen-2',name:'Reem',stage:'brief',role:'Sourcing Brief',src:'/src/assets/personas/saqr-reem.webp'},
-  {id:'gen-1',name:'Emma',stage:'research',role:'Market Research',src:'/src/assets/personas/saqr-emma.webp'},
-  {id:'gen-3',name:'Alex',stage:'qualification',role:'Qualification',src:'/src/assets/personas/saqr-alex.webp'},
-  {id:'gen-4',name:'Moe',stage:'outreach',role:'Outreach & Negotiation',src:'/src/assets/personas/saqr-moe.webp'},
-  {id:'gen-5',name:'Ethan',stage:'comparison',role:'Commercial Intelligence',src:'/src/assets/personas/saqr-ethan.webp'},
-  {id:'gen-6',name:'Rashid',role:'Emirati man',src:'/src/assets/personas/saqr-rashid.webp'},
-  {id:'gen-7',name:'Maryam',role:'Emirati woman',src:'/src/assets/personas/saqr-maryam.webp'},
-  {id:'gen-8',name:'Karim',role:'Levantine man',src:'/src/assets/personas/saqr-karim.webp'},
-  {id:'gen-9',name:'Dima',role:'Levantine woman',src:'/src/assets/personas/saqr-dima.webp'},
-  {id:'gen-10',name:'Aisha',role:'Oxblood jacket',src:'/src/assets/personas/saqr-aisha.webp'},
-  {id:'gen-11',name:'Sophia',role:'Slate hijab',src:'/src/assets/personas/saqr-sophia.webp'},
-  {id:'gen-12',name:'Khalid',role:'Blond hair',src:'/src/assets/personas/saqr-khalid.webp'},
-  {id:'gen-13',name:'Adnan',role:'Dark hair',src:'/src/assets/personas/saqr-adnan.webp'},
-  {id:'gen-14',name:'Priya',role:'Copper tailoring',src:'/src/assets/personas/saqr-priya.webp'},
-  {id:'gen-15',name:'Kenji',role:'Graphite detail',src:'/src/assets/personas/saqr-kenji.webp'},
+  {id:'gen-2',name:'Reem',stage:'brief',role:'Sourcing Brief',src:'/src/assets/personas/saqr-reem.webp',bottomInset:5/267,leftInset:8/267},
+  {id:'gen-1',name:'Emma',stage:'research',role:'Market Research',src:'/src/assets/personas/saqr-emma.webp',bottomInset:1/267,leftInset:6/267},
+  {id:'gen-3',name:'Alex',stage:'qualification',role:'Qualification',src:'/src/assets/personas/saqr-alex.webp',bottomInset:6/267,leftInset:6/267},
+  {id:'gen-4',name:'Moe',stage:'outreach',role:'Outreach & Negotiation',src:'/src/assets/personas/saqr-moe.webp',bottomInset:2/267,leftInset:3/267},
+  {id:'gen-5',name:'Ethan',stage:'comparison',role:'Commercial Intelligence',src:'/src/assets/personas/saqr-ethan.webp',bottomInset:3/267,leftInset:3/267},
+  {id:'gen-6',name:'Rashid',role:'Emirati man',src:'/src/assets/personas/saqr-rashid.webp',bottomEdge:'flat',bottomInset:13/267,leftInset:6/267},
+  {id:'gen-7',name:'Maryam',role:'Emirati woman',src:'/src/assets/personas/saqr-maryam.webp',bottomEdge:'flat',leftInset:8/267},
+  {id:'gen-8',name:'Karim',role:'Levantine man',src:'/src/assets/personas/saqr-karim.webp',bottomInset:3/267,leftInset:2/267},
+  {id:'gen-9',name:'Dima',role:'Levantine woman',src:'/src/assets/personas/saqr-dima.webp',bottomEdge:'flat',leftInset:7/267},
+  {id:'gen-10',name:'Aisha',role:'Oxblood jacket',src:'/src/assets/personas/saqr-aisha.webp',bottomInset:3/267,leftInset:6/267},
+  {id:'gen-11',name:'Sophia',role:'Slate hijab',src:'/src/assets/personas/saqr-sophia.webp',bottomEdge:'flat',leftInset:7/267},
+  {id:'gen-12',name:'Khalid',role:'Blond hair',src:'/src/assets/personas/saqr-khalid.webp',bottomInset:4/267,leftInset:2/267},
+  {id:'gen-13',name:'Adnan',role:'Dark hair',src:'/src/assets/personas/saqr-adnan.webp',bottomInset:4/267,leftInset:4/267},
+  {id:'gen-14',name:'Priya',role:'Copper tailoring',src:'/src/assets/personas/saqr-priya.webp',bottomInset:4/267,leftInset:6/267},
+  {id:'gen-15',name:'Kenji',role:'Graphite detail',src:'/src/assets/personas/saqr-kenji.webp',bottomInset:5/267,leftInset:5/267},
 ];
 const symbols={brief:'✎',research:'◎',qualification:'✓',outreach:'↗',comparison:'≋'};
 export function personaFor(stage,values={}) {
@@ -29,7 +30,9 @@ export function avatarContent(stage,values={}) {
   return persona?`<img src="${persona.src}" alt="" loading="lazy" width="48" height="48">`:`<span aria-hidden="true">${symbols[stage]||'◎'}</span>`;
 }
 export function agentAvatar(stage,values={},className='') {
-  return `<span class="specialist-avatar ${e(className)}" data-agent-avatar="${e(stage)}">${avatarContent(stage,values)}</span>`;
+  const portrait=className==='compact-photo'?personaFor(stage,values):null;
+  const edge=portrait?` data-avatar-edge="${portrait.bottomEdge||'natural'}" style="--avatar-bottom-inset:${portrait.bottomInset||0};--avatar-left-inset:${portrait.leftInset||0}"`:'';
+  return `<span class="specialist-avatar ${e(className)}" data-agent-avatar="${e(stage)}"${edge}>${avatarContent(stage,values)}</span>`;
 }
 export function personaDialog(agent,values={},compact=false) {
   const selected=personaFor(agent.stage,values)?.id||'role';
