@@ -1,19 +1,18 @@
 /* Final Compact sourcing network. Desktop presentation. */
-@property --badge-rim-angle{syntax:"<angle>";inherits:false;initial-value:35deg}
 .agent-orbit-viewport{--orbit-paper:var(--paper);position:relative;width:100%;max-width:1100px;margin:0 auto 20px;overflow:hidden;border:1px solid #d1c8b6;border-radius:20px;background:var(--orbit-paper);box-shadow:0 18px 46px #19314008,inset 0 1px 0 #fffdf750}
 .agent-orbit{--orbit-scale:1;--active-color:#957e5c;position:relative;width:968px;height:calc(var(--orbit-height)*var(--orbit-scale));font-family:SaqrIntroSans,Arial,sans-serif}
 /* Badges use their own role; the falcon uses the currently focused connector. */
 .agent-orbit,.agent-orbit .staff-badge{--agent-active-ink:color-mix(in srgb,color-mix(in srgb,var(--role-base,var(--active-color)) 80%,var(--ink)) 90%,#fffdf7)}
 .agent-orbit>.orbit-layer,.agent-orbit>.staff-grid{position:absolute;left:0;top:0;width:968px;height:var(--orbit-height);transform:scale(var(--orbit-scale));transform-origin:top left}
 .agent-orbit>.staff-grid{display:block;gap:0;pointer-events:none}
-.agent-orbit .orbit-layer{pointer-events:none}
+.agent-orbit .orbit-layer{pointer-events:none;z-index:4}
 .agent-orbit .orbit-node{position:absolute;left:var(--node-x);top:var(--node-y);width:218.4px;height:151.2px;pointer-events:auto}
 .agent-orbit .orbit-network{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 /* One quiet line per specialist; interaction activates the full route. */
-.agent-orbit .orbit-route{--route-rest:color-mix(in srgb,var(--ink) 14%,var(--orbit-paper))}
+.agent-orbit .orbit-route{--route-rest:color-mix(in srgb,var(--ink) 14%,var(--orbit-paper));--connection-ink:color-mix(in srgb,var(--route-color) 80%,var(--ink))}
 .agent-orbit .connection{fill:none;stroke:var(--route-rest);stroke-width:1;stroke-linecap:round;transition:stroke .3s,opacity .3s,stroke-width .3s}
 .agent-orbit .connection-glow{fill:none;stroke:var(--route-color);stroke-width:4;stroke-linecap:round;filter:blur(1.5px);opacity:0}
-.agent-orbit .connection-light{fill:none;stroke:color-mix(in srgb,var(--route-color) 80%,var(--ink));stroke-width:1.4;stroke-linecap:round;opacity:0}
+.agent-orbit .connection-light{fill:none;stroke:var(--connection-ink);stroke-width:1.4;stroke-linecap:round;opacity:0}
 .agent-orbit :is(.connection,.connection-glow,.connection-light){stroke-linejoin:miter;stroke-miterlimit:2}
 .agent-orbit .port{fill:var(--orbit-paper);stroke:var(--route-rest);stroke-width:1.1;transition:stroke .3s,fill .3s}
 .agent-orbit.has-focus .orbit-route:not(.is-focused) .connection{opacity:.45}
@@ -21,21 +20,22 @@
 .agent-orbit .orbit-route.is-focused .port{stroke:var(--route-color);fill:color-mix(in srgb,var(--route-color) 30%,var(--orbit-paper))}
 /* A shallow circular impression in the same material as the board. */
 .agent-orbit .team-center{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;border:1px solid color-mix(in srgb,var(--ink) 16%,var(--orbit-paper));border-radius:50%;background:radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--orbit-paper) 85%,var(--white)),var(--orbit-paper) 63%,color-mix(in srgb,var(--ink) 4%,var(--orbit-paper)));box-shadow:inset 0 2px 5px color-mix(in srgb,var(--ink) 7%,transparent),inset 0 -1px 1px color-mix(in srgb,var(--white) 65%,transparent);transition:border-color .4s}
-.agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 35%,var(--orbit-paper))}
+/* A shallow inner groove catches light along the lower edge. */
+.agent-orbit .team-center::before{content:'';position:absolute;inset:2px;border-radius:inherit;border:.7px solid color-mix(in srgb,var(--ink) 13%,var(--orbit-paper));box-shadow:0 -1px 1px #071b251a,0 1px .75px #fffdf7a6,inset 0 .75px 1px #071b2514;pointer-events:none}
+.agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 35%,var(--orbit-paper));background:radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--agent-active-ink) 3%,color-mix(in srgb,var(--orbit-paper) 85%,var(--white))),color-mix(in srgb,var(--agent-active-ink) 3%,var(--orbit-paper)) 63%,color-mix(in srgb,var(--agent-active-ink) 5%,var(--orbit-paper)))}
 .agent-orbit .hub-seal{position:absolute;left:8%;top:-1%;width:84%;height:84%;filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent))}
 .agent-orbit .hub-seal::before{content:'';position:absolute;inset:0;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 30%,var(--orbit-paper)) 0%,color-mix(in srgb,var(--ink) 13%,var(--orbit-paper)) 40%,color-mix(in srgb,var(--orbit-paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--ink) 20%,var(--orbit-paper)) 70%);background-size:230% 230%;background-position:0% 0%}
 /* The engraved falcon reflects the same active ink as its connector. */
 .agent-orbit .hub-seal::after{content:'';position:absolute;inset:0;pointer-events:none;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat;color:var(--agent-active-ink);background:linear-gradient(145deg,currentColor 0%,color-mix(in srgb,currentColor 40%,var(--orbit-paper)) 38%,color-mix(in srgb,currentColor 18%,var(--white)) 52%,currentColor 64%,color-mix(in srgb,currentColor 55%,var(--orbit-paper)) 100%);background-size:230% 230%;background-position:0% 0%;filter:drop-shadow(0 0 1.8px color-mix(in srgb,currentColor 24%,transparent));opacity:0}
 .agent-orbit.has-focus .hub-seal::after{opacity:.84}
-.agent-orbit .team-center .team-word{position:absolute;bottom:17%;font:500 15px/1 SaqrWordmark,Georgia,serif;letter-spacing:.16em;color:color-mix(in srgb,var(--ink) 55%,var(--orbit-paper));padding-left:.16em}
-.agent-orbit .team-center small{position:absolute;bottom:8%;font:400 7px/1.2 SaqrIntroSans,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.agent-orbit .team-center .team-word{position:absolute;bottom:23%;font:700 17px/1 SaqrWordmark,Georgia,serif;letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 55%,var(--orbit-paper));padding-left:0}
+.agent-orbit .team-center small{position:absolute;bottom:14%;font:400 7.5px/1.2 SaqrIntroSans,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* Narrow desktop canvas before the shared 140% scale. */
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:156px;height:108px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;outline:.5px solid color-mix(in srgb,var(--badge-stat-ink) 13%,var(--orbit-paper));outline-offset:-.5px;border-radius:10px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--white) 18%,var(--orbit-paper)),var(--orbit-paper) 48%,color-mix(in srgb,var(--badge-stat-ink) 2.5%,var(--orbit-paper)))!important;box-shadow:0 3px 9px -8px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--white) 25%,transparent)!important;transform:none!important;transition:none!important;--status-ink:#315b86}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge{position:relative;display:block!important;box-sizing:border-box;width:156px;height:108px;min-width:0;padding:0!important;margin:0!important;zoom:1.4;overflow:visible;isolation:auto;border:0!important;outline:0!important;border-radius:10px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--white) 18%,var(--orbit-paper)),var(--orbit-paper) 48%,color-mix(in srgb,var(--badge-stat-ink) 2.5%,var(--orbit-paper)))!important;box-shadow:0 3px 9px -8px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--white) 25%,transparent)!important;transform:none!important;transition:none!important;--status-ink:#315b86}
 /* Quiet paper depth; the role tint appears gradually on interaction. */
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{content:'';position:absolute;inset:0;width:auto;height:auto;display:block;pointer-events:none;z-index:0;border-radius:inherit;opacity:0;background:linear-gradient(145deg,color-mix(in srgb,var(--white) 32%,var(--orbit-paper)),var(--orbit-paper) 45%,color-mix(in srgb,var(--badge-stat-ink) 5%,var(--orbit-paper)));box-shadow:0 8px 16px -14px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 0 0 .5px color-mix(in srgb,var(--badge-stat-ink) 14%,var(--orbit-paper)),inset 0 1px 0 color-mix(in srgb,var(--white) 38%,transparent)}
-/* A fine reflected light follows the rim, leaving the paper surface clear. */
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::after{content:'';position:absolute;inset:0;width:auto;height:auto;box-sizing:border-box;padding:.75px;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;background:conic-gradient(from var(--badge-rim-angle),color-mix(in srgb,var(--badge-stat-ink) 27%,transparent) 0deg,color-mix(in srgb,var(--badge-stat-ink) 55%,transparent) 85deg,color-mix(in srgb,var(--badge-stat-ink) 55%,var(--white)) 110deg,color-mix(in srgb,var(--badge-stat-ink) 70%,transparent) 135deg,color-mix(in srgb,var(--badge-stat-ink) 27%,transparent) 195deg 245deg,color-mix(in srgb,var(--badge-stat-ink) 45%,transparent) 280deg,color-mix(in srgb,var(--badge-stat-ink) 35%,var(--white)) 315deg,color-mix(in srgb,var(--badge-stat-ink) 27%,transparent) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;box-shadow:none;transform:none!important;animation:none!important}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-expanded=true]))::after{opacity:.9}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::before{content:'';position:absolute;inset:0;width:auto;height:auto;display:block;pointer-events:none;z-index:0;border-radius:inherit;opacity:0;background:linear-gradient(145deg,color-mix(in srgb,var(--white) 32%,var(--orbit-paper)),var(--orbit-paper) 45%,color-mix(in srgb,var(--badge-stat-ink) 5%,var(--orbit-paper)));box-shadow:0 8px 16px -14px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 1px 0 color-mix(in srgb,var(--white) 38%,transparent)}
+/* Borders live in the connector SVG; suppress the legacy CSS rim. */
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::after{display:none!important}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#276746}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Stopped]{--status-ink:#9b4845}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state='Needs you']{--status-ink:#7a4d0b}
@@ -62,8 +62,8 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
 /* Unknown figures use the existing compact type scale to reserve space for the wider dash. */
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics[aria-label*="—"]{--metric-extra-digits:max(1,calc(var(--metric-digits,1) - 1))}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item{display:flex;align-items:baseline;flex-wrap:nowrap;gap:1.5px;min-width:0;white-space:nowrap}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 clamp(6.2px,calc(11.5px - 2.5px * var(--metric-extra-digits)),11.5px)/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);font-variant-numeric:tabular-nums}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 clamp(4.2px,calc(5.25px - .6px * var(--metric-extra-digits)),5.25px)/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-value{display:block;flex:none;font:400 clamp(6.2px,calc(11.5px - 2.5px * var(--metric-extra-digits)),11.5px)/1 BadgeLilita,Arial,sans-serif;letter-spacing:-.04em;color:var(--badge-stat-ink);opacity:.35;font-variant-numeric:tabular-nums}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .metric-item>span{font:400 clamp(5px,calc(6.25px - .6px * var(--metric-extra-digits)),6.25px)/1.3 SaqrIntroSans,Arial,sans-serif;white-space:nowrap;text-align:left;color:var(--ink)}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption{grid-row:2;width:75px;margin:0;padding:0;white-space:nowrap;font:400 7.5px/1.3 BadgeLilita,Arial,sans-serif;letter-spacing:-.12px;text-transform:none;color:color-mix(in srgb,var(--badge-stat-ink) 80%,var(--orbit-paper));text-align:left}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-caption>span{display:block}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-detail-row{position:absolute;left:60px;top:91px;width:92px;height:13px;min-height:13px;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:1fr;align-items:end;column-gap:4px;font:400 5px/1.4 SaqrIntroSans,Arial,sans-serif;z-index:3}
@@ -95,8 +95,6 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit :is(.avatar-edit-icon,.badge-tools>button,.badge-autonomy):active svg{filter:drop-shadow(0 0 .6px currentColor)}
 @media(prefers-reduced-motion:no-preference){
  html:not(.reduced-motion) .agent-orbit .staff-badge::before{transition:opacity 180ms ease!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge::after{transition:opacity 200ms ease!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-expanded=true]))::after{animation:badge-rim-shine 6s linear infinite!important}
  html:not(.reduced-motion) .agent-orbit :is(.compact-id b,.compact-title,.metric-value){transition:color 180ms ease,opacity 180ms ease}
  /* A single activation, then a steady focused line. No object travels along the path. */
  html:not(.reduced-motion) .agent-orbit .orbit-route.is-focused .connection-light{animation:connection-activate 1.8s cubic-bezier(.2,.65,.3,1) 1 both!important}
@@ -106,7 +104,6 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
  html:not(.reduced-motion) .agent-orbit .hub-seal::after{transition:opacity 280ms ease,color 280ms ease}
  html:not(.reduced-motion) .agent-orbit.has-focus .hub-seal::after{animation:seal-activate 1.8s cubic-bezier(.2,.65,.3,1) 1 both!important}
 }
-@keyframes badge-rim-shine{from{--badge-rim-angle:35deg}to{--badge-rim-angle:395deg}}
 @keyframes connection-activate{0%{opacity:0}24%{opacity:.88}52%{opacity:.55}100%{opacity:.24}}
 @keyframes connection-aura{0%,100%{opacity:0}22%{opacity:.2}48%{opacity:.1}}
 @keyframes connection-acknowledge{0%,28%{opacity:.6;stroke-width:1.1;fill:var(--orbit-paper)}55%{opacity:1;stroke-width:1.7;fill:color-mix(in srgb,var(--route-color) 65%,var(--orbit-paper))}100%{opacity:1;stroke-width:1.1;fill:color-mix(in srgb,var(--route-color) 30%,var(--orbit-paper))}}

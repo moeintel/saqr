@@ -60,3 +60,11 @@ html .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-e
 :is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem {
   filter:drop-shadow(-1px -1.2px .5px #000c) drop-shadow(.4px .6px .2px #ffffff33);
 }
+
+/* Enlarge the navigation signature as one unit, retaining its chosen lockup. */
+html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup { transform:scale(1.18);transform-origin:center; }
+html .navigation .saqr-home .saqr-home-lockup strong { font-weight:700;color:color-mix(in srgb,var(--saqr-name-ink) 82%,var(--ink)); }
+html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--saqr-mark-ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent)); }
+html .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--saqr-mark-ink) 30%,var(--paper)) 0%,color-mix(in srgb,var(--saqr-mark-ink) 13%,var(--paper)) 40%,color-mix(in srgb,var(--paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--saqr-mark-ink) 20%,var(--paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
+html .navigation .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-emblem::before { background:linear-gradient(145deg,color-mix(in srgb,var(--saqr-mark-ink) 38%,var(--paper)) 0%,color-mix(in srgb,var(--saqr-mark-ink) 20%,var(--paper)) 40%,color-mix(in srgb,var(--paper) 88%,var(--white)) 53%,color-mix(in srgb,var(--saqr-mark-ink) 28%,var(--paper)) 70%);background-size:230% 230%;background-position:0% 0%; }
+:is(html[data-appearance='dark']:not([data-shell-appearance]),html[data-shell-appearance='dark']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { filter:drop-shadow(-.45px -.65px .4px #000a) drop-shadow(.55px .85px .3px #ffffff35); }
