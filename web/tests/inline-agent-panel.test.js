@@ -18,7 +18,7 @@ test('each agent expands inside the shared agents canvas with one collapse actio
     const html=renderSourcingDesk([],{agent:stage});
     assert.match(html,/class="agent-orbit-viewport" data-agent-view="workspace"/);
     assert.ok(html.indexOf('class="agent-orbit-viewport"')<html.indexOf('id="command-agent-panel"'));
-    assert.match(html,/id="command-agent-panel"[\s\S]*?<\/section><\/div><\/section>\s*<h2 class="command-section-title command-map-title">/);
+    assert.match(html,/id="command-agent-panel"[\s\S]*?<\/section><\/div><span id="agent-transition-announcement"[^>]*><\/span><\/section>\s*<h2 class="command-section-title command-map-title">/);
     assert.ok(html.indexOf('id="command-agent-panel"')<html.indexOf('class="command-dashboard"'));
     for(const [caseOpen,entry,expected] of [[false,'lobby','lobby'],[false,'new','new'],[true,'lobby','case']]){
       const panel=renderAgentPanel([],stage,{},caseOpen,entry);
@@ -198,14 +198,17 @@ test('live badges travel through the original board before the incoming workspac
  const animate=name=>(frames,options)=>{steps.push({name,view:frame.dataset.agentView,phase:frame.dataset.agentTransfer,frames,options});return{finished:Promise.resolve().then(()=>steps.push({finished:name})),cancel:()=>steps.push({cancel:name})};};
  const path=(name,glow=false)=>({classList:{contains:()=>glow},getTotalLength:()=>240,animate:animate(name)});
  const oldPaths=[path('old-light'),path('old-glow',true)],newPaths=[path('new-light'),path('new-glow',true)];
- const ring={animate:animate('ring')},layer={style:{left:'',top:''},animate:animate('layer')},board={querySelector:selector=>selector==='.orbit-layer'?layer:selector==='.hub-transition-ring'?ring:selector.includes('data-role=\"1\"')?{querySelectorAll:()=>[oldPaths[0]],querySelector:()=>({animate:animate('old-port')})}:selector.includes('data-role=\"2\"')?{querySelectorAll:()=>[newPaths[0]],querySelector:()=>({animate:animate('new-port')})}:null,getBoundingClientRect:()=>({left:100,top:100})};
+ const label={textContent:''},announcement={textContent:''},ring={animate:animate('ring')};
+ const feedback={hidden:true,style:{setProperty(){},removeProperty(){}},querySelector:s=>s==='.hub-transition-label'?label:ring,animate:animate('feedback')};
+ const layer={style:{left:'',top:''},animate:animate('layer')},board={querySelector:selector=>selector==='.orbit-layer'?layer:selector==='.hub-transition-ring'?ring:selector.includes('data-role=\"1\"')?{querySelectorAll:()=>[oldPaths[0]],querySelector:()=>({animate:animate('old-port')})}:selector.includes('data-role=\"2\"')?{querySelectorAll:()=>[newPaths[0]],querySelector:()=>({animate:animate('new-port')})}:null,getBoundingClientRect:()=>({left:100,top:100})};
  const nodes=Array.from({length:5},(_,i)=>({parentElement:{},animate:animate(`badge-${i}`),getBoundingClientRect:()=>frame.dataset.agentView==='roster'?{left:100+i*200,top:200,width:220,height:150}:{left:200+i*150,top:100,width:140,height:104}}));
- const frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:()=>board,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({height:frame.dataset.agentView==='workspace'?900:460,left:0,top:100}),animate:animate('frame')};
+ const frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({height:frame.dataset.agentView==='workspace'?900:460,left:0,top:100}),animate:animate('frame')};
  const panel={animate:animate('panel'),draft},desk={querySelector:()=>frame,querySelectorAll:()=>[]};
- const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel},{getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
+ const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
+ assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Market Research…');assert.equal(announcement.textContent,label.textContent);
  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
  assert.equal(outward.length,5);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
  assert.ok(outward.slice(0,3).every(item=>item.options.delay===160));assert.ok(outward.slice(3).every(item=>item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
@@ -233,6 +236,8 @@ test('live badges travel through the original board before the incoming workspac
  const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(5);
  assert.equal(inward.length,5);assert.ok(inward.slice(3).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
  assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,380);
+ const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,840,'feedback lasts until the reveal ends');
+ assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
  assert.equal(frame.dataset.agentView,'workspace');assert.equal(frame.inert,false);assert.equal(frame.style.overflow,'visible');assert.equal(frame.dataset.agentMotion,undefined);assert.equal(frame.dataset.agentTransfer,undefined);assert.equal(frame.dataset.transferDestination,undefined);assert.equal(frame.dataset.transferSource,undefined);assert.equal(panel.draft,draft);
  steps.length=0;frame.dataset.agentView='roster';ctx.h.state.deskAgent='all';
  const firstOpen=await ctx.h.foldAgentWorkspace({target:'research'});
@@ -240,6 +245,7 @@ test('live badges travel through the original board before the incoming workspac
  assert.equal(steps.find(item=>item.name==='new-light').options.duration,1100);
  frame.dataset.agentView='workspace';ctx.h.state.deskAgent='research';await firstOpen.open();
  steps.length=0;const fullView=await ctx.h.foldAgentWorkspace();
+ assert.equal(label.textContent,'Returning to all agents…');assert.equal(feedback.hidden,false);
  ctx.h.state.agentRosterVisible=true;fullView.cancel();
  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.inert,false);assert.equal(frame.dataset.agentMotion,undefined);assert.equal(frame.dataset.agentTransfer,undefined);assert.equal(frame.dataset.transferDestination,undefined);assert.equal(frame.dataset.transferSource,undefined);assert.equal(panel.draft,draft);
  steps.length=0;ctx.h.state.reducedMotion=true;assert.equal(await ctx.h.foldAgentWorkspace(),undefined);assert.equal(steps.length,0);assert.equal(frame.inert,false);
@@ -247,13 +253,46 @@ test('live badges travel through the original board before the incoming workspac
 
 test('an interrupted fold restores the live canvas and still opens the requested specialist',async()=>{
  let cancelled=0,rendered=0;
+ const label={textContent:''},announcement={textContent:''};
+ const feedback={hidden:true,style:{setProperty(){},removeProperty(){}},querySelector:()=>label};
  const panel={animate:()=>({finished:Promise.reject(new Error('Animation interrupted')),cancel:()=>cancelled++})};
- const frame={dataset:{agentView:'workspace'},style:{overflow:''},inert:false,querySelector:()=>({querySelector:()=>null}),querySelectorAll:()=>[],getBoundingClientRect:()=>({height:700}),animate(){}};
- const ctx=harness({'desk-workspace':{querySelector:()=>frame,querySelectorAll:()=>[]},'command-agent-panel':panel},{rendered:()=>rendered++});
+ const frame={dataset:{agentView:'workspace'},style:{overflow:''},inert:false,querySelector:s=>s==='.agent-orbit'?{querySelector:()=>null}:feedback,querySelectorAll:()=>[],getBoundingClientRect:()=>({height:700}),animate(){}};
+ const ctx=harness({'desk-workspace':{querySelector:()=>frame,querySelectorAll:()=>[]},'command-agent-panel':panel,'agent-transition-announcement':announcement},{rendered:()=>rendered++});
  vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>{};renderDeskAgent=()=>rendered();updateUrl=()=>{};focusAgentWorkspace=()=>{};",ctx);
  Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief'});
  await ctx.h.activateAgentWorkspace('research','badge');
  assert.equal(frame.inert,false);assert.equal(frame.style.overflow,'');assert.equal(cancelled,1);assert.equal(ctx.h.state.deskAgent,'research');assert.equal(rendered,1);
+ assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
+});
+
+test('all five opening labels and themes stay present through panel replacement and clear on completion or cancellation',async()=>{
+ for(const destination of AGENTS){
+  const properties=new Map(),label={textContent:''},announcement={textContent:''},observed=[];
+  const animate=(frames,options)=>{
+   observed.push({phase:frame.dataset.agentMotion,label:label.textContent,hidden:feedback.hidden,busy:frame.ariaBusy,options});
+   return{finished:Promise.resolve(),cancel(){}};
+  };
+  const ring={animate},feedback={hidden:true,style:{setProperty:(k,v)=>properties.set(k,v),removeProperty:k=>properties.delete(k)},querySelector:s=>s==='.hub-transition-label'?label:ring,animate};
+  const board={querySelector:()=>null},frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>[],getBoundingClientRect:()=>({height:600,top:100}),animate};
+  const nodes={'desk-workspace':{querySelector:()=>frame,querySelectorAll:()=>[]},'command-agent-panel':{animate},'agent-transition-announcement':announcement};
+  const ctx=harness(nodes,{getComputedStyle:()=>({})});
+  Object.assign(ctx.h.state,{deskAgent:destination.stage==='brief'?'research':'brief',deskMode:'recorded'});
+  const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
+  const expected=`Opening ${destination.name.replace(/ Agent$/,'')}…`;
+  assert.equal(label.textContent,expected);assert.equal(announcement.textContent,expected);
+  assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage})`);
+  // Rendering the destination replaces only its panel, keeping the feedback mounted.
+  nodes['command-agent-panel']={animate};frame.dataset.agentView='workspace';await transition.open();
+  assert.ok(observed.some(item=>item.phase==='closing'));assert.ok(observed.some(item=>item.phase==='opening'));
+  assert.ok(observed.every(item=>item.label===expected&&!item.hidden&&item.busy==='true'));
+  assert.equal(feedback.hidden,true);assert.equal(frame.ariaBusy,'false');assert.equal(frame.inert,false);
+  assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');assert.equal(properties.size,0);
+  const cancelled=await ctx.h.foldAgentWorkspace({target:destination.stage});cancelled.cancel();
+  assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(frame.ariaBusy,'false');
+  ctx.h.state.reducedMotion=true;observed.length=0;
+  assert.equal(await ctx.h.foldAgentWorkspace({target:destination.stage}),undefined);
+  assert.equal(feedback.hidden,true);assert.equal(observed.length,0);
+ }
 });
 
 test('superseded navigation cancels the held board without replacing the current workspace',async()=>{

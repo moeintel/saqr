@@ -140,7 +140,7 @@ test('the orbit hosts the mounted specialist inside its own frame without duplic
  const panel='<section id="command-agent-panel"><input value="Draft stays mounted"></section>';
  const html=renderAgentOrbit(badges,{panel,expanded:true});
  assert.match(html,/^<div class="agent-orbit-viewport" data-agent-view="workspace">/);
- assert.ok(html.endsWith(panel+'</div>'));
+ assert.ok(html.includes(panel+'</div><span id="agent-transition-announcement"'),'the status is outside the inert canvas');
  assert.equal((html.match(/class="agent-orbit"/g)||[]).length,1);
  assert.equal((html.match(/class="hub-seal"/g)||[]).length,1);
  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,5);
@@ -158,8 +158,10 @@ test('connector geometry follows live badge bounds between the falcon and the co
   const stage=selector.match(/data-agent-stage="([^"]+)"/)?.[1],n=geometry.nodes[stages.indexOf(stage)];
   return n?{getBoundingClientRect:()=>({left:11+n.x+dx,top:21+n.y+dy,right:11+n.x+n.w+dx,bottom:21+n.y+n.h+dy,width:n.w,height:n.h})}:null;
  }};
- const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:()=>board};
+ const feedback={style:{}};
+ const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:s=>s==='.agent-orbit'?board:s==='.hub-transition-feedback'?feedback:null};
  const full=captureAgentNetwork(frame);syncAgentNetwork(frame);
+ assert.equal(feedback.style.top,`${geometry.centerY}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(1)');
  assert.equal(svg.values.viewBox,`0 0 968 ${geometry.height}`);assert.equal(svg.style.left,'0px');
  const initial=routes[0].lines[0].values.d;
  assert.equal(new Set(routes[0].lines.map(line=>line.values.d)).size,1,'light, aura and base share one live route');
@@ -169,11 +171,16 @@ test('connector geometry follows live badge bounds between the falcon and the co
  assert.equal(Number(routes[0].borders[0].values.x),geometry.nodes[0].x+37);
  assert.equal(Number(routes[0].port.values.x)+1.8,geometry.nodes[0].cx+37,'the port follows the moving badge');
  syncAgentNetwork(frame);assert.match(routes[0].lines[0].values.d,new RegExp(`^M484 ${compact.starts[0].y} `));
+ frame.clientWidth=726;syncAgentNetwork(frame);
+ assert.equal(feedback.style.top,`${geometry.centerY*.75}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(0.75)','feedback stays aligned at narrower desktop widths');
 });
 
 test('the transition has one falcon ring and keeps the original five routes',()=>{
  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
  assert.equal((html.match(/class="hub-transition-ring"/g)||[]).length,1);
+ assert.ok(html.indexOf('class="hub-transition-feedback"')<html.indexOf('class="agent-orbit"'),'feedback outlives the seal fade');
+ assert.match(html,/class="hub-transition-feedback"[^>]*aria-hidden="true" hidden/);
+ assert.match(html,/<span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"><\/span>$/);
  assert.equal((html.match(/class="hub-destination-layer"/g)||[]).length,1);
  assert.ok(html.indexOf('class="hub-destination-layer"')<html.indexOf('class="hub-seal"'),'the destination layer sits inside the circle, underneath the falcon');
  assert.equal((html.match(/class="orbit-route"/g)||[]).length,5);
