@@ -696,6 +696,12 @@ async function foldAgentWorkspace({target=null}={}) {
   const board=frame.querySelector('.agent-orbit');
   const nodes=[...frame.querySelectorAll('.orbit-node')];
   const layer=board.querySelector('.orbit-layer');
+  const feedback=frame.querySelector('.hub-transition-feedback');
+  const label=feedback?.querySelector('.hub-transition-label');
+  // Announce outside the inert canvas so assistive technology receives the status.
+  const announcement=$('agent-transition-announcement');
+  const destination=AGENTS.find(agent=>agent.stage===target);
+  const opening=destination?`Opening ${destination.name.replace(/ Agent$/,'')}…`:'Returning to all agents…';
   const animations=[];
   const previousAgent=frame.dataset.agentView==='workspace'?state.deskAgent:null;
   const overflow=frame.style.overflow,layerLeft=layer?.style.left,layerTop=layer?.style.top;
@@ -707,6 +713,10 @@ async function foldAgentWorkspace({target=null}={}) {
   const clear=()=>{cancelAnimationFrame(networkFrame);networkFrame=0;for(const animation of animations.splice(0))animation.cancel();};
   const release=()=>{
     clear();frame.inert=false;frame.style.overflow=overflow;delete frame.dataset.agentMotion;delete frame.dataset.transferAgent;delete frame.dataset.agentTransfer;delete frame.dataset.transferDestination;delete frame.dataset.transferSource;
+    frame.ariaBusy='false';
+    if(feedback){feedback.hidden=true;feedback.style.removeProperty('--opening-color');}
+    if(label)label.textContent='';
+    if(announcement)announcement.textContent='';
     if(layer){layer.style.left=layerLeft;layer.style.top=layerTop;}
     syncAgentCanvas();
   };
@@ -759,13 +769,18 @@ async function foldAgentWorkspace({target=null}={}) {
     };
     if(previousAgent){frame.dataset.agentTransfer='inward';await illuminate(previousAgent,false);}
     frame.dataset.agentTransfer='center';frame.dataset.transferAgent='none';focusAgentNetwork(frame,null);
-    const ring=board.querySelector('.hub-transition-ring');
+    const ring=feedback?.querySelector('.hub-transition-ring');
     if(ring)await play(ring,[{opacity:.7},{opacity:1,offset:.5},{opacity:.7}],{duration:240,easing:'ease-in-out',fill:'both'});
     if(target){frame.dataset.agentTransfer='outward';frame.dataset.transferAgent=target;focusAgentNetwork(frame,target);await illuminate(target,true);}
   };
   const bounds=frame.getBoundingClientRect(),headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
   if(bounds.top<headerBottom||bounds.top>window.innerHeight/2)frame.scrollIntoView({block:'start',behavior:'smooth'});
   frame.inert=true;frame.style.overflow='hidden';frame.dataset.agentMotion='closing';frame.dataset.transferAgent=previousAgent||'none';frame.dataset.transferSource=previousAgent||'none';frame.dataset.transferDestination=target||'none';focusAgentNetwork(frame,previousAgent);
+  frame.ariaBusy='true';
+  if(feedback){feedback.style.setProperty('--opening-color',`var(--role-${target||previousAgent})`);feedback.hidden=false;}
+  if(label)label.textContent=opening;
+  if(announcement)announcement.textContent=opening;
+  syncAgentNetwork(frame);
   try {
     if(frame.dataset.agentView==='workspace') {
       await play(panel,[{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'},{opacity:0,transform:'translateY(-12px)',clipPath:'inset(0 0 8% 0)'}],{duration:360,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
@@ -792,7 +807,8 @@ async function foldAgentWorkspace({target=null}={}) {
           const fadingNetwork=network?play(network,[{opacity:1},{opacity:0}],{duration:440,easing:'ease-in-out',fill:'both'}):Promise.resolve();
           const moving=move(roster,840,true);
           const revealing=play(incoming,[{opacity:0,transform:'translateY(14px)',clipPath:'inset(0 0 6% 0)'},{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'}],{duration:460,delay:380,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
-          await Promise.all([moving,revealing,fadingSeal,fadingNetwork]);
+          const finishing=feedback?play(feedback,[{opacity:1},{opacity:0}],{duration:140,delay:700,easing:'ease-out',fill:'both'}):Promise.resolve();
+          await Promise.all([moving,revealing,fadingSeal,fadingNetwork,finishing]);
         } catch {
           // Interrupted motion leaves the newly selected workspace usable.
         } finally {release();}

@@ -25,11 +25,13 @@ function renderLayer(){
   const border=kind=>`<rect class="badge-border ${kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${10*scale}"/>`;
   return `<g class="orbit-route" ${route}><path class="connection" d="${path}"/><path class="connection-glow" d="${path}"/><path class="connection-light" d="${path}"/>${['connection','connection-glow','connection-light'].map(border).join('')}<rect class="port" x="${q.x-1.8}" y="${q.y-1.8}" width="3.6" height="3.6" transform="rotate(45 ${q.x} ${q.y})"/></g>`;
  }).join('');
- return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${(width-hubSize)/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
+ return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${(width-hubSize)/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
 }
 export function renderAgentOrbit(badges,{panel='',expanded=false}={}){
  const geometry=orbitGeometry();
- return `<div class="agent-orbit-viewport" data-agent-view="${expanded?'workspace':'roster'}"><div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div>`;
+ // Feedback outlives both the seal fade and panel replacement during the handoff.
+ const feedback=`<div class="hub-transition-feedback" style="top:${geometry.centerY}px;width:${geometry.hubSize}px;height:${geometry.hubSize}px" aria-hidden="true" hidden><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-transition-label"></span></div>`;
+ return `<div class="agent-orbit-viewport" data-agent-view="${expanded?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
 }
 // The same five routes follow the live badge bounds in both canvas layouts.
 export function captureAgentNetwork(viewport) {
@@ -53,6 +55,8 @@ export function syncAgentNetwork(viewport,motion=null) {
  const from=motion?.from||captureAgentNetwork(viewport),to=motion?.to||from,t=motion?.progress??1;
  const mix=(a,b)=>a+(b-a)*t,point=(a,b)=>({x:mix(a.x,b.x),y:mix(a.y,b.y)});
  const roster=mix(from.view==='roster'?1:0,to.view==='roster'?1:0),zoom=viewport.clientWidth/width;
+ const feedback=viewport.querySelector('.hub-transition-feedback');
+ if(feedback){feedback.style.top=`${orbitGeometry().centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;}
  for(const route of svg.querySelectorAll('.orbit-route')) {
   const i=Number(route.dataset.role)-1,badge=board.querySelector(`.staff-badge[data-agent-stage="${stages[i]}"]`);
   if(!badge)continue;
