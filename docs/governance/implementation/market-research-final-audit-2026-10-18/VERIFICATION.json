@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-18",
+  "status": "passed",
+  "baseline_commit": "c8d25a000c7e8beb880b6e75bf09afd5dde62af5",
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 621,
+    "log": "backend_tests.log",
+    "warning": "Existing Starlette/httpx deprecation; no failing test."
+  },
+  "web": {
+    "commands": [
+      "npm run check",
+      "npm test",
+      "npm run build"
+    ],
+    "passed_tests": 472,
+    "logs": [
+      "web_check.log",
+      "web_tests.log",
+      "web_build.log"
+    ]
+  },
+  "focused_negative_regressions": {
+    "passed": 44,
+    "log": "focused_regressions.log"
+  },
+  "desktop": {
+    "checks": 12,
+    "viewports": [
+      1440,
+      1280
+    ],
+    "page_errors": 0,
+    "result": "DESKTOP_QA.json",
+    "external_http": "blocked; isolated loopback preview only",
+    "database": "temporary synthetic case"
+  },
+  "actual_index_query": "INDEX_QUERY_SCALE.json",
+  "acquisition_fixture": "ACQUISITION_COMPARISON.json",
+  "semantic_and_preservation": "SEMANTIC_AUDIT.json",
+  "whitespace": "git diff --cached --check passed; exact archived bytes and captured log endings retain explicit file-format attributes",
+  "live_actions_performed": false,
+  "limitations": [
+    "Prior automatically filled source dates cannot be distinguished or reconstructed from evidence creation time; confirm older private evidence against original sources before live use.",
+    "Source permissions, independent sourcing quality, complete cost, target deployment rehearsal and reviewed pilot/contact release remain pending.",
+    "This verification does not establish that every possible defect has been eliminated."
+  ],
+  "staged_artifact_review": {
+    "runtime_or_secret_paths": [],
+    "credential_signature_matches": [],
+    "preexisting_preview_directories_excluded": true
+  }
+}

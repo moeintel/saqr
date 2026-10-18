@@ -1,0 +1,333 @@
+# Saqr architecture in plain language
+
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+
+Every desktop page header uses the shared `workspace-controls` moon and Profile menu, including Introduction and the AI project frame. Main-app theme changes use the existing ordered personal preference writes; the project frame updates that same server preference and shared browser cache. Project document appearance remains independent. Profile links retain the existing navigation, unsaved-edit guards and access checks. Command creation stays beside Sourcing overview. These controls do not call a model or alter Usage Analyst accounting.
+
+## Mental model
+
+```text
+Buyer request
+  → five specialist sourcing roles
+  → one durable sourcing case
+  → evidence and current state
+  → language/model capabilities when needed
+  → ACC when context needs intervention
+  → deterministic authority and commercial controls
+  → controlled actions
+  → decision-ready or explicitly incomplete package
+  → buyer makes the commercial decision
+```
+
+## Important modules
+
+### Durable workflow
+
+- **Input:** requests, supplier events, quotations, corrections and authorized actions.
+- **Output:** current case state, stable event/action records, decisions and recoverable waiting work.
+- **Failure:** process exit, duplicate event or uncertain send.
+- **Handling:** SQLite persistence, idempotency keys, transactional outbox and reconcile-before-retry.
+- **Demo:** load the replay, restart the API, reopen the same case, then run `saqr-worker --once`.
+
+### Evidence record
+
+- **Input:** a claim, original passage, source, supplier, scope, time, validity and version.
+- **Output:** an inspectable claim that stays distinct as supplier-stated, supported, contradicted, superseded or unresolved.
+- **Failure:** stale, conflicting or missing support.
+- **Handling:** preserve the record, show its status, block silent confirmation, and ask for retrieval or clarification.
+- **Demo:** open Supplier A's lead-time claim and compare its first statement with the later MOQ condition.
+
+### Adaptive Context Controller
+
+The ACC is a bounded traffic controller. It does not perform sourcing or grant authority. The builder assembles current evidence, assessment detects a specific context defect, and the controller chooses exactly one response: continue, retrieve/re-ground, reconstruct, revise, clarify, escalate or stop. The workflow still checks versions, mandate and limits before acting.
+
+### Model Service
+
+Agents call one replaceable interface when language reasoning is needed. Provider credentials and protocol code stay under `model_service/`. The default fails honestly when no runtime model is configured. Commercial arithmetic, mandatory gates and permissions remain deterministic. K2 is a preferred candidate family; it is not claimed as the active runtime model.
+
+## Five role handoffs
+
+| Role | Receives | Produces | Authority limit |
+|---|---|---|---|
+| Sourcing Brief Agent | Buyer request and documents | Structured requirements and unknowns | Cannot change the buyer request. |
+| Market Research Agent | Brief and permitted sources | Candidate suppliers and source records | Cannot treat discovery as qualification. |
+| Qualification Agent | Requirements and evidence | Gate results and qualified/unknown state | Cannot turn unknown into pass. |
+| Outreach & Negotiation Agent | Authorized mandate and supplier thread | RFQs, clarifications and bounded revisions | Cannot commit, purchase or exceed limits. |
+| Commercial Intelligence Agent | Current requirements, quotes and evidence | Comparable table and recommendation/incomplete package | Cannot let price override a mandatory gate or make the award. |
+
+## Approved experience upgrade — 6 October 2026
+
+Four views share the same case: Case desk, Suppliers, Evidence and Decision. Two shared components provide narrative generation and canonical Mira/Rami presence. Assistant appearance does not change business roles, memory or permissions.
+
+Migration `002_drafts_and_runs.sql` adds durable narrative drafts and run state to the existing database. Each draft records input versions, sources, parent accepted wording and actual provider identity. Apply rejects changed context and never edits requirements, quotations or passages. Decision packages also record a material-input fingerprint so changed evidence invalidates them.
+
+`CaseFlow.advance` connects the existing roles, performs deterministic gates, stages permitted routine correspondence and records waiting or buyer-intervention states. The existing worker resumes queued, interrupted and due work. Supplier callbacks and reviewed revisions are saved together. A lease prevents concurrent workers advancing the same run; stable outbound intents prevent duplicate dispatch. Stop cancels pending outbox, message and action records.
+
+One configured model behind Model Service writes prose in five supported surfaces. Calculation, authority, freshness checks and transitions remain explicit code. Discovery requires permitted sources; the current mailbox writes only to the filesystem. Identity, roles and case grants are enforced in Business Controls before protected API data is read or changed. This local implementation does not configure an external identity provider, live supplier operation or research results.
+
+## Identity and case-access boundary
+
+Saqr uses OIDC authorization code with PKCE, state and nonce for shared identity. The provider ID/access token is validated during the callback and is not stored in a browser cookie. Saqr issues a new opaque session identifier, stores its hash and session state in SQLite, and binds unsafe requests to a CSRF token. Production serves no protected API data when OIDC configuration is incomplete.
+
+Workspace roles grant responsibilities; a separate case grant limits records. The repository is scoped before portfolio counts, suppliers, quotations, evidence, activity and case documents are assembled. The unrestricted repository remains an internal worker/workflow boundary, while API calls pass both the role check and case grant. Workspace administration alone grants neither case visibility nor commercial authority.
+
+## Settings and operating configuration boundary
+
+The 9 October integration repairs enforce source-case grants during evidence reuse. Migration `010_answers_and_qualification.sql` retains buyer answers outside the audit log and recovers earlier answers where an exact question-linked audit record exists. Agent context includes these answers and the current open questions; saved requirement versions remain immutable. A changed purchasing criterion still requires a buyer-confirmed requirement version. Supplier matching preserves Unicode names and conflicting websites instead of silently merging companies.
+
+`POST /api/cases/{case_id}/qualify` evaluates current mandatory conditions independently of commercial comparison. Both paths use the same evidence freshness rules. Saved qualification carries its input fingerprint and gates; changed inputs make it historical across the supplier portfolio, agent workspace and case journey. No mandatory checks means unknown fit. Commercial totals carry an explicit before-tax, including-tax or unknown basis, grounded in retained source wording.
+
+Command and case views project independent specialist activity from the existing records. Running research requires a current worker lease; queued, paused, changed, stopped and completed states remain distinct. The Settings trace includes research model activity without creating another charge ledger. Writing assistance selects current relevant evidence and quotation revisions, abbreviates passages visibly and rejects input exceeding 48,000 UTF-8 bytes before a model request. This writing limit is separate from the research allowance.
+
+Appearance controls and case shortcuts save through the same personal preference endpoint. Settings inherits the workspace appearance tokens. The source title derives its version from the current reference metadata; development source assets require browser revalidation. Operating configuration exposes running values separately from recorded policy. Supported session duration applies to new sign-ins and survives restart; existing sessions retain their expiry. Category, jurisdiction and language remain fixed by the released scope, while retention remains recorded policy without automated deletion. These repairs do not activate search or mailbox providers, change the locked proposal or establish live production readiness.
+
+Migration `005_settings.sql` separates personal display preferences from shared operating configuration. Personal preferences belong to one authenticated principal. The browser imports legacy local preferences once, then uses the server record; signed-out local state remains only a fallback. Resetting preferences never deletes a sourcing case, evidence, authority or research record.
+
+Operating configuration is a versioned server record. Workspace Administrator may create a draft, Operator may run deterministic validation, and Release Owner may activate a validated version. These roles remain separate from case grants and buyer commercial authority. Browser-visible configuration accepts only typed, secret-free fields. Legacy external discovery settings fail validation because they are retired. Owned-index reading and collection require separate source permission and budget review; mailbox activation remains behind its recipient and contact-budget gates.
+
+The desktop Settings Center combines **My workspace**, **Administration** and **Academic** under one route. Legacy System Record and Research Evidence links redirect to the corresponding workspace. Administration reports identity readiness, people and roles, case grants within the caller's own case scope, integration status without credentials, recovery state, release gates and access decisions.
+
+Migration `006_academic_registry.sql` adds controlled dataset snapshots, reviewer assignments and versioned academic runs. A researcher may register only an allowlisted local source and its exact SHA-256; a Data Owner separately permits or restricts the declared use. Only an active principal with the Reviewer role can be assigned. Run inputs remain drafts until deterministic validation freezes the job key, dataset hash, reviewer assignments and random seed. Only the three local evaluation jobs in `AcademicRegistry` can be queued, and each completed record points to a pre-existing allowlisted artifact with its SHA-256 and honest outcome. The negative NLP result and inconclusive ACC protocol remain negative and inconclusive. K2 SFT/DPO, LoRA, learned ACC and other capstone training jobs are absent from the allowlist and remain disabled.
+
+## Buyer workspace projection — 6 October 2026
+
+The default browser route is a sourcing desk derived from the existing durable records. `GET /api/cases` now returns current requirement facts, the nullable run summary, the latest decision summary with exact staleness, the latest audit event and inbound replies needing review. This is a read-only projection: it introduces no priority table, score, workflow state or migration.
+
+Inside a case, work state and commercial decision readiness are displayed separately. The next-action label is derived from open buyer questions, reviewed replies, run state and the current decision package. Commercial eligibility and totals still come only from the backend comparison. If the package is stale or a supplier is ineligible, the primary cell says **Not comparable**; an older quoted amount can appear only as subordinate historical context with its recorded quantity.
+
+The five roles use the saved `case_runs` snapshot. Polling highlights a newly observed stage, inbound reply or quotation once, preserves open sections and scroll position, and pauses visual replacement while the buyer has unsaved text. The workflow never supplies unrecorded progress, concurrency, ETA or hidden reasoning. Reduced motion affects presentation only.
+
+Mira and Rami are compact contextual companions embedded beside work. All generation controls still use the shared Model Service and retain per-draft provider identity. The visible K2 label says the IFM K2 Horizon family is a candidate and remains unconnected unless runtime health or a recorded draft proves otherwise.
+
+## Integrated case experience — 6 October 2026
+
+The case workspace now keeps one visible sourcing journey: Define, Explore, Qualify, Engage and Decide. A saved artifact activates its stage; it does not establish completion. Completion ticks require a brief without open buyer questions, a recorded completed research step, current resolved mandatory checks, actual supplier communication, or a current ready decision package. A manually uploaded quotation cannot complete research, qualification or outreach. Opening a view does not advance the journey.
+
+The Case desk presents one connected case-in-motion surface. It links the buyer outcome, the supplier field and the commercial outcome while preserving the existing supplier, evidence and decision views. The buyer station holds one next commercial action, separate work and decision states, comparable-offer and unresolved-condition counts, and the existing Mira/Rami companion. It does not add a score, hidden workflow state or commercial authority.
+
+Recorded-journey replay animates only stages backed by the case record. Live polling still highlights a newly observed saved change once. Reduced-motion preference disables the replay. The same deterministic gates, Model Service boundary, ACC boundary, supplier permissions and buyer authority remain unchanged.
+
+## AI-guided request intake — 6 October 2026
+
+The buyer now starts with the desired outcome in natural language and may attach an existing brief. `POST /api/intake/interpret` sends that text through the shared Model Service and asks for an editable title, category, jurisdiction, structured requirements and only questions that can change supplier qualification or commercial comparison. The request is treated as untrusted data, and the prompt forbids invented budgets, dates, evidence, suppliers, permissions and completed actions.
+
+Model output is validated against the intake contract before it reaches the review screen. Duplicate keys and empty known requirements are rejected. The intake call has a 15-second request limit; an unavailable, slow or malformed model produces a clearly labelled deterministic baseline with general sourcing questions. No case exists at this stage.
+
+The buyer edits the proposed brief and chooses which questions to answer. An answer becomes a structured requirement using the question's saved key, label, operator and unit. An unanswered question stays explicit. Only **Confirm brief & create case** writes requirement version 1 and opens the existing case desk. The intake never adds a supplier, sends a message, creates an outbox intent or grants commercial authority.
+
+
+## Supplied-offer repair — 9 October 2026
+
+For an explicit grouped PDF table, code copies service fields, priced parents, included components, totals and supplier clauses. The shared Model Service reviews the current requirements and open buyer questions, selecting saved source passages for up to four commercial questions with a bounded response; it does not regenerate the full price table. Other text offers retain the source-validated model extraction path. Missing facts and implied tax bases remain unresolved.
+
+Source validation binds quantities, durations, units, rates and totals to their respective table cells, retains the supplier clause wording and requires complete rows, charges and conditions. Buyer charging interpretations remain reviewable, with their original extraction preserved. Recording and rebuilding a comparison both check retained source evidence. The commercial-control revision invalidates packages built under earlier controls without rewriting quotations.
+
+The PDF reader honours the crop box, rectangular clipping state and invisible-text rendering mode. It excludes this offer's clipped duplicate terms and stops condition capture before signature fields. This is a text-bearing PDF parser, not a general visual/OCR solution for arbitrary PDF graphics.
+
+Configured model failures retain their actual model identity, latency, available token usage and error separately from any labelled local-table fallback. A truncated or malformed answer cannot be presented as a successful model result. Unknown measurements remain null.
+
+
+## Approved direct specialist and research experience — 9 October 2026
+
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md` (locked v1.9). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+
+The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
+
+## Market Research methods — approved 9 October 2026
+
+
+The approved research concept uses five activities within the existing saved investigation loop. They may repeat as evidence changes and do not add five services or five compulsory tool calls.
+
+| Research activity | Method and implementation boundary | Saved result |
+|---|---|---|
+| 1. Review the request and relevant history | Read the current brief and case evidence. Select earlier records by category, jurisdiction, source-case access and reuse permission. Keep original dates; prior conditions require rechecking. | Current requirements, starting leads and material gaps. |
+| 2. Discover additional suppliers | Search by request, service/product alternatives, location and useful supplier relationships. Use available supplier, manufacturer, directory, association, procurement and official sources for the question they can answer. | New discovery leads and original source material. |
+| 3. Investigate promising candidates | Bind the candidate to its own domain or a named saved supplier record. Keep exact supporting passages per claim, including distinct claim sources. A page or register result does not automatically establish independent support. | Candidate relevance, claim evidence, dates and unresolved identity or suitability conditions. |
+| 4. Investigate important gaps | Inspect appropriate sources where accessible. Prepare specific supplier questions for current availability, capacity or other supplier-only facts. Save these for Outreach in the same case. Explicitly link a recorded, current evidence passage for the same supplier before treating a reply as sourced. | Open questions, source-linked answers and updated findings when research explicitly continues. |
+| 5. Return the findings | Report potential suppliers, relevance, supporting evidence and remaining questions. Stop when the plan is adequately covered, useful searches are exhausted, clarification is needed or an allowance is reached. | Supported findings or an explicitly incomplete result, with a recommended next action. |
+
+Prior-case retrieval uses category and jurisdiction together with source-case access and reusable evidence permission. Earlier records retain their original dates and remain leads requiring freshness and request-condition checks. Volatile facts such as availability and capacity need current evidence. Superseded, contradicted, expired or inaccessible material cannot establish current coverage. The local implementation selects a bounded record set; it does not perform semantic retrieval across a complete supplier database.
+
+Each candidate can retain distinct sources for its material claims. Exact source passages remain separate from the model's interpretation. Official registers, issuing bodies and manufacturers are appropriate only for the facts within their authority; finding or reading such a page does not automatically make a claim independently verified. The current build uses the released search/read connection and saved documents, without dedicated registry connectors.
+
+Supplier-only questions are saved with the candidate and current brief version, then shown to Outreach for that supplier. No message is dispatched by this handoff. The buyer can explicitly link current supported or supplier-stated evidence for the same case and supplier to a saved question, then continue research within the remaining allowance. Unlinked recorded answers stay unverified. Answers and their evidence links survive restart; a changed brief requires review. This implementation does not add automatic mailbox-triggered research resumption.
+
+When external search is unavailable, research returns dated current-case records and permitted historical starting leads labelled internal-only, without paid requests or a claim of wider market coverage. Suitable supplied candidates may proceed to the existing qualification checks, with that limitation visible. Adaptive planning still requires the shared Model Service and a released source connection.
+
+The architecture UI retains the approved written concept and text visual under Market Research and reserves explanation slots for the other four existing roles. Those slots introduce no new responsibilities. Benchmark collection, qualification rule changes, new providers, vector databases, general crawling, model routing and training remain outside this change.
+
+
+UI location: Settings Center → Research & evidence → Architecture & agents → Market Research Agent. The written concept and text visual are retained together. Other roles have reserved explanation slots.
+
+### Market Research core · 10 October 2026
+
+Master v1.7 and `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md` lock the approved component design: adaptive research, relevant saved-passage retrieval, controlled selected-source reading, evidence-based findings, finite usage, the 14-group menu and Marketing & Media first pilot. The approved local component is implemented and tested with hypothetical sources; live search quality and category coverage remain unvalidated. The inline Settings explanation and research-page guide match this boundary. Operating scope, old case labels and external activation are preserved. Conversation-led area review and location-independent overviews are implemented. Prior exports retain their approved versions pending design approval for re-export.
+
+
+## Direct specialist workspaces
+
+Choosing one of the five roles expands its workspace inside the Command agent canvas. The same five badges condense into one rail above the specialist, with connections beside its avatar. Your work with this agent groups conversations, current work and saved outputs by durable case; the separate inline picker brings unused cases into the role. Each list initially shows five records. One natural-language request creates a durable exploratory case and receives role-specific language help. Existing cases and their retained outputs open inside the same workspace. Full agents view restores the original board and preserves the mounted case and unsent composer. Role switching follows the original connectors through the center seal, and reduced motion skips the decorative sequence. Optional AgentCTRL portraits remain personal presentation preferences; role names and authority remain explicit.
+
+Market Research retains its existing conversation and shared research allowance. Other specialist conversations reserve each request before invoking the shared Model Service, retain failed attempts and enforce 20 messages per role per case, 48 KB input and 1,024 output tokens per reply. Only the latest six matching supplier-context turns enter the prompt. Interrupted requests remain counted. Conversations explain or propose; they cannot change requirements, qualify suppliers, record commercial facts or send correspondence. Those actions remain in the existing reviewed role tools. The selected supplier is validated against the case and saved with each message.
+
+New agent-created cases opt into one automatic display title. The existing first successful conversation reply or research intake also returns a concise rephrasing; no separate model call is added. The original request is retained. A creation audit marker, unchanged initial title and one-time title audit protect explicit, legacy and concurrently changed titles. Requirements, commercial controls and material fingerprints do not change.
+
+The locked master proposal and Market Research core remain unchanged. The initial experience is governed by `docs/governance/implementation/agent-workspaces-2026-10-10/APPROVED_SCOPE.json`; the approved inline workspace and title refinements are recorded in `docs/governance/implementation/inline-agent-workspaces-2026-10-18/APPROVED_SCOPE.json`.
+
+## Lean Market Research implementation · 12 October 2026
+
+Research → draft → check → release. The existing planner uses focused context and explicit evidence-linked updates; code retains unchanged work and reuses the finish draft. A fresh same-model review covers every final material statement in bounded batches. Readiness, saving and handoff require current complete review plus existing gates. Room for final review is counted before discovery; one substantive ACC repair is permitted before a complete re-review. Unknown or interrupted work remains provisional.
+
+Historical component authority for the 12 October method: `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md`. Approval and preserved baseline: `docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json`. Fixture tests establish control behavior only; measured quality parity and token savings require the frozen baseline/lean development comparison in `evaluations/research/`.
+
+## Research runtime limit and coverage-label fixes — 13 October 2026
+
+Market Research planning and final evidence review use a 4,096-token response ceiling; clarification intake retains its 1,800-token ceiling. Request reservations and unknown-usage estimates use the actual request ceiling, and closing-work reservations include the larger planning/review bounds. Existing total request, time, model-unit and money allowances remain in force. The planner must copy short plan labels exactly into coverage areas; mismatches still fail validation. This runtime correction adds no automatic retry and does not change source, mandatory-condition, review, repair or handoff gates. The matched diagnostic applies the same runtime corrections to isolated old and lean copies using the original frozen hypothetical cases; prior results remain preserved.
+
+## Usage Analyst · approved 14 October 2026
+
+`model_calls` is the shared durable attempt ledger, extended by migration `016_model_usage.sql`. `complete_recorded` in Model Service writes a pending row before each provider invocation. The adapter returns safe usage metadata on failures; the caller finalizes the same row after its existing schema/source/task checks. Market Research links its `research_actions` row and existing budget reservation to that same attempt. Preflight/no-model paths remain separately identified. Failed calls with usage stay counted; a timeout without usage remains unknown, and unfinished records retain their saved status until execution ownership confirms interruption.
+
+Each new attempt snapshots case category and requirement version, role, task, provider/model and explicit retry parent. Unique scoped operation keys prevent repeat dispatch of the same recorded operation. An explicit retry must refer to a failed attempt of the same case, agent and task; pre-case retries also require the same owner. This adds observation, not automatic retries or altered quality, prompt, allowance or settlement rules.
+
+`GET /api/model-usage` reuses `system:read` and existing case grants, including own attributed pre-case attempts. A consistent database read supplies aggregates over the full authorized filtered history, paginated call metadata, daily counts, category/case/task/model/agent groups and authorized retry lineage. Missing counts stay null. Valid input/output counts alone form token subtotals; reasoning/cache subsets are displayed without double counting. Provider accounting inconsistencies are flagged. Raw prompts, replies, reasoning, credentials and provider error bodies are not exposed by this API.
+
+The Usage Analyst page is a peer workspace at `?view=usage`, using the main application sidebar and the existing portfolio header. Its entry remains below Settings in all desktop shells. Earlier Settings usage links redirect to this workspace with case context; guarded navigation and browser history remain in force. This change adds no starting-workspace preference or backend behavior. It renders the approved composition with current selected portraits/themes, coverage states, real call detail and summary-only CSV. Historical research rows are linked once. Migration `017_usage_attribution_recovery.sql` recovers missing historical agent labels only from exact unique saved-response metadata matches in both directions or verified pre-case intake prompt versions. Recovery is restricted to calls predating tracking activation, is recorded in the existing audit log and is identified in call details. Ambiguous labels stay unattributed; missing tokens, case/category/owner/task/retry context stay unknown. The five cards and explicit Unattributed count reconcile to selected call totals; the Unattributed control reuses the null-agent filter. Legacy dispatch provenance is not verified; local replay and proven no-dispatch rows are separated. The counter makes no live model request and adds no external service.
+
+
+## Model Service accounting
+
+All application model work uses the repository-bound `AccountedModelService`.
+It records one attempt before provider transport, captures valid nullable usage
+before answer validation, and preserves the existing budget and research controls.
+The configured OpenAI-compatible adapter rejects direct public transport calls.
+The two compatibility helpers require a repository and also use the accounted
+boundary; they do not provide an unrecorded fallback.
+
+Migration `018_model_service_accounting` adds correlation and receipt metadata;
+it does not rewrite historical token counts, agent attribution or unknown usage.
+SQLite `model_calls` remains the single ledger for totals. Private metadata-only
+receipts in `var/model-usage-receipts/` recover a received usage observation when
+its SQLite write is interrupted. Full receipt verification runs when a Model
+Service starts; routine preflight checks recover unfinished receipts only. Recovery
+never resends a model request or overwrites a final workflow outcome.
+
+Unknown usage remains unknown, including provider timeouts without counts. An
+accounting fault blocks model dispatch. If a receipt exists, restarting after the
+SQLite problem is repaired can replay it. If receipt storage failed, retain the
+ledger and `.blocked` marker, repair storage, reconcile the affected version-2
+rows and receipts in isolation, then clear the marker only after verification.
+Never erase an unknown row or retry automatically to repair accounting. Read-only
+Usage Analyst still shows scoped history and pending-receipt counts.
+
+The validated local candidate is Python 3.14.3 with SQLite 3.51.3, installed via
+an isolated environment using the frozen lock. `Database` refuses older SQLite
+bindings before opening the file. Connections explicitly use WAL, synchronous
+FULL, foreign keys and a 10-second busy timeout. The runtime pin applies to both
+API and worker. No pricing, model inputs, research limits, source checks, ACC,
+buyer authority, navigation, branding or theme policy changes are included.
+
+Do not copy migration 018 into the active source while API or worker is running:
+both apply pending migrations. Cutover requires user approval, draining both
+writers, a consistent backup, original-column/history comparisons and verified
+recovery. Preserve the previous source/environment. After new attempts exist,
+never restore an older DB over them. Keep the upgraded DB and receipts and
+model dispatch disabled during rollback. Private old/new API and worker restart,
+rollback and rollforward were rehearsed on the patched runtime, preserving both
+original history and new synthetic reported/unknown calls. This rehearsal does
+not establish live production readiness or test physical power loss, OIDC/TLS or
+upstream providers.
+
+## Execution ownership and worker lifetime
+
+Migration `019_model_execution_lifecycle` adds two nullable model-call metadata
+columns and four partial indexes without backfilling historical values. Each
+local process/database holds a private execution-owner lock until process exit.
+Owner IDs are saved before model dispatch and in pending chat/draft metadata
+before admission. Forked children close inherited ownership descriptors and
+register their own owners; exec children do not inherit these descriptors.
+
+Recovery replays valid receipts first. Only an existing owner file with a released
+OS lock proves local interruption. It then records one audited `interrupted`
+transition. UI and retry validation read that stored status; age alone never
+changes it. Failed work or confirmed owner exit also releases pending chats and
+drafts while preserving saved text and decisions. Missing ownership proof blocks
+recovery; unowned legacy work needs explicit quiesced review. No request is resent
+automatically, and uncertain spending remains reserved.
+
+An interrupted request with no observed response keeps null token counts and a
+`response_unobserved` flag. It is no longer mislabeled as pending receipt recovery.
+The schema restricts this exception to confirmed, unobserved interruption; received
+usage without its receipt still fails closed. A local process ending does not
+prove an upstream server stopped computing.
+
+The worker owns one CaseFlow and Model Service for its lifetime. Normal polling
+uses indexed unfinished accounting and pending workflow records. Full retained
+receipt checksum verification remains at startup and explicit audit, so cold-start
+audit cost still grows with history. Opening Usage Analyst never starts AI work.
+
+
+## Approved accounting corrections · 15 October 2026
+
+Execution ownership lasts until actual OS process exit; exit handlers do not
+release a still-progressing daemon request. Fork children still close inherited
+owner descriptors. Recovery never resends work or uses elapsed time as exit proof.
+
+The Model Service and callers retain explicit pre-dispatch provenance and failed
+inputs. New no-attempt records need verified local/not-sent provenance; they never
+default to historical `legacy`. Unexpected provenance blocks accounting through
+the existing marker and originating runtime fault. Genuine dispatched failures,
+retry links, conservative reservations and unknown components remain preserved.
+
+Complete received usage is captured once before response cleanup, including HTTP
+errors. Cleanup cannot erase observed tokens or mask an accounting failure. Full
+startup/explicit audits verify expected receipt files and their saved observation
+fields against SQLite while allowing later workflow outcomes and budget links.
+Audit faults persist the blocking marker; review evidence before clearing it.
+Normal worker polling stays incremental and does not reread completed archives.
+
+Usage Analyst retains stored subtotals and displays/exports a safe accounting
+warning when the local runtime or shared marker is blocked. Reading it never runs
+a model or full audit. Completed filters include `succeeded` and `completed` at
+query time without rewriting history. Oversized new token components outside
+SQLite's signed integer range stay null with invalid-component flags; valid
+siblings survive. Storage and settlement use the same predicate.
+
+This is a source-only correction: schema019 and all original history/unknowns
+remain. Retry UI stays separate. Full startup remains linear; unreported upstream
+usage remains unknowable. The six-correction release left extreme aggregate/browser
+precision outside its scope; the separately approved exact-arithmetic change below
+closes that boundary. An unavailable total must not be replaced with a fabricated zero.
+
+
+## Exact token arithmetic · 15 October 2026
+
+Observed token counts remain in the existing SQLite ledger, with nullable
+components and explicit partial/unknown coverage. Individual accepted components
+retain the existing signed64-bit validation; this change does not rewrite history,
+receipts or invalid provider reports, and adds no schema migration or dependency.
+
+SQLite connections register an exact Python integer token aggregate. It returns
+decimal text across the SQLite result boundary; usage projections decode that text
+before exact addition and sorting. This covers totals, daily/group partitions and
+known failed-attempt subtotals. Every partition is reconciled within the existing
+authorized filter/read snapshot, including null/pre-case buckets; a mismatch makes
+the usage read unavailable rather than displaying fabricated zero totals. Model
+admission, budgets, allowances, receipt recovery and research quality gates remain
+unchanged. Each dispatched retry is still a separate counted attempt.
+
+Known observed-token fields at documented JSON API DTO paths are decimal strings
+(`input_units`, `output_units`, `reasoning_units`, `cached_input_units`,
+`provider_total_units`, `reported_units`, `failed_units`); missing values remain
+null. Call counts, pagination, latency, financial values and reserved/charged
+research allowances retain their existing types. This response contract applies
+also to System Record and nested saved model metadata, without changing storage.
+Opaque buyer/source values, quotation terms and agent bodies are not traversed or
+rewritten based on matching field names. The UI uses BigInt for token arithmetic and exact digit formatting. Compact labels
+are presentation only; full values and CSV retain exact decimal digits. Import CSV
+token columns as text in tools that otherwise round large numeric cells. Unsafe
+legacy JavaScript numbers are rejected for review rather than silently rounded.
+
+This closes the formerly excluded aggregate/browser precision boundary for accepted
+known token counts. Unreported upstream usage remains unknown. Retry UI is separate;
+no new live app AI calls or paid services are needed for verification.

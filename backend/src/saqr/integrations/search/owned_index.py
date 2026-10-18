@@ -30,6 +30,7 @@ class SupplierIndexAdapter:
             sources.append({'url':hit['url'],'title':hit['title'],'text':hit['text'] if current else hit['passage'],'locator':hit['locator'],
                 'type':'page' if current else 'search_excerpt','extractor':hit['extractor'],
                 'retrieved_at':hit['checked_at'] if current else hit['captured_at'],'captured_at':hit['captured_at'],'checked_at':hit['checked_at'],
+                'source_profile_id':hit['source_id'],'source_profile_version':hit['source_version'],
                 'index_supplier_id':hit['supplier_id'],'index_document_id':hit['id'],'index_content_hash':hit['content_hash'],
                 'source_family':hit['family'],'discovery_route':hit['route'],'freshness':hit['freshness'],
                 'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture']})

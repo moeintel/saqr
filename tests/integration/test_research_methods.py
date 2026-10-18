@@ -1,5 +1,6 @@
 """Research methods: permitted history, exact claims and sourced question handoffs."""
 import json
+from datetime import UTC,datetime
 import pytest
 from conftest import create_case
 from saqr.contracts.research import ResearchDecision
@@ -14,7 +15,7 @@ from test_market_research_loop import start
 def evidence(repo, case, supplier, **changes):
     return repo.add_evidence(case, {'supplier_id':supplier, 'claim_key':'capacity', 'claim_type':'supplier_claim',
         'value':'Current capacity', 'evidence_status':'supplier_stated', 'source_label':'Recorded supplier reply',
-        'passage':'We can deliver the requested quantity on the requested date.', **changes})
+        'passage':'We can deliver the requested quantity on the requested date.', 'observed_at':datetime.now(UTC).isoformat(), **changes})
 
 
 def review_saved_state(repo, case, flow, state):

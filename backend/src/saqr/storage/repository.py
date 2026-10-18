@@ -1574,7 +1574,7 @@ class CaseRepository:
                 record["passage"],
                 record.get("page"),
                 record.get("scope", "case"),
-                record.get("observed_at") or now,
+                record.get("observed_at") or "",
                 record.get("valid_until"),
                 record.get("version", 1),
                 record.get("supersedes_id"),

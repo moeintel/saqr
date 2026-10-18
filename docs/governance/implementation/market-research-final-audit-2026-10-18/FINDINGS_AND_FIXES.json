@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-18",
+  "baseline": "c8d25a000c7e8beb880b6e75bf09afd5dde62af5",
+  "original_ten_findings": "Already repaired and merged in PR #70; not reopened by this audit.",
+  "additional_findings": [
+    {
+      "id": "A1",
+      "before": "A fully inspected job became partial when its last request reached the allowance.",
+      "after": "Check admitted queue completion before request/byte/window exhaustion; complete only when every item was inspected.",
+      "status": "fixed; focused regression and full suite passed"
+    },
+    {
+      "id": "A2",
+      "before": "A job with a permanently failed URL could later report completed after other URLs succeeded.",
+      "after": "Failed/discarded items keep the final outcome partial, with an explicit count and reason. Late results are discarded.",
+      "status": "fixed; focused regression and full suite passed"
+    },
+    {
+      "id": "A3",
+      "before": "Removing an index check date left a cached supplier ready for handoff.",
+      "after": "Recheck the current public snapshot’s check date and source-profile freshness before trusting a retained indexed page.",
+      "status": "fixed; focused regression and full suite passed"
+    },
+    {
+      "id": "A4",
+      "before": "Fresh page reads inherited an old indexed company and snapshot ID based only on URL.",
+      "after": "Fresh reads are new case evidence, retain the exact source permission/version, and reuse a company ID only when fresh structured identity matches. Same-text deduplication clears stale snapshot bindings too.",
+      "status": "fixed; focused regression and full suite passed"
+    },
+    {
+      "id": "A5",
+      "before": "Undated private replies were stamped with their save time and could close current questions.",
+      "after": "Preserve an unknown observation date; capture it explicitly in the existing evidence forms. Stale/undated resolutions need review in current views while historical answers remain stored.",
+      "status": "fixed; focused regression and full suite passed"
+    },
+    {
+      "id": "A6",
+      "before": "Adding portfolio or combining regulated purposes could weaken freshness/authority checks.",
+      "after": "Policy v4 keeps the short regulated freshness limit and requires a source role applicable to every combined purpose. Insurance/accreditation and company-name prefix cases are covered; directory identity records remain leads. Pending work under an older policy stops before model/tool execution; prior evidence and usage remain saved.",
+      "status": "fixed; focused regression and full suite passed"
+    }
+  ],
+  "schema_changes": false,
+  "historical_dates_rewritten": false,
+  "source_date_limit": "Earlier software may have auto-stamped an omitted source date. Original observation dates cannot be reconstructed from save time alone; confirm older private evidence against original sources before live use."
+}

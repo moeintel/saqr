@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-18",
+  "status": "passed",
+  "approved_scope": "APPROVED_SCOPE.json",
+  "checks": {
+    "exact_before_versions": 20,
+    "reference_lock_hashes": 16,
+    "protected_tracked_files_byte_preserved": 326,
+    "protected_paths": [
+      "brand",
+      "config",
+      "docs/reference",
+      "docs/governance/reference-v1.9",
+      "web/src/ai-project"
+    ],
+    "eight_unaffected_concept_views": "equal to both original implementation and current before versions",
+    "active_provider_residuals": [],
+    "retired_discovery_modules_absent": [
+      "tavily.py",
+      "brave.py"
+    ],
+    "controlled_public_reader_retained": true,
+    "current_source_policy": "research-sources-v4-2026-10-18",
+    "formal_reference_versions_unchanged": [
+      "Master Proposal v1.9",
+      "Research core v1.4"
+    ],
+    "no_schema_migration": true
+  },
+  "limitations": [
+    "Prior automatically filled source dates cannot be distinguished or reconstructed from evidence creation time; confirm older private evidence against original sources before live use.",
+    "Source permissions, independent sourcing quality, complete cost, target deployment rehearsal and reviewed pilot/contact release remain pending."
+  ]
+}

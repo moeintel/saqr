@@ -130,9 +130,21 @@ class SupplierCollection:
                     raise ValueError('Archive queue predates range identity; create a reviewed replacement')
                 if spec.fixture and ((profile.kind=='wider_web_archive' and self.archive_fetch is None) or (profile.kind!='wider_web_archive' and self.reader is None)):
                     raise ValueError('Offline fixture loader is required; network fallback is forbidden')
-                self.index.require_storage(connection, 1179648)
             except ValueError as exc:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?",(str(exc),utc_now(),ident))
+                return self.job(ident,connection)
+            urlrow=connection.execute("SELECT * FROM index_urls WHERE job_id=? AND status='queued' AND (due_at IS NULL OR due_at<=?) ORDER BY rowid LIMIT 1",(ident,utc_now())).fetchone()
+            if not urlrow:
+                pending=connection.execute("SELECT count(*) FROM index_urls WHERE job_id=? AND status='queued'",(ident,)).fetchone()[0]
+                if not pending:
+                    incomplete=connection.execute("SELECT count(*) FROM index_urls WHERE job_id=? AND status!='inspected'",(ident,)).fetchone()[0]
+                    status='partial' if incomplete else 'completed'
+                    reason=f'Collection incomplete: {incomplete} failed or discarded work items; no runnable work remains' if incomplete else 'Bounded admitted queue inspected'
+                    connection.execute('UPDATE index_jobs SET status=?,reason=?,updated_at=? WHERE id=?',(status,reason,utc_now(),ident))
+                return self.job(ident,connection)
+            try:self.index.require_storage(connection, 1179648)
+            except ValueError as exc:
+                connection.execute("UPDATE index_jobs SET status='partial',reason=?,updated_at=? WHERE id=?",(str(exc),utc_now(),ident))
                 return self.job(ident,connection)
             totals=connection.execute('SELECT usage_json FROM index_jobs WHERE budget_window=? AND json_extract(input_json,\'$.fixture\')=?',(row['budget_window'],int(spec.fixture))).fetchall()
             all_usage=[read_json(r[0]) for r in totals]
@@ -140,11 +152,6 @@ class SupplierCollection:
             limiting='elapsed time' if row['deadline']<=utc_now() else 'job request count' if usage['requests']>=spec.max_requests else 'fetched bytes' if remaining<=0 else 'maintenance-window requests' if sum(u['requests'] for u in all_usage)>=config.window_requests else None
             if limiting:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",('Collection allowance exhausted: '+limiting,ident));return self.job(ident,connection)
-            urlrow=connection.execute("SELECT * FROM index_urls WHERE job_id=? AND status='queued' AND (due_at IS NULL OR due_at<=?) ORDER BY rowid LIMIT 1",(ident,utc_now())).fetchone()
-            if not urlrow:
-                pending=connection.execute("SELECT count(*) FROM index_urls WHERE job_id=? AND status='queued'",(ident,)).fetchone()[0]
-                if not pending:connection.execute("UPDATE index_jobs SET status='completed',reason='Bounded admitted queue inspected' WHERE id=?",(ident,))
-                return self.job(ident,connection)
             origin=urlunsplit((*urlsplit(urlrow['url'])[:2],'','',''))
             origin_key=('fixture:' if spec.fixture else 'live:')+origin
             originrow=connection.execute('SELECT * FROM index_origins WHERE origin=?',(origin_key,)).fetchone()
@@ -226,7 +233,7 @@ class SupplierCollection:
             if current['lease_token']!=token:return self.job(ident,connection)
             usage=read_json(current['usage_json']);usage['elapsed_seconds']+=monotonic()-started
             active_config,active_control=self.index.configuration(connection)
-            admitted=current['status']=='running' and current['lease_until']>utc_now() and active_config==row['config_id'] and (spec.fixture or active_control.collection)
+            admitted=current['status']=='running' and current['lease_until']>utc_now() and current['deadline']>utc_now() and active_config==row['config_id'] and (spec.fixture or active_control.collection)
             try:self.index.profile(profile.id,connection,version=profile.version)
             except ValueError:admitted=False
             if fetched>reserve:error='Response exceeds reserved byte allowance'

@@ -4,9 +4,7 @@ import hashlib
 import re
 from saqr.storage.database import json_text
 
-POLICY_VERSION='research-sources-v3-2026-10-18'
-ISSUER_KEYS={'authorization','manufacturer_authorization','authorized_reseller','certification','certificate'}
-REGISTER_KEYS={'registration','registered_company','trade_license','licence','license'}
+POLICY_VERSION='research-sources-v4-2026-10-18'
 
 
 def question_key(text):
@@ -17,12 +15,24 @@ def question_key(text):
 
 
 def required_family(key):
-    # Human labels and identifier aliases must resolve to the same purpose.
+    # Every purpose in a combined question must be supported by the source role.
     text=re.sub(r'[_-]+',' ',key.casefold())
-    if re.search(r'authori[sz]|certif|reseller',text):return {'issuer','manufacturer'}
-    if re.search(r'regist|licen[cs]',text):return {'register','issuer'}
-    if 'membership' in text:return {'association'}
-    return set()
+    groups=[]
+    if re.search(r'authori[sz]|certif|reseller',text):groups.append({'issuer','manufacturer'})
+    if re.search(r'regist|licen[cs]',text):groups.append({'register','issuer'})
+    if 'membership' in text:groups.append({'association'})
+    if re.search(r'\binsur|\baccredit',text):groups.append({'issuer'})
+    return set.intersection(*groups) if groups else set()
+
+
+def regulated_purpose(key):
+    text=re.sub(r'[_-]+',' ',key.casefold())
+    return bool(re.search(r'authori[sz]|certif|reseller|regist|licen[cs]|membership|\binsur|\baccredit',text))
+
+
+def identifies(text, entity):
+    text=' '.join(text.casefold().split());entity=' '.join(entity.casefold().split())
+    return bool(entity and re.search(r'(?<!\w)'+re.escape(entity)+r'(?!\w)',text))
 
 
 def claim_purpose(state, key, text=''):
@@ -48,24 +58,26 @@ def source_check(source,key='',*,entity=''):
         stamp=stamp.replace(tzinfo=stamp.tzinfo or UTC)
         expiry=datetime.fromisoformat(source['valid_until']) if source.get('valid_until') else None
         if expiry:expiry=expiry.replace(tzinfo=expiry.tzinfo or UTC)
-        maximum=180 if 'portfolio' in key else 30
+        maximum=180 if 'portfolio' in key.casefold() and not regulated_purpose(key) else 30
         if stamp>now or (now-stamp).total_seconds()>maximum*86400 or (expiry and expiry<now):
             return {'status':'needs_refresh','reason':'Evidence is outside this question’s date policy'}
     except (ValueError,TypeError):return {'status':'needs_refresh','reason':'Missing or malformed source date'}
     if source.get('type') in {'saved_record','recorded_reply'} and source.get('evidence_status') not in {'supported','supplier_stated'}:
         return {'status':'unresolved','reason':'Saved evidence is not supported or supplier-stated'}
     family=source.get('source_family','supplier')
+    if key=='identity' and family not in {'supplier','manufacturer'}:
+        return {'status':'lead_only','reason':'Directory or authority records remain leads; inspect the supplier’s own identity source'}
     allowed=required_family(key)
-    if allowed and family not in allowed:
+    if regulated_purpose(key) and (not allowed or family not in allowed):
         return {'status':'wrong_source','reason':'This question needs an applicable issuer/register/association source'}
-    if allowed and entity and entity.casefold() not in source.get('text','').casefold():
+    if allowed and entity and not identifies(source.get('text',''),entity):
         return {'status':'wrong_subject','reason':'Required authority evidence does not identify the candidate'}
     return {'status':'usable','reason':'Source is eligible for this claim purpose; text support and qualification remain separate'}
 
 
 def policy_snapshot(requirements,goal=''):
     rules=[{'key':r['key'],'label':r.get('label',''),'families':sorted(required_family(r['key']+' '+r.get('label',''))),'mandatory':bool(r.get('mandatory'))} for r in requirements]
-    purpose=question_key(goal)
+    purpose=goal if regulated_purpose(goal) else ''
     return {'version':POLICY_VERSION,'rules':rules,'answer_purpose':purpose,'digest':hashlib.sha256(json_text([POLICY_VERSION,rules,purpose]).encode()).hexdigest()}
 
 
@@ -79,7 +91,7 @@ def policy_checks(state):
         for check in candidate_checks(state,candidate):
             checks.append({'candidate':candidate['name'],**check})
     for finding in state.get('findings',[]):
-        key=question_key(finding['statement'])
+        key=finding['statement'] if regulated_purpose(finding['statement']) else ''
         checks.append({'finding':finding['statement'],'requirement_key':key,**source_check(sources.get(finding['source_id'],{}),key)})
     for resolution in state.get('resolution_history',[]):
         previous=resolution.get('previous')
