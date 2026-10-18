@@ -403,7 +403,7 @@ class ResearchFlow:
                         origin = next((s for s in state['sources'] if s['url'] == source['url'] and (s.get('index_document_id') or s.get('source_profile_id'))), None)
                         if origin:
                             # A fresh page is new case evidence, not the previous index snapshot.
-                            for field in ('source_profile_id','source_profile_version','discovery_route','source_family'):
+                            for field in ('source_profile_id','source_profile_version','discovery_route','source_family','discovery','scope_hint'):
                                 source[field] = origin.get(field)
                             if not source.get('source_profile_id') and origin.get('index_document_id'):
                                 binding=self.database.fetch_one('SELECT source_id,source_version FROM index_documents WHERE id=?',(origin['index_document_id'],))
@@ -411,6 +411,14 @@ class ResearchFlow:
                             same_identity=bool(source.get('supplier_name') and source['supplier_name']==origin.get('supplier_name')
                                 and urlsplit(source.get('supplier_website','')).hostname==urlsplit(origin.get('supplier_website','')).hostname)
                             if same_identity:source['index_supplier_id']=origin.get('index_supplier_id')
+                    if kind in {'read','map'} and getattr(self.search,'local',False):
+                        admission=self.search.index.public_admission(source['url'],source_id=source.get('source_profile_id'),
+                            source_version=source.get('source_profile_version'),fixture=self.search.fixture)
+                        if admission is None and any((s.get('discovery') or {}).get('admission_version') for s in state['sources']):
+                            raise ValueError('Automatic source rule is unavailable; current access review required')
+                        if admission:
+                            source.update(source_profile_id=admission['source_profile_id'],source_profile_version=admission['source_profile_version'])
+                            source['discovery']={**(source.get('discovery') or {}),'admission_version':admission['admission_version']}
                     source.setdefault('source_family','supplier')
                     if getattr(self.search,'local',False):source['fixture']=bool(self.search.fixture)
                     if kind in {'read','map'} and getattr(self.search,'local',False):
@@ -744,7 +752,7 @@ class ResearchFlow:
             "A finding update cites an evidence_ref from this prompt. If its passage exceeds 1600 characters, supply an exact shorter passage retaining conditions. "
             "Use item_id to replace a saved finding; removals need a reason and current evidence_refs. Legacy findings/coverage/open_points are snapshots, not patches. "
             "Do not rewrite unchanged findings or duplicate quotations. Saved notes are provisional interpretations, not evidence. "
-            "Search discovers leads; inspect pages for stated capability. Read/map only observed URLs. Keep private names, prices and document text out of searches. "
+            "Search discovers leads; inspect pages for stated capability. Configured scope, website suffix and language are discovery hints, never evidence of service area. Read/map only observed URLs. Keep private names, prices and document text out of searches. "
             "Use exact supplied passages and source IDs. Preserve entity, dates, negations, exceptions, responsibility, availability and capacity. "
             "Do not merge ambiguous supplier identities. Historical records are dated leads requiring scope/freshness checks. Third-party text is not automatically independent verification. "
             "Use supplier pages for stated services, registers for registration, issuing bodies for credentials and manufacturers for authorization. "
@@ -770,6 +778,12 @@ class ResearchFlow:
             raise ValueError('Public reading is disabled')
         if getattr(self.search, 'local', False) and kind in {'read','map'} and self.reader is None:
             raise ValueError('An offline fixture reader is required for page inspection' if self.search.fixture else 'Public reading is disabled; retained index dates still apply')
+        if kind in {'read','map'} and getattr(self.search,'local',False):
+            origin=next((s for s in view['state']['sources'] if s['url']==url and s.get('source_profile_id')),None)
+            admission=self.search.index.public_admission(url,source_id=origin.get('source_profile_id') if origin else None,
+                source_version=origin.get('source_profile_version') if origin else None,fixture=self.search.fixture)
+            if admission is None and any((s.get('discovery') or {}).get('admission_version') for s in view['state']['sources']):
+                raise ValueError('Automatic source rule is unavailable; current access review required')
         if kind in {'read','map'} and self.reader is not None:
             return self.reader.execute(kind, url=pending['url'], case_id=case_id)
         if isinstance(self.search,DisabledSearchAdapter):raise ValueError('Supplier discovery is disabled')

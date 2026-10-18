@@ -15,7 +15,8 @@ from test_supplier_index import profile, document, warc, Reader
 def test_fixture_without_recorded_loader_never_selects_network(repository,monkeypatch,kind):
     index=SupplierIndex(repository.database);profile(index,kind=kind)
     monkeypatch.setattr('saqr.integrations.search.reader.ControlledPageReader.execute',lambda *a,**k:pytest.fail('Network reader selected'))
-    monkeypatch.setattr('saqr.integrations.search.reader.fetch_archive',lambda *a,**k:pytest.fail('Network archive selected'))
+    import saqr.integrations.search.reader as reader
+    assert not hasattr(reader,'fetch_archive') and not hasattr(reader,'_archive_request')
     flow=SupplierCollection(repository.database)
     job=flow.start({'source_id':'photo-hub','expected_config_id':'','request_key':'fixture-no-loader','fixture':True,
         'archive_manifest':[{'url':'https://data.commoncrawl.org/crawl-data/test/a.warc.gz'}] if kind=='wider_web_archive' else []},actor='test')

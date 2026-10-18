@@ -216,6 +216,13 @@ class SettingsService:
         for source in index.sources:
             if (source.category, source.purchase, source.area, source.language) != (index.category,index.purchase,index.area,index.language):
                 errors.append('Source profiles must match the approved supplier-index scope.')
+        if index.collection and any(s.kind=='wider_web_archive' and not s.fixture and s.permission=='permitted' for s in index.sources):
+            errors.append('Live manual archive sources are retired; use an automatic wider-web source recipe.')
+        if index.automatic_discovery.enabled:
+            if not index.enabled:errors.append('Automatic discovery requires the owned index to be enabled.')
+            if not any(s.kind=='automatic_wider_web' and s.permission=='permitted' for s in index.sources):
+                errors.append('Automatic discovery needs a permitted source recipe.')
+            warnings.append('Automatic discovery samples public sources; independent coverage and complete cost remain release gates.')
         if index.public_read or index.collection:
             warnings.append('Live source access is a separate recorded release decision. Supplier truth, coverage and qualification are not established by activation.')
         expected_scope = self._default_config()["operating_scope"]

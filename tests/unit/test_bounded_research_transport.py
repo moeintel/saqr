@@ -1,7 +1,7 @@
 import json
 from urllib.request import Request
 import pytest
-from saqr.integrations.search.reader import ControlledPageReader,fetch_archive
+from saqr.integrations.search.reader import ControlledPageReader
 from saqr.model_service.providers.transport import bounded_urlopen
 from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider,MAX_SUCCESS_BYTES
 from saqr.model_service.service import ModelRequest,ModelUnavailable

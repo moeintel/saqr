@@ -1,0 +1,182 @@
+[
+  {
+    "id": "D1",
+    "group": "Discovery quality",
+    "risk": "Archive input selection is still manual.",
+    "inspection_basis": "CollectionJob.archive_manifest and the Settings textarea have no selector.",
+    "required_design_change": "Generate and freeze catalogue/capture work from an approved recipe. Automatic API rejects archive inputs.",
+    "acceptance_test": "An empty-index offline run receives only recipe/limits, selects all records itself, and publishes supplier leads.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "D2",
+    "group": "Discovery quality",
+    "risk": "Address keywords can miss neutral company names.",
+    "inspection_basis": "Archive catalogue fields describe addresses/captures; current term filtering happens after reading content.",
+    "required_design_change": "Reserve 20% of archive-candidate capacity for deterministic keyword-free regional/domain sampling; use independent link discovery too.",
+    "acceptance_test": "Find a neutral-name .ae fixture and a neutral-name .com fixture via non-keyword sampling/observed links; report real measured misses.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "D3",
+    "group": "Discovery quality",
+    "risk": "A UAE address ending or a Dubai profile does not prove service coverage.",
+    "inspection_basis": "Source profiles scope search but do not establish each page’s actual service area.",
+    "required_design_change": "Store scope_hint separately from evidence-supported service/location; include .com and other endings. Keep missing location unknown.",
+    "acceptance_test": "Reject Dubai relevance claims based only on .ae, crawl language, venue link or configured profile.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "D4",
+    "group": "Discovery quality",
+    "risk": "Hubs can dominate the queue and hide wider-web failure.",
+    "inspection_basis": "Current link expansion is discovery-order based and the pilot lacks independent live novelty evidence.",
+    "required_design_change": "Give archive and live lanes reserved capacities; cap each company; score explained cues and keep exploration capacity.",
+    "acceptance_test": "Compare hubs-only, auto-archive-only and combined runs on equal frozen budgets; report non-hub currently checked suppliers.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "P1",
+    "group": "Permission and identity",
+    "risk": "A new discovered website has no explicit admission decision.",
+    "inspection_basis": "allowed_hosts currently contributes source-role assignment; it is not a complete policy for every followed host.",
+    "required_design_change": "Add separately approved generic public-site rules, deny/allow exceptions and per-origin decisions; robots is an extra access check. Authority roles still require reviewed named sources.",
+    "acceptance_test": "Disallowed/ambiguous origins remain pending; normal admitted public sites need no per-company manual file/profile entry.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "P2",
+    "group": "Permission and identity",
+    "risk": "Redirects, IDNs, subdomains and tracking links can confuse identity or evade caps.",
+    "inspection_basis": "Current identities are conservative host-bound records.",
+    "required_design_change": "Normalize public addresses, preserve meaningful queries, use existing packaged suffix data for company caps, check each redirect separately, keep ambiguous companies separate.",
+    "acceptance_test": "Private redirect, poisoned canonical link, neutral brand mismatch and many-subdomain budget fixtures fail safely.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "P3",
+    "group": "Permission and identity",
+    "risk": "Archive discovery could accidentally turn a directory into authority.",
+    "inspection_basis": "Existing source-purpose v4 intentionally separates leads from current identity/authority.",
+    "required_design_change": "Keep archives as dated leads; classify current supplier-owned evidence separately; register/issuer promotion needs its named profile.",
+    "acceptance_test": "No archive/directory alone establishes supplier identity, licence, availability or a ready handoff.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "P4",
+    "group": "Permission and identity",
+    "risk": "Private buyer information could escape through public discovery requests.",
+    "inspection_basis": "Cases and shared public index have different access boundaries.",
+    "required_design_change": "Recipe uses approved public category/area terms only. Do not send case names, confidential passages, prices, replies or attachments to catalogue endpoints.",
+    "acceptance_test": "Captured requests and shared rows contain no private fixture markers; case permission tests stay green.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "B1",
+    "group": "Budgets and recovery",
+    "risk": "Metadata selection adds requests missing from today’s job accounting.",
+    "inspection_basis": "Current job allowance was designed around a robots/page read or explicit archive range.",
+    "required_design_change": "Reserve and receipt all discovery metadata, HEAD/range, robots, redirects, archive, retries and current reads; no hidden client fetches.",
+    "acceptance_test": "Exhaustion at every stage and interrupted attempts retain charged/uncertain usage; new jobs cannot reset window totals.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "B2",
+    "group": "Budgets and recovery",
+    "risk": "Catalogue work can consume the supplier per-domain allowance or all resources.",
+    "inspection_basis": "Archive requests share one data host; current seed limits count queued addresses uniformly.",
+    "required_design_change": "Separate catalogue blocks/candidates from supplier company/page caps, under one global job/window monetary limit.",
+    "acceptance_test": "Catalogue host work cannot bypass global caps or incorrectly count as 50 suppliers; live checks retain reserved capacity.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "B3",
+    "group": "Budgets and recovery",
+    "risk": "The jump index itself may be large and a server may ignore ranges.",
+    "inspection_basis": "A whole-file download or unlimited compressed expansion defeats focused collection.",
+    "required_design_change": "Use bounded range seek/line parsing, strict file identity and a capped cache; enforce compressed/expanded/record/queue/time/memory limits.",
+    "acceptance_test": "Ignored range stops before bulk body consumption; oversized index/header/line and compression-bomb fixtures remain bounded.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "B4",
+    "group": "Budgets and recovery",
+    "risk": "Restarting latest-crawl selection can silently change work.",
+    "inspection_basis": "The current manifest freezes input; automatic selection must preserve that property.",
+    "required_design_change": "Freeze chosen release IDs, catalogue identities, selector/recipe versions, sampling seed, selected capture identities and cursors. Append-only discoveries record why they were admitted.",
+    "acceptance_test": "Restart midway produces the same selection order, no duplicate charge/publication and no release rollover.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "B5",
+    "group": "Budgets and recovery",
+    "risk": "Stop, withdrawal or expired lease can arrive during selection.",
+    "inspection_basis": "The final audit already fences late collection publication.",
+    "required_design_change": "Recheck active configuration, source/admission policy, token and deadline before each request and every queue/publication commit. Retry only safe eligible work within saved deadline.",
+    "acceptance_test": "Pause/stop/config/source changes during metadata, archive and current reads admit no late descendants or publication.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "E1",
+    "group": "Evidence and completion",
+    "risk": "Archive HTTP bodies need proper decoding and matching.",
+    "inspection_basis": "common_crawl.records currently handles a simple HTTP header/body split; it does not provide comprehensive chunked/compressed decoding.",
+    "required_design_change": "Use bounded warcio content streaming behind records(); validate selected target/date/status/type and labelled digest algorithm. Unsupported encodings become explained skips/partial results.",
+    "acceptance_test": "Gzip/chunked response, wrong target/date, SHA-1 versus own SHA-256, truncated and revisit record fixtures produce correct dated outcomes.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "E2",
+    "group": "Evidence and completion",
+    "risk": "The record counter currently advances only for yielded matches.",
+    "inspection_basis": "In records(), count increments after yield, so max_records is not all inspected records.",
+    "required_design_change": "Count every encountered record including nonmatching, oversized, metadata and rejected records. Distinguish inspected, rejected and accepted counts.",
+    "acceptance_test": "A long run of irrelevant records stops at the configured inspection limit with explicit remaining-input status.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "E3",
+    "group": "Evidence and completion",
+    "risk": "Completed selection is not completed investigation of every lead.",
+    "inspection_basis": "The prior final audit fixes admitted-work completion, not whole-market completeness.",
+    "required_design_change": "Separate job outcome from coverage. Unknown host permission, unfinished catalogue intervals and failed live checks remain visible; completed means planned bounded work settled.",
+    "acceptance_test": "Budget/record/cursor cutoffs cannot report complete planned coverage; absent suppliers are never described as absent from the market.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "I1",
+    "group": "Integration and operations",
+    "risk": "A Settings-created job still needs an explicitly started worker job ID.",
+    "inspection_basis": "Current worker collection mode requires --job-id.",
+    "required_design_change": "Add explicit --queued mode to the same collection worker; it claims only approved saved jobs. No new recurring jobs or automatic spending from case search.",
+    "acceptance_test": "One UI start is enough when the queue worker is running; missing worker shows queued/waiting, never running.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "I2",
+    "group": "Integration and operations",
+    "risk": "New automatic work could break saved manual jobs and old review state.",
+    "inspection_basis": "Old jobs and source-policy-bound case evidence must remain inspectable.",
+    "required_design_change": "Additive migration with old kinds/history; old jobs not silently converted. New live archive jobs use automatic mode; new policy v5 fences old pending research.",
+    "acceptance_test": "021→022→023 migration twice, coordinated restore, old case/evidence reads and all previous final-audit regressions pass.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "I3",
+    "group": "Integration and operations",
+    "risk": "New index evidence could silently release an existing sourcing case.",
+    "inspection_basis": "Research search, final evidence review and candidate handoff are distinct.",
+    "required_design_change": "Keep index update separate from case/model actions; bind automatic admission metadata in review. New data does not automatically qualify, contact or buy.",
+    "acceptance_test": "No mailbox/model calls in collection; existing atomic candidate/answer checks, supplier identity and current-review tests pass.",
+    "status": "planned mitigation; not implemented or proven"
+  },
+  {
+    "id": "I4",
+    "group": "Integration and operations",
+    "risk": "A polished plan can hide unresolved real coverage and cost.",
+    "inspection_basis": "Only synthetic acquisition/query evidence exists; catalogue transport compatibility has not been proven by this planning task.",
+    "required_design_change": "Require early permitted acquisition proof, independent supplier labels, equal-budget comparison and actual end-to-end cost before live pilot release.",
+    "acceptance_test": "No coverage win or affordable operation claim without recorded measurements. Failure revises the recipe, never substitutes manual file selection or an external search provider.",
+    "status": "planned mitigation; not implemented or proven"
+  }
+]

@@ -1,0 +1,231 @@
+{
+  "status": "Engineering audit complete; independent live acceptance pending",
+  "network": "Injected fixtures only",
+  "repairs": [
+    "Known received usage survives cancellation",
+    "Current and historical snapshots remain separate",
+    "Unavailable catalogues stay within frozen fallback candidates",
+    "Hub snapshots retain their own permission/version",
+    "Failed memory measurements kill and reap the child",
+    "Invalid parsed ranges cannot poison reusable cache",
+    "Current admission rules apply to index evidence, case reads and handoffs"
+  ],
+  "risks": [
+    {
+      "id": "D1",
+      "risk": "Archive input selection is still manual.",
+      "required_design_change": "Generate and freeze catalogue/capture work from an approved recipe. Automatic API rejects archive inputs.",
+      "engineering_evidence": [
+        "test_recipe_only_selects_archives_and_checks_neutral_suppliers",
+        "test_automatic_inputs_reject_manual_archive_records"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "D2",
+      "risk": "Address keywords can miss neutral company names.",
+      "required_design_change": "Reserve 20% of archive-candidate capacity for deterministic keyword-free regional/domain sampling; use independent link discovery too.",
+      "engineering_evidence": [
+        "test_sampling_is_stable_and_includes_keyword_free_companies",
+        "test_recipe_only_selects_archives_and_checks_neutral_suppliers"
+      ],
+      "live_acceptance": "pending separate proof and independent labels"
+    },
+    {
+      "id": "D3",
+      "risk": "A UAE address ending or a Dubai profile does not prove service coverage.",
+      "required_design_change": "Store scope_hint separately from evidence-supported service/location; include .com and other endings. Keep missing location unknown.",
+      "engineering_evidence": [
+        "test_live_scope_hint_never_becomes_service_area_evidence"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "D4",
+      "risk": "Hubs can dominate the queue and hide wider-web failure.",
+      "required_design_change": "Give archive and live lanes reserved capacities; cap each company; score explained cues and keep exploration capacity.",
+      "engineering_evidence": [
+        "EVALUATION.json: equal-envelope hubs_only/archive_only/combined"
+      ],
+      "live_acceptance": "pending separate proof and independent labels"
+    },
+    {
+      "id": "P1",
+      "risk": "A new discovered website has no explicit admission decision.",
+      "required_design_change": "Add separately approved generic public-site rules, deny/allow exceptions and per-origin decisions; robots is an extra access check. Authority roles still require reviewed named sources.",
+      "engineering_evidence": [
+        "test_denied_new_sites_remain_archive_leads",
+        "test_robots_denial_keeps_historical_leads_and_never_reads_current_site",
+        "test_hub_snapshot_retains_its_own_permission_and_withdrawal",
+        "test_changed_public_rule_revokes_current_index_reuse",
+        "test_automatic_index_reaches_existing_reviewed_qualification_handoff"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "P2",
+      "risk": "Redirects, IDNs, subdomains and tracking links can confuse identity or evade caps.",
+      "required_design_change": "Normalize public addresses, preserve meaningful queries, use existing packaged suffix data for company caps, check each redirect separately, keep ambiguous companies separate.",
+      "engineering_evidence": [
+        "test_idn_normalization_and_company_caps_use_offline_suffix_data",
+        "test_redirect_observed_without_following_and_private_literal_rejected",
+        "test_fresh_page_company_change_cannot_inherit_old_index_identity"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "P3",
+      "risk": "Archive discovery could accidentally turn a directory into authority.",
+      "required_design_change": "Keep archives as dated leads; classify current supplier-owned evidence separately; register/issuer promotion needs its named profile.",
+      "engineering_evidence": [
+        "test_directory_page_is_not_a_supplier_owned_identity_source",
+        "test_source_withdrawal_and_authority_are_enforced",
+        "test_automatic_index_reaches_existing_reviewed_qualification_handoff"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "P4",
+      "risk": "Private buyer information could escape through public discovery requests.",
+      "required_design_change": "Recipe uses approved public category/area terms only. Do not send case names, confidential passages, prices, replies or attachments to catalogue endpoints.",
+      "engineering_evidence": [
+        "test_no_private_case_data_is_sent_during_public_collection",
+        "test_buyer_cannot_read_shared_discovery_items"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "B1",
+      "risk": "Metadata selection adds requests missing from today’s job accounting.",
+      "required_design_change": "Reserve and receipt all discovery metadata, HEAD/range, robots, redirects, archive, retries and current reads; no hidden client fetches.",
+      "engineering_evidence": [
+        "test_uncertain_request_keeps_reservation_and_charges_window",
+        "test_shared_budget_is_reserved_before_a_second_job_runs",
+        "test_pause_during_catalogue_fetch_fences_descendants"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "B2",
+      "risk": "Catalogue work can consume the supplier per-domain allowance or all resources.",
+      "required_design_change": "Separate catalogue blocks/candidates from supplier company/page caps, under one global job/window monetary limit.",
+      "engineering_evidence": [
+        "test_stage_exhaustion_does_not_spend_another_stages_allocation",
+        "test_sampling_is_stable_and_includes_keyword_free_companies"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "B3",
+      "risk": "The jump index itself may be large and a server may ignore ranges.",
+      "required_design_change": "Use bounded range seek/line parsing, strict file identity and a capped cache; enforce compressed/expanded/record/queue/time/memory limits.",
+      "engineering_evidence": [
+        "test_collection_range_transport_rejects_ignored_range_without_reading_body",
+        "test_summary_rejects_huge_lines_and_blocks",
+        "test_revisit_capture_is_rejected_and_expansion_is_bounded",
+        "test_collection_process_is_killed_when_memory_cutoff_is_observed",
+        "test_failed_memory_measurement_kills_collection_child"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "B4",
+      "risk": "Restarting latest-crawl selection can silently change work.",
+      "required_design_change": "Freeze chosen release IDs, catalogue identities, selector/recipe versions, sampling seed, selected capture identities and cursors. Append-only discoveries record why they were admitted.",
+      "engineering_evidence": [
+        "test_restart_keeps_frozen_selection_and_usage",
+        "test_cache_preserves_dates_and_avoids_duplicate_archive_fetches",
+        "test_invalid_capture_block_cannot_poison_reusable_cache",
+        "test_unavailable_announced_catalogue_uses_frozen_supported_alternative"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "B5",
+      "risk": "Stop, withdrawal or expired lease can arrive during selection.",
+      "required_design_change": "Recheck active configuration, source/admission policy, token and deadline before each request and every queue/publication commit. Retry only safe eligible work within saved deadline.",
+      "engineering_evidence": [
+        "test_pause_during_catalogue_fetch_fences_descendants",
+        "test_source_withdrawal_during_selection_fences_descendants",
+        "test_late_lease_settles_received_bytes_but_discards_publication",
+        "test_inflight_content_result_keeps_usage_without_late_publication"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "E1",
+      "risk": "Archive HTTP bodies need proper decoding and matching.",
+      "required_design_change": "Use bounded warcio content streaming behind records(); validate selected target/date/status/type and labelled digest algorithm. Unsupported encodings become explained skips/partial results.",
+      "engineering_evidence": [
+        "test_archive_selection_checks_target_date_and_payload_digest",
+        "test_compressed_archived_http_content_is_decoded_with_original_date",
+        "test_chunked_http_payload_and_actual_digest_verification",
+        "test_archive_rejects_truncated_body_before_decoding",
+        "test_revisit_capture_is_rejected_and_expansion_is_bounded"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "E2",
+      "risk": "The record counter currently advances only for yielded matches.",
+      "required_design_change": "Count every encountered record including nonmatching, oversized, metadata and rejected records. Distinguish inspected, rejected and accepted counts.",
+      "engineering_evidence": [
+        "test_archive_record_cap_counts_nonmatching_records"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "E3",
+      "risk": "Completed selection is not completed investigation of every lead.",
+      "required_design_change": "Separate job outcome from coverage. Unknown host permission, unfinished catalogue intervals and failed live checks remain visible; completed means planned bounded work settled.",
+      "engineering_evidence": [
+        "test_metadata_request_exhaustion_is_partial_with_saved_cursor",
+        "test_failed_work_cannot_disappear_from_completed_job",
+        "test_complete_queue_at_exact_request_limit_is_completed"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "I1",
+      "risk": "A Settings-created job still needs an explicitly started worker job ID.",
+      "required_design_change": "Add explicit --queued mode to the same collection worker; it claims only approved saved jobs. No new recurring jobs or automatic spending from case search.",
+      "engineering_evidence": [
+        "test_queue_worker_entry_never_opens_case_model_or_mailbox",
+        "DESKTOP_QA.json: real UI review/start and queued state"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "I2",
+      "risk": "New automatic work could break saved manual jobs and old review state.",
+      "required_design_change": "Additive migration with old kinds/history; old jobs not silently converted. New live archive jobs use automatic mode; new policy v5 fences old pending research.",
+      "engineering_evidence": [
+        "test_upgrade_021_022_023_twice_and_coordinated_restore_preserve_history",
+        "tests/integration/test_research_final_audit.py"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "I3",
+      "risk": "New index evidence could silently release an existing sourcing case.",
+      "required_design_change": "Keep index update separate from case/model actions; bind automatic admission metadata in review. New data does not automatically qualify, contact or buy.",
+      "engineering_evidence": [
+        "test_automatic_index_reaches_existing_reviewed_qualification_handoff",
+        "test_no_private_case_data_is_sent_during_public_collection",
+        "test_operating_configuration_change_blocks_prior_review_handoff"
+      ],
+      "live_acceptance": "Target deployment rehearsal and real source review remain required"
+    },
+    {
+      "id": "I4",
+      "risk": "A polished plan can hide unresolved real coverage and cost.",
+      "required_design_change": "Require early permitted acquisition proof, independent supplier labels, equal-budget comparison and actual end-to-end cost before live pilot release.",
+      "engineering_evidence": [
+        "EVALUATION.json: claim_limit and live_acceptance",
+        "index.html#live"
+      ],
+      "live_acceptance": "pending separate proof and independent labels"
+    }
+  ],
+  "final_verification": "VERIFICATION.json"
+}

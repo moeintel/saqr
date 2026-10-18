@@ -57,7 +57,7 @@ test('brand predecessor is preserved and viewer changes retain controlled source
   assert.equal(createHash('sha256').update(predecessor).digest('hex'),brand.previousVersion.sha256);
   assert.equal(JSON.parse(predecessor).version,brand.previousVersion.version);
   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
-  const current=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.9/SOURCE_LOCK.json',import.meta.url)));
+  const current=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.10/SOURCE_LOCK.json',import.meta.url)));
   for(const file of ['index.html','host.css','boot.js','project-appearance.js','viewer-shell.css']){
     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);

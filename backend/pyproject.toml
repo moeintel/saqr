@@ -18,6 +18,8 @@ dependencies = [
   "httpx>=0.28,<1",
   "trafilatura>=2,<3",
   "pillow>=11,<13",
+  "warcio>=1.7,<2",
+  "tld>=0.13,<0.14",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +36,6 @@ saqr-worker = "saqr.worker:run"
 packages = ["src/saqr"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "../tests/integration"]
 testpaths = ["../tests"]
 addopts = "-q"

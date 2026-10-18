@@ -1,0 +1,53 @@
+{
+  "status": "All listed cleanup findings fixed; full checks passed; live operations disabled",
+  "findings": [
+    {
+      "id": 1,
+      "problem": "Saved live manual archive jobs could execute/resume",
+      "fix": "Fence start, execute, resume and configuration validation; preserve historical fixtures; unreachable legacy network downloader and fallback removed"
+    },
+    {
+      "id": 2,
+      "problem": "Explicit job domain/page limits were ignored",
+      "fix": "Freeze the narrower of job and recipe ceilings; report omitted pages"
+    },
+    {
+      "id": 3,
+      "problem": "Range errors lost status/Retry-After",
+      "fix": "Return known status and bounded headers without consuming error body; explicit retries only"
+    },
+    {
+      "id": 4,
+      "problem": "Future-due work could block another job",
+      "fix": "Select runnable jobs and persist legacy origin waits"
+    },
+    {
+      "id": 5,
+      "problem": "Malformed or impossible ranges and cache content",
+      "fix": "Validate total sizes; evict corrupt derived cache and reacquire under normal budget; apply current quota"
+    },
+    {
+      "id": 6,
+      "problem": "IDN source names compared differently",
+      "fix": "Reuse canonical named-host comparisons without rewriting stored source records"
+    },
+    {
+      "id": 7,
+      "problem": "Broken audit link and conflicting current guidance",
+      "fix": "Rebuild current report with unique placeholders; validate local links; correct active README/runbook and mark historical entries"
+    },
+    {
+      "id": 8,
+      "problem": "Six duplicate untracked previews",
+      "fix": "Verified local byte-for-byte backup; consolidated main concepts page is canonical"
+    }
+  ],
+  "preserved": [
+    "Locked sources/exports",
+    "Brand and prior operating scope",
+    "Five roles, Model Service, ACC and formal research study",
+    "Eight unrelated concept views"
+  ],
+  "live_operations": "disabled",
+  "verification": "VERIFICATION.json"
+}

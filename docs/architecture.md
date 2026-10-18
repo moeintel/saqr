@@ -1,6 +1,7 @@
 # Saqr architecture in plain language
 
-> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+> Current Market Research implementation: automatic trusted-hub and wider-web acquisition from an approved recipe, finite collection jobs, dated public index and current evidence gates. Authority: Master Proposal v1.10 / Research core v1.5 (18 October 2026). [Implementation and live-release gates](reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html). Live operations remain disabled. Earlier dated sections record their historical baseline.
+
 
 Every desktop page header uses the shared `workspace-controls` moon and Profile menu, including Introduction and the AI project frame. Main-app theme changes use the existing ordered personal preference writes; the project frame updates that same server preference and shared browser cache. Project document appearance remains independent. Profile links retain the existing navigation, unsaved-edit guards and access checks. Command creation stays beside Sourcing overview. These controls do not call a model or alter Usage Analyst accounting.
 
@@ -129,7 +130,7 @@ Configured model failures retain their actual model identity, latency, available
 
 ## Approved direct specialist and research experience — 9 October 2026
 
-Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md` (locked v1.9). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md` (locked v1.10). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
 
 The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
 
@@ -332,7 +333,7 @@ This closes the formerly excluded aggregate/browser precision boundary for accep
 known token counts. Unreported upstream usage remains unknown. Retry UI is separate;
 no new live app AI calls or paid services are needed for verification.
 
-## Current Market Research architecture · final audit, 18 October 2026
+## Recorded prior Market Research architecture · final audit, 18 October 2026
 
 ```text
 PUBLIC INPUTS                         PRIVATE SOURCING CASE
@@ -362,3 +363,27 @@ Private evidence retains a separately recorded creation time and source observat
 Regulated claims use source-purpose policy v4. Pending work under an older policy is fenced before model/tool execution; the prior evidence and usage remain saved for a newly reviewed investigation. Combined purposes require a source role applicable to all purposes or separate evidence/questions; adding “portfolio” cannot extend licence/certification freshness. The same complete final review, case permissions, cumulative usage and atomic handoff controls remain. This repairs implementation behavior within Master Proposal v1.9 / Research core v1.4; their locked source bytes remain unchanged.
 
 Current visual reference: [`../five-agents-concepts.html`](../five-agents-concepts.html). Detailed current architecture and live-operation gates: [implementation reference](reviews/2026-10-18-market-research-refactor-implementation/index.html). Final audit and verification: `governance/implementation/market-research-final-audit-2026-10-18/`.
+
+### Automatic wider-web discovery · approved implementation, 18 October 2026
+
+**Status:** Engineering implemented against injected offline inputs; live acquisition feasibility, independent supplier quality and full operating cost remain unmeasured. Live controls stay disabled. This successor records the approved implementation; prior locked references and exports remain intact.
+
+1. **Review and start:** An Operator chooses the existing event-photography / Dubai / English recipe, a permitted versioned source and finite known-price limits. No archive filename, offset, range or manifest is entered. Starting a buyer investigation never silently starts collection. A Release Owner must separately activate a validated configuration before any real traffic.
+2. **Find leads through two routes:** The same finite worker follows admitted observed links from reviewed hubs and venues, and fetches the Common Crawl release catalogue. It freezes a bounded recent candidate list, probes supported catalogues and seeks small byte windows in the sorted CDXJ jump index. An unavailable announced catalogue falls back only within that frozen list. Bounded stratified suffix sampling includes 20% keyword-free candidate capacity for neutral brands; a domain ending, language or configured scope is only a hint.
+3. **Inspect and check:** Bounded compressed catalogue blocks produce internal immutable capture records. Selected WARC ranges are decoded in supervised child processes with byte, record, time and monitored memory cutoffs. Target, date and available payload-digest headers must match; archive SHA-1 metadata and our compressed SHA-256 are distinct. Archive text keeps its capture date and remains a lead. Admitted current originals receive robots checks, public-address validation and their own check dates. Exact retained passages may support later service-area interpretation; scope hints do not prove coverage.
+4. **Save and account:** Additive migration 023 retains the existing database, queue and index. Every actual metadata, robots, archive and current-page attempt receives a durable reservation and receipt under the same job and maintenance window. Uncertain requests keep reservations. Known received usage settles even after cancellation. Publication, descendants and checkpoint commit atomically only under current source/configuration/lease controls. A capped immutable range cache never re-dates current pages; historical and current snapshots stay separate. Read-only selection details, failures and cutoffs are inspectable. Queue mode creates no recurring jobs and opens no case model or mailbox.
+5. **Use and hand over:** Local FTS5/BM25 searches permitted public passages; source-policy v5 fences older pending research. Collection provenance and admission bindings enter the existing review fingerprint. Market Research supplies potential suppliers, exact dated passages, limitations and unresolved questions under the same complete final-review and atomic handoff checks. It grants no qualification, contact, price or purchase authority.
+
+**Efficient class techniques:** focused collection, deterministic stratified exploration, conservative deduplication, lexical retrieval, source-linked context and restart checkpoints are used. No extra embedding model, vector service, model router or training is promoted without measured benefit.
+
+**Release work still required:** Run the separately permitted catalogue/content acquisition proof on real endpoints; measure useful non-hub current suppliers and complete request/byte/storage/infrastructure cost. Compare hubs-only, archive-only and combined routes against an independently labelled real supplier pool under equal limits. Review robots/source access, unresolved service areas, freshness, identity errors and coverage. Validate one runtime model, target backup restore/migrations, roles, monitoring and operating ownership. Then separately approve a small supervised pilot. Offline comparisons prove engineering paths only; they cannot establish precision, recall or market completeness. Supplier correspondence and commitments retain separate controlled-action gates and buyer authority.
+
+**Approval and evidence:** `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/APPROVED_SCOPE.json`; current verification and remaining gates are recorded alongside it. Formal research questions, ACC interventions, the 240-run study, five roles, brand and prior operating scope are preserved.
+
+Current automatic-source admission is rechecked for indexed current pages, case page reads and final reuse. A changed public-site rule or deny exception invalidates the old admission; it cannot authorize a fresh read or handoff. Historical text remains inspectable as a dated lead under its retained source permission.
+
+## Current implementation entry points · cleanup, 18 October 2026
+
+Use [the current technical architecture and release checklist](reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html) and [the consolidated five-agent concepts](../five-agents-concepts.html). Earlier dated sections and locked references document their own baseline, including retired manual archive workflows and older source-policy versions. They do not activate a provider or override current source-policy v5.
+
+Only automatic recipe-driven live archive acquisition is supported. Old live manual jobs are fenced at execution and resume. The separate collection worker claims ready saved jobs; job-specific domain/page caps narrow recipe ceilings. Current range errors retain retry headers and durable receipts. Six untracked predecessor preview folders were removed from the active checkout after verified local backup; the preservation manifest is in `governance/implementation/automatic-discovery-cleanup-2026-10-18/RESIDUAL_FILES.json`. Locked proposals, brand, exports, operating scope and the eight unrelated concepts views remain preserved.

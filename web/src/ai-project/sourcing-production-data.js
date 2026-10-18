@@ -2125,11 +2125,11 @@ window.MAAI_PRODUCTION_PROPOSAL = {
   },
   "fullDetailPages": 28,
   "methodsReference": {
-    "source": "docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md",
-    "sha256": "5ec6868d71b642195c82a81533d40c9add668dea36d49e401c2bd2e6cdcef9e5",
-    "version": "1.9",
-    "componentSource": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_4_2026-10-18.md",
-    "componentSha256": "a5cede0767afa08a00c57900ce5f6ad7bb2113a93ce15bd695e5e815c75352b5",
-    "status": "Approved owned-index refactor; independent live quality unvalidated; academic methods unchanged"
+    "source": "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md",
+    "sha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "version": "1.10",
+    "componentSource": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md",
+    "componentSha256": "96e3fa32ad5c7c94e507cf66db7cda8a6e07dacf4536807a4193d9f2146a5308",
+    "status": "Automatic owned-index acquisition implemented offline; live feasibility and quality pending; academic methods unchanged"
   }
 };

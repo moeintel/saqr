@@ -140,50 +140,150 @@ class ControlledPageReader:
                             'extractor':'trafilatura-' + version('trafilatura'), 'type':'page'}], 'links':links, 'credits':0}
 
 
-def fetch_archive(entry, *, max_bytes):
-    """Killable allowlisted archive fetch; binary archives never use HTML parsing."""
-    from saqr.integrations.search.common_crawl import archive_url
+def _communicate_collection(process, payload):
+    """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+    started=monotonic();first=True
+    while True:
+        remaining=20-(monotonic()-started)
+        if remaining<=0:
+            process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+        try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+        except subprocess.TimeoutExpired:
+            first=False
+            try:
+                if sys.platform.startswith('linux'):
+                    try:
+                        with open(f'/proc/{process.pid}/status') as source:status=source.read()
+                        rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                    except (FileNotFoundError,StopIteration):
+                        if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                        rss=0
+                elif sys.platform=='darwin':
+                    result=subprocess.run(['/bin/ps','-o','rss=','-p',str(process.pid)],capture_output=True,text=True,timeout=min(2,remaining))
+                    value=result.stdout.strip()
+                    if not value and process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                    rss=int(value or '0')
+                else:raise ValueError('Unsupported memory-monitor platform')
+            except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                process.kill();process.communicate()
+                raise ValueError('Collection memory monitor is unavailable; child stopped') from exc
+            if rss>524288:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded 512 MiB RSS allowance')
+
+
+def fetch_collection(entry):
+    """Typed finite collection request; one process and no implicit network reads."""
+    from saqr.integrations.search.common_crawl_catalogue import collection_url
     import base64
-    process=subprocess.Popen([sys.executable,'-m','saqr.integrations.search.reader','archive'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-    try:
-        out,_=process.communicate(json.dumps({**entry,'url':archive_url(entry['url']),'max_bytes':max_bytes}).encode(),timeout=20)
+    entry={**entry,'url':collection_url(entry['url'],entry['kind'])}
+    process=subprocess.Popen([sys.executable,'-m','saqr.integrations.search.reader','collection'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    try:out,_=_communicate_collection(process,json.dumps(entry).encode())
     except subprocess.TimeoutExpired:
-        process.kill();process.communicate();raise ValueError('Archive exceeded total reading time') from None
+        process.kill();process.communicate();raise ValueError('Collection request exceeded total time') from None
     result=json.loads(out)
-    if 'error' in result:
-        if result.get('status'):httpx.Response(result['status'],headers=result.get('headers',{}),request=httpx.Request('GET',entry['url'])).raise_for_status()
-        raise ValueError(result['error'])
-    return base64.b64decode(result['body'],validate=True)
+    if 'error' in result:raise ValueError(result['error'])
+    result['body']=base64.b64decode(result['body'],validate=True)
+    return result
 
 
-def _archive_request(entry):
-    from saqr.integrations.search.common_crawl import archive_url
+def _collection_request(entry):
+    from saqr.integrations.search.common_crawl_catalogue import collection_url
     import base64
-    parts=urlsplit(archive_url(entry['url']))
-    addresses={row[4][0] for row in socket.getaddrinfo(parts.hostname,443,type=socket.SOCK_STREAM)}
-    if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):raise ValueError('Archive must resolve to public addresses')
-    address=sorted(addresses)[0]
-    host='['+address+']' if ':' in address else address
-    pinned=urlunsplit(('https',host,parts.path,parts.query,''))
-    headers={'Host':parts.hostname,'Accept-Encoding':'identity','User-Agent':'Saqr-Research/1.0'}
-    if 'offset' in entry:headers['Range']=f"bytes={entry['offset']}-{entry['offset']+entry['length']-1}"
+    url=collection_url(entry['url'],entry['kind']);parts=urlsplit(url)
+    addresses={row[4][0] for row in socket.getaddrinfo(parts.hostname,parts.port or (443 if parts.scheme=='https' else 80),type=socket.SOCK_STREAM)}
+    if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):raise ValueError('Collection source must resolve exclusively to public addresses')
+    address=sorted(addresses)[0];host='['+address+']' if ':' in address else address
+    pinned=urlunsplit((parts.scheme,host+(':'+str(parts.port) if parts.port else ''),parts.path,parts.query,''))
+    headers={'Host':parts.netloc,'Accept-Encoding':'identity','User-Agent':'Saqr-Research/1.0'}
+    if 'offset' in entry:
+        if entry['offset']<0 or not 0<entry['length']<=entry['max_bytes']:raise ValueError('Invalid collection range')
+        headers['Range']=f"bytes={entry['offset']}-{entry['offset']+entry['length']-1}"
+    if entry.get('etag'):headers['If-Match']=entry['etag']
+    elif entry.get('modified'):headers['If-Unmodified-Since']=entry['modified']
     with httpx.Client(timeout=5,follow_redirects=False,trust_env=False) as client:
         with client.stream('GET',pinned,headers=headers,extensions={'sni_hostname':parts.hostname}) as response:
-            response.raise_for_status()
-            if 'offset' in entry and (response.status_code!=206 or not response.headers.get('content-range','').startswith(f"bytes {entry['offset']}-{entry['offset']+entry['length']-1}/")):
-                raise ValueError('Archive range response does not match the manifest')
+            saved={k:response.headers[k][:2000] for k in ('content-type','content-range','etag','last-modified','location','retry-after','content-encoding') if k in response.headers}
+            if response.status_code in {429,503} or ('offset' in entry and response.status_code!=206 and response.status_code!=200):
+                return {'status':response.status_code,'headers':saved,'body':''}
+            if entry['kind']=='summary' and entry.get('length')==1 and response.status_code in {404,410}:
+                return {'status':response.status_code,'headers':saved,'body':''}
+            if 'offset' in entry:
+                expected=f"bytes {entry['offset']}-{entry['offset']+entry['length']-1}/"
+                if response.status_code!=206 or not saved.get('content-range','').startswith(expected):raise ValueError('Collection range response does not match selection')
+                if saved.get('content-encoding','identity').lower()!='identity':raise ValueError('Encoded catalogue range is not admitted')
             raw=bytearray()
-            for chunk in response.iter_bytes():
-                raw.extend(chunk)
-                if len(raw)>entry['max_bytes']:raise ValueError('Archive exceeds compressed byte allowance')
-            if 'length' in entry and len(raw)!=entry['length']:raise ValueError('Archive range is truncated')
-    return {'body':base64.b64encode(raw).decode()}
+            for part in response.iter_raw(chunk_size=min(65536,entry['max_bytes']+1)):
+                raw.extend(part)
+                if len(raw)>entry['max_bytes']:raise ValueError('Collection response exceeds its reservation')
+            if 'length' in entry and len(raw)!=entry['length']:raise ValueError('Collection range was truncated')
+    return {'status':response.status_code,'headers':saved,'body':base64.b64encode(raw).decode()}
+
+
+def parse_collection_archive(raw, *, terms, expected):
+    """Archive parsing has the same killable time and memory boundary as transport."""
+    import base64
+    process=subprocess.Popen([sys.executable,'-m','saqr.integrations.search.reader','archive-parse'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    payload={'body':base64.b64encode(raw).decode(),'terms':terms,'expected':expected}
+    try:out,_=_communicate_collection(process,json.dumps(payload).encode())
+    except subprocess.TimeoutExpired:
+        process.kill();process.communicate();raise ValueError('Archive parsing exceeded total time') from None
+    result=json.loads(out)
+    if 'error' in result:raise ValueError(result['error'])
+    return result['documents']
+
+
+def parse_collection_page(raw, *, url, headers):
+    import base64
+    process=subprocess.Popen([sys.executable,'-m','saqr.integrations.search.reader','page-parse'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    try:out,_=_communicate_collection(process,json.dumps({'body':base64.b64encode(raw).decode(),'url':url,'headers':headers}).encode())
+    except subprocess.TimeoutExpired:
+        process.kill();process.communicate();raise ValueError('Page parsing exceeded total time') from None
+    result=json.loads(out)
+    if 'error' in result:raise ValueError(result['error'])
+    return result
+
+
+def _parse_collection_page(data):
+    import base64
+    import zlib
+    from saqr.storage.database import utc_now
+    raw=base64.b64decode(data['body'],validate=True)
+    encoding=data['headers'].get('content-encoding','identity').lower()
+    if encoding in {'gzip','deflate'}:
+        decoder=zlib.decompressobj(31 if encoding=='gzip' else 15)
+        raw=decoder.decompress(raw,350001)
+        if len(raw)>350000 or not decoder.eof:raise ValueError('Decoded public page exceeds its allowance or is truncated')
+    elif encoding not in {'','identity'}:raise ValueError('Unsupported public page encoding')
+    if len(raw)>350000:raise ValueError('Public page exceeds its text allowance')
+    mime=data['headers'].get('content-type','').split(';')[0].strip().lower()
+    if mime not in {'text/html','text/plain','application/xhtml+xml'}:raise ValueError('Public reader accepts HTML or plain text only')
+    original=raw.decode('utf-8',errors='replace');url=public_url(data['url'])
+    page=PageLinks();page.feed(original)
+    text=original if mime=='text/plain' else trafilatura.extract(original,url=url,include_tables=True,include_comments=False)
+    if not text or len(text)<20:raise ValueError('Public source has no useful readable text')
+    identity=organization_identity(original,text,url) if mime!='text/plain' else {}
+    links=[]
+    for href in page.links[:100]:
+        try:target=public_url(urljoin(url,href))
+        except ValueError:continue
+        if target not in links:links.append(target)
+    now=utc_now()
+    return {'documents':[{'url':url,'title':page.title.strip()[:240] or urlsplit(url).hostname,'text':text,
+            'original_text':original,'captured_at':now,'checked_at':now,'extractor':'trafilatura-'+version('trafilatura'),**identity}],
+            'links':links[:20]}
 
 
 if __name__ == '__main__':
     try:
-        data=json.loads(sys.stdin.buffer.read(8193))
-        result=_archive_request(data) if sys.argv[1]=='archive' else ControlledPageReader()._execute(sys.argv[1],url=data['url'])
+        mode=sys.argv[1]
+        data=json.loads(sys.stdin.buffer.read(12000000 if mode in {'archive-parse','page-parse'} else 16385))
+        if mode=='collection':result=_collection_request(data)
+        elif mode=='page-parse':result=_parse_collection_page(data)
+        elif mode=='archive-parse':
+            import base64
+            from saqr.integrations.search.common_crawl import records
+            result={'documents':list(records(base64.b64decode(data['body'],validate=True),terms=data['terms'],expected=data['expected'],include_links=True))}
+        else:result=ControlledPageReader()._execute(mode,url=data['url'])
     except Exception as exc:
         response=getattr(exc,'response',None)
         result={'error':type(exc).__name__+': '+str(exc)[:300], 'status':getattr(response,'status_code',None),

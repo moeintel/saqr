@@ -1,0 +1,87 @@
+# PROPOSED REVIEW DIFF — NOT APPLIED. Interface/behavior excerpts; full implementation includes all PLAN.json files and tests.
+--- a/backend/src/saqr/contracts/supplier_index.py
++++ b/backend/src/saqr/contracts/supplier_index.py
+@@ -42,7 +42,7 @@
+     id: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,100}$')
+     version: int = Field(default=1, ge=1)
+     label: str = Field(min_length=3, max_length=200)
+-    kind: Literal['trusted_hub', 'wider_web_archive', 'supplier_site']
++    kind: Literal['trusted_hub', 'wider_web_archive', 'supplier_site', 'automatic_wider_web']
+     family: Literal['supplier', 'directory', 'register', 'association', 'issuer', 'manufacturer'] = 'directory'
+     permission: Literal['pending', 'permitted', 'withdrawn'] = 'pending'
+     permission_basis: str = Field(default='', max_length=1000)
+@@ -137,6 +137,7 @@
+ 
+ 
+ class CollectionJob(Strict):
++    mode: Literal['source', 'automatic_wider_web'] = 'source'
+     source_id: str
+     expected_config_id: str
+     request_key: str = Field(min_length=3, max_length=160)
+@@ -148,6 +149,12 @@
+     seconds: int = Field(default=1800, ge=20, le=1800)
+     fixture: bool = False
+     archive_manifest: list[dict] = Field(default_factory=list, max_length=100)
++
++    @model_validator(mode='after')
++    def automatic_inputs(self):
++        if self.mode == 'automatic_wider_web' and self.archive_manifest:
++            raise ValueError('Automatic discovery selects archive records internally')
++        return self
+ 
+     @field_validator('archive_manifest')
+     @classmethod
+
+--- a/web/src/settings-center.js (automatic mode excerpt)
++++ b/web/src/settings-center.js (automatic mode excerpt)
+@@ Collection job form
+- Archive manifest · leave empty for a hub [editable JSON textarea]
++ Collection type: Trusted hub update | Automatic wider-web discovery
++ Recipe: Event photography serving Dubai · English
++ Limits: requests, catalogue/archive/current-check bytes, companies, time
++ Review automatic collection [button]
++ Generated archive selection [read-only details after selection]
+
+--- a/backend/src/saqr/worker.py (CLI contract excerpt)
++++ b/backend/src/saqr/worker.py (CLI contract excerpt)
+@@ collection mode
+- Collection mode requires --job-id
++ Collection mode requires exactly one of --job-id <id> or --queued
++ --queued claims only Operator-approved saved jobs; it never creates recurring jobs
+
+--- /dev/null
++++ b/backend/migrations/023_automatic_supplier_discovery.sql (schema excerpt)
+@@
++ ALTER TABLE index_jobs ADD COLUMN state_json TEXT NOT NULL DEFAULT '{}';
++ ALTER TABLE index_urls ADD COLUMN work_kind TEXT NOT NULL DEFAULT 'legacy';
++ ALTER TABLE index_urls ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
++ CREATE TABLE index_requests (
++   id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES index_jobs(id),
++   work_id TEXT NOT NULL REFERENCES index_urls(id), attempt INTEGER NOT NULL,
++   kind TEXT NOT NULL, request_json TEXT NOT NULL,
++   reserved_json TEXT NOT NULL, charged_json TEXT NOT NULL DEFAULT '{}',
++   status TEXT NOT NULL, usage_known INTEGER NOT NULL DEFAULT 0,
++   lease_token TEXT NOT NULL, config_id TEXT NOT NULL,
++   created_at TEXT NOT NULL, completed_at TEXT,
++   UNIQUE(work_id, attempt)
++ );
++ CREATE INDEX index_request_job ON index_requests(job_id,status);
++ CREATE INDEX index_work_priority ON index_urls(job_id,status,priority,due_at);
+
+--- a/docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_4_2026-10-18.md (preserved source)
++++ b/docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md (proposed successor)
+@@ external discovery wording
+- Reviewed hubs and frozen wider-web archive inputs feed the index.
++ Reviewed hubs and software-selected wider-web archive records feed the index.
++ Selection follows a reviewed public-source recipe and finite resource limits.
++ Operators approve policy and jobs; they do not choose archive files or ranges.
++ Archived text remains dated discovery evidence. Current source checks and final review still gate handoff.
+
+--- a/backend/src/saqr/contracts/supplier_index.py (source-role validation excerpt)
++++ b/backend/src/saqr/contracts/supplier_index.py (source-role validation excerpt)
+@@ SourceProfile.permission_recorded
+- if self.kind == 'wider_web_archive' and self.family != 'directory':
++ if self.kind in {'wider_web_archive', 'automatic_wider_web'} and self.family != 'directory':
+      raise ValueError('An archive is a discovery input, not an issuer or supplier authority')
++ # New public origins require the released reusable admission policy.
++ # Current supplier-owned evidence is bound separately from archive/catalogue role.

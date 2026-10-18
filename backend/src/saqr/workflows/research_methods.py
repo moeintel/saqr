@@ -41,7 +41,7 @@ def review_fingerprint(state):
     data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
     data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
-        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness')},
+        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness', 'discovery', 'scope_hint', 'service_area_evidence')},
         'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
     data['review_prompt'] = REVIEW_PROMPT_VERSION
     return hashlib.sha256(json_text(data).encode()).hexdigest()
@@ -277,7 +277,10 @@ def refresh_answers(repository, case_id, state):
     for source in state.get('sources', []):
         if source.get('source_profile_id'):
             from saqr.storage.supplier_index import SupplierIndex
-            try:SupplierIndex(repository.database).profile(source['source_profile_id'],version=source.get('source_profile_version'))
+            try:
+                index=SupplierIndex(repository.database)
+                profile=index.profile(source['source_profile_id'],version=source.get('source_profile_version'))
+                if source['type']=='page' and not index.admission_current(source,profile.model_dump()):source['expired']=True
             except ValueError:source['expired']=True
         if source.get('index_document_id'):
             from saqr.storage.supplier_index import SupplierIndex

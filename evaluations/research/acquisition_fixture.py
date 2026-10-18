@@ -1,4 +1,8 @@
-"""Repeatable acquisition comparison with synthetic sources and no network."""
+"""Historical offline WET/parser regression; not the current live acquisition route.
+
+Use automatic_discovery_fixture.py for the current recipe-driven comparison.
+No network is permitted by this recorded legacy fixture.
+"""
 import argparse
 import hashlib
 import json
