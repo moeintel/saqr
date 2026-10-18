@@ -1,0 +1,119 @@
+{
+  "F1_fixture_job_selects_live_reader": {
+    "reproduced": true,
+    "observed": {
+      "live_approved": false,
+      "collection_enabled": false,
+      "real_reader_dispatches": [
+        "robots",
+        "read"
+      ],
+      "recorded_maintenance_cost_aed": "0"
+    }
+  },
+  "F2_fixture_robots_cache_reused_live": {
+    "reproduced": true,
+    "observed": {
+      "first_job": "fixture robots Allow cached",
+      "second_job": "non-fixture",
+      "second_job_reader_calls": [
+        "read"
+      ],
+      "live_robots_fetch_skipped": true
+    }
+  },
+  "F3_archive_ranges_silently_collapsed": {
+    "reproduced": true,
+    "observed": {
+      "manifest_entries": 2,
+      "queued_archive_urls": 1,
+      "fetch_offsets": [
+        0
+      ],
+      "status": "completed",
+      "documents": 1
+    }
+  },
+  "F4_stale_candidate_handoff_after_other_candidate_passes": {
+    "reproduced": true,
+    "observed": {
+      "individual_source_policy": {
+        "status": "lead_only",
+        "reason": "Discovery or historical input requires current investigation"
+      },
+      "whole_research_status": "ready_for_qualification",
+      "stale_candidate_handoff_succeeded": true
+    }
+  },
+  "F5_stale_answer_marked_supported": {
+    "reproduced": true,
+    "observed": {
+      "question_status": "resolved",
+      "answer_supported": true,
+      "answer_source_policy": {
+        "status": "needs_refresh",
+        "reason": "Evidence is outside this question\u2019s date policy"
+      }
+    }
+  },
+  "F6_passages_starve_distinct_supplier_results": {
+    "reproduced": true,
+    "observed": {
+      "matching_documents": 8,
+      "requested_distinct_results": 8,
+      "returned_distinct_results": 1,
+      "urls": [
+        "https://many.example.com/"
+      ]
+    }
+  },
+  "F7_job_queue_bypasses_storage_cap": {
+    "reproduced": true,
+    "observed": {
+      "storage_allowance_bytes": 672744,
+      "database_after_queueing_bytes": 704512,
+      "jobs_started": 30,
+      "network_reads": 0
+    }
+  },
+  "F8_withdrawn_source_crashes_worker_without_status": {
+    "reproduced": true,
+    "observed": {
+      "unhandled_error": "Source profile is absent, superseded or withdrawn",
+      "job_status_retained": "queued",
+      "job_reason": ""
+    }
+  },
+  "F9_source_authority_bypassed_by_key_alias": {
+    "reproduced": true,
+    "observed": {
+      "trade_license": "wrong_source",
+      "business_license": "usable",
+      "license_number": "usable",
+      "trade_licence": "usable"
+    }
+  },
+  "F10_collection_roles_cannot_complete_workflow": {
+    "reproduced": true,
+    "observed": {
+      "researcher": {
+        "read_index": 403,
+        "write_unknown_job": 404
+      },
+      "operator": {
+        "read_index": 200,
+        "write_unknown_job": 403
+      },
+      "note": "404 means the researcher reached the authorized handler; operator write is denied before the handler."
+    }
+  },
+  "N1_preexisting_supplier_path_identity_split": {
+    "reproduced": true,
+    "observed": {
+      "same_name_and_host": true,
+      "distinct_case_suppliers": 2,
+      "introduced_by_refactor": false,
+      "note": "Preexisting boundary; the owned canonical supplier ID is not carried into the research handoff."
+    }
+  }
+}

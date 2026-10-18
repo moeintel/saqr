@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr
+plugins: cov-7.1.0, anyio-4.15.1
+collected 35 items
+
+../tests/integration/test_supplier_index.py ....................         [ 57%]
+../tests/integration/test_owned_research_flow.py ......                  [ 74%]
+../tests/security/test_supplier_index_access.py .....                    [ 88%]
+../tests/unit/test_bounded_research_transport.py ....                    [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 35 passed, 1 warning in 2.54s =========================

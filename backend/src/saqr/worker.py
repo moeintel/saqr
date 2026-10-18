@@ -40,8 +40,20 @@ def run_once(*, flow: CaseFlow | None = None) -> dict:
 def run() -> None:
     parser = argparse.ArgumentParser(description="Run the Saqr durable-workflow worker")
     parser.add_argument("--once", action="store_true", help="Process current work then exit")
+    parser.add_argument('--mode', choices=['cases','collection'], default='cases')
+    parser.add_argument('--job-id', help='Explicit approved collection job; collection mode never opens a mailbox')
     parser.add_argument("--interval", type=float, default=2.0, help="Polling interval in seconds")
     args = parser.parse_args()
+    if args.mode == 'collection':
+        from saqr.workflows.supplier_collection import SupplierCollection
+        if not args.job_id: parser.error('Collection mode requires an approved --job-id')
+        database=Database(os.getenv('SAQR_DATABASE_PATH',ROOT/'var'/'saqr.db')); database.migrate()
+        collection=SupplierCollection(database)
+        while True:
+            result=collection.step(args.job_id)
+            if args.once or result['status'] not in {'queued','running'}:
+                print(result); return
+            time.sleep(max(0.1,args.interval))
     workflow = _open_flow()
     if args.once:
         print(run_once(flow=workflow))

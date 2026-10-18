@@ -1,5 +1,7 @@
 # Saqr operating and recovery runbook
 
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+
 ## Normal start
 
 1. From the repository root, run `cd backend && uv sync --all-extras`.
@@ -136,4 +138,4 @@ Migration 002 is additive. Back up SQLite with its backup API, or stop both proc
 4. Review source-linked findings, requirement evidence, limits and questions with owners. Supplier statements and search excerpts are labelled. Selected candidates and questions can hand over to the existing specialists without sending messages. Revising a researched goal makes earlier findings review-only until fresh research runs; waiting after clarification or completion does not spend remaining research time.
 5. Interpretation, planning, searching and reading share the saved case ledger. Pauses, failures, retries and fresh plans do not reset usage. Review uncertain outcomes explicitly. Missing AED prices remain unknown. The seven-request photography example uses fixtures and establishes local workflow behavior only.
 
-Tavily remains the prior gated discovery adapter. Brave is a discovery-only comparison candidate and is not automatically configured. Selecting/activating a live provider, source permissions, reviewed real cases, agreed quality/time/cost targets and the live operating scope remain release gates. The 14 research categories are a menu, not validated coverage. No live mailbox, external spending or supplier contact was activated by this development.
+The earlier external discovery adapters are retired. Executable Tavily/Brave clients are removed; legacy credentials cannot activate discovery. Owned-index source permissions, reviewed real cases, agreed quality/time/cost targets and reviewed pilot activation remain release gates. The 14 research categories are a menu, not validated coverage. No live mailbox, external spending or supplier contact was activated by this development.

@@ -1,0 +1,47 @@
+[
+  {
+    "probe": "atomic_candidate_handoff",
+    "result": "reproduced_partial_commit",
+    "error": "Injected question persistence failure",
+    "suppliers_remaining": 1,
+    "evidence_remaining": 1,
+    "handover_recorded": false
+  },
+  {
+    "probe": "same_second_answer_state_race",
+    "result": "accepted_after_concurrent_resume_and_step",
+    "interleaved_state": {
+      "status": "running",
+      "phase": "review",
+      "pending": {
+        "action": "review",
+        "batch": 0,
+        "task": "research_review"
+      }
+    },
+    "after_status": "running",
+    "after_phase": "complete",
+    "after_pending": null,
+    "answer_returned": true,
+    "updated_at": "2026-10-18T12:00:00+00:00"
+  },
+  {
+    "probe": "old_page_without_valid_until",
+    "result": "research_ready_with_old_date",
+    "ready_supported": true,
+    "status": "ready_for_qualification",
+    "source_dates": [
+      "2000-01-01T00:00:00+00:00",
+      "2000-01-01T00:00:00+00:00"
+    ],
+    "classification": "design_gap_no_question_specific_age_rule"
+  },
+  {
+    "probe": "issuer_requirement_not_enforced",
+    "result": "self_statement_can_be_source_reviewed",
+    "status": "ready_for_qualification",
+    "claim_source": "https://example.com/services",
+    "claim_label": "supplier_stated",
+    "classification": "design_gap_source_family_policy_not_existing_qualification_bypass"
+  }
+]

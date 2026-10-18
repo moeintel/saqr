@@ -23,7 +23,7 @@ def test_malformed_provider_output_becomes_recoverable_model_failure(monkeypatch
         def __exit__(self, *_args):
             return None
 
-        def read(self) -> bytes:
+        def read(self, size=-1) -> bytes:
             return b'{"choices":[{"message":{"content":"not json"}}]}'
 
     monkeypatch.setattr("saqr.model_service.providers.openai_compatible.urlopen", lambda *_args, **_kwargs: Response())
@@ -42,7 +42,7 @@ def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
         def __exit__(self, *_args):
             return None
 
-        def read(self) -> bytes:
+        def read(self, size=-1) -> bytes:
             return b'{"choices":[{"message":{"content":"{}"}}]}'
 
     def fake_urlopen(request, *, timeout):
@@ -81,7 +81,7 @@ def test_failed_response_retains_configured_identity_and_observed_usage(monkeypa
     class Response:
         def __enter__(self): return self
         def __exit__(self, *_args): pass
-        def read(self):
+        def read(self, size=-1):
             return json.dumps({'model':'resolved-model', 'choices':[{'message':{'content':content},'finish_reason':finish_reason}],
                                'usage':{'prompt_tokens':120,'completion_tokens':45}}).encode()
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
@@ -99,7 +99,7 @@ def test_complete_json_fence_is_parsed_without_repairing_bad_json(monkeypatch):
     class Response:
         def __enter__(self): return self
         def __exit__(self, *_args): pass
-        def read(self): return json.dumps({'choices':[{'message':{'content':'```json\n{"observations": []}\n```'}}]}).encode()
+        def read(self, size=-1): return json.dumps({'choices':[{'message':{'content':'```json\n{"observations": []}\n```'}}]}).encode()
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id='fixture')
     assert adapter_complete(provider, ModelRequest('review','text',{})).content == {'observations': []}
@@ -125,7 +125,7 @@ def test_only_explicit_k2_final_boundary_is_normalized(monkeypatch, model, conte
     class Response:
         def __enter__(self): return self
         def __exit__(self, *_args): pass
-        def read(self): return json.dumps({'choices':[{'message':{'content':content},'finish_reason':'stop'}]}).encode()
+        def read(self, size=-1): return json.dumps({'choices':[{'message':{'content':content},'finish_reason':'stop'}]}).encode()
     monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', lambda *_args, **_kwargs: Response())
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id=model)
     if accepted:

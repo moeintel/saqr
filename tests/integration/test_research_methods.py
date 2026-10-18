@@ -76,7 +76,7 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
     state = research_view(repository,case)['state']
     state['sources']=[{'id':'supplier','type':'page','url':'https://example.com/services','title':'Supplier',
         'text':'Example Studio provides photography in Abu Dhabi.','retrieved_at':'2026-10-09'},
-        {'id':'register','type':'page','url':'https://official.example.org/entry','title':'Public register',
+        {'id':'register','type':'page','url':'https://official.example.org/entry','title':'Public register','source_family':'register',
         'text':'Example Studio is listed under registration ABC123.','retrieved_at':'2026-10-08'}]
     decision = ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
         'findings':[{'statement':'Photography capability is supplier-stated.','source_id':'supplier','passage':state['sources'][0]['text']}], 'rationale':'Relevant capability source and registration lead retained.','plan':['Capability'],

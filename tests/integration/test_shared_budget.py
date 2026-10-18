@@ -41,7 +41,7 @@ def request(case):
 
 @pytest.fixture
 def prices(monkeypatch):
-    for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION','SAQR_SEARCH_CREDIT_AED']:
+    for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']:
         monkeypatch.setenv(key,'1')
 
 
@@ -133,21 +133,12 @@ def test_research_valid_reported_model_usage_settles_actual_shared_charge(reposi
     assert row['status']=='settled' and row['charged_aed']=='0.000150'
 
 
-@pytest.mark.parametrize('invalid',[False,1.5,-1,'1'])
-def test_research_invalid_search_credits_cannot_release_shared_budget(repository,prices,invalid):
+def test_retired_or_unknown_discovery_adapter_is_rejected_before_dispatch(repository,prices):
     class Search:
-        def execute(self,kind,**kwargs):
-            return {'sources':[],'links':[],'credits':invalid}
-    case=create_case(repository);mandate(repository,case,'2')
-    model=ReplayModelService({'research_plan':{'action':'search','query':'fixture sourcing supplier','plan':['Search reviewed sources'],'rationale':'Find current fixture suppliers.'}})
-    flow=ResearchFlow(repository,model,Search())
-    flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi','depth':'standard','request_key':'invalid-search-usage','max_requests':12,'minutes':5})
-    flow.step(case)
-    assert flow.step(case)['status']=='failed'
-    row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE kind='research_search'")
-    assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']=='1.000000'
-    with pytest.raises(ModelUnavailable,match='uncertain charges'):
-        complete_with_budget(PaidFixture(),request(case),repository=repository,operation_key='after-invalid-search')
+        def execute(self,*args,**kwargs):pytest.fail('Unknown discovery must not dispatch')
+    with pytest.raises(ValueError,match='Unsupported discovery adapter'):
+        ResearchFlow(repository,ReplayModelService({}),Search())
+    assert not repository.database.fetch_all("SELECT * FROM budget_reservations WHERE kind='research_search'")
 
 
 def test_recovery_retains_held_budget_and_reconciliation_requires_case_billing_evidence(client,prices,app_paths):

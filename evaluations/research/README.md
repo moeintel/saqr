@@ -33,3 +33,14 @@ Each pair contains `case_id`, `frozen_evidence`, `baseline` and `lean`. Each run
 Canonical hashes use UTF-8 JSON with sorted keys, compact separators and `ensure_ascii=False`. Keep frozen evidence and final output with the review package; hashes alone do not establish provenance or correctness. The harness checks equality and label bindings, not semantic truth or how the recorded run was executed. No reviewed real development comparison has been run by this implementation. Token savings, quality parity and live readiness remain unestablished. A small development slice cannot establish general quality parity.
 
 The formal ACC study remains **20 held-out cases × 4 variants × 3 repeats = 240 runs**. Its variants and budget fairness rules are unchanged. This development comparison is separate from that study, provider selection, training and any paid live pilot.
+
+
+## Owned supplier-index retrieval comparison
+
+`index_benchmark.py` compares BM25, locally supplied dense embeddings, reciprocal rank fusion and an optional bounded reranker on the same frozen corpus. It never downloads models or contacts suppliers. `supplier-index-fixture.json` has author-constructed synthetic labels, not independent pilot labels. Model files remain outside the repository; the implementation record contains pinned revisions and file hashes.
+
+Use `--embedding-path /absolute/local/model` and optionally `--reranker-path /absolute/local/model` in an isolated environment with `fastembed==0.9.0`. Without those options, the script runs the lexical and scale fixtures only. The 10,000-passage latency workload is reported separately from the equal-corpus relevance comparison. Record hardware, cold start, RAM and full refresh/query/review effort. Do not infer market completeness or live suitability from fixture recall.
+
+No embedding/reranking model is promoted by the initial refactor. Promotion requires independently reviewed cases, source/condition fidelity and a bounded runtime/dependency approval. The formal ACC held-out protocol is unchanged.
+
+`acquisition_fixture.py --output /absolute/path/comparison.json` runs both collection routes against author-created public-page and archive fixtures. Run it from the backend environment (`uv run python ../evaluations/research/acquisition_fixture.py ...`). It compares hub-only documents with the added archive route, reports novel URLs and cumulative resource use, and checks original archive dates. It performs no network access and cannot establish independent supplier usefulness.

@@ -17,7 +17,7 @@ def provider(monkeypatch, repository, replies):
     class Response:
         def __enter__(self): return self
         def __exit__(self,*args): pass
-        def read(self): return json.dumps(replies[len(calls)-1]).encode()
+        def read(self, size=-1): return json.dumps(replies[len(calls)-1]).encode()
     def transport(request, **kwargs):
         # The durable pending row must exist before transport can start.
         assert repository.database.fetch_one("SELECT id FROM model_calls WHERE status='running'")

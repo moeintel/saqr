@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-18",
+  "live_activated_by_change": false,
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Permitted real source inputs",
+      "owner": "Source/data owner + Operator",
+      "status": "pending real-source review",
+      "required": [
+        "Select actual Dubai event-photography hubs and supplier sources; record permission basis, allowed hosts, scope and reviewed content markers.",
+        "Freeze Common Crawl URL/range/digest entries of at most 8 MiB per range. Record original capture dates; archive text remains a historical lead.",
+        "Review the actual terms and robots behavior of each live source and define what happens when access or source structure changes."
+      ],
+      "acceptance": "Approved versioned source profiles and frozen manifests; permission review evidence retained.",
+      "configuration": "Source profiles alone do not activate collection. Fixture loaders remain offline and separate."
+    },
+    {
+      "id": "G2",
+      "name": "Independent sourcing quality",
+      "owner": "Independent reviewers + project owner",
+      "status": "not run on independent real cases",
+      "required": [
+        "Assemble an independent reference supplier pool and permitted 8\u201312-case development slice; keep author-created synthetic labels separate.",
+        "Measure presented-candidate precision, reference-pool recall and useful suppliers found beyond hub links. Existing provisional targets are precision \u226590%, recall \u226580%, and relevant non-hub novelty in at least half of reviewed discovery cases.",
+        "Review exact claim support, correct company, licence/issuer authority, dates, negation, conditions, unknown ownership, duplicate identity and false readiness. Compare hub-only and hub-plus-archive work on the same cases."
+      ],
+      "acceptance": "Reviewed results and error analysis accepted against the recorded provisional targets. These are pending targets, not achieved supplier-quality claims.",
+      "configuration": "Do not widen category/geography coverage based on the synthetic experiment."
+    },
+    {
+      "id": "G3",
+      "name": "Runtime model and complete cost",
+      "owner": "Model owner + Operator",
+      "status": "deployment validation and real costs pending",
+      "required": [
+        "Validate one runtime model behind Model Service for planner/reviewer output, malformed/truncated responses, timeouts and honest usage accounting.",
+        "Price requests, fetched bytes, storage and maintenance/operator effort. Set a finite budget window, maintenance monetary cap and per-job request/byte/domain/page/depth/time limits.",
+        "Measure end-to-end time and complete cost on the same reviewed cases. Extra embedding/reranking models require measured benefit before separate promotion."
+      ],
+      "acceptance": "Runtime model acceptance, known resource prices and finite reviewed allowances; complete quality/time/cost report.",
+      "configuration": "Collection and case/model usage have separate ledgers. Restart/new job cannot erase charged or uncertain usage."
+    },
+    {
+      "id": "G4",
+      "name": "Deployment rehearsal and ownership",
+      "owner": "Deployment owner + Operator + workspace administrator",
+      "status": "local tests passed; target-environment rehearsal pending",
+      "required": [
+        "Back up SQLite consistently, rehearse migration 021\u2192022 and restore on the target environment, verify FTS5 and rebuild behavior, filesystem capacity and database/WAL monitoring.",
+        "Run authenticated single-role checks, worker interruption/lease expiry, source/config withdrawal, rate-limit/backoff and budget exhaustion rehearsals. Declare the operator and escalation owner.",
+        "Supervise the separate case worker and explicit finite collection job. This implementation does not create a recurring crawl scheduler. Decide maintenance scheduling operationally before continuous service."
+      ],
+      "acceptance": "Recorded restore/recovery rehearsal, target monitoring and named operating owners.",
+      "configuration": "The storage check is a conservative admission guard over the shared database/WAL, not an OS disk quota or automatic retention deletion. Global disk monitoring is still needed."
+    },
+    {
+      "id": "G5",
+      "name": "Reviewed pilot activation and controlled contact",
+      "owner": "Release Owner + buyer",
+      "status": "not activated or executed by this change",
+      "required": [
+        "Prepare a configuration version, have an Operator validate it, then have a Release Owner activate the reviewed Dubai pilot. Read/search/collection controls remain explicit.",
+        "Start a small supervised permitted collection, inspect current supplier pages and review outcomes before broader sourcing operations. Treat empty coverage and partial jobs as incomplete.",
+        "Release supplier correspondence separately only with approved mailbox, recipients, action permissions and contact limits. Qualification precedes eligible sourcing actions; buyer approval still controls award, purchase, payment and signature."
+      ],
+      "acceptance": "Explicit approved pilot configuration and accepted supervised run; independent mailbox/contact release for correspondence.",
+      "configuration": "This code change performs no live collection, paid supplier/model work, supplier contact, training, extra model promotion or export regeneration."
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Saqr — Full Market Research refactor implementation plan",
+  "status": "proposed; implementation not authorized by this planning artifact",
+  "recorded_at": "2026-10-18T19:02:01.534256+04:00",
+  "baseline_commit": "3b2131fa03844e95203a02d4c273c7853c407d16",
+  "user_direction": {
+    "scope": "Full Market Research refactor, not supplier indexing alone",
+    "discovery": "Trusted hubs AND wider web; own focused supplier index; no Tavily or Brave",
+    "pilot": "Event photography serving Dubai",
+    "class_methods": "Lecture 7 collection/indexing, BM25, passages, hybrid retrieval, reranking and RAG; current efficient techniques evaluated conditionally"
+  },
+  "pilot_authorization": "Scope selected for this plan; does not start collection, spend, messages or change the active operating configuration.",
+  "waves": [
+    {
+      "id": "W1",
+      "title": "Freeze scope and prove acquisition",
+      "days": [
+        2,
+        4
+      ],
+      "depends_on": [],
+      "tasks": [
+        [
+          "W1.1",
+          "Preserve the baseline and publish the bounded change set",
+          "Snapshot touched source, current schema, locked references and reference views; approve the before/after, exclusions and target operating record."
+        ],
+        [
+          "W1.2",
+          "Review sources and build independent labels",
+          "Select event photography serving Dubai. Review 8–12 development requests and an independently assembled supplier reference pool. Record permitted hub access, source purpose and collection restrictions."
+        ],
+        [
+          "W1.3",
+          "Prove wider-web acquisition under a separate allowance",
+          "Prototype frozen archive-manifest processing with fixtures; after separate permitted-input/resource approval, measure a bounded Common Crawl sample and current-site rechecks. Include unfamiliar domains beyond hub-derived links."
+        ],
+        [
+          "W1.4",
+          "Set measurable quality and resource thresholds",
+          "Confirm reference coverage, precision, novel suppliers, dates, identity errors, memory, latency, maintenance cost and case cost. Decide whether the wider-web route warrants implementation."
+        ]
+      ],
+      "exit": "A reviewed acquisition recipe reaches suppliers outside the hub network with traceable, currently checkable leads at an acceptable measured cost. Otherwise stop broader-release work and revise acquisition; hub-only discovery does not satisfy the selected requirement."
+    },
+    {
+      "id": "W2",
+      "title": "Repair the research foundation",
+      "days": [
+        2,
+        3
+      ],
+      "depends_on": [
+        "W1.1"
+      ],
+      "tasks": [
+        [
+          "W2.1",
+          "Make candidate release atomic",
+          "Supplier, evidence, owned questions, research state and specialist-entry audit commit together using one existing SQLite transaction and connection-aware helpers. Preserve idempotency and wake after commit."
+        ],
+        [
+          "W2.2",
+          "Make answer linking atomic",
+          "Read and validate latest case, lease, research state, question and evidence inside one write transaction. Remove the seconds-timestamp concurrency assumption."
+        ],
+        [
+          "W2.3",
+          "Decouple capabilities and accounting",
+          "Configure local index search and public reading independently. Remove Tavily/Brave from the active discovery path and price dependency. Keep bounded local actions counted with zero discovery credits, and retain model and maintenance costs."
+        ],
+        [
+          "W2.4",
+          "Bound active transports",
+          "Neutralize public URL/transport helpers; test DNS, redirects, byte limits, total duration, late results and successful model-response limits while retaining accounting receipts and uncertain usage."
+        ]
+      ],
+      "exit": "Both reproduced write bugs fail safely; no Tavily/Brave call is reachable in the new mode; reader availability and model prices no longer depend on a discovery-provider key; adversarial transport tests enforce duration and size bounds."
+    },
+    {
+      "id": "W3",
+      "title": "Build owned collection and the supplier index",
+      "days": [
+        4,
+        6
+      ],
+      "depends_on": [
+        "W1.2",
+        "W1.3",
+        "W1.4",
+        "W2"
+      ],
+      "tasks": [
+        [
+          "W3.1",
+          "Add the persistent public index",
+          "Apply additive migrations for profiles, documents, suppliers, facts, jobs, URL frontier, origin controls and FTS passages. Keep case supplier/evidence tables and private reuse rules intact."
+        ],
+        [
+          "W3.2",
+          "Implement both acquisition routes",
+          "Fixture-tested hub parsers plus a bounded archive importer feed the same provenance-preserving lead queue. Relevant observed-link expansion has explicit domain/depth budgets. Archive text remains historical discovery evidence."
+        ],
+        [
+          "W3.3",
+          "Publish, refresh and recover safely",
+          "Claim finite work with leases, reserve resource use, fetch outside transactions, validate and commit each document plus facts/FTS/checkpoint atomically. Resume from checkpoints and fence late results."
+        ],
+        [
+          "W3.4",
+          "Add deterministic search and source policy",
+          "Use SQLite FTS5/BM25 with scope, access, status and freshness checks before limits. Enforce question-specific authority and dates separately from relevance; preserve unknowns, negation and conditions."
+        ]
+      ],
+      "exit": "Both source lanes publish traceable leads; restart and duplicate processing preserve invariants; index can be rebuilt from canonical evidence; no private case data enters the shared public index."
+    },
+    {
+      "id": "W4",
+      "title": "Integrate research, handoffs and desktop controls",
+      "days": [
+        3,
+        5
+      ],
+      "depends_on": [
+        "W2",
+        "W3"
+      ],
+      "tasks": [
+        [
+          "W4.1",
+          "Wire the adaptive research loop",
+          "Keep search/read/map/clarify/finish actions. Search uses owned index; reads use admitted source URLs; source gaps may request bounded collection work. Cases do not wait indefinitely for archive scans."
+        ],
+        [
+          "W4.2",
+          "Bind policy and evidence to readiness",
+          "Include selected source versions, policy snapshot, requirements, answer links and model/prompt binding in final review and release checks. Refresh changed evidence; retain prior snapshots and current public-source gaps."
+        ],
+        [
+          "W4.3",
+          "Update existing API, settings and UI together",
+          "Expose discovery mode, actual index coverage, capture versus check dates, limitations and collection status. Add permission-mapped operator endpoints; retain existing navigation and buyer controls."
+        ],
+        [
+          "W4.4",
+          "Verify all five-agent interfaces",
+          "Brief remains requirement authority; Research hands Qualification source-linked candidates and owned unknowns. Existing explicit Outreach answer loop and Commercial Intelligence controls continue without new side effects."
+        ]
+      ],
+      "exit": "Standalone and coordinated research both work without Tavily/Brave; stale or unsupported evidence cannot yield ready output; old cases remain readable and no extra messages or commercial authority are introduced."
+    },
+    {
+      "id": "W5",
+      "title": "Evaluate, synchronize and release in stages",
+      "days": [
+        2,
+        4
+      ],
+      "depends_on": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "tasks": [
+        [
+          "W5.1",
+          "Run correctness, resource and recovery checks",
+          "Run focused fixtures and fault tests, complete backend/web checks, access tests, migration/restore tests and no-provider assertions; measure index integrity and desktop behavior."
+        ],
+        [
+          "W5.2",
+          "Compare acquisition and course-based retrieval",
+          "Compare hubs-only with hubs plus wider-web acquisition; separately compare BM25 with hybrid and bounded reranking over identical frozen evidence. Optional model experiments stay isolated until a winner and promotion scope are approved."
+        ],
+        [
+          "W5.3",
+          "Synchronize product representations",
+          "Create reviewed successor references and lock records; update active mirrors, README, settings copy and only affected research/team concepts views. Preserve older references and mark pending export synchronization."
+        ],
+        [
+          "W5.4",
+          "Release offline, then shadow, then an authorized pilot",
+          "Exercise fixtures first, then evaluate outputs without action, then enable approved live collection and the Dubai pilot under finite budgets. Rehearse safe disable/rollback and publish limitations."
+        ]
+      ],
+      "exit": "The whole tested refactor meets agreed acquisition, evidence, access, consistency, latency and cost gates. Buyer authority and specialist boundaries remain intact. Failure keeps live release disabled."
+    }
+  ],
+  "estimated_engineering_days": [
+    13,
+    22
+  ],
+  "estimate_excludes": [
+    "permission and data-access waiting",
+    "independent annotation/review availability",
+    "optional advanced model experiments, estimated 2–4 additional days",
+    "expansion beyond the pilot"
+  ],
+  "included": [
+    "Atomic candidate handoff and answer linking",
+    "Source authority and question-specific freshness enforcement",
+    "Provider-independent research capabilities and honest cost accounting",
+    "Bounded public acquisition from reviewed hubs and wider-web archive inputs",
+    "Persistent public supplier index, BM25 and rebuild/refresh",
+    "Standalone and five-agent research integration, API and desktop controls",
+    "Focused, adversarial and end-to-end tests, independent evaluation and documentation synchronization"
+  ],
+  "excluded": [
+    "Tavily/Brave calls or another hidden commercial search dependency",
+    "Whole-web completeness claims or unbounded crawling",
+    "Default browser rendering, CAPTCHA/login bypass and automatic PDF collection",
+    "New agents, a new database server, queue platform or orchestration framework",
+    "Automatic messaging, commitments, awards or payments",
+    "K2 replacement, model routing, SFT/DPO/LoRA and changes to the formal ACC study",
+    "Mobile/tablet redesign, branding changes and new top-level navigation",
+    "PDF/PPT regeneration before design approval; commit/push/merge without authorization"
+  ],
+  "conditional": [
+    "Archive analytics/parser dependencies only if the acquisition proof requires them",
+    "One compact embedding model and optionally one reranker only after measured benefit and bounded promotion approval",
+    "Vector database or approximate-nearest-neighbor index only if measured scale exceeds the pilot implementation"
+  ],
+  "approval": {
+    "required_before_product_changes": true,
+    "authority": "AGENTS.md — Explicit approval before change",
+    "instruction": "Show conceptual before/after and concrete diff; enumerate representations; preserve the previous version; wait for explicit approval; apply only the approved scope.",
+    "live_release_is_separate": true
+  }
+}

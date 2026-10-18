@@ -66,6 +66,8 @@ export const api = {
     send(`/api/settings/memberships/${encodeURIComponent(principal)}/role`, body, "PUT"),
   setCaseAccess: (principal, body) =>
     send(`/api/settings/memberships/${encodeURIComponent(principal)}/case`, body, "PUT"),
+  startCollection: (body) => send("/api/settings/research-index/jobs", body),
+  controlCollection: (id,body) => send(`/api/settings/research-index/jobs/${encodeURIComponent(id)}/control`, body),
   createConfiguration: (body) => send("/api/settings/configurations", body),
   validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
   activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),

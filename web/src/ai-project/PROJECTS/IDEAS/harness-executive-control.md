@@ -4,13 +4,13 @@
 
 **Formal research title:** Autonomous Supply Market Research and Commercial Sourcing
 
-Updated 25 September 2026. One active project, two concurrent course contributions and the complete integrated project, including model specialization, as the intended later individual capstone.
+Updated 18 October 2026; original idea recorded 25 September 2026. One active project, two concurrent course contributions and the complete integrated project, including model specialization, as the intended later individual capstone.
 
 An agentic sourcing system that takes an internal purchasing request and independently manages market research, supplier communication and commercial-offer comparison through to a decision-ready recommendation, enriching a supplier and pricing database with each case.
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
-[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md)
+[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md)
 
 ## Applied Natural Language Processing
 
@@ -1039,3 +1039,9 @@ This Master Proposal states the project's business purpose and complete scope. T
 ## Approved Market Research methods — 9 October 2026
 
 Locked Master Proposal v1.4 extends the existing saved loop with five research activities: review relevant permitted records, discover additional suppliers, investigate candidates with exact claim sources, investigate material gaps and prepare supplier questions, then return supported findings and next actions. Earlier records remain dated leads requiring rechecks. Research saves supplier questions for Outreach and consumes explicitly linked current evidence for the same case and supplier when research continues. Internal-only findings establish no wider market coverage. The architecture UI retains the written concept and text visual with four other explanation slots reserved. Live provider activation, message delivery and automatic mailbox-triggered resumption remain outside this change. See `docs/governance/implementation/market-research-methods-2026-10-09/APPROVED_METHODS.md` in the active Saqr repository.
+
+## Current Market Research method · 18 October 2026
+
+The approved 18 October 2026 refactor adds atomic candidate handoff and answer linking, provider-independent discovery/reading, finite collection jobs, canonical public snapshots and a rebuildable supplier index, question-specific source/date policy, permission-mapped operator controls and current-review release binding. The selected index pilot is event photography serving Dubai; the prior Abu Dhabi operating record and existing cases remain unchanged. Local fixture evidence does not establish independent quality or live market coverage. Live source access, maintenance prices/budgets, independent labels and release remain separate gates.
+
+Market Research uses Saqr’s focused public supplier index. Reviewed trusted hubs, bounded observed-link exploration and reviewed Common Crawl archive manifests supply dated leads. SQLite FTS5/BM25 searches retained passages; the controlled reader inspects admitted current sources. Source-purpose, subject, dates, conditions and complete final review gate readiness. The executable Tavily/Brave clients are retired; credentials and legacy settings cannot activate them. Semantic/hybrid retrieval and bounded reranking remain measured, separately promoted options; no extra production model or vector service is selected.

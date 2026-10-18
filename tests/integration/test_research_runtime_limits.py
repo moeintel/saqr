@@ -32,7 +32,6 @@ def test_planning_and_review_headroom_preserve_total_limits_and_release_checks(r
 @pytest.mark.parametrize('lost_response', [False, True])
 def test_each_request_reserves_its_output_ceiling_at_the_output_price(
         repository, monkeypatch, task, output_limit, lost_response):
-    monkeypatch.setenv('SAQR_SEARCH_CREDIT_AED', '0')
     monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION', '1')
     monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION', '7')
     case = create_case(repository)

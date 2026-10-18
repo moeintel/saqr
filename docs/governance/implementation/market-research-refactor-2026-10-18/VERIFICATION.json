@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-18",
+  "status": "all required software checks passed; empirical/live acceptance remains pending",
+  "checks": [
+    {
+      "command": "cd backend && uv run pytest",
+      "exit_code": 0,
+      "passed": 584,
+      "warnings": 1,
+      "note": "Existing Starlette/httpx deprecation warning; no test failures."
+    },
+    {
+      "command": "cd web && npm run check",
+      "exit_code": 0
+    },
+    {
+      "command": "cd web && npm test",
+      "exit_code": 0,
+      "passed": 466
+    },
+    {
+      "command": "cd web && npm run build",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "desktop_qa": "DESKTOP_QA.json",
+  "source_scope_audit": "AUDIT.json",
+  "wave_by_wave_status": "PROGRESS.json",
+  "release_gates": "RELEASE_GATES.json",
+  "preservation": "All original approved snapshots, previous locked references, 8 unaffected concepts views, brand/current-scope/ACC protocol/dependency locks verified.",
+  "side_effects": "No live source collection, paid inference, supplier messages, operating-config activation, PDF/PPT generation, commit, push or merge.",
+  "evidence_logs": {
+    "backend_tests": {
+      "file": "backend_tests.log",
+      "sha256": "8a18d59a0a76eb61121a37642c92ab7ac08fc2649086dac77ef67f0afe5a7bf5"
+    },
+    "web_tests": {
+      "file": "web_tests.log",
+      "sha256": "6bac91611adf9e72a5cf23b81335598aa53121659047f3c30263c882213e17d1"
+    },
+    "web_check": {
+      "file": "web_check.log",
+      "sha256": "aa649b5d6407a4a7682d8e3c451055e821a2927b1696c709fdbda996bb92fdb1"
+    },
+    "web_build": {
+      "file": "web_build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "focused_fault_tests": {
+      "file": "focused_fault_tests.log",
+      "sha256": "ba8ef06c9fd10e5841b6d96b9cdfab8c7e09beaa1eb71eb944eff70c30a6b5ee"
+    }
+  },
+  "new_source_files": 23,
+  "modified_tracked_files": 39,
+  "audit_preview": {
+    "page_errors": 0,
+    "horizontal_overflow": false,
+    "local_links_verified": 13
+  }
+}

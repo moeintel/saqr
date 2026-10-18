@@ -9,6 +9,8 @@ import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.
 const bundle = new URL('../src/ai-project/', import.meta.url);
 const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.7/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.8/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.9/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -30,16 +32,16 @@ test('copied data retains the complete approved Master Proposal, five tabs and i
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
   const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
-  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md', import.meta.url));
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md', import.meta.url));
   assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
   assert.ok(project.completeProposal.blocks.some(block=>block.kind==='heading'&&block.text==='Market Research: approved component core and implementation boundary'));
   assert.ok(project.completeProposal.blocks.some(block=>block.kind==='table'&&block.headers.includes('How it works technically')&&block.rows.length===5));
   assert.match(project.completeProposal.exportStatus,/prior approved versions/);
-  assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 11);
+  assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 12);
   assert.equal(snapshot.tabs.length, 5);
   for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
   assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
-  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',bundle));
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md',bundle));
   assert.equal(hash(source),hash(originalMaster));
 });
 
@@ -82,8 +84,21 @@ test('AI project frame has the same workspace destinations and current reference
   for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
   assert.match(html,/aria-label="Saqr navigation"/);
   assert.match(renderWorkspaceNavigation({project:true}),/data-sidebar-toggle/);
-  assert.match(html,/Reference 1.6/);
+  assert.match(html,/Reference 1.9/);
   assert.doesNotMatch(html,/reference-v14|Reference 1.4/);
   const shell=readFileSync(new URL('../components/workspace-shell.css',bundle),'utf8');
   assert.match(shell,/@media print\{#workspace-header,#workspace-navigation,\.project-contextbar\{display:none!important/);
+});
+
+test('current methods metadata matches the current master and component lock',()=>{
+  const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.9/SOURCE_LOCK.json',import.meta.url)));
+  const context=vm.createContext({window:{}});
+  vm.runInContext(readFileSync(new URL('sourcing-production-data.js',bundle),'utf8'),context);
+  const reference=context.window.MAAI_PRODUCTION_PROPOSAL.methodsReference;
+  assert.equal(reference.version,lock.referenceVersion);
+  assert.equal(reference.source,lock.canonicalPath);
+  assert.equal(reference.sha256,lock.canonicalSha256);
+  assert.equal(reference.componentSource,lock.componentCore.path);
+  assert.equal(reference.componentSha256,lock.componentCore.sha256);
+  for(const item of [lock.previousReference,lock.previousComponentCore])assert.equal(hash(readFileSync(new URL('../../'+item.path,import.meta.url))),item.sha256);
 });

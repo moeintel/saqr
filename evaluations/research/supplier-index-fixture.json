@@ -1,0 +1,149 @@
+{
+  "data_class": "fixture",
+  "independent_labels": false,
+  "label_basis": "Author-constructed relevance labels for harness and error analysis only",
+  "documents": [
+    {
+      "id": "conference",
+      "text": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.",
+      "route": "trusted_hub",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "graduation",
+      "text": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.",
+      "route": "trusted_hub",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "awards",
+      "text": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.",
+      "route": "trusted_hub",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "sports",
+      "text": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.",
+      "route": "trusted_hub",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "exhibition",
+      "text": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.",
+      "route": "trusted_hub",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "seminar",
+      "text": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.",
+      "route": "wider_web_archive",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "wedding",
+      "text": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.",
+      "route": "wider_web_archive",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "video",
+      "text": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.",
+      "route": "wider_web_archive",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "portrait",
+      "text": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.",
+      "route": "wider_web_archive",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    },
+    {
+      "id": "product",
+      "text": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.",
+      "route": "wider_web_archive",
+      "source": "Synthetic authored fixture",
+      "scope": "Dubai"
+    }
+  ],
+  "queries": [
+    {
+      "id": "query-1",
+      "text": "photographer for a business convention",
+      "relevant": [
+        "conference"
+      ]
+    },
+    {
+      "id": "query-2",
+      "text": "camera coverage for students receiving their degrees",
+      "relevant": [
+        "graduation"
+      ]
+    },
+    {
+      "id": "query-3",
+      "text": "still images for a prize giving evening",
+      "relevant": [
+        "awards"
+      ]
+    },
+    {
+      "id": "query-4",
+      "text": "photographs of a campus football tournament",
+      "relevant": [
+        "sports"
+      ]
+    },
+    {
+      "id": "query-5",
+      "text": "pictures of an expo and exhibitors",
+      "relevant": [
+        "exhibition"
+      ]
+    },
+    {
+      "id": "query-6",
+      "text": "photographer for an academic panel discussion",
+      "relevant": [
+        "seminar"
+      ]
+    },
+    {
+      "id": "query-7",
+      "text": "wedding photographs",
+      "relevant": [
+        "wedding"
+      ]
+    },
+    {
+      "id": "query-8",
+      "text": "video recording of a conference",
+      "relevant": [
+        "video"
+      ]
+    },
+    {
+      "id": "query-9",
+      "text": "professional portraits for staff",
+      "relevant": [
+        "portrait"
+      ]
+    },
+    {
+      "id": "query-10",
+      "text": "catalogue product pictures",
+      "relevant": [
+        "product"
+      ]
+    }
+  ]
+}
