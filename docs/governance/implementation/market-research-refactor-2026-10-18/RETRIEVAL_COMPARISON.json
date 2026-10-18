@@ -1,0 +1,427 @@
+{
+  "data_class": "fixture",
+  "independent_labels": false,
+  "limitation": "Synthetic development corpus; no real supplier coverage, independent quality or production model promotion established.",
+  "corpus_sha256": "4e0dec5a2b354acd192d08a29c078284090f3ac3d91afea3c0765407d31ba34e",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "python": "3.14.3",
+    "sqlite": "3.51.3",
+    "fastembed": "0.9.0"
+  },
+  "documents": 10,
+  "queries": 10,
+  "results": {
+    "query-1": {
+      "bm25": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "product"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "conference",
+          "seminar",
+          "exhibition"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "conference",
+          "seminar"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "conference",
+          "exhibition",
+          "product"
+        ]
+      }
+    },
+    "query-2": {
+      "bm25": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "product"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "graduation",
+          "sports",
+          "video"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "graduation",
+          "sports"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "graduation",
+          "sports",
+          "video"
+        ]
+      }
+    },
+    "query-3": {
+      "bm25": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "product",
+          "video",
+          "sports"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "awards",
+          "sports",
+          "seminar"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "product",
+          "sports",
+          "conference"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "sports",
+          "conference",
+          "video"
+        ]
+      }
+    },
+    "query-4": {
+      "bm25": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "awards",
+          "product",
+          "seminar"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "sports",
+          "graduation",
+          "seminar"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ranked": [
+          "awards",
+          "graduation",
+          "seminar"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "sports",
+          "graduation",
+          "wedding"
+        ]
+      }
+    },
+    "query-5": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "exhibition",
+          "awards",
+          "seminar"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "exhibition",
+          "awards",
+          "seminar"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "exhibition",
+          "awards",
+          "seminar"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "exhibition",
+          "graduation",
+          "product"
+        ]
+      }
+    },
+    "query-6": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "seminar",
+          "product"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "seminar",
+          "portrait",
+          "conference"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "seminar",
+          "product",
+          "portrait"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "seminar",
+          "graduation",
+          "sports"
+        ]
+      }
+    },
+    "query-7": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "wedding",
+          "awards",
+          "product"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "awards",
+          "seminar",
+          "wedding"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "awards",
+          "wedding",
+          "seminar"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "wedding",
+          "awards",
+          "graduation"
+        ]
+      }
+    },
+    "query-8": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "video",
+          "conference"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "video",
+          "conference",
+          "sports"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "video",
+          "conference",
+          "sports"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "video",
+          "conference",
+          "seminar"
+        ]
+      }
+    },
+    "query-9": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "portrait"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "portrait",
+          "seminar",
+          "awards"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "portrait",
+          "product",
+          "seminar"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "portrait",
+          "wedding",
+          "seminar"
+        ]
+      }
+    },
+    "query-10": {
+      "bm25": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product"
+        ]
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "seminar",
+          "awards"
+        ]
+      },
+      "hybrid": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "seminar",
+          "awards"
+        ]
+      },
+      "reranked": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ranked": [
+          "product",
+          "portrait",
+          "wedding"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "bm25": {
+      "precision_at_3": 0.19999999999999998,
+      "recall_at_3": 0.6
+    },
+    "dense": {
+      "precision_at_3": 0.3333333333333333,
+      "recall_at_3": 1.0
+    },
+    "hybrid": {
+      "precision_at_3": 0.26666666666666666,
+      "recall_at_3": 0.8
+    },
+    "reranked": {
+      "precision_at_3": 0.3,
+      "recall_at_3": 0.9
+    }
+  },
+  "latency_ms": {
+    "bm25": {
+      "mean": 0.053879059851169586,
+      "p95": 0.05450006574392319
+    },
+    "hybrid": {
+      "mean": 1.1647624429315329,
+      "p95": 1.2970841489732265
+    },
+    "reranker_additional": {
+      "mean": 9.824204165488482,
+      "p95": 10.417083743959665
+    }
+  },
+  "embedding_load_and_index_seconds": 0.08212683303281665,
+  "peak_rss_platform_units": 382124032,
+  "scale_workload": {
+    "passages": 10000,
+    "queries": 100,
+    "bm25_p95_ms": 4.412542097270489
+  },
+  "production_promotion": false
+}

@@ -27,7 +27,7 @@ export const settingsPages={
 
 export const roleDescriptions = {
   buyer: 'Reviews the brief, mandate, requirements and commercial recommendation.',
-  operator: 'Validates configuration and runs recovery within granted cases.',
+  operator: 'Validates configuration, operates bounded supplier collection and runs recovery within granted cases.',
   data_owner: 'Permits or restricts the declared use of a registered dataset snapshot.',
   release_owner: 'Activates a validated configuration. External gates still apply.',
   researcher: 'Registers datasets, reviewer assignments and allowlisted run drafts.',
@@ -67,6 +67,7 @@ export function configurationPayload(values, base = {}) {
   return {
     reason: values.reason,
     config: {...base,
+      integrations: {...base.integrations,...(values.supplier_index?{supplier_index:JSON.parse(values.supplier_index)}:{})},
       operating_scope: {...base.operating_scope, category: values.category, jurisdiction: values.jurisdiction, primary_language:'en'},
       session_minutes: Number(values.session_minutes),
       retention: {...base.retention, case_days:Number(values.case_days), access_audit_days:Number(values.access_audit_days), research_days:Number(values.research_days)},
@@ -83,8 +84,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',
-  sha256: 'a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md',
+  sha256: '5ec6868d71b642195c82a81533d40c9add668dea36d49e401c2bd2e6cdcef9e5',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],

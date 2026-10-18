@@ -37,19 +37,6 @@ def test_reader_bounds_response_and_does_not_bypass_access_denial():
     with pytest.raises(httpx.HTTPStatusError):reader.execute('read',url='https://supplier.example.com')
 
 
-def test_brave_candidate_returns_discovery_only_without_generated_answers():
-    from saqr.integrations.search.brave import BraveSearchAdapter
-    calls=[]
-    def respond(request):
-        calls.append(request)
-        return httpx.Response(200,json={'web':{'results':[{'url':'https://supplier.example.com/services','title':'Studio','description':'Event photography'},{'url':'http://127.0.0.1','title':'Private','description':'Reject'}]}})
-    adapter=BraveSearchAdapter('hypothetical-token',transport=httpx.MockTransport(respond))
-    result=adapter.execute('search',query='event photography Abu Dhabi')
-    assert len(result['sources'])==1 and result['sources'][0]['type']=='search_excerpt'
-    assert len(calls)==1 and calls[0].url.params['count']=='6'
-    with pytest.raises(ValueError,match='discovery only'):adapter.execute('read',url='https://supplier.example.com')
-
-
 def test_trickled_source_cannot_extend_the_total_reading_time(monkeypatch):
     import saqr.integrations.search.reader as module
     ticks=iter([0,1,21])
@@ -57,11 +44,3 @@ def test_trickled_source_cannot_extend_the_total_reading_time(monkeypatch):
     reader=ControlledPageReader(resolver=public,transport=httpx.MockTransport(lambda r:httpx.Response(200,headers={'content-type':'text/plain'},text='Example supplier conditions remain unknown.')))
     with pytest.raises(ValueError,match='total reading time'):
         reader.execute('read',url='https://supplier.example.com')
-
-
-def test_both_discovery_candidates_use_the_same_controlled_reader(repository):
-    from saqr.workflows.market_research import ResearchFlow
-    from saqr.integrations.search.brave import BraveSearchAdapter
-    from saqr.integrations.search.tavily import TavilySearchAdapter
-    for adapter in (BraveSearchAdapter('fixture'),TavilySearchAdapter('fixture')):
-        assert isinstance(ResearchFlow(repository,None,adapter).reader,ControlledPageReader)

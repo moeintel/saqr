@@ -78,6 +78,7 @@ class ResearchAnswer(BaseModel):
 
 class ResearchCandidate(BaseModel):
     handoff_to: Literal['qualification', 'outreach'] | None = None
+    expected_review_fingerprint: str | None = Field(default=None,min_length=64,max_length=64)
     model_config = ConfigDict(extra='forbid')
     name: str = Field(min_length=2, max_length=200)
     website: str = Field(max_length=2000)

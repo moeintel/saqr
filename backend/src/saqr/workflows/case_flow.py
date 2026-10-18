@@ -12,7 +12,7 @@ from saqr.agents.sourcing_brief import prepare_brief
 from saqr.agents.qualification import qualification_row
 from saqr.agents.outreach_negotiation import draft_clarification, draft_rfq
 from saqr.integrations.search.replay import DisabledSearchAdapter
-from saqr.integrations.search.tavily import configured_search
+from saqr.integrations.search.owned_index import configured_discovery
 from saqr.workflows.market_research import ResearchFlow, research_view
 from saqr.model_service.service import (
     ModelRequest,
@@ -50,7 +50,7 @@ class CaseFlow:
     ) -> None:
         self.repository = repository
         self.model = accounted_model(model, repository) if model is not None else configured_model(repository)
-        self.search = search if search is not None else configured_search()
+        self.search = search if search is not None else configured_discovery(repository.database)
         self.mailbox = mailbox
 
     @property
@@ -863,7 +863,7 @@ class CaseFlow:
                 if investigation['status'] != 'ready_for_qualification':
                     return progress('research', 'needs_buyer', investigation.get('reason', 'Review incomplete supplier research.'), handoff_from='brief')
                 for candidate in investigation['state']['candidates']:
-                    self.research.save_candidate(case_id, **{key: candidate[key] for key in ('source_id', 'name', 'website', 'passage')})
+                    self.research.save_candidate(case_id, expected_review_fingerprint=investigation['state'].get('review_fingerprint'), **{key: candidate[key] for key in ('source_id', 'name', 'website', 'passage')})
                 view = self.repository.get_case_view(case_id)
                 steps['research'] = {'status': 'complete', 'detail': 'The saved investigation established source-linked candidates and documented coverage and open questions. Qualification remains separate.'}
             else:

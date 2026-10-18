@@ -80,7 +80,7 @@ def cleanup_transport(monkeypatch,sends,*,http_error=False):
         headers={'x-request-id':'offline-request'}
         def __enter__(self):return self
         def __exit__(self,*a):raise OSError('Offline cleanup failure')
-        def read(self):return json.dumps(payload).encode()
+        def read(self, size=-1):return json.dumps(payload).encode()
     def transport(*a,**k):
         sends.append('offline-send')
         if http_error:

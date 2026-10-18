@@ -1,5 +1,7 @@
 # Repository authority
 
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+
 ## Active product
 
 - GitHub: `https://github.com/moeintel/saqr`
@@ -15,9 +17,10 @@ This repository is the active authority for Saqr application code, tests, evalua
 
 ## Controlled sources
 
-- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`
+- Current Master Proposal: `reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md`
+- Current Market Research core: `reference/SAQR_MARKET_RESEARCH_CORE_V1_4_2026-10-18.md`
 - Historical version 1.0: `reference/AUTONOMOUS_SOURCING_MASTER_PROPOSAL_2026-10-05.md`
-- Proposal source lock: `governance/reference-v1.6/SOURCE_LOCK.json`
+- Proposal source lock: `governance/reference-v1.9/SOURCE_LOCK.json`
 - Brand lock: `../brand/BRAND_LOCK.json`
 - Official exports: `exports/`
 

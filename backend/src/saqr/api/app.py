@@ -58,6 +58,9 @@ from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer
+from saqr.contracts.supplier_index import CollectionJob, CollectionControl
+from saqr.storage.supplier_index import SupplierIndex
+from saqr.workflows.supplier_collection import SupplierCollection
 from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
@@ -219,6 +222,8 @@ def create_app(
                 "research:configure" if action == "freeze" else "research:queue",
                 academic_run_match.group(1),
             )
+        if path == '/api/settings/research-index' or path.startswith('/api/settings/research-index/'):
+            return ('index:read' if method == 'GET' else 'collection:operate'), None
         if path == "/api/settings/configurations":
             return (
                 "config:draft" if method == "POST" else "administration:read",
@@ -520,6 +525,7 @@ def create_app(
             "configurations": configurations,
             "runtime": {"operating_scope": declared_scope, "session_minutes": resolved_auth_settings.session_minutes,
                         "retention_applied": False, "scope_source": "config/current-scope.json"},
+            "supplier_index": SupplierIndex(database).snapshot(),
             "integrations": {
                 "model": {
                     "configured": flow.model.configured,
@@ -528,7 +534,7 @@ def create_app(
                 },
                 "search": {
                     "provider": getattr(flow.search, "provider", type(flow.search).__name__),
-                    "credential_configured": bool(os.getenv("SAQR_SEARCH_API_KEY")),
+                    "credential_configured": False,
                     "active": type(flow.search).__name__ != "DisabledSearchAdapter",
                 },
                 "mailbox": {
@@ -545,7 +551,7 @@ def create_app(
                 "recovery_permission": "operator_only",
             },
             "release_gates": [
-                {"phase": "P4", "status": "blocked_external_input", "label": "Provider, permission, mailbox and recipients"},
+                {"phase": "P4", "status": "blocked_external_input", "label": "Reviewed source access, maintenance budget, mailbox and recipients"},
                 {"phase": "P5", "status": "blocked_external_input", "label": "Host, domain, IdP, owners and retention"},
                 {"phase": "P6", "status": "blocked_external_input", "label": "Genuine cases and pilot release"},
             ],
@@ -607,6 +613,22 @@ def create_app(
     def operating_configurations(request: Request) -> dict[str, Any]:
         return {"items": settings.configurations(request.state.principal.id)}
 
+    @app.get('/api/settings/research-index')
+    def research_index_settings():
+        return SupplierIndex(database).snapshot()
+
+    @app.post('/api/settings/research-index/jobs',status_code=201)
+    def start_collection_job(request: Request,payload: CollectionJob):
+        return SupplierCollection(database).start(payload.model_dump(),actor=request.state.principal.id)
+
+    @app.get('/api/settings/research-index/jobs/{job_id}')
+    def collection_job(job_id: str):
+        return SupplierCollection(database).job(job_id)
+
+    @app.post('/api/settings/research-index/jobs/{job_id}/control')
+    def control_collection_job(request: Request,job_id: str,payload: CollectionControl):
+        return SupplierCollection(database).control(job_id,payload.action,actor=request.state.principal.id,reason=payload.reason,max_requests=payload.max_requests,max_bytes=payload.max_bytes)
+
     @app.post("/api/settings/configurations", status_code=201)
     def create_operating_configuration(
         request: Request, payload: OperatingConfigDraftInput
@@ -626,6 +648,8 @@ def create_app(
         request: Request, config_id: str
     ) -> dict[str, Any]:
         result = settings.activate(config_id, request.state.principal.id)
+        from saqr.integrations.search.owned_index import configured_discovery
+        flow.search = configured_discovery(database)
         identity.settings = replace(identity.settings, session_minutes=settings.effective_session_minutes())
         app.state.auth_settings = identity.settings
         return result
@@ -1134,7 +1158,7 @@ def create_app(
 
     @app.post('/api/cases/{case_id}/agents/research/candidates', status_code=201)
     def save_research_candidate(case_id: str, payload: ResearchCandidate, workflow: Flow):
-        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to)
+        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to, expected_review_fingerprint=payload.expected_review_fingerprint)
 
     @app.post('/api/cases/{case_id}/agents/research/search')
     def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):

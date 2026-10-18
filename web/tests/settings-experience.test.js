@@ -90,7 +90,7 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
 test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md',import.meta.url));
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md',import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
@@ -104,14 +104,15 @@ test('Market Research explanation is inline, access-controlled and separates cur
   const html=render('architecture');
   assert.match(html,/data-settings-action="research-architecture"[^>]*aria-expanded="false" aria-controls="market-research-architecture"/);
   assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
-  assert.match(html,/Previous baseline · preserved for comparison/);
+  assert.match(html,/Historical proposals remain in versioned reference files/);
+  assert.doesNotMatch(html,/Tavily|Brave/);
   assert.match(html,/Built locally · live evaluation pending/);
-  assert.equal((html.match(/class="mr-help-marker"/g)||[]).length,3);
+  assert.match(html,/Fixture work needs an injected offline loader/);
   assert.doesNotMatch(html,/<iframe|<dialog/);
   const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
   assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  assert.match(html,/Master Proposal v1.7 locks the approved design/);
+  assert.match(html,/Master Proposal v1.9 locks the approved design/);
   assert.match(html,/How it works technically/);
   assert.match(html,/Marketing &amp; Media is the first pilot/);
   assert.match(html,/Local supplier discovery requires an area/);
@@ -141,7 +142,7 @@ test('standalone research explains the locked design with reviewed location and 
   assert.match(html,/Local checks do not establish live quality/);
   assert.match(html,/HTTPX\/Trafilatura/);
   assert.match(html,/name="location" minlength="2" maxlength="160" value=""/);
-  assert.match(html,/Live web search is not connected/);
+  assert.match(html,/Supplier discovery is disabled/);
   assert.equal((html.match(/How Saqr does it/g)||[]).length,5);
   assert.doesNotMatch(html,/id="market-research-architecture"/);
 });
@@ -166,4 +167,31 @@ test('Branding is available as a personal page and preserves the selected concep
   assert.equal((portable.match(/data:font\/ttf;base64,/g)||[]).length,2);
   assert.doesNotMatch(portable,/src="\/|url\('\//);
   assert.doesNotMatch(render('appearance'),/Signature & colour|data-settings-action="workspace-appearance"/);
+});
+
+test('owned supplier controls show usage and review increases without resetting allowance',()=>{
+  const supplier_index={config_id:'cfg',configuration:{enabled:true},coverage:{purchase:'event photography',area:'Dubai',limitation:'Live quality requires review'},documents:2,fixture_documents:3,profiles:[],jobs:[{id:'job',source_id:'hub',status:'partial',usage:{requests:4,bytes:200,reserved_bytes:500,limits:{max_requests:120}},input:{max_requests:100,max_bytes:20971520}}]};
+  const administration={...admin,permissions:[...admin.permissions,'collection:operate'],supplier_index,integrations:{...admin.integrations,search:{provider:'supplier_index'}}};
+  const html=render('integrations',{administration});
+  assert.match(html,/Local index · no search credential/);
+  assert.match(html,/4 requests · 200 bytes · 500 reserved/);
+  assert.match(html,/data-step="increase"/);
+  const dialog=renderSettingsDialog('collection-increase',{administration,academic,id:'job'});
+  assert.match(dialog,/original deadline/);
+  assert.match(dialog,/value="120"/);
+  assert.doesNotMatch(render('integrations',{administration:{...administration,permissions:[]}}),/data-step="increase"/);
+});
+
+
+test('invalid archive JSON stays in the form with a visible error and no write',()=>{
+  let writes=0,notice=null;
+  const values={source_id:'hub',max_requests:'100',max_bytes:'20971520',fixture:'true',archive_manifest:'{invalid'};
+  class TestFormData {constructor(){return Object.entries(values);}}
+  const form={dataset:{settingsForm:'collection-job'},querySelector(){return notice;},prepend(value){notice=value;}};
+  const context=vm.createContext({document:{createElement(){return {dataset:{},setAttribute(){},focus(){this.focused=true;}};}},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],FormData:TestFormData,crypto:{randomUUID:()=> 'test'},api:new Proxy({}, {get(){writes++;throw Error('Unexpected API access');}})});
+  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+  vm.runInContext(source+'\nstate.administration={supplier_index:{config_id:"cfg"}};this.submit=handleSettingsFormSubmit;',context);
+  context.submit({preventDefault(){},target:form});
+  assert.match(notice.textContent,/Invalid JSON/);assert.equal(notice.focused,true);
+  assert.equal(values.archive_manifest,'{invalid');assert.equal(writes,0);
 });

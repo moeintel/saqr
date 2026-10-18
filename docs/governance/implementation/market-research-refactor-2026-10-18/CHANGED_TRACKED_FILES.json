@@ -1,0 +1,161 @@
+{
+  "baseline": "3b2131fa03844e95203a02d4c273c7853c407d16",
+  "files": {
+    "AGENTS.md": {
+      "before_sha256": "011f35b6b5876a557a38472b574e5783b8fba62148fa811fee4f87ba9c46c075",
+      "after_sha256": "6c70c5c480ccb8663aa8dcc69ac12d7166b3d112041e7156b75bd397ce006ff1"
+    },
+    "README.md": {
+      "before_sha256": "763ab864b606b37d6d563f80bb0a80d00df1e3ebfde2c651842712419a93bdd4",
+      "after_sha256": "320c01a3b2992afa7a85f7321fe935887ad833b9396f912dd5fd8eb4f613f054"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before_sha256": "5728c0e54cef486389612ee6f632d6afb6e69640961f75aaca648323b6dabab3",
+      "after_sha256": "ec1ff5d67556779e06958e06c225f5effbce5d970319d1b3f7a1d2e7f3c9a2f0"
+    },
+    "backend/src/saqr/contracts/research.py": {
+      "before_sha256": "02e9d4e04d52f49f7563cd7fe9936c5cc62ba93c6e7b098c8bad9eb4802d3eab",
+      "after_sha256": "51c0ed22fa6f1aa8a6b6082aa1f0a52f0639303a6834fcd8f690a4cfd83d98ae"
+    },
+    "backend/src/saqr/contracts/schemas.py": {
+      "before_sha256": "3b2a84b4c4a3aae1501bd2fbb607d5d79f448aac8b26930a467966279f13f828",
+      "after_sha256": "e30e78c38fa4c4032b75a6cf8ac50e365f3cc1ecc9dac0bd48d48fe5dd302f85"
+    },
+    "backend/src/saqr/controls/settings.py": {
+      "before_sha256": "b9ef332f4e083141647a9516d3914111f03537800e511ffdc736712dc19731e9",
+      "after_sha256": "c67d835fc3ad25b5d0f59df9e6b2d7ad9d56765ac74d190f1aa65f61d3c9ba61"
+    },
+    "backend/src/saqr/integrations/search/brave.py": {
+      "before_sha256": "82a58ed0c5e9cebf149f4a437f872ac58ca983aa5ee57e4efe459d5b5ae0f6bc",
+      "after_sha256": "f01c4a6d6d175f760b8067e894708d6257986304e07f4f1f0df6584497f2a144"
+    },
+    "backend/src/saqr/integrations/search/reader.py": {
+      "before_sha256": "4e9359d85e4884097b49057eb0329273f555fe4f45e8be5da227355711d09524",
+      "after_sha256": "8a234970b141184ad6d7ae9db206af148307318690636b8524789b25b8bfd7fe"
+    },
+    "backend/src/saqr/integrations/search/tavily.py": {
+      "before_sha256": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+      "after_sha256": "74ff15f9f1062ef6e21dcd667a2d2b24b393d181cb41617fb632cc484a169815"
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before_sha256": "c946d9a54a3f16888396cf2811d2822a0f4962f15fbac2695a3cc09be8256518",
+      "after_sha256": "25eea4aeb03118bf5fa9e5fc1ba3d2bf2ee7c4d7cd7896ce814a634b98a414b3"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "before_sha256": "8b98aa06b93b108aaa43b58a3c7656da76c4f082f40749fefe43570329c1e186",
+      "after_sha256": "b91ee27af692a6e125489c25251d04d3ef6607ced5daef3dd63eee338379bf41"
+    },
+    "backend/src/saqr/worker.py": {
+      "before_sha256": "e99cd0cfedef479a7c426cb7c1d3c825b38ada03cba0d8cab7f32397d4d219aa",
+      "after_sha256": "25a59c2c4ec2bfc98451e2f7d42e190d4570977eaac5ea774e32c4690d93bb09"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "before_sha256": "87d619742814021300ecb39a804b3e9daab8459aaab376b4f01f5b5652cb70be",
+      "after_sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943"
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before_sha256": "f245874eca0698cd026ccd7e81566cb85ace5743cc8f062bbebe2564ba1bb553",
+      "after_sha256": "b3a2a7048f64e3eba43af1fe5304b59679aaa2758b7ff6f9cdae99790738cd85"
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before_sha256": "0210f642f34d5dc9c930a8847d2739e2d2c072dd86a8bb0e1fdebee5d39923e0",
+      "after_sha256": "8d47ae9669be582d9adf81c536855c871a14ed05edb01c82ef6a9419375c1556"
+    },
+    "backend/src/saqr/workflows/research_retrieval.py": {
+      "before_sha256": "04bd423a918cb5393988f7894b8967f05f7d3c36fe07fde2ab5a0e6c7329bb47",
+      "after_sha256": "3cfa010c78b5d990f892ef8bff7a3817b27ced6b327c2ebe42c43c8c62750f6a"
+    },
+    "evaluations/research/README.md": {
+      "before_sha256": "a3e8b96590499220573f8dc4ccdbc9ee3b293dd76a7a2fb36f9ec42ccf5a4916",
+      "after_sha256": "d9c61a03842e32823a3271dd505d49cd3a5f8cb15ffcb02d0e30ae0d55212708"
+    },
+    "five-agents-concepts.html": {
+      "before_sha256": "e2662bd355b767f0e525a41dca683aa44e65533768407644269606eafd649bff",
+      "after_sha256": "94dffc4c25836922f90e46b2f4b8626b7a68143746ba8e540f0cbbd432e952fd"
+    },
+    "tests/integration/test_accounted_model_service.py": {
+      "before_sha256": "5443ee671f2ccc97e4306192b8ba7e22a43c647d960a78cfdc5d34132a1e4d3c",
+      "after_sha256": "ede1054811c8ec94f6d710eea414cbc6535df7bdc92d37519003349979c4ca64"
+    },
+    "tests/integration/test_accounting_review_regressions.py": {
+      "before_sha256": "a99806385aa8a84f473b046ce7f68aa7836653353d6629e2d2a74e093e4d40f7",
+      "after_sha256": "c9206feb5a49fdb4871db254bd8a982b385c033fe25f1bd6f04246100bfd2306"
+    },
+    "tests/integration/test_model_usage.py": {
+      "before_sha256": "1f1f6e139811748b9edc1eab8a1d13f668604506b6cdebaa12769a3ce5f64508",
+      "after_sha256": "3497c65631cc88c7bb3a538a5e6bc975cb2f7c027d74602f76c10c66cd972201"
+    },
+    "tests/integration/test_research_methods.py": {
+      "before_sha256": "887722d4ca989f367240b02e35f82006dd84019e5a796bd49fa732821eb32095",
+      "after_sha256": "6f939314da797d5ddaa7a77249a41a7e00c96b8dd5b31b1e7ad9adac02962e89"
+    },
+    "tests/unit/test_model_service.py": {
+      "before_sha256": "9c23fec00ced91b8ba0c7c2e9c65f648fe4052445e715bace5af74b63231eaff",
+      "after_sha256": "f4e54f79f2dd975d35eba124a3b4be6583f9ea19f2d755011d23439072f3fef3"
+    },
+    "web/src/agents/market-research-explanation.js": {
+      "before_sha256": "f3061c91e05b6a0477e4c78644eba30d31d4f92fec49b000e03c3eda3ac8b3c5",
+      "after_sha256": "c5723daaa3ed3ba599477a48737f2ba11dda85c283da8255de23dcc8ea839612"
+    },
+    "web/src/agents/research.js": {
+      "before_sha256": "594952a3df09cdd1c46aa98316c3b89ac3cb86b83196f636891d35472b029205",
+      "after_sha256": "5d4f8320a96f75f84c2c6b15a0b197a712140091517dae2799c21b415f867e8c"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md": {
+      "before_sha256": "bdaadea2698e244ac9212004f94efcc214d33f8108681a17fb59ea6c28c3f21e",
+      "after_sha256": "918be42b2a070c947f35337cd1cb6acef60901c948900105a69c9de96e2ae95a"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": {
+      "before_sha256": "c6f1bc2a86625bd52025b61265be9be72e44d2822c7c941ef3918e57f2091bf9",
+      "after_sha256": "e1819b0e3c60b67451f3ee619bffda1400dbe939a48d1f2d87ba0e42ec8a57d5"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": {
+      "before_sha256": "2c03a2cbb7040e4ab99a1ea718d868a6da7961f7f9d649a5f9fad4dea644f3f4",
+      "after_sha256": "1e4f92ba9575432a3f6b9a6c6e959b5708770b8ebaffb03b769dc722397acff9"
+    },
+    "web/src/ai-project/index.html": {
+      "before_sha256": "f00005889d021bbd50b7987f3b990c0cbcf7304262b74d06bab508fc4b62a8c4",
+      "after_sha256": "d05695edf509ca2910766870c2abecb05e7276496fbeedf1f672b99b92180b12"
+    },
+    "web/src/ai-project/project-data.js": {
+      "before_sha256": "d46fe2c92aeb5061991ce8c119a2bdf99b000a85bec364000c8bf7f40b432f6b",
+      "after_sha256": "7bb9dbe9e07464631ff37a9789511114f0b9a7e03cabc54bde0488a1d58a9a75"
+    },
+    "web/src/ai-project/sourcing-production-data.js": {
+      "before_sha256": "f3cd76523bddc3f705ddbe2cecdefc28586375c0976206e9fec76a9d525375c4",
+      "after_sha256": "8a5eaa83d9e749b2a98cc3da45b6d517ac113bb3fa7f082b3be9334337c189ed"
+    },
+    "web/src/api.js": {
+      "before_sha256": "32a49c771f9384380745f398c8a4638bba9e17dc0e96f5a3bb2f19731ba17ad1",
+      "after_sha256": "f4a8b7f63f876acf2ab788e8c23b3cd1c1225e6a17a8d7b8d8274588b8fd0deb"
+    },
+    "web/src/app.js": {
+      "before_sha256": "558c21c78981c81774c5548231d643e1831712d0cdbf94f0615759a81244e330",
+      "after_sha256": "eb922de675165cc185825f7f601b38e445c15fe16d0283db751f158283b43000"
+    },
+    "web/src/settings-center.js": {
+      "before_sha256": "30c4101316c58f2f807bd9b35114374099cc8c238e3552b91d561d1ad484d1ff",
+      "after_sha256": "4f791ee64ce2b7834d5a45acdc5c3c1e99ef9cbad9916205df6308d3ba981577"
+    },
+    "web/src/settings-definition.js": {
+      "before_sha256": "3a3ff8f03a417303bd65f73b6205de957afc16aa46fc49ea50161ff497accfda",
+      "after_sha256": "1bab34b89a510f342434da63c17b166b724c9e1420b2e7c634ab0664197039cb"
+    },
+    "web/tests/ai-project-copy.test.js": {
+      "before_sha256": "a55d4e6ad2d5d17868caf2839810af4853346556194ae5a2871989863b80c435",
+      "after_sha256": "7248975e426dc6891622d887cd71a1909e18e590ffb88db1a5d8f982a3471c01"
+    },
+    "web/tests/command-refinement.test.js": {
+      "before_sha256": "0bc4b49521ea97caeff9e823654b2496309e3f2044efc5bdce2e7c3002a69567",
+      "after_sha256": "436e55d050e86b8baeb2cda94f20529ce9872efc0e6f67c20978c354eb5f1216"
+    },
+    "web/tests/integration-repairs.test.js": {
+      "before_sha256": "9b7a07060ff6fd84517d21e47bb1fcbab5f10266c93377d263b7eca407b49d76",
+      "after_sha256": "dbd2f05cfbe3fad80f5ea8b8cf7df492de3f43c737a23398560da7bd64f610ad"
+    },
+    "web/tests/settings-experience.test.js": {
+      "before_sha256": "a90dac6285a96b21dc7cf904284a1e8120989a2835dc69689e00509dfef9502d",
+      "after_sha256": "37ab6e8b6bda9f832a4b3ab03f0cac188f0ab06fd559f7d9a2e197362ebcf529"
+    }
+  }
+}

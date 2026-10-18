@@ -14,8 +14,9 @@ from saqr.contracts.research import ResearchDecision, ResearchIntake, ResearchRe
 from saqr.storage.catalogue import Catalogue
 from saqr.workflows.research_intake import GUIDANCE, intake_request, apply_intake, area_conflicts
 from saqr.workflows.research_retrieval import select_passages
+from saqr.workflows.research_policy import policy_snapshot, candidate_checks, POLICY_VERSION
 from saqr.integrations.search.replay import DisabledSearchAdapter
-from saqr.integrations.search.tavily import public_url
+from saqr.integrations.search.public_web import public_url
 from saqr.model_service.service import (
     ModelRequest, UnavailableModelService, ReplayModelService, model_attribution,
     valid_usage_count, model_cost_aed, accounted_model,
@@ -31,8 +32,8 @@ RESEARCH_OUTPUT_TOKENS = 4096
 
 
 def rates():
-    values = [os.getenv(key) for key in ('SAQR_SEARCH_CREDIT_AED', 'SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
-    if not all(values): return None
+    values = ['0'] + [os.getenv(key) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
+    if not all(values[1:]): return None
     try: parsed = [Decimal(value) for value in values]
     except InvalidOperation as exc: raise ValueError('Research prices must be valid AED amounts') from exc
     if any(not value.is_finite() or value < 0 for value in parsed):
@@ -53,7 +54,11 @@ def research_view(repository, case_id):
     if not row: return None
     row['state'] = read_json(row.pop('state_json'), {})
     refresh_answers(repository, case_id, row['state'])
-    if row['status'] in {'ready_for_qualification','answer_ready'} and (not ready_supported(row['state'], for_answer=row['status']=='answer_ready') or not review_is_current(row['state'])):
+    config_changed=False
+    if row['state'].get('discovery_mode')=='supplier_index':
+        from saqr.storage.supplier_index import SupplierIndex
+        config_changed=SupplierIndex(repository.database).configuration()[0]!=row['state'].get('index_config_id')
+    if row['status'] in {'ready_for_qualification','answer_ready'} and (config_changed or not ready_supported(row['state'], for_answer=row['status']=='answer_ready') or not review_is_current(row['state'])):
         row.update(status='needs_review', reason='The final evidence review is missing or no longer current. Saved findings remain inspectable; review them before readiness or handoff.')
     row.pop('lease_token', None); row.pop('lease_until', None)
     row['actions'] = []
@@ -65,10 +70,12 @@ def research_view(repository, case_id):
         row['actions'].append(action)
     with repository.database.read_snapshot() as connection:
         row['usage'] = usage(connection, case_id)
-    if row['state'].get('price_rates') is None: row['usage']['cost_aed'] = None
     if row['status'] in ACTIVE: row['state']['remaining_seconds'] = max(0, (datetime.fromisoformat(row['state']['deadline']) - datetime.now(UTC)).total_seconds())
     case = repository.require_case(case_id)
+    from saqr.workflows.research_policy import policy_checks
+    row['state']['source_checks'] = policy_checks(row['state'])
     row['state']['review_current'] = review_is_current(row['state'])
+    row['state']['review_fingerprint'] = review_fingerprint(row['state'])
     row['is_stale'] = row['requirement_version'] != case['active_requirement_version']
     if row['is_stale']: row.update(status='changed', reason='The brief changed. Earlier findings are preserved for review.')
     if case['status'] == 'stopped': row.update(status='stopped', reason='The buyer stopped this case. Findings are retained.')
@@ -85,11 +92,16 @@ class ResearchFlow:
         self._model = accounted_model(value, self.repository)
 
     def __init__(self, repository, model, search, reader=None):
+        from saqr.integrations.search.owned_index import SupplierIndexAdapter
+        if not isinstance(search,(SupplierIndexAdapter,ReplaySearchAdapter,DisabledSearchAdapter)):
+            raise ValueError('Unsupported discovery adapter; use the owned index or offline replay')
         self.repository, self.database, self.model, self.search = repository, repository.database, accounted_model(model, repository), search
         self.reader = reader
-        if self.reader is None and getattr(search, 'provider', '').casefold() in {'tavily','brave'}:
-            from saqr.integrations.search.reader import ControlledPageReader
-            self.reader = ControlledPageReader()
+        if self.reader is None and getattr(search, 'local', False) and not getattr(search,'fixture',False):
+            from saqr.storage.supplier_index import SupplierIndex
+            if SupplierIndex(self.database).configuration()[1].public_read:
+                from saqr.integrations.search.reader import ControlledPageReader
+                self.reader = ControlledPageReader()
 
     def prepare(self, case_id, payload):
         case = self.repository.require_case(case_id)
@@ -196,16 +208,20 @@ class ResearchFlow:
             remaining = previous.get('remaining_seconds', payload['minutes'] * 60)
             state = {'goal': goal, 'location': location, 'depth': payload['depth'], 'limits': limits,
                      'initial_minutes': previous.get('initial_minutes', payload['minutes']), 'remaining_seconds': remaining, 'deadline': (datetime.now(UTC) + timedelta(seconds=remaining)).isoformat(),
-                     'plan': [], 'coverage': [], 'gaps': [], 'sources': saved_sources, 'links': [], 'candidates': [],
+                     'plan': [], 'coverage': [], 'gaps': [], 'sources': saved_sources, 'links': self.search.seed_links() if getattr(self.search,'local',False) else [], 'candidates': [],
                      'historical_suppliers': historical_suppliers,
                      'supplier_questions': previous.get('supplier_questions', []) if prior and prior['requirement_version'] == case['active_requirement_version'] else [],
-                     'scope': 'internal_only' if isinstance(self.search, DisabledSearchAdapter) else 'internal_and_external',
+                     'scope': ('public_index_and_read' if self.reader else 'public_index_only') if getattr(self.search,'local',False) else 'internal_only' if isinstance(self.search, DisabledSearchAdapter) else 'offline_replay',
                      'pending': None, 'price_rates': [str(value) for value in price] if price else None,
                      'provisional': not bool(self.repository.requirement_versions(case_id)[-1]['requirements']),
                      'mode': mode, 'category_group': payload.get('category_group', previous.get('category_group','')),
                      'specific_purchase': payload.get('specific_purchase', previous.get('specific_purchase','')),
                      'intake': previous.get('intake'), 'conversation': previous.get('conversation', []),
                      'region_suggestion': previous.get('region_suggestion',''), 'plan_history': previous.get('plan_history', []) + ([{'at':utc_now(),'before':previous['plan'],'after':[],'reason':'Buyer started a fresh investigation.'}] if previous.get('plan') else []), 'findings': [], 'open_points': [], 'draft_changed':False,
+                     'source_policy': policy_snapshot(self.repository.requirement_versions(case_id)[-1]['requirements'],goal),
+                     'discovery_mode': getattr(self.search, 'provider', 'disabled'),
+                     'capabilities': {'index_search':bool(getattr(self.search,'local',False)), 'public_read':bool(self.reader)},
+                     'index_config_id': self.search.index.configuration()[0] if getattr(self.search,'local',False) else None,
                      'phase': 'research', 'repair_cycles': 0, 'requirement_version': case['active_requirement_version'], 'review': None,
                      'mandatory_keys': [item['key'] for item in self.repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]}
             status, reason = 'queued', 'Research is queued. Saved findings and current requirements will guide the investigation.'
@@ -279,8 +295,11 @@ class ResearchFlow:
             if row['lease_until'] and row['lease_until'] > now.isoformat(): return {'status': row['status'], 'busy': True}
             case = connection.execute('SELECT status,active_requirement_version,title FROM cases WHERE id=?', (case_id,)).fetchone()
             status, reason = None, None
+            stored_state=read_json(row['state_json'],{})
             if case['status'] == 'stopped': status, reason = 'stopped', 'The buyer stopped the case.'
             elif case['active_requirement_version'] != row['requirement_version']: status, reason = 'changed', 'The brief changed. Start a current investigation after reviewing the new requirements.'
+            elif getattr(self.search,'local',False) and stored_state.get('discovery_mode')!='supplier_index':
+                status,reason='changed','Discovery mode changed. Start a current investigation; prior evidence and usage remain saved.'
             elif connection.execute("SELECT id FROM research_actions WHERE case_id=? AND status='running'", (case_id,)).fetchone():
                 connection.execute("UPDATE research_actions SET status='interrupted',usage_state='estimated',finished_at=? WHERE case_id=? AND status='running'", (utc_now(), case_id))
                 status, reason = 'paused', 'A request was interrupted. Its usage remains reserved; review before explicitly continuing.'
@@ -308,7 +327,7 @@ class ResearchFlow:
             return research_view(self.repository, case_id)
         output_units = request.max_output_tokens if request else 0
         units = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048 + output_units if request else 0
-        credits = 0 if self.reader is not None and kind in {'read','map'} else {'search': 1, 'read': 2, 'map': 5}.get(kind, 0)
+        credits = 0 if getattr(self.search, 'local', False) or self.reader is not None and kind in {'read','map'} else {'search': 1, 'read': 2, 'map': 5}.get(kind, 0)
         action_input = {**(pending or {'task': 'research_plan'}), 'requirement_version': version}
         if request:
             action_input.update(prompt_version=request.prompt_version, prompt_hash=hashlib.sha256(request.prompt.encode()).hexdigest(), source_ids=[] if intake else state.get('selected_source_ids', []))
@@ -371,12 +390,33 @@ class ResearchFlow:
                     raise ValueError('Invalid reported search credits')
                 actual_credits = reported_credits if reported_credits is not None else credits
                 usage_state = 'reported' if result.get('credits') is not None else 'estimated'
-                cost = self._cost(state, credits=actual_credits)
+                cost = '0' if getattr(self.search,'local',False) or (kind in {'read','map'} and self.reader is not None) else self._cost(state, credits=actual_credits)
                 for source in result.get('sources', [])[:6]:
                     source['url'] = public_url(source['url'])
                     if not source.get('extractor'): source['text'] = source['text'][:12000]
-                    source.update(id=new_id('source'), retrieved_at=utc_now(), content_hash=hashlib.sha256(source['text'].encode()).hexdigest())
-                    if not any(old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type'] for old in state['sources']): state['sources'].append(source)
+                    source.setdefault('retrieved_at', utc_now())
+                    source.update(id=new_id('source'), content_hash=hashlib.sha256(source['text'].encode()).hexdigest())
+                    if kind in {'read', 'map'} and getattr(self.search, 'local', False):
+                        origin = next((s for s in state['sources'] if s['url'] == source['url'] and s.get('index_document_id')), None)
+                        if origin:
+                            for field in ('index_document_id','index_supplier_id','index_content_hash','discovery_route','source_family'):
+                                source[field] = origin.get(field)
+                    source.setdefault('source_family','supplier')
+                    if getattr(self.search,'local',False):source['fixture']=bool(self.search.fixture)
+                    if kind in {'read','map'} and getattr(self.search,'local',False):
+                        from urllib.parse import urlsplit
+                        host=urlsplit(source['url']).hostname
+                        for profile in self.search.index.snapshot()['profiles']:
+                            if profile['permission']=='permitted' and profile['fixture']==self.search.fixture and host in set(profile['allowed_hosts'])|{urlsplit(u).hostname for u in profile['seed_urls']}:
+                                source['source_family']=profile['family']
+                                source['source_profile_id'],source['source_profile_version']=profile['id'],profile['version']
+                                break
+                    previous = next((old for old in state['sources'] if old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type']), None)
+                    if previous:
+                        stable_id = previous['id']
+                        previous.update(source)
+                        previous['id'] = stable_id
+                    else: state['sources'].append(source)
                 retained_ids = {item['source_id'] for item in state['candidates']}
                 retained_ids.update(item['source_id'] for item in state.get('findings', []))
                 retained_ids.update(claim['source_id'] for item in state['candidates'] for claim in item.get('claims', []))
@@ -384,6 +424,8 @@ class ResearchFlow:
                 recent_ids = {source['id'] for source in state['sources'][-30:]}
                 state['sources'] = [source for source in state['sources'] if source['id'] in retained_ids | recent_ids]
                 state['links'] = list(dict.fromkeys(state['links'] + result.get('links', [])))[:60]
+                state['index_coverage'] = result.get('coverage',state.get('index_coverage'))
+                state['source_notice'] = result.get('notice','')
                 state['pending'] = None
                 reason = f"{'Search' if kind == 'search' else 'Source inspection'} saved; assessing what still needs checking."
         except Exception as exc:
@@ -407,7 +449,7 @@ class ResearchFlow:
         with self.database.transaction() as connection:
             budget_row = connection.execute('SELECT budget_reservation_id FROM research_actions WHERE id=?', (action_id,)).fetchone()
             if budget_row and budget_row['budget_reservation_id']:
-                free = self.model.kind == "replay" if kind == 'model' else isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
+                free = self.model.kind == "replay" if kind == 'model' else getattr(self.search, 'local', False) or isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
                 settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None)
             connection.execute('UPDATE research_actions SET status=?,result_json=?,charged_units=?,charged_credits=?,cost_aed=?,usage_state=?,finished_at=? WHERE id=?',
                                ('failed' if status == 'failed' else 'completed', json_text(result), actual_units, actual_credits, cost, usage_state, utc_now(), action_id))
@@ -418,8 +460,13 @@ class ResearchFlow:
                 latest = read_json(fresh['state_json'], {})
                 state['limits'], state['remaining_seconds'], state['deadline'] = latest['limits'], latest['remaining_seconds'], latest['deadline']
                 state['supplier_questions'] = latest.get('supplier_questions', state.get('supplier_questions', []))
-                if fresh['status'] not in ACTIVE: status, reason = fresh['status'], fresh['reason']
+                if fresh['status'] not in ACTIVE:
+                    state=latest;status, reason = fresh['status'], fresh['reason']
+                elif not fresh['lease_until'] or fresh['lease_until']<=utc_now():
+                    state=latest;status,reason='needs_review','Research lease expired; late evidence retained in action history only.'
                 current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+                if getattr(self.search,'local',False) and self.search.index.configuration(connection)[0] != state.get('index_config_id'):
+                    state=latest;status,reason='changed','Research configuration changed; late evidence retained in action history only.'
                 if current['status'] == 'stopped': status, reason = 'stopped', 'The buyer stopped the case.'
                 elif current['active_requirement_version'] != version: status, reason = 'changed', 'The brief changed. Earlier sources are preserved for reassessment.'
                 if status not in ACTIVE and fresh['status'] in ACTIVE: state['remaining_seconds'] = max(0, (datetime.fromisoformat(state['deadline']) - datetime.now(UTC)).total_seconds())
@@ -452,6 +499,8 @@ class ResearchFlow:
             if current['status'] == 'stopped' or current['active_requirement_version'] != research_version:
                 connection.execute("UPDATE market_research SET status=?,reason='Case changed before execution. Review the current state.',lease_token=NULL,lease_until=NULL WHERE case_id=?", ('stopped' if current['status'] == 'stopped' else 'changed', case_id)); return None
             latest = read_json(row['state_json'], {})
+            if getattr(self.search,'local',False) and self.search.index.configuration(connection)[0] != latest.get('index_config_id'):
+                connection.execute("UPDATE market_research SET status='changed',reason='Research configuration changed; review before continuing',lease_token=NULL,lease_until=NULL WHERE case_id=?",(case_id,));return None
             limits, totals = latest['limits'], usage(connection, case_id)
             remaining = (datetime.fromisoformat(latest['deadline']) - datetime.now(UTC)).total_seconds()
             # Each remote request has a bounded timeout; require that time before starting.
@@ -470,7 +519,7 @@ class ResearchFlow:
                 connection.execute("UPDATE market_research SET status='limit',reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?",
                                    ('Research paused at its allowance, including room for final evidence review. Coverage remains incomplete; saved findings remain available.', json_text(latest), utc_now(), case_id)); return None
             action_id = new_id('research_action')
-            free = self.model.kind == "replay" if kind == 'model' else isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
+            free = self.model.kind == "replay" if kind == 'model' else getattr(self.search, 'local', False) or isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
             try:
                 if not free and cost is None:
                     raise ValueError('Paid research requires known AED prices and a shared case operating budget')
@@ -537,7 +586,7 @@ class ResearchFlow:
             start = context.index(passage)
             packets.append({**packet, 'context_ref': context_ref, 'passage_start': start, 'passage_end': start + len(passage)})
         state['selected_source_ids'] = sorted({packet['source_id'] for packet in packets})
-        context = {'goal': state['goal'], 'delivery_area': state['location'],
+        context = {'as_of':utc_now(), 'goal': state['goal'], 'delivery_area': state['location'],
             'requirements': self.repository.requirement_versions(case_id)[-1]['requirements'],
             'items': items, 'evidence': packets, 'contexts': contexts, 'gaps': state.get('gaps', []),
             'open_points': state.get('open_points', [])}
@@ -625,7 +674,7 @@ class ResearchFlow:
             return self._review_request(case_id, state, state['pending']['batch'])
         requirements = self.repository.requirement_versions(case_id)[-1]['requirements']
         # Select permitted records and replies; originals remain separately inspectable.
-        context = {'goal': state['goal'], 'delivery_area': state['location'], 'depth': state['depth'], 'requirements': requirements,
+        context = {'as_of':utc_now(), 'goal': state['goal'], 'delivery_area': state['location'], 'depth': state['depth'], 'requirements': requirements,
                    'buyer_answers': self.repository.buyer_answers(case_id),
                    'plan': state['plan'], 'coverage': state['coverage'], 'gaps': state['gaps'],
                    'open_points': state.get('open_points', []), 'intake_unknowns': (state.get('intake') or {}).get('unknowns', []),
@@ -665,6 +714,11 @@ class ResearchFlow:
             for item in state['candidates'] if words & set((item['name'] + ' ' + item['summary']).casefold().split())]
         context['resolution_history'] = without_passages(state.get('resolution_history', []))
         context['remaining_allowance'] = self._remaining_allowance(case_id, state)
+        from saqr.workflows.research_policy import policy_checks
+        context['source_policy']=state.get('source_policy')
+        context['source_checks']=policy_checks(state)
+        context['discovery_mode']=state.get('discovery_mode')
+        context['index_coverage']=state.get('index_coverage')
         context['phase'] = state.get('phase', 'research')
         context['review_issues'] = [{**issues[item['item_id']], 'final_item':item} for item in failed]
 
@@ -701,13 +755,14 @@ class ResearchFlow:
             view = research_view(self.repository, case_id)
             known = [source['url'] for source in view['state']['sources']] + view['state']['links']
             if url not in known: raise ValueError('Inspect only URLs discovered in this investigation')
+        if getattr(self.search,'local',False) and kind in {'read','map'} and not self.search.fixture and not self.search.index.configuration()[1].public_read:
+            raise ValueError('Public reading is disabled')
+        if getattr(self.search, 'local', False) and kind in {'read','map'} and self.reader is None:
+            raise ValueError('An offline fixture reader is required for page inspection' if self.search.fixture else 'Public reading is disabled; retained index dates still apply')
         if kind in {'read','map'} and self.reader is not None:
             return self.reader.execute(kind, url=pending['url'], case_id=case_id)
-        if hasattr(self.search, 'execute'):
-            return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
-        if kind != 'search': raise ValueError('This search connection does not support page inspection')
-        found = self.search.search(query=pending['query'], case_id=case_id)
-        return {'sources': [{'url': public_url(item.get('source_uri') or item.get('website') or ''), 'title': item['name'], 'text': item.get('passage', '')[:12000], 'type': 'search_excerpt'} for item in found if item.get('passage')], 'links': [], 'credits': None}
+        if isinstance(self.search,DisabledSearchAdapter):raise ValueError('Supplier discovery is disabled')
+        return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
 
     def _apply_decision(self, case_id, state, decision):
         merge_research_updates(state, decision)
@@ -793,31 +848,42 @@ class ResearchFlow:
             if state.get('gaps') and not state.get('open_points'): raise ValueError('Open questions need owners and next actions')
         state['pending'] = None
 
-    def save_candidate(self, case_id, source_id, name, website, passage, handoff_to=None):
+    def save_candidate(self, case_id, source_id, name, website, passage, handoff_to=None, expected_review_fingerprint=None):
         if handoff_to and handoff_to not in {'qualification', 'outreach'}:
             raise ValueError('Unknown research handover target')
-        view = research_view(self.repository, case_id)
-        if not view or view['is_stale'] or view['state'].get('draft_changed') or view['status'] in {'stopped', 'changed'}: raise ValueError('Review the current brief and investigation before saving this candidate')
-        if not review_is_current(view['state']) or view['state'].get('model_binding') != self._model_binding():
-            raise ValueError('A current complete final evidence review is required before saving or handing over findings')
-        candidate = next((item for item in view['state']['candidates'] if item['source_id'] == source_id and item['name'] == name and item['website'] == website and item['passage'] == passage), None)
-        if not candidate: raise ValueError('Candidate must match its saved interpretation and exact source')
-        source = next(item for item in view['state']['sources'] if item['id'] == source_id)
-        supplier_id = self.repository.add_supplier(case_id, name=name, website=website, identity_key=f'research:{name.casefold()}:{website}',
-                                                   data_label='user_supplied' if source['type'] in {'saved_record','historical_record'} else 'development_fixture' if getattr(self.search, 'provider', '') == 'replay' else 'permitted_public')
-        if not any(item['supplier_id'] == supplier_id and item['passage'] == passage for item in self.repository.evidence(case_id)):
-            self.repository.add_evidence(case_id, {'supplier_id': supplier_id, 'claim_key': 'discovery', 'claim_type': 'supplier_identity', 'value': name,
-                'evidence_status': 'unresolved', 'source_label': source['title'][:200], 'source_uri': source['url'] or None, 'passage': passage, 'scope': 'candidate_only',
-                'observed_at': source.get('retrieved_at'), 'valid_until': source.get('valid_until')})
-        for claim in candidate.get('claims', []):
-            claim_source = next(item for item in view['state']['sources'] if item['id'] == claim['source_id'])
-            if not any(e['supplier_id'] == supplier_id and e['claim_key'] == claim['claim_key'] and e['passage'] == claim['passage'] for e in self.repository.evidence(case_id)):
-                self.repository.add_evidence(case_id, {'supplier_id': supplier_id, 'claim_key': claim['claim_key'],
-                    'claim_type': 'research_claim', 'value': claim['statement'], 'evidence_status': 'unresolved',
-                    'source_label': claim_source['title'][:200], 'source_uri': claim_source['url'] or None,
-                    'passage': claim['passage'], 'scope': 'candidate_only', 'observed_at': claim_source.get('retrieved_at'), 'valid_until': claim_source.get('valid_until')})
-        save_questions(self.repository, case_id, supplier_id, candidate, view['requirement_version'], view['request_key'])
-        if handoff_to:
-            with self.database.transaction() as connection:
+        self.repository.require_case(case_id)
+        with self.database.transaction() as connection:
+            view = research_view(self.repository, case_id)
+            if not view or view['is_stale'] or view['state'].get('draft_changed') or view['status'] in {'stopped', 'changed'}: raise ValueError('Review the current brief and investigation before saving this candidate')
+            if view['status']=='needs_review' or not review_is_current(view['state']) or view['state'].get('model_binding') != self._model_binding():
+                raise ValueError('A current complete final evidence review is required before saving or handing over findings')
+            candidate = next((item for item in view['state']['candidates'] if item['source_id'] == source_id and item['name'] == name and item['website'] == website and item['passage'] == passage), None)
+            if not candidate: raise ValueError('Candidate must match its saved interpretation and exact source')
+            if (view['state'].get('source_policy') or {}).get('version') != POLICY_VERSION:
+                raise ValueError('Source policy changed; start a current reviewed investigation before handoff')
+            if any(c['status']!='usable' for c in candidate_checks(view['state'],candidate)):
+                raise ValueError('Selected candidate needs current evidence for its identity and every claim')
+            source = next(item for item in view['state']['sources'] if item['id'] == source_id)
+            if getattr(self.search,'local',False) and not expected_review_fingerprint:
+                raise ValueError('Select a candidate from its current reviewed snapshot')
+            if expected_review_fingerprint and expected_review_fingerprint != review_fingerprint(view['state']):
+                raise ValueError('Research changed. Refresh the reviewed candidate before saving it')
+            supplier_id = self.repository._add_supplier(connection, case_id, name=name, website=website, identity_key=f"index:{source['index_supplier_id']}" if source.get('index_supplier_id') else f'research:{name.casefold()}:{website}',
+                                                       data_label='development_fixture' if source.get('fixture') or getattr(self.search, 'fixture', False) or getattr(self.search, 'provider', '') == 'replay' else 'user_supplied' if source['type'] in {'saved_record','historical_record'} else 'permitted_public')
+            if not any(item['supplier_id'] == supplier_id and item['passage'] == passage for item in [dict(row) for row in connection.execute('SELECT * FROM evidence WHERE case_id=?', (case_id,))]):
+                self.repository._add_evidence(connection, case_id, {'supplier_id': supplier_id, 'claim_key': 'discovery', 'claim_type': 'supplier_identity', 'value': name,
+                    'evidence_status': 'unresolved', 'source_label': source['title'][:200], 'source_uri': source['url'] or None, 'passage': passage, 'scope': 'candidate_only',
+                    'observed_at': source.get('retrieved_at'), 'valid_until': source.get('valid_until')})
+            for claim in candidate.get('claims', []):
+                claim_source = next(item for item in view['state']['sources'] if item['id'] == claim['source_id'])
+                if not any(e['supplier_id'] == supplier_id and e['claim_key'] == claim['claim_key'] and e['passage'] == claim['passage'] for e in [dict(row) for row in connection.execute('SELECT * FROM evidence WHERE case_id=?', (case_id,))]):
+                    self.repository._add_evidence(connection, case_id, {'supplier_id': supplier_id, 'claim_key': claim['claim_key'],
+                        'claim_type': 'research_claim', 'value': claim['statement'], 'evidence_status': 'unresolved',
+                        'source_label': claim_source['title'][:200], 'source_uri': claim_source['url'] or None,
+                        'passage': claim['passage'], 'scope': 'candidate_only', 'observed_at': claim_source.get('retrieved_at'), 'valid_until': claim_source.get('valid_until')})
+            save_questions(self.repository, case_id, supplier_id, candidate, view['requirement_version'], view['request_key'], connection=connection)
+            if handoff_to:
                 self.repository.record_agent_entry(connection, case_id, handoff_to, 'workflow_handoff', source_agent='research', reference=supplier_id, requirement_version=view['requirement_version'])
+
+        self.repository.wake_run(case_id)
         return {'id': supplier_id}

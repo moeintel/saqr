@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-18",
+  "status": "passed",
+  "baseline_commit": "3b2131fa03844e95203a02d4c273c7853c407d16",
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 600,
+    "log": "backend_tests.log",
+    "warning": "Existing Starlette/httpx deprecation; dependency migration is outside this refactor."
+  },
+  "web": {
+    "commands": [
+      "npm run check",
+      "npm test",
+      "npm run build"
+    ],
+    "passed_tests": 468,
+    "logs": [
+      "web_check.log",
+      "web_tests.log",
+      "web_build.log"
+    ]
+  },
+  "focused_negative_regressions": {
+    "passed": 23,
+    "log": "focused_regressions.log"
+  },
+  "desktop": {
+    "checks": 12,
+    "viewports": [
+      1440,
+      1280
+    ],
+    "page_errors": 0,
+    "result": "DESKTOP_QA.json"
+  },
+  "actual_index_query": "INDEX_QUERY_SCALE.json",
+  "acquisition_fixture": "ACQUISITION_COMPARISON.json",
+  "semantic_and_preservation": "SEMANTIC_AUDIT.json",
+  "whitespace": "git diff --cached --check passed; Markdown hard breaks, exact archived bytes and captured log endings have explicit file-format attributes",
+  "live_actions_performed": false,
+  "limitations": [
+    "Independent live supplier quality, coverage, full operating cost and target-environment readiness remain unvalidated.",
+    "Source permissions, real cases/labels, runtime model, reviewed budgets, deployment rehearsal and explicit pilot activation remain release gates.",
+    "No blanket claim that all possible defects are eliminated."
+  ]
+}

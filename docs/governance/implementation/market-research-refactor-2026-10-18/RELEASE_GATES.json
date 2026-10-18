@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-18",
+  "software_status": "final test results recorded separately in VERIFICATION.json",
+  "live_enabled_by_this_change": false,
+  "targets": [
+    {
+      "name": "index query p95",
+      "target_ms": 250,
+      "fixture_passages": 10000,
+      "observed_ms": 4.412542097270489,
+      "status": "passes recorded synthetic workload; no end-to-end live latency claim"
+    },
+    {
+      "name": "candidate precision",
+      "target": 0.9,
+      "sample": "up to 8 presented candidates, independently reviewed",
+      "observed": null,
+      "status": "pending real review; target provisional"
+    },
+    {
+      "name": "reference-pool recall",
+      "target": 0.8,
+      "observed": null,
+      "status": "pending independently assembled pool; target provisional"
+    },
+    {
+      "name": "wider-web contribution",
+      "target": "at least one independently relevant non-hub supplier in at least half the reviewed discovery cases",
+      "observed": null,
+      "status": "fixture novelty proven; real target pending"
+    },
+    {
+      "name": "evidence and readiness",
+      "target": "exact material-claim support, correct subject/conditions, applicable source/date policy; no false readiness",
+      "observed": "software fault/fixture tests",
+      "status": "independent real quality pending"
+    },
+    {
+      "name": "source access and live resources",
+      "target": "permitted input/source recipes, source markers, known prices, finite window/job budgets and reviewed activation",
+      "observed": null,
+      "status": "not activated"
+    },
+    {
+      "name": "shadow/live release",
+      "target": "independent permitted 8–12-case development review before authorized pilot",
+      "observed": null,
+      "status": "not run; no live supplier/model calls or messages made"
+    }
+  ]
+}

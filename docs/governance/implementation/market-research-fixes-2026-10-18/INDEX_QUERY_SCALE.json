@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-18",
+  "data_class": "synthetic offline scale fixture",
+  "query_path": "SupplierIndex.search (actual production query)",
+  "documents": 10000,
+  "passages": 10000,
+  "queries": 100,
+  "distinct_results": 8,
+  "mean_ms": 4.794192924164236,
+  "p95_ms": 5.165042355656624,
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "sqlite_version": "3.51.3",
+  "limitation": "Local query latency only; not supplier quality, total sourcing latency or live operating capacity."
+}

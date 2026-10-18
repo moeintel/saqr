@@ -7,6 +7,8 @@ import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+_DEFAULT_URLOPEN = urlopen
+from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
 
 from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
 
@@ -100,11 +102,15 @@ class OpenAICompatibleProvider:
         )
         try:
             timeout_seconds = request.timeout_seconds or self.timeout_seconds
-            with urlopen(http_request, timeout=timeout_seconds) as response:
+            transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
+            with transport(http_request, timeout=timeout_seconds) as response:
                 http_status = getattr(response, 'status', None)
                 provider_request_id = getattr(response, 'headers', {}).get('x-request-id')
                 provider_outcome = 'response'
-                payload = json.loads(response.read().decode("utf-8"))
+                raw = response.read(MAX_SUCCESS_BYTES + 1)
+                if len(raw) > MAX_SUCCESS_BYTES:
+                    raise ValueError("Model response exceeds byte limit")
+                payload = json.loads(raw.decode("utf-8"))
                 capture_observation()  # Persist before response cleanup can fail.
         except HTTPError as exc:
             http_status, provider_outcome = exc.code, 'http_error'

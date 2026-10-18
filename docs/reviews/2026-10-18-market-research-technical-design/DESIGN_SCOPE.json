@@ -1,0 +1,51 @@
+{
+  "status": "separate review artifact; proposed design not applied",
+  "request": "give me the full technical system design archciitire for this full and solid, audit your self so we do refactor if needed",
+  "scope": "Market Research source-policy architecture, current system audit and specialist interfaces",
+  "created": [
+    "BASELINE.json",
+    "DESIGN_SCOPE.json",
+    "PREVIEW_QA.json",
+    "VERIFICATION.json",
+    "architecture-preview.png",
+    "audit-preview.png",
+    "audit-probes.json",
+    "audit-probes.py",
+    "backend-tests.log",
+    "data-desktop-1000.png",
+    "index.html",
+    "overview-preview.png",
+    "web-build.log",
+    "web-check.log",
+    "web-tests.log"
+  ],
+  "current_product_changed": false,
+  "findings": {
+    "reproduced_bugs": [
+      "F1 partial candidate handoff commits",
+      "F2 same-second answer state race"
+    ],
+    "design_gaps": [
+      "F3 question-to-source-role enforcement",
+      "F4 question-specific temporal policy"
+    ],
+    "static_risks": [
+      "F5 absolute provider duration / success response size"
+    ]
+  },
+  "recommended_sequence": [
+    "R1 atomic candidate handoff",
+    "R2 atomic answer linking",
+    "R3 approved source-policy enforcement",
+    "R4 separately bounded provider-response hardening"
+  ],
+  "excluded": [
+    "Product/proposal/code/brand/navigation edits",
+    "PDF/slide exports",
+    "Paid model/search or supplier calls",
+    "New agents, frameworks, database or queue",
+    "Training/model routing/mobile work",
+    "Commit/push/merge"
+  ],
+  "required_implementation_approval": "AGENTS.md explicit bounded before/after approval with preserved previous version"
+}

@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-18",
+  "baseline": "3b2131fa03844e95203a02d4c273c7853c407d16",
+  "plan": "docs/reviews/2026-10-18-market-research-refactor-plan/PLAN.json",
+  "scope_check": "Approved software baseline implemented. Empirical gates explicitly remain open; no broad/live-release claim.",
+  "resolved_findings": [
+    "R1 partial handoff writes → one transaction and commit-then-wake.",
+    "R2 answer timestamp race → validate current state inside the write transaction.",
+    "Discovery/pricing/reading coupling → owned adapter plus separate reading and accounting controls.",
+    "Soft-only request deadlines and oversized model success → killable bounded child transports with retained accounting.",
+    "Removed profile remained searchable → activated source set revokes removed profiles atomically; explicit restoration checked.",
+    "Lost/expired leases and late results → fenced publication and retained uncertain reservations.",
+    "Archive parse error could discard earlier valid records → partial checkpoint preserves valid dated records and known byte usage.",
+    "Fresh index query could relabel old content → preserve capture/check dates and bind original source versions.",
+    "Old provider pending work/config changes → preserve prior state/usage and require current investigation/review.",
+    "Synthetic candidate could be labeled public → fixture class retained through specialist handoff.",
+    "Cached robots delay / Retry-After / seed domain allowance / hub drift → shared nondecreasing host delay, bounded seed admission and quarantine.",
+    "Scope could widen with index search off → all live capabilities retain the approved Dubai pilot boundary."
+  ],
+  "course_methods": {
+    "production": [
+      "Content hashing and incremental deduplication",
+      "SQLite FTS5/BM25",
+      "Exact source-preserving passages",
+      "Retrieval-grounded generation and full final review",
+      "Finite resumable collection instead of repeated full crawls"
+    ],
+    "isolated_comparison": {
+      "bm25": {
+        "precision_at_3": 0.19999999999999998,
+        "recall_at_3": 0.6
+      },
+      "dense": {
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0
+      },
+      "hybrid": {
+        "precision_at_3": 0.26666666666666666,
+        "recall_at_3": 0.8
+      },
+      "reranked": {
+        "precision_at_3": 0.3,
+        "recall_at_3": 0.9
+      }
+    },
+    "decision": "Retain the measured simple keyword baseline. Compact embedding/fusion/reranking are not promoted: synthetic labels and ranking gains do not establish independent sourcing quality. No extra production dependency, vector server or model routing added."
+  },
+  "acquisition_proof": {
+    "hubs_only_documents": 2,
+    "combined_documents": 3,
+    "novel_urls": [
+      "https://novel.example.com/services"
+    ],
+    "claim_limit": "offline only; this proves route composition, not real supplier coverage or useful sourcing quality"
+  },
+  "representations": {
+    "current_master": "docs/reference/SAQR_MASTER_PROPOSAL_V1_8_2026-10-18.md",
+    "current_core": "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_3_2026-10-18.md",
+    "active_copy_hashes_verified": true,
+    "preserved_unaffected_views": 8,
+    "protected_files_verified": [
+      "config/current-scope.json",
+      "brand/BRAND_LOCK.json",
+      "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md",
+      "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md",
+      "docs/governance/reference-v1.7/SOURCE_LOCK.json",
+      "evaluations/acc/variants.json",
+      "backend/pyproject.toml",
+      "backend/uv.lock"
+    ]
+  },
+  "operating_limits": [
+    "English event-photography/Dubai index pilot only; category menu remains available with coverage limits.",
+    "HTTP HTML/plaintext and bounded Common Crawl content; no browser rendering, login bypass or automatic PDFs.",
+    "Identity remains site-bound, not legally verified. Ambiguous identities/capabilities stay unconfirmed.",
+    "Exact structured facts are retained only when supplied with their source spans; collection does not infer positive capabilities from ambiguous wording.",
+    "Old PDFs/PPT remain historical until editable design/export approval.",
+    "Live acquisition quality, independent review and infrastructure cost usefulness remain unestablished."
+  ],
+  "next_release_step": "Assemble the permitted source/manifest and independent 8–12-case evaluation package; review resource/quality gates before any live activation."
+}

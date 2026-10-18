@@ -47,6 +47,7 @@ def test_investigation_adapts_reads_sources_and_has_supported_finish(repository)
     case,flow,tool,model,payload=start(repository)
     result=flow.drive(case)
     assert result['status']=='ready_for_qualification'
+    assert result['state']['scope']=='offline_replay'
     assert [call[0] for call in tool.calls]==['search','read']
     assert len(model.calls)==4
     assert result['state']['candidates'][0]['evidence_state']=='supplier_stated'
@@ -126,9 +127,9 @@ def test_finish_without_read_pages_is_rejected_and_usage_is_retained(repository)
 
 
 def test_money_limits_require_prices_and_reserve_before_call(repository,monkeypatch):
-    for key in ['SAQR_SEARCH_CREDIT_AED','SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.delenv(key,raising=False)
+    for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.delenv(key,raising=False)
     with pytest.raises(ValueError,match='configured AED prices'): start(repository,max_cost_aed='1')
-    for key in ['SAQR_SEARCH_CREDIT_AED','SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.setenv(key,'100')
+    for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']: monkeypatch.setenv(key,'100')
     case,flow,tool,model,_=start(repository,max_cost_aed='0.01')
     assert flow.drive(case)['status']=='limit'
     assert model.calls==[] and tool.calls==[]

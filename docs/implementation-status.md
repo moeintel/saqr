@@ -1,5 +1,7 @@
 # Saqr implementation status
 
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+
 Updated: 10 October 2026<br>
 Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`<br>
 Verified SHA-256: `64b34ed5aef87267a3992d3a0f27231f9a43c62cc6aab495856442ee4f6ac8a3`
@@ -150,7 +152,7 @@ The bounded approval, baseline and verification are recorded in `docs/governance
 ## Exact external inputs still needed
 
 1. Permitted authentic requests, quotations and messages with data-use/access decisions, plus independent reviewers.
-2. A permitted search/source provider and configured mailbox with test recipients.
+2. Permitted owned-index source profiles and archive inputs, finite operating allowances and reviewed activation; a separately permitted mailbox with test recipients for correspondence.
 3. Validated runtime model availability, structured-output quality and experiment budget; K2 checkpoint/access if it is the evaluated family.
 4. External deployment environment, OIDC provider/tenant values, initial administrator subject, managed secret handling and beta/pilot authorization.
 5. Confirmed collaborators, AI-assistance disclosure format, cross-course reuse rules and detailed instructions for later Production milestones.

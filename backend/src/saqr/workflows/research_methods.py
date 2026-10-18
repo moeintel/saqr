@@ -4,11 +4,13 @@ History is a discovery input, not current supplier truth. Questions use the
 existing case question store; no message is sent by this module.
 """
 from datetime import UTC, datetime
+from contextlib import nullcontext
 import hashlib
 from saqr.evidence.reuse import find_reusable_knowledge
 from saqr.storage.database import json_text, read_json, utc_now
 
-REVIEW_PROMPT_VERSION = 'market-research-review-v1'
+REVIEW_PROMPT_VERSION = 'market-research-review-v2'
+from saqr.workflows.research_policy import source_check, policy_checks, claim_purpose, POLICY_VERSION
 
 
 def research_item_id(collection, item):
@@ -27,18 +29,19 @@ def evidence_packet(source, passage):
     return {'evidence_ref': evidence_reference(source, passage), 'source_id': source['id'],
             'url': source.get('url', ''), 'title': source.get('title', ''), 'type': source['type'],
             'retrieved_at': source.get('retrieved_at'), 'valid_until': source.get('valid_until'),
+            'source_family':source.get('source_family'), 'checked_at':source.get('checked_at'),
             'evidence_status': source.get('evidence_status'), 'passage': passage, 'context': context}
 
 
 def review_fingerprint(state):
     fields = ('goal', 'location', 'mode', 'plan', 'coverage', 'findings', 'candidates', 'gaps',
               'open_points', 'mandatory_keys', 'resolution_history',
-              'requirement_version', 'runtime_model', 'model_binding', 'draft_changed')
+              'requirement_version', 'runtime_model', 'model_binding', 'draft_changed', 'source_policy')
     data = {key: state.get(key) for key in fields}
     data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
     data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
-        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match')},
+        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness')},
         'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
     data['review_prompt'] = REVIEW_PROMPT_VERSION
     return hashlib.sha256(json_text(data).encode()).hexdigest()
@@ -220,18 +223,20 @@ def source_state(source):
 def usable_candidate_source(source):
     if source.get('expired') or expired(source.get('valid_until')):
         return False
-    return source['type'] == 'page' or (source['type'] in {'saved_record', 'recorded_reply'}
-        and source.get('evidence_status') in {'supported', 'supplier_stated'}
-        and not expired(source.get('valid_until')))
+    return source_check(source)['status'] == 'usable'
 
 
 def ready_supported(state, *, for_answer=False):
+    if state.get('source_policy') and state['source_policy'].get('version')!=POLICY_VERSION:return False
+    if state.get('source_policy') and any(c['status'] != 'usable' for c in policy_checks(state)):
+        return False
     sources = {source['id']:source for source in state.get('sources', [])}
     covered = {item['area'] for item in state.get('coverage', []) if item['status'] != 'open'
         and any(sid in sources and usable_candidate_source(sources[sid]) for sid in item['source_ids'])}
     if not state.get('plan') or set(state['plan']) != covered: return False
     if for_answer:
-        return any(item['source_id'] in sources and usable_candidate_source(sources[item['source_id']])
+        purpose=(state.get('source_policy') or {}).get('answer_purpose','')
+        return bool(state.get('findings')) and all(item['source_id'] in sources and source_check(sources[item['source_id']],purpose+' '+item['statement'])['status']=='usable'
                    for item in state.get('findings', []))
     requirement_keys = {key for area in state.get('coverage', []) if area['area'] in covered for key in area.get('requirement_keys', [])}
     if not set(state.get('mandatory_keys', [])) <= requirement_keys: return False
@@ -239,9 +244,9 @@ def ready_supported(state, *, for_answer=False):
                for item in state.get('candidates', []))
 
 
-def save_questions(repository, case_id, supplier_id, candidate, version, request_key):
+def save_questions(repository, case_id, supplier_id, candidate, version, request_key, *, connection=None):
     ids = []
-    with repository.database.transaction() as connection:
+    with (repository.database.transaction() if connection is None else nullcontext(connection)) as connection:
         case = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
         if case['status'] == 'stopped' or case['active_requirement_version'] != version:
             raise ValueError('Review the current brief before saving supplier questions')
@@ -270,6 +275,13 @@ def refresh_answers(repository, case_id, state):
     target = repository.require_case(case_id)
     state['mandatory_keys'] = [item['key'] for item in repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]
     for source in state.get('sources', []):
+        if source.get('source_profile_id'):
+            from saqr.storage.supplier_index import SupplierIndex
+            try:SupplierIndex(repository.database).profile(source['source_profile_id'],version=source.get('source_profile_version'))
+            except ValueError:source['expired']=True
+        if source.get('index_document_id'):
+            from saqr.storage.supplier_index import SupplierIndex
+            source['expired'] = source.get('expired',False) or not SupplierIndex(repository.database).document_current(source['index_document_id'],source.get('index_content_hash'))
         if source['type'] in {'saved_record', 'historical_record', 'recorded_reply'}:
             evidence = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (source['id'],))
             if not evidence or not repository.allows_case(evidence['case_id']):
@@ -308,8 +320,7 @@ def refresh_answers(repository, case_id, state):
             source_id = question.get('answer_evidence_id')
             evidence = next((e for e in repository.evidence(case_id) if e['id'] == source_id
                 and e['supplier_id'] == question['supplier_id']), None) if source_id else None
-            question['answer_supported'] = bool(evidence and evidence['evidence_status'] in {'supported', 'supplier_stated'}
-                and not expired(evidence.get('valid_until')))
+            question['answer_supported'] = bool(evidence and source_check(answer_source(evidence),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']=='usable')
             # An unsourced manually recorded answer is visible but remains unverified.
             if evidence and question['answer_supported'] and not any(s['id'] == evidence['id'] for s in state['sources']):
                 state['sources'].append({'id': evidence['id'], 'url': evidence.get('source_uri') or '',
@@ -320,30 +331,35 @@ def refresh_answers(repository, case_id, state):
                     'supplier_id': question['supplier_id']})
 
 
+def answer_source(evidence):
+    return {'type':'recorded_reply','text':evidence['passage'],'retrieved_at':evidence.get('observed_at') or evidence['created_at'],
+            'valid_until':evidence.get('valid_until'),'evidence_status':evidence['evidence_status'],
+            'source_family':evidence.get('source_family','supplier')}
+
+
 def record_answer(repository, case_id, question_id, evidence_id):
-    case = repository.require_case(case_id)
-    if case['status'] == 'stopped':
-        raise ValueError('Stopped cases cannot record research answers')
-    row = repository.database.fetch_one('SELECT * FROM market_research WHERE case_id=?', (case_id,))
-    if not row or row['requirement_version'] != case['active_requirement_version']:
-        raise ValueError('Review research against the current brief before recording an answer')
-    if row['status'] in {'queued', 'running'} or (row['lease_until'] and row['lease_until'] > datetime.now(UTC).isoformat()):
-        raise ValueError('Pause research before recording an answer')
-    state = read_json(row['state_json'], {})
-    question = next((q for q in state.get('supplier_questions', []) if q['id'] == question_id), None)
-    evidence = next((e for e in repository.evidence(case_id) if e['id'] == evidence_id), None)
-    if not question or not evidence or evidence['supplier_id'] != question['supplier_id']:
-        raise ValueError('The answer must reference evidence for this case and supplier')
-    if evidence['evidence_status'] not in {'supported', 'supplier_stated'} or expired(evidence.get('valid_until')):
-        raise ValueError('Use current supported or supplier-stated evidence for the answer')
-    question['answer_evidence_id'] = evidence_id
+    repository.require_case(case_id)  # Grant check precedes the transaction.
     with repository.database.transaction() as connection:
-        latest = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
-        current = connection.execute('SELECT updated_at FROM market_research WHERE case_id=?', (case_id,)).fetchone()
-        if latest['status'] == 'stopped' or latest['active_requirement_version'] != row['requirement_version'] or current['updated_at'] != row['updated_at']:
-            raise ValueError('The case or research changed while recording this answer')
-        connection.execute('''UPDATE unresolved_questions SET status='resolved',answer=?,resolved_at=?,answered_requirement_version=?
-            WHERE id=? AND case_id=? AND supplier_id=?''',
+        case = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+        row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
+        if case['status'] == 'stopped':
+            raise ValueError('Stopped cases cannot record research answers')
+        if not row or row['requirement_version'] != case['active_requirement_version']:
+            raise ValueError('Review research against the current brief before recording an answer')
+        if row['status'] in {'queued', 'running'} or (row['lease_until'] and row['lease_until'] > datetime.now(UTC).isoformat()):
+            raise ValueError('Pause research before recording an answer')
+        state = read_json(row['state_json'], {})
+        question = next((q for q in state.get('supplier_questions', []) if q['id'] == question_id), None)
+        evidence = connection.execute('SELECT * FROM evidence WHERE id=? AND case_id=?', (evidence_id, case_id)).fetchone()
+        saved_question = connection.execute('SELECT * FROM unresolved_questions WHERE id=? AND case_id=?', (question_id, case_id)).fetchone()
+        if not question or not saved_question or not evidence or evidence['supplier_id'] != question['supplier_id'] or saved_question['supplier_id'] != question['supplier_id']:
+            raise ValueError('The answer must reference evidence for this case and supplier')
+        if question['requirement_version'] != row['requirement_version']:
+            raise ValueError('The question belongs to an earlier brief')
+        if source_check(answer_source(dict(evidence)),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']!='usable':
+            raise ValueError('Use current supported or supplier-stated evidence for the answer')
+        question['answer_evidence_id'] = evidence_id
+        connection.execute("UPDATE unresolved_questions SET status='resolved',answer=?,resolved_at=?,answered_requirement_version=? WHERE id=? AND case_id=? AND supplier_id=?",
             (evidence['passage'], utc_now(), row['requirement_version'], question_id, case_id, question['supplier_id']))
         connection.execute('UPDATE market_research SET state_json=?,updated_at=? WHERE case_id=?', (json_text(state), utc_now(), case_id))
         repository._audit(connection, case_id, 'buyer', 'research_answer_recorded', {'question_id': question_id, 'evidence_id': evidence_id})

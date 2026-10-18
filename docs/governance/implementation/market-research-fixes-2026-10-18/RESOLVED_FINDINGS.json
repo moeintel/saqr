@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-18",
+  "baseline_review": "docs/reviews/2026-10-18-market-research-loophole-review/FINDINGS.json",
+  "findings": [
+    {
+      "id": "F1",
+      "problem": "Fixture jobs could use real transport",
+      "fix": "No injected recorded loader \u2192 durable partial result before reservation or dispatch.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F2",
+      "problem": "Fixture robots rules could be reused live",
+      "fix": "Separate fixture/live origin keys; pre-provenance caches invalidated by migration 022.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F3",
+      "problem": "Archive ranges collapsed to one URL",
+      "fix": "URL + range + digest queue identity; exact input fetched for each distinct entry.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F4",
+      "problem": "A good candidate could mask a stale one",
+      "fix": "Each identity and claim is checked; the selected candidate is checked again inside handoff.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F5",
+      "problem": "An old reply could resolve a question",
+      "fix": "Recorded answers use original observation date and question-purpose policy before resolving.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F6",
+      "problem": "Many passages crowded out other documents",
+      "fix": "Rank passages, select one best passage per document, then apply the result limit.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F7",
+      "problem": "Job metadata could exceed the storage allowance",
+      "fix": "Conservative storage/headroom checks before profile, job, checkpoint and document admission.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F8",
+      "problem": "Withdrawn source crashed a queued job",
+      "fix": "Record a durable partial result and reason without network work or usage reset.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F9",
+      "problem": "Licence aliases weakened authority rules",
+      "fix": "Normalize keys and human labels; business/trade licence aliases require suitable authority.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    },
+    {
+      "id": "F10",
+      "problem": "Roles could read or control, but not both",
+      "fix": "Operator collection permission handles job writes; index inspection remains separately readable.",
+      "status": "implemented; regression verification recorded in VERIFICATION.json"
+    }
+  ],
+  "related_fixes": [
+    "Canonical company identity uses name and host rather than service-page path; index supplier binding retained.",
+    "Expired research lease fences late publication; output and usage remain in action history.",
+    "Archive record allowance reports uninspected remainder instead of silently completing.",
+    "Invalid JSON remains editable with a visible, focused error and no API write.",
+    "Unsupported/retired discovery adapters are rejected before dispatch.",
+    "Earlier source-policy versions cannot establish current readiness/handoff.",
+    "Fixture research never creates the default network reader, even under a released public-read configuration."
+  ]
+}

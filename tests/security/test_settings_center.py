@@ -306,7 +306,7 @@ def test_configuration_validation_keeps_external_adapters_behind_p4_gate(
     assert validation.json()["status"] == "draft"
     assert validation.json()["validation"]["valid"] is False
     assert validation.json()["validation"]["errors"] == [
-        "Live search remains disabled until the P4 provider gate is satisfied.",
+        "The legacy discovery setting is retired; configure the owned supplier index instead.",
         "Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.",
     ]
 

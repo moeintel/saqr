@@ -24,7 +24,8 @@ def select_passages(database, case_id, sources, question, limit=5, pinned=()):
     order = {source['id']: index for index, source in enumerate(sources)}
     rows = sorted(rows, key=lambda row: (order[row['source_id']], int(row['locator'])))
     fields = {'id', 'url', 'title', 'type', 'retrieved_at', 'valid_until', 'evidence_status',
-              'supplier_name', 'supplier_website', 'request_conditions_match'}
+              'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family',
+              'discovery_route','checked_at','index_document_id','index_content_hash'}
     selected = [{**{key: value for key, value in by_id[row['source_id']].items() if key in fields},
                  'text': row['passage'], 'locator': 'characters ' + row['locator']} for row in rows]
     if not selected:

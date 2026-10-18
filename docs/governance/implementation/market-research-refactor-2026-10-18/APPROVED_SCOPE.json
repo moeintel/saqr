@@ -1,0 +1,61 @@
+{
+  "approved_at": "2026-10-18T19:03:40.386614+04:00",
+  "approval": "ok approved, implement the full refactor following this plan, work through all five waves and include the class techniques where they prove efficient. audit your self and ensure impelemenation is full and update all enssecary documents accordognly",
+  "plan": "docs/reviews/2026-10-18-market-research-refactor-plan/PLAN.json",
+  "baseline": "3b2131fa03844e95203a02d4c273c7853c407d16",
+  "included": [
+    "Atomic candidate handoff and answer linking",
+    "Source authority and question-specific freshness enforcement",
+    "Provider-independent research capabilities and honest cost accounting",
+    "Bounded public acquisition from reviewed hubs and wider-web archive inputs",
+    "Persistent public supplier index, BM25 and rebuild/refresh",
+    "Standalone and five-agent research integration, API and desktop controls",
+    "Focused, adversarial and end-to-end tests, independent evaluation and documentation synchronization"
+  ],
+  "excluded": [
+    "Tavily/Brave calls or another hidden commercial search dependency",
+    "Whole-web completeness claims or unbounded crawling",
+    "Default browser rendering, CAPTCHA/login bypass and automatic PDF collection",
+    "New agents, a new database server, queue platform or orchestration framework",
+    "Automatic messaging, commitments, awards or payments",
+    "K2 replacement, model routing, SFT/DPO/LoRA and changes to the formal ACC study",
+    "Mobile/tablet redesign, branding changes and new top-level navigation",
+    "PDF/PPT regeneration before design approval; commit/push/merge without authorization"
+  ],
+  "conditional": [
+    "Archive analytics/parser dependencies only if the acquisition proof requires them",
+    "One compact embedding model and optionally one reranker only after measured benefit and bounded promotion approval",
+    "Vector database or approximate-nearest-neighbor index only if measured scale exceeds the pilot implementation"
+  ],
+  "pilot": "Event photography serving Dubai",
+  "live_release_separate": true,
+  "preserved_files": {
+    "AGENTS.md": "011f35b6b5876a557a38472b574e5783b8fba62148fa811fee4f87ba9c46c075",
+    "backend/pyproject.toml": "84de8c09bac16cbcaf14bfd9deb6d6846ff35c8618df7e53893b666c32469541",
+    "backend/src/saqr/contracts/research.py": "02e9d4e04d52f49f7563cd7fe9936c5cc62ba93c6e7b098c8bad9eb4802d3eab",
+    "backend/src/saqr/contracts/schemas.py": "3b2a84b4c4a3aae1501bd2fbb607d5d79f448aac8b26930a467966279f13f828",
+    "backend/src/saqr/workflows/market_research.py": "f245874eca0698cd026ccd7e81566cb85ace5743cc8f062bbebe2564ba1bb553",
+    "backend/src/saqr/workflows/research_methods.py": "0210f642f34d5dc9c930a8847d2739e2d2c072dd86a8bb0e1fdebee5d39923e0",
+    "backend/src/saqr/workflows/research_retrieval.py": "04bd423a918cb5393988f7894b8967f05f7d3c36fe07fde2ab5a0e6c7329bb47",
+    "backend/src/saqr/workflows/research_intake.py": "79218e7deeffa7ccf15784efea05fea60bb392ef4db9ce14fb2dbfdb87710d45",
+    "backend/src/saqr/workflows/case_flow.py": "87d619742814021300ecb39a804b3e9daab8459aaab376b4f01f5b5652cb70be",
+    "backend/src/saqr/workflows/recovery.py": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+    "backend/src/saqr/storage/database.py": "bb115232d2b553891d4a6806e43554caba9dddd83bdc3f3b504426d14a7b5317",
+    "backend/src/saqr/storage/repository.py": "8b98aa06b93b108aaa43b58a3c7656da76c4f082f40749fefe43570329c1e186",
+    "backend/src/saqr/integrations/search/reader.py": "4e9359d85e4884097b49057eb0329273f555fe4f45e8be5da227355711d09524",
+    "backend/src/saqr/integrations/search/tavily.py": "460cfe810db357311b747d010268a72ee34d6a128a07b42db9c19ef55c359bf8",
+    "backend/src/saqr/integrations/search/brave.py": "82a58ed0c5e9cebf149f4a437f872ac58ca983aa5ee57e4efe459d5b5ae0f6bc",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "c946d9a54a3f16888396cf2811d2822a0f4962f15fbac2695a3cc09be8256518",
+    "backend/src/saqr/worker.py": "e99cd0cfedef479a7c426cb7c1d3c825b38ada03cba0d8cab7f32397d4d219aa",
+    "backend/src/saqr/api/app.py": "5728c0e54cef486389612ee6f632d6afb6e69640961f75aaca648323b6dabab3",
+    "backend/src/saqr/controls/settings.py": "b9ef332f4e083141647a9516d3914111f03537800e511ffdc736712dc19731e9",
+    "web/src/agents/research.js": "594952a3df09cdd1c46aa98316c3b89ac3cb86b83196f636891d35472b029205",
+    "web/src/agents/research-methods.js": "c8766c28c605191bc42e7682d87bcd0a2f0754869656bf443133edc954c6121d",
+    "web/src/settings-center.js": "30c4101316c58f2f807bd9b35114374099cc8c238e3552b91d561d1ad484d1ff",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md": "a4d492bf2a986772e747f36b2563640eb05ddedc1d2637385a76a73fb52e97a8",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md": "1aadc9a8947871739975a16ee349b1884b6feb112894c81da3311e3aee391af9",
+    "docs/governance/reference-v1.7/SOURCE_LOCK.json": "0bacdebaaf050eaaca6e2852fad8759d90f8e9ca620bfbbdadb85bfe2ba9adc3",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "five-agents-concepts.html": "e2662bd355b767f0e525a41dca683aa44e65533768407644269606eafd649bff"
+  }
+}

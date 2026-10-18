@@ -1,5 +1,7 @@
 # Saqr architecture in plain language
 
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+
 Every desktop page header uses the shared `workspace-controls` moon and Profile menu, including Introduction and the AI project frame. Main-app theme changes use the existing ordered personal preference writes; the project frame updates that same server preference and shared browser cache. Project document appearance remains independent. Profile links retain the existing navigation, unsaved-edit guards and access checks. Command creation stays beside Sourcing overview. These controls do not call a model or alter Usage Analyst accounting.
 
 ## Mental model
@@ -81,7 +83,7 @@ Appearance controls and case shortcuts save through the same personal preference
 
 Migration `005_settings.sql` separates personal display preferences from shared operating configuration. Personal preferences belong to one authenticated principal. The browser imports legacy local preferences once, then uses the server record; signed-out local state remains only a fallback. Resetting preferences never deletes a sourcing case, evidence, authority or research record.
 
-Operating configuration is a versioned server record. Workspace Administrator may create a draft, Operator may run deterministic validation, and Release Owner may activate a validated version. These roles remain separate from case grants and buyer commercial authority. Browser-visible configuration accepts only typed, secret-free fields. Live search and mailbox activation fail validation until the P4 provider, permission, recipient and contact-budget gates are satisfied.
+Operating configuration is a versioned server record. Workspace Administrator may create a draft, Operator may run deterministic validation, and Release Owner may activate a validated version. These roles remain separate from case grants and buyer commercial authority. Browser-visible configuration accepts only typed, secret-free fields. Legacy external discovery settings fail validation because they are retired. Owned-index reading and collection require separate source permission and budget review; mailbox activation remains behind its recipient and contact-budget gates.
 
 The desktop Settings Center combines **My workspace**, **Administration** and **Academic** under one route. Legacy System Record and Research Evidence links redirect to the corresponding workspace. Administration reports identity readiness, people and roles, case grants within the caller's own case scope, integration status without credentials, recovery state, release gates and access decisions.
 
@@ -127,7 +129,7 @@ Configured model failures retain their actual model identity, latency, available
 
 ## Approved direct specialist and research experience — 9 October 2026
 
-Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_7_2026-10-12.md` (locked v1.7). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
+Current authority: `docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md` (locked v1.9). All five specialists share direct-use and coordinated-flow workspaces within one saved case. Existing appearance settings apply.
 
 The Market Research loop persists one paid request per checkpoint, structured Model Service decisions, bounded search/read/map tools, source references, coverage, gaps and a case-lifetime usage ledger. Pause/resume and restart preserve spending; uncertain requests are retained without automatic repetition. A changed brief prevents a current handoff from earlier findings. An unconnected source reports that no search ran. This does not change research questions or establish live quality or production readiness.
 
@@ -176,7 +178,7 @@ The locked master proposal and Market Research core remain unchanged. The initia
 
 Research → draft → check → release. The existing planner uses focused context and explicit evidence-linked updates; code retains unchanged work and reuses the finish draft. A fresh same-model review covers every final material statement in bounded batches. Readiness, saving and handoff require current complete review plus existing gates. Room for final review is counted before discovery; one substantive ACC repair is permitted before a complete re-review. Unknown or interrupted work remains provisional.
 
-Current component authority: `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md`. Approval and preserved baseline: `docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json`. Fixture tests establish control behavior only; measured quality parity and token savings require the frozen baseline/lean development comparison in `evaluations/research/`.
+Historical component authority for the 12 October method: `docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_2_2026-10-12.md`. Approval and preserved baseline: `docs/governance/implementation/research-quality-2026-10-12/APPROVED_SCOPE.json`. Fixture tests establish control behavior only; measured quality parity and token savings require the frozen baseline/lean development comparison in `evaluations/research/`.
 
 ## Research runtime limit and coverage-label fixes — 13 October 2026
 

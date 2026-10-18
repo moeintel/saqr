@@ -65,7 +65,11 @@ class IntegrationControlInput(StrictInput):
     enabled: bool = False
 
 
+from saqr.contracts.supplier_index import IndexControl
+
+
 class IntegrationSettingsInput(StrictInput):
+    supplier_index: IndexControl = Field(default_factory=IndexControl)
     search: IntegrationControlInput = Field(default_factory=IntegrationControlInput)
     mailbox: IntegrationControlInput = Field(
         default_factory=lambda: IntegrationControlInput(provider="sandbox")

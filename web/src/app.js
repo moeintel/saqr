@@ -1597,6 +1597,12 @@ async function handleSettingsAction(control) {
     const c=settingsDialogContext.category;
     reviewSettingsChange({title:'Remove unused category',detail:'Only this unused category is removed. Recorded cases and artwork are retained.',rows:[['Category',c.name,'Removed']],operation:()=>api.removeCategory(c.id,c.version)});return;
   }
+  if(action==='collection-job') {openSettingsDialog('collection-job');return;}
+  if(action==='collection-control') {
+    const step=control.dataset.step;
+    if(step==='increase'){openSettingsDialog('collection-increase',{id});return;}
+    reviewSettingsChange({title:`${label(step)} collection`,detail:'Saved evidence and cumulative allowance are retained. This starts no supplier correspondence.',rows:[['Job',id,step]],operation:()=>api.controlCollection(id,{action:step,reason:'Operator reviewed collection control'})});return;
+  }
   if(action==='person') {
     const person=state.administration.people.find(p=>p.id===id);
     openSettingsDialog('person',{person}); return;
@@ -1633,6 +1639,16 @@ async function handleSettingsAction(control) {
     await settingsMutation(review.success===null?state.settingsNotice:'Reviewed change saved.',review.operation);return;
   }
 }
+function handleSettingsFormSubmit(event) {
+    event.preventDefault();
+    try {handleSettingsSubmit(event.target);} catch(error) {
+      const form=event.target;
+      let notice=form.querySelector('[data-settings-error]');
+      if(!notice){notice=document.createElement('p');notice.dataset.settingsError='true';notice.setAttribute('role','alert');form.prepend(notice);}
+      notice.textContent=error instanceof SyntaxError?'Invalid JSON. Correct the source configuration or archive manifest, then try again.':error.message;
+      notice.tabIndex=-1;notice.focus();
+    }
+}
 function handleSettingsSubmit(form) {
   const values=Object.fromEntries(new FormData(form));
   const kind=form.dataset.settingsForm;
@@ -1645,11 +1661,22 @@ function handleSettingsSubmit(form) {
       return api.saveCategory({name:values.name,description:values.description,accent:values.accent,sort_order:Number(values.sort_order),archived:values.archived==='true',artwork_asset_id:values.remove_artwork?null:asset?.id||c.artwork_asset_id||null,expected_version:c.version||null},c.id);
     });return;
   }
+  if(kind==='collection-job') {
+    const configId=state.administration.supplier_index?.config_id;
+    const payload={source_id:values.source_id,expected_config_id:configId,request_key:crypto.randomUUID(),max_requests:Number(values.max_requests),max_bytes:Number(values.max_bytes),fixture:values.fixture==='true',archive_manifest:JSON.parse(values.archive_manifest||'[]')};
+    reviewSettingsChange({title:'Review bounded collection',detail:'Only the selected source and finite allowance are queued. The collection worker runs it separately.',rows:[['Source',values.source_id,values.source_id],['Request limit','No new job',values.max_requests],['Byte limit','No new job',values.max_bytes]],operation:()=>api.startCollection(payload)});return;
+  }
+  if(kind==='collection-increase') {
+    const job=state.administration.supplier_index.jobs.find(j=>j.id===context.id);
+    const before={...job.input,...job.usage.limits};
+    const payload={action:'increase',max_requests:Number(values.max_requests),max_bytes:Number(values.max_bytes),reason:values.reason};
+    reviewSettingsChange({title:'Review collection allowance',detail:'Used and uncertain resources remain counted. The deadline stays fixed; resume is a separate decision.',rows:[['Request limit',before.max_requests,payload.max_requests],['Byte limit',before.max_bytes,payload.max_bytes],['Reason','',payload.reason]],operation:()=>api.controlCollection(context.id,payload)});return;
+  }
   if(kind==='configuration') {
     const base=state.administration.configurations.find(c=>c.status==='active')?.config||{};
     const payload=configurationPayload(values,base);
     const fields=[['category','Category',base.operating_scope?.category],['jurisdiction','Jurisdiction',base.operating_scope?.jurisdiction],['session_minutes','Session minutes',base.session_minutes],['case_days','Case retention · days',base.retention?.case_days],['access_audit_days','Access audit · days',base.retention?.access_audit_days],['research_days','Research records · days',base.retention?.research_days]];
-    reviewSettingsChange({title:'Review configuration draft',detail:`Reason: ${values.reason}. The active version stays in place until separate validation and activation. English remains the validated language.`,rows:fields.map(([key,title,before])=>[title,before,values[key]]),confirm:'Create configuration draft',back:true,draft:values,operation:()=>api.createConfiguration(payload)});return;
+    reviewSettingsChange({title:'Review configuration draft',detail:`Reason: ${values.reason}. The active version stays in place until separate validation and activation. English remains the validated language.`,rows:[...fields.map(([key,title,before])=>[title,before,values[key]]),...(values.supplier_index?[['Supplier research',JSON.stringify(base.integrations?.supplier_index||{}),values.supplier_index]]:[])],confirm:'Create configuration draft',back:true,draft:values,operation:()=>api.createConfiguration(payload)});return;
   }
   if(kind==='role'||kind==='grant') {
     const person=context.person;
@@ -1993,7 +2020,7 @@ async function contentClick(event) {
     const candidate=state.current.research.state.candidates[Number(button.dataset.researchOutreach)];
     if(!candidate)return;
     await mutation(button,null,async()=>{
-      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'outreach'});
+      const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'outreach',expected_review_fingerprint:state.current.research?.state.review_fingerprint});
       state.dirty=false;await openCase(state.current.id,'agent-outreach',false,saved.id);
       toast('Research questions saved for Outreach. No message was sent.');
     });return;
@@ -2008,7 +2035,7 @@ async function contentClick(event) {
     if(!selected.length)return;
     await mutation(button,null,async()=>{
       let first=null;
-      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'qualification'});first ||= saved.id;}
+      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'qualification',expected_review_fingerprint:state.current.research?.state.review_fingerprint});first ||= saved.id;}
       state.dirty=false; await openCase(state.current.id,'agent-qualification',false,first);toast('Selected candidates and sources saved. Qualification remains a separate check.');
     });return;
   }
@@ -2588,7 +2615,7 @@ function bindEvents() {
   $('settings-dialog').addEventListener('cancel',event=>{event.preventDefault();closeSettingsDialog();});
   $('settings-dialog').addEventListener('input',()=>{state.settingsDirty=true;});
   $('settings-dialog').addEventListener('change',()=>{state.settingsDirty=true;});
-  $('settings-dialog').addEventListener('submit',event=>{event.preventDefault();handleSettingsSubmit(event.target);});
+  $('settings-dialog').addEventListener('submit',handleSettingsFormSubmit);
   $('settings-dialog').addEventListener('click',event=>{
     const control=event.target.closest('[data-settings-action]');
     if(control)handleSettingsAction(control).catch(error=>showError(error,$('settings-dialog')));

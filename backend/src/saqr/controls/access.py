@@ -31,27 +31,27 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
     }),
     "operator": frozenset({
         "cases:list", "case:view", "case:operate", "system:read",
-        "recovery:run", "administration:read", "config:validate",
+        "recovery:run", "administration:read", "config:validate", "collection:operate", "index:read",
     }),
     "data_owner": frozenset({
         "cases:list", "case:view", "research:read", "data:approve",
-        "administration:read",
+        "administration:read", "index:read",
     }),
     "release_owner": frozenset({
         "cases:list", "case:view", "system:read", "release:activate",
-        "administration:read",
+        "administration:read", "index:read",
     }),
     "researcher": frozenset({
         "cases:list", "case:view", "research:read", "research:configure",
-        "research:queue",
+        "research:queue", "index:read",
     }),
     "reviewer": frozenset({
         "cases:list", "case:view", "research:read", "research:configure",
-        "research:queue",
+        "research:queue", "index:read",
     }),
     "workspace_admin": frozenset({
         "admin:read", "admin:manage", "administration:read",
-        "membership:manage", "config:draft",
+        "membership:manage", "config:draft", "index:read",
     }),
 }
 

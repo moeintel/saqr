@@ -181,7 +181,7 @@ class SettingsService:
                 (
                     config_id,
                     int(row["version"]),
-                    json_text(config.model_dump()),
+                    json_text(config.model_dump(mode="json")),
                     reason.strip(),
                     principal_id,
                     utc_now(),
@@ -205,9 +205,19 @@ class SettingsService:
         errors: list[str] = []
         warnings: list[str] = []
         if config.integrations.search.enabled:
-            errors.append("Live search remains disabled until the P4 provider gate is satisfied.")
+            errors.append("The legacy discovery setting is retired; configure the owned supplier index instead.")
         if config.integrations.mailbox.enabled:
             errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
+        index = config.integrations.supplier_index
+        if (index.enabled or index.public_read or index.collection) and (index.category, index.purchase, index.area, index.language) != ('Marketing & Media', 'event photography', 'Dubai', 'en'):
+            errors.append('The supplier-index pilot is event photography serving Dubai in English; wider coverage requires a reviewed release.')
+        if (index.public_read or index.collection) and not index.enabled:
+            errors.append('Public reading and collection require the owned supplier index to be enabled.')
+        for source in index.sources:
+            if (source.category, source.purchase, source.area, source.language) != (index.category,index.purchase,index.area,index.language):
+                errors.append('Source profiles must match the approved supplier-index scope.')
+        if index.public_read or index.collection:
+            warnings.append('Live source access is a separate recorded release decision. Supplier truth, coverage and qualification are not established by activation.')
         expected_scope = self._default_config()["operating_scope"]
         if config.operating_scope.model_dump() != expected_scope:
             errors.append("Operating scope is fixed by the released scope file. This screen cannot change the validated category, jurisdiction or language.")
@@ -227,6 +237,15 @@ class SettingsService:
             raise ValueError("Validate this configuration successfully before activation")
         now = utc_now()
         with self.database.transaction() as connection:
+            from saqr.storage.supplier_index import SupplierIndex
+            index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
+            # An activated source list replaces the prior access set atomically.
+            admitted_ids={profile.id for profile in index_config.sources}
+            for source in connection.execute('SELECT id FROM index_sources WHERE active=1').fetchall():
+                if source['id'] not in admitted_ids:
+                    connection.execute('UPDATE index_sources SET active=0 WHERE id=?',(source['id'],))
+            for profile in index_config.sources:
+                SupplierIndex(self.database).save_profile(profile, actor=principal_id, connection=connection)
             connection.execute(
                 "UPDATE operating_config_versions SET status='superseded' WHERE status='active'"
             )

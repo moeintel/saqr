@@ -35,7 +35,7 @@ def setup(repository, monkeypatch, *, payload=None):
         headers = {'x-request-id':'request-fixture'}
         def __enter__(self): return self
         def __exit__(self,*args): pass
-        def read(self): return json.dumps(payload).encode()
+        def read(self, size=-1): return json.dumps(payload).encode()
     def transport(request, **kwargs):
         rows = repository.database.fetch_all("SELECT * FROM model_calls WHERE status='running'")
         assert rows and rows[-1]['accounting_version']==2 and rows[-1]['request_fingerprint']

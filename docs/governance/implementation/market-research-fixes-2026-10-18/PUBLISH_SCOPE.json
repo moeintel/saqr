@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-18",
+  "included": "Approved five-wave implementation, ten confirmed repairs, related semantic fixes, tests, current references and implementation/governance review evidence. Root five-agents-concepts.html includes all twelve views.",
+  "preserved_local_untracked_preexisting_previews": [
+    "docs/reviews/2026-10-18-sourcing-brief-reference/",
+    "docs/reviews/2026-10-18-market-research-reference/",
+    "docs/reviews/2026-10-18-qualification-reference/",
+    "docs/reviews/2026-10-18-outreach-negotiation-reference/",
+    "docs/reviews/2026-10-18-commercial-intelligence-reference/",
+    "docs/reviews/2026-10-18-five-agent-architecture-reference/"
+  ],
+  "reason": "Standalone precursor previews are not dependencies of the self-contained concepts page or this refactor. They remain intact locally; no unrelated design iteration is bundled.",
+  "exclusions": [
+    "Runtime databases, mailbox contents, .env and credentials",
+    "Model weights and transient test/preview runtime",
+    "PDF/PPT regeneration and live configuration activation"
+  ]
+}

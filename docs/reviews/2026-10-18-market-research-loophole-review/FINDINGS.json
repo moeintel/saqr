@@ -1,0 +1,206 @@
+{
+  "date": "2026-10-18",
+  "scope": "Read-only implementation review with isolated reproductions; no product fixes applied",
+  "assessment": "Do not treat the earlier passing suite as acceptance for these paths. Keep live release blocked and do not execute fixture jobs through the default worker until the dispatch hole is fixed.",
+  "confirmed_findings": [
+    {
+      "id": "F1",
+      "priority": "P1",
+      "title": "An offline test job can use the live network reader",
+      "source": "backend/src/saqr/workflows/supplier_collection.py",
+      "line": 175,
+      "trigger": "Run the normal collection worker for a permitted profile/job marked fixture, with collection and live approval disabled.",
+      "observed": "The default live reader is selected for robots and page reads. The job records zero maintenance cost. The review intercepted these calls before any network access.",
+      "impact": "The fixture label bypasses live-access and price gates. Selecting offline test data does not actually guarantee offline execution.",
+      "proposed_after": "Reject fixture jobs before resource reservation unless an explicitly offline recorded-data reader/importer is supplied. Default worker execution must never fall back to HTTP for fixture work.",
+      "required_sync": [
+        "collection dispatch and worker",
+        "fixture/replay tests and acquisition harness",
+        "Settings fixture-mode help and operating instructions"
+      ],
+      "regression_expectation": "A fixture job run through the production worker with no offline loader makes zero network-reader/archive-fetch calls, retains no paid reservation and reports a visible stopped/partial reason."
+    },
+    {
+      "id": "F2",
+      "priority": "P1",
+      "title": "Test robots rules can be reused by a live collection job",
+      "source": "backend/src/saqr/workflows/supplier_collection.py",
+      "line": 263,
+      "trigger": "Process a fixture page for an origin, then start a non-fixture job for that same origin.",
+      "observed": "The non-fixture job called read without fetching live robots rules; it accepted the fixture Allow cache.",
+      "impact": "Synthetic access rules can determine real crawling behavior. Fixture and public document separation does not extend to the robots cache.",
+      "proposed_after": "Separate recorded fixture robots/cache state from live origin state. Invalidate any pre-fix cache whose origin cannot be established, preserving conservative real-host timing controls.",
+      "required_sync": [
+        "origin-cache schema/access and additive migration if needed",
+        "collection robots logic",
+        "fixture/live isolation and shared-rate tests",
+        "migration/rollback notes"
+      ],
+      "regression_expectation": "A live job cannot read fixture robots rules or fixture timestamps. Shared real-host rate/concurrency limits still hold."
+    },
+    {
+      "id": "F3",
+      "priority": "P1",
+      "title": "Different archive chunks from one file are silently dropped",
+      "source": "backend/src/saqr/workflows/supplier_collection.py",
+      "line": 162,
+      "trigger": "Submit two reviewed byte ranges for the same Common Crawl file URL.",
+      "observed": "Two manifest entries became one queued URL. Only offset 0 was fetched, one document was saved and the job became completed.",
+      "impact": "This is a normal archive input pattern. Supplier coverage is silently lost while the job reports completion.",
+      "proposed_after": "Persist each exact archive request (URL, offset, length and expected digest) as its own admitted work item. Deduplicate identical requests only; fetch the stored range instead of finding the first matching URL.",
+      "required_sync": [
+        "additive frontier migration; preserve existing migration 021",
+        "collection admission, persisted inputs and fetch selection",
+        "range/idempotency/restart tests",
+        "archive operating instructions and progress semantics"
+      ],
+      "regression_expectation": "Two different ranges of one URL are both processed across restarts. Duplicate identical ranges run once. Existing incomplete jobs are flagged for explicit review without resetting usage or auto-running old work."
+    },
+    {
+      "id": "F4",
+      "priority": "P1",
+      "title": "One fresh candidate can allow a stale candidate through the handoff",
+      "source": "backend/src/saqr/workflows/research_methods.py",
+      "line": 242,
+      "trigger": "Return one current supplier and one supplier supported only by a dated archive lead, then finish and run the full text-support review.",
+      "observed": "The investigation became ready_for_qualification and save_candidate accepted the archived supplier. Its individual source policy said lead_only.",
+      "impact": "Readiness currently needs any eligible candidate. Policy checks inspect nested claims but omit candidate identity evidence, and saving does not recheck the selected candidate’s eligibility.",
+      "proposed_after": "Apply source/date policy to each final candidate identity and claim, and enforce it again for the selected handoff inside the transaction. Keep historical leads visibly provisional.",
+      "required_sync": [
+        "research policy, readiness and candidate release",
+        "coordinated five-agent selection path",
+        "candidate source-check display",
+        "mixed-current/stale candidate tests and explanation copy"
+      ],
+      "regression_expectation": "A good supplier cannot make a stale, withdrawn or lead-only supplier releasable. The selected candidate is rejected without any supplier/evidence/question/handoff writes."
+    },
+    {
+      "id": "F9",
+      "priority": "P1",
+      "title": "Changing a field name can bypass the licence-source rule",
+      "source": "backend/src/saqr/workflows/research_policy.py",
+      "line": 19,
+      "trigger": "Use the same supplier statement for trade_license, business_license, license_number or trade_licence.",
+      "observed": "trade_license was rejected as wrong_source. The other three keys were accepted as usable.",
+      "impact": "Source authority is inferred from an incomplete list of free-form key spellings. Equivalent licence questions receive different evidence requirements.",
+      "proposed_after": "Use a canonical source-purpose rule bound to the reviewed requirement/claim meaning, including labels and supported aliases. An unclassified regulated claim must stay unresolved rather than silently accepting supplier authority.",
+      "required_sync": [
+        "source-purpose normalization and policy snapshot/digest",
+        "requirement/claim mapping and review binding",
+        "authority alias/label tests",
+        "policy documentation; any new persisted field requires its own concrete approval"
+      ],
+      "regression_expectation": "Equivalent licence/registration/certification requests produce the same authority requirement regardless of key spelling. Wrong-source statements cannot establish readiness."
+    },
+    {
+      "id": "F5",
+      "priority": "P2",
+      "title": "An old supplier answer is marked resolved and supported",
+      "source": "backend/src/saqr/workflows/research_methods.py",
+      "line": 353,
+      "trigger": "Link a supplier-stated reply observed in 2000 with no valid_until date to a current availability question.",
+      "observed": "The question became resolved with answer_supported=true, while the same source policy returned needs_refresh.",
+      "impact": "Answer linking checks explicit expiry and support labels but skips observed-age and question-purpose policy. The saved answer contradicts the new freshness rule.",
+      "proposed_after": "Apply the same question-specific source/subject/date policy when linking and refreshing answers. Retain the old reply as history, not a current resolved answer.",
+      "required_sync": [
+        "answer linkage and refresh",
+        "answer/resolution review policy",
+        "stale/missing-date/changed-purpose tests",
+        "answer-state explanation copy"
+      ],
+      "regression_expectation": "A stale reply cannot set answer_supported=true or close a current question. Existing sourced-answer, atomic-write and same-second race tests continue to pass."
+    },
+    {
+      "id": "F6",
+      "priority": "P2",
+      "title": "One long page can hide other matching suppliers",
+      "source": "backend/src/saqr/storage/supplier_index.py",
+      "line": 114,
+      "trigger": "Search eight matching documents, one of which contains many strongly matching passages.",
+      "observed": "A request for eight distinct results returned only one document.",
+      "impact": "The SQL limit is applied to passages before document deduplication. Many passages from one page consume the candidate pool.",
+      "proposed_after": "Rank distinct documents before the result limit, or continue consuming a bounded ranked cursor until the requested distinct documents are obtained. Preserve access/scope/status filters before selection.",
+      "required_sync": [
+        "index retrieval query",
+        "long-document/diversity tests",
+        "retrieval benchmark and measurements"
+      ],
+      "regression_expectation": "The eight-document fixture returns all eight distinct documents where enough matches exist. Permission, fixture and scope filtering remain intact; the query-time target is remeasured."
+    },
+    {
+      "id": "F7",
+      "priority": "P2",
+      "title": "Queue creation can exceed the storage allowance",
+      "source": "backend/src/saqr/workflows/supplier_collection.py",
+      "line": 52,
+      "trigger": "Set storage allowance just above the current database size and queue multiple permitted jobs without running them.",
+      "observed": "Thirty jobs grew the database to 704,512 bytes with a 672,744-byte allowance and zero reads.",
+      "impact": "Storage is checked only before publishing documents. Job inputs, queued URLs, robots caches and audit metadata can grow without that check.",
+      "proposed_after": "Reserve/check retained storage at each index-owned admission/write boundary, including queued metadata and robots data, with conservative SQLite/WAL overhead. Do not reset usage or delete prior evidence to make room.",
+      "required_sync": [
+        "job/frontier/cache/event storage accounting",
+        "queue/storage/resource tests",
+        "Settings limit/status copy and operating notes"
+      ],
+      "regression_expectation": "Queue and cache writes cannot grow index-owned storage beyond its reviewed allowance. Refused work is visible and existing case/evidence history remains intact."
+    },
+    {
+      "id": "F8",
+      "priority": "P2",
+      "title": "A withdrawn source leaves a job looking queued after the worker fails",
+      "source": "backend/src/saqr/workflows/supplier_collection.py",
+      "line": 122,
+      "trigger": "Withdraw or supersede a permitted source after its job is queued, then run the collection worker.",
+      "observed": "step raised an unhandled ValueError. The durable job stayed queued with an empty reason.",
+      "impact": "Publication fails closed, but worker recovery and operator status are misleading: rerunning fails again without a saved terminal/partial explanation.",
+      "proposed_after": "Record a partial/changed outcome and reason transactionally when source/configuration admission fails, preserving reservations and fencing old leases.",
+      "required_sync": [
+        "collection admission/recovery and worker handling",
+        "withdrawal/config-change/restart tests",
+        "operator job status copy"
+      ],
+      "regression_expectation": "No network call occurs after withdrawal. The worker returns a durable explained status instead of crashing or leaving the job queued."
+    },
+    {
+      "id": "F10",
+      "priority": "P2",
+      "title": "The collection permissions split the workflow across incompatible roles",
+      "source": "backend/src/saqr/api/app.py",
+      "line": 225,
+      "trigger": "Use a principal with only Researcher, then a principal with only Operator.",
+      "observed": "Researcher: index GET 403 but mutation reached the handler. Operator: GET 200 but mutation 403.",
+      "impact": "A legitimate operator cannot queue or control collection, and a researcher who can mutate it cannot inspect the index/job through the same API. Combined development roles concealed this.",
+      "proposed_after": "Define a deliberate collection operator permission and read audience, then map API and UI consistently. Recommended: Operator runs/controls collection; research roles can inspect appropriate public-index status. Keep release and case authority unchanged.",
+      "required_sync": [
+        "role-permission definitions",
+        "API middleware and Settings control checks",
+        "single-role access tests",
+        "operator/research responsibilities documentation"
+      ],
+      "regression_expectation": "Each intended role can complete its declared workflow; unauthorized roles remain denied. Tests must use separate single-role principals, not the development all-role owner."
+    }
+  ],
+  "counts": {
+    "P1": 5,
+    "P2": 5,
+    "confirmed": 10
+  },
+  "evidence": "results.json; reproduce.py; more.py; existing-focused-tests.log",
+  "verification": {
+    "new_reproductions_confirmed": 10,
+    "existing_focused_tests_passed": 38,
+    "network_requests": 0,
+    "paid_provider_calls": 0,
+    "product_source_hashes_unchanged": true,
+    "note": "Reproduction assertions confirm unsafe current behavior. They must be inverted into safe-behavior regression tests when a fix is implemented."
+  },
+  "separate_preexisting_observation": {
+    "id": "N1",
+    "title": "Case supplier identity still includes the URL path",
+    "source": "backend/src/saqr/storage/repository.py",
+    "line": 54,
+    "observed": "Same exact supplier name and host with two service-page paths produced two case suppliers.",
+    "scope": "Preexisting identity behavior; do not silently bundle a company-identity policy change into these fixes. The owned canonical supplier ID is not currently carried into handoff."
+  },
+  "approval_boundary": "AGENTS.md permits read-only review and separate review artifacts. A product fix requires the concrete bounded diff, affected representations, preservation and explicit approval; no approval is requested by this review artifact."
+}

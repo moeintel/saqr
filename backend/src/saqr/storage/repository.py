@@ -53,7 +53,7 @@ def normalize_identity(name: str) -> str:
 
 def supplier_website(website: str | None) -> str:
     parsed = urlsplit(website or "")
-    return (parsed.netloc.casefold().removeprefix("www.") + parsed.path.rstrip("/")).rstrip("/")
+    return parsed.netloc.casefold().removeprefix("www.")
 
 
 class CaseRepository:
@@ -1411,55 +1411,60 @@ class CaseRepository:
         identity_key: str | None = None,
         data_label: str = "user_supplied",
     ) -> str:
-        if self.require_case(case_id)["status"] == "stopped":
-            raise ValueError("Stopped cases cannot add suppliers")
+        self.require_case(case_id)
+        with self.database.transaction() as connection:
+            supplier_id = self._add_supplier(connection, case_id, name=name, website=website,
+                                             identity_key=identity_key, data_label=data_label)
+        self.wake_run(case_id)
+        return supplier_id
+
+    def _add_supplier(self, connection, case_id, *, name, website, identity_key=None, data_label="user_supplied"):
+        """Same validations with a caller-owned transaction; never commits or wakes."""
         supplier_id = new_id("supplier")
         now = utc_now()
         normalized_name = normalize_identity(name)
         website_key = supplier_website(website)
         identity = identity_key or normalized_name + ("-" + hashlib.sha256(website_key.encode()).hexdigest()[:16] if website_key else "")
-        with self.database.transaction() as connection:
-            if (
-                connection.execute(
-                    "SELECT status FROM cases WHERE id=?", (case_id,)
-                ).fetchone()[0]
-                == "stopped"
-            ):
-                raise ValueError("The buyer stopped this case")
-            existing = connection.execute(
-                "SELECT id,name,website,identity_key FROM suppliers WHERE case_id=?", (case_id,)
-            ).fetchall()
-            for candidate in existing:
-                if normalize_identity(candidate["name"]) == normalized_name and supplier_website(candidate["website"]) == website_key:
-                    return str(candidate["id"])
-                if candidate["identity_key"] == identity:
-                    raise ValueError("This supplier identity belongs to a different company. Review the name and website.")
+        if (
             connection.execute(
-                """INSERT INTO suppliers(
-                    id,case_id,name,website,identity_key,status,qualification_status,thread_owner,data_label,created_at,updated_at
-                ) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                (
-                    supplier_id,
-                    case_id,
-                    name,
-                    website,
-                    identity,
-                    "under_review",
-                    "unknown",
-                    "Outreach & Negotiation Agent",
-                    data_label,
-                    now,
-                    now,
-                ),
-            )
-            self._audit(
-                connection,
+                "SELECT status FROM cases WHERE id=?", (case_id,)
+            ).fetchone()[0]
+            == "stopped"
+        ):
+            raise ValueError("The buyer stopped this case")
+        existing = connection.execute(
+            "SELECT id,name,website,identity_key FROM suppliers WHERE case_id=?", (case_id,)
+        ).fetchall()
+        for candidate in existing:
+            if normalize_identity(candidate["name"]) == normalized_name and supplier_website(candidate["website"]) == website_key:
+                return str(candidate["id"])
+            if candidate["identity_key"] == identity:
+                raise ValueError("This supplier identity belongs to a different company. Review the name and website.")
+        connection.execute(
+            """INSERT INTO suppliers(
+                id,case_id,name,website,identity_key,status,qualification_status,thread_owner,data_label,created_at,updated_at
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                supplier_id,
                 case_id,
-                "Market Research Agent",
-                "supplier_added",
-                {"supplier_id": supplier_id},
-            )
-        self.wake_run(case_id)
+                name,
+                website,
+                identity,
+                "under_review",
+                "unknown",
+                "Outreach & Negotiation Agent",
+                data_label,
+                now,
+                now,
+            ),
+        )
+        self._audit(
+            connection,
+            case_id,
+            "Market Research Agent",
+            "supplier_added",
+            {"supplier_id": supplier_id},
+        )
         return supplier_id
 
     def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str) -> None:
@@ -1498,89 +1503,92 @@ class CaseRepository:
         return row
 
     def add_evidence(self, case_id: str, record: dict[str, Any]) -> str:
-        if self.require_case(case_id)["status"] == "stopped":
-            raise ValueError("Stopped cases cannot add evidence")
-        supplier_id = record.get("supplier_id")
-        if supplier_id:
-            self.require_supplier(case_id, supplier_id)
-        evidence_id = new_id("evidence")
-        now = utc_now()
+        self.require_case(case_id)
         with self.database.transaction() as connection:
+            evidence_id = self._add_evidence(connection, case_id, record)
+        self.wake_run(case_id)
+        return evidence_id
+
+    def _add_evidence(self, connection, case_id, record):
+        """Record evidence under the caller's existing write transaction."""
+        supplier_id = record.get("supplier_id")
+        if supplier_id and not connection.execute("SELECT id FROM suppliers WHERE id=? AND case_id=?", (supplier_id, case_id)).fetchone():
+            raise PermissionError("Supplier is not available in this case")
+        evidence_id, now = new_id("evidence"), utc_now()
+        if (
+            connection.execute(
+                "SELECT status FROM cases WHERE id=?", (case_id,)
+            ).fetchone()[0]
+            == "stopped"
+        ):
+            raise ValueError("The buyer stopped this case")
+        if (
+            record.get("document_id")
+            and not connection.execute(
+                "SELECT id FROM documents WHERE id=? AND case_id=?",
+                (record["document_id"], case_id),
+            ).fetchone()
+        ):
+            raise PermissionError("Document is outside this case")
+        if record.get("document_id"):
+            document = connection.execute(
+                "SELECT supplier_id FROM documents WHERE id=? AND case_id=?", (record["document_id"], case_id),
+            ).fetchone()
+            if document["supplier_id"] and document["supplier_id"] != supplier_id:
+                raise PermissionError("Document belongs to another supplier")
+        if record.get("supersedes_id"):
+            old = connection.execute(
+                "SELECT id,supplier_id,claim_key FROM evidence WHERE id=? AND case_id=?",
+                (record["supersedes_id"], case_id),
+            ).fetchone()
+            if not old:
+                raise PermissionError("Superseded evidence is outside this case")
             if (
-                connection.execute(
-                    "SELECT status FROM cases WHERE id=?", (case_id,)
-                ).fetchone()[0]
-                == "stopped"
+                old["supplier_id"] != supplier_id
+                or old["claim_key"] != record["claim_key"]
             ):
-                raise ValueError("The buyer stopped this case")
-            if (
-                record.get("document_id")
-                and not connection.execute(
-                    "SELECT id FROM documents WHERE id=? AND case_id=?",
-                    (record["document_id"], case_id),
-                ).fetchone()
-            ):
-                raise PermissionError("Document is outside this case")
-            if record.get("document_id"):
-                document = connection.execute(
-                    "SELECT supplier_id FROM documents WHERE id=? AND case_id=?", (record["document_id"], case_id),
-                ).fetchone()
-                if document["supplier_id"] and document["supplier_id"] != supplier_id:
-                    raise PermissionError("Document belongs to another supplier")
-            if record.get("supersedes_id"):
-                old = connection.execute(
-                    "SELECT id,supplier_id,claim_key FROM evidence WHERE id=? AND case_id=?",
-                    (record["supersedes_id"], case_id),
-                ).fetchone()
-                if not old:
-                    raise PermissionError("Superseded evidence is outside this case")
-                if (
-                    old["supplier_id"] != supplier_id
-                    or old["claim_key"] != record["claim_key"]
-                ):
-                    raise PermissionError(
-                        "Superseded evidence must describe the same supplier and claim"
-                    )
-                connection.execute(
-                    "UPDATE evidence SET evidence_status='superseded' WHERE id=?",
-                    (record["supersedes_id"],),
+                raise PermissionError(
+                    "Superseded evidence must describe the same supplier and claim"
                 )
             connection.execute(
-                """INSERT INTO evidence(
-                    id,case_id,supplier_id,document_id,claim_key,claim_type,value_json,evidence_status,
-                    source_uri,source_label,passage,page,scope,observed_at,valid_until,version,
-                    supersedes_id,confidentiality,created_at
-                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                (
-                    evidence_id,
-                    case_id,
-                    supplier_id,
-                    record.get("document_id"),
-                    record["claim_key"],
-                    record["claim_type"],
-                    json_text(record.get("value")),
-                    record["evidence_status"],
-                    record.get("source_uri"),
-                    record["source_label"],
-                    record["passage"],
-                    record.get("page"),
-                    record.get("scope", "case"),
-                    record.get("observed_at") or now,
-                    record.get("valid_until"),
-                    record.get("version", 1),
-                    record.get("supersedes_id"),
-                    record.get("confidentiality", "case"),
-                    now,
-                ),
+                "UPDATE evidence SET evidence_status='superseded' WHERE id=?",
+                (record["supersedes_id"],),
             )
-            self._audit(
-                connection,
+        connection.execute(
+            """INSERT INTO evidence(
+                id,case_id,supplier_id,document_id,claim_key,claim_type,value_json,evidence_status,
+                source_uri,source_label,passage,page,scope,observed_at,valid_until,version,
+                supersedes_id,confidentiality,created_at
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                evidence_id,
                 case_id,
-                "evidence",
-                "evidence_recorded",
-                {"evidence_id": evidence_id},
-            )
-        self.wake_run(case_id)
+                supplier_id,
+                record.get("document_id"),
+                record["claim_key"],
+                record["claim_type"],
+                json_text(record.get("value")),
+                record["evidence_status"],
+                record.get("source_uri"),
+                record["source_label"],
+                record["passage"],
+                record.get("page"),
+                record.get("scope", "case"),
+                record.get("observed_at") or now,
+                record.get("valid_until"),
+                record.get("version", 1),
+                record.get("supersedes_id"),
+                record.get("confidentiality", "case"),
+                now,
+            ),
+        )
+        self._audit(
+            connection,
+            case_id,
+            "evidence",
+            "evidence_recorded",
+            {"evidence_id": evidence_id},
+        )
         return evidence_id
 
     def evidence(
