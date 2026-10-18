@@ -65,7 +65,7 @@ html .saqr-home:is(:hover,:focus-visible,:active) .saqr-home-lockup .saqr-home-e
 html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup { transform:scale(1.18);transform-origin:center; }
 /* The former center signature now occupies the navigation brand slot. */
 html .navigation .saqr-home { --orbit-paper:var(--paper); }
-html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { position:absolute;left:50%;top:-11px;width:62px;height:62px;transform:translateX(-50%) scale(1.35); }
+html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem { position:absolute;left:50%;top:-2px;width:62px;height:62px;transform:translateX(-50%) scale(1.62); }
 html:not([data-sidebar-mode='icons']) .navigation .saqr-home .saqr-home-lockup .saqr-home-emblem::before { left:0;top:0;width:100%;height:100%; }
 html .navigation .saqr-home .saqr-home-lockup strong { position:absolute;left:50%;bottom:11px;transform:translateX(-50%);font:700 18.7px/1 SaqrWordmark,Georgia,serif;color:color-mix(in srgb,var(--saqr-name-ink) 70%,var(--ink));text-shadow:none; }
 .navigation .saqr-home .saqr-home-caption { position:absolute;left:0;bottom:0;width:100%;font:400 8.25px/1.2 SaqrIntroSans,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted); }

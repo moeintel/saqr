@@ -22,7 +22,7 @@ test('personas remain optional and never replace a specialist role name',()=>{
  assert.equal(personaFor('brief',{agent_personas:{brief:'role'}}),null);
  const values={agent_personas:{brief:'gen-2'}};
  assert.equal(personaFor('brief',values).name,'Reem');
- assert.match(renderAgentHeader(data,'brief',values),/saqr-reem.webp/);
+ assert.match(renderAgentHeader(data,'brief',values),/saqr-reem-workspace-v2.webp/);
  assert.match(renderAgentHeader(data,'brief',values),/Sourcing Brief Agent/);
  assert.match(personaDialog(AGENTS[0],values),/data-persona-choice="gen-2"[^>]+aria-pressed="true"/);
 });
@@ -53,7 +53,7 @@ test('inline agent panel reuses the saved case host without a second launcher',(
  assert.match(html,/Collapse agent workspace/);
  assert.match(renderAgentPanel([],'all'),/hidden/);
  const themed=renderAgentPanel([],'brief',{agent_personas:{brief:'gen-2'}});
- assert.match(themed,/saqr-reem.webp/);
+ assert.match(themed,/saqr-reem-workspace-v2.webp/);
  assert.match(themed,/id="agent-start-heading" tabindex="-1"/);
 });
 

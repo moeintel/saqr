@@ -31,7 +31,8 @@ test('the chosen portrait follows each agent into its header, replies and real p
  const values={agent_personas:Object.fromEntries(AGENTS.map(a=>[a.stage,'gen-7']))};
  for(const a of AGENTS){
   const turn={agent:a.stage,message:'Help me clarify this',reply:'A saved reply',status:'succeeded',source_ids:[],created_at:'2026-10-11T00:00:00Z'};
-  for(const html of [replyIdentity(a.stage,values),renderPending('Preparing',a.stage,values),renderAgentHeader(data,a.stage,values),renderAgentConversation({...data,agent_conversations:[turn]},a.stage,{},null,values)])assert.match(html,/saqr-maryam.webp/);
+  assert.match(renderAgentHeader(data,a.stage,values),/saqr-maryam-workspace-v2.webp/);
+  for(const html of [replyIdentity(a.stage,values),renderPending('Preparing',a.stage,values),renderAgentConversation({...data,agent_conversations:[turn]},a.stage,{},null,values)])assert.match(html,/saqr-maryam.webp/);
  }
  const html=renderResearch({...data,research:{status:'needs_detail',state:{conversation:[{role:'assistant',text:'Which city?'}],limits:{max_requests:12}},actions:[],usage:{requests:1}}},{model_configured:true},values);assert.match(html,/reply-avatar[^]*saqr-maryam.webp/);
 });

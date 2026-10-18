@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-18",
+  "mode": "Built-in image_gen",
+  "use_case": "identity-preserve",
+  "approval": "Browser comment: bigger and generate a different variant of the same avatar",
+  "reference": {
+    "file": "/Users/moe/.codex/visualizations/2026/10/10/saqr-persona-badges/final-png/saqr-maryam.png",
+    "role": "Existing Maryam identity and illustration master"
+  },
+  "generated": {
+    "file": "/Users/moe/.codex/generated_images/01a14652-5926-79a1-af7d-15d6a4f79c0d/exec-6e9895fb-a4c6-4b56-958c-4ab610cb353b.png",
+    "sha256": "cb938639278806c3e3f875bf2318d3376263a66b05a8710a0be890a84301ca2b"
+  },
+  "asset": {
+    "file": "web/src/assets/personas/saqr-maryam-workspace-v2.webp",
+    "sha256": "c519d377c23b3af5c0960e3529a831e74b516d24c5dd47ecdd2a9da8bf0043d3",
+    "dimensions": [
+      1145,
+      1374
+    ],
+    "mode": "RGBA",
+    "transparent_background": true,
+    "corner_alpha": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "alpha_matches_generated_png": true,
+    "encoding": "cwebp quality 92, alpha quality 100, method 6; no crop, resizing or content edits"
+  },
+  "prompt": "Use case: identity-preserve. Asset type: transparent avatar cutout for the Market Research specialist workspace in Saqr. Input image 1 is the identity and style master; make ONE alternate pose of this exact character, not a different person. Preserve Maryam's recognizable face, warm medium-brown skin, brown eyes, eyebrow shape, modest dark Prussian navy hijab and abaya, restrained oxblood cuffs, intrinsic articulated titanium neck and robotic hands, expressive stylized 3D proportions, tactile fabric and the same small ivory Saqr falcon/SAQR chest pin. Keep the chest pin legible and unobscured. Change only pose and a subtle expression: a composed three-quarter upper-body pose angled about 15 degrees toward the viewer's left, with her face turned gently toward the viewer, a quiet confident smile, and arms comfortably and loosely folded low across the torso with at least one articulated robotic hand clearly visible. Professional, elegant and approachable; no dramatic gestures. Keep the source's sculpted 3D illustration finish and soft studio lighting, without adding glossy sci-fi effects. Portrait cutout, whole head and shoulders visible through lower torso, compact silhouette suitable for a 96 by 112 pixel header portrait. Minimal transparent margin, centered with full headwear and arms intact. Real transparent alpha background everywhere beyond the character. No background disc, floor, cast shadow, border, frame, new props, UI, extra people, watermark or text beyond the existing physical SAQR pin. Preserve character identity aggressively."
+}
