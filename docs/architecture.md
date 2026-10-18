@@ -331,3 +331,34 @@ legacy JavaScript numbers are rejected for review rather than silently rounded.
 This closes the formerly excluded aggregate/browser precision boundary for accepted
 known token counts. Unreported upstream usage remains unknown. Retry UI is separate;
 no new live app AI calls or paid services are needed for verification.
+
+## Current Market Research architecture · final audit, 18 October 2026
+
+```text
+PUBLIC INPUTS                         PRIVATE SOURCING CASE
+Reviewed hubs + frozen archive ranges Buyer request → versioned brief
+                 ↓                                  ↓
+Explicit finite collection worker     Market Research + shared Model Service
+Robots / spacing / requests / bytes                 ↕
+Storage / cost / deadline / leases    Local FTS5/BM25 + separately released reads
+                 ↓                                  ↓
+Dated public snapshots → public index Evidence, candidates, coverage, questions
+                                                    ↓
+                                      Source purpose + source dates + all-item review
+                                                    ↓
+                                      Atomic supplier/evidence/questions/handoff save
+                                                    ↓
+                                      Qualification → permitted Outreach → comparison
+                                                    ↓
+                                      Buyer retains commercial authority
+```
+
+Collection completion describes the admitted queue, not market completeness. A job that used its last allowed request can still be complete if every item was inspected. Failed or discarded items remain partial even after other work succeeds. Late results cannot be marked inspected or published.
+
+Retained indexed pages are rechecked against current profile permission, version and check freshness. Fresh reads are new case evidence with their own observation date and exact permission binding; old index snapshot/company bindings cannot simply be copied. A canonical company ID survives a fresh read only when its structured company identity still matches. Directory entries remain leads until supplier-owned identity evidence is inspected.
+
+Private evidence retains a separately recorded creation time and source observation date. An omitted source date remains unknown, including through the desktop evidence forms. Recorded answers with stale, absent or wrong-purpose support become `needs_review` in current views while their historical resolution remains stored. Before live use, review older evidence whose source date may have been automatically set by earlier software; the original source date cannot be reconstructed from the save time alone.
+
+Regulated claims use source-purpose policy v4. Pending work under an older policy is fenced before model/tool execution; the prior evidence and usage remain saved for a newly reviewed investigation. Combined purposes require a source role applicable to all purposes or separate evidence/questions; adding “portfolio” cannot extend licence/certification freshness. The same complete final review, case permissions, cumulative usage and atomic handoff controls remain. This repairs implementation behavior within Master Proposal v1.9 / Research core v1.4; their locked source bytes remain unchanged.
+
+Current visual reference: [`../five-agents-concepts.html`](../five-agents-concepts.html). Detailed current architecture and live-operation gates: [implementation reference](reviews/2026-10-18-market-research-refactor-implementation/index.html). Final audit and verification: `governance/implementation/market-research-final-audit-2026-10-18/`.

@@ -1,6 +1,6 @@
 # Saqr implementation status
 
-> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and final repair verification under `docs/governance/implementation/market-research-final-audit-2026-10-18/`. The final pass also preserves unknown source dates, checks complete collection outcomes, and fences older source-policy work. Earlier dated sections below describe their recorded baseline.
 
 Updated: 10 October 2026<br>
 Controlled source: `docs/reference/SAQR_MASTER_PROPOSAL_V1_6_2026-10-10.md`<br>

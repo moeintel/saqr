@@ -141,10 +141,18 @@ class SupplierIndex:
                 if len(hits)>=limit: break
         return hits
 
-    def document_current(self, document_id, content_hash):
-        row=self.database.fetch_one('''SELECT d.current,d.content_hash,s.active,s.profile_json FROM index_documents d
+    def document_current(self, document_id, content_hash, *, require_current_check=False):
+        row=self.database.fetch_one('''SELECT d.current,d.content_hash,d.document_json,s.active,s.profile_json FROM index_documents d
             JOIN index_sources s ON s.id=d.source_id AND s.version=d.source_version WHERE d.id=?''',(document_id,))
-        return bool(row and row['current'] and row['active'] and row['content_hash']==content_hash and read_json(row['profile_json'])['permission']=='permitted')
+        current=bool(row and row['current'] and row['active'] and row['content_hash']==content_hash and read_json(row['profile_json'])['permission']=='permitted')
+        if not current or not require_current_check:return current
+        document=read_json(row['document_json']);profile=read_json(row['profile_json'])
+        if document.get('archived') or not document.get('checked_at'):return False
+        try:
+            checked=datetime.fromisoformat(document['checked_at'])
+            age=(datetime.now(UTC)-checked.replace(tzinfo=checked.tzinfo or UTC)).total_seconds()
+            return 0<=age<=profile['max_age_days']*86400
+        except (ValueError,TypeError):return False
 
     def rebuild(self):
         with self.database.transaction() as connection:

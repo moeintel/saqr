@@ -60,3 +60,11 @@ cd ../web && npm run check && npm test && npm run build
 ```
 
 Passing checks do not establish production readiness, research results, live supplier authority or faculty approval.
+
+## Market Research implementation invariants · final audit, 18 October 2026
+
+1. Keep collection and case research separate. Collection runs an explicit finite job, never a model or mailbox. Fixture collection and page reads require injected offline loaders; retired discovery clients and credentials cannot activate network search.
+2. A collection job is complete only when every admitted item is inspected. Check that before reporting exhausted allowances. Failed, discarded, interrupted or late work remains explained and partial; usage and deadlines never reset implicitly.
+3. Indexed pages must still have a current check under their reviewed source profile before readiness or handoff. Treat a fresh page read as new case evidence, keep its exact source permission/version, and reuse a canonical company ID only when the fresh structured identity matches.
+4. Preserve unknown source observation dates. Evidence creation time is not a source date. Undated/stale replies cannot close current questions; historical answers remain inspectable and show that review is needed. Combined regulated purposes must satisfy every applicable source-role rule and keep the short freshness limit. Pending work under an old source-policy version stops before execution and needs a newly reviewed investigation.
+5. Synchronize current behavior in `docs/architecture.md`, the affected research/team views of `five-agents-concepts.html`, the Settings explanation and the current implementation review. Preserve locked reference bytes, the other eight concept views, buyer authority and the five existing roles. Final audit evidence is in `docs/governance/implementation/market-research-final-audit-2026-10-18/`.

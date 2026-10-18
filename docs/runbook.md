@@ -139,3 +139,11 @@ Migration 002 is additive. Back up SQLite with its backup API, or stop both proc
 5. Interpretation, planning, searching and reading share the saved case ledger. Pauses, failures, retries and fresh plans do not reset usage. Review uncertain outcomes explicitly. Missing AED prices remain unknown. The seven-request photography example uses fixtures and establishes local workflow behavior only.
 
 The earlier external discovery adapters are retired. Executable Tavily/Brave clients are removed; legacy credentials cannot activate discovery. Owned-index source permissions, reviewed real cases, agreed quality/time/cost targets and reviewed pilot activation remain release gates. The 14 research categories are a menu, not validated coverage. No live mailbox, external spending or supplier contact was activated by this development.
+
+## Final audit operating notes · 18 October 2026
+
+- Use the source observation date when recording evidence. Leave it blank if unknown; the database records save time separately. An undated, stale or wrong-purpose reply cannot close a current research question.
+- Treat `needs_review` answers as historical information until suitable current evidence is linked. Viewing them does not rewrite the original stored resolution.
+- A collection job is `completed` only when all admitted queue items are inspected. Failed/discarded work stays `partial`; retry only eligible safe work after review. Finishing exactly at the request limit is valid completion.
+- A fresh page read cannot inherit an old company's canonical ID merely because its URL matches. Current source permission and the full evidence review still apply.
+- Before live operation, confirm older private evidence dates against original sources, complete the independent quality/cost/deployment checks, and obtain the explicit pilot and correspondence releases described in the [current implementation reference](reviews/2026-10-18-market-research-refactor-implementation/index.html).

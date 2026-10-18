@@ -277,3 +277,9 @@ Before live operation, the source owner must review real source permissions, sou
 Expanded current architecture, exact handovers and the owner/evidence checklist: [implementation review](docs/reviews/2026-10-18-market-research-refactor-implementation/index.html). Repair regressions and final checks: `docs/governance/implementation/market-research-fixes-2026-10-18/VERIFICATION.json`.
 
 The collection CLI requires an explicit saved job ID: `cd backend && uv run saqr-worker --mode collection --job-id <reviewed-job-id>`. It processes only that finite job; it is not a recurring scheduler. The default worker cannot run fixture jobs without an explicitly injected offline loader, so fixture demonstrations use the recorded evaluation harness. Job requests and controls require the Operator collection permission; researchers/reviewers can inspect the public index but cannot collect or release it.
+
+## Final Market Research audit · 18 October 2026
+
+The final pass closes additional completion, cached freshness, fresh-read identity, observation-date and combined-purpose edge cases. Missing source dates remain unknown; evidence save time no longer fills them. The existing evidence and lifecycle-cost forms accept an optional source observation date. Historical answers that no longer qualify remain visible as needing review. Older automatically dated private evidence needs source-date confirmation before live use; no historical dates were guessed or rewritten.
+
+`AGENTS.md`, `docs/architecture.md`, the research/team explanation and map views in `five-agents-concepts.html`, and the current implementation review reflect these rules. Locked proposal/core bytes and the other eight concept views are preserved. Final tests and the before/after record are under `docs/governance/implementation/market-research-final-audit-2026-10-18/`. Live-operation gates remain separate and unfulfilled by software tests.

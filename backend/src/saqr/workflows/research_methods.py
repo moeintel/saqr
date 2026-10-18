@@ -198,7 +198,7 @@ def prepare_records(repository, case_id, goal=""):
             (row.get('supplier_id'), origin)) if row.get('supplier_id') else None
         source = {'id': row['id'], 'url': row.get('source_uri') or '', 'title': row['source_label'],
             'text': row['passage'], 'type': 'historical_record' if historical else 'saved_record',
-            'retrieved_at': row.get('observed_at') or row['created_at'],
+            'retrieved_at': row.get('observed_at') or None,
             'content_hash': hashlib.sha256(row['passage'].encode()).hexdigest(),
             'evidence_status': row['evidence_status'], 'valid_until': row.get('valid_until'),
             'expired': expired(row.get('valid_until')), 'source_case_id': origin,
@@ -281,7 +281,7 @@ def refresh_answers(repository, case_id, state):
             except ValueError:source['expired']=True
         if source.get('index_document_id'):
             from saqr.storage.supplier_index import SupplierIndex
-            source['expired'] = source.get('expired',False) or not SupplierIndex(repository.database).document_current(source['index_document_id'],source.get('index_content_hash'))
+            source['expired'] = source.get('expired',False) or not SupplierIndex(repository.database).document_current(source['index_document_id'],source.get('index_content_hash'),require_current_check=source['type']=='page')
         if source['type'] in {'saved_record', 'historical_record', 'recorded_reply'}:
             evidence = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (source['id'],))
             if not evidence or not repository.allows_case(evidence['case_id']):
@@ -291,7 +291,7 @@ def refresh_answers(repository, case_id, state):
                 if evidence['confidentiality'] != 'reusable' or not origin or any(origin[key] != target[key] for key in ('category','jurisdiction')):
                     continue
             source.update(text=evidence['passage'], title=evidence['source_label'], url=evidence.get('source_uri') or '',
-                retrieved_at=evidence.get('observed_at') or evidence['created_at'],
+                retrieved_at=evidence.get('observed_at') or None,
                 evidence_status=evidence['evidence_status'], valid_until=evidence.get('valid_until'),
                 expired=expired(evidence.get('valid_until')) or evidence['evidence_status'] in {'superseded', 'contradicted'})
         retained.append(source)
@@ -321,18 +321,19 @@ def refresh_answers(repository, case_id, state):
             evidence = next((e for e in repository.evidence(case_id) if e['id'] == source_id
                 and e['supplier_id'] == question['supplier_id']), None) if source_id else None
             question['answer_supported'] = bool(evidence and source_check(answer_source(evidence),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']=='usable')
-            # An unsourced manually recorded answer is visible but remains unverified.
+            if not question['answer_supported']:question['status']='needs_review'
+            # Preserve the recorded resolution as history, never current support.
             if evidence and question['answer_supported'] and not any(s['id'] == evidence['id'] for s in state['sources']):
                 state['sources'].append({'id': evidence['id'], 'url': evidence.get('source_uri') or '',
                     'title': evidence['source_label'], 'text': evidence['passage'][:4000], 'type': 'recorded_reply',
-                    'retrieved_at': evidence.get('observed_at') or evidence['created_at'],
+                    'retrieved_at': evidence.get('observed_at') or None,
                     'content_hash': hashlib.sha256(evidence['passage'].encode()).hexdigest(),
                     'evidence_status': evidence['evidence_status'], 'valid_until': evidence.get('valid_until'),
                     'supplier_id': question['supplier_id']})
 
 
 def answer_source(evidence):
-    return {'type':'recorded_reply','text':evidence['passage'],'retrieved_at':evidence.get('observed_at') or evidence['created_at'],
+    return {'type':'recorded_reply','text':evidence['passage'],'retrieved_at':evidence.get('observed_at') or None,
             'valid_until':evidence.get('valid_until'),'evidence_status':evidence['evidence_status'],
             'source_family':evidence.get('source_family','supplier')}
 

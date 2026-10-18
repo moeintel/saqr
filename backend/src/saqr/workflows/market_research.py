@@ -14,7 +14,7 @@ from saqr.contracts.research import ResearchDecision, ResearchIntake, ResearchRe
 from saqr.storage.catalogue import Catalogue
 from saqr.workflows.research_intake import GUIDANCE, intake_request, apply_intake, area_conflicts
 from saqr.workflows.research_retrieval import select_passages
-from saqr.workflows.research_policy import policy_snapshot, candidate_checks, POLICY_VERSION
+from saqr.workflows.research_policy import policy_snapshot, candidate_checks, POLICY_VERSION, identifies
 from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.public_web import public_url
 from saqr.model_service.service import (
@@ -298,6 +298,8 @@ class ResearchFlow:
             stored_state=read_json(row['state_json'],{})
             if case['status'] == 'stopped': status, reason = 'stopped', 'The buyer stopped the case.'
             elif case['active_requirement_version'] != row['requirement_version']: status, reason = 'changed', 'The brief changed. Start a current investigation after reviewing the new requirements.'
+            elif (stored_state.get('source_policy') or {}).get('version')!=POLICY_VERSION:
+                status,reason='changed','Source policy changed. Start a current reviewed investigation; prior evidence and usage remain saved.'
             elif getattr(self.search,'local',False) and stored_state.get('discovery_mode')!='supplier_index':
                 status,reason='changed','Discovery mode changed. Start a current investigation; prior evidence and usage remain saved.'
             elif connection.execute("SELECT id FROM research_actions WHERE case_id=? AND status='running'", (case_id,)).fetchone():
@@ -397,22 +399,31 @@ class ResearchFlow:
                     source.setdefault('retrieved_at', utc_now())
                     source.update(id=new_id('source'), content_hash=hashlib.sha256(source['text'].encode()).hexdigest())
                     if kind in {'read', 'map'} and getattr(self.search, 'local', False):
-                        origin = next((s for s in state['sources'] if s['url'] == source['url'] and s.get('index_document_id')), None)
+                        for field in ('index_document_id','index_content_hash','index_supplier_id'):source.pop(field,None)
+                        origin = next((s for s in state['sources'] if s['url'] == source['url'] and (s.get('index_document_id') or s.get('source_profile_id'))), None)
                         if origin:
-                            for field in ('index_document_id','index_supplier_id','index_content_hash','discovery_route','source_family'):
+                            # A fresh page is new case evidence, not the previous index snapshot.
+                            for field in ('source_profile_id','source_profile_version','discovery_route','source_family'):
                                 source[field] = origin.get(field)
+                            if not source.get('source_profile_id') and origin.get('index_document_id'):
+                                binding=self.database.fetch_one('SELECT source_id,source_version FROM index_documents WHERE id=?',(origin['index_document_id'],))
+                                if binding:source['source_profile_id'],source['source_profile_version']=binding['source_id'],binding['source_version']
+                            same_identity=bool(source.get('supplier_name') and source['supplier_name']==origin.get('supplier_name')
+                                and urlsplit(source.get('supplier_website','')).hostname==urlsplit(origin.get('supplier_website','')).hostname)
+                            if same_identity:source['index_supplier_id']=origin.get('index_supplier_id')
                     source.setdefault('source_family','supplier')
                     if getattr(self.search,'local',False):source['fixture']=bool(self.search.fixture)
                     if kind in {'read','map'} and getattr(self.search,'local',False):
-                        from urllib.parse import urlsplit
                         host=urlsplit(source['url']).hostname
                         for profile in self.search.index.snapshot()['profiles']:
-                            if profile['permission']=='permitted' and profile['fixture']==self.search.fixture and host in set(profile['allowed_hosts'])|{urlsplit(u).hostname for u in profile['seed_urls']}:
+                            if not source.get('source_profile_id') and profile['permission']=='permitted' and profile['fixture']==self.search.fixture and host in set(profile['allowed_hosts'])|{urlsplit(u).hostname for u in profile['seed_urls']}:
                                 source['source_family']=profile['family']
                                 source['source_profile_id'],source['source_profile_version']=profile['id'],profile['version']
                                 break
                     previous = next((old for old in state['sources'] if old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type']), None)
                     if previous:
+                        if kind in {'read','map'} and getattr(self.search,'local',False):
+                            for field in ('index_document_id','index_content_hash','index_supplier_id'):previous.pop(field,None)
                         stable_id = previous['id']
                         previous.update(source)
                         previous['id'] = stable_id
@@ -809,7 +820,7 @@ class ResearchFlow:
             if not source or candidate.passage not in source['text']: raise ValueError('Candidate excerpt is not in the saved source')
             website = public_url(candidate.website)
             bound_record = bool(source.get('supplier_website') and public_url(source['supplier_website']) == website and source.get('supplier_name') == candidate.name)
-            if not bound_record and candidate.name.casefold() not in (source.get('title','') + ' ' + source['text']).casefold():
+            if not bound_record and not identifies(source.get('title','') + ' ' + source['text'],candidate.name):
                 raise ValueError('Supplier name is not stated in its retained source')
             if not bound_record and urlsplit(website).hostname != urlsplit(source['url']).hostname: raise ValueError('Ambiguous supplier identity; inspect its own source before saving this interpretation')
             claims = []

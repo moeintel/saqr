@@ -1,0 +1,49 @@
+{
+  "exact_request_limit": {
+    "first_status": "queued",
+    "requests": 2,
+    "final_status": "partial",
+    "reason": "Collection allowance exhausted: job request count",
+    "urls": [
+      {
+        "url": "https://supplier.example.com/",
+        "status": "inspected"
+      }
+    ]
+  },
+  "failed_url_completion": {
+    "first_status": "partial",
+    "last_status": "completed",
+    "failed_urls": 1,
+    "reason": "Bounded admitted queue inspected"
+  },
+  "current_check_removed": {
+    "before": "ready_for_qualification",
+    "index_freshness": "needs_refresh",
+    "after": "ready_for_qualification"
+  },
+  "identity_inherited_after_current_read": {
+    "old_name": "Example Studio",
+    "new_name": "New Studio",
+    "old_id": "index_supplier_9c8af34bab55493f",
+    "new_id": "index_supplier_9c8af34bab55493f"
+  },
+  "undated_answer": {
+    "status": "resolved",
+    "answer_supported": true
+  },
+  "semantic_purpose": {
+    "portfolio_license_90_days": {
+      "status": "usable",
+      "reason": "Source is eligible for this claim purpose; text support and qualification remain separate"
+    },
+    "compound_manufacturer_license": {
+      "status": "usable",
+      "reason": "Source is eligible for this claim purpose; text support and qualification remain separate"
+    },
+    "substring_entity": {
+      "status": "usable",
+      "reason": "Source is eligible for this claim purpose; text support and qualification remain separate"
+    }
+  }
+}

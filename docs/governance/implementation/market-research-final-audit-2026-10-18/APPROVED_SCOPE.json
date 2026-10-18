@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-18",
+  "baseline_commit": "c8d25a000c7e8beb880b6e75bf09afd5dde62af5",
+  "approval": "fix all , and double check all one last time audit yourselfm, and just push merge",
+  "scope": [
+    "Complete jobs only when every admitted item was inspected; check queue completion before exhausted allowances.",
+    "Check current index freshness before trusting retained indexed pages.",
+    "Treat fresh page reads as new case evidence; preserve source permissions without inheriting an unrelated canonical company ID.",
+    "Require source observation dates for current private evidence/answers; show stale or undated recorded resolutions as needing review.",
+    "Combine source-purpose rules conservatively; regulated claims retain the short freshness policy and correct subject matching.",
+    "Regression tests, current explanation/status documentation, complete checks, push and merge.",
+    "Synchronize AGENTS.md, docs/architecture.md and the four affected views in the self-contained five-agents-concepts.html; retain the other eight views.",
+    "Preserve unknown source dates when evidence is saved, and expose the existing observation-date input through the current evidence forms. No schema or historical-date rewrite.",
+    "Update only the current implementation-status pointer to the final audit; dated historical entries remain intact."
+  ],
+  "excluded": [
+    "Live source collection, paid calls, supplier contact or operating activation",
+    "New infrastructure, specialist roles, model promotion or research-method changes",
+    "Locked proposal, brand, navigation or export redesign",
+    "Preexisting unrelated untracked previews"
+  ],
+  "preserved_files": {
+    "backend/src/saqr/workflows/supplier_collection.py": "7689b29d39f6054d2b2ebb9546f9b2f16f4b8674a05f577a7559d819e858d348",
+    "backend/src/saqr/workflows/research_policy.py": "2e046dda64bd69d3885877a40ed945be61d8c19b178b22c3b21abd47792267ff",
+    "backend/src/saqr/workflows/research_methods.py": "1fafe252d6734bed7faad56d83cd273a9d9158d0d88f901437e68b8946823abb",
+    "backend/src/saqr/workflows/market_research.py": "368bb06f7edf5796f47807fe809f9171ca0b88015e4615b0393402a3d022f825",
+    "backend/src/saqr/storage/supplier_index.py": "5d0a6be5e9078b96be4b9352ae24bdd91e56dd86ccdfb22a7a3f0c29d1bb5d6f",
+    "backend/src/saqr/integrations/search/owned_index.py": "f9f7caccce8f153dd1302db9af8fc2d376327ec4e08605de69c61d0747dae2c9",
+    "web/src/agents/research-methods.js": "c8766c28c605191bc42e7682d87bcd0a2f0754869656bf443133edc954c6121d",
+    "web/src/agents/market-research-explanation.js": "4b3b7a628defc6c41e972a55eb006724bf92cdda5c4691e19b512dc36a43d9f0",
+    "README.md": "b6eab4a08e08aeac2b4eff6ddc0b24efdc2e8c79a9e52325199fce80af8c8513",
+    "docs/runbook.md": "43446072c8afda4136a1b0f957d4c6cc1bedca08984089194c9d32ba1cff82e0",
+    "docs/reviews/2026-10-18-market-research-loophole-review/index.html": "0b26d24725bf5e028fbf5d6cdb5e6f42e2ba96662d04b30022602a3603ef430d",
+    "docs/reviews/2026-10-18-market-research-refactor-implementation/index.html": "ad932fa31b457c9b80cbc1eb265a901f9fabca89586d82d5edb6e3d72d880da3",
+    "tests/integration/test_research_methods.py": "6f939314da797d5ddaa7a77249a41a7e00c96b8dd5b31b1e7ad9adac02962e89",
+    "AGENTS.md": "c9fc882526ed396065dde0fb006180a16654d3516eb2cd9497da076b4558c078",
+    "docs/architecture.md": "2ab9b522c8df046dd4211e1fd55c000560480a8ee8fb99058dcee61f72d21e88",
+    "five-agents-concepts.html": "f2ff2581733742be79b94df4ba6b25c3bf23f3dfb4e6641ba3007779a4f48533",
+    "backend/src/saqr/storage/repository.py": "fa2a77833d43b0fae14ddcbfeb77d9c61948ca01a2313d3342b48cecdd3ba9c8",
+    "web/src/cases/workspace.js": "4ff037cc5175b14d441e34e301a2a95589005191803c4dfaf39bd0b1b1a58e3b",
+    "web/src/app.js": "90474dfbe398d92f9ec8bfc0d8553f5912dd14a5dd340582ce43048496632079",
+    "docs/implementation-status.md": "461fcfcc341e0fe46c4d5058d0bc35b15ac975a909e445611d2ad9ab612b32cd"
+  },
+  "additional_user_direction": "also ensure that agents ocument and archicitire html on the main repostiry is updated and reflecting all this"
+}
