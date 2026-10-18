@@ -1,0 +1,69 @@
+{
+  "status": "All five engineering waves complete; required checks passed; live operations disabled",
+  "baseline_commit": "81624cf41a2e0e9ea7dd1d418abd673cbb50088e",
+  "branch": "codex/automatic-wider-web-discovery",
+  "waves": [
+    {
+      "id": "W1",
+      "title": "Prove automatic acquisition and freeze the recipe",
+      "engineering": "implemented",
+      "live": "disabled; real acquisition/independent evaluation deferred under explicit instruction"
+    },
+    {
+      "id": "W2",
+      "title": "Add durable work, accounting and source admission",
+      "engineering": "implemented",
+      "live": "disabled; real acquisition/independent evaluation deferred under explicit instruction"
+    },
+    {
+      "id": "W3",
+      "title": "Implement both automatic discovery lanes and current checks",
+      "engineering": "implemented",
+      "live": "disabled; real acquisition/independent evaluation deferred under explicit instruction"
+    },
+    {
+      "id": "W4",
+      "title": "Connect desktop controls and preserve research handoffs",
+      "engineering": "implemented",
+      "live": "disabled; real acquisition/independent evaluation deferred under explicit instruction"
+    },
+    {
+      "id": "W5",
+      "title": "Audit, evaluate, synchronize and stage release",
+      "engineering": "implemented",
+      "live": "disabled; real acquisition/independent evaluation deferred under explicit instruction"
+    }
+  ],
+  "live_operations": "disabled",
+  "automatic_discovery_inputs": "Reviewed recipe and finite limits only; no archive files",
+  "production_providers": [],
+  "source_authority": {
+    "master": "1.10",
+    "component": "1.5",
+    "lock": "docs/governance/reference-v1.10/SOURCE_LOCK.json"
+  },
+  "remaining_before_live": [
+    "Separately permitted real catalogue/content acquisition proof",
+    "Independent real supplier pool and equal-budget route comparison",
+    "Actual source permissions, known prices and finite budgets",
+    "Runtime model validation and target backup/restore/operation rehearsal",
+    "Separate Release Owner activation of small supervised pilot"
+  ],
+  "preserved": "PRESERVATION.json; CONCEPT_VIEWS_PRESERVED.json",
+  "optional_excluded": [
+    "Continuous scheduled recrawling/recurring job creation",
+    "Automatic discovery jobs triggered by every private buyer request",
+    "Arabic or other category/geography/language release",
+    "Whole-web or full archive content indexing",
+    "Commercial/hidden search provider, search-results scraping or a browser/CAPTCHA fallback",
+    "Extra specialist agents, new database server, queue platform or workflow framework",
+    "Learned ranking, embeddings/rerankers, model routing/training or changes to formal ACC assessments",
+    "Branding, navigation redesign or mobile/tablet work",
+    "Regenerating PDF/PPT before editable design approval",
+    "Supplier contact, paid calls, live activation, commit/push/merge during this planning task"
+  ],
+  "verification": "VERIFICATION.json",
+  "live_acceptance": "Pending separately permitted real acquisition proof, independent quality/cost and target release rehearsal",
+  "current_cleanup_verification": "docs/governance/implementation/automatic-discovery-cleanup-2026-10-18/VERIFICATION.json",
+  "current_architecture": "docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html"
+}

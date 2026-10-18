@@ -90,7 +90,7 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
 test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md',import.meta.url));
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md',import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
@@ -112,7 +112,7 @@ test('Market Research explanation is inline, access-controlled and separates cur
   const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
   assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  assert.match(html,/Master Proposal v1.9 locks the approved design/);
+  assert.match(html,/Master Proposal v1.10 locks the approved design/);
   assert.match(html,/How it works technically/);
   assert.match(html,/Marketing &amp; Media is the first pilot/);
   assert.match(html,/Local supplier discovery requires an area/);
@@ -183,15 +183,15 @@ test('owned supplier controls show usage and review increases without resetting 
 });
 
 
-test('invalid archive JSON stays in the form with a visible error and no write',()=>{
+test('invalid source configuration JSON stays in the form with a visible error and no write',()=>{
   let writes=0,notice=null;
-  const values={source_id:'hub',max_requests:'100',max_bytes:'20971520',fixture:'true',archive_manifest:'{invalid'};
+  const values={supplier_index:'{invalid',reason:'Keep invalid source draft'};
   class TestFormData {constructor(){return Object.entries(values);}}
-  const form={dataset:{settingsForm:'collection-job'},querySelector(){return notice;},prepend(value){notice=value;}};
-  const context=vm.createContext({document:{createElement(){return {dataset:{},setAttribute(){},focus(){this.focused=true;}};}},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],FormData:TestFormData,crypto:{randomUUID:()=> 'test'},api:new Proxy({}, {get(){writes++;throw Error('Unexpected API access');}})});
+  const form={dataset:{settingsForm:'configuration'},querySelector(){return notice;},prepend(value){notice=value;}};
+  const context=vm.createContext({document:{createElement(){return {dataset:{},setAttribute(){},focus(){this.focused=true;}};}},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],configurationPayload,SyntaxError,FormData:TestFormData,crypto:{randomUUID:()=> 'test'},api:new Proxy({}, {get(){writes++;throw Error('Unexpected API access');}})});
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
-  vm.runInContext(source+'\nstate.administration={supplier_index:{config_id:"cfg"}};this.submit=handleSettingsFormSubmit;',context);
+  vm.runInContext(source+'\nstate.administration={configurations:[{status:"active",config:{}}]};this.submit=handleSettingsFormSubmit;',context);
   context.submit({preventDefault(){},target:form});
   assert.match(notice.textContent,/Invalid JSON/);assert.equal(notice.focused,true);
-  assert.equal(values.archive_manifest,'{invalid');assert.equal(writes,0);
+  assert.equal(values.supplier_index,'{invalid');assert.equal(writes,0);
 });

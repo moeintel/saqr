@@ -21,6 +21,12 @@ class SupplierIndexAdapter:
         state=read_json(row['state_json']) if row else {}
         if (state.get('location') and area_conflicts(config.area,state['location'])) or (state.get('category_group') and state['category_group']!=config.category):
             return {'sources':[],'links':[],'credits':0,'coverage':self.index.snapshot()['coverage'],'notice':'The owned index has no validated coverage for this purchase or area.'}
+        snapshot=self.index.snapshot()
+        coverage=dict(snapshot['coverage'])
+        latest=next((j for j in snapshot['jobs'] if bool(j['input'].get('fixture'))==self.fixture),None)
+        if latest:
+            coverage['recent_collection']={'job_id':latest['id'],'status':latest['status'],'updated_at':latest['updated_at'],
+                'usage':latest['usage'],'coverage':latest['state'].get('coverage',{}),'reason':latest['reason']}
         hits=self.index.search(query,category=config.category,area=config.area,language=config.language,fixture=self.fixture)
         sources=[]
         for hit in hits:
@@ -30,12 +36,13 @@ class SupplierIndexAdapter:
             sources.append({'url':hit['url'],'title':hit['title'],'text':hit['text'] if current else hit['passage'],'locator':hit['locator'],
                 'type':'page' if current else 'search_excerpt','extractor':hit['extractor'],
                 'retrieved_at':hit['checked_at'] if current else hit['captured_at'],'captured_at':hit['captured_at'],'checked_at':hit['checked_at'],
+                'discovery':hit.get('discovery',{}),'scope_hint':hit.get('scope_hint',''),'service_area_evidence':hit.get('service_area_evidence',''),
                 'source_profile_id':hit['source_id'],'source_profile_version':hit['source_version'],
                 'index_supplier_id':hit['supplier_id'],'index_document_id':hit['id'],'index_content_hash':hit['content_hash'],
                 'source_family':hit['family'],'discovery_route':hit['route'],'freshness':hit['freshness'],
                 'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture']})
         return {'sources':sources,'links':[h['url'] for h in hits],'credits':0,
-                'coverage':self.index.snapshot()['coverage'],
+                'coverage':coverage,
                 'notice':'Owned index search. Retained page dates and claim-specific evidence rules apply; qualification remains separate.' if hits else 'No indexed matches in the selected pilot scope. Coverage is incomplete.'}
 
     def seed_links(self):

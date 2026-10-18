@@ -25,7 +25,7 @@ import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
-import {resolveSettingsRoute, configurationPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
+import {resolveSettingsRoute, configurationPayload, collectionJobPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261017-command-final";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
@@ -1597,6 +1597,7 @@ async function handleSettingsAction(control) {
     const c=settingsDialogContext.category;
     reviewSettingsChange({title:'Remove unused category',detail:'Only this unused category is removed. Recorded cases and artwork are retained.',rows:[['Category',c.name,'Removed']],operation:()=>api.removeCategory(c.id,c.version)});return;
   }
+  if(action==='collection-items') {const items=await api.collectionItems(id,Number(control.dataset.offset||0));openSettingsDialog('collection-items',{id,items});return;}
   if(action==='collection-job') {openSettingsDialog('collection-job');return;}
   if(action==='collection-control') {
     const step=control.dataset.step;
@@ -1645,7 +1646,7 @@ function handleSettingsFormSubmit(event) {
       const form=event.target;
       let notice=form.querySelector('[data-settings-error]');
       if(!notice){notice=document.createElement('p');notice.dataset.settingsError='true';notice.setAttribute('role','alert');form.prepend(notice);}
-      notice.textContent=error instanceof SyntaxError?'Invalid JSON. Correct the source configuration or archive manifest, then try again.':error.message;
+      notice.textContent=error instanceof SyntaxError?'Invalid JSON. Correct the source configuration, then try again.':error.message;
       notice.tabIndex=-1;notice.focus();
     }
 }
@@ -1662,9 +1663,10 @@ function handleSettingsSubmit(form) {
     });return;
   }
   if(kind==='collection-job') {
-    const configId=state.administration.supplier_index?.config_id;
-    const payload={source_id:values.source_id,expected_config_id:configId,request_key:crypto.randomUUID(),max_requests:Number(values.max_requests),max_bytes:Number(values.max_bytes),fixture:values.fixture==='true',archive_manifest:JSON.parse(values.archive_manifest||'[]')};
-    reviewSettingsChange({title:'Review bounded collection',detail:'Only the selected source and finite allowance are queued. The collection worker runs it separately.',rows:[['Source',values.source_id,values.source_id],['Request limit','No new job',values.max_requests],['Byte limit','No new job',values.max_bytes]],operation:()=>api.startCollection(payload)});return;
+    const index=state.administration.supplier_index||{},config=index.configuration||{};
+    const payload=collectionJobPayload(values,index,crypto.randomUUID());
+    const source=index.profiles.find(p=>p.id===payload.source_id),automatic=payload.mode==='automatic_wider_web';
+    reviewSettingsChange({title:'Review bounded discovery',detail:'Archive pages are selected automatically for wider-web recipes. The collection worker processes only this saved finite job. Supplier correspondence stays separate.',rows:[['Source recipe',source.label,source.label],['Collection type','No new job',automatic?'Automatic wider-web discovery':'Trusted source update'],['Scope',`${config.purchase||'event photography'} · ${config.area||'Dubai'}`,`${config.purchase||'event photography'} · ${config.area||'Dubai'}`],['Request limit','No new job',values.max_requests],['Response byte limit','No new job',values.max_bytes]],operation:()=>api.startCollection(payload)});return;
   }
   if(kind==='collection-increase') {
     const job=state.administration.supplier_index.jobs.find(j=>j.id===context.id);

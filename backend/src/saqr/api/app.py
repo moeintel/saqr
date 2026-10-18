@@ -625,6 +625,10 @@ def create_app(
     def collection_job(job_id: str):
         return SupplierCollection(database).job(job_id)
 
+    @app.get('/api/settings/research-index/jobs/{job_id}/items')
+    def collection_items(job_id: str,offset: int=Query(0,ge=0,le=100000),limit: int=Query(50,ge=1,le=100)):
+        return SupplierCollection(database).items(job_id,offset=offset,limit=limit)
+
     @app.post('/api/settings/research-index/jobs/{job_id}/control')
     def control_collection_job(request: Request,job_id: str,payload: CollectionControl):
         return SupplierCollection(database).control(job_id,payload.action,actor=request.state.principal.id,reason=payload.reason,max_requests=payload.max_requests,max_bytes=payload.max_bytes)

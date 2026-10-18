@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2026-10-18T17:28:20.761211+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "command": "uv run --directory backend pytest",
+      "passed": 683,
+      "failed": 0,
+      "log": "backend.log"
+    },
+    {
+      "command": "Focused automatic discovery, accounting, reader and access regressions",
+      "passed": 61,
+      "failed": 0,
+      "log": "focused.log"
+    },
+    {
+      "command": "Additional role/configuration/cleanup regressions",
+      "passed": 15,
+      "failed": 0,
+      "log": "extra_access.log"
+    },
+    {
+      "command": "cd web && npm run check",
+      "status": "passed",
+      "log": "web_check.log"
+    },
+    {
+      "command": "cd web && npm test",
+      "passed": 480,
+      "failed": 0,
+      "log": "web_test.log"
+    },
+    {
+      "command": "cd web && npm run build",
+      "status": "passed",
+      "log": "web_build.log"
+    },
+    {
+      "command": "Desktop Chromium at 1440 and 1280 px, four maps/explanations, five expanded live gates, review/cancel/queue/readonly receipts/paging",
+      "passed": 11,
+      "page_errors": 0,
+      "evidence": "DESKTOP_QA.json"
+    }
+  ],
+  "data_class": "Offline injected inputs and isolated temporary databases; no real source acquisition, model call or supplier contact",
+  "live_state": {
+    "existing_configuration_checked_read_only": true,
+    "flags": {
+      "enabled": false,
+      "public_read": false,
+      "collection": false,
+      "live_approved": false,
+      "automatic_discovery.enabled": false
+    },
+    "external_actions": "disabled",
+    "real_database_migrated": false,
+    "deployment_performed": false
+  },
+  "warnings": [
+    "Existing Starlette/httpx testclient deprecation",
+    "Packaged tld codecs.open deprecation"
+  ],
+  "claim_limits": [
+    "No independently measured real supplier quality or full operating cost",
+    "No live endpoint compatibility proof",
+    "Target deployment/model/restore acceptance and separate release remain pending"
+  ]
+}

@@ -62,6 +62,40 @@ class SupplierIndex:
             raise ValueError('Source access has not been permitted')
         return profile
 
+    @staticmethod
+    def admission_version(profile, recipe):
+        return hashlib.sha256(json_text([profile.id,profile.version,recipe.version,recipe.public_site_rule,
+            recipe.public_site_basis,recipe.deny_hosts]).encode()).hexdigest()
+
+    def public_admission(self, url, *, source_id=None, source_version=None, fixture=False, connection=None):
+        """Recheck automatic-source permission for both collection and case reuse."""
+        _,config=self.configuration(connection)
+        query="SELECT profile_json FROM index_sources WHERE active=1 AND json_extract(profile_json,'$.kind')='automatic_wider_web' AND json_extract(profile_json,'$.fixture')=?"
+        rows=connection.execute(query,(int(fixture),)).fetchall() if connection else self.database.fetch_all(query,(int(fixture),))
+        automatic=next((SourceProfile.model_validate(read_json(r['profile_json'])) for r in rows
+            if read_json(r['profile_json']).get('permission')=='permitted' and all(read_json(r['profile_json'])[k]==getattr(config,k) for k in ('category','area','language'))),None)
+        bound=self.profile(source_id,connection,version=source_version) if source_id else None
+        if automatic is None:return None
+        profile=bound or automatic
+        if profile.fixture!=fixture:raise ValueError('Public source data class changed')
+        host=urlsplit(url).hostname.encode('idna').decode('ascii');recipe=config.automatic_discovery
+        if any(host==deny or host.endswith('.'+deny) for deny in recipe.deny_hosts):
+            raise ValueError('Public source denied by current automatic-source rule')
+        named=profile.named_hosts
+        if host not in named and (recipe.public_site_rule!='public_sites_with_exceptions' or not recipe.public_site_basis.strip()):
+            raise ValueError('Public source needs a current access decision')
+        return {'source_profile_id':profile.id,'source_profile_version':profile.version,
+            'admission_version':self.admission_version(profile,recipe)}
+
+    def admission_current(self, document, profile, *, connection=None):
+        binding=(document.get('discovery') or {}).get('admission_version')
+        if not binding:return True
+        try:
+            current=self.public_admission(document['url'],source_id=profile['id'],source_version=profile['version'],
+                fixture=profile['fixture'],connection=connection)
+            return bool(current and current['admission_version']==binding)
+        except ValueError:return False
+
     def publish(self, source_id, document, *, connection=None, source_version=None):
         document = PublicDocument.model_validate(document)
         if connection is None:
@@ -73,15 +107,15 @@ class SupplierIndex:
         for value in [document.captured_at,document.checked_at]:
             if value and datetime.fromisoformat(value).replace(tzinfo=datetime.fromisoformat(value).tzinfo or UTC) > now:
                 raise ValueError('Source dates cannot be in the future')
-        host = urlsplit(document.url).hostname
-        trusted_hosts = set(profile.allowed_hosts) | {urlsplit(u).hostname for u in profile.seed_urls}
+        host = urlsplit(document.url).hostname.encode('idna').decode('ascii').lower()
+        trusted_hosts = profile.named_hosts
         if document.family in {'issuer','manufacturer','register','association'} and (document.family != profile.family or host not in trusted_hosts):
             raise ValueError('Source authority must match the reviewed source profile and host')
         digest = hashlib.sha256(json_text([document.text,document.original_text,document.archived,document.family,document.extractor,document.supplier_name,document.supplier_website,[f.model_dump() for f in document.facts]]).encode()).hexdigest()
         existing = connection.execute('SELECT id FROM index_documents WHERE source_id=? AND source_version=? AND url=? AND content_hash=?',
             (profile.id,profile.version,document.url,digest)).fetchone()
         if existing:
-            connection.execute('UPDATE index_documents SET current=0 WHERE source_id=? AND url=?',(profile.id,document.url))
+            connection.execute('UPDATE index_documents SET current=0 WHERE source_id=? AND url=? AND archived=?',(profile.id,document.url,int(document.archived)))
             previous=read_json(connection.execute('SELECT document_json FROM index_documents WHERE id=?',(existing['id'],)).fetchone()[0])
             document.captured_at=previous['captured_at']
             # A repeat check can update access time, never the content's effective date.
@@ -89,7 +123,7 @@ class SupplierIndex:
             return existing['id']
         supplier_id = None
         if document.supplier_name:
-            if urlsplit(document.supplier_website).hostname != host:
+            if urlsplit(document.supplier_website).hostname.encode('idna').decode('ascii').lower() != host:
                 raise ValueError('Supplier identity needs its own website source; directory names remain leads')
             identity = hashlib.sha256(json_text([document.supplier_name.casefold(),host,profile.fixture]).encode()).hexdigest()
             row = connection.execute('SELECT id FROM index_suppliers WHERE identity_key=?',(identity,)).fetchone()
@@ -98,7 +132,7 @@ class SupplierIndex:
                 connection.execute('INSERT INTO index_suppliers VALUES (?,?,?,?,?,?,?)',
                     (supplier_id,document.supplier_name,document.supplier_website,identity,'site_bound',int(profile.fixture),utc_now()))
         document_id = new_id('index_document')
-        connection.execute('UPDATE index_documents SET current=0 WHERE source_id=? AND url=?',(profile.id,document.url))
+        connection.execute('UPDATE index_documents SET current=0 WHERE source_id=? AND url=? AND archived=?',(profile.id,document.url,int(document.archived)))
         connection.execute('INSERT INTO index_documents VALUES (?,?,?,?,?,?,?,?,?,?,?)',
             (document_id,profile.id,profile.version,supplier_id,document.url,digest,json_text(document.model_dump()),
              int(document.archived),int(profile.fixture),1,utc_now()))
@@ -131,7 +165,7 @@ class SupplierIndex:
                 if row['id'] in seen: continue
                 seen.add(row['id'])
                 doc=read_json(row['document_json']); profile=read_json(row['profile_json'])
-                checked=doc.get('checked_at')
+                checked=doc.get('checked_at') if self.admission_current(doc,profile) else None
                 age=(datetime.now(UTC)-datetime.fromisoformat(checked).replace(tzinfo=datetime.fromisoformat(checked).tzinfo or UTC)).total_seconds()/86400 if checked else None
                 hits.append({**doc,'id':row['id'],'supplier_id':row['supplier_id'], 'passage':row['passage'],'locator':row['locator'],
                     'source_id':row['source_id'],'source_version':row['source_version'],'content_hash':row['content_hash'],
@@ -147,7 +181,7 @@ class SupplierIndex:
         current=bool(row and row['current'] and row['active'] and row['content_hash']==content_hash and read_json(row['profile_json'])['permission']=='permitted')
         if not current or not require_current_check:return current
         document=read_json(row['document_json']);profile=read_json(row['profile_json'])
-        if document.get('archived') or not document.get('checked_at'):return False
+        if document.get('archived') or not document.get('checked_at') or not self.admission_current(document,profile):return False
         try:
             checked=datetime.fromisoformat(document['checked_at'])
             age=(datetime.now(UTC)-checked.replace(tzinfo=checked.tzinfo or UTC)).total_seconds()
@@ -167,8 +201,8 @@ class SupplierIndex:
         config_id,config=self.configuration()
         return {'config_id':config_id,'configuration':config.model_dump(mode='json'),
             'coverage':{'category':config.category,'purchase':config.purchase,'area':config.area,'language':config.language,'validated_live':False,
-                        'limitation':'Pilot scope only. Live coverage and quality require independent review.'},
+                        'limitation':'Pilot scope only. Archive selection is sampled; company service area, live coverage and quality require independent review.'},
             'profiles':[read_json(row['profile_json']) for row in self.database.fetch_all('SELECT profile_json FROM index_sources WHERE active=1')],
             'documents':self.database.fetch_one("SELECT count(*) AS count FROM index_documents d JOIN index_sources s ON s.id=d.source_id AND s.version=d.source_version WHERE d.current=1 AND d.fixture=0 AND s.active=1 AND json_extract(s.profile_json,'$.permission')='permitted'")['count'],
             'fixture_documents':self.database.fetch_one("SELECT count(*) AS count FROM index_documents d JOIN index_sources s ON s.id=d.source_id AND s.version=d.source_version WHERE d.current=1 AND d.fixture=1 AND s.active=1 AND json_extract(s.profile_json,'$.permission')='permitted'")['count'],
-            'jobs':[{**dict(row),'usage':read_json(row['usage_json']),'input':read_json(row['input_json'])} for row in self.database.fetch_all('SELECT id,source_id,status,reason,usage_json,input_json,created_at,updated_at FROM index_jobs ORDER BY rowid DESC LIMIT 20')]}
+            'jobs':[{**dict(row),'usage':read_json(row['usage_json']),'input':read_json(row['input_json']),'state':read_json(row['state_json'])} for row in self.database.fetch_all('SELECT id,source_id,status,reason,usage_json,input_json,state_json,created_at,updated_at FROM index_jobs ORDER BY rowid DESC LIMIT 20')]}

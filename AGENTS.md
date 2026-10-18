@@ -6,7 +6,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**. Saqr is the whole product. The five specialist roles remain. Their current names are Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent.
 
-The current locked proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md`. Its SHA-256 is recorded in `docs/governance/reference-v1.9/SOURCE_LOCK.json`. The brand authority is `brand/BRAND_LOCK.json`.
+The current locked proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md`. Its SHA-256 is recorded in `docs/governance/reference-v1.10/SOURCE_LOCK.json`. The brand authority is `brand/BRAND_LOCK.json`.
 
 ## Explicit approval before change
 
@@ -68,3 +68,20 @@ Passing checks do not establish production readiness, research results, live sup
 3. Indexed pages must still have a current check under their reviewed source profile before readiness or handoff. Treat a fresh page read as new case evidence, keep its exact source permission/version, and reuse a canonical company ID only when the fresh structured identity matches.
 4. Preserve unknown source observation dates. Evidence creation time is not a source date. Undated/stale replies cannot close current questions; historical answers remain inspectable and show that review is needed. Combined regulated purposes must satisfy every applicable source-role rule and keep the short freshness limit. Pending work under an old source-policy version stops before execution and needs a newly reviewed investigation.
 5. Synchronize current behavior in `docs/architecture.md`, the affected research/team views of `five-agents-concepts.html`, the Settings explanation and the current implementation review. Preserve locked reference bytes, the other eight concept views, buyer authority and the five existing roles. Final audit evidence is in `docs/governance/implementation/market-research-final-audit-2026-10-18/`.
+
+## Automatic discovery invariants · 18 October 2026
+
+1. Automatic jobs accept recipe/limits, never operator-selected archive files. Preserve legacy fixture/history records; no live manual archive fallback, retired discovery client or hidden provider.
+2. Keep every metadata, robots, archive and current-site attempt inside the finite job/window ledger. Known usage survives cancellation; uncertain reservations, frozen releases and sampled coverage survive restart.
+3. Bind each snapshot to its actual reviewed source profile and current admission. Archive dates remain historical; suffixes and configured scope are hints, never service-area proof or supplier authority.
+4. Keep source-policy v5, complete final review, case access and atomic specialist handoffs. Collection opens no model, private case or mailbox; queue mode creates no recurring jobs.
+5. Keep checked-in and runtime live controls disabled during this implementation. Independent live acquisition, labels, full costs, model validation and target deployment rehearsal remain release gates. Evidence: `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/`.
+
+## Automatic discovery cleanup invariants
+
+- Fence saved live manual-archive jobs at resume and execution; retaining their history does not authorize running them.
+- Respect the narrower of explicit job and recipe domain/page limits. Queue workers skip future-due work; retries retain status, headers, charges and the original deadline.
+- Keep generated selection and usage inspectable. Disposable caches may self-recover under current quota; canonical evidence and receipts must remain intact.
+- Current architecture/release checklist: `docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html`. Earlier plans and review pages are dated history. Verified precursor-preview backup is recorded in `docs/governance/implementation/automatic-discovery-cleanup-2026-10-18/RESIDUAL_FILES.json`.
+
+Search `backend/src`, `web/src`, active configuration and the current architecture first. Treat `docs/governance/**/before`, old source locks, dated prior reviews and legacy evaluation fixtures as historical evidence, never active implementation instructions.

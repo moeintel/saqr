@@ -4,7 +4,7 @@ import hashlib
 import re
 from saqr.storage.database import json_text
 
-POLICY_VERSION='research-sources-v4-2026-10-18'
+POLICY_VERSION='research-sources-v5-2026-10-18'
 
 
 def question_key(text):

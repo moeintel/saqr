@@ -1,6 +1,7 @@
 # Saqr operating and recovery runbook
 
-> Current Market Research implementation: owned public supplier index, finite collection worker and current evidence gates. Authority: Master Proposal v1.9 / Research core v1.4 (18 October 2026). See the [expanded implementation review](reviews/2026-10-18-market-research-refactor-implementation/index.html) and repair verification under `docs/governance/implementation/market-research-fixes-2026-10-18/`. Earlier dated sections below describe their recorded baseline.
+> Current Market Research implementation: automatic trusted-hub and wider-web acquisition from an approved recipe, finite collection jobs, dated public index and current evidence gates. Authority: Master Proposal v1.10 / Research core v1.5 (18 October 2026). [Implementation and live-release gates](reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html). Live operations remain disabled. Earlier dated sections record their historical baseline.
+
 
 ## Normal start
 
@@ -26,12 +27,12 @@
 
 ## Settings Center operation
 
-Settings has fifteen task pages grouped into **My workspace**, **Administration**, and **Research & evidence**. Its contextual sidebar replaces the sourcing rail while open. Search finds Settings capabilities; **Back to sourcing** returns to the originating destination or case. Direct links use `?view=settings&workspace=<personal|administration|academic>&section=<page>`. Legacy System links open **Operations & trace** with the same `case_id`; legacy research and section-anchor links retain their destination.
+Settings has eighteen task pages grouped into **Personal**, **Workspace**, and **Research**. The outer workspace navigation remains mounted; Settings keeps its own local page navigation. Search finds Settings capabilities; **Back to sourcing** returns to the originating destination or case. Direct links use `?view=settings&workspace=<personal|administration|academic>&section=<page>`. Legacy System links open **Operations & trace** with the same `case_id`; legacy research and section-anchor links retain their destination.
 
 1. **My workspace:** Appearance shows layout samples and Light/Dark choices. Reading & companion controls text size, motion and Mira/Rami. Profile & defaults sets the starting destination and reviews preference reset. Saves are per person; errors retain the previous saved choice.
 2. **People & access:** Inspect a member, change one responsibility or one visible case grant, then review before applying. Workspace Administrator does not inherit case visibility, recovery or commercial authority. The server prevents removal of the last administrator.
 3. **Operating configuration:** Prepare the existing fields and a reason, review the before/after, and create a draft. Operator validates it; Release Owner activates a validated version. Failed validation retains the draft and exact errors. Retention values record policy; they do not establish automated deletion.
-4. **Connections and release:** Inspect Model Service, discovery and mailbox status without secret entry. The authentic category remains event photography services in Abu Dhabi, UAE. Search and mailbox remain externally gated. Release & audit shows version history, release requirements and access decisions.
+4. **Connections and release:** Inspect Model Service, discovery and mailbox status without secret entry. The saved operating record remains event photography services in Abu Dhabi, UAE; the separately selected supplier-index development pilot is event photography serving Dubai in English. Neither silently changes older cases. Search and mailbox remain externally gated. Release & audit shows version history, release requirements and access decisions.
 5. **Operations & trace:** Choose a permitted case to inspect saved specialist actions, ACC interventions, outbox, model measurements and activity. Missing measurements remain unknown. Operator reviews recovery before running it. Buyer trace access does not grant administration access.
 
 Research overview, Architecture & agents, Data & reviewers, Experiment registry, Results & limitations and Source library expose the existing academic controls and source-linked evidence. The architecture is a read-only logical explanation. The Master Proposal is a citation with its full lock hash; methods/results use existing authenticated allowlisted artifact routes. No professor publication service is implied.
@@ -61,8 +62,8 @@ Migration 003 adds `authority_versions` and backfills version 1 from each existi
 ## Backup and restore
 
 1. Stop the API and worker so the backup is easy to reason about.
-2. Copy `var/saqr.db`, `var/documents/` and `var/mailbox/` together into a timestamped restricted backup directory.
-3. Restore those three paths together. Start the API, call `/api/health`, open several cases, and run `uv run pytest ../tests/recovery`.
+2. Use SQLite’s backup API for a consistent database snapshot, including committed WAL data. Save documents, mailbox, outbox and model-usage receipt files in the same coordinated restricted backup after writers stop. Do not copy only the main `.db` while a WAL is active.
+3. Restore the coordinated files into an isolated target with all external actions disabled. Apply migrations twice, run integrity and foreign-key checks, verify saved case/evidence/usage records, then rehearse recovery and authenticated roles before deployment.
 4. Keep the failed database until the cause and affected actions are understood.
 
 ## Failure handling
@@ -81,7 +82,7 @@ Code rollback uses the prior tested Git revision. Data migrations are forward-on
 
 ## External action boundary
 
-This repository is configured for a filesystem sandbox mailbox, with live search disabled and replay search available for tests. Do not add real mailbox/search credentials or contact suppliers without explicit authorization and a destination/mandate review.
+This repository keeps live collection, public reading and external actions disabled. Local owned-index search and injected replay fixtures are available under their permissions; a filesystem sandbox mailbox is separate from live correspondence. Do not add real mailbox/search credentials or contact suppliers without explicit authorization and a destination/mandate review.
 
 ## Upgraded workflow and drafting
 
@@ -147,3 +148,35 @@ The earlier external discovery adapters are retired. Executable Tavily/Brave cli
 - A collection job is `completed` only when all admitted queue items are inspected. Failed/discarded work stays `partial`; retry only eligible safe work after review. Finishing exactly at the request limit is valid completion.
 - A fresh page read cannot inherit an old company's canonical ID merely because its URL matches. Current source permission and the full evidence review still apply.
 - Before live operation, confirm older private evidence dates against original sources, complete the independent quality/cost/deployment checks, and obtain the explicit pilot and correspondence releases described in the [current implementation reference](reviews/2026-10-18-market-research-refactor-implementation/index.html).
+
+### Automatic wider-web discovery · approved implementation, 18 October 2026
+
+**Status:** Engineering implemented against injected offline inputs; live acquisition feasibility, independent supplier quality and full operating cost remain unmeasured. Live controls stay disabled. This successor records the approved implementation; prior locked references and exports remain intact.
+
+1. **Review and start:** An Operator chooses the existing event-photography / Dubai / English recipe, a permitted versioned source and finite known-price limits. No archive filename, offset, range or manifest is entered. Starting a buyer investigation never silently starts collection. A Release Owner must separately activate a validated configuration before any real traffic.
+2. **Find leads through two routes:** The same finite worker follows admitted observed links from reviewed hubs and venues, and fetches the Common Crawl release catalogue. It freezes a bounded recent candidate list, probes supported catalogues and seeks small byte windows in the sorted CDXJ jump index. An unavailable announced catalogue falls back only within that frozen list. Bounded stratified suffix sampling includes 20% keyword-free candidate capacity for neutral brands; a domain ending, language or configured scope is only a hint.
+3. **Inspect and check:** Bounded compressed catalogue blocks produce internal immutable capture records. Selected WARC ranges are decoded in supervised child processes with byte, record, time and monitored memory cutoffs. Target, date and available payload-digest headers must match; archive SHA-1 metadata and our compressed SHA-256 are distinct. Archive text keeps its capture date and remains a lead. Admitted current originals receive robots checks, public-address validation and their own check dates. Exact retained passages may support later service-area interpretation; scope hints do not prove coverage.
+4. **Save and account:** Additive migration 023 retains the existing database, queue and index. Every actual metadata, robots, archive and current-page attempt receives a durable reservation and receipt under the same job and maintenance window. Uncertain requests keep reservations. Known received usage settles even after cancellation. Publication, descendants and checkpoint commit atomically only under current source/configuration/lease controls. A capped immutable range cache never re-dates current pages; historical and current snapshots stay separate. Read-only selection details, failures and cutoffs are inspectable. Queue mode creates no recurring jobs and opens no case model or mailbox.
+5. **Use and hand over:** Local FTS5/BM25 searches permitted public passages; source-policy v5 fences older pending research. Collection provenance and admission bindings enter the existing review fingerprint. Market Research supplies potential suppliers, exact dated passages, limitations and unresolved questions under the same complete final-review and atomic handoff checks. It grants no qualification, contact, price or purchase authority.
+
+**Efficient class techniques:** focused collection, deterministic stratified exploration, conservative deduplication, lexical retrieval, source-linked context and restart checkpoints are used. No extra embedding model, vector service, model router or training is promoted without measured benefit.
+
+**Release work still required:** Run the separately permitted catalogue/content acquisition proof on real endpoints; measure useful non-hub current suppliers and complete request/byte/storage/infrastructure cost. Compare hubs-only, archive-only and combined routes against an independently labelled real supplier pool under equal limits. Review robots/source access, unresolved service areas, freshness, identity errors and coverage. Validate one runtime model, target backup restore/migrations, roles, monitoring and operating ownership. Then separately approve a small supervised pilot. Offline comparisons prove engineering paths only; they cannot establish precision, recall or market completeness. Supplier correspondence and commitments retain separate controlled-action gates and buyer authority.
+
+**Approval and evidence:** `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/APPROVED_SCOPE.json`; current verification and remaining gates are recorded alongside it. Formal research questions, ACC interventions, the 240-run study, five roles, brand and prior operating scope are preserved.
+
+### Disabled-first operation and recovery
+
+The checked-in `config/supplier-index-pilot.example.json` keeps enabled/public_read/collection/live_approved/automatic_discovery.enabled false. No runtime configuration is activated by this change. Review real prices, permission basis, recipe and deny exceptions through existing draft → validate → Release Owner activation before a separate pilot.
+
+Run the existing worker as `uv run --directory backend saqr-worker --mode collection --queued` only in a separately released environment. It processes Operator-approved saved jobs and creates no scheduled jobs; `--job-id` remains available. Offline fixture jobs are exercised through the injected test harness; the recorded queue worker never provides a network fallback for fixtures. Start one finite job from Settings → Connections → Supplier index; inspect generated selection, dates, receipts and cutoffs. Stop is immediate for future publication; received bytes still count. Resume does not clear usage or change the frozen release list. Unknown charges require reconciliation, not an allowance reset.
+
+Before deployment, stop workers and use SQLite's coordinated backup API; restore into an isolated target, apply migrations twice and check foreign-key/integrity results. Rollback application code only with a coordinated compatible backup: migration 023 is additive but an older writer cannot process new automatic job kinds. Keep canonical evidence and request receipts; the bounded derived cache may be discarded. No real database is modified by the repository tests.
+
+Current automatic-source admission is rechecked for indexed current pages, case page reads and final reuse. A changed public-site rule or deny exception invalidates the old admission; it cannot authorize a fresh read or handoff. Historical text remains inspectable as a dated lead under its retained source permission.
+
+## Automatic discovery · final cleanup
+
+The collection queue skips work whose saved due time has not arrived. Live manual-archive jobs are rejected at start, resume and execution; their history and usage remain retained. Explicit job domain/page ceilings can only narrow the frozen recipe. Catalogue services do not count as supplier domains. A rate-limit response retains its status and Retry-After header, receives a known usage receipt, and requires an explicit eligible retry within the original deadline and cumulative allowance. Invalid ranges cannot publish. Corrupt derived cache files are evicted and reacquired under the same budget; lowering the cache quota removes only disposable cached ranges, never canonical evidence or receipts.
+
+Current process/data flow and owner/evidence release checklist: [automatic discovery implementation](reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html#live). The separate case worker, Model Service, full final review and buyer-controlled commercial actions are unchanged.

@@ -1,0 +1,108 @@
+{
+  "recorded_at": "2026-10-18T17:26:01.083576+00:00",
+  "kind": "offline synthetic engineering comparison",
+  "network_requests": 0,
+  "resource_envelope": {
+    "max_requests": 500,
+    "max_response_bytes": 134217728
+  },
+  "synthetic_pool": [
+    "Acme",
+    "Amber",
+    "Bright"
+  ],
+  "results": [
+    {
+      "lane": "hubs_only",
+      "status": "completed",
+      "current_suppliers": [
+        "Amber"
+      ],
+      "synthetic_pool_hits": 1,
+      "synthetic_pool_size": 3,
+      "currently_checked_non_hub_suppliers": 0,
+      "requests": 4,
+      "response_body_bytes": 668,
+      "reserved_bytes": 0,
+      "fixture_cost_aed": "0",
+      "coverage": {},
+      "limit": "Bounded admitted queue inspected"
+    },
+    {
+      "lane": "archive_only",
+      "status": "completed",
+      "current_suppliers": [
+        "Acme",
+        "Amber",
+        "Bright"
+      ],
+      "synthetic_pool_hits": 3,
+      "synthetic_pool_size": 3,
+      "currently_checked_non_hub_suppliers": 2,
+      "requests": 17,
+      "response_body_bytes": 3375,
+      "reserved_bytes": 0,
+      "fixture_cost_aed": "0",
+      "coverage": {
+        "archived_leads": 3,
+        "candidate_rows_considered": 3,
+        "candidate_selection_limited": false,
+        "capture_rows_inspected": 6,
+        "catalogue_blocks_inspected": 5,
+        "current_pages": 3,
+        "cutoffs": [],
+        "denied_sources": 0,
+        "duplicates": 0,
+        "limitations": [
+          "Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.",
+          "Configured Dubai scope is a hint, not evidence of a supplier service area."
+        ],
+        "new_companies": 3
+      },
+      "limit": "All admitted automatic work inspected; sampled market coverage remains limited"
+    },
+    {
+      "lane": "combined",
+      "status": "completed",
+      "current_suppliers": [
+        "Acme",
+        "Amber",
+        "Bright"
+      ],
+      "synthetic_pool_hits": 3,
+      "synthetic_pool_size": 3,
+      "currently_checked_non_hub_suppliers": 2,
+      "requests": 19,
+      "response_body_bytes": 3633,
+      "reserved_bytes": 0,
+      "fixture_cost_aed": "0",
+      "coverage": {
+        "archived_leads": 3,
+        "candidate_rows_considered": 3,
+        "candidate_selection_limited": false,
+        "capture_rows_inspected": 6,
+        "catalogue_blocks_inspected": 5,
+        "current_pages": 4,
+        "cutoffs": [],
+        "denied_sources": 0,
+        "duplicates": 0,
+        "limitations": [
+          "Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.",
+          "Configured Dubai scope is a hint, not evidence of a supplier service area."
+        ],
+        "new_companies": 3
+      },
+      "limit": "All admitted automatic work inspected; sampled market coverage remains limited"
+    }
+  ],
+  "claim_limit": "Fixture hits show independent archive and combined paths run without manual files. No independent real precision/recall, useful market novelty, affordable infrastructure cost or live format compatibility is established. Prices are zero only because every input is injected offline.",
+  "live_acceptance": {
+    "status": "pending separate permission and release",
+    "required": [
+      "Real bounded catalogue/content acquisition proof and endpoint compatibility",
+      "Independent supplier pool and reviewed labels across the 8–12-case development slice",
+      "Equal-budget real hubs/archive/combined comparison; precision, recall, current non-hub novelty, failures and full operating cost",
+      "Target runtime/model, backup/restore, roles, monitoring and supervised pilot review"
+    ]
+  }
+}

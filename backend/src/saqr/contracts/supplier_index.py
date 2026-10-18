@@ -10,6 +10,56 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
 
+class AutomaticDiscovery(Strict):
+    enabled: bool = False
+    version: int = Field(default=1, ge=1)
+    recent_crawls: int = Field(default=2, ge=1, le=3)
+    suffixes: list[str] = Field(default_factory=lambda: ['ae', 'com', 'net', 'org'], min_length=1, max_length=8)
+    service_terms: list[str] = Field(default_factory=lambda: ['event photography', 'corporate photographer', 'conference photography'], min_length=1, max_length=30)
+    location_terms: list[str] = Field(default_factory=lambda: ['Dubai'], min_length=1, max_length=10)
+    public_site_rule: Literal['named_hosts_only', 'public_sites_with_exceptions'] = 'named_hosts_only'
+    public_site_basis: str = Field(default='', max_length=1000)
+    deny_hosts: list[str] = Field(default_factory=list, max_length=100)
+    catalogue_blocks: int = Field(default=64, ge=1, le=128)
+    candidates: int = Field(default=250, ge=1, le=500)
+    companies: int = Field(default=50, ge=1, le=100)
+    pages_per_company: int = Field(default=3, ge=1, le=10)
+    queue_items: int = Field(default=1000, ge=10, le=2000)
+    exploration_share: Decimal = Field(default=Decimal('0.20'), ge=Decimal('0.10'), le=Decimal('0.50'))
+    catalogue_bytes: int = Field(default=33554432, ge=1024, le=134217728)
+    archive_bytes: int = Field(default=33554432, ge=1024, le=134217728)
+    live_bytes: int = Field(default=67108864, ge=1024, le=268435456)
+    cache_bytes: int = Field(default=33554432, ge=0, le=67108864)
+
+    @field_validator('suffixes')
+    @classmethod
+    def suffix_names(cls, values):
+        import re
+        if any(not re.fullmatch(r'[a-z]{2,24}', v) for v in values):
+            raise ValueError('Use reviewed lowercase domain endings')
+        return list(dict.fromkeys(values))
+
+    @field_validator('service_terms', 'location_terms')
+    @classmethod
+    def phrases(cls, values):
+        values=list(dict.fromkeys(v.strip() for v in values))
+        if any(not 2 <= len(v) <= 200 for v in values):
+            raise ValueError('Discovery phrases must contain 2–200 characters')
+        return values
+
+    @field_validator('deny_hosts')
+    @classmethod
+    def hosts(cls, values):
+        from urllib.parse import urlsplit
+        return list(dict.fromkeys(urlsplit(public_url('https://' + v + '/')).hostname.encode('idna').decode('ascii') for v in values))
+
+    @model_validator(mode='after')
+    def access_basis(self):
+        if self.public_site_rule == 'public_sites_with_exceptions' and len(self.public_site_basis.strip()) < 10:
+            raise ValueError('New public sites need an explicit reusable access basis')
+        return self
+
+
 class IndexControl(Strict):
     enabled: bool = False
     public_read: bool = False
@@ -24,6 +74,7 @@ class IndexControl(Strict):
     window_bytes: int = Field(default=209715200, ge=1024, le=2147483648)
     storage_bytes: int = Field(default=2147483648, ge=1024, le=4294967296)
     permission_basis: str = Field(default='', max_length=1000)
+    automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
     maintenance_budget_aed: Decimal | None = Field(default=None,gt=0,le=1000,allow_inf_nan=False)
     request_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
@@ -42,7 +93,7 @@ class SourceProfile(Strict):
     id: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,100}$')
     version: int = Field(default=1, ge=1)
     label: str = Field(min_length=3, max_length=200)
-    kind: Literal['trusted_hub', 'wider_web_archive', 'supplier_site']
+    kind: Literal['trusted_hub', 'wider_web_archive', 'supplier_site', 'automatic_wider_web']
     family: Literal['supplier', 'directory', 'register', 'association', 'issuer', 'manufacturer'] = 'directory'
     permission: Literal['pending', 'permitted', 'withdrawn'] = 'pending'
     permission_basis: str = Field(default='', max_length=1000)
@@ -56,6 +107,12 @@ class SourceProfile(Strict):
     required_markers: list[str] = Field(default_factory=list,max_length=20)
     max_age_days: int = Field(default=30, ge=1, le=365)
     fixture: bool = False
+
+    @property
+    def named_hosts(self):
+        from urllib.parse import urlsplit
+        hosts=[*self.allowed_hosts,*(urlsplit(u).hostname for u in self.seed_urls)]
+        return {host.encode('idna').decode('ascii').lower() for host in hosts}
 
     @field_validator('seed_urls')
     @classmethod
@@ -72,7 +129,7 @@ class SourceProfile(Strict):
     def permission_recorded(self):
         if self.permission == 'permitted' and not self.permission_basis.strip():
             raise ValueError('Permitted sources need a recorded permission basis')
-        if self.kind == 'wider_web_archive' and self.family != 'directory':
+        if self.kind in {'wider_web_archive', 'automatic_wider_web'} and self.family != 'directory':
             raise ValueError('An archive is a discovery input, not an issuer or supplier authority')
         return self
 
@@ -99,6 +156,9 @@ class PublicDocument(Strict):
     extractor: str = Field(default='recorded-public-text-v1', max_length=100)
     archive_record_id: str = Field(default='',max_length=200)
     archive_content_hash: str = Field(default='',max_length=64)
+    discovery: dict = Field(default_factory=dict)
+    scope_hint: str = Field(default='', max_length=160)
+    service_area_evidence: str = Field(default='', max_length=1600)
     facts: list[PublicFact] = Field(default_factory=list, max_length=20)
 
     @field_validator('url')
@@ -112,6 +172,10 @@ class PublicDocument(Strict):
         if self.checked_at: datetime.fromisoformat(self.checked_at)
         if self.archived and self.checked_at:
             raise ValueError('An archive capture is not a current site check')
+        if self.service_area_evidence and self.service_area_evidence not in self.text:
+            raise ValueError('Service area evidence must be an exact retained passage')
+        if len(str(self.discovery)) > 12000:
+            raise ValueError('Discovery provenance exceeds its bound')
         for fact in self.facts:
             if fact.passage not in self.text or fact.value not in fact.passage:
                 raise ValueError('Public facts require their exact value and source passage')
@@ -137,6 +201,7 @@ class ArchiveEntry(Strict):
 
 
 class CollectionJob(Strict):
+    mode: Literal['source', 'automatic_wider_web'] = 'source'
     source_id: str
     expected_config_id: str
     request_key: str = Field(min_length=3, max_length=160)
@@ -148,6 +213,12 @@ class CollectionJob(Strict):
     seconds: int = Field(default=1800, ge=20, le=1800)
     fixture: bool = False
     archive_manifest: list[dict] = Field(default_factory=list, max_length=100)
+
+    @model_validator(mode='after')
+    def automatic_inputs(self):
+        if self.mode == 'automatic_wider_web' and self.archive_manifest:
+            raise ValueError('Automatic discovery selects archive records internally')
+        return self
 
     @field_validator('archive_manifest')
     @classmethod

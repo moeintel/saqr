@@ -1,0 +1,83 @@
+{
+  "recorded_at": "2026-10-18T17:16:19.494536+00:00",
+  "status": "passed",
+  "data_class": "Injected offline fixtures and isolated temporary databases; no live acquisition or supplier contact",
+  "checks": [
+    {
+      "command": "uv run --directory backend pytest",
+      "passed": 672,
+      "failed": 0,
+      "log": "backend.log"
+    },
+    {
+      "command": "uv run --directory backend pytest -c pyproject.toml ../tests/integration/test_automatic_supplier_discovery.py ../tests/integration/test_collection_request_accounting.py ../tests/security/test_automatic_discovery_access.py ../tests/unit/test_common_crawl_catalogue.py ../tests/integration/test_owned_research_flow.py ../tests/integration/test_research_final_audit.py -q",
+      "status": "passed",
+      "log": "focused.log"
+    },
+    {
+      "command": "uv run --directory backend pytest -c pyproject.toml ../tests/unit/test_common_crawl_catalogue.py ../tests/security/test_automatic_discovery_access.py -q",
+      "status": "passed independently of collection order",
+      "log": "isolated.log"
+    },
+    {
+      "command": "cd web && npm run check",
+      "status": "passed",
+      "log": "web_check.log"
+    },
+    {
+      "command": "cd web && npm test",
+      "passed": 477,
+      "failed": 0,
+      "log": "web_test.log"
+    },
+    {
+      "command": "cd web && npm run build",
+      "status": "passed",
+      "log": "web_build.log"
+    },
+    {
+      "command": "Desktop Chromium on 1440 and 1280 px, four concepts views, review/start/cancel, readonly receipts and paging",
+      "passed": 11,
+      "page_errors": 0,
+      "evidence": "DESKTOP_QA.json"
+    },
+    {
+      "command": "git diff --check; source/mirror hashes; protected baseline bytes; eight preserved concept views",
+      "status": "passed",
+      "evidence": [
+        "PRESERVATION.json",
+        "CONCEPT_VIEWS_PRESERVED.json",
+        "IMPLEMENTATION_FILES.json"
+      ]
+    }
+  ],
+  "live_operations": {
+    "checked_in_flags": {
+      "enabled": false,
+      "public_read": false,
+      "collection": false,
+      "live_approved": false,
+      "automatic_discovery.enabled": false
+    },
+    "existing_local_configuration_read_only_check": "Same five flags false; external_actions disabled. No runtime migration or configuration mutation performed.",
+    "release": "disabled"
+  },
+  "warnings": [
+    "Starlette/httpx testclient deprecation",
+    "Packaged tld codecs.open deprecation"
+  ],
+  "claim_limits": [
+    "No real endpoint acquisition compatibility, supplier precision/recall, live coverage or full infrastructure operating cost established",
+    "No deployment, target restore validation, model promotion, supplier messaging, recurring schedule or live activation",
+    "Previous PDF/PPT exports and locked references preserved"
+  ],
+  "audit_repairs": [
+    "Known received usage survives cancellation",
+    "Current and historical snapshots remain separate",
+    "Unavailable catalogues stay within frozen fallback candidates",
+    "Hub snapshots retain their own permission/version",
+    "Failed memory measurements kill and reap the child",
+    "Invalid parsed ranges cannot poison reusable cache",
+    "Current admission rules apply to index evidence, case reads and handoffs"
+  ]
+}

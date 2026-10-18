@@ -15,5 +15,37 @@
   "maintenance_budget_aed": null,
   "request_cost_aed": null,
   "mib_cost_aed": null,
-  "sources": []
+  "sources": [],
+  "automatic_discovery": {
+    "enabled": false,
+    "version": 1,
+    "recent_crawls": 2,
+    "suffixes": [
+      "ae",
+      "com",
+      "net",
+      "org"
+    ],
+    "service_terms": [
+      "event photography",
+      "corporate photographer",
+      "conference photography"
+    ],
+    "location_terms": [
+      "Dubai"
+    ],
+    "public_site_rule": "named_hosts_only",
+    "public_site_basis": "",
+    "deny_hosts": [],
+    "catalogue_blocks": 64,
+    "candidates": 250,
+    "companies": 50,
+    "pages_per_company": 3,
+    "queue_items": 1000,
+    "exploration_share": "0.20",
+    "catalogue_bytes": 33554432,
+    "archive_bytes": 33554432,
+    "live_bytes": 67108864,
+    "cache_bytes": 33554432
+  }
 }

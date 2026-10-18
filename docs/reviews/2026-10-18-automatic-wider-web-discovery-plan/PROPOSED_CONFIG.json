@@ -1,0 +1,69 @@
+{
+  "enabled": false,
+  "public_read": false,
+  "collection": false,
+  "live_approved": false,
+  "category": "Marketing & Media",
+  "purchase": "event photography",
+  "area": "Dubai",
+  "language": "en",
+  "automatic_discovery": {
+    "enabled": false,
+    "recipe_version": 1,
+    "recent_crawls": 2,
+    "catalogue_mode": "bounded_cdxj_blocks",
+    "service_terms": [
+      "event photography",
+      "corporate photographer",
+      "conference photography"
+    ],
+    "location_terms": [
+      "Dubai"
+    ],
+    "discovery_suffixes": [
+      "ae",
+      "com",
+      "net",
+      "org"
+    ],
+    "keyword_free_candidate_share": "0.20",
+    "new_public_origins": "requires approved reusable source rule; no implicit permission",
+    "limits": {
+      "status": "Proposed starting development limits; require measured W1 confirmation and explicit known prices before any live run.",
+      "latest_supported_crawls": 2,
+      "job_seconds": 1800,
+      "all_http_attempts": 500,
+      "response_body_bytes": 134217728,
+      "catalogue_body_bytes": 33554432,
+      "archive_body_bytes": 33554432,
+      "live_body_bytes": 67108864,
+      "catalogue_blocks": 64,
+      "jump_index_window_bytes": 65536,
+      "catalogue_line_bytes": 16384,
+      "compressed_cdx_block_bytes": 1048576,
+      "expanded_cdx_block_bytes": 8388608,
+      "cdx_lines_per_block": 10000,
+      "candidate_urls": 250,
+      "supplier_registered_domains": 50,
+      "pages_per_supplier_domain": 3,
+      "link_depth": 2,
+      "queue_items": 1000,
+      "keyword_free_candidate_share": 0.2,
+      "compressed_archive_range_bytes": 8388608,
+      "expanded_archive_bytes_per_checkpoint": 20971520,
+      "all_records_per_checkpoint": 100,
+      "runtime_cache_bytes": 33554432,
+      "memory_limit_mib": 512,
+      "notes": [
+        "Stage maxima also share the hard overall job/window request, byte and monetary limits. Unused stage allowance is not silently transferred.",
+        "Catalogue/data-service origins do not count as supplier companies; every one of their requests still consumes global resources.",
+        "Existing shared database/WAL storage guard is retained; runtime cache/temporary files have their own measured quota and admission check.",
+        "Record/queue/timeout/memory cutoffs produce explained partial coverage. Costs cannot be defaulted to zero when unknown.",
+        "The bytes above cap HTTP response bodies, including catalogue data; complete infrastructure/network overhead is measured separately.",
+        "Every maximum is a ceiling, not a promise that all ceilings can be reached together within the parent budget.",
+        "Do not silently increase the existing maintenance-window limits to make the recipe pass."
+      ]
+    }
+  },
+  "note": "Proposed configuration shape, not currently accepted by the live API. Prices, permission basis and a real reviewed budget must be supplied before activation."
+}

@@ -74,6 +74,19 @@ export function configurationPayload(values, base = {}) {
     },
   };
 }
+export function collectionJobPayload(values, index, requestKey) {
+  const config=index?.configuration||{};
+  const source=index?.profiles?.find(p=>p.id===values.source_id&&p.permission==='permitted');
+  if(!source||source.kind==='wider_web_archive')throw new Error('Choose a reviewed hub or automatic discovery recipe.');
+  const fixture=values.fixture==='true',automatic=source.kind==='automatic_wider_web';
+  if(fixture!==Boolean(source.fixture))throw new Error('Select the source’s recorded or offline data class.');
+  if(!fixture&&(!config.collection||!config.live_approved||!config.enabled))throw new Error('Live collection is disabled. Review the source and operating release first.');
+  if(!fixture&&automatic&&!config.automatic_discovery?.enabled)throw new Error('Automatic wider-web discovery is disabled.');
+  const requests=Number(values.max_requests),bytes=Number(values.max_bytes);
+  if(!Number.isInteger(requests)||requests<1||requests>1000||!Number.isInteger(bytes)||bytes<1024||bytes>524288000)throw new Error('Use finite whole-number collection limits.');
+  return {source_id:source.id,mode:automatic?'automatic_wider_web':'source',expected_config_id:index.config_id,request_key:requestKey,max_requests:requests,max_bytes:bytes,fixture};
+}
+
 export function academicRunPayload(values, allowedJobs = []) {
   const job = allowedJobs.find(j => j.key === values.job_key);
   if (!job) throw new Error('Choose an allowlisted research job.');
@@ -84,8 +97,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_9_2026-10-18.md',
-  sha256: '5ec6868d71b642195c82a81533d40c9add668dea36d49e401c2bd2e6cdcef9e5',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md',
+  sha256: '16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],

@@ -12,7 +12,7 @@ test('main concepts and agent instructions reflect final current controls',()=>{
   const html=readFileSync(new URL('five-agents-concepts.html',root),'utf8');
   const pages=JSON.parse(html.match(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]).pages;
   for(const key of ['research/map','research/explanation','team/map','team/explanation']){
-    assert.match(pages[key].html,/Current implementation · final audit/);
+    assert.match(pages[key].html,/Current implementation · automatic discovery/);
     assert.match(pages[key].html,/finite collection jobs/);
     assert.doesNotMatch(pages[key].html,/proposal v1\.7/i);
   }

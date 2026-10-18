@@ -44,3 +44,12 @@ Use `--embedding-path /absolute/local/model` and optionally `--reranker-path /ab
 No embedding/reranking model is promoted by the initial refactor. Promotion requires independently reviewed cases, source/condition fidelity and a bounded runtime/dependency approval. The formal ACC held-out protocol is unchanged.
 
 `acquisition_fixture.py --output /absolute/path/comparison.json` runs both collection routes against author-created public-page and archive fixtures. Run it from the backend environment (`uv run python ../evaluations/research/acquisition_fixture.py ...`). It compares hub-only documents with the added archive route, reports novel URLs and cumulative resource use, and checks original archive dates. It performs no network access and cannot establish independent supplier usefulness.
+
+
+Automatic wider-web discovery has a separate offline engineering comparison:
+
+```bash
+uv run --directory backend python ../evaluations/research/automatic_discovery_fixture.py
+```
+
+It reuses the injected synthetic integration corpus and production selector, blocks live sockets, and writes `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/EVALUATION.json`. Hubs-only, archive-only and combined runs share the 500-request / 128 MiB envelope. The three authored labels prove acquisition composition only; they are not independent real supplier labels, market precision/recall, endpoint compatibility or affordable live operating cost. The real equal-budget comparison remains a separately permitted release gate. The older acquisition fixture is preserved as a historical parser/route regression; operators do not supply archive files for new automatic jobs.
