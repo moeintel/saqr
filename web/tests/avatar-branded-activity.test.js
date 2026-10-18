@@ -1,13 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {renderAssistant} from '../src/components/assistant-presence.js';
 import {renderK2Brand} from '../src/components/k2-brand.js';
-import {PERSONAS,avatarTheme} from '../src/agents/personas.js';
+import {PERSONAS,avatarTheme,agentAvatar,personaDialog} from '../src/agents/personas.js';
 import {badgeAvatarTheme} from '../src/agents/badges.js';
 import {AGENTS,renderAgentHeader,renderAgentConversation} from '../src/agents/workspace.js';
 import {researchActionLabel,researchStep,renderResearch} from '../src/agents/research.js';
 const health={model_configured:true,model:'IFM/K2-Horizon-35B'};
 const data={title:'A question',description:'What does a brief include?',status:'active',suppliers:[],evidence:[],documents:[],requirements:{requirements:[]}};
+test('all workspace variants follow the selected identity while originals remain in badges, replies and the chooser',()=>{
+ assert.equal(new Set(PERSONAS.map(persona=>persona.workspaceSrc)).size,PERSONAS.length);
+ for(const persona of PERSONAS){
+  assert.ok(persona.workspaceSrc);assert.notEqual(persona.workspaceSrc,persona.src);
+  assert.ok(existsSync(new URL(`..${persona.workspaceSrc}`,import.meta.url)),`${persona.name} workspace asset exists`);
+  for(const agent of AGENTS){
+   const values={agent_personas:{[agent.stage]:persona.id}},before=structuredClone(values);
+   const workspace=agentAvatar(agent.stage,values,'workspace-photo');
+   assert.ok(workspace.includes(`src="${persona.workspaceSrc}"`));
+   assert.match(workspace,/data-avatar-edge="flat" style="--avatar-bottom-inset:0;/);
+   for(const context of ['compact-photo','reply-avatar','avatar-small']){
+    const html=agentAvatar(agent.stage,values,context);
+    assert.ok(html.includes(`src="${persona.src}"`));assert.ok(!html.includes(persona.workspaceSrc));
+   }
+   const picker=personaDialog(agent,values);
+   assert.ok(picker.includes(`src="${persona.src}"`));assert.ok(!picker.includes(persona.workspaceSrc));
+   assert.ok(picker.includes(`data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="true"`));
+   assert.deepEqual(values,before);
+  }
+ }
+ for(const agent of AGENTS){
+  const suggested=PERSONAS.find(persona=>persona.stage===agent.stage);
+  assert.ok(agentAvatar(agent.stage,{},'workspace-photo').includes(`src="${suggested.workspaceSrc}"`));
+  assert.doesNotMatch(agentAvatar(agent.stage,{agent_personas:{[agent.stage]:'role'}},'workspace-photo'),/<img/);
+ }
+});
 test('every Horizon patch follows the chosen outfit and keeps the actual model separately inspectable',()=>{
  for(const agent of AGENTS)for(const persona of PERSONAS){
   const values={agent_personas:{[agent.stage]:persona.id}},theme=avatarTheme(agent.stage,values);

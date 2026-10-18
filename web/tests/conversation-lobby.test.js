@@ -324,7 +324,7 @@ test('all five roles use the approved rail hierarchy while current persona and r
   const html=renderAgentLobby([],stage,{agent_personas:{[stage]:'gen-14'}},{model_configured:true,search:{configured:false},mailbox:'sandbox'});
   const hero=html.slice(html.indexOf('<header class="agent-lobby-head">'),html.indexOf('<div class="agent-lobby-sheet"'));
   assert.ok(hero.indexOf('agent-lobby-metrics')<hero.indexOf('data-agent-new='));
-  assert.match(hero,/Sourcing specialist · (Define|Explore|Qualify|Engage|Decide)/);assert.match(hero,/saqr-priya.webp/);
+  assert.match(hero,/Sourcing specialist · (Define|Explore|Qualify|Engage|Decide)/);assert.match(hero,/saqr-priya-workspace-v2.webp/);
   assert.ok(hero.includes(name.replaceAll('&','&amp;')));assert.match(hero,/Change .* avatar/);
   assert.match(hero,/aria-controls="agent-badge-popout" aria-expanded="false"/);
   assert.equal((hero.match(/<h2 /g)||[]).length,1);

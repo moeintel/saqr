@@ -348,15 +348,22 @@ html[data-visual-style] #tab-content .agent-workspace .agent-heading>.workspace-
 .k2-credit[data-avatar-theme=emerald]{--k2-outfit:#23675a}
 
 /* Approved Command rail: compact identity, inline figures, portrait and live connections. */
-.agent-conversation-lobby{color:var(--ink);font:400 var(--agent-text-size)/1.5 SaqrIntroSans,Arial,sans-serif;padding:0;overflow:visible;width:100%;min-width:0;margin-inline:auto;--agent-title-size:calc(24px + var(--reading-step,0px));--agent-heading-size:calc(16px + var(--reading-step,0px)*.5);--agent-text-size:calc(13px + var(--reading-step,0px)*.5);--agent-meta-size:calc(11px + var(--reading-step,0px)*.5);--agent-surface:color-mix(in srgb,var(--white) 42%,var(--paper));--agent-edge:color-mix(in srgb,var(--agent-detail-accent) 14%,var(--line));--agent-accent:var(--role-brief);--saqr-icon-accent:var(--agent-detail-accent)}
+.agent-conversation-lobby{color:var(--ink);font:400 var(--agent-text-size)/1.5 SaqrIntroSans,Arial,sans-serif;padding:0;overflow:visible;width:100%;min-width:0;margin-inline:auto;--agent-title-size:calc(24px + var(--reading-step,0px));--agent-heading-size:calc(16px + var(--reading-step,0px)*.5);--agent-text-size:calc(13px + var(--reading-step,0px)*.5);--agent-meta-size:calc(11px + var(--reading-step,0px)*.5);--agent-surface:color-mix(in srgb,var(--white) 42%,var(--paper));--agent-edge:color-mix(in srgb,var(--agent-detail-accent) 14%,var(--line));--agent-portrait-width:120px;--agent-portrait-height:140px;--agent-portrait-overhang:28px;--agent-portrait-shift:10px;--agent-accent:var(--role-brief);--saqr-icon-accent:var(--agent-detail-accent)}
 .agent-conversation-lobby[data-agent-stage=research]{--agent-accent:var(--role-research)}.agent-conversation-lobby[data-agent-stage=qualification]{--agent-accent:var(--role-qualification)}.agent-conversation-lobby[data-agent-stage=outreach]{--agent-accent:var(--role-outreach)}.agent-conversation-lobby[data-agent-stage=comparison]{--agent-accent:var(--role-comparison)}
 .command-agent-panel:has(.agent-conversation-lobby){background:transparent}
 .agent-lobby-masthead>.command-agent-panel-head{min-height:34px;padding:0;border-color:color-mix(in srgb,var(--line) 50%,transparent)}
 .agent-lobby-masthead>.command-agent-panel-head :is(button,.agent-panel-label){font-size:var(--agent-meta-size)}
-.agent-lobby-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 72px 220px;gap:12px;align-items:center;box-sizing:border-box;width:100%;min-height:132px;margin:8px auto 0;padding:10px 14px;border:1px solid var(--agent-edge);border-top:2px solid color-mix(in srgb,var(--agent-detail-accent) 30%,var(--line));border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 3%,var(--agent-surface)),color-mix(in srgb,var(--agent-detail-accent) 6%,var(--agent-surface)) 58%,color-mix(in srgb,var(--ink) 6%,var(--agent-surface)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent)}
+.agent-lobby-head{--agent-head-padding-y:10px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--agent-portrait-width,72px) 220px;gap:12px;align-items:center;box-sizing:border-box;width:100%;min-height:132px;margin:8px auto 0;padding:var(--agent-head-padding-y) 14px;border:1px solid var(--agent-edge);border-block:2px solid color-mix(in srgb,var(--agent-detail-accent) 30%,var(--line));border-radius:6px 6px 0 0;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 3%,var(--agent-surface)),color-mix(in srgb,var(--agent-detail-accent) 6%,var(--agent-surface)) 58%,color-mix(in srgb,var(--ink) 6%,var(--agent-surface)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent)}
 .agent-lobby-title{min-width:0}
-.agent-conversation-lobby .workspace-portrait{width:72px;height:88px;align-self:center;align-content:end;padding:0;gap:0;margin:0}
-.agent-conversation-lobby .workspace-photo,.agent-conversation-lobby .workspace-photo img{width:72px;height:88px}
+.agent-conversation-lobby .workspace-portrait{width:var(--agent-portrait-width,72px);height:var(--agent-portrait-height,88px);align-self:center;align-content:end;padding:0;gap:0;margin:0}
+.agent-conversation-lobby .workspace-photo,.agent-conversation-lobby .workspace-photo img{width:var(--agent-portrait-width,72px);height:var(--agent-portrait-height,88px)}
+/* Seat each cutout on the rim, using the same measured edge metadata as badges. */
+.agent-lobby-head>.workspace-portrait:has(.workspace-photo img){align-self:end;margin-top:calc(-1 * var(--agent-portrait-overhang,0px));margin-bottom:calc(-1 * var(--agent-head-padding-y));transform:translateX(var(--agent-portrait-shift,5px))}
+.agent-lobby-head>.workspace-portrait:has(.workspace-photo[data-avatar-edge=natural]){margin-bottom:calc(-1 * var(--agent-head-padding-y) - 1px)}
+.agent-lobby-head .workspace-photo img{object-position:center bottom;transform:translateY(calc(var(--agent-portrait-width,72px) * var(--avatar-bottom-inset,0)))}
+.agent-lobby-head .workspace-photo[data-avatar-edge=flat]{clip-path:inset(-100% -100% 0 -100%)}
+.agent-lobby-head>.workspace-portrait:not(:has(img)){width:72px;height:88px;justify-self:center}
+.agent-lobby-head .workspace-photo:not(:has(img)){width:72px;height:88px}
 .agent-conversation-lobby .workspace-portrait .avatar-edit-icon{right:0;bottom:2px;width:23px;height:23px;padding:4px}
 .agent-conversation-lobby .workspace-role{display:flex;align-items:center;gap:8px;font-size:var(--agent-meta-size);font-weight:500;letter-spacing:.105em;color:var(--agent-detail-accent);margin-bottom:8px}
 .agent-rail-number{font:600 var(--agent-meta-size)/1.2 SaqrIntroSans,Arial,sans-serif;letter-spacing:0;border-right:1px solid var(--line);padding-right:8px}
@@ -479,7 +486,6 @@ html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .age
 .agent-lobby-masthead{position:sticky;top:var(--workspace-header-height,117px);z-index:8;background:var(--paper)}
 .agent-lobby-masthead .agent-lobby-head{margin-bottom:0}
 .agent-lobby-sheet{position:relative;box-sizing:border-box;width:95%;min-width:0;margin:-1px auto 0;padding:0 18px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
-.agent-lobby-head::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(to right,var(--agent-edge) 0 2.5%,transparent 2.5% 97.5%,var(--agent-edge) 97.5%);pointer-events:none;}
 .agent-conversation-toolbar{padding-top:12px}
 html[data-visual-style] .editorial-v2 .command-agent-panel .agent-new-conversation{display:block;grid-template-columns:none;background:transparent;border:0;border-radius:0;box-shadow:none;gap:0;padding:14px 0 16px;border-bottom:1px solid var(--line);margin:0;min-width:0}
 .agent-new-conversation>header{display:flex;align-items:center;gap:8px;margin-bottom:9px}
