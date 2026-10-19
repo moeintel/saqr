@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "Separate planning artifacts only; no product implementation",
+  "baseline_files_unchanged": 32,
+  "five_waves": true,
+  "file_change_groups": 16,
+  "design_risks_reviewed": 15,
+  "matched_comparison_arms": 5,
+  "artifact_weights_downloaded": false,
+  "inference_executed": false,
+  "runtime_database_modified": false,
+  "defaults_unchanged": "BM25, reranker absent, live operations disabled",
+  "full_repository_tests": "Not rerun for this planning-only artifact; current merged baseline evidence is 811 backend / 495 web, not new test results",
+  "checks": "JSON parse, bounds consistency, conceptual before/after scope, local link/anchor validity, HTML structure, preserved source/config/locked/concept hashes",
+  "local_links_checked": 12,
+  "html_balanced": true,
+  "section_ids": [
+    "overview",
+    "architecture",
+    "changes",
+    "waves",
+    "proof"
+  ]
+}

@@ -209,7 +209,7 @@ class SettingsService:
         if config.integrations.mailbox.enabled:
             errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
         index = config.integrations.supplier_index
-        if (index.enabled or index.public_read or index.collection or config.retrieval.manifest) and (index.category, index.purchase, index.area, index.language) != ('Marketing & Media', 'event photography', 'Dubai', 'en'):
+        if (index.enabled or index.public_read or index.collection or config.retrieval.manifest or config.retrieval.reranking.manifest) and (index.category, index.purchase, index.area, index.language) != ('Marketing & Media', 'event photography', 'Dubai', 'en'):
             errors.append('The supplier-index pilot is event photography serving Dubai in English; wider coverage requires a reviewed release.')
         if (index.public_read or index.collection) and not index.enabled:
             errors.append('Public reading and collection require the owned supplier index to be enabled.')
@@ -226,7 +226,9 @@ class SettingsService:
         if index.public_read or index.collection:
             warnings.append('Live source access is a separate recorded release decision. Supplier truth, coverage and qualification are not established by activation.')
         if config.retrieval.mode != 'bm25':
-            warnings.append('Hybrid is not promoted. Recorded-data output stays BM25; hybrid output is restricted to offline fixture experiments. Missing vectors fall back per pool. No reranking or new source access is enabled.')
+            warnings.append('Hybrid is not promoted. Recorded-data output stays BM25; hybrid output is restricted to offline fixture experiments. Missing vectors fall back per pool. Reranking has its own off-by-default control; no new source access is enabled.')
+        if config.retrieval.reranking.mode!='off':
+            warnings.append('Local reranking is not promoted. Shadow preserves base results; experiment output is limited to offline fixtures. Scores are not supplier authority or probabilities. No live operation is enabled.')
         if config.retrieval.manifest:
             warnings.append('Encoder files are provisioned and hash-verified locally during explicit work only. Activation does not build a cache, download weights or prove retrieval quality.')
         expected_scope = self._default_config()["operating_scope"]

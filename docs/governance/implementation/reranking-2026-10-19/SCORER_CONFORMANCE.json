@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+  "cold_load_ms": 196.01370813325047,
+  "actual_scores": [
+    8.285077095031738,
+    -11.185783386230469
+  ],
+  "raw_onnx_score_parity": true,
+  "actual_full_pair_ids_match": true,
+  "oversized_pair_rejected": true,
+  "runtime": "Python 3.14 ARM64; existing pinned optional CPU runtime; two threads",
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "quality_proven": false,
+  "probes": [
+    {
+      "pools": 1,
+      "candidates_per_pool": 5,
+      "pairs_max": 10,
+      "samples": 20,
+      "warm_p95_ms": 10.070167016237974,
+      "max_ms": 10.537915863096714,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 1,
+      "candidates_per_pool": 10,
+      "pairs_max": 20,
+      "samples": 20,
+      "warm_p95_ms": 18.54408299550414,
+      "max_ms": 18.61350005492568,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 1,
+      "candidates_per_pool": 20,
+      "pairs_max": 40,
+      "samples": 20,
+      "warm_p95_ms": 35.288500133901834,
+      "max_ms": 38.9387090690434,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 5,
+      "pairs_max": 20,
+      "samples": 20,
+      "warm_p95_ms": 19.794666673988104,
+      "max_ms": 20.035041961818933,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 10,
+      "pairs_max": 40,
+      "samples": 20,
+      "warm_p95_ms": 37.19795774668455,
+      "max_ms": 38.105458952486515,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 20,
+      "pairs_max": 80,
+      "samples": 20,
+      "warm_p95_ms": 71.06349989771843,
+      "max_ms": 73.70245922356844,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    }
+  ],
+  "peak_process_rss_bytes": 459767808
+}

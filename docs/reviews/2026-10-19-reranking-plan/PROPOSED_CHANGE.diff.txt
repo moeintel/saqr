@@ -1,0 +1,59 @@
+DESIGN DIFF ONLY — NOT AN APPLIED PATCH
+
+BEFORE: native permissions → BM25/vector → RRF up to 40 → first 8 per pool → 6 tool sources → 5 passages
+AFTER (off): identical existing path, imports and canonical receipt binding
+AFTER (explicit experiment): same native permissions → bounded base candidates → first 20 per pool
+  → up to two exact query/passage pairs per source → local raw logits → max passage/source
+  → stable source order → first 8 → same 6/5/prompt/coverage/review/handoff limits
+SHADOW: compute on copied candidates; authoritative base IDs/order/passages/context unchanged.
+
+--- contracts/retrieval.py (current, conceptual)
++++ contracts/retrieval.py (proposed, not applied)
+@@
++class RerankingControl(Strict):
++    mode: Literal['off','shadow','experiment'] = 'off'
++    manifest: RerankerManifest | None = None
++    candidates_per_pool: Literal[20] = 20
++    passages_per_candidate: Literal[2] = 2
++    max_pairs_per_action: Literal[80] = 80
++    batch_size: Literal[8] = 8
++    max_query_tokens: Literal[128] = 128
++    max_passage_tokens: Literal[320] = 320
++    max_pair_tokens: Literal[512] = 512
++    deadline_ms: Literal[1000] = 1000
++
+ class RetrievalControl(Strict):
+     mode = 'bm25'
++    reranking: RerankingControl = Field(default_factory=RerankingControl)
+
+--- workflows/hybrid_retrieval.py (current)
++++ workflows/hybrid_retrieval.py (proposed pseudocode)
+@@
+ candidates = fuse(lexical, semantic, limit=40)
+-selected = candidates[:8]
++original = candidates[:8]
++if reranking.mode == 'off':
++    return original, unchanged_base_receipt
++diagnostic = prepare_exact_pairs(copied_candidates=candidates[:20], current_native_binding=...)
++scored = run_local_stage_with_batch_receipts(diagnostic, original_deadline=...)
++if reranking.mode == 'shadow' or recorded_application_output:
++    return original, receipt_with_diagnostics
++if scored.operational_fallback:
++    return original, receipt_with_fallback_and_known_or_uncertain_work
++return scored.stable_sources[:8], receipt_with_scores_and_exact_winning_windows
++# Permission/source/config/lease races raise a stop; never use fallback to conceal them.
+
+--- storage/vector_index.py (binding only; vector storage/scoring unchanged)
++++ storage/vector_index.py (proposed pseudocode)
+@@
+-control_hash = digest(control.model_dump())
++canonical = control.model_dump()
++if control.reranking.mode == 'off':
++    canonical.pop('reranking')  # Preserve the current v2 hash exactly.
++control_hash = digest(canonical)
+
+NEW: model_service/reranking.py — one strict local-only model boundary, actual-pair validation, raw finite score output.
+NEW: workflows/reranking.py — bounded deterministic preparation, max-score source order and exact passage provenance.
+EXTEND: existing search action reservation/progress/settlement JSON for local pair work; do not create an unused service/table/job.
+EXTEND: typed optional receipts, compact model summary and deep private diagnostic redaction.
+DEFAULTS: retrieval.mode=bm25, reranking.mode=off; all live collection/read/model/mail/purchase controls remain disabled.

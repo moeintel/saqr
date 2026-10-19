@@ -1,0 +1,244 @@
+{
+  "status": "five_engineering_waves_implemented_offline_benefit_and_live_release_blocked",
+  "finished_at_utc": "2026-10-19T19:19:36.527006+00:00",
+  "approved_scope": "APPROVED_SCOPE.json",
+  "base_commit": "db0cdc930321d2dfdeb500cd907b2e5b2832d551",
+  "checks": {
+    "backend": {
+      "command": "cd backend && uv run --offline --no-sync pytest",
+      "passed": 856,
+      "warnings": 2,
+      "log": "backend.log"
+    },
+    "focused_reranking": {
+      "passed": 45,
+      "log": "focused.log"
+    },
+    "scoped_frontend": {
+      "check": "passed",
+      "test_passed": 498,
+      "build": "passed",
+      "logs": [
+        "scoped_web_check.log",
+        "scoped_web_test.log",
+        "scoped_web_build.log"
+      ]
+    },
+    "shared_frontend": {
+      "check": "passed",
+      "test_passed": 510,
+      "build": "passed",
+      "logs": [
+        "shared_web_check.log",
+        "shared_web_test.log",
+        "shared_web_build.log"
+      ]
+    },
+    "diff_check": "passed in primary and isolated scope",
+    "actual_model_conformance": "passed with sockets blocked; raw ONNX/full-token input parity",
+    "unicode_conformance": "passed; original Unicode character offsets, tail identifier/negation and actual full input preserved",
+    "no_optional_startup": "passed; four optional imports blocked, temporary runtime and sockets blocked",
+    "core_source_identical_between_checkouts": true,
+    "actual_scorer_durable_action": "passed; actual local CPU inference, durable reservation/known counts, complete review, atomic handoff and unknown qualification in small public fixture"
+  },
+  "waves": [
+    {
+      "number": 1,
+      "engineering": "implemented",
+      "evidence_state": "Verified by focused and complete checks."
+    },
+    {
+      "number": 2,
+      "engineering": "implemented",
+      "evidence_state": "Verified by focused and complete checks."
+    },
+    {
+      "number": 3,
+      "engineering": "implemented",
+      "evidence_state": "Verified by focused and complete checks."
+    },
+    {
+      "number": 4,
+      "engineering": "implemented",
+      "evidence_state": "Verified by focused and complete checks."
+    },
+    {
+      "number": 5,
+      "engineering": "implemented",
+      "evidence_state": "Actual local synthetic execution and failure/performance probes passed as engineering checks. Independent real relevance, target latency and full-cost evidence not supplied; promotion remains blocked."
+    }
+  ],
+  "actual_state": {
+    "runtime_database": "var/saqr.db",
+    "inspection": "read-only SQL; no migration or writes",
+    "config_id": "config_4c7f55dfb42c4971",
+    "retrieval": "bm25",
+    "reranking": "off",
+    "public_index_enabled": false,
+    "public_collection_live_approved": false,
+    "collection_enabled": false,
+    "current_site_reader_enabled": false,
+    "legacy_search_enabled": false,
+    "mailbox_enabled": false,
+    "external_actions": "disabled",
+    "checked_in_reranking_mode": "off",
+    "checked_in_scope_external_actions": false
+  },
+  "self_audit_fixes": [
+    "Preserved pre-eight candidates and both exact native channel anchors.",
+    "Off-default hash and receipt serialization remain backward compatible; enabled bindings explicitly include passage policy, manifest and limits.",
+    "Fresh authoritative access/source/config/lease/case guards work outside the candidate snapshot.",
+    "Known/uncertain pair reservations survive error/cancel/restart; failed batches retain elapsed time as well as counts.",
+    "Deadline checked before initialization, after model setup/preflight and at final publication; no hard process kill is claimed.",
+    "Invalid anchors and unsupported lexical locators restore the whole original pool without partial sorting.",
+    "Already-resolved native inventory reused within the hybrid checkpoint, avoiding duplicate full reads.",
+    "Private deep candidate/score/window references are withheld after native/access changes.",
+    "Native-preserving offline evaluation retains real/fixture class and original bytes; in-repository output cannot rely on a synthetic metadata flag alone.",
+    "Development controls isolate order/passage effects; unavailable caches and unjudged suppliers are never successful/negative results."
+  ],
+  "risk_matrix": "RISK_COVERAGE.json",
+  "artifact": "ARTIFACT.json",
+  "model_proof": "SCORER_CONFORMANCE.json",
+  "scale_summary": "SCALE_SUMMARY.json",
+  "timing_status": "Promotion gate unmet. Scale probe precedes final publication/accounting/early-deadline/inventory audit fixes; retained failed-boundary evidence, not final-host certification. Short-passage conformance is not long-pair/target proof. Scale uses FrozenWork in-memory counts; target-scale durable leased-action timings remain unverified. Separate one-pair durable-action conformance passed, not a performance gate.",
+  "quality_status": "No independent blinded real dev/test supplier benchmark supplied. Tiny authored fixture results are engineering only.",
+  "remaining_before_live": [
+    {
+      "gate": "Independent quality",
+      "work": "Permitted real private/public snapshots, 20 dev and 30 held-out grouped families, around 100 suppliers, blinded grades/exact condition evidence, critical source/date/identity/negation/access challenges."
+    },
+    {
+      "gate": "Target latency and full cost",
+      "work": "Resolve boundary timing failures and measure final cold/warm, long-pair, mixed-private/public, contention, CPU/RSS/storage/build/review and total costs on intended deployment; no silent limit/deadline changes."
+    },
+    {
+      "gate": "Source acquisition",
+      "work": "Review real source permissions, hub seeds, automatic wider-web recipe, current originals, quotas and prices; separately authorize a supervised bounded acquisition. No Tavily/Brave/manual archive fallback."
+    },
+    {
+      "gate": "Model and deployment",
+      "work": "Validate one runtime model, exact evidence/review and accounting; restore/worker interruption/auth/roles/monitoring/retention/ownership rehearsal."
+    },
+    {
+      "gate": "Separate release",
+      "work": "No automatic promotion or activation. BM25/off remain. External-action schema remains disabled-only; any enabling change/release needs separate review, authorization and a supervised pilot. Contact/commitment/purchase retain buyer authority."
+    }
+  ],
+  "preservation": "PRESERVATION.json",
+  "concepts": {
+    "primary": "CONCEPT_SYNC_PRIMARY.json",
+    "scoped_base": "CONCEPT_SYNC_SCOPED.json",
+    "updated": [
+      "research/map",
+      "research/explanation",
+      "team/map",
+      "team/explanation"
+    ],
+    "other_eight_preserved": true
+  },
+  "scope": {
+    "unexpected_scoped_paths": [],
+    "tracked_paths": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "backend/src/saqr/contracts/research.py",
+      "backend/src/saqr/contracts/retrieval.py",
+      "backend/src/saqr/controls/settings.py",
+      "backend/src/saqr/storage/vector_index.py",
+      "backend/src/saqr/workflows/embedding_build.py",
+      "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_order.py",
+      "backend/src/saqr/workflows/research_retrieval.py",
+      "docs/architecture.md",
+      "docs/reviews/2026-10-19-hybrid-search-implementation/index.html",
+      "evaluations/research/README.md",
+      "evaluations/research/hybrid_scale.py",
+      "five-agents-concepts.html",
+      "web/src/agents/market-research-explanation.js",
+      "web/src/agents/research-methods.js",
+      "web/src/settings-center.js"
+    ],
+    "new_paths": [
+      "backend/src/saqr/model_service/reranking.py",
+      "backend/src/saqr/workflows/reranking.py",
+      "config/reranking.example.json",
+      "docs/governance/implementation/reranking-2026-10-19/AFTER_SHA256.json",
+      "docs/governance/implementation/reranking-2026-10-19/APPROVED_SCOPE.json",
+      "docs/governance/implementation/reranking-2026-10-19/ARTIFACT.json",
+      "docs/governance/implementation/reranking-2026-10-19/AUDIT.json",
+      "docs/governance/implementation/reranking-2026-10-19/BEFORE_LOCATION.json",
+      "docs/governance/implementation/reranking-2026-10-19/BEFORE_SHA256.json",
+      "docs/governance/implementation/reranking-2026-10-19/CONCEPT_SYNC.json",
+      "docs/governance/implementation/reranking-2026-10-19/CONCEPT_SYNC_PRIMARY.json",
+      "docs/governance/implementation/reranking-2026-10-19/CONCEPT_SYNC_SCOPED.json",
+      "docs/governance/implementation/reranking-2026-10-19/DOCUMENT_CHECKS.json",
+      "docs/governance/implementation/reranking-2026-10-19/DURABLE_ACTION_CONFORMANCE.json",
+      "docs/governance/implementation/reranking-2026-10-19/FINAL_CODE_FREEZE.json",
+      "docs/governance/implementation/reranking-2026-10-19/FIXTURE_CALIBRATION.json",
+      "docs/governance/implementation/reranking-2026-10-19/NO_OPTIONAL_RUNTIME.json",
+      "docs/governance/implementation/reranking-2026-10-19/PRESERVATION.json",
+      "docs/governance/implementation/reranking-2026-10-19/REAL_MODEL_DEVELOPMENT_FIXTURE_REPORT.json",
+      "docs/governance/implementation/reranking-2026-10-19/REAL_MODEL_FIXTURE_REPORT.json",
+      "docs/governance/implementation/reranking-2026-10-19/RISK_COVERAGE.json",
+      "docs/governance/implementation/reranking-2026-10-19/RUNTIME_CONTROLS.json",
+      "docs/governance/implementation/reranking-2026-10-19/SCALE_PROBE.json",
+      "docs/governance/implementation/reranking-2026-10-19/SCALE_SUMMARY.json",
+      "docs/governance/implementation/reranking-2026-10-19/SCORER_CONFORMANCE.json",
+      "docs/governance/implementation/reranking-2026-10-19/UNICODE_CONFORMANCE.json",
+      "docs/governance/implementation/reranking-2026-10-19/WORKTREE_BEFORE.txt",
+      "docs/governance/implementation/reranking-2026-10-19/backend.log",
+      "docs/governance/implementation/reranking-2026-10-19/conformance_probe.py",
+      "docs/governance/implementation/reranking-2026-10-19/durable_action_probe.py",
+      "docs/governance/implementation/reranking-2026-10-19/focused.log",
+      "docs/governance/implementation/reranking-2026-10-19/model_conformance.log",
+      "docs/governance/implementation/reranking-2026-10-19/no_optional_probe.py",
+      "docs/governance/implementation/reranking-2026-10-19/no_optional_startup.log",
+      "docs/governance/implementation/reranking-2026-10-19/scoped_web_build.log",
+      "docs/governance/implementation/reranking-2026-10-19/scoped_web_check.log",
+      "docs/governance/implementation/reranking-2026-10-19/scoped_web_test.log",
+      "docs/governance/implementation/reranking-2026-10-19/shared_web_build.log",
+      "docs/governance/implementation/reranking-2026-10-19/shared_web_check.log",
+      "docs/governance/implementation/reranking-2026-10-19/shared_web_test.log",
+      "docs/reviews/2026-10-19-reranking-implementation/index.html",
+      "docs/reviews/2026-10-19-reranking-plan/BASELINE.json",
+      "docs/reviews/2026-10-19-reranking-plan/DESIGN_AUDIT.json",
+      "docs/reviews/2026-10-19-reranking-plan/PLAN_CHECKS.json",
+      "docs/reviews/2026-10-19-reranking-plan/PROPOSED_CHANGE.diff.txt",
+      "docs/reviews/2026-10-19-reranking-plan/index.html",
+      "docs/reviews/2026-10-19-reranking-plan/plan.json",
+      "evaluations/research/reranking.py",
+      "evaluations/research/reranking_label_schema.json",
+      "evaluations/research/reranking_scale.py",
+      "tests/integration/test_reranking.py",
+      "tests/security/test_reranking_access.py",
+      "tests/unit/test_reranking_contracts.py",
+      "tests/unit/test_reranking_evaluation.py",
+      "web/tests/reranking.test.js"
+    ],
+    "conditional_plan_edits_not_needed": [
+      "backend/pyproject.toml",
+      "backend/uv.lock",
+      "web/src/settings-definition.js",
+      "evaluations/research/hybrid_search.py",
+      "SQL migrations/API/worker routes"
+    ],
+    "unit_test_filename": "test_reranking_contracts.py avoids duplicate test module basename with integration/test_reranking.py",
+    "unrelated_primary_drafts": "Preserved; not copied into isolated scope. Shared frontend now also passes. No proposal/brand authority adoption belongs to this task.",
+    "baseline_full_bytes": "BEFORE_LOCATION.json, local outside Git",
+    "publication": "No push/PR/merge requested in this turn; implementation remains local. Isolated scope is preserved separately."
+  },
+  "runtime_database_written": false,
+  "new_dependencies_or_services": false,
+  "automatic_promotion": false,
+  "live_enabled": false,
+  "visual_review": "Static balanced HTML/anchors/theme checked. Browser file-URL navigation was blocked; no screenshot/visual-browser proof is claimed. Editable review opened via Codex file tool.",
+  "durable_action_proof": "DURABLE_ACTION_CONFORMANCE.json",
+  "live_network_model_or_supplier_calls": 0,
+  "verification_checkout": {
+    "path": "/Users/moe/.codex/worktrees/reranking-verify/Saqr",
+    "purpose": "Merged base plus approved reranking scope only; unrelated primary drafts excluded",
+    "cleanup": "Managed verification checkout is being archived with a recoverable Git snapshot; all evidence retained in primary."
+  }
+}

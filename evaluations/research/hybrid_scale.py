@@ -33,7 +33,7 @@ from saqr.workflows.research_order import local_search
 OWNER='principal_development_owner'
 
 
-def run(manifest,sizes=(10000,50000,100000),repeats=3,*,fresh_query_encoder=False):
+def run(manifest,sizes=(10000,50000,100000),repeats=3,*,fresh_query_encoder=False,reranking_manifest=None):
     base=EmbeddingManifest.model_validate(manifest)
     with patch('socket.socket.connect',side_effect=AssertionError('Offline scale probe cannot connect')):
         real=LocalEncoder(base)
@@ -48,6 +48,7 @@ def run(manifest,sizes=(10000,50000,100000),repeats=3,*,fresh_query_encoder=Fals
                 AccessService(db).ensure_development_principal();SettingsService(db,{'category':'Marketing & Media','jurisdiction':'Dubai','primary_language':'en'}).ensure_initial_config(OWNER)
                 row=db.fetch_one("SELECT * FROM operating_config_versions WHERE status='active'");config=read_json(row['config_json'])
                 config['retrieval']={'mode':'hybrid','manifest':encoder.manifest.model_dump(),'min_similarity':.1,'context_policy':'retrieval_windows'}
+                if reranking_manifest:config['retrieval']['reranking']={'mode':'experiment','manifest':reranking_manifest}
                 db.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',(json_text(config),row['id']))
                 case=repo.create_case(title='Bounded scale probe',description='Synthetic numeric-vector scan, no quality claim',category='Marketing & Media',jurisdiction='Dubai',language='en',mandate={'allowed_actions':[],'purchase_authority':False},completion={'minimum_comparable_quotes':1},requirements=[],unresolved=[],data_label='development_fixture')
                 AccessService(db).grant_case(OWNER,case,'owner',granted_by='offline_probe')
@@ -80,14 +81,14 @@ def run(manifest,sizes=(10000,50000,100000),repeats=3,*,fresh_query_encoder=Fals
                 state={'directory_actor_id':OWNER,'goal':'Find camera crew photography serving Dubai','location':'Dubai','category_group':'Marketing & Media','specific_purchase':'event photography','language':'en'}
                 samples=[];methods=[];cold=None;vector_stage=[]
                 for i in range(repeats+1):
-                    t=perf_counter();r=local_search(flow,case,state,'camera crew photography');elapsed=(perf_counter()-t)*1000
-                    channel=r['retrieval']['pools']['public_index']['retrieval'];vector_stage.append(channel['coverage'].get('scoring_ms'));methods.append({'method':channel['actual_method'],'fallback':channel['fallback_reason']})
+                    t=perf_counter();r=local_search(flow,case,state,'camera crew photography',reranking_work=__import__('reranking').FrozenWork(db,OWNER,case) if reranking_manifest else None);elapsed=(perf_counter()-t)*1000
+                    channel=r['retrieval']['pools']['public_index']['retrieval'];vector_stage.append(channel['coverage'].get('scoring_ms'));methods.append({'method':channel['actual_method'],'fallback':channel['fallback_reason'],**({'reranking':channel['reranking']} if reranking_manifest else {})})
                     if i==0:cold=elapsed
                     else:samples.append(elapsed)
                 ordered=sorted(samples);p95=ordered[min(len(ordered)-1,math.ceil(.95*len(ordered))-1)]
-                results.append({'vector_windows':count,'sources':source_count,'setup_seconds_with_substituted_document_vectors':setup_seconds,'cold_checkpoint_ms':cold,'warm_checkpoint_ms':samples,'warm_vector_stage_ms':vector_stage[1:],'warm_checkpoint_p95_ms':p95,'methods':methods,'database_and_wal_bytes':sum(p.stat().st_size for p in Path(folder).glob('scale.db*')),'full_checkpoint_1_second_gate_met':p95<=1000 and all(m['method']=='hybrid' for m in methods)})
+                results.append({'vector_windows':count,'sources':source_count,'setup_seconds_with_substituted_document_vectors':setup_seconds,'cold_checkpoint_ms':cold,'warm_checkpoint_ms':samples,'warm_vector_stage_ms':vector_stage[1:],'warm_checkpoint_p95_ms':p95,'methods':methods,'database_and_wal_bytes':sum(p.stat().st_size for p in Path(folder).glob('scale.db*')),'full_checkpoint_1_second_gate_met':p95<=1000 and all(m['method']=='hybrid' and (not reranking_manifest or m['reranking']['actual_stage']=='applied') for m in methods)})
                 del flow,repo,index,db
-    return {'status':'probe_completed','hardware':platform.platform(),'manifest_digest':base.digest,'fresh_query_encoder_per_checkpoint':fresh_query_encoder,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'network_calls':0,'language_model_calls':0,'runtime_database_modified':False,'quality_claim':False,'substitution':'Real tokenizer/query encoder; repeated normalized fixture document vectors, bulk fixture cache publication instead of neural document build. Public scale only; private permission topology remains separately tested.','results':results,'promotion':False}
+    return {'status':'probe_completed','hardware':platform.platform(),'manifest_digest':base.digest,'fresh_query_encoder_per_checkpoint':fresh_query_encoder,'peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'network_calls':0,'language_model_calls':0,'runtime_database_modified':False,'quality_claim':False,'reranking_model_actual':bool(reranking_manifest),'substitution':'Real tokenizer/query encoder; repeated normalized fixture document vectors, bulk fixture cache publication instead of neural document build. Public scale only; private permission topology remains separately tested.','results':results,'promotion':False}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--manifest',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--sizes',nargs='+',type=int,default=[10000,50000,100000]);parser.add_argument('--repeats',type=int,default=3)

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native-preserving offline reranking labels",
+  "type": "object",
+  "required": ["schema_version", "reuse_basis", "primary_base", "split", "label_provenance", "sources", "queries"],
+  "properties": {
+    "schema_version": {"const": "native-reranking-v1"},
+    "reuse_basis": {"type": "string", "minLength": 10},
+    "primary_base": {"enum": ["bm25", "hybrid"]},
+    "split": {"enum": ["dev", "test"]},
+    "label_provenance": {"type": "object", "required": ["independent", "blinded", "reviewer"], "properties": {"independent": {"type": "boolean"}, "blinded": {"type": "boolean"}, "reviewer": {"type": "string"}, "synthetic": {"type": "boolean"}}},
+    "sources": {"type": "object", "maxProperties": 10000, "additionalProperties": {"type": "object", "required": ["supplier_id", "pool"], "properties": {"supplier_id": {"type": "string"}, "pool": {"enum": ["internal_directory", "public_index"]}}}},
+    "queries": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "object", "required": ["id", "text", "family_id", "near_duplicate_group", "split", "judgments"], "properties": {"id": {"type": "string"}, "text": {"type": "string", "minLength": 1, "maxLength": 2000}, "split": {"enum": ["dev", "test"]}, "family_id": {"type": "string"}, "near_duplicate_group": {"type": "string"}, "judgments": {"type": "object", "required": ["internal_directory", "public_index"], "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 3}}}, "evidence": {"type": "array", "items": {"type": "object", "required": ["source_id", "passage", "condition"], "properties": {"source_id": {"type": "string"}, "passage": {"type": "string"}, "condition": {"type": "string"}}}}}}}
+  }
+}

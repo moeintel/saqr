@@ -35,7 +35,9 @@ def binding(database, connection=None):
     if control.manifest and control.mode!='bm25':
         sql = 'SELECT digest,published_revision FROM embedding_manifests WHERE id=?'
         row = connection.execute(sql, (control.manifest.id,)).fetchone() if connection else database.fetch_one(sql, (control.manifest.id,))
-    result={'config_id': ident, 'control_hash': digest(control.model_dump()),
+    canonical=control.model_dump()
+    if control.reranking.mode=='off':canonical.pop('reranking')
+    result={'config_id': ident, 'control_hash': digest(canonical),
             'manifest': control.manifest.digest if control.manifest else None,
             'cache_revision': row['published_revision'] if row else 0}
     if control.mode!='bm25':result['cache_format']='sealed-source-window-set-v1'

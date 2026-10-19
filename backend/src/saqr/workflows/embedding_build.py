@@ -276,5 +276,5 @@ def snapshot(database, actor):
                 jobs.append(job)
             except (ValueError, PermissionError): pass
     return {'mode': control.mode, 'manifest_id': control.manifest.id if control.manifest else None,
-            'offline_only': True, 'reranking': False, 'can_build': allowed, 'jobs': jobs,
+            'offline_only': True, 'reranking': {'mode':control.reranking.mode,'manifest_id':control.reranking.manifest.id if control.reranking.manifest else None,'promoted':False}, 'can_build': allowed, 'jobs': jobs,
             'notice': 'BM25 remains the default. Hybrid is an offline experiment; a missing or incomplete cache falls back to BM25.'}
