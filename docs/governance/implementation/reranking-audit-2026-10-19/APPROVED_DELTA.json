@@ -1,0 +1,57 @@
+{
+  "before_audit_commit": "f88f36b",
+  "files": {
+    "AGENTS.md": {
+      "before": "cabcff0533631de084a58482976718c330f459172d8abbeae4d43c93685d2695",
+      "after": "0348aed9ab9c288b5cd57dff86a53fd5b55d4fb1b33777a7c0963aa6eda526b3"
+    },
+    "README.md": {
+      "before": "f835a59e03b438cbdaf8bedea7f867b366642d8d834c55adc233e057efa7265a",
+      "after": "6f6f6dbb10610fad134690a2b15b788db4387176b36565a4d80e1d84c5f30757"
+    },
+    "backend/README.md": {
+      "before": "5422ab9dca33cc16a3720fb9f4f0faee5fac773cb85ca7156251a7ab8e6e6bfa",
+      "after": "483d271aa591aa806e475311e816bfee99193075115e1dea13d7a391bd7c6f8a"
+    },
+    "backend/src/saqr/storage/database.py": {
+      "before": "bb115232d2b553891d4a6806e43554caba9dddd83bdc3f3b504426d14a7b5317",
+      "after": "d7c8f9d107b83b139d1aec5094332896b9eea0ef287f4d75ff7000d607c426e8"
+    },
+    "backend/src/saqr/workflows/reranking.py": {
+      "before": "580448e7c44e0a5fd56c90c98d8b1832d8416fdfb030fd3a82bf97337fe76585",
+      "after": "4c8c1eda12a0bc5a4d8a3b606ae8830ee16c3316595bfdaa77a076f23096df51"
+    },
+    "docs/architecture.md": {
+      "before": "1dd73f6d0af2d937788125b250ecf8f8b531595aa5a8e642a8e14b137e1676d5",
+      "after": "42e145c8568278f4aa996ba33e243212d4ceed4ea6e6130ff750c619e1b70c81"
+    },
+    "docs/governance/implementation/reranking-2026-10-19/conformance_probe.py": {
+      "before": "3f1defb9b3b49e143fc517b04942edcdc35dd3fff06d14730d183b8240a68d97",
+      "after": "52dce65dda93c800f0086857ab6ae573495aa4b43a707918267ad71d7a0e3c6e"
+    },
+    "docs/reviews/2026-10-19-reranking-implementation/index.html": {
+      "before": "9842259bdb2396e5f0d9f07c6015492ca4a252a6733c68c83d958ec1bd1410c1",
+      "after": "134fd4bcd017497e9469db27dd38e2bd2530e28147d3cd92b35b500a0017984f"
+    },
+    "evaluations/research/README.md": {
+      "before": "2adbd724f38aca8c9e1cc9bc0421e1472c469200f87bfe70299d8709e09badfa",
+      "after": "ceb3779faf4ef692da97363ca739706bd20c56b8a55fa7e059bf4e2edc851fe2"
+    },
+    "evaluations/research/reranking.py": {
+      "before": "d82906c3fa69824b84dfab8b4e17eaecc3d1484897a492b7c99ca2bba7ccd2ae",
+      "after": "b4f494325e213f6225ed63b8839c72bee57e66ced57d23d4ed8b76597828b846"
+    },
+    "tests/integration/test_reranking.py": {
+      "before": "e14d11ec6c5152fa4af37130130d877dd233b928a5973e17d65456af79430c6b",
+      "after": "c40819c9f988f84c3af1fd39664a7ab9422a7035c7a21c27996ce35116a5fd49"
+    },
+    "tests/security/test_reranking_access.py": {
+      "before": "5c266c83fad3cc0420efd3d99a0b7d0c4b7e85800115a93b08e4da7e95a5acc7",
+      "after": "94b3a9872ac7ac89900ab2e18e5480b0211b6364dda040f2aaadd8eb6147ae7e"
+    },
+    "tests/unit/test_reranking_evaluation.py": {
+      "before": "98e3e26ec8c5ce62810b29cdb59fd934d48659f5ecf66ec82854c97ed270d81d",
+      "after": "9161c739b47aa658deac41b26a981b5e34554479344993e305fe9bf2b54b237b"
+    }
+  }
+}

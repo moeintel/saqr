@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-19",
+  "status": "Confirmed loopholes fixed; engineering checks passed; performance and benefit gates unmet; no promotion/live activation",
+  "approved_scope": "APPROVED_SCOPE.json",
+  "source_freeze": "FINAL_CODE_FREEZE.json",
+  "fixes": [
+    {
+      "finding": "Optional-stage database waits inherited ten seconds",
+      "fix": "Pass remaining cooperative allowance capped at 50ms to authoritative guards and usage checkpoints; operational busy fallback retains dispatched/uncertain reservations",
+      "tests": [
+        "test_database_contention_falls_back_within_stage_allowance",
+        "test_busy_completion_retains_reserved_uncertain_work"
+      ]
+    },
+    {
+      "finding": "Time-only expiry could leave unselected private candidates in score diagnostics without a revision change",
+      "fix": "Fresh publication eligibility check covers all scoring candidates and native dependencies; stop rather than fallback on invalid eligibility",
+      "tests": [
+        "test_time_only_candidate_expiry_stops_publication_without_revision_change",
+        "test_unselected_expired_candidate_cannot_publish_deep_diagnostics"
+      ]
+    },
+    {
+      "finding": "Held-out calibration did not freeze implementation bytes",
+      "fix": "Bind evaluation/retrieval/native-store/delivery code digests with the development protocol",
+      "tests": [
+        "test_changed_code_invalidates_heldout_calibration"
+      ]
+    }
+  ],
+  "checks": {
+    "backend": {
+      "passed": 861,
+      "log": "backend-tests.txt"
+    },
+    "focused_final": {
+      "passed": 50,
+      "log": "focused-tests.txt",
+      "note": "Final deterministic lock-hold regression avoids a timed-thread release race; production source unchanged after the full suite."
+    },
+    "web": {
+      "passed": 498,
+      "check": "web-check.txt",
+      "test": "web-tests.txt",
+      "build": "web-build.txt"
+    },
+    "actual_scorer": "SCORER_CONFORMANCE.json",
+    "five_synthetic_arms": "REAL_MODEL_FIXTURE_REPORT.json",
+    "default_startup_without_optional_imports": "NO_OPTIONAL_RUNTIME.json",
+    "durable_review_atomic_handoff": "DURABLE_ACTION_CONFORMANCE.json",
+    "public_scale": "SCALE_SUMMARY.json",
+    "actual_durable_mixed": "DURABLE_MIXED_PERFORMANCE.json",
+    "documents": "DOCUMENT_CHECKS.json"
+  },
+  "preservation": {
+    "controls": "RUNTIME_CONTROLS.json",
+    "locked_brand_dependencies_migrations": "PRESERVATION.json",
+    "four_concepts_only": [
+      "CONCEPT_SYNC_SCOPED.json",
+      "CONCEPT_SYNC_PRIMARY.json"
+    ],
+    "unrelated_primary_drafts": "Preserved; only the owned audit deltas/blocks were synchronized",
+    "primary_sync": "PRIMARY_SYNC.json",
+    "no_committed_runtime_private_data_or_weights": true
+  },
+  "remaining_gates": [
+    "Mixed long-passage leased-action warm p95 1214.656ms; scoring-stage 1118.957ms; all 42/42 pool rankings fell back. Resolve performance before any promotion.",
+    "Public scale added-stage p95 exceeds 250ms at all sizes; first 100k search 1135.2ms. Fresh standalone scorer initialization measured 2485.0ms. Cooperative fences discard late rankings, not running CPU work.",
+    "Independent blinded grouped real dev/test supplier/evidence labels and useful improvement without critical losses are not established.",
+    "All-in CPU/storage/build/review/model costs, real permission topology, target deployment/recovery and one validated runtime model remain release gates.",
+    "Separate reviewed source permissions/acquisition and release authorization remain required. Current external-actions schema permits disabled only."
+  ],
+  "decision": {
+    "bm25_default": true,
+    "reranking_off": true,
+    "hybrid_promoted": false,
+    "reranking_promoted": false,
+    "live_operations_disabled": true
+  },
+  "prior_implementation_evidence": "../reranking-2026-10-19/AUDIT.json",
+  "new_services_migrations_dependencies": false
+}

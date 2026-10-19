@@ -1,0 +1,35 @@
+{
+  "manifest": {
+    "id": "minilm-rerank-a0914435",
+    "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "repository": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "revision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+    "licence": "Apache-2.0",
+    "files": {
+      "config.json": "d827779a72d27ae68cf878a6fc2e954542663fe21ca515d9f4783fc96be2d37e",
+      "tokenizer_config.json": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "onnx/model.onnx": "c623d0bcb99f4622beb413eaef00cfbe5db20df9f1dd982da4b4f26022881870"
+    },
+    "runtime_versions": {
+      "fastembed": "0.9.0",
+      "numpy": "2.5.4",
+      "onnxruntime": "1.31.0",
+      "tokenizers": "0.23.3"
+    },
+    "model_tokens": 512,
+    "score": "raw_logit",
+    "fixture": false
+  },
+  "path": "/Users/moe/.codex/models/saqr-reranking/minilm-rerank-a0914435",
+  "licence_lineage": {
+    "upstream": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+    "conversion": "https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2",
+    "runtime_catalogue": "https://qdrant.github.io/fastembed/examples/Supported_Models/",
+    "review": "Upstream model card and FastEmbed catalogue state Apache-2.0; converted card links upstream. Converted repository metadata omits explicit licence. No additional licence terms asserted."
+  },
+  "purpose": "One approved local artifact provisioning; no application supplier/model/mail operations enabled",
+  "local_permissions": "model files 0444, model subdirectories 0555; deployment must preserve read-only application access"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "risk": "Eight-result bottleneck",
+    "control": "Insert before the cutoff; retain candidate and cutoff counts.",
+    "proof": "test_candidate_below_eight_reaches_exact_context",
+    "assessment": "Pre-eight candidate and actual context regression; declared cap is reported."
+  },
+  {
+    "risk": "Lost lexical anchor",
+    "control": "Carry both exact original anchors; at most two deduplicated scoring passages.",
+    "proof": "test_fusion_preserves_both_channel_anchors_and_unique_votes",
+    "assessment": "Both exact native anchors and stable unique votes preserved."
+  },
+  {
+    "risk": "Silent truncation",
+    "control": "Preflight with the reranker tokenizer, disable automatic truncation for actual inference and verify full input IDs; query overflow falls back without summarizing.",
+    "proof": "test_query_and_exact_passage_bounds_never_silently_clip; SCORER_CONFORMANCE.json; UNICODE_CONFORMANCE.json",
+    "assessment": "Tail/exact-window regression plus actual full inference input IDs and oversize rejection."
+  },
+  {
+    "risk": "Misleading scores",
+    "control": "Sort only within the same pool/query/manifest; never filter by an arbitrary zero/probability cutoff.",
+    "proof": "test_failed_or_late_batches_never_partially_reorder; actual raw ONNX parity",
+    "assessment": "Negative logits accepted; NaN/short scores reject whole pool; no probability threshold."
+  },
+  {
+    "risk": "Shadow changes behavior",
+    "control": "Keep authoritative sources separate from copied diagnostic candidates.",
+    "proof": "test_shadow_preserves_base_bytes_and_anchors",
+    "assessment": "Original object/order/text/offsets are retained in shadow."
+  },
+  {
+    "risk": "Off breaks old receipts",
+    "control": "Canonical binding omits the new off block; enabled-stage digests are explicit.",
+    "proof": "test_off_preserves_old_binding_and_no_inventory_or_model; test_old_receipt_roundtrip_omits_unused_new_stage",
+    "assessment": "Off canonical hash/serializer compatibility; enabled binding explicitly includes passage_policy and limits."
+  },
+  {
+    "risk": "Revoked access leaks",
+    "control": "Resolve rights before text/pairs; recheck before each batch and settlement; redact all historical diagnostic references on native/access changes.",
+    "proof": "test_denied_native_candidate_is_rejected_before_scoring; test_deep_reranking_history_is_withheld_after_native_access_change",
+    "assessment": "Permission-first scoring and deep private historical redaction; canonical history retained."
+  },
+  {
+    "risk": "Partial/late sorting",
+    "control": "Whole-pool application only; retain the original order/passages on operational failure. Permission, source or lease races stop work instead.",
+    "proof": "test_failed_or_late_batches_never_partially_reorder; test_fresh_guard_detects_changes_despite_candidate_snapshot; test_invalid_anchor_restores_original_pool; test_unsupported_native_locator_has_explicit_pool_fallback",
+    "assessment": "Whole-pool fallback, late known usage and stop/config/lease/access fences."
+  },
+  {
+    "risk": "False hard timeout",
+    "control": "Use a cooperative publication deadline, bounded batch size and explicit overrun receipts. Measure real elapsed time; do not claim a hard HTTP timeout.",
+    "proof": "test_publication_guard_time_is_inside_deadline",
+    "assessment": "Late result assembly/final guard cannot publish. Fence remains cooperative, not a hard kill."
+  },
+  {
+    "risk": "Unfair improvement",
+    "control": "Matched no-rerank passage controls plus same candidates, dates, rights and final/context caps.",
+    "proof": "test_native_snapshot_and_classes_unchanged_and_heldout_protocol_bound; five-arm fixture reports",
+    "assessment": "Matched preparation/candidates; dev-only order/passage controls; independent real benefit remains unproven."
+  },
+  {
+    "risk": "Costs disappear",
+    "control": "Persist pair reservations/known-unknown batches within the existing action; distinguish zero external charge from unpriced infrastructure.",
+    "proof": "test_uncertain_batch_survives_failure_and_cannot_repeat_same_action",
+    "assessment": "Uncertain counts and elapsed time survive failure; same old action cannot replay."
+  },
+  {
+    "risk": "Real data disguised as fixture",
+    "control": "Use a native-preserving frozen offline evaluation adapter; application gates stay intact.",
+    "proof": "test_native_snapshot_and_classes_unchanged_and_heldout_protocol_bound; CLI output guard",
+    "assessment": "Native original class/rights/dates preserved, original read-only hash unchanged. Repo output requires both synthetic declaration and native development_fixture class. The retained actual-model snapshot is synthetic; independent recorded-data relevance has not been run."
+  },
+  {
+    "risk": "Model/host mismatch",
+    "control": "Pin the exact revision, files, licence lineage, package versions, CPU provider and score interpretation; run real network-denied conformance first.",
+    "proof": "test_missing_or_changed_artifact_never_reaches_optional_runtime; test_busy_scorer_respects_lock_wait_and_never_runs_model; SCORER_CONFORMANCE.json; test_expired_stage_cannot_start_loading",
+    "assessment": "Actual local pinned file/runtime/input/raw-score checks; no dependency changes or model downloads at startup/query."
+  },
+  {
+    "risk": "Selection is mistaken for qualification",
+    "control": "Keep source-policy v5, coverage by condition, supplier questions, complete review and atomic handoff.",
+    "proof": "test_durable_search_work_complete_review_and_atomic_handoff; existing test_research_final_audit.py and test_research_review.py",
+    "assessment": "Source-role/freshness, questions, every final statement and atomic handoff remain mandatory. Critical real retrieval quality remains a release gate."
+  },
+  {
+    "risk": "Snapshot hides revocation",
+    "control": "Use fresh authoritative revision/config/lease guards outside the candidate snapshot; stop on a binding change. Recheck time-only eligibility before publication.",
+    "proof": "test_fresh_guard_detects_changes_despite_candidate_snapshot",
+    "assessment": "Second-connection native/access/config/lease/stop changes are observed despite long candidate snapshot."
+  }
+]

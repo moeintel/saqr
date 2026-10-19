@@ -1,0 +1,396 @@
+{
+  "status": "approved_engineering_implemented_offline_quality_and_release_gates_unmet",
+  "date": "2026-10-19",
+  "base_commit": "db0cdc930321d2dfdeb500cd907b2e5b2832d551",
+  "objective": "Add an optional bounded local second-stage candidate scorer, measure whether it improves the useful order and evidence delivered, and retain BM25/default and disabled live operations.",
+  "pilot": {
+    "category": "Marketing & Media",
+    "purchase": "event photography",
+    "area": "Dubai",
+    "language": "en"
+  },
+  "constraints": [
+    "Planning changes separate review artifacts only; product code/config/data/docs/concepts unchanged now",
+    "BM25 default; reranking off; no hybrid/default/live promotion",
+    "No Tavily, Brave, hosted reranker/vector service, query expansion model, training or new agent",
+    "No new acquisition, messages, purchases, vector rebuild, SQL migration or worker/API route by default",
+    "Preserve locked proposal/brand, five roles, buyer authority, source-policy v5, complete final review, atomic handoff, other eight concept views and unrelated drafts"
+  ],
+  "model_candidate": {
+    "name": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "upstream": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+    "file": "onnx/model.onnx",
+    "artifact_downloaded": false,
+    "inference_validated": false,
+    "metadata_only_checked": true,
+    "config_metadata_hashes": {
+      "config.json": "d827779a72d27ae68cf878a6fc2e954542663fe21ca515d9f4783fc96be2d37e",
+      "tokenizer_config.json": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53"
+    },
+    "max_positions": 512,
+    "library": "Existing FastEmbed 0.9.0 TextCrossEncoder / two-thread ONNX CPU candidate",
+    "licence": "FastEmbed lists Apache-2.0 and upstream card states Apache-2.0; converted-repository metadata has no explicit license value. Wave 1 must record the artifact/upstream licence lineage before provisioning.",
+    "score": "One raw finite logit per exact query/passage pair; not a probability",
+    "files_and_dependencies": "Pin all actual required files and all four tested runtime versions at implementation; no startup/query download, no remote code, no silent quantization/runtime upgrade"
+  },
+  "controls": {
+    "path": "retrieval.reranking",
+    "modes": {
+      "off": "Existing base output/cost/path; no reranker imports/model initialization or changed default binding",
+      "shadow": "Explicit local diagnostics on permitted saved text; authoritative base IDs/order/passages/context unchanged",
+      "experiment": "Applied output only for offline fixtures; recorded application output stays its existing base behavior. Real frozen evaluation uses shared pure scoring/delivery functions outside runtime activation, preserving native class/permissions."
+    },
+    "invalid_combination": "experiment with retrieval.mode=hybrid_shadow is rejected; hybrid_shadow is already committed to authoritative BM25 output",
+    "fallback": "Operational missing/corrupt/busy/over-limit/non-finite/incomplete scorer work restores whole-pool pre-rerank result/passages. Native permission/source/config/lease races stop. If requested hybrid already degraded, skip reranking rather than masking its failure; explicitly requested BM25+reranking remains a valid fixture/evaluation arm."
+  },
+  "architecture": {
+    "order": "Confirmed need \u2192 permitted saved-case evidence \u2192 current native rights/scope \u2192 BM25 and optional vectors per pool \u2192 bounded pre-eight candidates \u2192 exact passage pairs \u2192 optional rerank within each pool \u2192 eight per pool \u2192 six tool sources \u2192 five default passages \u2192 condition assessment/complete review \u2192 Qualification",
+    "candidate_policy": "First 20 unique sources from the existing hybrid RRF40 union, or first 20 lexical sources for BM25+rerank. Saved-case reuse is not a new scoring pool. Candidate 21+ is a declared cutoff, not absent from the collection. No supplier dedup/ranking policy change.",
+    "passage_policy": "Keep both native lexical and semantic anchors. Use the reranker tokenizer on those bounded anchors only; retain a fitting anchor whole. For an oversized anchor, construct exact \u2264320-token overlapping subwindows and choose one deterministically by query-term coverage, then earliest offset; report that bounded selection, never claim the whole source was scored. Deduplicate identical spans and keep at most one per channel/two per source. Preflight the full exact query plus passage with special tokens and actual inference tokenizer; query overflow, invalid offsets or unrepresentable pairs cause explicit fallback, never silent summarization/truncation.",
+    "ordering": "Maximum of up to two passage logits per native source; ties use original rank, native ID, window offset. No score mixing, probability/threshold filter or cross-pool comparison. Preserve winning exact text/offset/hash.",
+    "runtime": "One lazily loaded reviewed manifest per process behind model_service; two CPU threads; bounded synchronous batches/lock wait; no new service or query-score cache. Config/health/off load nothing. Model directories are provisioned read-only and hash-verified at load; manifest changes require replacement and new receipt binding.",
+    "deadlines": "The 1,000 ms stage budget is inside the existing 5,000 ms shared retrieval deadline, including preprocessing, model verification/load, wait and scoring. After shared setup, split remaining allowance equally between two nonempty pools; never reset it per batch. A synchronous ONNX batch may overrun: discard late rankings, record actual work/time and report cooperative enforcement. Hard process cancellation is outside this design and would require a separately reviewed isolation boundary.",
+    "usage": "Reserve finite pair allowance in the existing search-action ledger before dispatch; checkpoint counts before/after batches. Unknown work remains unknown on restart and cannot silently replay. Preserve progress in final success/failure/late settlement. Local pair tokens are distinct from language-model token accounting; zero external charge never means zero CPU/infrastructure cost.",
+    "fresh_guard": "Candidate reads may use a consistent snapshot, but per-batch and publication guards must compare current revisions/actor/config/lease using a fresh authoritative connection, not the same long-lived ContextVar read snapshot. Any change stops the action; time-only source eligibility is checked before final publication too."
+  },
+  "limits": {
+    "candidates_per_pool": 20,
+    "upstream_hybrid_union_max_per_pool": 40,
+    "passages_per_candidate_max": 2,
+    "pairs_per_pool_max": 40,
+    "pairs_per_action_two_pools_max": 80,
+    "batch_size_max": 8,
+    "cpu_threads": 2,
+    "query_tokens_max": 128,
+    "passage_tokens_max": 320,
+    "pair_tokens_including_special_max": 512,
+    "pair_utf8_bytes_max": 16384,
+    "reranking_publication_budget_ms": 1000,
+    "existing_combined_local_query_deadline_ms": 5000,
+    "returned_documents_per_pool": 8,
+    "tool_sources": 6,
+    "model_passages_default": 5,
+    "model_prompt_bytes": 25000
+  },
+  "changes": [
+    {
+      "path": "backend/src/saqr/contracts/retrieval.py",
+      "before": "No reranker control or manifest; optional encoder only.",
+      "after": "Add separate RerankerManifest and nested retrieval.reranking control: off / shadow / experiment; off by default. Fix reviewed files, exact dependency versions, pair-token rules and finite limits. Reject experiment with hybrid_shadow; no automatic promotion.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/model_service/reranking.py [new]",
+      "before": "No application cross-encoder. Historical index_benchmark.py is not a safe application loader.",
+      "after": "One lazy, local-only ONNX wrapper using the existing optional runtime. Verify the pinned artifact and versions; disable hidden truncation; validate pair inputs and raw finite score count/order. At most one loaded manifest per process, two CPU threads, bounded lock wait, no request-score cache.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "before": "fuse(..., limit=40) creates a bounded union, then pool() cuts it to eight; semantic fields overwrite the lexical winning passage.",
+      "after": "Preserve both channel anchors. Expose the pre-eight bounded candidates only for an explicitly enabled stage. Rerank the first 20 native records/pages per pool; maintain the current eight-result path when off. Use copied diagnostics in shadow; never mutate authoritative sources.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/workflows/reranking.py [new]",
+      "before": "No deterministic pair preparation or learned candidate ordering.",
+      "after": "Prepare up to two distinct exact passages per candidate, score locally, take the maximum passage score per native source, and order by score then original rank/native ID. Keep exact winning offsets. No cross-pool score mixing, probability interpretation, threshold filtering or new supplier discovery.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_order.py; storage/vector_index.py",
+      "before": "Binding hashes the full typed retrieval config; adding even an off default would change historical hashes.",
+      "after": "Omit the new off-default block from canonical bindings to preserve current BM25/hybrid v2 receipts. Enabled stages bind their manifest, query/scope, passage policy and limits. Require a fresh search/review on changes. Keep research-order-v2; do not invalidate every old investigation merely to add an unused option.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "before": "Channel receipt stores lexical/vector/fused ranks; no reranking status, scores or local pair usage.",
+      "after": "Add an optional, backward-compatible reranking receipt: requested/actual stage, manifest and policy digest, original/final ranks, native IDs, exact offsets/hashes, score, counts, cutoffs, timing and fallback. Old receipts stay readable. Base retrieval method remains separate from the optional stage.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "before": "Search has an existing durable reservation/action ledger and generic settlement; deep private redaction knows current lists only.",
+      "after": "Reserve bounded local pair work in the existing action before dispatch; checkpoint batch counts/known or uncertain work without storing candidate text in progress. Merge usage on success, failure, late return and cancellation; never silently retry. Recheck lease/config/native rights before each batch and before final publication. Extend private-history redaction to all new candidate/score/window references.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_retrieval.py",
+      "before": "The common delivery path accepts one winning exact retrieval passage; the model receives compact receipts.",
+      "after": "Retain the reranker-selected exact passage after validating it against the current original text. Preserve existing private/public allocation, pinned quotations, complete review and 25,000-byte prompt. Add only a compact stage/fallback summary to model context, never raw score lists.",
+      "classification": "required"
+    },
+    {
+      "path": "backend/src/saqr/controls/settings.py; web/src/settings-definition.js; web/src/settings-center.js",
+      "before": "Configuration supports retrieval; help explicitly states reranking is excluded.",
+      "after": "Reuse draft/validate/activate and Connected services. Show off/not evaluated by default, manifest review and explicit experiment/shadow restrictions. Include the reranker manifest in the existing reviewed English-pilot scope validation even when no embedding manifest is selected. No new role, page or download button.",
+      "classification": "required"
+    },
+    {
+      "path": "web/src/agents/research-methods.js; web/src/agents/market-research-explanation.js",
+      "before": "UI can show base retrieval and fallback only.",
+      "after": "Show base method and reranking stage separately; escape failure text. Explain that ordering does not establish supplier suitability and that scores are not probabilities. Keep routine detail in existing help.",
+      "classification": "required"
+    },
+    {
+      "path": "evaluations/research/reranking.py [new]; reranking_label_schema.json [new]; hybrid_search.py",
+      "before": "Existing harness supplies grouped metrics but returns top eight early; real source/ACL snapshots need an explicit native-preserving evaluation path.",
+      "after": "Share the actual bounded candidate/scoring/delivery functions. Compare BM25 and hybrid, each with/without the same passage preparation and reranker. Preserve original real/fixture class, native IDs/dates/ACL in disposable private snapshots; do not mark real data as fixtures to bypass application gates. Reuse metrics carefully, add graded evidence/order and pair accounting, independently judged labels and preregistered contrasts.",
+      "classification": "required"
+    },
+    {
+      "path": "evaluations/research/reranking_scale.py [new]; evaluations/research/README.md",
+      "before": "Public vector scale is measured; no cross-encoder or mixed-pool runtime evidence exists.",
+      "after": "Measure actual model inference on diverse passages, not substituted rerank scores: candidate/passage counts, pair length, model cold/warm, lock contention, concurrent access changes, both collections, complete checkpoint, fallback rate, RSS and full costs. Keep the older synthetic benchmark dated and separate.",
+      "classification": "required"
+    },
+    {
+      "path": "tests/unit/test_reranking.py [new]; tests/integration/test_reranking.py [new]; tests/security/test_reranking_access.py [new]; web/tests/reranking.test.js [new]",
+      "before": "No application-stage reranker regressions.",
+      "after": "Add input/score/ordering tests, faithful passage delivery, off/shadow parity, stale receipts, private redaction, lease/deadline/access races, interruption accounting and no-network/LLM/mail/collection assertions. Run all existing repository checks with optional dependencies and without reranker artifacts.",
+      "classification": "required"
+    },
+    {
+      "path": "config/reranking.example.json [new]; backend/pyproject.toml; backend/uv.lock",
+      "before": "Existing FastEmbed 0.9.0 runtime already contains TextCrossEncoder; there are no reranker weights provisioned by this plan.",
+      "after": "Example stays retrieval.mode=bm25 and reranking.mode=off. Reuse pinned FastEmbed/NumPy/ONNX/tokenizer versions if conformance succeeds. Dependency/lock edits are conditional on measured compatibility and must be explicitly reviewed; do not silently upgrade the embedding runtime.",
+      "classification": "required example; conditional dependency changes"
+    },
+    {
+      "path": "README.md; backend/README.md; AGENTS.md; docs/architecture.md; current implementation review; five-agents-concepts.html",
+      "before": "Current authority correctly says no application reranker is implemented.",
+      "after": "After implementation approval, synchronize actual status/methods/fallbacks and remaining gates in these documents, Settings help and only research/map, research/explanation, team/map, team/explanation. Preserve locked proposal/brand, all other eight views and unrelated drafts. Retain approved prior plans as dated history and mark their status accurately.",
+      "classification": "required synchronization after approval"
+    },
+    {
+      "path": "backend/migrations; storage/vector tables; worker/API routes; five roles; collection adapters",
+      "before": "Existing JSON configuration/action ledger, vector builds and API/worker paths already exist.",
+      "after": "No new SQL table, migration, vector rebuild, acquisition path, worker mode, API endpoint, hosted service or agent is required for this design. Confirm ledger support in wave 1; report any newly demonstrated need before expanding scope.",
+      "classification": "unchanged unless a separately reviewed need is found"
+    }
+  ],
+  "evaluation": {
+    "data_target": {
+      "request_families": 50,
+      "dev_families": 20,
+      "heldout_families": 30,
+      "paraphrases_per_family": 2,
+      "supplier_target": 100,
+      "status": "Targets only; no supplied independent labels or guaranteed statistical power"
+    },
+    "provenance": "Blind independent reviewers to method/rank; judge supplier grades 0\u20133 plus exact condition-linked excerpts, dates/authority and disagreements. Preserve original native identity, class, rights and source dates in private frozen offline copies; never relabel real material as fixture to bypass runtime gates. Keep families/paraphrases/duplicates within one split; hash the corpus, rights, labels, model and passage policies.",
+    "arms": [
+      "A frozen current BM25/legacy output, retained as historical reference",
+      "B BM2520 with exact bounded passage preparation, original order \u2192 eight",
+      "C same B candidates/passages plus local reranker \u2192 eight",
+      "D hybrid RRF20 with same passage preparation, original order \u2192 eight",
+      "E same D candidates/passages plus local reranker \u2192 eight"
+    ],
+    "diagnostics": [
+      "Retain frozen existing hybrid/common output; separate the new passage-preparation effect from the scorer effect",
+      "Order-only and passage-only ablations on dev to identify where gains/losses arise",
+      "Report candidate ceilings at 20 and upstream 40; do not add relevant answers or extra candidates only to reranker arms",
+      "Report actual eight-document/record cutoff before supplier grouping, six-source and five-passage losses, per pool and per family",
+      "Real scorer latency/cost probes are separate from relevance reports; fallback arms cannot be called successful reranking"
+    ],
+    "primary": "Choose the base family on development data and freeze one primary contrast before held-out: base+reranker vs the exact matched no-reranker base. Primary measure is graded supplier nDCG@8 under the current eight-source cutoff, plus evidence retention after actual six/five delivery. Other contrasts are explicitly secondary/exploratory, with no winner selection or threshold tuning on held-out labels.",
+    "proposed_acceptance": {
+      "order": "At least +0.03 absolute macro nDCG@8, positive lower bound of a paired family-clustered 95% bootstrap interval; report both pools separately with no nDCG regression in either. These are proposed Saqr targets, not published standards or achieved results.",
+      "recall_precision": "Supplier recall and precision losses no worse than 0.01 absolute versus the matched base, with predeclared paired non-inferiority intervals; wider uncertainty blocks promotion. Report all lost useful suppliers and denominator/candidate coverage.",
+      "evidence": "No reduction in exact condition-linked evidence retention at actual five-passage context; no critical exact-name/ID or negation/area/authority/freshness regression; zero native-access/fixture/lease/handoff bypasses. Ranker is not a verifier.",
+      "judgments": "No unjudged candidates in the evaluated top eight; require adequate independent dev/test families and both pools. Unknown labels are not negative. Synthetic cases prove engineering only.",
+      "performance": "Proposed added warm stage p95 \u2264250 ms and total complete local checkpoint p95 \u22641 second on declared target hardware; include failures/fallbacks, lock waits, tokenization, fresh/warm model load, both pools and native permission checks. Stage fence is 1 second within unchanged 5-second retrieval deadline; record all overrun/max/cold timings. Missing/failed latency or cost evidence blocks promotion.",
+      "decision": "Results never flip configuration. BM25 default, reranking off and all live switches remain unchanged until a separate reviewed decision. If BM25+rerank matches hybrid+rerank, prefer the simpler proven pipeline subject to separate approval; the plan does not promote it."
+    }
+  },
+  "design_audit": [
+    {
+      "risk": "Eight-result bottleneck",
+      "failure": "A useful source at rank 9\u201320 never reaches the reranker.",
+      "control": "Insert before the cutoff; retain candidate and cutoff counts.",
+      "proof": "Candidate 12 reaches top eight; candidate 21 is reported as outside the declared rerank set."
+    },
+    {
+      "risk": "Lost lexical anchor",
+      "failure": "Fusion overwrites the keyword passage with the semantic one.",
+      "control": "Carry both exact original anchors; at most two deduplicated scoring passages.",
+      "proof": "Lexical-only fact survives fusion, scoring and five-passage context."
+    },
+    {
+      "risk": "Silent truncation",
+      "failure": "The installed loader enables tokenizer truncation and padding.",
+      "control": "Preflight with the reranker tokenizer, disable automatic truncation for actual inference and verify full input IDs; query overflow falls back without summarizing.",
+      "proof": "Long query, negation/ID at tail, special tokens, Unicode and actual ONNX input parity."
+    },
+    {
+      "risk": "Misleading scores",
+      "failure": "The model returns raw logits, potentially negative, not calibrated probabilities.",
+      "control": "Sort only within the same pool/query/manifest; never filter by an arbitrary zero/probability cutoff.",
+      "proof": "Negative finite scores still return ordered candidates; NaN/count/shape errors fall back completely."
+    },
+    {
+      "risk": "Shadow changes behavior",
+      "failure": "A shared object gets a new passage or rank despite diagnostic mode.",
+      "control": "Keep authoritative sources separate from copied diagnostic candidates.",
+      "proof": "Serialized IDs/order/text/offsets/context remain identical to the frozen base, except diagnostic receipt and measured work."
+    },
+    {
+      "risk": "Off breaks old receipts",
+      "failure": "Typed defaults alter control hashes even when unused.",
+      "control": "Canonical binding omits the new off block; enabled-stage digests are explicit.",
+      "proof": "Existing v2 BM25 and hybrid receipts retain validity when off; enabling/changing manifest requires refresh."
+    },
+    {
+      "risk": "Revoked access leaks",
+      "failure": "A score list can name private records absent from the final six sources.",
+      "control": "Resolve rights before text/pairs; recheck before each batch and settlement; redact all historical diagnostic references on native/access changes.",
+      "proof": "Denied highest-score record, unselected revoked record, source withdrawal, every case reader and permission change during inference."
+    },
+    {
+      "risk": "Partial/late sorting",
+      "failure": "Only an early batch is scored before timeout or cancellation.",
+      "control": "Whole-pool application only; retain the original order/passages on operational failure. Permission, source or lease races stop work instead.",
+      "proof": "Late last batch, missing scores, busy model, stopped case, changed config and expired lease."
+    },
+    {
+      "risk": "False hard timeout",
+      "failure": "A synchronous ONNX batch cannot be killed by checking a clock afterward.",
+      "control": "Use a cooperative publication deadline, bounded batch size and explicit overrun receipts. Measure real elapsed time; do not claim a hard HTTP timeout.",
+      "proof": "Slow injected batch completes late, is charged/recorded and never changes the ranking. A required hard kill boundary needs separately reviewed isolation."
+    },
+    {
+      "risk": "Unfair improvement",
+      "failure": "More candidates or better passage selection is credited to the model.",
+      "control": "Matched no-rerank passage controls plus same candidates, dates, rights and final/context caps.",
+      "proof": "Separate candidate ceiling, order, passage and final context gains/losses."
+    },
+    {
+      "risk": "Costs disappear",
+      "failure": "Local work is called free or overwritten by a later failure.",
+      "control": "Persist pair reservations/known-unknown batches within the existing action; distinguish zero external charge from unpriced infrastructure.",
+      "proof": "Restart/cancel and error preserve cumulative counts; cross-encoder tokens never enter LLM token totals."
+    },
+    {
+      "risk": "Real data disguised as fixture",
+      "failure": "A convenient synthetic harness bypasses recorded-data restrictions.",
+      "control": "Use a native-preserving frozen offline evaluation adapter; application gates stay intact.",
+      "proof": "Real snapshots retain label/ACL/date bindings; no runtime store edits or live calls; private reports stay outside Git."
+    },
+    {
+      "risk": "Model/host mismatch",
+      "failure": "A supported library name is treated as validated application inference.",
+      "control": "Pin the exact revision, files, licence lineage, package versions, CPU provider and score interpretation; run real network-denied conformance first.",
+      "proof": "Tokenizer/config/inference parity, missing files, wrong hash, two-thread CPU runtime and target-host smoke."
+    },
+    {
+      "risk": "Selection is mistaken for qualification",
+      "failure": "A good ranking is treated as proof of capability or current availability.",
+      "control": "Keep source-policy v5, coverage by condition, supplier questions, complete review and atomic handoff.",
+      "proof": "Wrong area, stale licence, negation, uncertain availability and contradictory evidence never become supported merely through ranking."
+    },
+    {
+      "risk": "Snapshot hides revocation",
+      "failure": "A repeated check inside the same long read snapshot sees old access even after it was revoked.",
+      "control": "Use fresh authoritative revision/config/lease guards outside the candidate snapshot; stop on a binding change. Recheck time-only eligibility before publication.",
+      "proof": "Revoke access using a second connection during a batch; the next dispatch and final publication must stop despite an active candidate snapshot."
+    }
+  ],
+  "waves": [
+    {
+      "number": 1,
+      "name": "Freeze the baseline and prove the local scorer",
+      "work": [
+        "Preserve the merged BM25/hybrid outputs, passage policies, receipt hashes and native access snapshots; record the approved scope and exclusions.",
+        "Introduce separate off-by-default typed controls and a reranker manifest; prove off-default binding compatibility.",
+        "Review one exact local ONNX artifact and licence lineage. Reuse existing pinned optional packages; verify raw scores, full pair tokenization and real CPU inference with sockets blocked.",
+        "Lock label protocol, primary contrast, limits and target hardware. No quality or speed claim from a model card."
+      ],
+      "exit": "Network-denied conformance and off-path parity pass. Missing actual artifact/host evidence is recorded as unverified; no silent new model or dependency upgrade."
+    },
+    {
+      "number": 2,
+      "name": "Preserve candidates and score exact passages",
+      "work": [
+        "Retain the pre-eight candidate set and both lexical/semantic passage anchors without altering the off path.",
+        "Prepare at most 20 native sources per pool and two deduplicated exact scoring passages per source; preserve original offsets, hashes and selection-policy coverage.",
+        "Score bounded batches with one local model, max-passage source score and stable ties. Do not combine private/public scores or remove candidates by score threshold.",
+        "Retain original and reranked lists separately; operational failure restores the complete original per-pool order and passages."
+      ],
+      "exit": "A candidate below rank eight can be surfaced with its exact supporting text under the same eight/six/five result limits. Long/invalid input never undergoes hidden truncation."
+    },
+    {
+      "number": 3,
+      "name": "Integrate permissions, receipts, time and usage",
+      "work": [
+        "Wire the stage into the existing confirmed local search action before final cutoff; current native checks precede all pair text.",
+        "Reserve finite local pair work in the existing action, checkpoint batches and preserve known/uncertain work on failure, cancellation, process death and restart. Existing case request/time allowances still apply; no hidden retry.",
+        "Add typed optional receipts and enabled-stage bindings; recheck actor/case readers/source/config/lease/deadline before each batch and before publishing results.",
+        "Preserve default/shadow output; redact new deep private diagnostics; keep source-purpose, time-only freshness, condition review and atomic Qualification handoff."
+      ],
+      "exit": "Permission failures stop; operational scorer failures fall back honestly. Partial/late sorting cannot publish, and earlier usage never resets or disappears."
+    },
+    {
+      "number": 4,
+      "name": "Make controls and explanations truthful",
+      "work": [
+        "Reuse existing Settings draft/validate/activate and Connected services: off / shadow / experiment, reviewed local manifest and English-pilot validation. No runtime downloads or new navigation.",
+        "Show base retrieval separately from reranking, actual versus requested stage, fallback/cutoff and known/unknown local work; escape all failure text.",
+        "Synchronize architecture, implementation review, README, AGENTS, help and the four research/team concept views only; preserve the other eight views and locked bytes.",
+        "Run focused unit/integration/access/UI tests, old-receipt/off/shadow compatibility and the complete repository checks."
+      ],
+      "exit": "Normal BM25 works with reranker files and optional runtime absent; configuration/health do not initialize inference. Documentation reflects measured status and remaining gates."
+    },
+    {
+      "number": 5,
+      "name": "Run fair evaluations and audit the final result",
+      "work": [
+        "Use independent real private/public judgments with grouped development/test families; select and freeze the confirmatory contrast on development data before examining held-out labels.",
+        "Run matched BM25 and hybrid, each with and without reranking and identical candidate/passage/final limits; report all families, misses, fallbacks and hard slices.",
+        "Run actual CPU scoring under cold/warm, one/two pools, long pairs, concurrent access changes, lock contention, repeated model loads and complete-checkpoint measurement; include unknown costs explicitly.",
+        "Audit code, receipts, data preservation and failure paths; record tests, actual artifact hashes, unsupported cases and release gates. BM25 and reranking-off remain checked-in/runtime defaults."
+      ],
+      "exit": "Engineering completion is separate from benefit. No automatic promotion or live activation, even if the offline result passes; failure or uncertainty keeps the scorer off."
+    }
+  ],
+  "required_sync_after_approval": [
+    "README.md; backend/README.md; AGENTS.md; docs/architecture.md",
+    "Settings/research help and actual stage receipt display",
+    "Current reranking implementation review and earlier plan status labels",
+    "Only research/map, research/explanation, team/map, team/explanation in five-agents-concepts.html",
+    "Evaluation guide, approved scope, before/after hashes, artifact/conformance/test/latency/release evidence"
+  ],
+  "no_change_now": [
+    "All application source/configuration/dependencies/lockfiles",
+    "All databases, model weights and vector caches",
+    "Existing architecture, Settings and five-agents-concepts.html",
+    "Locked proposal/brand and unrelated local drafts"
+  ],
+  "approval_boundary": "Approval would authorize these five offline engineering waves, one reviewed local reranker artifact provisioning and conformance step outside Git, necessary bounded code/tests/docs synchronization and permitted frozen offline evaluation. It would not authorize live operations, a new default, real supplier contact/collection, messages/purchases, training, new services, unrelated drafts, hidden dependency upgrades or runtime/private-data publication. The existing vector tables/build workflow remain unchanged; no new migration is authorized by default.",
+  "sources": [
+    {
+      "url": "https://qdrant.github.io/fastembed/examples/Supported_Models/",
+      "supports": "Candidate model availability and listed licence/size; not Saqr performance."
+    },
+    {
+      "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+      "supports": "Upstream task, English model, raw-score examples and licence; published GPU rates are not local CPU promises."
+    },
+    {
+      "url": "https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2",
+      "supports": "ONNX conversion lineage and files; full artifact provenance remains a wave-1 gate."
+    },
+    {
+      "url": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+      "supports": "Retrieve-then-score bounded candidate architecture, not Saqr thresholds."
+    }
+  ],
+  "checked_local_runtime": [
+    "FastEmbed 0.9.0 TextCrossEncoder constructor/rerank and ONNX CPU model input/float-output code inspected without model initialization",
+    "Installed preprocessor enables truncation; this must not silently govern the application pair contract",
+    "Only metadata and two small config JSON responses read online; no weights, dependencies or real data collected"
+  ],
+  "implementation_review": "../2026-10-19-reranking-implementation/index.html",
+  "historical_fields_notice": "Original candidate/download/check fields describe the pre-approval planning snapshot. Current artifact validation, checks and unmet gates are in the linked implementation review."
+}

@@ -151,7 +151,7 @@ def has_search_terms(query):
     return bool(re.search(r'[^\W_]{3,}',query))
 
 
-def local_search(flow, case_id, state, query, *, exploratory=False):
+def local_search(flow, case_id, state, query, *, exploratory=False, reranking_work=None):
     from saqr.workflows.research_methods import prepare_records, directory_scope
     from saqr.storage.directory import InternalDirectory
     from saqr.integrations.search.replay import DisabledSearchAdapter,ReplaySearchAdapter
@@ -165,7 +165,7 @@ def local_search(flow, case_id, state, query, *, exploratory=False):
         saved,_=prepare_records(flow.repository,case_id,query,actor,scope=directory_scope(case,state),include_directory=False)
         _,control=configuration(db)
         common=control.mode!='bm25' or control.context_policy=='retrieval_windows'
-        depth=control.candidate_depth if common else POOL_LIMIT
+        depth=control.candidate_depth if common or control.reranking.mode!='off' else POOL_LIMIT
         directory=InternalDirectory(db,actor)
         internal=directory.research_sources(case_id,query,limit=depth,**directory_scope(case,state)) if actor else []
         from saqr.storage.supplier_index import SupplierIndex
@@ -201,6 +201,9 @@ def local_search(flow, case_id, state, query, *, exploratory=False):
                 if not hasattr(flow.search,'inventory'):raise EncoderUnavailable('This offline adapter has no native vector inventory')
                 return flow.search.inventory()
             public,public_channel=hybrid.pool('public_index',query,public,inventory)
+        reranked=hybrid.rerank_pools(query,[('internal_directory',internal,internal_channel),('public_index',public,public_channel)],
+            work=reranking_work,scorer=getattr(flow,'reranker',None))
+        (_,internal,internal_channel),(_,public,public_channel)=reranked
         pools['public_index']=pool_result(public,query,revisions['public_index'],status=status,reason=reason)
         pools['internal_directory']['retrieval']=internal_channel
         # Internal receipt must describe the final selected records, not the deeper candidate list.

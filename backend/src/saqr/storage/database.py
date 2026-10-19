@@ -40,12 +40,12 @@ class Database:
             f"saqr_read_connection_{id(self)}", default=None
         )
 
-    def connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self.path, timeout=10, check_same_thread=False)
+    def connect(self, *, timeout: float = 10) -> sqlite3.Connection:
+        connection = sqlite3.connect(self.path, timeout=timeout, check_same_thread=False)
         connection.row_factory = sqlite3.Row
         connection.create_aggregate("exact_token_sum", -1, ExactTokenSum)
         connection.execute("PRAGMA synchronous = FULL")
-        connection.execute("PRAGMA busy_timeout = 10000")
+        connection.execute(f"PRAGMA busy_timeout = {max(0, int(timeout * 1000))}")
         connection.execute("PRAGMA foreign_keys = ON")
         try:
             connection.execute("PRAGMA journal_mode = WAL")
@@ -58,8 +58,8 @@ class Database:
         return connection
 
     @contextmanager
-    def transaction(self) -> Iterator[sqlite3.Connection]:
-        connection = self.connect()
+    def transaction(self, *, timeout: float = 10) -> Iterator[sqlite3.Connection]:
+        connection = self.connect(timeout=timeout)
         try:
             connection.execute("BEGIN IMMEDIATE")
             yield connection
@@ -71,13 +71,13 @@ class Database:
             connection.close()
 
     @contextmanager
-    def read_snapshot(self) -> Iterator[sqlite3.Connection]:
+    def read_snapshot(self, *, fresh: bool = False, timeout: float = 10) -> Iterator[sqlite3.Connection]:
         """Keep one consistent SQLite snapshot across a portfolio response."""
         existing = self._read_connection.get()
-        if existing is not None:
+        if existing is not None and not fresh:
             yield existing
             return
-        connection = self.connect()
+        connection = self.connect(timeout=timeout)
         token = self._read_connection.set(connection)
         try:
             connection.execute("BEGIN")

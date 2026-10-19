@@ -81,13 +81,13 @@ def research_view(repository, case_id):
         retained=action['result'].get('retrieval')
         private_pool=retained['pools']['internal_directory'] if retained else {}
         private_channel=private_pool.get('retrieval') or {}
-        private_details=private_pool.get('result_refs') or any(private_channel.get(k) for k in ('lexical','vector','fused'))
+        private_details=private_pool.get('result_refs') or any(private_channel.get(k) for k in ('lexical','vector','fused','reranking'))
         if retained and private_details and any(
                 retained.get('context_binding',{}).get('revisions',{}).get(pool)!=current_revisions[pool] for pool in ('access','internal_directory')):
             # Deeper channel receipts can name records absent from the six retained sources.
             # Preserve their canonical history, but never expose it after native access changes.
             action['result']={'retrieval_withheld':True,'notice':'Earlier private search details are withheld after record/access changes. Refresh the permitted search; usage remains saved.'}
-        if 'sources' in action['result']: action['result']['sources'] = [{key: value for key, value in source.items() if key not in {'text', 'original_text','retrieval_passage'}} for source in action['result']['sources']]
+        if 'sources' in action['result']: action['result']['sources'] = [{key: value for key, value in source.items() if key not in {'text', 'original_text','retrieval_passage','retrieval_anchors'}} for source in action['result']['sources']]
         if 'decision' in action['result']: action['result']['decision'] = {key: value for key, value in action['result']['decision'].items() if key in {'action', 'rationale', 'outcome'}}
         row['actions'].append(action)
     with repository.database.read_snapshot() as connection:
@@ -113,8 +113,9 @@ class ResearchFlow:
     def model(self, value):
         self._model = accounted_model(value, self.repository)
 
-    def __init__(self, repository, model, search, reader=None, *, embedding_encoder=None):
+    def __init__(self, repository, model, search, reader=None, *, embedding_encoder=None, reranker=None):
         self.embedding_encoder = embedding_encoder
+        self.reranker = reranker
         from saqr.integrations.search.owned_index import SupplierIndexAdapter
         if not isinstance(search,(SupplierIndexAdapter,ReplaySearchAdapter,DisabledSearchAdapter)):
             raise ValueError('Unsupported discovery adapter; use the owned index or offline replay')
@@ -472,7 +473,11 @@ class ResearchFlow:
                         elif decision.action == 'clarify': status, reason = 'needs_detail', decision.rationale
                         else: state['pending'] = decision.model_dump()
             else:
-                result = self._tool(kind, pending, case_id)
+                if local_checkpoint and 'reranking_reservation' in read_json(self.database.fetch_one('SELECT input_json FROM research_actions WHERE id=?',(action_id,))['input_json']):
+                    from saqr.workflows.reranking import SearchRerankingWork
+                    work=SearchRerankingWork(self.database,case_id,action_id,token,state)
+                    result=self._tool(kind,pending,case_id,reranking_work=work)
+                else:result = self._tool(kind, pending, case_id)
                 reported_credits = result.get('credits')
                 if reported_credits is not None and not valid_usage_count(reported_credits):
                     raise ValueError('Invalid reported search credits')
@@ -580,6 +585,8 @@ class ResearchFlow:
             if budget_row and budget_row['budget_reservation_id']:
                 free = self.model.kind == "replay" if kind == 'model' else (kind=='search' and order_rules.applies(state)) or (kind=='search' and isinstance(self.search,DisabledSearchAdapter) and bool(state.get('directory_actor_id'))) or getattr(self.search, 'local', False) or isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
                 settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None)
+            retained=read_json(connection.execute('SELECT result_json FROM research_actions WHERE id=?',(action_id,)).fetchone()[0],{})
+            if 'local_reranking_usage' in retained:result['local_reranking_usage']=retained['local_reranking_usage']
             connection.execute('UPDATE research_actions SET status=?,result_json=?,charged_units=?,charged_credits=?,cost_aed=?,usage_state=?,finished_at=? WHERE id=?',
                                ('failed' if status == 'failed' or result.get('error_type') else 'completed', json_text(result), actual_units, actual_credits, cost, usage_state, utc_now(), action_id))
             if kind == 'model' and result.get('model', {}).get('attempt_id'):
@@ -680,6 +687,12 @@ class ResearchFlow:
             except ValueError as exc:
                 connection.execute("UPDATE market_research SET status='limit',reason=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=?", (str(exc),utc_now(),case_id))
                 return None
+            if kind=='search' and order_rules.applies(state):
+                from saqr.storage.vector_index import configuration
+                _,retrieval=configuration(self.database,connection)
+                if retrieval.reranking.mode!='off':
+                    action_input['reranking_reservation']={'max_pairs':retrieval.reranking.max_pairs_per_action,
+                        'manifest_digest':retrieval.reranking.manifest.digest,'binding':order_rules.binding(self.database,state,connection)}
             connection.execute('''INSERT INTO research_actions(id,case_id,request_key,kind,status,input_json,reserved_units,charged_units,reserved_credits,charged_credits,cost_aed,started_at,budget_reservation_id)
                 VALUES (?,?,?,?,'running',?,?,?,?,?,?,?,?)''', (action_id, case_id, request_key, kind, json_text(action_input), units, units, credits, credits, cost, utc_now(), reservation))
             return action_id
@@ -910,10 +923,10 @@ class ResearchFlow:
         return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=ResearchDecision.model_json_schema(),
                             prompt_version='market-research-lean-v2', max_output_tokens=RESEARCH_OUTPUT_TOKENS, timeout_seconds=30, reasoning_effort='low')
 
-    def _tool(self, kind, pending, case_id):
+    def _tool(self, kind, pending, case_id, *, reranking_work=None):
         if kind=='search' and order_rules.applies(research_view(self.repository,case_id)['state']):
             saved_state=read_json(self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))['state_json'])
-            return order_rules.local_search(self,case_id,saved_state,pending.get('query',''),exploratory=pending.get('exploratory',False))
+            return order_rules.local_search(self,case_id,saved_state,pending.get('query',''),exploratory=pending.get('exploratory',False),reranking_work=reranking_work)
         if kind=='search':
             row=self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))
             saved_state=read_json(row['state_json'],{}) if row else {}

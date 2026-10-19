@@ -1,0 +1,26 @@
+{
+  "snapshot_hash": "7d5ca297f659dd193b819e3c5ba70d79e88f6a318617e45be8bb8f84aaff3091",
+  "label_snapshot_hash": "d8333d745fa15115d092896d65080db02d2b6044b47ecee988826d792f49e231",
+  "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+  "primary_base": "hybrid",
+  "scoring_protocol": {
+    "implementation_digest": "2505e8dde60ce142d6edc1f7b235bceb42fbdb6c43ce7677931850de24f43c1d",
+    "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+    "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+    "floor": 0.1,
+    "policy": "exact-channel-anchors-v1",
+    "limits": {
+      "passage_policy": "exact-channel-anchors-v1",
+      "mode": "shadow",
+      "candidates_per_pool": 20,
+      "passages_per_candidate": 2,
+      "max_pairs_per_action": 80,
+      "batch_size": 8,
+      "max_query_tokens": 128,
+      "max_passage_tokens": 320,
+      "max_pair_tokens": 512,
+      "max_pair_bytes": 16384,
+      "deadline_ms": 1000
+    }
+  }
+}

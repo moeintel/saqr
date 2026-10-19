@@ -1,7 +1,7 @@
 """Bounded inputs for one case's supplier investigation."""
 from decimal import Decimal
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from saqr.contracts.supplier_index import CollectionJob
 
 
@@ -169,6 +169,49 @@ class RetrievalCandidate(BaseModel):
     window_end: int | None = Field(default=None,ge=1)
 
 
+class RerankingPassage(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    anchor_start: int = Field(ge=0)
+    anchor_end: int = Field(gt=0)
+    origin: str
+    tokens: int = Field(ge=1,le=512)
+    score: float = Field(allow_inf_nan=False)
+
+
+class RerankingCandidate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    source_id: str
+    original_rank: int = Field(ge=1,le=20)
+    score: float = Field(allow_inf_nan=False)
+    passages: list[RerankingPassage] = Field(max_length=2)
+    window_start: int = Field(ge=0)
+    window_end: int = Field(gt=0)
+    window_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+
+class RerankingReceipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    requested_stage: Literal['shadow','experiment']
+    actual_stage: Literal['skipped','blocked','shadow','applied','fallback']
+    manifest_digest: str | None
+    policy: Literal['exact-channel-anchors-v1']
+    query_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    candidate_count: int = Field(ge=0,le=40)
+    candidate_limit: Literal[20]
+    candidate_cutoff: bool
+    pairs: int = Field(ge=0,le=40)
+    known_pairs: int = Field(ge=0,le=40)
+    uncertain_pairs: int = Field(ge=0,le=8)
+    pair_tokens: int = Field(ge=0,le=20480)
+    wall_ms: float = Field(ge=0,allow_inf_nan=False)
+    reason: str = Field(max_length=800)
+    original: list[str] = Field(max_length=20)
+    ranked: list[RerankingCandidate] = Field(max_length=20)
+
+
 class RetrievalChannel(BaseModel):
     model_config = ConfigDict(extra='forbid')
     requested_method: Literal['bm25','hybrid_shadow','hybrid']
@@ -182,6 +225,13 @@ class RetrievalChannel(BaseModel):
     query_tokens: int = Field(ge=0,le=2048)
     context_policy: Literal['legacy','retrieval_windows']
     cost: str
+    reranking: RerankingReceipt | None = None
+
+    @model_serializer(mode='wrap')
+    def without_unused_stage(self,handler):
+        result=handler(self)
+        if self.reranking is None:result.pop('reranking',None)
+        return result
 
 
 class SearchPoolReceipt(BaseModel):

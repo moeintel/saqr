@@ -1,0 +1,1323 @@
+{
+  "status": "probe_completed",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "manifest_digest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "fresh_query_encoder_per_checkpoint": false,
+  "peak_rss_bytes": 1333755904,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "runtime_database_modified": false,
+  "quality_claim": false,
+  "reranking_model_actual": true,
+  "substitution": "Real tokenizer/query encoder; repeated normalized fixture document vectors, bulk fixture cache publication instead of neural document build. Public scale only; private permission topology remains separately tested.",
+  "results": [
+    {
+      "vector_windows": 10000,
+      "sources": 22,
+      "setup_seconds_with_substituted_document_vectors": 3.2678669169545174,
+      "cold_checkpoint_ms": 823.639125097543,
+      "warm_checkpoint_ms": [
+        625.0442918390036,
+        637.0163750834763,
+        633.0920001491904,
+        635.0170420482755,
+        620.1353748328984,
+        624.4527916423976,
+        646.3745841756463,
+        665.5264170840383,
+        687.5488329678774,
+        720.0015420094132,
+        672.6884162053466,
+        728.9288747124374,
+        651.3375826179981,
+        624.7275420464575,
+        643.6973749659956,
+        633.8840830139816,
+        634.2411250807345,
+        642.0423341915011,
+        681.4901251345873,
+        655.8742076158524
+      ],
+      "warm_vector_stage_ms": [
+        0.746,
+        0.732,
+        0.652,
+        0.698,
+        0.663,
+        0.763,
+        0.853,
+        0.723,
+        0.657,
+        0.96,
+        0.66,
+        0.706,
+        0.749,
+        0.678,
+        0.672,
+        0.645,
+        0.659,
+        0.774,
+        0.684,
+        0.675
+      ],
+      "warm_checkpoint_p95_ms": 720.0015420094132,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 716.83,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 597.552,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 610.809,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 605.463,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 607.618,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 592.694,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 597.762,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 618.021,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 633.34,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 658.066,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 690.169,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 643.986,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 700.735,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 619.917,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 598.201,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 615.781,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 606.215,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 607.999,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 614.762,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 649.433,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 624.154,
+            "reason": ""
+          }
+        }
+      ],
+      "database_and_wal_bytes": 39161856,
+      "full_checkpoint_1_second_gate_met": true
+    },
+    {
+      "vector_windows": 50000,
+      "sources": 102,
+      "setup_seconds_with_substituted_document_vectors": 14.65813008369878,
+      "cold_checkpoint_ms": 949.7605827637017,
+      "warm_checkpoint_ms": [
+        666.8653748929501,
+        687.9277909174562,
+        691.4180000312626,
+        682.801625225693,
+        679.5251662842929,
+        682.0617080666125,
+        704.8713751137257,
+        731.8331659771502,
+        942.864999640733,
+        1117.384416051209,
+        1717.5374580547214,
+        1314.3255827017128,
+        1236.446375027299,
+        1063.9581666328013,
+        1240.2056669816375,
+        1113.6187086813152,
+        1036.2500832416117,
+        1125.0522080808878,
+        1109.254625160247,
+        1095.0464578345418
+      ],
+      "warm_vector_stage_ms": [
+        3.028,
+        2.397,
+        2.33,
+        2.352,
+        2.401,
+        2.756,
+        4.034,
+        2.318,
+        2.5,
+        10.274,
+        11.574,
+        2.989,
+        2.662,
+        5.051,
+        3.221,
+        2.6,
+        2.923,
+        3.037,
+        4.247,
+        3.686
+      ],
+      "warm_checkpoint_p95_ms": 1314.3255827017128,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 589.468,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 575.592,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 586.733,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 596.358,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 585.801,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 588.221,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 583.323,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 599.263,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 636.032,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 797.528,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 948.78,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "fallback",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 1132.451,
+            "reason": "Late local scores discarded; actual work retained"
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "fallback",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 24,
+            "uncertain_pairs": 0,
+            "pair_tokens": 6104,
+            "wall_ms": 1209.433,
+            "reason": "Late local scores discarded; actual work retained"
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "fallback",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 1070.226,
+            "reason": "Late local scores discarded; actual work retained"
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 956.225,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "fallback",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 32,
+            "uncertain_pairs": 0,
+            "pair_tokens": 8312,
+            "wall_ms": 1018.935,
+            "reason": "Late local scores discarded; actual work retained"
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 925.868,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 908.209,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "fallback",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 1001.854,
+            "reason": "Late local scores discarded; actual work retained"
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 961.778,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 21,
+            "candidate_limit": 20,
+            "pairs": 39,
+            "known_pairs": 39,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10294,
+            "wall_ms": 977.01,
+            "reason": ""
+          }
+        }
+      ],
+      "database_and_wal_bytes": 192430080,
+      "full_checkpoint_1_second_gate_met": false
+    },
+    {
+      "vector_windows": 100000,
+      "sources": 202,
+      "setup_seconds_with_substituted_document_vectors": 35.31026295758784,
+      "cold_checkpoint_ms": 1194.05937474221,
+      "warm_checkpoint_ms": [
+        686.6946252994239,
+        657.960417214781,
+        659.3362921848893,
+        666.8161251582205,
+        650.5175419151783,
+        641.4224170148373,
+        658.1810000352561,
+        657.981667201966,
+        661.6721251048148,
+        670.4672081395984,
+        662.9795841872692,
+        671.5760407969356,
+        649.1666659712791,
+        649.6982080861926,
+        660.8323748223484,
+        666.28870787099,
+        687.4000420793891,
+        667.1871659345925,
+        661.0884591937065,
+        658.1959160976112
+      ],
+      "warm_vector_stage_ms": [
+        5.298,
+        4.705,
+        4.603,
+        4.466,
+        4.513,
+        4.394,
+        4.617,
+        4.556,
+        4.611,
+        4.51,
+        4.454,
+        4.721,
+        4.532,
+        4.513,
+        4.472,
+        4.545,
+        4.613,
+        4.568,
+        4.659,
+        4.632
+      ],
+      "warm_checkpoint_p95_ms": 686.6946252994239,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 466.452,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 478.533,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 459.602,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 463.524,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 478.058,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 454.327,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 457.637,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 468.22,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 460.537,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 464.877,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 475.034,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 467.73,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 479.908,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 456.623,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 461.697,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 470.869,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 473.208,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 488.543,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 459.156,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 469.171,
+            "reason": ""
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "84d37e82a83ab9c5d50d8ca00e38194ff527220ede36aa608a500b04faf6b3ee",
+            "policy": "exact-channel-anchors-v1",
+            "candidate_count": 30,
+            "candidate_limit": 20,
+            "pairs": 30,
+            "known_pairs": 30,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7770,
+            "wall_ms": 463.507,
+            "reason": ""
+          }
+        }
+      ],
+      "database_and_wal_bytes": 384397312,
+      "full_checkpoint_1_second_gate_met": true
+    }
+  ],
+  "promotion": false,
+  "limitations": [
+    "Public native checkpoint only; private/mixed-pool data graphs and target deployment remain unverified.",
+    "Real tokenizer/query encoder and actual reranking; synthetic repeated document vectors are not quality labels or neural build-cost proof.",
+    "Cooperative deadlines discard late scores but cannot kill a synchronous batch; report fallback and actual elapsed time."
+  ],
+  "report_scope": "Scale receipts retain stage timings/counts/outcomes; no raw candidate rank dump is needed to establish latency. Actual score parity and synthetic relevance are separate evidence.",
+  "implementation_stage": "Measured within wave five before final publication-time and uncertain-duration audit fixes; retained failure evidence, not certification of final target-host latency.",
+  "ledger_scope": "Uses FrozenWork in-memory counts and native read guards; does not measure real durable action/lease checkpoints. Separate small durable-action actual-model proof exists; target-scale leased/mixed-pool latency remains unverified."
+}

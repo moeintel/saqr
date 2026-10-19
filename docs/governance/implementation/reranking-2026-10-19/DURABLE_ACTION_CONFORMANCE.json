@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "fixture_only": true,
+  "actual_reviewed_cpu_scorer": true,
+  "real_durable_action_reservation_and_batch_checkpoints": true,
+  "complete_review_and_atomic_handoff": true,
+  "qualification_status": "unknown",
+  "search_actions": [
+    {
+      "duration_ms": 206.663,
+      "stage_ms": 205.237,
+      "known_pairs": 1,
+      "uncertain_pairs": 0,
+      "batch_statuses": [
+        "known"
+      ]
+    }
+  ],
+  "total_fixture_flow_ms": 414.26841728389263,
+  "network_calls": 0,
+  "live_language_model_calls": 0,
+  "planner": "injected development replay; no live model",
+  "runtime_database_modified": false,
+  "promotion": false,
+  "limitations": "One small public fixture, including actual SQL usage writes and leases; not 80-pair, private/mixed-pool, contention or target-scale proof."
+}

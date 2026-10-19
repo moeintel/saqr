@@ -47,6 +47,53 @@ class EmbeddingManifest(Strict):
         return hashlib.sha256(json.dumps(self.model_dump(),sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
+class RerankerManifest(Strict):
+    id: str = Field(pattern=r'^[a-z0-9][a-z0-9_-]{2,79}$')
+    model: Literal['Xenova/ms-marco-MiniLM-L-6-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
+    repository: Literal['Xenova/ms-marco-MiniLM-L-6-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
+    revision: str = Field(pattern=r'^[a-f0-9]{40}$')
+    licence: Literal['Apache-2.0'] = 'Apache-2.0'
+    files: dict[str,str]
+    runtime_versions: dict[str,str]
+    model_tokens: Literal[512] = 512
+    score: Literal['raw_logit'] = 'raw_logit'
+    fixture: bool = False
+
+    @model_validator(mode='after')
+    def reviewed(self):
+        import re
+        required={'onnx/model.onnx','tokenizer.json','config.json','tokenizer_config.json','special_tokens_map.json','vocab.txt'}
+        if set(self.files)!=required or any(not re.fullmatch(r'[a-f0-9]{64}',v) for v in self.files.values()):
+            raise ValueError('Supply all six reviewed reranker file hashes')
+        if not self.fixture and (set(self.runtime_versions)!={'fastembed','numpy','onnxruntime','tokenizers'} or any(not v.strip() for v in self.runtime_versions.values())):
+            raise ValueError('Supply all four reviewed reranker dependency versions')
+        return self
+
+    @property
+    def digest(self):
+        return hashlib.sha256(json.dumps(self.model_dump(),sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+class RerankingControl(Strict):
+    passage_policy: Literal['exact-channel-anchors-v1'] = 'exact-channel-anchors-v1'
+    mode: Literal['off','shadow','experiment'] = 'off'
+    manifest: RerankerManifest | None = None
+    candidates_per_pool: Literal[20] = 20
+    passages_per_candidate: Literal[2] = 2
+    max_pairs_per_action: Literal[80] = 80
+    batch_size: Literal[8] = 8
+    max_query_tokens: Literal[128] = 128
+    max_passage_tokens: Literal[320] = 320
+    max_pair_tokens: Literal[512] = 512
+    max_pair_bytes: Literal[16384] = 16384
+    deadline_ms: Literal[1000] = 1000
+
+    @model_validator(mode='after')
+    def configured(self):
+        if self.mode!='off' and self.manifest is None:raise ValueError('Review a local reranker manifest first')
+        return self
+
+
 class RetrievalControl(Strict):
     mode: Literal['bm25','hybrid_shadow','hybrid'] = 'bm25'
     manifest: EmbeddingManifest | None = None
@@ -60,11 +107,13 @@ class RetrievalControl(Strict):
     query_deadline_ms: int = Field(default=5000,ge=100,le=5000)
     max_vector_windows: int = Field(default=100000,ge=1,le=100000)
     max_vector_bytes: int = Field(default=536870912,ge=1536,le=536870912)
+    reranking: RerankingControl = Field(default_factory=RerankingControl)
 
     @model_validator(mode='after')
     def configured(self):
         if self.mode!='bm25' and self.manifest is None:raise ValueError('Review a local encoder manifest first')
         if self.mode=='hybrid' and self.min_similarity is None:raise ValueError('Hybrid requires a reviewed development-calibrated similarity floor')
+        if self.mode=='hybrid_shadow' and self.reranking.mode=='experiment':raise ValueError('Hybrid shadow cannot apply reranked output')
         return self
 
 

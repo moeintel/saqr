@@ -12,7 +12,8 @@ def compact_receipt(receipt):
     if not receipt:return None
     return {'context_binding':receipt['context_binding'],'context_selection':receipt['context_selection'],
         'pools':{key:{'status':pool['status'],'records_returned':pool['records_returned'],'cutoff':pool['cutoff'],
-            **{k:v for k,v in (pool.get('retrieval') or {}).items() if k in {'actual_method','requested_method','fallback_reason','context_policy','coverage'}}}
+            **{k:v for k,v in (pool.get('retrieval') or {}).items() if k in {'actual_method','requested_method','fallback_reason','context_policy','coverage'}},
+            **({'reranking':{k:v for k,v in pool['retrieval']['reranking'].items() if k in {'requested_stage','actual_stage','reason','known_pairs','uncertain_pairs','wall_ms'}}} if (pool.get('retrieval') or {}).get('reranking') else {})}
             for key,pool in receipt['pools'].items()},'limitation':receipt['limitation']}
 
 

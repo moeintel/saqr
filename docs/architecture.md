@@ -469,12 +469,12 @@ Supported conditions are rechecked against their own claim-purpose date rules wh
 
 A repeated Start key must preserve the confirmed goal, area, category, specific purchase, language, supplier target, operator and current brief/scope version. A different named canonical purchase returns `out_of_scope` from the public pilot lookup; case and whitespace are normalized. No public lookup for a different named purchase is reported as searched-zero. Unspecified purchase remains unvalidated scope information, not proof of coverage.
 
-The follow-up regressions include time-only expiry through the actual handoff, every-candidate question preservation, changed-key scope/operator and purchase-scope classification. The original five-wave review is the current architecture and live-release checklist. Live operations remain disabled. The optional hybrid implementation below supersedes the earlier vector exclusion; reranking remains excluded. Audit evidence: `governance/implementation/index-first-audit-2026-10-19/`.
+The follow-up regressions include time-only expiry through the actual handoff, every-candidate question preservation, changed-key scope/operator and purchase-scope classification. The original five-wave review is the current architecture and live-release checklist. Live operations remain disabled. The optional hybrid implementation below supersedes the earlier vector exclusion; the subsequent reranking section documents its separate bounded approval. Audit evidence: `governance/implementation/index-first-audit-2026-10-19/`.
 
 
 ## Local hybrid retrieval · approved implementation, 19 October 2026
 
-Current review and release checklist: [Hybrid search implementation](reviews/2026-10-19-hybrid-search-implementation/index.html). This supersedes the earlier index-first review only for optional retrieval mechanics. Index-first order, source-policy v5, supplier questions, complete final review and atomic specialist handoffs remain in force. BM25 is the checked-in and runtime default. All live collection, public reading, external model, mailbox and purchase operations remain disabled. No reranker is implemented or enabled in this path.
+Current review and release checklist: [Hybrid search implementation](reviews/2026-10-19-hybrid-search-implementation/index.html). This supersedes the earlier index-first review only for optional retrieval mechanics. Index-first order, source-policy v5, supplier questions, complete final review and atomic specialist handoffs remain in force. BM25 is the checked-in and runtime default. All live collection, public reading, external model, mailbox and purchase operations remain disabled. This section describes the unreranked hybrid baseline. The optional reranker is implemented in the subsequent section and remains off.
 
 ### Current execution
 
@@ -517,3 +517,56 @@ With 20 warm samples per size, the real-tokenizer/query-encoder public checkpoin
 The additional 100k-window probe used a fresh hash-verified local encoder at every checkpoint (20 warm samples): first checkpoint **835.2 ms**, warm p95 **278.9 ms**, all hybrid with no fallback. Peak process RSS was about **1.02 GB**, including the synthetic build and encoder loads; this is not isolated query memory. This covers repeated local encoder initialization on this workstation, not cold operating-system caches or target deployment. Evidence: `governance/implementation/hybrid-search-audit-2026-10-19/SCALE_100K_FRESH_ENCODER.json`. Real manifests must include exact reviewed versions for FastEmbed, NumPy, ONNX Runtime and Tokenizers; omission no longer disables dependency verification.
 
 The memory cache intentionally evicts old entries when both collections exceed its combined 256 MiB per-database cap. Mixed private/public workloads and concurrent cold loads may therefore pay repeated cold validation or return an explicit busy/deadline fallback. Those realistic access graphs, cache-pressure and concurrency timings must be measured on the target deployment; the public-only synthetic probe does not establish them. This finite bound is preserved rather than silently increasing memory or query deadlines.
+
+<!-- reranking-implementation-2026-10-19:start -->
+## Local candidate reranking · current approved implementation, 19 October 2026
+
+This section and the [reranking implementation review](reviews/2026-10-19-reranking-implementation/index.html) supersede earlier reranking exclusions only for the bounded offline candidate stage. **BM25 remains default; reranking is off; no retrieval model is promoted; live operations remain disabled.** Earlier hybrid measurements remain valid for their unreranked workload. No new schema, API, worker mode, service or acquisition path was needed.
+
+### Actual search and delivery order
+
+```text
+Confirmed need → permitted saved-case evidence → current native access/scope
+    → private directory and public supplier index, separately
+        → BM25 default; optional reviewed vector search + fixed rank fusion
+        → optional reranking, before eight-result cutoff (currently OFF)
+            first 20 sources per collection → up to two exact anchors each
+            full query/passage token preflight → reviewed local ONNX scorer
+            maximum passage logit per source → stable within-collection order
+        → eight per collection → six tool sources → five default exact passages
+    → condition-by-condition assessment → complete final review
+    → atomic save / handoff to Qualification with unresolved questions
+```
+
+Saved-case reuse is not a third scoring pool. Scores are never compared between public/private collections, never treated as probabilities and never used as a suitability threshold. Candidate limits describe a bounded lookup, not market completeness. Ranking adds no suppliers or source authority. Public coverage gaps still require a separate explicit finite collection job; search never starts one.
+
+### Controls, inputs and fallback
+
+`RerankerManifest` pins the reviewed MiniLM ONNX revision, all six model/tokenizer/config files and four tested package versions. `model_service/reranking.py` lazily holds one local CPU model behind a finite lock, two threads, no score cache or hidden model download. The independent and actual inference tokenizers must agree on the complete pair; automatic truncation is disabled. Retain a fitting source anchor whole. For an oversized anchor, choose an exact overlapping subwindow by deterministic query-term coverage/earliest offset; record its relation to the original anchor. No whole-source coverage claim follows.
+
+`retrieval.reranking` defaults to `off`; the old off block is omitted from canonical config bindings so existing research-order-v2 receipts remain compatible. `shadow` keeps authoritative base IDs/order/passages/context unchanged while retaining private diagnostics. `experiment` may apply only to offline fixture output; recorded application output is blocked. `experiment` with `hybrid_shadow` is invalid. Reviewed English-pilot validation applies even without an embedding manifest. The existing Settings draft/validate/activate workflow and Connected services display this state; no model is promoted or downloaded there.
+
+Limits: 20 sources per collection; two passages/source; 40 pairs/collection and 80/action; batches of eight; full query ≤128 tokens, each passage ≤320, complete pair ≤512 including special tokens and ≤16 KiB. The stage has a 1,000 ms cooperative publication deadline inside the unchanged 5,000 ms query deadline. Shared verification/load precedes equal division of remaining allowance among nonempty collections. Wait/preprocessing/scoring/final guard time counts; no allowance resets per batch. A synchronous ONNX batch can exceed the deadline; its result cannot publish, but its actual work remains recorded.
+
+Operational missing/corrupt/busy/over-limit/incomplete/non-finite/late scorer work restores the complete pre-rerank result and passages for that collection. If hybrid has already degraded, skip the optional stage rather than mask that failure. Native access/source/configuration/case/lease changes stop work. Per-batch and final guards use a fresh authoritative connection outside the candidate snapshot. Existing final source checks also re-evaluate time-only eligibility; rankers cannot make stale/unknown evidence current.
+
+### Durable accounting and authority
+
+The existing search-action reservation freezes the current binding, reviewed manifest and 80-pair allowance. Before each batch, counts are durably marked dispatched/uncertain; on a known result, settle local pairs, tokens and elapsed inference. A failed/unknown batch remains uncertain, cannot silently retry, and survives cancellation, restart and final error settlement. No candidate text is added to the progress checkpoint. Private per-source score/offset/hash diagnostics live in the normal protected action receipt; compact model context contains only stage/reason/count/timing summary. Every new private reference is redacted when native rights/revisions change. Local pair tokens do not enter language-model accounting. Zero external scorer charge does not mean zero infrastructure cost; the latter stays unknown.
+
+Exact winning text is validated against the original source and carried through the existing six-source/five-passage delivery, pinned quotations and 25,000-byte prompt limits. Source-policy v5, condition coverage, current complete final review, supplier questions, buyer authority and atomic specialist handoff remain unchanged.
+
+### Evaluation, evidence and promotion gates
+
+`evaluations/research/reranking.py` opens a permitted checkpointed SQLite snapshot read-only and privately clones it without migrations, activation or real-to-fixture relabelling. Original IDs, class, dates and access graphs remain intact; native inventories and shared candidate/preparation/scoring/delivery functions run without network or language-model calls. Private reports stay outside Git. Calibration binds exact implementation digests, corpus/access snapshot, label protocol, base family, scorer/encoder manifests, floor, policy and limits before held-out execution. Missing hybrid cache/labels remain unavailable/unknown. Reports never promote a configuration.
+
+Five matched arms: A frozen current BM25/legacy delivery; B depth-20 BM25 with common exact passage preparation; C same B plus scorer; D hybrid with that common preparation; E same D plus scorer. Development-only order-only and passage-only controls separate effects. All keep eight records/pages per collection, six tool sources and five model passages. Report candidate ceilings at 20/upstream 40, per-pool graded supplier metrics/misses, actual tool/context native IDs and exact condition-evidence retention. Select one primary contrast on development data; do not pick a winner on held-out labels. Require 20 independently judged dev and 30 held-out families, grouped paraphrases/near duplicates, around 100 suppliers and no unjudged top-eight candidates.
+
+Promotion targets are separate from engineering: ≥0.03 absolute macro nDCG@8 gain with positive paired-family 95% lower bound, no per-pool ranking regression, recall/precision non-inferiority lower bounds ≥−0.01, no exact evidence or critical identity/negation/area/authority/freshness regression, and zero permission/data-class/lease/handoff bypass. Warm added-stage p95 ≤250 ms and full checkpoint p95 ≤1 s require target-host evidence including failures, model load, lock wait, both pools and full costs. Separate approval is still needed even if these pass.
+
+Actual model input/raw-score conformance passed with network blocked. The final follow-up short-passage 80-pair/two-pool warm p95 was 72.6 ms. Public boundary probes (20 warm samples/size) recorded 597.9 / 648.1 / 637.3 ms warm checkpoint p95 at 10k/50k/100k windows; all 63 searches applied without fallback. Added-stage p95 was 576.5 / 565.5 / 454.1 ms, above the proposed 250 ms target at every size. The 100k first checkpoint took 1,135.2 ms. Fresh standalone scorer verification/load also took 2,485.0 ms in the conformance run; a synchronous load can overrun and cannot publish a late ranking. The scale probe uses actual scoring/query models but repeated synthetic document vectors and in-memory work accounting. These local results do not establish target deployment, real private topology or independent benefit. Earlier failed results remain dated evidence. Full costs are absent. Keep BM25/off/live-disabled.
+
+**Follow-up safety audit, 19 October.** SQLite guards and pair checkpoints now use the narrower of 50 ms and the remaining stage allowance, including busy completion writes. Other database callers retain their existing defaults. Failure to settle a dispatched batch conservatively retains its durable uncertain reservation and cannot trigger replay. Final stage publication rechecks the time-based native eligibility of every private candidate (including dependency validity and candidates outside the delivered eight) in a fresh snapshot under the authoritative write guard. A changed revision is not required for expiry to stop work. Held-out calibration now also freezes exact evaluation, retrieval, native-store and delivery code digests. Evidence and final measurements: `governance/implementation/reranking-audit-2026-10-19/`.
+
+**Actual mixed-pool leased-action probe.** Twenty private and twenty public fictional suppliers, both actual local models and real neural document vectors, twenty warm search actions plus a first action: warm leased-step p95 **1,214.7 ms**, search-checkpoint p95 **1,132.4 ms**, scoring-stage p95 **1,119.0 ms**. Every pool ranking fell back (42/42); partial/late scoring was retained in durable counts and never applied. Eighty pairs were prepared per action, not necessarily all dispatched/scored before the fence. The query encoder was preloaded for fixture builds; this is not cold filesystem/deployment or independent quality proof. This stronger native/durable test fails both speed gates and keeps reranking off. Source: `governance/implementation/reranking-audit-2026-10-19/DURABLE_MIXED_PERFORMANCE.json`.
+<!-- reranking-implementation-2026-10-19:end -->

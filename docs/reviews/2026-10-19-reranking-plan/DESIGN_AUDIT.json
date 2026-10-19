@@ -1,0 +1,101 @@
+{
+  "status": "design_review_complete_implementation_unverified",
+  "risks": [
+    {
+      "risk": "Eight-result bottleneck",
+      "failure": "A useful source at rank 9\u201320 never reaches the reranker.",
+      "control": "Insert before the cutoff; retain candidate and cutoff counts.",
+      "proof": "Candidate 12 reaches top eight; candidate 21 is reported as outside the declared rerank set."
+    },
+    {
+      "risk": "Lost lexical anchor",
+      "failure": "Fusion overwrites the keyword passage with the semantic one.",
+      "control": "Carry both exact original anchors; at most two deduplicated scoring passages.",
+      "proof": "Lexical-only fact survives fusion, scoring and five-passage context."
+    },
+    {
+      "risk": "Silent truncation",
+      "failure": "The installed loader enables tokenizer truncation and padding.",
+      "control": "Preflight with the reranker tokenizer, disable automatic truncation for actual inference and verify full input IDs; query overflow falls back without summarizing.",
+      "proof": "Long query, negation/ID at tail, special tokens, Unicode and actual ONNX input parity."
+    },
+    {
+      "risk": "Misleading scores",
+      "failure": "The model returns raw logits, potentially negative, not calibrated probabilities.",
+      "control": "Sort only within the same pool/query/manifest; never filter by an arbitrary zero/probability cutoff.",
+      "proof": "Negative finite scores still return ordered candidates; NaN/count/shape errors fall back completely."
+    },
+    {
+      "risk": "Shadow changes behavior",
+      "failure": "A shared object gets a new passage or rank despite diagnostic mode.",
+      "control": "Keep authoritative sources separate from copied diagnostic candidates.",
+      "proof": "Serialized IDs/order/text/offsets/context remain identical to the frozen base, except diagnostic receipt and measured work."
+    },
+    {
+      "risk": "Off breaks old receipts",
+      "failure": "Typed defaults alter control hashes even when unused.",
+      "control": "Canonical binding omits the new off block; enabled-stage digests are explicit.",
+      "proof": "Existing v2 BM25 and hybrid receipts retain validity when off; enabling/changing manifest requires refresh."
+    },
+    {
+      "risk": "Revoked access leaks",
+      "failure": "A score list can name private records absent from the final six sources.",
+      "control": "Resolve rights before text/pairs; recheck before each batch and settlement; redact all historical diagnostic references on native/access changes.",
+      "proof": "Denied highest-score record, unselected revoked record, source withdrawal, every case reader and permission change during inference."
+    },
+    {
+      "risk": "Partial/late sorting",
+      "failure": "Only an early batch is scored before timeout or cancellation.",
+      "control": "Whole-pool application only; retain the original order/passages on operational failure. Permission, source or lease races stop work instead.",
+      "proof": "Late last batch, missing scores, busy model, stopped case, changed config and expired lease."
+    },
+    {
+      "risk": "False hard timeout",
+      "failure": "A synchronous ONNX batch cannot be killed by checking a clock afterward.",
+      "control": "Use a cooperative publication deadline, bounded batch size and explicit overrun receipts. Measure real elapsed time; do not claim a hard HTTP timeout.",
+      "proof": "Slow injected batch completes late, is charged/recorded and never changes the ranking. A required hard kill boundary needs separately reviewed isolation."
+    },
+    {
+      "risk": "Unfair improvement",
+      "failure": "More candidates or better passage selection is credited to the model.",
+      "control": "Matched no-rerank passage controls plus same candidates, dates, rights and final/context caps.",
+      "proof": "Separate candidate ceiling, order, passage and final context gains/losses."
+    },
+    {
+      "risk": "Costs disappear",
+      "failure": "Local work is called free or overwritten by a later failure.",
+      "control": "Persist pair reservations/known-unknown batches within the existing action; distinguish zero external charge from unpriced infrastructure.",
+      "proof": "Restart/cancel and error preserve cumulative counts; cross-encoder tokens never enter LLM token totals."
+    },
+    {
+      "risk": "Real data disguised as fixture",
+      "failure": "A convenient synthetic harness bypasses recorded-data restrictions.",
+      "control": "Use a native-preserving frozen offline evaluation adapter; application gates stay intact.",
+      "proof": "Real snapshots retain label/ACL/date bindings; no runtime store edits or live calls; private reports stay outside Git."
+    },
+    {
+      "risk": "Model/host mismatch",
+      "failure": "A supported library name is treated as validated application inference.",
+      "control": "Pin the exact revision, files, licence lineage, package versions, CPU provider and score interpretation; run real network-denied conformance first.",
+      "proof": "Tokenizer/config/inference parity, missing files, wrong hash, two-thread CPU runtime and target-host smoke."
+    },
+    {
+      "risk": "Selection is mistaken for qualification",
+      "failure": "A good ranking is treated as proof of capability or current availability.",
+      "control": "Keep source-policy v5, coverage by condition, supplier questions, complete review and atomic handoff.",
+      "proof": "Wrong area, stale licence, negation, uncertain availability and contradictory evidence never become supported merely through ranking."
+    },
+    {
+      "risk": "Snapshot hides revocation",
+      "failure": "A repeated check inside the same long read snapshot sees old access even after it was revoked.",
+      "control": "Use fresh authoritative revision/config/lease guards outside the candidate snapshot; stop on a binding change. Recheck time-only eligibility before publication.",
+      "proof": "Revoke access using a second connection during a batch; the next dispatch and final publication must stop despite an active candidate snapshot."
+    }
+  ],
+  "not_proven": [
+    "Real local scorer inference/compatibility",
+    "Real supplier relevance or held-out gain",
+    "Target latency, mixed-pool/private topology, memory and economics"
+  ],
+  "current_flags": "BM25 default, no application reranker, live operations disabled"
+}
