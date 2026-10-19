@@ -1,0 +1,102 @@
+"""Permission-first pool fusion. RRF is fixed arithmetic, never a learned reranker."""
+from time import monotonic
+from saqr.model_service.embeddings import EncoderUnavailable, LocalEncoder
+from saqr.storage.vector_index import VectorIndex, source_id
+
+
+def reference(source):
+    window = source.get('retrieval_passage') or {}
+    return {'source_id': source_id(source), 'bm25_rank': source.get('bm25_rank'),
+            'cosine_similarity': source.get('cosine_similarity'), 'rrf_score': source.get('rrf_score'),
+            'window_start': window.get('start'), 'window_end': window.get('end')}
+
+
+def fuse(lexical, semantic, *, k=60, limit=8):
+    """Collapse to native IDs before ranks; semantic winner supplies its exact source window."""
+    candidates = {}; scores = {}
+    for channel in (lexical, semantic):
+        seen = set()
+        for source in channel:
+            ident = source_id(source)
+            if ident in seen: continue
+            seen.add(ident)
+            scores[ident] = scores.get(ident, 0) + 1 / (k + len(seen))
+            previous=candidates.get(ident,{})
+            candidates[ident] = {**previous, **source}
+            if source.get('bm25_rank') is None and previous.get('bm25_rank') is not None:
+                candidates[ident]['bm25_rank']=previous['bm25_rank']
+    ordered = sorted(candidates, key=lambda ident: (-scores[ident], ident))
+    return [{**candidates[ident], 'rrf_score': scores[ident]} for ident in ordered[:limit]]
+
+
+class HybridRetrieval:
+    def __init__(self, database, control, *, fixture, encoder=None, scope_supported=True):
+        self.database = database; self.control = control; self.fixture = fixture
+        self.encoder = encoder; self.query_vectors = None; self.query_error = None
+        self.scope_supported=scope_supported
+        self.deadline = monotonic() + control.query_deadline_ms / 1000
+        self.query_ms = 0; self.query_tokens = 0
+        self.query_text=None
+
+    def _query(self, query):
+        if self.query_text is not None and self.query_text!=query:raise EncoderUnavailable('Query changed inside one retrieval action')
+        if self.query_error: raise EncoderUnavailable(self.query_error)
+        if monotonic()>self.deadline:raise EncoderUnavailable('Local query time allowance exhausted before encoding')
+        if self.query_vectors is None:
+            begin = monotonic()
+            try:
+                self.encoder = self.encoder or LocalEncoder(self.control.manifest)
+                if self.encoder.manifest.digest != self.control.manifest.digest:
+                    raise EncoderUnavailable('Query encoder differs from the immutable cache manifest')
+                if self.encoder.manifest.fixture and not self.fixture:
+                    raise EncoderUnavailable('Fixture encoder cannot search recorded data')
+                windows = self.encoder.windows(query, limit=self.control.query_windows)
+                if not windows: raise EncoderUnavailable('Query has no encodable text')
+                self.query_vectors = self.encoder.embed(windows)
+                self.query_text=query
+                self.query_tokens = sum(w['tokens'] for w in windows)
+                self.query_ms = round((monotonic()-begin)*1000, 3)
+                if monotonic() > self.deadline: raise EncoderUnavailable('Query encoder exceeded its finite time allowance')
+            except PermissionError:raise
+            except (EncoderUnavailable, ImportError, OSError, RuntimeError) as exc:
+                self.query_error = str(exc); raise EncoderUnavailable(self.query_error) from exc
+        return self.query_vectors
+
+    def pool(self, pool, query, lexical, inventory):
+        control = self.control
+        channel = {'requested_method': control.mode, 'actual_method': 'bm25', 'fallback_reason': '',
+                   'lexical': [reference(s) for s in lexical[:control.candidate_depth]],
+                   'vector': [], 'fused': [], 'coverage': {}, 'query_ms': 0, 'query_tokens': 0,
+                   'context_policy': 'legacy' if control.mode == 'hybrid_shadow' else control.context_policy,
+                   'cost': 'Local CPU/storage; no supplier search or language-model call. Infrastructure cost unpriced.'}
+        if control.mode == 'bm25':
+            selected = lexical[:8]
+        elif not self.scope_supported:
+            selected=lexical[:8];channel['fallback_reason']='Local encoder experiment is outside the reviewed English pilot scope'
+        elif control.mode == 'hybrid' and not self.fixture:
+            selected = lexical[:8]; channel['fallback_reason'] = 'Recorded-data promotion is not approved; hybrid remains an offline fixture experiment'
+        else:
+            try:
+                eligible = inventory()
+                allowed={source_id(s) for s in eligible}
+                if any(source_id(s) not in allowed for s in lexical):
+                    raise PermissionError('Lexical and vector source eligibility changed; review the permitted search')
+                if eligible:
+                    vectors = self._query(query)
+                    semantic, coverage = VectorIndex(self.database).rank(pool, eligible, vectors, self.encoder, control, deadline=self.deadline)
+                else:
+                    semantic, coverage = [], {'eligible_sources': 0, 'windows': 0, 'scoring_ms': 0}
+                fused = fuse(lexical, semantic, k=control.rrf_k, limit=40)
+                channel.update(vector=[reference(s) for s in semantic], fused=[reference(s) for s in fused],
+                               coverage=coverage, query_ms=self.query_ms, query_tokens=self.query_tokens)
+                if control.mode == 'hybrid_shadow':
+                    selected = lexical[:8]; channel['actual_method'] = 'bm25_shadow'
+                else:
+                    selected = fused[:8]; channel['actual_method'] = 'hybrid'
+                    channel['context_policy'] = 'retrieval_windows'
+            except PermissionError:raise
+            except (EncoderUnavailable, ImportError, OSError, RuntimeError) as exc:
+                selected = lexical[:8]; channel['fallback_reason'] = str(exc)
+        for source in selected:
+            source['retrieval_method'] = channel['actual_method']
+        return selected, channel

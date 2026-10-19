@@ -13,7 +13,7 @@ from dataclasses import replace
 from saqr.contracts.research import ResearchDecision, ResearchIntake, ResearchReview
 from saqr.storage.catalogue import Catalogue
 from saqr.workflows.research_intake import GUIDANCE, intake_request, apply_intake, area_conflicts
-from saqr.workflows.research_retrieval import select_passages
+from saqr.workflows.research_retrieval import select_passages, compact_receipt
 from saqr.workflows.research_policy import policy_snapshot, candidate_checks, POLICY_VERSION, identifies
 from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.public_web import public_url
@@ -74,10 +74,20 @@ def research_view(repository, case_id):
         row.update(status='needs_review', reason='The final evidence review is missing or no longer current. Saved findings remain inspectable; review them before readiness or handoff.')
     row.pop('lease_token', None); row.pop('lease_until', None)
     row['actions'] = []
+    current_revisions={r['pool']:r['revision'] for r in repository.database.fetch_all('SELECT * FROM research_corpus_revisions')}
     for action in ([] if row['state'].get('directory_invalidated') else repository.database.fetch_all('SELECT * FROM research_actions WHERE case_id=? ORDER BY rowid', (case_id,))):
         action['input'] = read_json(action.pop('input_json'), {})
         action['result'] = read_json(action.pop('result_json'), {})
-        if 'sources' in action['result']: action['result']['sources'] = [{key: value for key, value in source.items() if key not in {'text', 'original_text'}} for source in action['result']['sources']]
+        retained=action['result'].get('retrieval')
+        private_pool=retained['pools']['internal_directory'] if retained else {}
+        private_channel=private_pool.get('retrieval') or {}
+        private_details=private_pool.get('result_refs') or any(private_channel.get(k) for k in ('lexical','vector','fused'))
+        if retained and private_details and any(
+                retained.get('context_binding',{}).get('revisions',{}).get(pool)!=current_revisions[pool] for pool in ('access','internal_directory')):
+            # Deeper channel receipts can name records absent from the six retained sources.
+            # Preserve their canonical history, but never expose it after native access changes.
+            action['result']={'retrieval_withheld':True,'notice':'Earlier private search details are withheld after record/access changes. Refresh the permitted search; usage remains saved.'}
+        if 'sources' in action['result']: action['result']['sources'] = [{key: value for key, value in source.items() if key not in {'text', 'original_text','retrieval_passage'}} for source in action['result']['sources']]
         if 'decision' in action['result']: action['result']['decision'] = {key: value for key, value in action['result']['decision'].items() if key in {'action', 'rationale', 'outcome'}}
         row['actions'].append(action)
     with repository.database.read_snapshot() as connection:
@@ -103,7 +113,8 @@ class ResearchFlow:
     def model(self, value):
         self._model = accounted_model(value, self.repository)
 
-    def __init__(self, repository, model, search, reader=None):
+    def __init__(self, repository, model, search, reader=None, *, embedding_encoder=None):
+        self.embedding_encoder = embedding_encoder
         from saqr.integrations.search.owned_index import SupplierIndexAdapter
         if not isinstance(search,(SupplierIndexAdapter,ReplaySearchAdapter,DisabledSearchAdapter)):
             raise ValueError('Unsupported discovery adapter; use the owned index or offline replay')
@@ -472,6 +483,8 @@ class ResearchFlow:
                     state['order'].update(retrieval_action_id=action_id,receipt_current=True,
                         public_search_completed=result['retrieval']['pools']['public_index']['status'] in {'results','zero'},stage='exploratory' if result['retrieval']['exploratory'] else 'assess_coverage')
                     state.pop('retrieval_assessment',None);state['review']=None
+                    state['use_retrieval_windows']=any((p.get('retrieval') or {}).get('context_policy')=='retrieval_windows' for p in result['retrieval']['pools'].values())
+                elif kind in {'read','map'}:state['use_retrieval_windows']=False
                 for source in result.get('sources', [])[:6]:
                     if source.get('directory_record_id'):
                         from saqr.storage.directory import InternalDirectory
@@ -484,6 +497,7 @@ class ResearchFlow:
                             if actual_fixture!=expected_fixture:raise ValueError('Research source data class does not match the case')
                         source['url'] = public_url(source['url'])
                     if result.get('retrieval'):
+                        source['retrieval_action_id']=action_id
                         source['retrieval_ref']=source.get('directory_record_id') or source.get('index_document_id') or source.get('id') or 'result_'+order_rules.digest([source.get('url'),source.get('text')])[:24]
                     if not source.get('extractor'): source['text'] = source['text'][:12000]
                     source.setdefault('retrieved_at', utc_now())
@@ -543,10 +557,10 @@ class ResearchFlow:
         except Exception as exc:
             # A response may already be billed. Keep the reservation and do not retry.
             status, reason = 'failed', 'This research action could not be completed. Findings are saved and uncertain usage is retained. Review the connection and continue explicitly.'
-            if isinstance(exc,order_rules.SourceAccessRequired):
+            if isinstance(exc,(order_rules.SourceAccessRequired,PermissionError)):
                 status,reason='needs_review',str(exc)
             result = {'error_type': type(exc).__name__, 'notice': reason}
-            if isinstance(exc,order_rules.SourceAccessRequired):result['operational_block']='source_access'
+            if isinstance(exc,(order_rules.SourceAccessRequired,PermissionError)):result['operational_block']='source_access'
             if kind == 'model':
                 attribution = model_attribution(response) if response else getattr(exc, 'attribution', {})
                 result['model'] = attribution
@@ -839,7 +853,7 @@ class ResearchFlow:
         # Recorded conflicts/resolutions keep their original evidence visible.
         for resolution in state.get('resolution_history', []):
             pinned += resolution.get('evidence', [])
-        context['sources'] = select_passages(self.database, case_id, state['sources'], question, pinned=pinned)
+        context['sources'] = select_passages(self.database, case_id, state['sources'], question, pinned=pinned, retrieval_action_id=(state.get('order') or {}).get('retrieval_action_id') if state.get('use_retrieval_windows') else None)
         state['evidence_refs'] = {item['evidence_ref']: {'source_id': item['id'], 'passage': item['text']} for item in context['sources']}
         context['focus_question'] = question
         context['working_findings'] = [{'item_id': research_item_id('findings', item), 'statement': item['statement'],
@@ -858,7 +872,7 @@ class ResearchFlow:
         context['index_coverage']=state.get('index_coverage')
         context['research_conditions']=state.get('research_conditions',[])
         context['retrieval_receipt']={'action_id':(state.get('order') or {}).get('retrieval_action_id'),
-            'receipt':order_rules.receipt(self.database,case_id,state)} if order_rules.applies(state) else None
+            'receipt':compact_receipt(order_rules.receipt(self.database,case_id,state))} if order_rules.applies(state) else None
         context['phase'] = state.get('phase', 'research')
         context['review_issues'] = [{**issues[item['item_id']], 'final_item':item} for item in failed]
 

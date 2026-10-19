@@ -1,0 +1,431 @@
+{
+  "status": "probe_completed",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "manifest_digest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "peak_rss_bytes": 1083293696,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "runtime_database_modified": false,
+  "quality_claim": false,
+  "substitution": "Real tokenizer/query encoder; repeated normalized fixture document vectors, bulk fixture cache publication instead of neural document build. Public scale only; private permission topology remains separately tested.",
+  "results": [
+    {
+      "vector_windows": 10000,
+      "sources": 22,
+      "setup_seconds_with_substituted_document_vectors": 2.956912583205849,
+      "cold_checkpoint_ms": 88.46337487921119,
+      "warm_checkpoint_ms": [
+        24.560749996453524,
+        22.41695811972022,
+        21.761249750852585,
+        26.39983408153057,
+        23.86845787987113,
+        20.829832646995783,
+        26.457542087882757,
+        21.992542315274477,
+        23.79520796239376,
+        26.25099988654256,
+        23.800458293408155,
+        21.09299972653389,
+        21.461416967213154,
+        24.041625205427408,
+        25.29979171231389,
+        24.37129197642207,
+        23.352874908596277,
+        22.35170779749751,
+        24.616832844913006,
+        23.014457896351814
+      ],
+      "warm_vector_stage_ms": [
+        0.586,
+        0.547,
+        0.64,
+        0.593,
+        0.551,
+        0.53,
+        0.546,
+        0.554,
+        0.601,
+        0.625,
+        0.666,
+        0.599,
+        0.547,
+        0.615,
+        0.61,
+        0.602,
+        0.58,
+        0.607,
+        0.609,
+        0.534
+      ],
+      "warm_checkpoint_p95_ms": 26.39983408153057,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        }
+      ],
+      "database_and_wal_bytes": 39182336,
+      "full_checkpoint_1_second_gate_met": true
+    },
+    {
+      "vector_windows": 50000,
+      "sources": 102,
+      "setup_seconds_with_substituted_document_vectors": 14.037905167322606,
+      "cold_checkpoint_ms": 323.66841612383723,
+      "warm_checkpoint_ms": [
+        70.94154180958867,
+        70.40670840069652,
+        73.86979088187218,
+        72.73516710847616,
+        70.00191602855921,
+        75.03075012937188,
+        70.99187467247248,
+        72.42495799437165,
+        72.20599986612797,
+        70.72562538087368,
+        71.76908338442445,
+        69.48908278718591,
+        69.05187480151653,
+        69.97674982994795,
+        69.8475418612361,
+        69.88241709768772,
+        67.16966582462192,
+        69.72254160791636,
+        71.09570875763893,
+        68.77854140475392
+      ],
+      "warm_vector_stage_ms": [
+        2.412,
+        2.233,
+        2.604,
+        2.475,
+        2.455,
+        2.379,
+        2.505,
+        2.217,
+        2.057,
+        2.259,
+        2.213,
+        2.185,
+        2.432,
+        2.217,
+        2.203,
+        2.233,
+        2.2,
+        3.032,
+        2.394,
+        2.185
+      ],
+      "warm_checkpoint_p95_ms": 73.86979088187218,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        }
+      ],
+      "database_and_wal_bytes": 192352256,
+      "full_checkpoint_1_second_gate_met": true
+    },
+    {
+      "vector_windows": 100000,
+      "sources": 202,
+      "setup_seconds_with_substituted_document_vectors": 28.094732749741524,
+      "cold_checkpoint_ms": 652.2557502612472,
+      "warm_checkpoint_ms": [
+        144.2209999077022,
+        143.9375001937151,
+        145.52191691473126,
+        145.26458410546184,
+        146.36779110878706,
+        147.35154109075665,
+        143.97087460383773,
+        146.00437507033348,
+        143.14883388578892,
+        145.0529578141868,
+        149.65058397501707,
+        148.73858401551843,
+        145.29541600495577,
+        143.7559579499066,
+        149.3427916429937,
+        144.3932089023292,
+        142.36462488770485,
+        146.0474580526352,
+        146.65775001049042,
+        141.19916735216975
+      ],
+      "warm_vector_stage_ms": [
+        4.523,
+        4.274,
+        4.345,
+        4.551,
+        4.653,
+        4.278,
+        4.424,
+        4.473,
+        4.313,
+        4.295,
+        4.33,
+        4.57,
+        4.451,
+        4.4,
+        4.422,
+        4.318,
+        4.343,
+        4.72,
+        4.308,
+        4.344
+      ],
+      "warm_checkpoint_p95_ms": 149.3427916429937,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        },
+        {
+          "method": "hybrid",
+          "fallback": ""
+        }
+      ],
+      "database_and_wal_bytes": 384487424,
+      "full_checkpoint_1_second_gate_met": true
+    }
+  ],
+  "promotion": false
+}

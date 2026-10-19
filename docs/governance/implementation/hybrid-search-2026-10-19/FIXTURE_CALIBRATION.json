@@ -1,0 +1,45 @@
+{
+  "schema_version": "supplier-hybrid-calibration-v1",
+  "corpus_sha256": "4b1d54b3c1b9b84babe6666df824d354093fe253b871542eaacda3fab369c41f",
+  "manifest_digest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "development_families": [
+    "dev-family-0",
+    "dev-family-1"
+  ],
+  "floor": 0.4,
+  "trials": [
+    {
+      "floor": 0.1,
+      "macro_recall": 1.0
+    },
+    {
+      "floor": 0.2,
+      "macro_recall": 1.0
+    },
+    {
+      "floor": 0.3,
+      "macro_recall": 1.0
+    },
+    {
+      "floor": 0.4,
+      "macro_recall": 1.0
+    },
+    {
+      "floor": 0.5,
+      "macro_recall": 0.5
+    },
+    {
+      "floor": 0.6,
+      "macro_recall": 0.5
+    },
+    {
+      "floor": 0.7,
+      "macro_recall": 0.5
+    },
+    {
+      "floor": 0.8,
+      "macro_recall": 0.5
+    }
+  ],
+  "frozen": true
+}

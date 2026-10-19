@@ -1,0 +1,823 @@
+{
+  "schema_version": "supplier-hybrid-report-v1",
+  "corpus_sha256": "4b1d54b3c1b9b84babe6666df824d354093fe253b871542eaacda3fab369c41f",
+  "manifest_digest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "floor": 0.4,
+  "split": "test",
+  "provenance": {
+    "independent": false,
+    "reviewer": "fixture author",
+    "blinded": false
+  },
+  "independent_labels_verified": false,
+  "rows": [
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "A_bm25_legacy",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.0,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": 0.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "catering"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "camera",
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "context_evidence_recall": 0.0,
+      "context_refs": [
+        {
+          "source_id": "catering",
+          "passage": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+          "locator": "characters 0"
+        }
+      ]
+    },
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "B_bm25_common",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.0,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": 0.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "catering"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "camera",
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "context_evidence_recall": 0.0,
+      "context_refs": [
+        {
+          "source_id": "catering",
+          "passage": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+          "locator": "characters 0:90"
+        }
+      ]
+    },
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "B_window_lexical",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.0,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": 0.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "catering"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "camera",
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "context_evidence_recall": 0.0,
+      "context_refs": [
+        {
+          "source_id": "catering",
+          "passage": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+          "locator": "characters 0:90"
+        }
+      ]
+    },
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "C_vector_only",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "exact",
+            "camera",
+            "video"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 1.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 1.0
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "exact",
+          "passage": "Fixture Exact Studio offers event photography and conference coverage serving Dubai.",
+          "locator": "characters 0:84"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0:105"
+        },
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0:94"
+        }
+      ]
+    },
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "D_hybrid",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 0.6934264036172708,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "catering",
+            "exact",
+            "camera",
+            "video"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 1.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 1.0
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "catering",
+          "passage": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+          "locator": "characters 0:90"
+        },
+        {
+          "source_id": "exact",
+          "passage": "Fixture Exact Studio offers event photography and conference coverage serving Dubai.",
+          "locator": "characters 0:84"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0:105"
+        },
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0:94"
+        }
+      ]
+    },
+    {
+      "query_id": "test0",
+      "family_id": "test-family-0",
+      "method": "E_hybrid_legacy_context",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 0.6934264036172708,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "catering",
+            "exact",
+            "camera",
+            "video"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 1.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "context_evidence_recall": 0.0,
+      "context_refs": [
+        {
+          "source_id": "catering",
+          "passage": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+          "locator": "characters 0"
+        }
+      ]
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "A_bm25_legacy",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.5,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 0.38685280723454163,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "video",
+            "camera"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.5
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0"
+        }
+      ]
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "B_bm25_common",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.5,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 0.38685280723454163,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "video",
+            "camera"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.5
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0:94"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0:105"
+        }
+      ]
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "B_window_lexical",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.5,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 0.38685280723454163,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "video",
+            "camera"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.5
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0:94"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0:105"
+        }
+      ]
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "C_vector_only",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.0,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": 0.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "camera",
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.0
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.0
+      },
+      "context_evidence_recall": 0.0,
+      "context_refs": []
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "D_hybrid",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.5,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 0.38685280723454163,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "video",
+            "camera"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.5
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0:94"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0:105"
+        }
+      ]
+    },
+    {
+      "query_id": "test1",
+      "family_id": "test-family-1",
+      "method": "E_hybrid_legacy_context",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": null,
+          "supplier_precision_at_8": 0.0,
+          "ndcg_at_8": null,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": null
+        },
+        "public_index": {
+          "supplier_recall_at_8": 0.5,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 0.38685280723454163,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "video",
+            "camera"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [
+            "exact"
+          ],
+          "recall_within_declared_labelled_pool": 0.5
+        }
+      },
+      "tool_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "model_supplier_recall_by_pool": {
+        "internal_directory": null,
+        "public_index": 0.5
+      },
+      "context_evidence_recall": 1.0,
+      "context_refs": [
+        {
+          "source_id": "video",
+          "passage": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+          "locator": "characters 0"
+        },
+        {
+          "source_id": "camera",
+          "passage": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+          "locator": "characters 0"
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "A_bm25_legacy": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.25,
+        "supplier_precision_at_8": 0.0625,
+        "ndcg_at_8": 0.19342640361727081
+      },
+      "context_evidence_recall": 0.5
+    },
+    "B_bm25_common": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.25,
+        "supplier_precision_at_8": 0.0625,
+        "ndcg_at_8": 0.19342640361727081
+      },
+      "context_evidence_recall": 0.5
+    },
+    "B_window_lexical": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.25,
+        "supplier_precision_at_8": 0.0625,
+        "ndcg_at_8": 0.19342640361727081
+      },
+      "context_evidence_recall": 0.5
+    },
+    "C_vector_only": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.5,
+        "supplier_precision_at_8": 0.125,
+        "ndcg_at_8": 0.5
+      },
+      "context_evidence_recall": 0.5
+    },
+    "D_hybrid": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.75,
+        "supplier_precision_at_8": 0.1875,
+        "ndcg_at_8": 0.5401396054259062
+      },
+      "context_evidence_recall": 1.0
+    },
+    "E_hybrid_legacy_context": {
+      "internal_directory": {
+        "supplier_recall_at_8": null,
+        "supplier_precision_at_8": 0.0,
+        "ndcg_at_8": null
+      },
+      "public_index": {
+        "supplier_recall_at_8": 0.75,
+        "supplier_precision_at_8": 0.1875,
+        "ndcg_at_8": 0.5401396054259062
+      },
+      "context_evidence_recall": 0.5
+    }
+  },
+  "promotion": {
+    "promoted": false,
+    "per_pool_recall_delta": {
+      "internal_directory": null,
+      "public_index": 0.5
+    },
+    "equal_pool_macro_delta": 0.5,
+    "family_clustered_95_interval": [
+      0.0,
+      1.0
+    ],
+    "remaining_gates": [
+      "No judged eligible positive suppliers in internal_directory; promotion for that pool is blocked",
+      "Need at least 30 independently judged held-out request families",
+      "Need 20 independent development families with grouped paraphrases",
+      "Labels were not blinded to retrieval method",
+      "Labels are not independently reviewed",
+      "Recall improvement and clustered confidence gate not met",
+      "Independent label provenance and complete held-out candidate judgments need human verification",
+      "Zero-bypass challenge suite, exact-name/identifier preservation, complete cost, full checkpoint p95 and target deployment require separate reviewed evidence",
+      "Final model evidence grounding is unmeasured while live model calls are disabled"
+    ]
+  },
+  "hardware": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "peak_rss_bytes": 334200832
+  },
+  "measurements": {
+    "initial_build_and_setup_seconds": 0.20708704134449363,
+    "cached_rebuild_seconds": 0.16613783314824104,
+    "database_and_wal_bytes": 897024,
+    "all_method_comparison_ms": {
+      "median": 26.788270566612482,
+      "max": 33.18929113447666
+    },
+    "build_usage": [
+      {
+        "cpu_seconds": 0.005797,
+        "encoded_windows": 0,
+        "reused_windows": 0,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.005874
+      },
+      {
+        "cpu_seconds": 0.05165,
+        "encoded_windows": 4,
+        "reused_windows": 0,
+        "tokens": 66,
+        "uncertain_windows": 0,
+        "vector_bytes": 6144,
+        "wall_seconds": 0.048401
+      },
+      {
+        "cpu_seconds": 0.006032,
+        "encoded_windows": 0,
+        "reused_windows": 0,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.006142
+      },
+      {
+        "cpu_seconds": 0.028037,
+        "encoded_windows": 0,
+        "reused_windows": 4,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.028559
+      }
+    ]
+  },
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "reranking": false,
+  "promoted": false,
+  "total_cost_aed": null,
+  "limitations": [
+    "Comparison timing includes all six methods, not a production checkpoint p95.",
+    "No automatic promotion; independent blinded labels, held-out approval, complete cost and target deployment remain gates.",
+    "Source evidence, permission and supplier suitability are not inferred from cosine.",
+    "Context excerpt retention is measured; final model grounding requires separately reviewed model-output evidence."
+  ],
+  "calibration_sha256": "a444b90e73c3fde25f5a4a65679f44b6dc2e48f6fe876de0051d58c3b8f7f232"
+}

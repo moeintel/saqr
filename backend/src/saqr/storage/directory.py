@@ -391,18 +391,22 @@ class InternalDirectory:
         children=([row['supplier_id']] if row['supplier_id'] else [])+[r['target_id'] for r in refs.get(record_id,[]) if not r['relation'].startswith('Replaces ')]
         return all(self._eligible(child,records,refs,seen|{record_id},retired) for child in children)
 
+    def _research_inventory(self,*,case_id=None,data_class='recorded',category=None,area=None):
+        records,grants,refs=self._all();allowed=[];retired=self._superseded_ids()
+        for row in records.values():
+            if row['kind'] not in SEARCH_KINDS or (row['data_label']=='development_fixture')!=(data_class=='fixture'):continue
+            if not self._readable(row['id'],self.principal_id,records,grants,refs) or not self._eligible(row['id'],records,refs,retired=retired):continue
+            if case_id and (case_id not in self._case_ids(self.principal_id) or not self._shareable(row['id'],case_id,records,grants,refs)):continue
+            if not self._scope_matches(row,records,category,area):continue
+            allowed.append(row['id'])
+        return records,refs,allowed
+
     def search(self,query,*,case_id=None,data_class='recorded',category=None,area=None,limit=8):
         if not 1<=limit<=100:raise ValueError('Use a bounded search limit')
         terms=list(dict.fromkeys(re.findall(r'[^\W_]{3,}',query.casefold())))[:32]
         if not terms:return []
         with self.database.read_snapshot() as c:
-            records,grants,refs=self._all();allowed=[];retired=self._superseded_ids()
-            for row in records.values():
-                if row['kind'] not in SEARCH_KINDS or (row['data_label']=='development_fixture')!=(data_class=='fixture'):continue
-                if not self._readable(row['id'],self.principal_id,records,grants,refs) or not self._eligible(row['id'],records,refs,retired=retired):continue
-                if case_id and (case_id not in self._case_ids(self.principal_id) or not self._shareable(row['id'],case_id,records,grants,refs)):continue
-                if not self._scope_matches(row,records,category,area):continue
-                allowed.append(row['id'])
+            records,refs,allowed=self._research_inventory(case_id=case_id,data_class=data_class,category=category,area=area)
             if not allowed:return []
             # Permission/scope eligibility is applied before ranking and limiting.
             match=' OR '.join('"'+t+'"' for t in terms)
@@ -427,15 +431,18 @@ class InternalDirectory:
         if area and (not location or not re.search(r'(?<!\w)'+re.escape(area.casefold())+r'(?!\w)',location.casefold())):return False
         return True
 
-    def research_sources(self,case_id,query,*,category=None,area=None):
+    def research_sources(self,case_id,query,*,category=None,area=None,limit=8):
         with self.database.read_snapshot():
-            return self._research_sources(case_id,query,category=category,area=area)
+            return self._research_sources(case_id,query,category=category,area=area,limit=limit)
 
-    def _research_sources(self,case_id,query,*,category=None,area=None):
+    def _research_sources(self,case_id,query,*,category=None,area=None,limit=8):
         case=self.database.fetch_one('SELECT * FROM cases WHERE id=?',(case_id,))
         if not case or case_id not in self._case_ids(self.principal_id):return []
         scope={'category':case['category'] if category is None else category,'area':case['jurisdiction'] if area is None else area}
-        hits=self.search(query,case_id=case_id,data_class='fixture' if case['data_label']=='development_fixture' else 'recorded',category=scope['category'],area=scope['area'])
+        hits=self.search(query,case_id=case_id,data_class='fixture' if case['data_label']=='development_fixture' else 'recorded',category=scope['category'],area=scope['area'],limit=limit)
+        return self._sources(hits,case_id,scope)
+
+    def _sources(self,hits,case_id,scope):
         records,_,_=self._all();sources=[]
         for hit in hits:
             fields=hit['fields'];parent=read_json(records[hit['supplier_id']]['payload_json']) if hit['supplier_id'] else fields if hit['kind']=='Suppliers' else {}
@@ -447,13 +454,28 @@ class InternalDirectory:
                 if original['valid_until']:expiry=min(filter(None,[expiry,original['valid_until']]))
             text=self._search_text(hit['kind'],fields)
             sources.append({'id':hit['id'],'directory_record_id':hit['id'],'directory_binding':hit['binding'],'directory_actor_id':self.principal_id,
-                'directory_case_id':case_id,'directory_kind':hit['kind'],'bm25_rank':hit['bm25_rank'],'directory_scope':scope,'url':'','title':fields.get('Source Title') or fields.get('Title') or parent.get('Supplier Name') or hit['reference'],
+                'directory_case_id':case_id,'directory_kind':hit['kind'],'bm25_rank':hit.get('bm25_rank'),'directory_scope':scope,'url':'','title':fields.get('Source Title') or fields.get('Title') or parent.get('Supplier Name') or hit['reference'],
                 'text':text,'type':'historical_record','extractor':'internal-directory-v1','retrieved_at':observed,'valid_until':expiry,
                 'evidence_status':'unresolved','expired':False,'request_conditions_match':False,
                 'supplier_name':parent.get('Supplier Name'),'supplier_website':parent.get('Website'),
                 'source_family':'supplier','fixture':hit['data_label']=='development_fixture',
-                'content_hash':hashlib.sha256(text.encode()).hexdigest()})
+                'content_hash':hashlib.sha256(text.encode()).hexdigest(),
+                'retrieval_passage':{'text':hit['passage'],'start':int(hit['locator']),'end':int(hit['locator'])+len(hit['passage'])} if hit.get('passage') else None})
         return sources
+
+    def research_inventory(self,*,case_id=None,fixture=False,category=None,area=None,ids=None):
+        from saqr.model_service.embeddings import EncoderUnavailable
+        with self.database.read_snapshot():
+            records,refs,allowed=self._research_inventory(case_id=case_id,data_class='fixture' if fixture else 'recorded',category=category,area=area)
+            if len(allowed)>5000:raise EncoderUnavailable('Permitted directory inventory exceeds the finite vector source allowance')
+            if ids is not None:allowed = set(allowed) & set(ids)
+            hits=[]
+            for ident in sorted(allowed):
+                view=self._view(records[ident],refs.get(ident));view['binding']=hashlib.sha256(json_text(self._binding(ident,records,refs)).encode()).hexdigest();hits.append(view)
+            sources=self._sources(hits,case_id or '',{'category':category,'area':area})
+            if sum(len(s['text'].encode()) for s in sources)>67108864:
+                raise EncoderUnavailable('Permitted directory text exceeds finite vector input allowance')
+            return sources
 
     def source_current(self,source,*,category=None,area=None):
         try:

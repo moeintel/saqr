@@ -31,7 +31,7 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
     }),
     "operator": frozenset({
         "cases:list", "case:view", "case:operate", "system:read",
-        "recovery:run", "administration:read", "config:validate", "collection:operate", "index:read",
+        "recovery:run", "administration:read", "config:validate", "collection:operate", "index:read", "retrieval:operate",
     }),
     "data_owner": frozenset({
         "cases:list", "case:view", "research:read", "data:approve",

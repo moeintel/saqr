@@ -1,0 +1,71 @@
+{
+  "status": "engineering_complete_offline_validation_gates_open",
+  "engineering_waves": [
+    "Local encoder and frozen protocol",
+    "Native public/private cache and finite build jobs",
+    "Permission-first lexical/vector fusion",
+    "Exact passage delivery and existing UI integration",
+    "Matched evaluation, scan probe and self-audit"
+  ],
+  "default": "bm25",
+  "live_operations": "disabled",
+  "reranking": false,
+  "quality_promoted": false,
+  "latency_gate": "failed at declared public probe sizes; explicit fallback at larger sizes",
+  "self_audit_fixes": [
+    "Source and access binding checks before scoring/publication",
+    "Complete multi-window coverage and exact offsets; repeated text uses offset-specific keys",
+    "Durable unknown reservations and known late-batch receipts; no silent retry",
+    "Atomic controls and source publication; source/processed-window/storage limits survive restart",
+    "Historic private candidate details withheld after access/record changes, including unselected channel candidates",
+    "Build detail remains owner-bound and private selections are redacted after native binding changes",
+    "Whole-pool BM25 fallback, English pilot scope guard and recorded-data promotion fence",
+    "Compact prompt receipts, exact winning-window delivery and pool representation",
+    "Collection misses separated from retrieval misses; unjudged remains unjudged; grouped split leakage rejected"
+  ],
+  "external_gates": [
+    "Independent blinded real labels for both pools, grouped dev/test families and adjudication",
+    "Held-out superiority over stronger lexical/equal-window controls without precision/context/evidence regression",
+    "Improve and remeasure full checkpoint latency/memory at target hardware/scale; the current probe fails",
+    "Complete acquisition/refresh/encoding/storage/model costs and private-topology measurements",
+    "Target deployment, restore/recovery/monitoring and one validated language-model comparison",
+    "Separate explicit operational release; keep every live switch disabled"
+  ],
+  "checks": {
+    "backend": {
+      "command": "cd backend && uv run --offline --extra dev --extra retrieval pytest",
+      "passed": 793,
+      "warnings": 2,
+      "status": "passed"
+    },
+    "web": {
+      "command": "cd web && npm run check && npm test && npm run build",
+      "status": "passed",
+      "tests_passed": 501,
+      "failures": 0
+    },
+    "migration_restore": true,
+    "encoder_conformance": "passed",
+    "scope_preservation": "passed",
+    "diff_check": "passed"
+  },
+  "engineering_waves_complete": true,
+  "independent_sourcing_quality_proven": false,
+  "target_deployment_validated": false,
+  "performance_promoted": false,
+  "measured_scale": {
+    "sizes": [
+      10000,
+      50000,
+      100000
+    ],
+    "warm_checkpoint_ms_approx": [
+      2416,
+      5032,
+      5137
+    ],
+    "gate_met": false,
+    "larger_pools": "Explicit whole-pool BM25 fallback on finite vector deadline",
+    "sample_limit": "Three warm samples; public checkpoint only; repeated normalized fixture document vectors, real tokenizer/query encoder; no quality or neural-build-cost claim"
+  }
+}

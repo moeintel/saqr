@@ -1,0 +1,87 @@
+"""Offline local retrieval controls. Similarity never grants source authority."""
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+import hashlib
+import json
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class EmbeddingManifest(Strict):
+    id: str = Field(pattern=r'^[a-z0-9][a-z0-9_-]{2,79}$')
+    model: Literal['sentence-transformers/all-MiniLM-L6-v2'] = 'sentence-transformers/all-MiniLM-L6-v2'
+    repository: Literal['Qdrant/all-MiniLM-L6-v2-onnx'] = 'Qdrant/all-MiniLM-L6-v2-onnx'
+    revision: str = Field(pattern=r'^[a-f0-9]{40}$')
+    licence: Literal['Apache-2.0'] = 'Apache-2.0'
+    files: dict[str,str]
+    runtime_versions: dict[str,str] = Field(default_factory=dict)
+    dimensions: Literal[384] = 384
+    dtype: Literal['float32-le'] = 'float32-le'
+    pooling: Literal['masked_mean_l2'] = 'masked_mean_l2'
+    content_tokens: Literal[220] = 220
+    overlap_tokens: Literal[32] = 32
+    model_tokens: Literal[256] = 256
+    projection: Literal['native-research-text-v1'] = 'native-research-text-v1'
+    fixture: bool = False
+
+    @field_validator('files')
+    @classmethod
+    def checked_files(cls,value):
+        import re
+        required={'model.onnx','tokenizer.json','config.json','tokenizer_config.json','special_tokens_map.json','vocab.txt'}
+        if set(value)!=required or any(not re.fullmatch(r'[a-f0-9]{64}',v) for v in value.values()):
+            raise ValueError('Supply the exact reviewed encoder file hashes')
+        return value
+
+    @model_validator(mode='after')
+    def checked_runtime(self):
+        required={'fastembed','numpy','onnxruntime','tokenizers'}
+        if not self.fixture and (set(self.runtime_versions)!=required or any(not v.strip() for v in self.runtime_versions.values())):
+            raise ValueError('Review exact versions for all four local encoder dependencies')
+        return self
+
+    @property
+    def digest(self):
+        return hashlib.sha256(json.dumps(self.model_dump(),sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+class RetrievalControl(Strict):
+    mode: Literal['bm25','hybrid_shadow','hybrid'] = 'bm25'
+    manifest: EmbeddingManifest | None = None
+    offline_only: Literal[True] = True
+    candidate_depth: Literal[20] = 20
+    output_per_pool: Literal[8] = 8
+    rrf_k: Literal[60] = 60
+    context_policy: Literal['legacy','retrieval_windows'] = 'legacy'
+    min_similarity: float | None = Field(default=None,ge=-1,le=1,allow_inf_nan=False)
+    query_windows: int = Field(default=8,ge=1,le=8)
+    query_deadline_ms: int = Field(default=5000,ge=100,le=5000)
+    max_vector_windows: int = Field(default=100000,ge=1,le=100000)
+    max_vector_bytes: int = Field(default=536870912,ge=1536,le=536870912)
+
+    @model_validator(mode='after')
+    def configured(self):
+        if self.mode!='bm25' and self.manifest is None:raise ValueError('Review a local encoder manifest first')
+        if self.mode=='hybrid' and self.min_similarity is None:raise ValueError('Hybrid requires a reviewed development-calibrated similarity floor')
+        return self
+
+
+class EmbeddingBuild(Strict):
+    expected_config_id: str = Field(min_length=1,max_length=160)
+    request_key: str = Field(min_length=3,max_length=160)
+    pool: Literal['public_index','internal_directory']
+    case_id: str | None = Field(default=None,min_length=3,max_length=160)
+    category: str = Field(default='Marketing & Media',min_length=2,max_length=120)
+    area: str = Field(default='Dubai',min_length=2,max_length=160)
+    language: Literal['en'] = 'en'
+    fixture: bool = False
+    max_sources: int = Field(default=5000,ge=1,le=5000)
+    max_windows: int = Field(default=10000,ge=1,le=100000)
+    batch_size: int = Field(default=16,ge=1,le=16)
+    seconds: int = Field(default=300,ge=1,le=1800)
+
+
+class EmbeddingBuildControl(Strict):
+    action: Literal['pause','resume','stop']

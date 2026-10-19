@@ -11,7 +11,7 @@ class SupplierIndexAdapter:
         self.index=SupplierIndex(database)
         self.fixture=fixture
 
-    def execute(self, kind, *, query='', case_id='', **_):
+    def execute(self, kind, *, query='', case_id='', limit=8, full_text=False, **_):
         if kind != 'search': raise ValueError('Use the controlled reader for public page inspection')
         _,config=self.index.configuration()
         if not config.enabled and not self.fixture: raise ValueError('Owned discovery is disabled')
@@ -28,23 +28,32 @@ class SupplierIndexAdapter:
         if latest:
             coverage['recent_collection']={'job_id':latest['id'],'status':latest['status'],'updated_at':latest['updated_at'],
                 'usage':latest['usage'],'coverage':latest['state'].get('coverage',{}),'reason':latest['reason']}
-        hits=self.index.search(query,category=config.category,area=config.area,language=config.language,fixture=self.fixture)
+        hits=self.index.search(query,category=config.category,area=config.area,language=config.language,fixture=self.fixture,limit=limit)
+        sources=self.sources(hits,full_text=full_text)
+        return {'sources':sources,'links':[h['url'] for h in hits],'credits':0,
+                'coverage':coverage,
+                'notice':'Owned index search. Retained page dates and claim-specific evidence rules apply; qualification remains separate.' if hits else 'No indexed matches in the selected pilot scope. Coverage is incomplete.'}
+
+    def sources(self,hits,*,full_text=True):
         sources=[]
         for hit in hits:
             # A current retained public page is usable only for an eligible claim.
             # Archives and stale records remain leads. Query time is never a read date.
             current=hit['freshness']=='current_for_purpose'
-            sources.append({'url':hit['url'],'title':hit['title'],'text':hit['text'] if current else hit['passage'],'locator':hit['locator'],
+            sources.append({'url':hit['url'],'title':hit['title'],'text':hit['text'] if current or full_text else hit['passage'],'locator':hit['locator'],
                 'type':'page' if current else 'search_excerpt','extractor':hit['extractor'],
                 'retrieved_at':hit['checked_at'] if current else hit['captured_at'],'captured_at':hit['captured_at'],'checked_at':hit['checked_at'],
                 'discovery':hit.get('discovery',{}),'scope_hint':hit.get('scope_hint',''),'service_area_evidence':hit.get('service_area_evidence',''),
                 'source_profile_id':hit['source_id'],'source_profile_version':hit['source_version'],
                 'index_supplier_id':hit['supplier_id'],'index_document_id':hit['id'],'index_content_hash':hit['content_hash'],
                 'source_family':hit['family'],'discovery_route':hit['route'],'freshness':hit['freshness'],
-                'bm25_rank':hit['rank'],'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture']})
-        return {'sources':sources,'links':[h['url'] for h in hits],'credits':0,
-                'coverage':coverage,
-                'notice':'Owned index search. Retained page dates and claim-specific evidence rules apply; qualification remains separate.' if hits else 'No indexed matches in the selected pilot scope. Coverage is incomplete.'}
+                'bm25_rank':hit.get('rank'),'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture'],
+                'retrieval_passage':{'text':hit['passage'],'start':int(hit['locator']),'end':int(hit['locator'])+len(hit['passage'])} if current or full_text else None})
+        return sources
+
+    def inventory(self,*,ids=None):
+        _,config=self.index.configuration()
+        return self.sources(self.index.inventory(category=config.category,area=config.area,language=config.language,fixture=self.fixture,ids=ids))
 
     def seed_links(self):
         _,config=self.index.configuration()

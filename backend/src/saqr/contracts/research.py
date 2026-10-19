@@ -159,6 +159,31 @@ class SearchResultReference(BaseModel):
     source_date: str | None = None
 
 
+class RetrievalCandidate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    source_id: str
+    bm25_rank: float | None = Field(default=None,allow_inf_nan=False)
+    cosine_similarity: float | None = Field(default=None,ge=-1.001,le=1.001,allow_inf_nan=False)
+    rrf_score: float | None = Field(default=None,ge=0,le=1,allow_inf_nan=False)
+    window_start: int | None = Field(default=None,ge=0)
+    window_end: int | None = Field(default=None,ge=1)
+
+
+class RetrievalChannel(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    requested_method: Literal['bm25','hybrid_shadow','hybrid']
+    actual_method: Literal['bm25','bm25_shadow','hybrid']
+    fallback_reason: str = Field(max_length=800)
+    lexical: list[RetrievalCandidate] = Field(max_length=40)
+    vector: list[RetrievalCandidate] = Field(max_length=40)
+    fused: list[RetrievalCandidate] = Field(max_length=80)
+    coverage: dict
+    query_ms: float = Field(ge=0,allow_inf_nan=False)
+    query_tokens: int = Field(ge=0,le=2048)
+    context_policy: Literal['legacy','retrieval_windows']
+    cost: str
+
+
 class SearchPoolReceipt(BaseModel):
     model_config = ConfigDict(extra='forbid')
     status: Literal['results','zero','disabled','out_of_scope','denied','failed','blocked']
@@ -173,6 +198,7 @@ class SearchPoolReceipt(BaseModel):
     limit: int = Field(ge=1,le=100)
     cutoff: bool
     reason: str
+    retrieval: RetrievalChannel | None = None
 
 
 class RetrievalReceipt(BaseModel):

@@ -1,0 +1,91 @@
+{
+  "status": "design_review_not_runtime_validation",
+  "items": [
+    {
+      "risk": "Filtered after nearest neighbours",
+      "failure": "Denied material can crowd out valid results or leak IDs/counts.",
+      "design_control": "Resolve live eligible IDs before loading vectors, scoring and limiting. Recheck before settlement/handoff; no global query cache.",
+      "verification": "Denied high-score fixtures, source-case and every destination-viewer grants, revocation during encoding."
+    },
+    {
+      "risk": "Vector-only hits vanish later",
+      "failure": "The keyword passage selector can drop a semantically found supplier before the planner sees it.",
+      "design_control": "Carry exact retrieval windows into a common bounded context path; pinned evidence stays first.",
+      "verification": "Synonym-only source survives six-source and five-passage selection; arm E quantifies legacy losses."
+    },
+    {
+      "risk": "Long text silently clipped",
+      "failure": "The candidate model has a short input limit; the old experiment embeds whole strings.",
+      "design_control": "Tokenizer-bounded overlapping exact windows, original character offsets, full query coverage or explicit fallback.",
+      "verification": "Evidence near the tail, long IDs/Unicode, boundary negations, >8 query windows, and retokenized special-token bounds."
+    },
+    {
+      "risk": "Incomplete cache called complete",
+      "failure": "Fresh sources may have no vector; a search over the remainder is a different corpus.",
+      "design_control": "Compare expected current window inventory for permitted IDs to stored complete source generations; no silent partial hybrid.",
+      "verification": "New/edited sources, one missing window, interrupted publication, wrong manifest/dimension and cache corruption."
+    },
+    {
+      "risk": "Similarity becomes truth",
+      "failure": "A similar page can be wrong country, negative, stale, a directory listing or the wrong authority.",
+      "design_control": "Scope/source-purpose/date/identity rules and condition assessment still decide support; exact text and complete review remain.",
+      "verification": "Wrong area, not offered, expired licence, wrong issuer, availability unknown, contradictory source and time-only expiry."
+    },
+    {
+      "risk": "Duplicate votes inflate a company",
+      "failure": "A long page or repeated window can dominate a rank list.",
+      "design_control": "Best window per native document/record per channel; each source votes once in each RRF list; conservative company counting retained.",
+      "verification": "Repeated overlapping windows, eight pages from one company, shared host aliases, ties and missing identities."
+    },
+    {
+      "risk": "Cherry-picked baseline",
+      "failure": "A gain from a deeper candidate list, more context or different chunks can be mislabelled a vector gain.",
+      "design_control": "Freeze A; compare D with deeper/common-context B and its matched-window lexical ablation. Equal final/context limits.",
+      "verification": "Separate candidate retrieval, source selection, passage delivery and label-quality metrics; report per-query gains/losses."
+    },
+    {
+      "risk": "Labels leak across splits",
+      "failure": "Paraphrases of one need can make a tuned model look better on test.",
+      "design_control": "Split by independent request family and near-duplicate cluster; tune floor on dev only, then lock config/model before test.",
+      "verification": "Hash split manifest; blind method/rank for judges; adjudicate disagreement and mark unjudged explicitly."
+    },
+    {
+      "risk": "Encoder downloads or wrong runtime",
+      "failure": "A convenient library default can fetch weights or fail on the actual Python/OS.",
+      "design_control": "Reviewed artifact provisioning once; checksums and strict local-only loading. Isolated real-inference compatibility proof first.",
+      "verification": "Network-denied initialization/query/build; missing-file fallback; Python 3.14 ARM64 and deployment-target smoke tests."
+    },
+    {
+      "risk": "Build opens another workflow",
+      "failure": "A maintenance task could accidentally construct a mailbox, K2 service or collection path.",
+      "design_control": "Dedicated retrieval branch in the existing worker before _open_flow; authenticated finite jobs only.",
+      "verification": "Patch constructors to fail; build/queue mode must still succeed and create no collection/case/mail jobs."
+    },
+    {
+      "risk": "Derived vectors contaminate authority",
+      "failure": "Updating a cache can invalidate itself forever or be mistaken for new evidence.",
+      "design_control": "Keep native corpus/access revisions separate from manifest publication revision; original observation dates unchanged.",
+      "verification": "No-op rebuild/idempotent resume, fresh check date without text change, native edits and cache rebuild/rollback."
+    },
+    {
+      "risk": "Useful but too expensive",
+      "failure": "Fast matrix multiplication can hide slow permission scans, model loading or rebuilding.",
+      "design_control": "Measure full checkpoint and complete build/cache lifecycle under the actual permission resolver and storage cap.",
+      "verification": "10k/50k/100k-window workloads, sparse permissions, concurrent source edits, cold/warm, RSS, bytes and amortized cost."
+    },
+    {
+      "risk": "Raw receipts overwhelm the prompt",
+      "failure": "Full channels and union lists consume the model input budget before evidence.",
+      "design_control": "Full ledger receipt; bounded trusted summary and selected-source provenance in model context; no vectors.",
+      "verification": "Maximum-depth receipt serialization, material-condition/pinned-evidence preservation and 25 KB input guard."
+    }
+  ],
+  "unresolved_before_quality_promotion": [
+    "No independent real supplier/evidence labels supplied",
+    "No validated real encoder/dependency set installed in app environment",
+    "Cosine floor not calibrated",
+    "No held-out hybrid quality, latency or total-cost result",
+    "Full same-model sourcing comparison blocked while live model calls remain disabled"
+  ],
+  "private_free_text_note": "Structured non-research kinds and contact/offer fields are not added. Research free text can contain sensitive facts; no automatic sanitization is claimed. Store its derived vectors privately with current access/retention checks."
+}

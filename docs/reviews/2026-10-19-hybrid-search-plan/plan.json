@@ -1,0 +1,284 @@
+{
+  "status": "approved_implemented_offline_with_release_gates",
+  "date": "2026-10-19",
+  "objective": "Add a controlled local BM25 + vector retrieval path to the existing index-first research workflow and determine whether it improves useful supplier/evidence discovery.",
+  "authority": "Current merged index-first implementation; user requests planning only.",
+  "base_commit": "ba2c07b1527f7420ea5d58c2087562455be9676e",
+  "pilot": {
+    "category": "Marketing & Media",
+    "purchase": "event photography",
+    "area": "Dubai",
+    "language": "en"
+  },
+  "constraints": [
+    "All live collection/public-reading/model/mail/purchase operations remain disabled",
+    "No reranker, cross-encoder, learned ranker, query-expansion model, new hosted search or vector service",
+    "Preserve five roles, buyer authority, source policy v5, complete final review and controlled collection",
+    "No locked proposal/brand or other eight concept-view changes; preserve unrelated local drafts",
+    "No runtime weights, private vectors, databases, real supplier data or mailbox data committed"
+  ],
+  "architecture": {
+    "saved_case": "Current permission-filtered deterministic reuse with term-overlap ordering; not a new vector pool.",
+    "hybrid_pools": [
+      "internal_directory: Suppliers/Evidence/Capabilities/Knowledge research projections",
+      "public_index: permitted current source/profile/data-class/scope inventory, including historical leads under existing policy"
+    ],
+    "encoder_candidate": "sentence-transformers/all-MiniLM-L6-v2, one local reviewed ONNX artifact; English pilot only; candidate not yet validated in application environment",
+    "vector_dimensions": 384,
+    "vector_dtype": "float32, normalized, finite, nonzero",
+    "storage": "Existing SQLite database, separate native-FK public/private vector tables; exact bounded NumPy cosine over permitted IDs; no ANN extension or external database",
+    "fusion": {
+      "type": "reciprocal_rank_fusion",
+      "k": 60,
+      "bm25_weight": 1,
+      "vector_weight": 1,
+      "unit": "unique document/record within each pool; not raw windows",
+      "tie_break": "stable native source ID; no random ordering"
+    },
+    "query_windows": {
+      "max_content_tokens": 220,
+      "overlap_tokens": 32,
+      "max_windows": 8,
+      "policy": "Same exact local search query for both channels. Preserve all text across tokenizer windows; vector fallback if it exceeds the bound. Use max window similarity per source, never multiple fusion votes."
+    },
+    "document_windows": {
+      "max_content_tokens": 220,
+      "overlap_tokens": 32,
+      "max_total_model_tokens": 256,
+      "offsets": "exact original character boundaries; verify token limit after retokenizing the exact substring; include special tokens in the bound"
+    },
+    "budgets": {
+      "candidate_depth_per_channel_per_pool": 20,
+      "returned_sources_per_pool": 8,
+      "tool_context_sources": 6,
+      "model_passages_default": 5,
+      "model_prompt_max_bytes": 25000,
+      "query_scoring_deadline_ms": 5000,
+      "max_eligible_vector_windows_per_query": 100000,
+      "max_derived_vector_bytes": 536870912,
+      "existing_total_database_storage_cap": "Still enforced; smaller limit wins",
+      "build_batch_size": 16,
+      "build_threads": 2,
+      "build_job_default_seconds": 300,
+      "build_job_default_max_windows": 10000
+    },
+    "config_modes": [
+      "bm25 (default; no encoder import needed)",
+      "hybrid_shadow (BM25 result remains authoritative; vector comparison is recorded)",
+      "hybrid (offline experiment only until measured promotion approval)"
+    ],
+    "fallback": "Never silently use a partial vector universe. Missing/stale/partial/corrupt/unavailable/over-limit vectors produce explicit BM25 fallback per pool; source/access/version races stop instead. A policy-zero/disabled/out-of-scope pool is never enlarged.",
+    "min_similarity": "Calibrate one model-specific floor on development cases (including no-match negatives), freeze it with config before held-out testing. Uncalibrated vector results are diagnostic/shadow only; never silently treat nearest neighbours as useful suppliers.",
+    "build_api": {
+      "create": "POST /api/settings/retrieval/builds",
+      "status": "GET /api/settings/retrieval/builds/{id}",
+      "control": "POST /api/settings/retrieval/builds/{id}/control",
+      "authorization": "Existing Operator gains only retrieval:operate; current native read/reuse and any scoped case operation still apply. Server derives actor from authenticated principal; worker rechecks on each batch."
+    },
+    "receipt_delivery": "Full bounded channel/fusion lists stay in research_actions. Model context receives action ID, current scope/method/pool outcomes/cutoffs and provenance for selected sources only; no vectors or full raw candidate lists. Preserve 25 KB input bound and exact material conditions.",
+    "private_projection": "Structured non-research kinds and contact/offer fields are not added. Research free text can contain sensitive facts; no automatic sanitization is claimed. Store its derived vectors privately with current access/retention checks."
+  },
+  "evaluation": {
+    "dataset_target": {
+      "independent_request_families": 50,
+      "queries_per_family": 2,
+      "total_queries": 100,
+      "development_families": 20,
+      "locked_test_families": 30,
+      "minimum_indexed_supplier_target": 100,
+      "note": "Planning targets, not supplied data or proof of statistical power. If fewer data or wide intervals, report a feasibility result without quality promotion."
+    },
+    "arms": [
+      "A: frozen current BM25 path (8 per pool, existing context selector)",
+      "B: stronger lexical control (20 candidates per pool, same returned/context limits and common passage delivery); include an evaluation-only matched token-window BM25 ablation",
+      "C: vector-only diagnostic over the same permitted universe and output/context limits",
+      "D: BM25 20 + vector 20 with equal RRF k=60 and common passage delivery",
+      "E: D with legacy keyword passage selection, to measure semantic hits lost after candidate retrieval"
+    ],
+    "primary": "Macro supplier Recall@8 within the independently labelled eligible collection, compared with the stronger lexical control; also report the frozen current A. A label relevant to the market but absent from collection is a collection miss, not vector failure.",
+    "metrics": [
+      "Supplier Recall/Precision/nDCG@8; group source results by independently reviewed company IDs; unresolved identities remain separate",
+      "Actual distinct supplier counts after current identity rules; no change to the current eight-document/record output cutoff",
+      "Relevant source recall after six-source selection; labelled exact evidence/condition support in five-passage context; pinned/conflict retention",
+      "Empty/negative queries, exact names/IDs, synonyms, negations, geography, stale/authority mismatches, permission/fixture leakage, unjudged labels and per-slice regressions",
+      "Warm/cold p50/p95/maximum latency, full checkpoint wall time, query tokens/windows, peak RSS, build/rebuild time, new/reused vectors, cache bytes and amortized request costs"
+    ],
+    "promotion_targets": {
+      "quality": "At least +5 percentage points macro supplier recall at the fixed eight-source cutoff vs stronger lexical control, with a family-clustered paired bootstrap 95% interval whose lower bound is above 0. No degradation hidden by aggregating pools; require public/private results separately and no pool regression. No unjudged top-eight results. Compare against the matched token-window lexical ablation before attributing a gain to vectors; if it matches or wins, keep the simpler lexical default. If private labels are absent, private hybrid cannot be promoted.",
+      "precision": "Macro Precision@8 drop no worse than 2 percentage points; nDCG@8 and labelled evidence/context coverage must not fall. Report every lost relevant supplier.",
+      "critical": "Zero access/fixture leaks or source/date/authority gate bypasses in the challenge suite; no loss on the declared critical exact-identity/code slice. Similarity is not capability, authority, availability, price or qualification evidence.",
+      "latency": "Proposed target on declared hardware at agreed scale: additional warm p95 <=250 ms and total local checkpoint p95 <=1000 ms; report cold start and peak memory separately. Failing the scale/hardware target blocks default promotion.",
+      "resource": "Stay within configured database/derived-cache/job budgets; zero external requests at execution; explicit full-cost evidence or a recorded unresolved economic gate.",
+      "decision": "All are proposed targets to lock before held-out testing, not literature standards or achieved results. If targets fail or uncertainty remains, keep BM25 default; no automatic promotion."
+    },
+    "independence": "Reviewers do not see method/rank; record judgments and source/condition references. Adjudicate disagreement. Keep all paraphrases and near-duplicates from a request family in one split. Tune only on dev. Unknown labels are not irrelevant.",
+    "generative_evaluation": "Offline replay proves plumbing and guards, not K2 sourcing quality. Full same-runtime-model outcome comparison remains separately blocked while live model calls are disabled; local retrieval/passage metrics can still be evaluated from permitted frozen data.",
+    "cutoff_definition": "At-8 means the first eight returned documents/records per pool, grouped to independent labelled supplier IDs for supplier metrics. It never promises eight distinct suppliers. Report public/private query-pool pairs separately and their declared macro aggregate; also report the actual six-source/five-passage retained context. No invented cross-pool score.",
+    "offline_copy": "Use disposable frozen evaluation copies with original dates, source/record identities, permission/reuse snapshots, access graphs and provenance. The runtime store and data labels are never changed to bypass disabled live flags. Real private inputs/weights/vectors stay outside Git.",
+    "long_source_review": "A vector hit near the tail of a long page must keep its exact source context. If complete final review cannot fit existing bounds, retain a partial result; never enlarge limits or drop a material condition to pass."
+  },
+  "changes": [
+    {
+      "path": "backend/pyproject.toml; backend/uv.lock",
+      "classification": "Required",
+      "change": "Add an optional retrieval dependency set after Python 3.14 ARM64 and target-runtime wheel checks. Pin the tested FastEmbed, NumPy, ONNX Runtime and tokenizer resolution; keep BM25 usable without this extra."
+    },
+    {
+      "path": "backend/src/saqr/contracts/retrieval.py (new); contracts/schemas.py; controls/settings.py",
+      "classification": "Required",
+      "change": "Typed offline retrieval mode, immutable model manifest, resource limits and validated configuration preview/apply. BM25 stays the default; no model paths or downloads from an agent request."
+    },
+    {
+      "path": "backend/src/saqr/model_service/embeddings.py (new)",
+      "classification": "Required",
+      "change": "One local encoder wrapper: documents/query windows, checksummed local artifacts, normalized finite 384-dimensional float32 output, strict offline loading and a deterministic injected test encoder. Keep K2 generation unchanged."
+    },
+    {
+      "path": "backend/migrations/026_hybrid_retrieval.sql (new; confirm next number)",
+      "classification": "Required",
+      "change": "Add model manifests with a monotonic publication revision, separate public and private vector tables with native foreign keys, and a finite embedding-build ledger. No canonical data rewrite."
+    },
+    {
+      "path": "backend/src/saqr/storage/vector_index.py (new)",
+      "classification": "Required",
+      "change": "Read current eligible IDs before loading/scoring vectors; verify complete source window sets; exact bounded cosine scoring; atomic source publication and safe cache purge. Derived vectors never grant access."
+    },
+    {
+      "path": "backend/src/saqr/workflows/embedding_build.py (new); backend/src/saqr/worker.py",
+      "classification": "Required",
+      "change": "Explicit finite local build/resume/status operation through the existing worker with a retrieval mode, before opening CaseFlow/model/mailbox. Reuse --job-id/--queued for approved jobs only; no recurring creation, source collection, mailbox or K2 call."
+    },
+    {
+      "path": "backend/src/saqr/storage/directory.py",
+      "classification": "Required",
+      "change": "Reuse one permission/scope eligibility resolver and the existing research text projection for both channels. Expose bounded candidate depth and source conversion, preserving all dependency/native-source checks. The other four non-research directory record types remain outside retrieval."
+    },
+    {
+      "path": "backend/src/saqr/storage/supplier_index.py; integrations/search/owned_index.py",
+      "classification": "Required",
+      "change": "Keep the actual BM25 implementation and source/data-class/scope rules. Expose a permitted candidate inventory independently of lexical matches; retrieve the vector channel over the same inventory and preserve native identity/date/profile metadata."
+    },
+    {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py (new)",
+      "classification": "Required",
+      "change": "Deterministic per-pool merge of two unique document/record rankings using equal-weight reciprocal rank fusion. Preserve channel ranks, winning exact windows, cutoffs and degradation reasons. No extra scoring model."
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py; workflows/research_order.py",
+      "classification": "Required",
+      "change": "Extend receipts with requested/actual methods, model/config/window hashes, publication revision, coverage, raw bounded channel ranks and timing. Bump the research order version; old receipts retain history/usage but need confirmation/re-query."
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py; research_methods.py; research_retrieval.py",
+      "classification": "Required",
+      "change": "Wire the existing first checkpoint, manual path, worker, reservation and late settlement to the hybrid configuration. Carry exact retrieval windows through source conversion and the later context selector; pinned quotations and the existing prompt/context budget remain authoritative. Keep full channel/fusion receipts in the ledger; give the planner only a bounded trusted receipt summary and selected-source provenance, never duplicated raw lists or vectors."
+    },
+    {
+      "path": "backend/src/saqr/api/app.py; controls/access.py; web/src/agents/research-methods.js; web/src/settings-center.js; web/src/agents/market-research-explanation.js",
+      "classification": "Required",
+      "change": "Authenticated bounded build/status/control routes in existing Settings; a retrieval:operate permission on the existing Operator role plus underlying source/case read/operate grants. Derive actor from the session, never a submitted actor ID. Show requested/actual method, coverage and fallback without exposing private inventory or loading models in health/config reads."
+    },
+    {
+      "path": "web/src/agents/research.js; web/src/api.js; web/src/app.js",
+      "classification": "Required for build/status controls; conditional for research.js",
+      "change": "Wire existing Settings controls to the authenticated build/status/control routes and display current receipts. No browser embedding work, new role or navigation page; research.js changes only if current receipt rendering needs it."
+    },
+    {
+      "path": "evaluations/research/hybrid_baseline.py (new); hybrid_label_schema.json (new); index_first_baseline.py",
+      "classification": "Required",
+      "change": "Preserve the frozen current baseline and add the matched-depth/matched-context controls, exact production retrieval path, grouped splits, independent labels, supplier/evidence/context metrics, paired intervals, latency and complete cost reporting."
+    },
+    {
+      "path": "tests/unit/test_hybrid_retrieval.py; tests/unit/test_embedding_service.py; tests/integration/test_hybrid_research.py; tests/integration/test_vector_index.py; web/tests/research-order.test.js",
+      "classification": "Required",
+      "change": "Offline deterministic control tests plus an opt-in local real-encoder suite with supplied artifacts. Missing real artifacts are an explicit unverified gate, not a claimed pass."
+    },
+    {
+      "path": "README.md; AGENTS.md; docs/architecture.md; current implementation review; four research/team concept views",
+      "classification": "Required synchronization after approval",
+      "change": "Explain actual mode, fallbacks, vector build lifecycle, exact passage delivery, evaluation results and release gates. Preserve locked proposal/brand and the other eight concept views; reconcile concurrent drafts explicitly."
+    },
+    {
+      "path": "config/retrieval.example.json (new); implementation governance evidence (new)",
+      "classification": "Required",
+      "change": "Example is disabled/BM25-first with no runtime weights/vectors or private corpus. Save approved scope, before versions, artifact/license hashes, dependency compatibility, test/results and limitations. No runtime data committed."
+    }
+  ],
+  "waves": [
+    {
+      "number": 1,
+      "name": "Freeze the baseline and prove the local encoder",
+      "work": [
+        "Freeze the current executable baseline, cases, access/scope snapshots and current 8-result/6-source/5-passage limits.",
+        "Verify dependency resolution and actual ONNX/tokenizer inference on Python 3.14.3 ARM64 and the deployment target in an isolated environment; do not silently change Python or the target.",
+        "Provision one reviewed official model artifact at a pinned revision outside Git; record weights/tokenizer/config hashes, licence, pooling, normalization, token limits, library versions and hardware.",
+        "Define independent data labels, grouped dev/test splits and the promotion targets before reading test results. Add typed disabled configuration and manifest contracts."
+      ],
+      "exit": "A repeatable encoder works with networking blocked, no implicit download, no default-path dependency regression, and a frozen baseline/label protocol exists."
+    },
+    {
+      "number": 2,
+      "name": "Build a private, source-bound vector cache",
+      "work": [
+        "Apply additive migration 026 after preserving backups; prove old rows and restore behavior.",
+        "Reuse the exact public retained text and private _search_text projection. Add no structured Contacts/Offers/Checks/Outcomes fields. Free text is not automatically sanitized and its vectors remain private.",
+        "Tokenize into overlapping exact source windows. Build locally under explicit actor, scope, batch/time/chunk/byte/storage limits; preserve progress and the original deadline.",
+        "Publish complete per-source window sets atomically only after source/version/access checks. Reuse unchanged vectors by manifest/text/window hash; separate canonical revisions from derived-cache publication revisions.",
+        "Create bounded build/status/control routes in existing Settings; authenticated actor is stored and rechecked by --mode retrieval before any case workflow opens. An Operator label alone never supplies source access."
+      ],
+      "exit": "Edits, archival, supersession, deletion, profile withdrawal, native evidence changes, access revocation, crash and restart cannot expose or validate stale/private vectors. No source collection or message is triggered."
+    },
+    {
+      "number": 3,
+      "name": "Execute BM25 plus vectors inside the first checkpoint",
+      "work": [
+        "Resolve current eligible public/private IDs before scoring or top-k; never vector-search everything and then filter. Saved-case evidence keeps its current permitted reuse path.",
+        "Run bounded BM25 and exact cosine channels over the same per-pool source universe, collapse windows to unique native documents/records, then fuse ranks deterministically.",
+        "Record requested/actual mode, coverage, channel ranks, model/config/window hashes, timings and explicit fallback. Permission/scope failures stop; unavailable/partial vectors fall back to an honest BM25 result.",
+        "Bind receipts to canonical/access/config and vector publication revisions before reservation, dispatch, settlement, coverage, review and handoff. Preserve cumulative allowance and separate collection authorization."
+      ],
+      "exit": "Manual and worker paths share the same result/receipt. No old receipt or partial vector cache can masquerade as a complete hybrid search, and semantic similarity never establishes authority or suitability."
+    },
+    {
+      "number": 4,
+      "name": "Deliver the retrieved evidence without losing it",
+      "work": [
+        "Carry the winning exact window, offsets, source ID/hash and channel provenance into retained case sources. Validate it against current original text.",
+        "Make hybrid/matched-control context assembly preserve retrieval winners instead of silently replacing them with keyword-only passage selection. Keep pinned claims/conflicts first and existing 25 KB prompt bounds.",
+        "Retain the current six-source private/public allocation and five-passage default; expose passage/context losses in the report. Do not increase tokens or the final shortlist to manufacture improvement.",
+        "Update existing Settings/research help and the four research/team concept views; add schema, migration, access, restart, context-delivery, readiness and handoff tests."
+      ],
+      "exit": "A synonym-only useful supplier and its exact supporting text can reach the planner under the same context budget. All source-purpose, expiry, complete-review and atomic-handoff controls still hold."
+    },
+    {
+      "number": 5,
+      "name": "Measure, audit and make an explicit promotion decision",
+      "work": [
+        "Run the frozen current BM25, stronger BM25 controls, vector-only, hybrid and context-loss diagnostic on the same locked held-out cases, corpus, access and budgets.",
+        "Report supplier recall/precision/order, evidence and context retention, hard-negative failures, collection misses, per-query paired differences and family-clustered confidence intervals.",
+        "Measure cold/warm latency, query segments, build/rebuild throughput, index bytes, peak memory and amortized maintenance; absent acquisition/infrastructure prices stay unknown.",
+        "Run full repository checks, an explicit real-artifact offline suite and migration/restore/desktop checks. Record the audit, exclusions, model/dependency hashes, unsuccessful outcomes and disabled live flags."
+      ],
+      "exit": "Engineering completion is recorded separately from quality. BM25 remains default if evidence is unavailable, inconclusive or any gate fails. Any later hybrid default/live activation needs a separate reviewed decision."
+    }
+  ],
+  "required_sync": [
+    "README.md",
+    "AGENTS.md",
+    "docs/architecture.md",
+    "current implementation review",
+    "Settings/research help",
+    "five-agents-concepts.html: research/map, research/explanation, team/map, team/explanation only"
+  ],
+  "approval": "Approval would authorize these five offline implementation waves, one reviewed local model-artifact provisioning step if needed, optional dependency installation in the development environment, tests and required documentation synchronization. It would not authorize production hybrid default, live operations, reranking, new supplier collection, private-data publication or unrelated drafts.",
+  "original_proposal_status": "proposal_only_awaiting_approval",
+  "implementation": {
+    "approved_by": "User, 19 October 2026",
+    "review": "../2026-10-19-hybrid-search-implementation/index.html",
+    "quality_promotion": false,
+    "default": "bm25",
+    "live_operations": "disabled",
+    "reranking": false,
+    "large_scan_latency_gate": "not met; see scale probe"
+  }
+}

@@ -66,6 +66,7 @@ class IntegrationControlInput(StrictInput):
 
 
 from saqr.contracts.supplier_index import IndexControl
+from saqr.contracts.retrieval import RetrievalControl
 
 
 class IntegrationSettingsInput(StrictInput):
@@ -83,6 +84,7 @@ class ReleaseControlInput(StrictInput):
 
 class OperatingConfigInput(StrictInput):
     operating_scope: OperatingScopeInput
+    retrieval: RetrievalControl = Field(default_factory=RetrievalControl)
     session_minutes: int = Field(default=480, ge=15, le=1440)
     retention: RetentionInput = Field(default_factory=RetentionInput)
     integrations: IntegrationSettingsInput = Field(default_factory=IntegrationSettingsInput)

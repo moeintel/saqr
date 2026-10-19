@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "date": "2026-10-19",
+  "scope": "Approved five-wave local hybrid implementation and follow-up loophole/latency audit; publish only this bounded change",
+  "findings_fixed": [
+    {
+      "finding": "Repeated whole-source tokenization and row hydration made bounded scans time out",
+      "fix": "Build-certified exact windows, complete source publication checksums, streamed packed arrays and a read-only 256 MiB per-database cache; current native rights resolved first"
+    },
+    {
+      "finding": "Valid-norm vector corruption, changed offsets or missing tail windows could bypass simple row-count checks",
+      "fix": "Vector digests, ordered full-set publication seal, exact build window validation; legacy unsealed rows require an explicit finite rebuild"
+    },
+    {
+      "finding": "PermissionError could be caught as OSError and silently become BM25 fallback",
+      "fix": "Explicit permission exception propagation; native/lexical eligibility agreement; needs-review stop in research flow"
+    },
+    {
+      "finding": "Access, lease or deadline could change while tokenization ran before dispatch",
+      "fix": "Recheck native rights, selection/configuration, running lease and original deadline before reserving/dispatching; unknown failures retain reservation and partial status"
+    },
+    {
+      "finding": "One action could reuse encoded query vectors for different query text",
+      "fix": "Bind one cached query encoding to its original exact query"
+    },
+    {
+      "finding": "Vector-only maintenance unnecessarily invalidated BM25 research receipts",
+      "fix": "Only vector modes depend on vector publication revision; vector receipts are format-versioned for publication seals"
+    },
+    {
+      "finding": "A nonfixture manifest could omit reviewed runtime package versions",
+      "fix": "Require exact versions for all four encoder dependencies; runtime checks retain hash/version matching; explicitly injected fixture encoders remain isolated"
+    }
+  ],
+  "focused_tests": {
+    "passed": 58
+  },
+  "latency": {
+    "preloaded_encoder": {
+      "samples_per_size": 20,
+      "windows": [
+        10000,
+        50000,
+        100000
+      ],
+      "warm_checkpoint_p95_ms": [
+        26.4,
+        73.9,
+        149.3
+      ],
+      "cold_checkpoint_ms": [
+        88.5,
+        323.7,
+        652.3
+      ],
+      "all_hybrid_without_fallback": true
+    },
+    "fresh_encoder_100k": {
+      "samples": 20,
+      "first_checkpoint_ms": 835.2,
+      "warm_checkpoint_p95_ms": 278.9,
+      "all_hybrid_without_fallback": true
+    },
+    "limits": "Synthetic repeated normalized document vectors; public checkpoint on this workstation; not real neural build cost, independent sourcing quality, private topology or target deployment proof"
+  },
+  "preserved": [
+    "BM25 default; no promotion",
+    "Live operations disabled in checked-in and active runtime controls",
+    "No reranker, provider or hosted vector service",
+    "Index-first order, five roles, source-policy v5, complete final review, buyer authority and atomic handoff",
+    "Locked proposal/brand and other eight concept views",
+    "Unrelated local academic/outreach/design drafts excluded from publication"
+  ],
+  "remaining_before_promotion_or_live": [
+    "Independent blinded supplier and exact-passage labels across both private/public pools and grouped held-out request families",
+    "Measured superiority over stronger lexical controls, confidence intervals, no critical evidence/permission regression and separately reviewed model grounding",
+    "Real neural build/refresh cost, private permission graphs, mixed-pool cache pressure/concurrent cold loads, full CPU/RAM/storage/collection/model costs and target deployment timing",
+    "Reviewed source permissions, finite acquisition/read allowances, source coverage and maintenance ownership; one validated language model",
+    "Target identity/access/retention, backup/restore/recovery/monitoring rehearsal and a separate explicit live release/promotion decision"
+  ],
+  "runtime_proof": "RUNTIME_MIGRATION.json",
+  "scope_proof": "SCOPE_VERIFICATION.json",
+  "publication_proof": "PUBLICATION_SCOPE.json",
+  "before_backups": "Raw before snapshots retained locally to preserve unrelated drafts; clean published baseline preserved in Git.",
+  "checks": {
+    "backend": {
+      "passed": 811,
+      "warnings": 2,
+      "command": "cd backend && uv run --offline --extra dev --extra retrieval pytest"
+    },
+    "focused_retrieval": {
+      "passed": 58
+    },
+    "web": {
+      "syntax": "passed",
+      "tests_passed": 495,
+      "failed": 0,
+      "build": "passed"
+    },
+    "runtime_migration_restore_and_integrity": "passed",
+    "locked_objects_and_eight_views": "passed",
+    "clean_publication_scope": "passed",
+    "two_existing_dependency_warnings": "Starlette httpx test-client and tld codecs.open deprecations; no dependency upgrades bundled"
+  },
+  "publication": "Approved implementation and audit are ready for clean PR publication; Git records the resulting push/merge. Unrelated drafts and raw mixed before snapshots are excluded."
+}

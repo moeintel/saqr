@@ -118,3 +118,22 @@ Search `backend/src`, `web/src`, active configuration and the current architectu
 - Before readiness or handoff, every candidate retains a saved question for every supplier-only condition, linked by exact stable `requirement_key` (or the brief key without `req:`). No automatic message is authorized.
 - Reused Start keys preserve the complete confirmed scope, operator and brief/version; different named canonical purchases are outside the public pilot, never searched-zero. Case/whitespace normalization does not widen scope.
 - Keep live controls disabled, no vectors/reranking, and preserve unrelated local work when committing the approved directory/index-first prerequisites and audit fixes. Evidence: `docs/governance/implementation/index-first-audit-2026-10-19/`.
+
+
+## Hybrid retrieval invariants · approved 19 October 2026
+
+This approval supersedes earlier vector exclusions only for the bounded local hybrid experiment. BM25 remains the default until independent evidence and a separate approval promote hybrid. Keep all live controls disabled; no reranking, new provider, hosted vector service or training.
+
+1. Resolve current native actor/case/record/source permissions, data class and reviewed scope before loading/scoring vectors or taking top-k. Private and public vector rows stay in separate native-FK tables. Saved-case reuse is not a new vector pool. Source/admission races stop work; missing/partial/stale/corrupt/over-budget caches fall back per pool with explicit reason.
+2. One immutable reviewed local encoder manifest fixes weights, tokenizer, dependency versions, projection, pooling and window rules. No startup/query provisioning or download. Retain exact source offsets and full-tail query bounds. Cache changes have their own revision and never change source dates/corpus authority.
+3. Build jobs are explicit and finite: authenticated Operator plus underlying native rights, frozen source/config/access selection, original deadline, per-batch reservations and known usage, per-source atomic publication. Unknown/late work cannot silently retry, reset allowances or publish. Retrieval worker branches before CaseFlow/mailbox/model construction; queued mode creates no recurring jobs.
+4. Keep channel ranks separate, fixed RRF60, 20 candidates/channel, eight documents/records per pool, six tool sources, five default model passages and 25 KiB prompt. Preserve the exact winning windows on common delivery; model context gets compact receipts rather than raw rank lists/vectors. Existing freshness, all-condition coverage, supplier questions and complete final review still govern handoff.
+5. Test against stronger lexical and equal-window controls using independently judged grouped dev/test families. Never treat unjudged as irrelevant or a synthetic result as sourcing-quality proof. No automatic promotion. Current review: `docs/reviews/2026-10-19-hybrid-search-implementation/index.html`; evidence: `docs/governance/implementation/hybrid-search-2026-10-19/`. Preserve locked bytes, unrelated drafts and the other eight concept views.
+
+
+## Hybrid follow-up audit invariants · 19 October 2026
+
+- Permission exceptions stop research; never convert revoked access or mismatched lexical/native eligibility into operational BM25 fallback. Recheck rights, lease and original deadline immediately before encoder dispatch.
+- Explicit builds certify every exact tokenizer window, vector digest and ordered source publication seal. Legacy unsealed rows require an explicit finite rebuild. Never re-tokenize the whole source inventory during a query.
+- Resolve native permissions before each bounded read-only memory-cache lookup. Bind reuse to database identity, manifest/publication revision and native content/access revisions; keep it below 256 MiB per database and configured limits. Cache no query/source text. BM25 receipts ignore vector-only maintenance.
+- Synthetic public scale timings meet the local checkpoint bound after the repair; they do not prove private topology, real neural build cost, independent relevance or target deployment. BM25 remains default, no promotion/reranking, all live controls disabled. Evidence: `docs/governance/implementation/hybrid-search-audit-2026-10-19/`.
