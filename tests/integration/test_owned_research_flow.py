@@ -29,7 +29,7 @@ def owned(repository):
     index.publish('photo-hub',document(text='Example Studio provides photography in Dubai.'))
     case=create_case(repository)
     flow=ResearchFlow(repository,DubaiPlanner(),SupplierIndexAdapter(repository.database,fixture=True),reader=Reader())
-    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','depth':'standard','request_key':'owned-pilot','max_requests':12,'minutes':5})
+    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','category_group':'Marketing & Media','depth':'standard','request_key':'owned-pilot','max_requests':12,'minutes':5})
     return case,flow,index
 
 

@@ -1,0 +1,58 @@
+{
+  "date_utc": "2026-10-19T14:21:24.397090+00:00",
+  "base_head": "d8df81f5aac2578856aab6967c8b4aea0a03538a",
+  "branch": "codex/internal-supplier-directory",
+  "approved_scope_complete": true,
+  "template_fields": 157,
+  "record_types": 8,
+  "checks": {
+    "backend_full": {
+      "command": "cd backend && uv run pytest",
+      "passed": 701,
+      "failed": 0,
+      "warnings": [
+        "Existing Starlette/httpx TestClient deprecation",
+        "Existing tld codecs.open deprecation"
+      ],
+      "duration_seconds": 152.5
+    },
+    "directory_focused": {
+      "passed": 18,
+      "failed": 0
+    },
+    "web_syntax": {
+      "command": "cd web && npm run check",
+      "exit_code": 0
+    },
+    "web_tests": {
+      "command": "cd web && npm test",
+      "passed": 483,
+      "failed": 0
+    },
+    "web_build": {
+      "command": "cd web && npm run build",
+      "exit_code": 0
+    },
+    "git_diff_check": {
+      "exit_code": 0
+    }
+  },
+  "live_enabled": false,
+  "runtime_safety": "RUNTIME_SAFETY.json",
+  "ui_evidence": "UI_QA.json",
+  "concurrent_work": "CONCURRENT_WORK.json",
+  "limits": [
+    "Offline and fixture checks do not establish production readiness, independent supplier quality or permission to activate live operations.",
+    "No workbook upload wizard, vector retrieval or new model was approved."
+  ],
+  "audit_repairs": [
+    "Primary evidence IDs are not treated as supporting references",
+    "Case-only native evidence cannot gain cross-case permission from an entered reuse label",
+    "Every destination case viewer must have the necessary original source access",
+    "Current source dates and company identity remain bound to native evidence",
+    "Private directory text is excluded from the case audit log",
+    "Identical text retains separate supplier reference bindings",
+    "Internal searches are charged zero tool cost; paid model controls stay intact",
+    "Revoked or changed dependencies suppress derived research text and block late output"
+  ]
+}

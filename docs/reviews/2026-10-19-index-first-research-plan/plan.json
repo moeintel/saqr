@@ -1,0 +1,124 @@
+{
+  "status": "approved_implemented_offline",
+  "date": "2026-10-19",
+  "objective": "Enforce predictable local-first supplier discovery, evidence-based gap routing and controlled return from separate finite collection.",
+  "pilot": "Event photography in Dubai within Marketing & Media; existing product menu preserved.",
+  "implementation_strategy": "Extend existing ResearchFlow, SQLite ledgers, Model Service, reader, collection worker and current screens. Add one focused research_order.py helper, one additive migration and focused tests. No new service or framework.",
+  "waves": [
+    {
+      "number": 1,
+      "name": "Durable request and search receipts",
+      "deliverables": [
+        "Typed order, retrieval receipt, condition assessment and collection-gap contracts",
+        "Confirmed scope fingerprint and stable material-condition IDs, using the existing reviewed intake/buyer passages plus brief requirements; bind case, requirement version, actor, goal, mode, category, purchase, area, language and data class",
+        "Additive corpus revision counters and case-private collection links; trigger inventory and migration/restore test",
+        "Immutable per-action receipts in existing research_actions; current state stores pointers",
+        "Workflow-version fence for old investigations; historical records and cumulative usage retained"
+      ],
+      "exit": "No missing, forged, old-scope or interrupted receipt can authorize a later research stage. Migration preserves prior tables and histories."
+    },
+    {
+      "number": 2,
+      "name": "Deterministic local-first retrieval",
+      "deliverables": [
+        "Confirmed supplier research starts a local search checkpoint before the first planning call; intake remains separate",
+        "Saved-case material, private directory and permitted public BM25 pools searched/read under a coherent snapshot",
+        "Record all bounded hits before model-context trimming, pool outcomes, cutoffs, dates and conservative distinct-supplier counts",
+        "Unify manual search and worker search receipt paths; unconfirmed manual queries remain exploratory",
+        "Preserve current source permissions, fixtures, exact passages, finite SQL/runtime budgets and existing request accounting"
+      ],
+      "exit": "A planner proposing read/map/finish first cannot bypass local retrieval. Disabled, denied, failed and unsupported-scope searches are never reported as searched-zero."
+    },
+    {
+      "number": 3,
+      "name": "Coverage decisions and gap routing",
+      "deliverables": [
+        "Extend existing structured decision with a receipt-bound condition assessment; derive existing coverage display from the same assessment",
+        "Require mapping to confirmed research conditions and material brief keys; expose stale, conflicting and missing support",
+        "Permit website inspection only after a valid search and gap-linked next-step decision, under existing current-source admission",
+        "Route buyer ambiguity, supplier-only questions and missing public coverage separately; operational blocks stay explicit",
+        "Bind assessments to complete final review and atomic handoff; preserve independent qualification and controlled outreach"
+      ],
+      "exit": "Result count cannot establish adequacy. Unknown supplier availability cannot be inferred from public pages or erased by a model finish decision."
+    },
+    {
+      "number": 4,
+      "name": "Separate collection and mandatory re-query",
+      "deliverables": [
+        "Case-private collection gap references current scope and coverage without sending private case content to shared collection",
+        "Case-authorized Operator separately submits the existing bounded recipe/job, source/configuration and limits",
+        "Idempotent job creation and case-private link in one transaction; existing collection ledger/cost controls retained",
+        "Explicit refresh/resume checks job/config/source/data-class bindings and searches changed published material again",
+        "Partial/failed/cancelled jobs retain charges and partial coverage; no publication is never called improved coverage; no automatic recurring/resume jobs"
+      ],
+      "exit": "Research/model execution cannot launch collection. A finished collection job alone cannot satisfy readiness; fresh retrieval, assessment and review are required."
+    },
+    {
+      "number": 5,
+      "name": "Clear screens, evaluation and final audit",
+      "deliverables": [
+        "Current research screen shows search stage, pool outcomes, distinct supplier counts, current gaps and next owner; detail remains inspectable",
+        "Settings/agent help, architecture, README, AGENTS and four research/team concept views synchronize approved behavior",
+        "Offline end-to-end/restart/race/access/fixture/handoff regressions and migration/rollback rehearsal",
+        "Versioned BM25 baseline evaluation harness using frozen corpora and independent labels when supplied; separate candidate retrieval from evidence/coverage",
+        "Full backend/web checks, desktop QA, residual semantic scan, locked-byte/other-eight-view preservation and disabled checked-in/runtime live controls"
+      ],
+      "exit": "Five-wave implementation is demonstrable offline and accurately documented. Real coverage, hybrid promotion and live activation are not claimed."
+    }
+  ],
+  "required_sync": [
+    "backend/src/saqr/contracts/research.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_order.py (new)",
+    "backend/src/saqr/storage/directory.py",
+    "backend/src/saqr/storage/supplier_index.py",
+    "backend/src/saqr/integrations/search/owned_index.py",
+    "backend/src/saqr/workflows/supplier_collection.py",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/controls/access.py",
+    "backend/migrations/025_research_order.sql (verify next free number)",
+    "web/src/agents/research.js",
+    "web/src/agents/research-methods.js",
+    "web/src/agents/market-research-explanation.js",
+    "web/src/app.js",
+    "web/src/api.js",
+    "web/src/settings-center.js",
+    "docs/architecture.md",
+    "README.md",
+    "AGENTS.md",
+    "five-agents-concepts.html (research/map, research/explanation, team/map, team/explanation only)",
+    "docs/reviews/2026-10-19-internal-supplier-directory/index.html (clearly link successor status)",
+    "New implementation review and scoped governance verification evidence",
+    "Focused backend/frontend tests and offline retrieval baseline runner/label schema"
+  ],
+  "conditional_sync": [
+    "backend/src/saqr/workflows/research_retrieval.py only if passage selection must retain receipt references; no ranker rewrite",
+    "web/src/portfolio.css only for compact current-stage/gap styles inside existing desktop screen",
+    "web/package.json only to include new source check/test commands if needed"
+  ],
+  "excluded": [
+    "Tavily, Brave or another hosted discovery provider",
+    "Manual live archive selection",
+    "Vectors, RRF, cross-encoder/reranker, new model routing or fine-tuning",
+    "Changing the locked proposal, research questions, brand, roles, menu or pilot",
+    "Phone/tablet layouts or new navigation pages",
+    "Automatic model-triggered collection, recurring jobs or automatic mailbox resumption",
+    "Live collection, current-page acquisition, model calls, supplier messages, commitments or purchases",
+    "Committing runtime database or private supplier data",
+    "Unrelated refactors or concurrent changes from other work"
+  ],
+  "later_experiments": [
+    "Independently label real supplier pools and request-specific evidence under separately permitted acquisition/data access",
+    "Compare BM25 with BM25 plus one compact vector model under the same corpus, access rules and budgets",
+    "Promote hybrid retrieval only on measured useful supplier recovery, latency and total cost",
+    "Consider reranking only if candidate retrieval is adequate and ordering is demonstrably poor"
+  ],
+  "verification_commands": [
+    "cd backend && uv run pytest",
+    "cd web && npm run check && npm test && npm run build",
+    "git diff --check"
+  ],
+  "approval_boundary": "Approval would authorize waves 1\u20135 and required synchronization, with bounded offline evaluation tooling. Real data labels, live release, hybrid promotion and excluded changes remain separate. Before execution, preserve the actual current versions and reconcile concurrent work.",
+  "current_implementation": "../2026-10-19-index-first-research-implementation/index.html"
+}

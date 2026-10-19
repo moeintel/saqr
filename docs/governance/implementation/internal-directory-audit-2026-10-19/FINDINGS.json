@@ -1,0 +1,56 @@
+{
+  "status": "repaired within the approved audit scope",
+  "items": [
+    {
+      "id": "A01",
+      "area": "Case boundaries",
+      "resolution": "Case-only records, supporting records, owner reads and history now require the bound case and its current grant."
+    },
+    {
+      "id": "A02",
+      "area": "Conflicting metadata",
+      "resolution": "Template/access case references agree; only actual reference metadata keys are accepted; optional empty references stay unknown and versions reject booleans."
+    },
+    {
+      "id": "A03",
+      "area": "Source provenance",
+      "resolution": "Bound native sources cannot be stripped. Current native passages, dates, exact expiry, company identity and fixture class are checked again."
+    },
+    {
+      "id": "A04",
+      "area": "Replacement history",
+      "resolution": "Activated supersession survives edits and archival; no resurrection, cross-company replacement or replacement cycle."
+    },
+    {
+      "id": "A05",
+      "area": "Retrieval scope and isolation",
+      "resolution": "Reviewed research scope is used throughout; source permissions precede historical limits; native/replay fixtures cannot become real evidence."
+    },
+    {
+      "id": "A06",
+      "area": "Identity references",
+      "resolution": "Canonical pointers survive cross-owner editing and win over colliding preparation labels. Existing qualification freshness is reported; stopped cases cannot reaffirm links."
+    },
+    {
+      "id": "A07",
+      "area": "Current screens",
+      "resolution": "Stale replies are fenced; writes serialize; old reads cannot unlock them; failures clear cached detail or preserve drafts appropriately; unresolved access is visible."
+    },
+    {
+      "id": "A08",
+      "area": "Execution admission",
+      "resolution": "Source context and current operator access are checked again in the reservation transaction; changed context prevents dispatch and new charges."
+    },
+    {
+      "id": "A09",
+      "area": "Original objective",
+      "resolution": "Current memory/retrieval is distinguished from the proposed mandatory order, coverage decisions and later hybrid/reranking evaluation."
+    }
+  ],
+  "scope_exclusions": [
+    "No live activation",
+    "No mandatory index-first/coverage workflow implemented",
+    "No vectors or reranker",
+    "No locked proposal or branding changes"
+  ]
+}

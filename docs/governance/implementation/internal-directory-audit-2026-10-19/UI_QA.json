@@ -1,0 +1,30 @@
+{
+  "method": "Playwright Interactive skill; installed Chrome; isolated API and fixture database with injected disabled model/discovery adapters.",
+  "desktop_viewports": [
+    "1440x1000",
+    "1280x900"
+  ],
+  "passed": [
+    "Replaced knowledge stays inspectable and visibly excluded after archiving its replacement",
+    "A delayed save locks the save and close controls",
+    "Validation error keeps entered values and restores controls",
+    "Recorded/fixture label visible",
+    "Updated purpose/existing-versus-proposed explanation renders",
+    "Concept page loads its research map frame",
+    "No browser script errors observed; no horizontal overflow in inspected states"
+  ],
+  "automation_regressions": [
+    "late record-type read cannot overwrite later query",
+    "late record read cannot overwrite later selection",
+    "navigation/data-class changes fence old replies",
+    "failed reads clear cached private selection/history",
+    "older read cannot unlock an in-flight write",
+    "duplicate submit creates one write call"
+  ],
+  "product_changes_not_applied": [
+    "Enforced index-first order",
+    "Coverage gate or automatic collection",
+    "Vectors/RRF/reranker",
+    "Phone/tablet work"
+  ]
+}

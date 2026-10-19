@@ -1,0 +1,52 @@
+{
+  "schema_version": "supplier-bm25-report-v1",
+  "method": "existing SQLite FTS5/BM25; supplier grouping after bounded document retrieval",
+  "corpus_sha256": "105abf69586d27ce2fe2d524fbf018e095b412878b8f7224141ce3f99f1ebd08",
+  "deterministic_offline_ids": true,
+  "runtime_document_limit": 8,
+  "label_provenance": {
+    "independent": false,
+    "reviewer": "fixture author",
+    "purpose": "Harness verification only"
+  },
+  "independent_labels_verified": false,
+  "k": 8,
+  "documents": 2,
+  "queries": 1,
+  "results": [
+    {
+      "query_id": "fixture-query",
+      "ranked_supplier_ids": [
+        "exact"
+      ],
+      "document_hits": 1,
+      "document_limit": 8,
+      "document_limit_reached": false,
+      "collection_misses": [
+        "not_collected"
+      ],
+      "bm25_misses": [
+        "synonym"
+      ],
+      "precision_at_k": 0.125,
+      "recall_within_labelled_collection_at_k": 0.5,
+      "recall_within_declared_relevant_pool_at_k": 0.3333333333333333,
+      "request_coverage_and_evidence_quality": "Not inferred from retrieval; requires independent evidence labels/review."
+    }
+  ],
+  "latency_ms": {
+    "median": 1.1597909033298492,
+    "maximum": 1.1597909033298492
+  },
+  "model_calls": 0,
+  "model_tokens": 0,
+  "network_calls": 0,
+  "runtime_database_modified": false,
+  "total_acquisition_and_operating_cost_aed": null,
+  "limits": [
+    "Recall describes only the declared labelled pool, never the whole market.",
+    "Top-k supplier retrieval does not establish current suitability or source authority.",
+    "Context-selection losses and final evidence quality require the research-run receipts and independent labels.",
+    "No hybrid retrieval or reranking was executed."
+  ]
+}

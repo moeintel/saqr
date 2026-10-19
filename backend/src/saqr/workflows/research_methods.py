@@ -36,12 +36,13 @@ def evidence_packet(source, passage):
 def review_fingerprint(state):
     fields = ('goal', 'location', 'mode', 'plan', 'coverage', 'findings', 'candidates', 'gaps',
               'open_points', 'mandatory_keys', 'resolution_history',
-              'requirement_version', 'runtime_model', 'model_binding', 'draft_changed', 'source_policy')
+              'requirement_version', 'runtime_model', 'model_binding', 'draft_changed', 'source_policy',
+              'order', 'research_conditions', 'retrieval_assessment', 'assessment_source_hash')
     data = {key: state.get(key) for key in fields}
     data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
     data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
-        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness', 'discovery', 'scope_hint', 'service_area_evidence')},
+        'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness', 'discovery', 'scope_hint', 'service_area_evidence', 'directory_record_id', 'directory_binding', 'directory_actor_id', 'directory_case_id', 'directory_kind', 'directory_scope')},
         'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
     data['review_prompt'] = REVIEW_PROMPT_VERSION
     return hashlib.sha256(json_text(data).encode()).hexdigest()
@@ -87,6 +88,12 @@ def final_review_items(state):
             existing = [key for key, value in packets.items() if value['source_id'] == source_id]
             refs += existing or [packet(source_id, sources[source_id]['text'])]
         add('coverage', area['area'], '', refs, status=area['status'], requirement_keys=area['requirement_keys'])
+    for condition in (state.get('retrieval_assessment') or {}).get('conditions',[]):
+        refs=[packet(sid,sources[sid]['text']) for sid in condition['source_refs'] if sid in sources]
+        original=next((c['text'] for c in state.get('research_conditions',[]) if c['key']==condition['request_key']),condition['request_key'])
+        add('retrieval_condition',original+' — '+condition['status']+': '+condition['reason'],'',refs,
+            status=condition['status'],owner=condition['gap_owner'],
+            retrieval_action_id=state['retrieval_assessment']['retrieval_action_id'])
     for point in state.get('open_points', []):
         if point.get('material', True):
             add('open_point', point['question'], '', [], owner=point['owner'], next_action=point['next_action'])
@@ -173,8 +180,31 @@ def expired(value):
         return True
 
 
-def prepare_records(repository, case_id, goal=""):
-    repository.require_case(case_id)
+def directory_scope(case,state):
+    return {'category':state.get('category_group') or case['category'],'area':state.get('location') or case['jurisdiction']}
+
+
+def internal_case_source_allowed(database,principal_id,origin,target):
+    from saqr.storage.directory import InternalDirectory
+    directory=InternalDirectory(database,principal_id)
+    if origin not in directory._case_ids(principal_id):return False
+    source=database.fetch_one('SELECT data_label FROM cases WHERE id=?',(origin,))
+    destination=database.fetch_one('SELECT data_label FROM cases WHERE id=?',(target,))
+    if not source or not destination or (source['data_label']=='development_fixture')!=(destination['data_label']=='development_fixture'):return False
+    viewers=[r['principal_id'] for r in database.fetch_all("SELECT a.principal_id FROM case_access a JOIN principals p ON p.id=a.principal_id WHERE a.case_id=? AND p.status='active'",(target,))
+             if target in directory._case_ids(r['principal_id'])]
+    return bool(viewers) and all(origin in directory._case_ids(p) for p in viewers)
+
+
+def prepare_records(repository, case_id, goal="", principal_id=None, scope=None, include_directory=True):
+    if principal_id:
+        from saqr.storage.directory import InternalDirectory
+        from saqr.storage.repository import CaseRepository
+        directory=InternalDirectory(repository.database,principal_id)
+        repository=CaseRepository(repository.database,allowed_case_ids=directory._case_ids(principal_id))
+    case=repository.require_case(case_id)
+    scope=scope or directory_scope(case,{})
+    fixture=case['data_label']=='development_fixture'
     sources, suppliers = [], []
     current = repository.evidence(case_id)
     # Reuse applies both the source-case access grant and the reuse permission.
@@ -186,27 +216,33 @@ def prepare_records(repository, case_id, goal=""):
         return len(terms & words)
     current = sorted(current, key=relevance, reverse=True)
     history = sorted(history, key=relevance, reverse=True)
+    if principal_id:
+        history=[r for r in history if internal_case_source_allowed(repository.database,principal_id,r['source_case_id'],case_id)]
     records = [(row, case_id, False) for row in current[:10]]
     for candidate in history[:12]:
         row = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (candidate['id'],))
         if row and repository.allows_case(row['case_id']):
             records.append((row, row['case_id'], True))
     for row, origin, historical in records:
+        if principal_id and not internal_case_source_allowed(repository.database,principal_id,origin,case_id):continue
         if row['evidence_status'] in {'superseded', 'contradicted'} or not row.get('passage'):
             continue
-        supplier = repository.database.fetch_one('SELECT name,website FROM suppliers WHERE id=? AND case_id=?',
+        supplier = repository.database.fetch_one('SELECT name,website,data_label FROM suppliers WHERE id=? AND case_id=?',
             (row.get('supplier_id'), origin)) if row.get('supplier_id') else None
-        source = {'id': row['id'], 'url': row.get('source_uri') or '', 'title': row['source_label'],
+        if supplier and supplier['data_label']=='development_fixture' and not fixture:continue
+        source = {'id': row['id'],'fixture':fixture, 'url': row.get('source_uri') or '', 'title': row['source_label'],
             'text': row['passage'], 'type': 'historical_record' if historical else 'saved_record',
             'retrieved_at': row.get('observed_at') or None,
             'content_hash': hashlib.sha256(row['passage'].encode()).hexdigest(),
             'evidence_status': row['evidence_status'], 'valid_until': row.get('valid_until'),
             'expired': expired(row.get('valid_until')), 'source_case_id': origin,
-            'request_conditions_match': not historical, 'supplier_name': supplier['name'] if supplier else None,
+            'request_conditions_match': not historical and scope==directory_scope(case,{}), 'supplier_name': supplier['name'] if supplier else None,
             'supplier_website': supplier['website'] if supplier else None}
         sources.append(source)
         if historical and supplier:
             suppliers.append({**supplier, 'source_id': source['id'], 'historical': True, 'requires_recheck': True})
+    if principal_id and include_directory:
+        sources.extend(directory.research_sources(case_id,goal,**scope))
     return sources, suppliers
 
 
@@ -227,6 +263,8 @@ def usable_candidate_source(source):
 
 
 def ready_supported(state, *, for_answer=False):
+    from saqr.workflows.research_order import ready
+    if not ready(state):return False
     if state.get('source_policy') and state['source_policy'].get('version')!=POLICY_VERSION:return False
     if state.get('source_policy') and any(c['status'] != 'usable' for c in policy_checks(state)):
         return False
@@ -272,9 +310,19 @@ def save_questions(repository, case_id, supplier_id, candidate, version, request
 def refresh_answers(repository, case_id, state):
     # Saved records retain their original dates and are rechecked before use.
     retained = []
+    actor=state.get('directory_actor_id')
+    if actor:
+        from saqr.storage.directory import InternalDirectory
+        directory=InternalDirectory(repository.database,actor)
     target = repository.require_case(case_id)
     state['mandatory_keys'] = [item['key'] for item in repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]
     for source in state.get('sources', []):
+        if source.get('directory_record_id'):
+            if not actor or source.get('directory_case_id')!=case_id or not directory.source_current(source,**directory_scope(target,state)):
+                state['directory_invalidated']=True
+                continue
+            retained.append(source)
+            continue
         if source.get('source_profile_id'):
             from saqr.storage.supplier_index import SupplierIndex
             try:
@@ -289,9 +337,17 @@ def refresh_answers(repository, case_id, state):
             evidence = repository.database.fetch_one('SELECT * FROM evidence WHERE id=?', (source['id'],))
             if not evidence or not repository.allows_case(evidence['case_id']):
                 continue
+            if actor and not internal_case_source_allowed(repository.database,actor,evidence['case_id'],case_id):
+                state['directory_invalidated']=True
+                continue
+            parent=repository.database.fetch_one('SELECT data_label FROM suppliers WHERE id=?',(evidence['supplier_id'],)) if evidence['supplier_id'] else None
+            if parent and parent['data_label']=='development_fixture' and target['data_label']!='development_fixture':
+                if actor:state['directory_invalidated']=True
+                continue
             if source['type'] == 'historical_record':
                 origin = repository.database.fetch_one('SELECT category,jurisdiction FROM cases WHERE id=?', (evidence['case_id'],))
                 if evidence['confidentiality'] != 'reusable' or not origin or any(origin[key] != target[key] for key in ('category','jurisdiction')):
+                    if actor:state['directory_invalidated']=True
                     continue
             source.update(text=evidence['passage'], title=evidence['source_label'], url=evidence.get('source_uri') or '',
                 retrieved_at=evidence.get('observed_at') or None,

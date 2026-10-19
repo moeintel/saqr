@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-10-19T15:22:56.456559+00:00",
+  "scope": "Supplier directory and reusable-knowledge loophole repairs; no enforced research-order implementation or live activation.",
+  "checks": [
+    {
+      "command": "uv run --offline --directory backend pytest",
+      "result": "passed",
+      "passed": 720,
+      "warnings": 2,
+      "duration_seconds": 170.57,
+      "log": "backend-tests.log"
+    },
+    {
+      "command": "uv run --offline --directory backend pytest ../tests/integration/test_internal_directory.py ../tests/integration/test_research_conversation.py",
+      "result": "passed",
+      "passed": 46,
+      "warnings": 1,
+      "duration_seconds": 6.99,
+      "log": "focused-tests.log"
+    },
+    {
+      "command": "npm run check (web/)",
+      "result": "passed",
+      "log": "web-check.log"
+    },
+    {
+      "command": "npm test (web/)",
+      "result": "passed",
+      "passed": 488,
+      "failed": 0,
+      "log": "web-tests.log"
+    },
+    {
+      "command": "npm run build (web/)",
+      "result": "passed",
+      "log": "web-build.log"
+    }
+  ],
+  "additional_checks": {
+    "desktop_interactions": "UI_QA.json",
+    "runtime_integrity_and_disabled_controls": "RUNTIME_SAFETY.json",
+    "unaffected_concept_views": "CONCEPT_PRESERVATION.json",
+    "regression_reproductions": "REGRESSION_REPRODUCTION.txt",
+    "repairs": "FINDINGS.json",
+    "before_after_hashes": "IMPLEMENTATION_SHA256.json"
+  },
+  "existing_warnings": [
+    "Starlette TestClient httpx deprecation",
+    "tld codecs.open deprecation"
+  ],
+  "limitations": [
+    "Offline/replay and synthetic fixture evidence does not establish live acquisition feasibility or production readiness.",
+    "Only fictional suppliers are currently loaded. Real supplier coverage and retrieval quality remain unmeasured.",
+    "Mandatory index-first order and a recorded coverage gate remain proposed, not implemented.",
+    "No vectors, fusion, reranker, live models, supplier messages, collection or purchasing were activated."
+  ]
+}

@@ -1,3 +1,4 @@
+from test_market_research_loop import fixture_assessment
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 
@@ -27,6 +28,8 @@ class PaidFixture(OpenAICompatibleProvider):
         if self.fails:
             raise ModelUnavailable('Connection lost after dispatch')
         content={'action':'finish','outcome':'diminishing_returns','plan':['Review sources'],'rationale':'Fixture source review remains incomplete.','gaps':['No current source.']} if request.task=='research_plan' else {'reply':'Fixture reply','source_ids':[]}
+        if request.task=='research_plan':
+            context=__import__('json').loads(request.prompt.split('\n',1)[1]);content=fixture_assessment(content,context)
         return ModelResponse(content, 'openai_compatible', self.model_id, '1', 1, *self.units)
 
 
@@ -107,6 +110,7 @@ def test_research_and_case_tools_compete_for_the_same_budget(repository,prices):
         reserve(conn,case,'draft-in-flight','draft','0.9999')
     model=PaidFixture();flow=ResearchFlow(repository,model,ReplaySearchAdapter([]))
     flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi','depth':'standard','request_key':'shared','max_requests':12,'minutes':5})
+    flow.step(case) # required zero-model local retrieval
     assert flow.step(case)['status']=='limit'
     assert model.calls==0
 
@@ -116,6 +120,7 @@ def test_research_invalid_model_usage_keeps_the_full_shared_reservation(reposito
     case=create_case(repository);mandate(repository,case,'2');model=PaidFixture(units=(invalid,50))
     flow=ResearchFlow(repository,model,ReplaySearchAdapter([]))
     flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi','depth':'standard','request_key':'invalid-model-usage','max_requests':12,'minutes':5})
+    flow.step(case) # required zero-model local retrieval
     assert flow.step(case)['status']=='failed'
     row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE kind='research_model'")
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
@@ -128,6 +133,7 @@ def test_research_valid_reported_model_usage_settles_actual_shared_charge(reposi
     case=create_case(repository);mandate(repository,case,'2');model=PaidFixture()
     flow=ResearchFlow(repository,model,ReplaySearchAdapter([]))
     flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi','depth':'standard','request_key':'valid-model-usage','max_requests':12,'minutes':5})
+    flow.step(case) # required zero-model local retrieval
     assert flow.step(case)['status']=='diminishing_returns'
     row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE kind='research_model'")
     assert row['status']=='settled' and row['charged_aed']=='0.000150'
@@ -213,9 +219,10 @@ def test_research_missing_usage_keeps_charge_held_without_invalid_count_failure(
     flow=ResearchFlow(repository,model,ReplaySearchAdapter([]))
     flow.start(case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi',
                     'depth':'standard','request_key':'missing-usage','max_requests':12,'minutes':5})
+    flow.step(case) # required zero-model local retrieval
     result=flow.step(case)
     assert result['status']=='diminishing_returns' and result['usage']['estimated'] is True
-    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
+    row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE case_id=? AND kind='research_model'",(case,))
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
     with pytest.raises(ModelUnavailable,match='uncertain charges'):
         complete_with_budget(model,request(case),repository=repository,operation_key='later-call')
@@ -239,6 +246,7 @@ def test_case_and_research_preserve_existing_cost_rounding(repository, prices, m
     flow=ResearchFlow(repository,PaidFixture(units=units),ReplaySearchAdapter([]))
     flow.start(research_case,{'goal':'Find current suppliers for a fixture request','location':'Abu Dhabi',
                              'depth':'standard','request_key':'rounded-cost','max_requests':12,'minutes':5})
+    flow.step(research_case) # required zero-model local retrieval
     assert flow.step(research_case)['status']=='diminishing_returns'
-    row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(research_case,))
+    row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE case_id=? AND kind='research_model'",(research_case,))
     assert row['status']=='settled' and Decimal(row['charged_aed'])==Decimal(rounded)

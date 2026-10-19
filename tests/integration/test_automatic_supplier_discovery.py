@@ -1,3 +1,4 @@
+from test_market_research_loop import fixture_assessment
 """Recipe-only automatic discovery. All transport is injected and offline."""
 import gzip,hashlib,json
 from urllib.parse import urlsplit
@@ -220,13 +221,13 @@ def test_automatic_index_reaches_existing_reviewed_qualification_handoff(reposit
                     'candidates':[{'name':source['supplier_name'],'website':source['url'],'source_id':source['id'],'passage':source['text'],'summary':'Photography stated; timing and capacity remain unknown.','fit':'potential'}],
                     'findings':[{'statement':source['text'],'source_id':source['id'],'passage':source['text']}],
                     'open_points':[{'question':'Confirm date and capacity.','owner':'supplier','next_action':'Ask after the buyer supplies a date.'}],'gaps':['Confirm date and capacity.']}
-            return ModelResponse(body,'development_replay','fixture','1',1,100,50)
+            return ModelResponse(fixture_assessment(body,context if 'context' in locals() else state),'development_replay','fixture','1',1,100,50)
     class Reader:
         def execute(self,kind,*,url,**kwargs):
             parsed=parse_collection_page(fixture.pages[url],url=url,headers={'content-type':'text/html'})
             return {'sources':[{**d,'type':'page'} for d in parsed['documents']],'links':parsed['links'],'credits':0}
     case=create_case(repository);flow=ResearchFlow(repository,Planner(),SupplierIndexAdapter(repository.database,fixture=True),reader=Reader())
-    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','depth':'standard','request_key':'automatic-handoff','max_requests':40,'minutes':5})
+    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','category_group':'Marketing & Media','depth':'standard','request_key':'automatic-handoff','max_requests':40,'minutes':5})
     done=flow.drive(case);assert done['status']=='ready_for_qualification',json.dumps(done,default=str)
     candidate=done['state']['candidates'][0];source=next(s for s in done['state']['sources'] if s['id']==candidate['source_id'])
     assert source['discovery']['job_id']==job['id'] and source['discovery']['admission_version']
@@ -238,5 +239,7 @@ def test_automatic_index_reaches_existing_reviewed_qualification_handoff(reposit
     assert research_view(repository,case)['status']=='needs_review'
     with pytest.raises(ValueError,match='review'):
         flow.save_candidate(case,**{k:candidate[k] for k in ['source_id','name','website','passage']},expected_review_fingerprint=done['state']['review_fingerprint'],handoff_to='qualification')
+    from test_market_research_loop import install_read_assessment
+    install_read_assessment(flow,case,candidate['website'])
     with pytest.raises(ValueError,match='denied'):
         flow._tool('read',{'url':candidate['website']},case)

@@ -19,8 +19,9 @@ class SupplierIndexAdapter:
         from saqr.workflows.research_intake import area_conflicts
         row=self.index.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,)) if case_id else None
         state=read_json(row['state_json']) if row else {}
-        if (state.get('location') and area_conflicts(config.area,state['location'])) or (state.get('category_group') and state['category_group']!=config.category):
-            return {'sources':[],'links':[],'credits':0,'coverage':self.index.snapshot()['coverage'],'notice':'The owned index has no validated coverage for this purchase or area.'}
+        purchase=' '.join((state.get('specific_purchase') or '').casefold().split())
+        if (state.get('location') and area_conflicts(config.area,state['location'])) or (state.get('category_group') and state['category_group']!=config.category) or (state.get('language') and state['language']!=config.language) or (purchase and purchase!=' '.join(config.purchase.casefold().split())):
+            return {'sources':[],'links':[],'credits':0,'coverage':self.index.snapshot()['coverage'],'search_status':'out_of_scope','notice':'The owned index has no validated coverage for this purchase or area.'}
         snapshot=self.index.snapshot()
         coverage=dict(snapshot['coverage'])
         latest=next((j for j in snapshot['jobs'] if bool(j['input'].get('fixture'))==self.fixture),None)
@@ -40,7 +41,7 @@ class SupplierIndexAdapter:
                 'source_profile_id':hit['source_id'],'source_profile_version':hit['source_version'],
                 'index_supplier_id':hit['supplier_id'],'index_document_id':hit['id'],'index_content_hash':hit['content_hash'],
                 'source_family':hit['family'],'discovery_route':hit['route'],'freshness':hit['freshness'],
-                'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture']})
+                'bm25_rank':hit['rank'],'supplier_name':hit['supplier_name'],'supplier_website':hit['supplier_website'],'fixture':hit['fixture']})
         return {'sources':sources,'links':[h['url'] for h in hits],'credits':0,
                 'coverage':coverage,
                 'notice':'Owned index search. Retained page dates and claim-specific evidence rules apply; qualification remains separate.' if hits else 'No indexed matches in the selected pilot scope. Coverage is incomplete.'}

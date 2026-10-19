@@ -1,3 +1,4 @@
+from test_market_research_loop import fixture_assessment
 """Hypothetical media research through the real API/store/worker boundaries."""
 import json
 import httpx
@@ -66,7 +67,7 @@ class HypotheticalModel(ReplayModelService):
                                      'summary':'Supplier-stated university event coverage; crew, date and deliverables require confirmation.',
                                      'questions':[{'question':'Can you provide two photographers for five hours each on the confirmed event date?', 'reason':'Current capacity and availability cannot be established from a public service page.'}]}],
                       'gaps':['Date, current availability, edited-image deliverables and price remain unknown.']}
-        return ModelResponse(body,'development_replay','hypothetical-replay','1',1,120,80)
+        return ModelResponse(fixture_assessment(body,context if 'context' in locals() else state),'development_replay','hypothetical-replay','1',1,120,80)
 
 
 def exploratory_case(client):
@@ -75,7 +76,10 @@ def exploratory_case(client):
         'mandate':{'allowed_actions':['compare_offers','draft_rfq'],'allowed_recipients':[],'max_follow_ups':0,'max_negotiation_rounds':0,'purchase_authority':False},
         'completion':{'minimum_qualified_suppliers':1,'minimum_comparable_quotes':1}})
     assert response.status_code==201, response.text
-    return response.json()['id']
+    case_id=response.json()['id']
+    # This entire source pool is synthetic replay; keep its case explicitly isolated.
+    client.app.state.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case_id,))
+    return case_id
 
 
 def test_hypothetical_photographers_end_to_end(client):
@@ -102,7 +106,7 @@ def test_hypothetical_photographers_end_to_end(client):
     saved=client.get(f'/api/cases/{case}').json()
     research=saved['research']
     assert research['status']=='ready_for_qualification', research
-    assert research['usage']['requests']==9 # 2 interpretations, 3 plans, search, owned read, 2 review batches
+    assert research['usage']['requests']==8 # 2 interpretations, local search, 2 plans, owned read and 2 complete review batches
     assert research['usage']['cost_aed'] is None
     assert research['state']['plan_history'][0]['reason']
     source=next(source for source in research['state']['sources'] if source['type']=='page')

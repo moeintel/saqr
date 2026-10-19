@@ -1,3 +1,4 @@
+import {directoryPayload} from './directory.js';
 import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261017-command-final';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261017-command-final';
@@ -52,6 +53,7 @@ const savePreference = (key, value) => {
   try { localStorage.setItem(key, value); preferenceWarning = null; return true; }
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
+function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false};}
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
@@ -63,6 +65,7 @@ const state = {
   currentCasesExpanded: false,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   commandSummary: null, recordTarget: null,
+  directory:directoryDefaults(),
   portfolioSummary: null, portfolioData: null, portfolioLoading:false,
   portfolioError: null, portfolioDataClass: "recorded",
   portfolioRegion: "", portfolioStage: "", portfolioState: "", portfolioActivity: null,
@@ -1196,6 +1199,102 @@ async function handleSavedSearchClick(event) {
   }
   return true;
 }
+function directoryContextCurrent(d,request,epoch){
+ return state.directory===d&&d.requestEpoch===request&&state.openEpoch===epoch;
+}
+function directoryRender(){
+ const page=inlinePortfolioCase()?state.portfolioContext.page:state.page;
+ if(['suppliers','knowledge'].includes(page))renderPortfolioPage();
+}
+function directoryLock(d,locked){
+ d.busy=locked;
+ if(state.directory!==d)return;
+ const root=$('secondary-workspace')?.querySelector('.internal-directory');
+ if(!root)return;
+ root.setAttribute('aria-busy',String(locked));
+ for(const control of root.querySelectorAll('button,input,select,textarea')){
+  if(locked){control.dataset.directoryWasDisabled=String(control.disabled);control.disabled=true;}
+  else if(control.dataset.directoryWasDisabled!==undefined){control.disabled=control.dataset.directoryWasDisabled==='true';delete control.dataset.directoryWasDisabled;}
+ }
+}
+async function loadDirectory(){
+ const d=state.directory,request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
+ const params={kind:d.kind,q:d.query,data_class:state.portfolioDataClass,limit:50,offset:d.offset};
+ try{
+  const template=d.template||await api.directoryTemplate();
+  const result=await api.directoryRecords(params);
+  if(!directoryContextCurrent(d,request,epoch))return;
+  Object.assign(d,result,{template,loaded:true,error:''});
+  d.selected=d.selected?result.items.find(r=>r.id===d.selected.id)||null:null;
+  d.history=null;
+ }catch(error){
+  if(!directoryContextCurrent(d,request,epoch))return;
+  Object.assign(d,{error:error.message,items:[],selected:null,history:null});
+ }
+ directoryRender();
+}
+async function directoryClick(button){
+ const d=state.directory,action=button.dataset.directoryAction;
+ if(d.busy)return;
+ const request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
+ let locked=false;
+ try{
+  d.error='';d.notice='';
+  if(action==='load')return loadDirectory();
+  if(action==='cancel'){d.editing=null;state.dirty=false;}
+  if(action==='new'){d.editing={};d.selected=null;d.history=null;state.dirty=true;}
+  if(action==='inspect'||action==='edit'){
+   const r=await api.directoryRecord(button.dataset.id);
+   if(!directoryContextCurrent(d,request,epoch))return;
+   d.selected=r;d.history=null;
+   if(action==='edit'){d.editing=r;state.dirty=true;}
+  }
+  if(action==='history'){
+   const [r,versions]=await Promise.all([api.directoryRecord(button.dataset.id),api.directoryVersions(button.dataset.id)]);
+   if(!directoryContextCurrent(d,request,epoch))return;
+   d.selected=r;d.history=versions.items;
+  }
+  if(action==='archive'){
+   const r=d.items.find(r=>r.id===button.dataset.id);directoryLock(d,true);locked=true;
+   await api.archiveDirectory(r.id,r.version);
+   if(!directoryContextCurrent(d,request,epoch))return;
+   d.selected=null;d.notice='Record archived. Versions are retained. Replaced knowledge stays excluded from research.';return await loadDirectory();
+  }
+  if(action==='previous'||action==='next'){d.offset=action==='previous'?Math.max(0,d.offset-50):d.next_offset;return loadDirectory();}
+ }catch(error){
+  if(!directoryContextCurrent(d,request,epoch))return;
+  d.error=error.message;d.selected=null;d.history=null;
+ }finally{if(locked)directoryLock(d,false);}
+ if(directoryContextCurrent(d,request,epoch))directoryRender();
+}
+async function directorySubmit(form){
+ const d=state.directory;
+ if(d.busy)return;
+ if(form.matches('[data-directory-filter]')){d.kind=form.elements.kind.value;d.query=form.elements.query.value;d.offset=0;d.selected=null;d.history=null;return loadDirectory();}
+ const request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
+ let locked=false;
+ try{
+  d.error='';
+  if(form.matches('[data-directory-form]')){
+   const payload=directoryPayload(form,d.editing,d.kind,state.portfolioDataClass),id=d.editing?.id;
+   directoryLock(d,true);locked=true;
+   const r=await api.saveDirectory(payload,id);
+   if(!directoryContextCurrent(d,request,epoch))return;
+   d.editing=null;d.selected=r;state.dirty=false;d.notice='Saved. '+(r.permission_resolved===false||r.unresolved.length?'References or access still need review.':'Version and access recorded.');return await loadDirectory();
+  }
+  if(form.matches('[data-directory-link]')){
+   const id=d.selected.id,version=d.selected.version,caseId=form.elements.case_id.value;
+   directoryLock(d,true);locked=true;await api.linkDirectory(id,caseId,version);
+   if(!directoryContextCurrent(d,request,epoch))return;
+   d.notice='Identity linked. Case-specific qualification was not changed.';
+  }
+ }catch(error){
+  if(!directoryContextCurrent(d,request,epoch))return;
+  d.error=error.message;const slot=form.closest('.internal-directory');let message=slot.querySelector('[role=alert]');
+  if(!message){message=document.createElement('p');message.setAttribute('role','alert');slot.prepend(message);}message.textContent=d.error;return;
+ }finally{if(locked)directoryLock(d,false);}
+ if(directoryContextCurrent(d,request,epoch))directoryRender();
+}
 function renderPortfolioPage() {
   const page=inlinePortfolioCase()?state.portfolioContext.page:state.page;
   if(inlinePortfolioCase())$('workspace-content').append($('case-workspace'));
@@ -1211,7 +1310,7 @@ function renderPortfolioPage() {
       dataClass: state.portfolioDataClass, region: state.portfolioRegion,
       stage: state.portfolioStage, state: state.portfolioState,
       pageNotice: state.portfolioPageNotice, categories:state.categories||[],categoryId:state.portfolioCategory||'',
-      expanded:state.portfolioExpanded, toolsOpen:inlinePortfolioCase(),roles:state.session?.principal?.roles||[],
+      directory:state.directory,cases:state.cases,expanded:state.portfolioExpanded, toolsOpen:inlinePortfolioCase(),roles:state.session?.principal?.roles||[],
       principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,
     },
   );
@@ -1224,6 +1323,7 @@ function renderPortfolioPage() {
   window.scrollTo(0, scrollY);
 }
 async function refreshPortfolio({ preserve = true, append = false } = {}) {
+  if(state.directory.dataClass!==state.portfolioDataClass){state.directory=directoryDefaults();state.directory.dataClass=state.portfolioDataClass;}
   if(getSavedSearch().active()){renderPortfolioPage();return;}
   const page = inlinePortfolioCase()?state.portfolioContext.page:state.page;
   if (!PORTFOLIO_PAGES.has(page)) return;
@@ -1664,9 +1764,10 @@ function handleSettingsSubmit(form) {
   }
   if(kind==='collection-job') {
     const index=state.administration.supplier_index||{},config=index.configuration||{};
-    const payload=collectionJobPayload(values,index,crypto.randomUUID());
+    const key=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=key;
+    const payload=collectionJobPayload(values,index,key);
     const source=index.profiles.find(p=>p.id===payload.source_id),automatic=payload.mode==='automatic_wider_web';
-    reviewSettingsChange({title:'Review bounded discovery',detail:'Archive pages are selected automatically for wider-web recipes. The collection worker processes only this saved finite job. Supplier correspondence stays separate.',rows:[['Source recipe',source.label,source.label],['Collection type','No new job',automatic?'Automatic wider-web discovery':'Trusted source update'],['Scope',`${config.purchase||'event photography'} · ${config.area||'Dubai'}`,`${config.purchase||'event photography'} · ${config.area||'Dubai'}`],['Request limit','No new job',values.max_requests],['Response byte limit','No new job',values.max_bytes]],operation:()=>api.startCollection(payload)});return;
+    reviewSettingsChange({title:'Review bounded discovery',detail:'Archive pages are selected automatically for wider-web recipes. The collection worker processes only this saved finite job. Supplier correspondence stays separate.',rows:[['Source recipe',source.label,source.label],['Collection type','No new job',automatic?'Automatic wider-web discovery':'Trusted source update'],['Scope',`${config.purchase||'event photography'} · ${config.area||'Dubai'}`,`${config.purchase||'event photography'} · ${config.area||'Dubai'}`],['Request limit','No new job',values.max_requests],['Response byte limit','No new job',values.max_bytes]],operation:()=>context?.researchGap?api.authorizeResearchCollection(context.researchGap.case_id,{gap_key:context.researchGap.gap_key,expected_coverage_hash:context.researchGap.coverage_hash,job:payload}):api.startCollection(payload)});return;
   }
   if(kind==='collection-increase') {
     const job=state.administration.supplier_index.jobs.find(j=>j.id===context.id);
@@ -2016,6 +2117,13 @@ async function contentClick(event) {
   if(button.dataset.researchSource) {if(!openResearchInspection(button.dataset.researchSource))openSource(researchSource(state.current,button.dataset.researchSource),button);return;}
   if(button.dataset.researchDetail) {if(!openResearchInspection(null,button.dataset.researchDetail))openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
   if(button.dataset.researchClose!==undefined) {closeResearchInspection();return;}
+  if(button.dataset.researchCollection) {
+    const current=state.current, gap=current?.research?.state?.collection_gaps?.find(g=>g.id===button.dataset.researchCollection);
+    if(!gap)throw new Error('Research changed. Refresh the current gap before collection review.');
+    const researchGap={case_id:current.id,gap_key:gap.id,coverage_hash:gap.coverage_hash};
+    await openSettings('administration',true,current.id,'integrations');
+    openSettingsDialog('collection-job',{researchGap});return;
+  }
   if(button.dataset.researchControl) {await mutation(button,null,async()=>{await api.controlResearch(state.current.id,{action:button.dataset.researchControl});await refreshCurrent();toast('Research state saved. Earlier findings and usage are retained.');});return;}
   if(button.dataset.action==='research-connections') {await openSettings('administration',true,state.current.id,'integrations');return;}
   if(button.dataset.researchOutreach!==undefined) {
@@ -2182,7 +2290,7 @@ async function contentSubmit(event) {
       await api.controlResearch(id,payload);
     } else if(form.id==='research-start-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
-      await api.startResearch(id,{goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),mode:data.get('mode')||'suppliers',category_group:data.get('category_group')||'',specific_purchase:data.get('specific_purchase')||'',area_override_confirmed:data.get('area_override_confirmed')==='on',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
+      await api.startResearch(id,{target_supplier_count:data.get('target_supplier_count')?Number(data.get('target_supplier_count')):null,goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),mode:data.get('mode')||'suppliers',category_group:data.get('category_group')||'',specific_purchase:data.get('specific_purchase')||'',area_override_confirmed:data.get('area_override_confirmed')==='on',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
       delete form.dataset.requestKey;
     } else if (form.id === "agent-research-form") {
       await api.researchSearch(id, data.get("query"));
@@ -2366,6 +2474,7 @@ function bindEvents() {
     if(event.target.closest("#case-workspace"))return;
     const button = event.target.closest("button,[data-settings-page]");
     if (!button) return;
+    if(button.dataset.directoryAction){await directoryClick(button);return;}
     if(button.dataset.portfolioRecord){await expandPortfolioRecord(button.dataset.portfolioRecord);return;}
     if(button.dataset.portfolioTools){await openPortfolioTools(button.dataset.portfolioTools);return;}
     if(button.dataset.logoRemove){await savePortfolioLogo(button.dataset.logoRemove);return;}
@@ -2389,7 +2498,7 @@ function bindEvents() {
     if (button.dataset.settingKey) await savePersonalSetting(button.dataset.settingKey,button.dataset.settingValue);
   });
   $("secondary-workspace").addEventListener("keydown",event=>{if(event.target.id==='settings-search'&&event.key==='Escape'){event.target.value='';state.settingsSearch='';$('settings-navigation').innerHTML=renderSettingsNavigation(state.settingsPage,'',state.session.principal.roles);}});
-  $("secondary-workspace").addEventListener("submit",event=>{if(event.target.matches('[data-category-assignment]')){event.preventDefault();savePortfolioCategory(event.target);return;}handleSavedSearchSubmit(event);});
+  $("secondary-workspace").addEventListener("submit",event=>{if(event.target.matches("[data-directory-form],[data-directory-filter],[data-directory-link]")){event.preventDefault();directorySubmit(event.target);return;}if(event.target.matches('[data-category-assignment]')){event.preventDefault();savePortfolioCategory(event.target);return;}handleSavedSearchSubmit(event);});
   $("secondary-workspace").addEventListener("input", (event) => {
     if(event.target.closest("[data-category-assignment]")){state.dirty=true;state.editEpoch++;}
     if(event.target.closest("#case-workspace"))return;

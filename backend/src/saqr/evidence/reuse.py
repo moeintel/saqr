@@ -28,9 +28,11 @@ def find_reusable_knowledge(repository: CaseRepository, case_id: str) -> list[di
           AND e.evidence_status IN ('supported','supplier_stated')
           AND c.category=?
           AND c.jurisdiction=?
+          AND (c.data_label='development_fixture')=?
+          AND (s.data_label<>'development_fixture' OR ?=1)
         ORDER BY e.observed_at DESC
         """,
-        (case_id, case["category"], case["jurisdiction"]),
+        (case_id, case["category"], case["jurisdiction"],int(case["data_label"]=="development_fixture"),int(case["data_label"]=="development_fixture")),
     )
     candidates: list[dict[str, Any]] = []
     for row in rows:

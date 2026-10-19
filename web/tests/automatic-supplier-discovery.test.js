@@ -44,3 +44,17 @@ test('actual application submit reviews the automatic request before the API wri
  assert.equal(writes.length,0);assert.match(review.detail,/selected automatically/);
  await review.operation();assert.equal(writes.length,1);assert.equal(writes[0].mode,'automatic_wider_web');assert.equal('archive_manifest' in writes[0],false);
 });
+
+test('case gap review uses the case-authorized endpoint and keeps private context outside the public job',async()=>{
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ let review,writes=[];
+ class FormData {constructor(){return Object.entries(values);}}
+ const context=vm.createContext({FormData,collectionJobPayload,crypto:{randomUUID:()=> 'case-review-key'},window:{},document:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:{startCollection:()=>assert.fail('Case gap cannot use the unbound endpoint'),authorizeResearchCollection:async(id,payload)=>writes.push({id,payload})}});
+ context.capture=value=>review=value;
+ vm.runInContext(app+'\nstate.administration={supplier_index:'+JSON.stringify(index)+'};settingsDialogContext={researchGap:{case_id:"private-case",gap_key:"gap1",coverage_hash:"hash1"}};reviewSettingsChange=capture;this.submit=handleSettingsSubmit;',context);
+ context.submit({dataset:{settingsForm:'collection-job'}});
+ assert.equal(writes.length,0);
+ await review.operation();assert.equal(writes.length,1);assert.equal(writes[0].id,'private-case');assert.equal(writes[0].payload.gap_key,'gap1');assert.equal(writes[0].payload.expected_coverage_hash,'hash1');
+ assert.equal(writes[0].payload.job.mode,'automatic_wider_web');
+ assert.equal('case_id' in writes[0].payload.job,false);assert.equal('gap_key' in writes[0].payload.job,false);assert.equal('archive_manifest' in writes[0].payload.job,false);
+});

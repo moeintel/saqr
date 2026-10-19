@@ -1,0 +1,52 @@
+{
+  "schema_version": "supplier-bm25-v1",
+  "reuse_basis": "Synthetic offline fixture only; no live source or supplier fact claimed.",
+  "label_provenance": {
+    "independent": false,
+    "reviewer": "fixture author",
+    "purpose": "Harness verification only"
+  },
+  "documents": [
+    {
+      "id": "exact",
+      "supplier_id": "exact",
+      "supplier_name": "Exact Fixture Studio",
+      "supplier_website": "https://exact.example.com/",
+      "url": "https://exact.example.com/services",
+      "title": "Exact Fixture Studio",
+      "text": "Exact Fixture Studio provides event photography in Dubai.",
+      "category": "Marketing & Media",
+      "area": "Dubai",
+      "captured_at": "2026-10-19T00:00:00+00:00",
+      "checked_at": null,
+      "archived": true
+    },
+    {
+      "id": "synonym",
+      "supplier_id": "synonym",
+      "supplier_name": "Synonym Fixture Studio",
+      "supplier_website": "https://synonym.example.com/",
+      "url": "https://synonym.example.com/services",
+      "title": "Synonym Fixture Studio",
+      "text": "Synonym Fixture Studio provides camera crew services.",
+      "category": "Marketing & Media",
+      "area": "Dubai",
+      "captured_at": "2026-10-19T00:00:00+00:00",
+      "checked_at": null,
+      "archived": true
+    }
+  ],
+  "queries": [
+    {
+      "id": "fixture-query",
+      "text": "event photography",
+      "category": "Marketing & Media",
+      "area": "Dubai",
+      "relevant_supplier_ids": [
+        "exact",
+        "synonym",
+        "not_collected"
+      ]
+    }
+  ]
+}

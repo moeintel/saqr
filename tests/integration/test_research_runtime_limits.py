@@ -1,3 +1,4 @@
+from test_market_research_loop import fixture_assessment
 """Approved output headroom preserves budgets and exact coverage validation."""
 from copy import deepcopy
 from decimal import Decimal, ROUND_CEILING
@@ -58,6 +59,7 @@ def test_each_request_reserves_its_output_ceiling_at_the_output_price(
                     if task == 'research_intake' else
                     {'action':'finish','outcome':'diminishing_returns','plan':['Capability'],
                      'rationale':'Current evidence remains incomplete.'})
+            if request.task=='research_plan':body=fixture_assessment(body,__import__('json').loads(request.prompt.split('\n',1)[1]))
             return ModelResponse(body, 'openai_compatible', self.model_id, '1', 1, 100, 50)
 
     model = MeteredFixture()
@@ -68,13 +70,14 @@ def test_each_request_reserves_its_output_ceiling_at_the_output_price(
     else:
         flow.start(case, {'goal':'Find photography suppliers in Abu Dhabi','location':'Abu Dhabi',
             'depth':'standard','request_key':'planner-ceiling','max_requests':12,'minutes':5})
+        flow.step(case) # required local retrieval precedes a paid planning request
         result = flow.step(case)
-    row = repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?', (case,))
+    row = repository.database.fetch_one("SELECT * FROM budget_reservations WHERE case_id=? AND kind='research_model'", (case,))
     assert model.calls == 1
     if lost_response:
         assert result['status'] == 'failed'
         assert row['status'] == 'uncertain' and row['charged_aed'] == row['reserved_aed']
-        action = repository.database.fetch_one('SELECT * FROM research_actions WHERE case_id=?', (case,))
+        action = repository.database.fetch_one("SELECT * FROM research_actions WHERE case_id=? AND kind='model'", (case,))
         assert action['cost_aed'] == row['reserved_aed']
         assert flow.step(case) is None and model.calls == 1
     else:

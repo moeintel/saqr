@@ -1,0 +1,71 @@
+ M AGENTS.md
+ M README.md
+ M backend/src/saqr/api/app.py
+ M backend/src/saqr/contracts/research.py
+ M backend/src/saqr/controls/access.py
+ M backend/src/saqr/evidence/reuse.py
+ M backend/src/saqr/integrations/search/owned_index.py
+ M backend/src/saqr/workflows/market_research.py
+ M backend/src/saqr/workflows/research_methods.py
+ M backend/src/saqr/workflows/research_retrieval.py
+ M backend/src/saqr/workflows/supplier_collection.py
+ M docs/architecture.md
+ M docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html
+ M five-agents-concepts.html
+ M tests/integration/test_automatic_supplier_discovery.py
+ M tests/integration/test_commercial_intelligence.py
+ M tests/integration/test_index_safety_regressions.py
+ M tests/integration/test_integration_repairs.py
+ M tests/integration/test_market_research_loop.py
+ M tests/integration/test_owned_research_flow.py
+ M tests/integration/test_research_conversation.py
+ M tests/integration/test_research_final_audit.py
+ M tests/integration/test_research_methods.py
+ M tests/integration/test_research_review.py
+ M tests/integration/test_research_runtime_limits.py
+ M tests/integration/test_shared_budget.py
+ M web/package.json
+ M web/src/agents/market-research-explanation.js
+ M web/src/agents/research-methods.js
+ M web/src/agents/research.js
+ M web/src/api.js
+ M web/src/app.js
+ M web/src/portfolio.css
+ M web/src/portfolio.js
+ M web/src/settings-center.js
+ M web/tests/automatic-supplier-discovery.test.js
+ M web/tests/avatar-branded-activity.test.js
+ M web/tests/discovery-documentation.test.js
+ M web/tests/research-final-audit.test.js
+?? backend/migrations/024_internal_supplier_directory.sql
+?? backend/migrations/025_research_order.sql
+?? backend/src/saqr/contracts/directory.py
+?? backend/src/saqr/storage/directory.py
+?? backend/src/saqr/workflows/research_order.py
+?? config/internal-directory-template.json
+?? docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/
+?? docs/governance/implementation/five-agent-design-table-2026-10-19/
+?? docs/governance/implementation/five-agent-draft-consistency-2026-10-19/
+?? docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/
+?? docs/governance/implementation/five-tab-reconciliation-bullets-2026-10-19/
+?? docs/governance/implementation/index-first-audit-2026-10-19/
+?? docs/governance/implementation/index-first-research-2026-10-19/
+?? docs/governance/implementation/internal-directory-audit-2026-10-19/
+?? docs/governance/implementation/internal-supplier-directory-2026-10-19/
+?? docs/governance/implementation/outreach-design-clarification-2026-10-19/
+?? docs/governance/implementation/professor-comparison-default-2026-10-19/
+?? docs/governance/implementation/sourcing-delegation-positioning-2026-10-19/
+?? docs/reviews/2026-10-19-ai-in-production-revision/
+?? docs/reviews/2026-10-19-index-first-research-implementation/
+?? docs/reviews/2026-10-19-index-first-research-plan/
+?? docs/reviews/2026-10-19-internal-supplier-directory/
+?? docs/reviews/2026-10-19-manzoor-feedback-map/
+?? docs/reviews/2026-10-19-outreach-gap-closure-plan/
+?? evaluations/research/index_first_baseline.py
+?? evaluations/research/index_first_label_schema.json
+?? tests/integration/test_internal_directory.py
+?? tests/integration/test_research_order.py
+?? tests/unit/test_index_first_baseline.py
+?? web/src/directory.js
+?? web/tests/directory.test.js
+?? web/tests/research-order.test.js

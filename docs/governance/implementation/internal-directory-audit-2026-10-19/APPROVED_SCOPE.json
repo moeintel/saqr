@@ -1,0 +1,42 @@
+{
+  "request": "Double-check supplier directory and reusable knowledge for loopholes, fix all, update documentation and reconnect to the previously proposed research order.",
+  "scope": "Repairs to approved directory/reuse invariants and current-view integrity; regression tests and synchronized docs.",
+  "exclusions": [
+    "Do not activate live collection, models, messages or purchases",
+    "No enforced index-first workflow, vectors, reranker, new navigation, locked proposal or branding changes"
+  ],
+  "sync": [
+    "Directory storage/contracts and dependent research paths",
+    "Existing directory UI and focused tests",
+    "Architecture, current directory review, agent instructions and relevant concepts views"
+  ],
+  "before_after": [
+    {
+      "before": "Case-only reuse checks reader access but not matching destination case",
+      "after": "Require destination case equal to the bound case, including supporting records"
+    },
+    {
+      "before": "Template case reference and access metadata can disagree",
+      "after": "Resolve both and reject conflicting or inaccessible bindings"
+    },
+    {
+      "before": "Archiving/editing a replacement can revive predecessor search hits",
+      "after": "Retain activated supersession from version history, without deleting old records"
+    },
+    {
+      "before": "Late UI replies may apply to newer filters or navigation",
+      "after": "Fence stale replies and serialize directory writes"
+    }
+  ],
+  "additional_repairs_in_existing_scope": [
+    "Original native source identity, passage, exact expiry and immutable links",
+    "Owner and historical-version access under case-only scope",
+    "Reviewed research scope and pre-limit native-history permissions",
+    "Fixture/native/replay data-class fences",
+    "Cross-owner and colliding preparation/canonical reference IDs",
+    "Existing case qualification freshness, unchanged-identity reaffirmation and stopped-case fence",
+    "Blank optional metadata and strict version types",
+    "Atomic source/context recheck before action admission; no dispatch on changed access",
+    "Pending access stays visible; writes serialize and stale replies cannot unlock them"
+  ]
+}

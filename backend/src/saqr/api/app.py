@@ -57,7 +57,7 @@ from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
-from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer
+from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
@@ -178,6 +178,8 @@ def create_app(
     Flow = Annotated[CaseFlow, Depends(case_flow)]
 
     def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path.startswith('/api/directory'):
+            return ('directory:read' if method=='GET' else 'directory:write'),None
         if path.startswith('/api/categories'):
             return ('authenticated' if method == 'GET' else 'config:draft', None)
         if path == '/api/catalogue-assets' and method == 'POST':
@@ -397,6 +399,50 @@ def create_app(
                 "ready": resolved_auth_settings.ready,
             },
         }
+
+    from saqr.contracts.directory import DirectoryInput
+    from saqr.storage.directory import InternalDirectory
+
+    @app.get('/api/directory/template')
+    def directory_template():
+        return json.loads((ROOT/'config/internal-directory-template.json').read_text())
+
+    @app.get('/api/directory/records')
+    def directory_records(request: Request,kind: str|None=None,data_class: DataClass='recorded',
+                          q: str=Query(default='',max_length=200),limit: int=Query(default=50,ge=1,le=100),
+                          offset: int=Query(default=0,ge=0),case_id: str|None=None):
+        return InternalDirectory(database,request.state.principal.id).list(kind=kind,data_class=data_class,query=q,limit=limit,offset=offset,case_id=case_id)
+
+    @app.get('/api/directory/records/{record_id}')
+    def directory_record(record_id: str,request: Request):
+        return InternalDirectory(database,request.state.principal.id).get(record_id)
+
+    @app.get('/api/directory/records/{record_id}/versions')
+    def directory_versions(record_id: str,request: Request):
+        return InternalDirectory(database,request.state.principal.id).versions(record_id)
+
+    @app.post('/api/directory/records',status_code=201)
+    def create_directory_record(payload: DirectoryInput,request: Request):
+        return InternalDirectory(database,request.state.principal.id).save(payload.model_dump(mode='json',by_alias=True))
+
+    @app.put('/api/directory/records/{record_id}')
+    def update_directory_record(record_id: str,payload: DirectoryInput,request: Request):
+        return InternalDirectory(database,request.state.principal.id).save(payload.model_dump(mode='json',by_alias=True),record_id)
+
+    @app.post('/api/directory/records/{record_id}/archive')
+    def archive_directory_record(record_id: str,request: Request,expected_version: int=Query(ge=1)):
+        return InternalDirectory(database,request.state.principal.id).archive(record_id,expected_version)
+
+    @app.get('/api/directory/search')
+    def search_directory(request: Request,q: str=Query(min_length=2,max_length=200),data_class: DataClass='recorded',
+                         case_id: str|None=None,category: str|None=None,area: str|None=None,limit: int=Query(default=8,ge=1,le=100)):
+        return {'items':InternalDirectory(database,request.state.principal.id).search(q,case_id=case_id,data_class=data_class,category=category,area=area,limit=limit)}
+
+    @app.post('/api/cases/{case_id}/directory/{record_id}/link')
+    def link_directory_supplier(case_id: str,record_id: str,request: Request,
+                                expected_version: int=Query(ge=1),identity_reviewed: bool=False):
+        return InternalDirectory(database,request.state.principal.id).link_supplier(record_id,case_id,
+            expected_version=expected_version,identity_reviewed=identity_reviewed)
 
     @app.get("/api/auth/status")
     def auth_status(request: Request) -> dict[str, Any]:
@@ -1143,12 +1189,12 @@ def create_app(
         return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
 
     @app.post('/api/cases/{case_id}/agents/research/prepare')
-    def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow):
-        return workflow.research.prepare(case_id, payload.model_dump())
+    def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow, request: Request):
+        return workflow.research.prepare(case_id, payload.model_dump(), principal_id=request.state.principal.id)
 
     @app.post('/api/cases/{case_id}/agents/research/start')
-    def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow):
-        result = workflow.research.start(case_id, payload.model_dump())
+    def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow, request: Request):
+        result = workflow.research.start(case_id, payload.model_dump(), principal_id=request.state.principal.id)
         if result['status'] in {'queued', 'running'}:
             background_tasks.add_task(workflow.research.drive, case_id)
         return result
@@ -1165,8 +1211,13 @@ def create_app(
         return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to, expected_review_fingerprint=payload.expected_review_fingerprint)
 
     @app.post('/api/cases/{case_id}/agents/research/search')
-    def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow):
-        return workflow.research_search(case_id, payload.query)
+    def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow, request: Request):
+        return workflow.research.manual_search(case_id, payload.query, principal_id=request.state.principal.id)
+
+    @app.post('/api/cases/{case_id}/agents/research/collection-jobs',status_code=201)
+    def authorize_research_collection(case_id: str,payload: ResearchCollectionRequest,workflow: Flow,request: Request):
+        from saqr.workflows.research_order import authorize_collection
+        return authorize_collection(workflow.research,case_id,payload,request.state.principal.id)
 
     @app.post('/api/cases/{case_id}/agents/research/questions/{question_id}/answer')
     def record_research_answer(case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
@@ -1318,10 +1369,11 @@ def create_app(
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @app.get("/api/cases/{case_id}/knowledge")
-    def reusable_knowledge(case_id: str, repository: Repo) -> dict[str, Any]:
+    def reusable_knowledge(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:
         return {
             "case_id": case_id,
             "candidates": find_reusable_knowledge(repository, case_id),
+            "internal_records": InternalDirectory(database,request.state.principal.id).research_sources(case_id,repository.require_case(case_id)["title"]),
             "rule": "Candidates require a current-source, freshness and request-condition check before use.",
         }
 

@@ -1,0 +1,76 @@
+{
+  "status": "passed_offline",
+  "scope": "All five approved index-first research waves; no live activation, vectors or reranking.",
+  "checks": [
+    {
+      "command": "cd backend && uv run --offline pytest",
+      "result": "746 passed; 2 existing dependency deprecation warnings",
+      "duration_seconds": 191.3,
+      "log": "backend-final.log"
+    },
+    {
+      "command": "cd web && npm run check",
+      "result": "passed",
+      "log": "web-check-final.log"
+    },
+    {
+      "command": "cd web && npm test",
+      "result": "492 passed; 0 failed; 0 skipped",
+      "log": "web-tests-final.log"
+    },
+    {
+      "command": "cd web && npm run build",
+      "result": "passed",
+      "log": "web-build-final.log"
+    }
+  ],
+  "source_snapshot": {
+    "path": "FINAL_TEST_INPUT_SHA256.json",
+    "files": 330,
+    "unchanged_after_final_checks": true
+  },
+  "migration": {
+    "version": "025_research_order",
+    "old_tables_unchanged": true,
+    "integrity": "ok",
+    "foreign_keys": "ok",
+    "private_backup_outside_git": true,
+    "receipt": "RUNTIME_SAFETY.json"
+  },
+  "desktop_qa": {
+    "fixture_only": true,
+    "receipt": "UI_QA.json",
+    "screenshots": [
+      "current-work-ui.jpg",
+      "research-order-ui.jpg"
+    ]
+  },
+  "baseline": {
+    "runtime_default_document_cutoff": 8,
+    "repeatable_ties": true,
+    "synthetic_fixture_only": true,
+    "independent_real_labels_verified": false,
+    "receipt": "BASELINE_FIXTURE_RESULT.json"
+  },
+  "preservation": {
+    "other_eight_concept_views_unchanged": true,
+    "locked_proposal_hash_verified": true,
+    "locked_reference_and_brand_no_diff": true,
+    "concurrent_work_preserved": true
+  },
+  "live_operations": "disabled in checked-in configuration and runtime",
+  "live_services_invoked": false,
+  "vectors_or_reranking": "not introduced",
+  "remaining_release_gates": [
+    "Real permitted supplier data and reuse rights",
+    "Independent supplier/evidence evaluation and predeclared acceptance thresholds",
+    "Live acquisition feasibility, full cost and source-permission proof",
+    "One validated runtime model and target authentication/deployment/restore/monitoring rehearsal",
+    "Separate supervised pilot release decision and buyer-controlled action gates"
+  ],
+  "warnings": [
+    "Existing Starlette TestClient/httpx dependency deprecation",
+    "Existing tld codecs.open dependency deprecation"
+  ],
+  "git": "Local implementation only; no staging, commit, push or merge in this task."
+}

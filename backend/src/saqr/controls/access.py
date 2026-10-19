@@ -55,6 +55,13 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
     }),
 }
 
+# Existing responsibilities; directory permissions do not grant case access.
+for _role in ('buyer','operator','data_owner','researcher','reviewer'):
+    ROLE_PERMISSIONS[_role] |= frozenset({'directory:read'})
+for _role in ('buyer','operator','data_owner'):
+    ROLE_PERMISSIONS[_role] |= frozenset({'directory:write'})
+ROLE_PERMISSIONS['data_owner'] |= frozenset({'directory:share'})
+
 CASE_LEVEL_PERMISSIONS: dict[str, frozenset[str]] = {
     "view": frozenset({"case:view"}),
     "operate": frozenset({"case:view", "case:operate"}),

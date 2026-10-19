@@ -1,0 +1,63 @@
+PROPOSAL ONLY — awaiting approval. No runtime or product changes applied.
+
+BEHAVIOR
+- Supplier research loads saved material, then the model chooses search/read/map.
++ Buyer confirms goal/scope through the existing Start action.
++ Code runs a bounded, receipted local-first checkpoint before discovery planning.
++ The checkpoint records saved evidence, private-directory retrieval and public-index search separately.
++ Every pool reports completed/results, completed/zero, disabled, out-of-scope, denied or failed.
++ A typed coverage assessment references those receipts and the confirmed request.
++ Code permits current-site inspection only for a recorded unresolved question and admitted URL.
++ Buyer ambiguity returns to clarification; supplier-only unknowns use existing controlled questions.
++ Public-information gaps may prepare a case-private collection request; they cannot execute collection.
++ An Operator with case access separately reviews/authorizes an existing finite collection job.
++ Changed published material requires a fresh local search and coverage assessment before reuse.
++ Complete final evidence review and existing atomic handoff remain mandatory.
+
+RESEARCH CONTRACT / STATE — illustrative interfaces, not executable code
++ ORDER_VERSION = "research-order-v1"
++ state.order = {version, confirmed_scope_hash, stage, retrieval_action_id, coverage_hash}
++ action.result.retrieval = {
++   context_binding, started_at, completed_at,
++   pools: {saved_case: receipt, internal_directory: receipt, public_index: receipt},
++   candidates_by_pool, context_selection, cutoffs, duration_ms
++ }
++ receipt = {status, query, revision, result_refs, supplier_refs, limits, cutoff, reason}
++ decision.retrieval_assessment = {
++   retrieval_action_id, conditions, next_step, reason, evidence_refs
++ }
++ condition = {request_key, status, source_refs, reason, gap_owner}
++ status = supported | needs_supplier | stale | missing | conflict | outside_scope
++ next_step = search_more | inspect_current | clarify_buyer | supplier_questions |
++             collection_gap | review_findings | partial
++ Gap and receipt IDs are assigned by code; a model cannot forge an executed search.
+
+ADDITIVE MIGRATION 025 — proposed name, verify next free number at implementation
++ research_corpus_revisions: small monotonic revision counters for saved/native, directory,
++   and public material; database triggers cover authoritative mutations and deletions.
++ research_collection_links: case-private gap/job relation with scope/requirement/order
++   fingerprints, actor, expected configuration, request key and current disposition.
++ Confirmation retains stable condition IDs and exact buyer passages using existing intake;
++ direct-start requests cannot silently omit material conditions or alter the purchasing brief.
++ UNIQUE(case_id, investigation_key, gap_key, authorization_request_key).
++ Existing research_actions remains the durable receipt ledger; no parallel search service.
++ Existing market_research.state_json stores current pointers, not unbounded duplicate history.
+
+ENFORCEMENT POINTS
++ start: confirmed supplier discovery schedules local search before a planning model call.
++ prepare/intake: interpretation and buyer review only; no background discovery/collection.
++ manual_search: uses the same receipt writer; unconfirmed queries are exploratory only.
++ step/reserve/_tool: recheck order, actor, scope, policy, corpus/admission and budgets.
++ _apply_decision: validate request-condition coverage and permitted next action.
++ ready_supported/review_fingerprint/save_candidate: bind order/receipt/coverage and sources.
++ collection authorization: case access + collection:operate, explicit finite job spec.
++ collection return: explicit refresh/resume; never a mailbox trigger or recurring job.
+
+COMPATIBILITY / EXCLUSIONS
++ Old order-less pending investigations stop for review before any dispatch.
++ Existing action usage, deadlines and historical evidence survive; no inferred receipts.
++ Company verification and general-overview modes keep their existing semantics.
++ No arbitrary skip_index flag; sufficient current evidence may skip new website reads,
++   but never invent completion of the supplier-discovery local-search checkpoint.
++ No provider search, manual archive workflow, vectors, reranker, new model, role or navigation.
++ Live flags remain disabled; enabling acquisition, models or messages is separate release work.
