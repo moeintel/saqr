@@ -9,7 +9,8 @@ from saqr.model_service.service import UnavailableModelService
 from saqr.storage.database import json_text, read_json
 from saqr.workflows.market_research import ResearchFlow, research_view
 from saqr.workflows.research_methods import prepare_records, record_answer, refresh_answers
-from test_market_research_loop import start
+from test_market_research_loop import start,fixture_assessment
+from saqr.contracts.research import RetrievalAssessment
 
 
 def evidence(repo, case, supplier, **changes):
@@ -59,21 +60,24 @@ def test_history_requires_source_case_access_reuse_permission_and_relevant_scope
     assert prepare_records(repository,target)[0] == []
 
 
-def test_saved_record_review_works_without_search_or_model_and_keeps_original_date(repository):
+def test_saved_records_local_checkpoint_keeps_original_date_with_public_and_model_disabled(repository):
     case = create_case(repository)
     supplier = repository.add_supplier(case,name='Known supplier',website=None)
     source_id = evidence(repository,case,supplier,observed_at='2024-01-02T00:00:00+00:00')
     flow = ResearchFlow(repository,UnavailableModelService(),DisabledSearchAdapter())
     result = flow.start(case,{'goal':'Review saved suppliers for this request','location':'Abu Dhabi',
         'depth':'standard','request_key':'records','max_requests':12,'minutes':5})
+    result=flow.step(case)
     assert result['status']=='internal_only'
     assert result['state']['sources'][0]['id']==source_id
     assert result['state']['sources'][0]['retrieved_at']=='2024-01-02T00:00:00+00:00'
-    assert result['usage']['requests']==0 and result['actions']==[]
+    assert result['usage']['requests']==1 and result['actions'][0]['kind']=='search'
+    assert result['actions'][0]['result']['retrieval']['pools']['public_index']['status']=='disabled'
 
 
 def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(repository):
     case,flow,_,_,_ = start(repository)
+    flow.step(case)
     state = research_view(repository,case)['state']
     state['sources']=[{'id':'supplier','type':'page','url':'https://example.com/services','title':'Supplier',
         'text':'Example Studio provides photography in Abu Dhabi.','retrieved_at':'2026-10-09'},
@@ -86,6 +90,7 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
             'passage':state['sources'][0]['text'],'summary':'Potential supplier; current dates remain unknown.','fit':'potential',
             'claims':[{'claim_key':'registration','statement':'Registration ABC123 appears in the register.',
                 'source_id':'register','passage':state['sources'][1]['text']}]}]})
+    decision.retrieval_assessment=RetrievalAssessment.model_validate(fixture_assessment(decision.model_dump(),{'retrieval_receipt':{'action_id':state['order']['retrieval_action_id']},'research_conditions':state['research_conditions'],'sources':state['sources']})['retrieval_assessment'])
     flow._apply_decision(case,state,decision)
     claim = state['candidates'][0]['claims'][0]
     assert claim['source_id']=='register' and claim['evidence_state']=='unresolved'
@@ -100,6 +105,7 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
 
 def test_historical_record_cannot_establish_current_coverage(repository):
     case,flow,_,_,_ = start(repository)
+    flow.step(case)
     state = research_view(repository,case)['state']
     state['sources']=[{'id':'old','type':'historical_record','url':'https://example.com',
         'text':'Example Studio provides photography in Abu Dhabi.'}]
@@ -108,7 +114,7 @@ def test_historical_record_cannot_establish_current_coverage(repository):
         'coverage':[{'area':'Capability','status':'investigated','requirement_keys':['lead_time_days'],'source_ids':['old']}],
         'candidates':[{'name':'Example Studio','website':'https://example.com','source_id':'old',
             'passage':state['sources'][0]['text'],'summary':'Historical lead only.','fit':'potential'}]})
-    with pytest.raises(ValueError,match='count alone'): flow._apply_decision(case,state,decision)
+    with pytest.raises(ValueError,match='count alone|receipt-linked'): flow._apply_decision(case,state,decision)
 
 
 def test_questions_are_idempotent_supplier_scoped_and_answer_survives_restart(repository):
@@ -123,7 +129,8 @@ def test_questions_are_idempotent_supplier_scoped_and_answer_survives_restart(re
     assert saved['supplier_questions'][0]['answer_supported'] is True
     assert saved['supplier_questions'][0]['answer_evidence_id']==answer
     reopened.control(case,{'action':'resume'})
-    reopened.step(case)
+    reopened.step(case) # refreshed local search after the new answer
+    reopened.step(case) # interpret the permitted current answer
     context = json.loads(model.calls[-1].prompt.split('\n',1)[1])
     assert context['supplier_questions'][0]['answer_supported'] is True
     assert any(s['id']==answer for s in context['sources'])
@@ -180,6 +187,7 @@ def test_changed_saved_evidence_revokes_ready_outcome(repository):
     case,flow,_,_,_=start(repository)
     supplier=repository.add_supplier(case,name='Example Studio',website='https://example.com')
     source_id=evidence(repository,case,supplier,source_uri='https://example.com',evidence_status='supported')
+    flow.step(case)
     sources,_=prepare_records(repository,case)
     state=research_view(repository,case)['state'];state['sources']=sources
     decision=ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
@@ -187,6 +195,7 @@ def test_changed_saved_evidence_revokes_ready_outcome(repository):
         'coverage':[{'area':'Capability','status':'needs_supplier','requirement_keys':['lead_time_days'],'source_ids':[source_id]}],
         'candidates':[{'name':'Example Studio','website':'https://example.com','source_id':source_id,
             'passage':sources[0]['text'],'summary':'Current record; other facts need supplier confirmation.','fit':'potential'}]})
+    decision.retrieval_assessment=RetrievalAssessment.model_validate(fixture_assessment(decision.model_dump(),{'retrieval_receipt':{'action_id':state['order']['retrieval_action_id']},'research_conditions':state['research_conditions'],'sources':state['sources']})['retrieval_assessment'])
     flow._apply_decision(case,state,decision)
     review_saved_state(repository, case, flow, state)
     assert research_view(repository,case)['status']=='ready_for_qualification'

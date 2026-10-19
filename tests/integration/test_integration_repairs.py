@@ -170,7 +170,8 @@ def test_independent_research_is_visible_in_command_filters_and_model_trace(repo
     flow = CaseFlow(repository, model=model, search=ReplaySearchAdapter([]))
     flow.research.start(case, dict(goal="Find event suppliers",location="Abu Dhabi",depth="quick",
         request_key="independent-research",max_requests=12,minutes=5))
-    flow.research.step(case)
+    flow.research.step(case) # deterministic local retrieval
+    flow.research.step(case) # existing planning call
     projection = repository.portfolio(data_class="fixture", case_id=case, stage="research")
     assert projection["total"] == 1
     assert projection["items"][0]["execution"]["state"] == "queued"

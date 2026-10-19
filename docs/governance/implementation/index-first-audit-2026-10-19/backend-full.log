@@ -1,0 +1,22 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+../../../../../../../../Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+integration/test_automatic_discovery_cleanup.py::test_explicit_job_domain_and_page_caps_override_recipe
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+753 passed, 2 warnings in 178.86s (0:02:58)

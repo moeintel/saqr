@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Frozen permitted public-index BM25 evaluation inputs",
+  "type":"object",
+  "required":["schema_version","reuse_basis","documents","queries"],
+  "properties":{
+    "schema_version":{"const":"supplier-bm25-v1"},
+    "reuse_basis":{"type":"string","minLength":1},
+    "label_provenance":{"type":"object","description":"Record reviewer, annotation reference/date and whether labels were independent. The runner preserves these assertions; it cannot verify reviewer independence."},
+    "reported_total_cost_aed":{"type":["string","null"],"description":"Documented full acquisition/operating cost if known. Missing cost remains unknown."},
+    "documents":{"type":"array","minItems":1,"maxItems":10000,"items":{"type":"object","required":["id","supplier_id","supplier_name","supplier_website","url","title","text","category","area","captured_at"],"properties":{"id":{"type":"string"},"supplier_id":{"type":"string"},"supplier_name":{"type":"string"},"supplier_website":{"type":"string","format":"uri"},"url":{"type":"string","format":"uri"},"title":{"type":"string"},"text":{"type":"string","minLength":20,"maxLength":350000},"category":{"type":"string"},"area":{"type":"string"},"language":{"type":"string","default":"en"},"captured_at":{"type":"string","format":"date-time"},"checked_at":{"type":["string","null"]},"archived":{"type":"boolean","default":false}}}},
+    "queries":{"type":"array","minItems":1,"maxItems":500,"items":{"type":"object","required":["id","text","category","area","relevant_supplier_ids"],"properties":{"id":{"type":"string"},"text":{"type":"string"},"category":{"type":"string"},"area":{"type":"string"},"language":{"type":"string","default":"en"},"relevant_supplier_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"},"description":"Relevant suppliers in the declared independently reviewed pool, including IDs absent from the collection. Do not claim whole-market completeness."}}}}
+  }
+}

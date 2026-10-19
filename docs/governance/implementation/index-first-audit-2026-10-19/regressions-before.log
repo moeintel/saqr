@@ -1,0 +1,103 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_supported_condition_is_rechecked_as_time_passes _____________
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10eb0f230>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10eb32520>
+
+    def test_supported_condition_is_rechecked_as_time_passes(repository,monkeypatch):
+        from datetime import UTC,datetime,timedelta
+        from saqr.workflows import research_policy
+        case,flow,_,_,_=start(repository)
+        state=flow.drive(case)['state']
+        now=datetime.now(UTC)
+        old={**state['sources'][-1],'id':'dated-condition','retrieved_at':(now-timedelta(days=29)).isoformat()}
+        state['sources'].append(old)
+        state['retrieval_assessment']['conditions'][0]['source_refs']=[old['id']]
+        state['assessment_source_hash']=rules.source_fingerprint(state)
+        assert rules.assessment_current(state)
+        class Later(datetime):
+            @classmethod
+            def now(cls,tz=None):return now+timedelta(days=2)
+        monkeypatch.setattr(research_policy,'datetime',Later)
+        # Other current sources must not mask this material condition becoming stale.
+>       assert not rules.assessment_current(state)
+E       AssertionError: assert not True
+E        +  where True = <function assessment_current at 0x10ea79220>({'assessment_source_hash': '9af417c1f3f1870b18143b4cef1a9ad54421ddb06598ac0e4ec24d6fd3f05f80', 'candidates': [{'claims...s': {'index_search': False, 'internal_directory': False, 'public_read': False}, 'category_group': 'test-category', ...})
+E        +    where <function assessment_current at 0x10ea79220> = rules.assessment_current
+
+../tests/integration/test_research_order.py:313: AssertionError
+___ test_supplier_only_condition_requires_a_saved_condition_linked_question ____
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10ebc4cd0>
+
+    def test_supplier_only_condition_requires_a_saved_condition_linked_question(repository):
+        case,flow,_,_,_=start(repository)
+        state=flow.drive(case)['state']
+        assessment=deepcopy(state['retrieval_assessment'])
+        condition=assessment['conditions'][0]
+        condition.update(status='needs_supplier',gap_owner='supplier',source_refs=[])
+        assessment['next_step']='supplier_questions'
+        decision=ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
+            'plan':state['plan'],'rationale':'Retain the supplier-owned question.','retrieval_assessment':assessment})
+>       with pytest.raises(ValueError,match='condition-linked supplier question'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_research_order.py:326: Failed
+______ test_retry_key_cannot_hide_changed_purchase_or_category[changes0] _______
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10ebc4550>
+changes = {'specific_purchase': 'event videography'}
+
+    @pytest.mark.parametrize('changes',[{'specific_purchase':'event videography'},{'category_group':'End-User IT'}])
+    def test_retry_key_cannot_hide_changed_purchase_or_category(repository,changes):
+        case,flow,_,_,payload=start(repository)
+>       with pytest.raises(ValueError,match='different research scope'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_research_order.py:337: Failed
+______ test_retry_key_cannot_hide_changed_purchase_or_category[changes1] _______
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10ed00640>
+changes = {'category_group': 'End-User IT'}
+
+    @pytest.mark.parametrize('changes',[{'specific_purchase':'event videography'},{'category_group':'End-User IT'}])
+    def test_retry_key_cannot_hide_changed_purchase_or_category(repository,changes):
+        case,flow,_,_,payload=start(repository)
+>       with pytest.raises(ValueError,match='different research scope'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_research_order.py:337: Failed
+__________ test_public_index_reports_another_purchase_as_out_of_scope __________
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10ed015b0>
+
+    def test_public_index_reports_another_purchase_as_out_of_scope(repository):
+        case,flow,index,owner,_=gap_flow(repository)
+        flow.start(case,{'goal':'Find event videography companies serving Dubai','location':'Dubai',
+            'specific_purchase':'event videography','depth':'standard','request_key':'another-purchase',
+            'max_requests':12,'minutes':5},principal_id=owner)
+        result=flow.step(case)
+>       assert result['actions'][-1]['result']['retrieval']['pools']['public_index']['status']=='out_of_scope'
+E       AssertionError: assert 'zero' == 'out_of_scope'
+E
+E         - out_of_scope
+E         + zero
+
+../tests/integration/test_research_order.py:347: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/integration/test_research_order.py::test_supported_condition_is_rechecked_as_time_passes
+FAILED ../tests/integration/test_research_order.py::test_supplier_only_condition_requires_a_saved_condition_linked_question
+FAILED ../tests/integration/test_research_order.py::test_retry_key_cannot_hide_changed_purchase_or_category[changes0]
+FAILED ../tests/integration/test_research_order.py::test_retry_key_cannot_hide_changed_purchase_or_category[changes1]
+FAILED ../tests/integration/test_research_order.py::test_public_index_reports_another_purchase_as_out_of_scope
+5 failed, 24 deselected, 1 warning in 1.01s

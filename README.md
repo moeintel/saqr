@@ -304,3 +304,25 @@ The final pass closes additional completion, cached freshness, fresh-read identi
 **Approval and evidence:** `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/APPROVED_SCOPE.json`; current verification and remaining gates are recorded alongside it. Formal research questions, ACC interventions, the 240-run study, five roles, brand and prior operating scope are preserved.
 
 Current automatic-source admission is rechecked for indexed current pages, case page reads and final reuse. A changed public-site rule or deny exception invalidates the old admission; it cannot authorize a fresh read or handoff. Historical text remains inspectable as a dated lead under its retained source permission.
+
+
+### Internal supplier directory · approved 19 October 2026
+
+All 157 supplier/knowledge template headers are supported by typed records and additive migration 024. Open **Suppliers** or **Evidence & knowledge → Open directory**. Choose one of the eight record types, enter the required fields, set access and save. Optional data stays unknown when blank. Preparation references link your records; existing principal IDs resolve sharing. Record Owner labels do not assign system permissions. Current owners can edit, inspect versions or archive. Explicit reviewed company links add a case supplier with qualification unknown.
+
+Local FTS5/BM25 supplies relevant permitted company, evidence, capability and knowledge leads to research; contact details and offer prices stay outside its passage index. Supporting case access and current record versions are checked again before continued use. This is keyword retrieval, with no vectors or extra model. All live controls remain disabled. Three fictional companies have isolated sample records across the eight sections; select **Labelled fixture** to see them. Recorded mode contains no synthetic suppliers.
+
+Use the existing form or typed `/api/directory/records` API. The workbook has no upload wizard in this approved scope. See [implementation, field guide and live gates](docs/reviews/2026-10-19-internal-supplier-directory/index.html), [architecture](docs/architecture.md#internal-supplier-directory-and-reusable-knowledge--19-october-2026) and `config/internal-directory-template.json`. Runtime SQLite data and backups must never be committed.
+
+
+Directory follow-up audit (19 October): case-only reuse stays in its bound case, original source links remain attached, replacement history never resurrects old knowledge, and retrieval follows the reviewed research area. Stale screen responses and concurrent writes are fenced. Current implementation, regression evidence and the original research-order rationale are in the [directory review](docs/reviews/2026-10-19-internal-supplier-directory/index.html#purpose). The subsequently approved index-first/coverage workflow is now implemented; see the current review below. Vectors and reranking remain evaluation candidates.
+
+
+## Index-first research · approved 19 October 2026
+
+Buyer confirmation → permitted saved evidence → private-directory/public-index BM25 → recorded coverage assessment → justified current-site checks or owned questions → complete review → Qualification. New collection stays separately authorized; explicitly returning searches again. Receipts distinguish zero matches from disabled/failed/out-of-scope lookups and count companies separately from records/pages. Unconfirmed manual queries remain exploratory. Changed corpus, access or scope cannot retain readiness or silently reset usage.
+
+[Current implementation, architecture and live-release gates](docs/reviews/2026-10-19-index-first-research-implementation/index.html). Migration 025 is additive. All live controls remain disabled; no vectors or reranking are active. Frozen supplier-level baseline: `uv run --directory backend python ../evaluations/research/index_first_baseline.py INPUT.json --output REPORT.json`. Input/label guide: [baseline schema](evaluations/research/index_first_label_schema.json). Real labels and full operational validation remain required before release.
+
+
+Follow-up audit: each supported condition is checked again as time passes; every candidate keeps a question for each supplier-only gap. Reusing a request key cannot silently change scope/operator. A different named purchase is outside the public pilot scope rather than zero matches. [Audit evidence](docs/governance/implementation/index-first-audit-2026-10-19/AUDIT.json) and the current review record the fixes and final checks. Live operations remain disabled.

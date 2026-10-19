@@ -1,0 +1,59 @@
+{
+  "requested_claims": [
+    "All 157 template headers across eight typed record sections",
+    "Directory forms in existing Suppliers and Evidence & knowledge screens",
+    "Current permissions, original source scope and versions gate reuse",
+    "Three isolated fictional companies, 24 local records",
+    "Live operations remain disabled"
+  ],
+  "desktop_checks": [
+    {
+      "control": "Create, inspect, edit and close editor",
+      "result": "passed using normal browser input in isolated QA database"
+    },
+    {
+      "control": "Versions, archive, empty results",
+      "result": "passed; earlier versions remain, archive removes current listing"
+    },
+    {
+      "control": "Record-type and query filters",
+      "result": "passed: Suppliers, Knowledge and Offers; all eight sections/157 fields covered by render test"
+    },
+    {
+      "control": "Recorded \u2194 Labelled fixture selector",
+      "result": "passed; directory state resets and fixtures remain explicit"
+    },
+    {
+      "control": "Explicit identity review and case link",
+      "result": "passed; UI and API preserve unknown case qualification"
+    },
+    {
+      "control": "Required input failure",
+      "result": "passed; error visible and form values retained"
+    },
+    {
+      "control": "Dense optional fields and help",
+      "result": "Offers 25 fields; 157 labels/keyboard help asserted; desktop 1440\u00d71000 and 1280\u00d7900 inspected"
+    },
+    {
+      "control": "Original case evidence link",
+      "result": "passed: directory record opens the existing source inspector with original passage, scope, unknown observation date and version"
+    }
+  ],
+  "off_happy_path": [
+    "Whitespace-only required company name rejected without losing the form",
+    "Filter with no match and archive removal",
+    "Source access withdrawal, changed identity/date and case-only evidence reuse regression tests"
+  ],
+  "screenshots": [
+    "review.png",
+    "directory-desktop.png",
+    "directory-offer-form.png"
+  ],
+  "viewport_result": "No horizontal overflow, clipped fields, overlapping controls or browser script errors found in inspected desktop states. Long field forms intentionally scroll.",
+  "excluded": [
+    "Phone/tablet work remains deferred",
+    "Workbook upload/import wizard not approved",
+    "Live model/search/mailbox calls not run"
+  ]
+}

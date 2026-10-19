@@ -2,6 +2,7 @@
 from decimal import Decimal
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
+from saqr.contracts.supplier_index import CollectionJob
 
 
 class ResearchStart(BaseModel):
@@ -12,6 +13,7 @@ class ResearchStart(BaseModel):
     category_group: str = Field(default='', max_length=120)
     specific_purchase: str = Field(default='', max_length=240)
     area_override_confirmed: bool = False
+    target_supplier_count: int | None = Field(default=None,ge=1,le=100,strict=True)
     depth: Literal['quick', 'standard', 'deep'] = 'standard'
     request_key: str = Field(min_length=3, max_length=160)
     max_requests: int = Field(default=12, ge=4, le=200)
@@ -129,6 +131,72 @@ class ResearchRemoval(BaseModel):
     evidence_refs: list[str] = Field(min_length=1, max_length=6)
 
 
+class RetrievalCondition(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    request_key: str = Field(min_length=1, max_length=160)
+    area: str = Field(min_length=3, max_length=80)
+    status: Literal['supported', 'needs_supplier', 'stale', 'missing', 'conflict', 'outside_scope']
+    source_refs: list[str] = Field(default_factory=list, max_length=8)
+    reason: str = Field(min_length=3, max_length=600)
+    gap_owner: Literal['none', 'buyer', 'supplier', 'public_source']
+
+
+class RetrievalAssessment(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    retrieval_action_id: str = Field(min_length=3, max_length=160)
+    conditions: list[RetrievalCondition] = Field(min_length=1, max_length=40)
+    next_step: Literal['search_more', 'inspect_current', 'clarify_buyer', 'supplier_questions',
+                       'collection_gap', 'review_findings', 'partial']
+    reason: str = Field(min_length=3, max_length=600)
+
+
+class SearchResultReference(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    source_id: str
+    content_hash: str | None = None
+    bm25_rank: float | None = None
+    supplier_ref: str | None = None
+    source_date: str | None = None
+
+
+class SearchPoolReceipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    status: Literal['results','zero','disabled','out_of_scope','denied','failed','blocked']
+    query: str
+    terms: list[str] = Field(default_factory=list,max_length=32)
+    operator: Literal['OR'] = 'OR'
+    revision: int = Field(ge=0)
+    result_refs: list[SearchResultReference] = Field(max_length=100)
+    records_returned: int = Field(ge=0,le=100)
+    known_suppliers: int = Field(ge=0,le=100)
+    unknown_identity_records: int = Field(ge=0,le=100)
+    limit: int = Field(ge=1,le=100)
+    cutoff: bool
+    reason: str
+
+
+class RetrievalReceipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    context_binding: dict
+    started_at: str
+    completed_at: str
+    duration_ms: float = Field(ge=0)
+    pools: dict[str,SearchPoolReceipt]
+    exploratory: bool
+    context_selection: list[str] = Field(max_length=6)
+    context_limit: Literal[6] = 6
+    known_suppliers: int = Field(ge=0,le=100)
+    limitation: str
+    collection_return: str = ''
+
+
+class ResearchCollectionRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    gap_key: str = Field(min_length=3, max_length=160)
+    expected_coverage_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    job: 'CollectionJob'
+
+
 class ResearchDecision(BaseModel):
     model_config = ConfigDict(extra='forbid')
     action: Literal['search', 'read', 'map', 'finish', 'clarify']
@@ -149,6 +217,7 @@ class ResearchDecision(BaseModel):
     coverage_updates: list[ResearchCoverage] = Field(default_factory=list, max_length=5)
     open_point_updates: list[ResearchOpenPoint] = Field(default_factory=list, max_length=12)
     removals: list[ResearchRemoval] = Field(default_factory=list, max_length=12)
+    retrieval_assessment: RetrievalAssessment | None = None
 
 
 class ResearchReviewItem(BaseModel):

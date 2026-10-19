@@ -12,7 +12,9 @@ from test_market_research_loop import start
 
 def drafted(repository, **limits):
     case, flow, tool, model, payload = start(repository, **limits)
-    for _ in range(5): result = flow.step(case)
+    for _ in range(8):
+        result=flow.step(case)
+        if (result['state'].get('pending') or {}).get('action')=='review':break
     assert result['state']['pending']['action'] == 'review'
     assert result['status'] == 'running'
     return case, flow, tool, model, result['state']
@@ -36,13 +38,13 @@ def test_finish_reuses_draft_and_review_has_fresh_context_with_one_evidence_copy
     context = json.loads(request.prompt.split('\n',1)[1])
     assert request.task == 'research_review'
     assert 'rationale' not in context and 'completion_proposal' not in context
-    assert {i['kind'] for i in context['items']} == {'finding','identity','candidate_summary','coverage','open_point'}
+    assert {i['kind'] for i in final_review_items(state)[0]} == {'finding','identity','candidate_summary','coverage','open_point','retrieval_condition'}
     quote = state['candidates'][0]['passage']
     assert request.prompt.count(quote) == 1
     assert len(context['evidence']) == 1
     for packet in context['evidence']:
         assert context['contexts'][packet['context_ref']][packet['passage_start']:packet['passage_end']] == quote
-    assert len(model.calls) == 3 # no synthesis request
+    assert len(model.calls) == 2 # local search removed the old search-planning call
     done = flow.drive(case)
     assert done['status'] == 'ready_for_qualification' and done['state']['review_current']
     assert len(model.calls) == 4
@@ -64,11 +66,13 @@ def test_review_requires_complete_exact_item_set_and_own_evidence(repository, er
 @pytest.mark.parametrize('support', ['unsupported','contradicted','unclear'])
 def test_every_non_support_verdict_blocks_release_and_only_one_repair_is_allowed(repository, support):
     case, flow, _, _, state = drafted(repository)
-    status, _ = flow._apply_review(case, state, verdict(state, support))
+    for _ in state['review']['batches']:
+        status, _ = flow._apply_review(case, state, verdict(state, support))
     assert status == 'running' and state['phase'] == 'repair' and state['repair_cycles'] == 1
     assert not review_is_current(state)
     flow._begin_review(case, state)
-    status, _ = flow._apply_review(case, state, verdict(state, support))
+    for _ in state['review']['batches']:
+        status, _ = flow._apply_review(case, state, verdict(state, support))
     assert status == 'diminishing_returns' and state['phase'] == 'partial'
     assert state['repair_cycles'] == 1
     assert repository.database.fetch_all('SELECT * FROM interventions WHERE case_id=?',(case,))
@@ -130,7 +134,8 @@ def test_oversized_essential_review_never_truncates_to_ready(repository):
 
 def test_repair_requires_remaining_review_allowance_before_paid_attempt(repository):
     case, flow, _, model, state = drafted(repository, max_requests=6)
-    flow._apply_review(case, state, verdict(state, 'contradicted'))
+    for _ in state['review']['batches']:
+        flow._apply_review(case, state, verdict(state, 'contradicted'))
     state['limits']['max_requests'] = 5 # current five requests leave no repair/re-review allowance
     save_state(repository, case, state)
     count = len(model.calls)
@@ -150,7 +155,7 @@ def test_interrupted_review_reserves_usage_and_requires_explicit_resume(reposito
     restarted = ResearchFlow(repository, model, flow.search)
     assert restarted.drive(case)['status'] == 'paused'
     assert restarted.drive(case) is None
-    assert research_view(repository,case)['usage']['requests'] == 6
+    assert research_view(repository,case)['usage']['requests'] == 5
     assert len(model.calls) == count
     restarted.control(case, {'action':'resume'})
     assert restarted.drive(case)['status'] == 'ready_for_qualification'
@@ -205,11 +210,12 @@ def test_development_comparison_rejects_unmatched_evidence_budget_and_self_label
 
 def test_repair_context_includes_failed_wording_and_exact_evidence_without_previous_rationale(repository):
     case, flow, _, _, state = drafted(repository)
-    flow._apply_review(case, state, verdict(state, 'contradicted'))
+    for _ in state['review']['batches']:
+        flow._apply_review(case, state, verdict(state, 'contradicted'))
     request = flow._model_request(case, state)
     context = json.loads(request.prompt.split('\n',1)[1])
     assert context['phase'] == 'repair'
-    assert len(context['review_issues']) == 5
+    assert len(context['review_issues']) == len(final_review_items(state)[0])
     assert context['working_findings'][0]['item_id'].startswith('findings_')
     assert all(issue['final_item']['statement'] for issue in context['review_issues'])
     assert context['sources'][0]['text'] in state['sources'][-1]['text']

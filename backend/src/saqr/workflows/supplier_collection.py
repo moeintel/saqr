@@ -1,5 +1,6 @@
 """Finite collection jobs in the existing database; never sends mail or calls models."""
 from datetime import UTC, datetime, timedelta
+from contextlib import nullcontext
 import hashlib
 import gzip
 from decimal import Decimal
@@ -21,9 +22,9 @@ class SupplierCollection:
         self.database=database;self.index=SupplierIndex(database)
         self.reader=reader;self.archive_fetch=archive_fetch;self.collection_fetch=collection_fetch
 
-    def start(self,payload,*,actor):
+    def start(self,payload,*,actor,connection=None):
         job=CollectionJob.model_validate(payload)
-        with self.database.transaction() as connection:
+        with (self.database.transaction() if connection is None else nullcontext(connection)) as connection:
             config_id,config=self.index.configuration(connection)
             if config_id != job.expected_config_id: raise ValueError('Operating configuration changed; refresh before collection')
             profile=self.index.profile(job.source_id,connection)

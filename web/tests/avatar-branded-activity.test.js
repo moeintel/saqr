@@ -58,7 +58,7 @@ test('a general question shows reply preparation in every chat, never a guessed 
  }
 });
 test('research heading and saved trace name the recorded request and expose its actual query or URL',()=>{
- for(const [kind,input,label] of [['search',{query:'event companies Abu Dhabi'},'Searching the market'],['read',{url:'https://supplier.example/services'},'Reading a source'],['map',{url:'https://supplier.example'},'Exploring a website'],['model',{task:'research_plan'},'Planning the next research step'],['model',{task:'research_intake'},'Interpreting your research request']]){
+ for(const [kind,input,label] of [['search',{query:'event companies Abu Dhabi'},'Searching permitted local information'],['read',{url:'https://supplier.example/services'},'Reading a source'],['map',{url:'https://supplier.example'},'Exploring a website'],['model',{task:'research_plan'},'Planning the next research step'],['model',{task:'research_intake'},'Interpreting your research request']]){
   const action={kind,input,status:'running',started_at:'2026-10-11T00:00:00Z',result:{}};
   assert.equal(researchActionLabel(action),label);
   const header=renderAgentHeader({...data,research:{status:'running',actions:[action]}},'research',{},health);

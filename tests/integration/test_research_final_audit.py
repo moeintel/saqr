@@ -1,3 +1,4 @@
+from test_market_research_loop import install_read_assessment
 """Final-pass regressions for completion, retained evidence and fresh identity."""
 from datetime import UTC,datetime,timedelta
 import pytest
@@ -69,6 +70,7 @@ def test_index_check_age_obeys_source_profile(repository):
 def fresh_read(repository,flow,case,source):
     flow.reader.execute=lambda *a,**k:{'sources':[source],'links':[],'credits':0}
     row=repository.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case,));state=read_json(row['state_json'])
+    state=install_read_assessment(flow,case,source['url'])
     state['pending']={'action':'read','url':source['url']}
     repository.database.execute('UPDATE market_research SET state_json=? WHERE case_id=?',(json_text(state),case))
     return flow.step(case)['state']['sources'][-1]

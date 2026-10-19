@@ -1,0 +1,35 @@
+{
+  "status": "fixed_and_verified_offline",
+  "issues": [
+    {
+      "id": "A1",
+      "before": "Time-only expiry could be masked by fresh sources elsewhere in the plan area.",
+      "after": "Each supported condition rechecks its own eligible source evidence; actual handoff regression."
+    },
+    {
+      "id": "A2",
+      "before": "Supplier-only conditions could have no saved question.",
+      "after": "All candidates must retain a condition-linked question for each supplier-only condition before readiness/handoff."
+    },
+    {
+      "id": "A3",
+      "before": "Retry keys did not compare full scope/operator.",
+      "after": "Compare category/purchase/language/operator/brief/scope in addition to existing goal/area/mode/target."
+    },
+    {
+      "id": "A4",
+      "before": "Another named purchase could return zero in the pilot.",
+      "after": "Explicit mismatched canonical purchase is out_of_scope; case/spacing normalized."
+    }
+  ],
+  "preserved": [
+    "No live activation/network/model/mail/purchase",
+    "No vectors or reranking",
+    "No new roles/services/navigation or locked proposal changes",
+    "Other eight local concept views; unrelated concurrent work"
+  ],
+  "new_regression_cases": 7,
+  "before_proof": "Five failing cases reproduced the four reported gaps before fixes; seven focused cases now cover the fixes and valid normalization/operator boundaries.",
+  "publication": "Includes approved directory/index-first prerequisites; unrelated team/outreach/professor design drafts excluded and preserved locally.",
+  "log_normalization": "Diagnostic trailing whitespace and blank EOF lines normalized for Git checks; content lines preserved. FIXES.diff uses zero context to avoid blank context markers."
+}

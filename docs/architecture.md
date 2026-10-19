@@ -153,7 +153,7 @@ Each candidate can retain distinct sources for its material claims. Exact source
 
 Supplier-only questions are saved with the candidate and current brief version, then shown to Outreach for that supplier. No message is dispatched by this handoff. The buyer can explicitly link current supported or supplier-stated evidence for the same case and supplier to a saved question, then continue research within the remaining allowance. Unlinked recorded answers stay unverified. Answers and their evidence links survive restart; a changed brief requires review. This implementation does not add automatic mailbox-triggered research resumption.
 
-When external search is unavailable, research returns dated current-case records and permitted historical starting leads labelled internal-only, without paid requests or a claim of wider market coverage. Suitable supplied candidates may proceed to the existing qualification checks, with that limitation visible. Adaptive planning still requires the shared Model Service and a released source connection.
+When external search is unavailable, research returns dated current-case records and permitted historical starting leads labelled internal-only, without paid requests or a claim of wider market coverage. Suitable supplied candidates may proceed to the existing qualification checks, with that limitation visible. Adaptive planning requires the shared Model Service. The 19 October directory addition supports permitted internal-only research without releasing public collection or current-page reads.
 
 The architecture UI retains the approved written concept and text visual under Market Research and reserves explanation slots for the other four existing roles. Those slots introduce no new responsibilities. Benchmark collection, qualification rule changes, new providers, vector databases, general crawling, model routing and training remain outside this change.
 
@@ -387,3 +387,86 @@ Current automatic-source admission is rechecked for indexed current pages, case 
 Use [the current technical architecture and release checklist](reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html) and [the consolidated five-agent concepts](../five-agents-concepts.html). Earlier dated sections and locked references document their own baseline, including retired manual archive workflows and older source-policy versions. They do not activate a provider or override current source-policy v5.
 
 Only automatic recipe-driven live archive acquisition is supported. Old live manual jobs are fenced at execution and resume. The separate collection worker claims ready saved jobs; job-specific domain/page caps narrow recipe ceilings. Current range errors retain retry headers and durable receipts. Six untracked predecessor preview folders were removed from the active checkout after verified local backup; the preservation manifest is in `governance/implementation/automatic-discovery-cleanup-2026-10-18/RESIDUAL_FILES.json`. Locked proposals, brand, exports, operating scope and the eight unrelated concepts views remain preserved.
+
+
+## Internal supplier directory and reusable knowledge · 19 October 2026
+
+The approved directory stores all **157 template fields** across Suppliers (19), Evidence (20), Capabilities (18), Contacts (15), Checks (19), Offers (25), Delivery (21), Knowledge (20). The exact authoritative field counts and aliases are in `config/internal-directory-template.json`; the eight explicit Pydantic contracts reject extra fields. The store is additive migration `024_internal_supplier_directory.sql`. It does not replace case evidence, quotations, public index tables or their histories.
+
+```text
+Existing Suppliers / Evidence & knowledge screens + typed /api/directory API
+  → validate eight record contracts and explicit current principal/case access
+  → directory_records (stable ID + typed JSON fields + current version)
+      ├─ directory_grants / directory_references / directory_versions
+      ├─ original case evidence/quotation IDs: retain original case access
+      └─ directory_passages: selective FTS5/BM25, no contacts or offer prices
+
+Buyer case + current requirements + research goal + authenticated actor
+  → confirm scope; load permitted case material and record private/public local searches
+  → existing Model Service plans bounded next actions when configured
+  → local search: internal directory + separately enabled public index
+  → controlled current-page reads only under existing release/source rules
+  → findings + original dates + limits + unanswered questions
+  → complete current final review → existing atomic specialist handoff
+
+Separate public collection: approved recipe + permitted sources + finite ledger
+  → trusted hubs + automatically selected wider-web captures → public index
+  (never reads the internal directory, private cases, contacts or offer prices)
+```
+
+**Storage and ownership.** One directory company exists independently of a case. Preparation IDs are unique per owner, type and data class; they are not canonical app IDs. Full record IDs provide explicit cross-owner links only where currently readable. Textual Record Owner, Confirmed By, Issuer or Reviewer and group names remain data, not authentication grants. Actual owner is the signed-in principal. `Workspace` sharing requires the existing Data Owner role. Named groups resolve to explicit active principal IDs; unknown labels stay unresolved. Original source-case access remains mandatory for linked native evidence and offers. All case viewers must be allowed to see a directory record before it can enter shared research or an explicit identity link. Case-only scope additionally requires the destination to equal the bound case, including supporting records; knowing both cases does not widen that permission. Template Case Reference and access metadata must resolve to the same case. Original native source links remain immutable once bound.
+
+**Exactness and revisions.** Unknown optional fields remain null. Decimal amounts and quantities serialize as strings without binary floating-point conversion. Dates parse as dates and never use save time as an observation date. Type, preparation ID, data class and a resolved supplier binding cannot change in place. Edits require the current expected version; archive retains history. Owner-only version inspection rechecks original source access. An activated replacement is a durable version-history event. Editing or archiving the replacement never restores its predecessor to research. Replacements retain supplier binding and cannot form cycles; old records remain inspectable. No cascade deletion or mutation of original case records occurs.
+
+**Retrieval and decisions.** Permission, data class, active references, supporting permissions, dates/review deadlines and the reviewed research category/area run before BM25 LIMIT. Native historical access is filtered before its twelve-record cutoff too. Source contents, original timestamps, current company identity and real/fixture class are rechecked before reuse. The reservation transaction rechecks the source context and actor before admitting a model/tool action; changes stop dispatch and preserve prior usage. Searchable text covers selected company, evidence, capability and knowledge fields. Contacts, checks, offers and delivery stay inspectable as scoped records; contact/price fields are not indexed for automatic research. Native evidence passages and supplied quotation currency, unit price, quantity and revision must match their origin. Other prepared offer terms remain reviewable annotations; the original quotation stays intact and opens through its source link. Original evidence observation dates are inherited, never replaced with a newer entered date. Current company identity is rechecked before native evidence reuse. Company-scoped native sources require matching company identity. Directory sources are `historical_record`, unresolved and dated only where a genuine observation date was supplied. They guide questions; they cannot satisfy current-source policy v5 or automatically qualify a supplier. Explicit identity linking requires a reviewed website and current version. A newly added case supplier starts unknown; an existing supplier retains its current case-specific qualification and freshness state. Reaffirming an unchanged identity after an unrelated directory edit updates the reviewed directory version; an actual identity mismatch is rejected.
+
+**Execution and access changes.** The API supplies the real actor to preparation and stores it for background research. Confirmed supplier research records its initial directory/public lookup as the first local-search checkpoint; later searches use the same path. Continued steps and late output recheck actor access, record versions and supporting dependencies. A changed binding or revoked access forces a fresh investigation. Current research views suppress old derived text/action rationales when a directory dependency is no longer valid; original records and usage remain retained. The directory approval itself introduced no extra retrieval model. The subsequent approved index-first workflow below adds deterministic order and receipts; vectors, fusion and reranking remain excluded.
+
+**Interfaces.** `/api/directory/template`; GET/POST `/api/directory/records`; GET/PUT `/api/directory/records/{id}`; owner GET `/{id}/versions`; POST `/{id}/archive?expected_version=`; GET `/api/directory/search?q=&data_class=&case_id=&category=&area=&limit=`. Case operations may POST `/api/cases/{case}/directory/{id}/link?expected_version=&identity_reviewed=true`. Suppliers and Evidence & knowledge expose the same eight-section editor with field help, access review, record inspection, versions, archive and explicit case linking. Existing case portfolio data remains separately visible.
+
+**Current boundary.** Three fictional companies have 24 isolated development-fixture records (one of each type per company) in the local runtime database. No real confirmation, quotation, delivery or approval is asserted. Runtime data and backups are outside Git. Workbook upload/import and scheduled ingestion are excluded. Live public collection/read flags and automatic discovery remain false; no model call, message, supplier commitment or purchase was invoked by migration or seeding. Current review: [directory implementation](reviews/2026-10-19-internal-supplier-directory/index.html). The earlier automatic-discovery checklist continues to apply.
+
+
+### Directory audit and the original index-first recommendation · 19 October 2026
+
+The directory supplied the reusable-memory foundation. The subsequent approved index-first implementation below now enforces local retrieval before supplier-discovery planning. Keyword BM25 remains the baseline. Retrieved records/documents and distinct supplier identities are reported separately; no matches describe our permitted collection, never the whole market.
+
+Current-view repair: directory requests capture their filters, record selection, mode and navigation epoch. Stale responses are discarded; writes serialize and cannot be unlocked by an older read. Failed reads clear cached record/history detail. Existing form inputs remain in place on validation errors. Canonical cross-owner supplier references survive GET/edit round trips. No template headers, navigation pages, models, collection jobs or live controls were added. Follow-up evidence: `governance/implementation/internal-directory-audit-2026-10-19/`.
+
+
+## Enforced index-first supplier research · approved 19 October 2026
+
+Current implementation/release checklist: [Index-first research](reviews/2026-10-19-index-first-research-implementation/index.html). The earlier directory and automatic-discovery reviews preserve their dated evidence; their acquisition/access/release gates still apply. The locked Master v1.10, brand, five roles and existing sourcing/commercial authority remain unchanged.
+
+```text
+Buyer-confirmed goal, scope, conditions and optional supplier target
+  → saved case material + private-directory BM25 + permitted public-index BM25
+  → settled per-pool retrieval receipt in existing research_actions
+  → receipt-linked assessment of every material condition
+  → useful bounded re-query / admitted current-site inspection / buyer clarification
+  → supplier questions through existing handoffs OR a case-private public collection gap
+  → separate case-authorized Operator review → existing finite collection job
+  → explicit return → fresh local query/assessment
+  → complete final evidence review → existing atomic Qualification/Outreach handoff
+```
+
+**Code and state.** `research_order.py` holds deterministic order/scope/receipt/assessment checks. `ResearchStart` confirms the goal using the existing Start action; stable condition IDs preserve the goal, area, current brief keys and applicable exact intake passages. An optional integer supplier target is explicit, not inferred from crew quantities or a fixed shortlist size. `prepare` remains intake-only. Unconfirmed manual searches have exploratory receipts and cannot authorize later discovery planning. `mode=suppliers` requires `research-order-v1`; company/overview modes retain their existing meanings.
+
+**Storage and concurrency.** Additive migration 025 adds monotonic saved/native, directory, public and access revisions plus private `research_collection_links`. Source/permission mutations and deletes invalidate receipts; derived FTS rebuilds, serial assignment, profile display refreshes and research bookkeeping do not. Unresolved candidate-only handoff copies are output rather than new supporting input; later material edits still invalidate. One coherent `Database.read_snapshot()` covers local retrieval via the existing nested snapshot context. Receipts keep exact query/terms, source references/hashes, original dates, BM25 ranks where applicable, each bounded pool’s result/zero/disabled/denied/failed/out-of-scope status and context cutoffs. A six-source tool context is separate from the saved bounded hits; model-action source IDs preserve later passage selection.
+
+**Enforcement.** The first supplier checkpoint is deterministic local retrieval: one counted action, zero model units/provider credits, inside cumulative case limits and existing closure reserves. Saved-case relevance selection is a bounded starting-context load, not a claim of semantic retrieval. Private access and all destination-case readers are checked before ranking/limits. Scope follows confirmed category/area/language and the public pilot’s actual configured coverage. A blocked pool cannot claim a completed search. Model-unavailable runs return local results without opening a model request. Corpus/source/access changes are checked before request construction/reservation, tool execution, settlement, readiness and handoff; explicit resume re-queries changed material without resetting spending. Old order-less pending/ready investigations retain history but need a newly confirmed investigation for current execution/handoff.
+
+**Assessment and review.** The existing next planning call supplies one typed assessment of every stable condition; code derives plan coverage from it. Source evidence must be eligible for the claim purpose, dates and source role; semantic interpretation still needs the existing complete final review. Assessments and exact current sources bind the review fingerprint. Supported conditions, supplier-only unknowns, stale/missing/conflicting evidence and outside-scope work remain distinct. An unfilled explicit supplier target cannot become ready. Candidate identity, exact sources and unresolved questions hand over atomically; research does not qualify or contact suppliers. A receipt proves what a bounded search did, not a supplier fact or exhaustive market coverage.
+
+**Collection boundary.** POST `/api/cases/{case_id}/agents/research/collection-jobs` requires current case operation plus `collection:operate`, a current public gap/coverage hash, matching data class/scope/configuration and the existing finite public job contract. Job and private-link creation share one transaction and idempotency key. The confirmed canonical purchasing need must match the reviewed recipe; narrower event details remain in the goal. An unspecified/incompatible purchase requires scope review, not a wider recipe. Private goal/brief/gap text and directory passages never enter public `index_jobs` or `index_events`. Model and research worker do not call authorization or start collection. Manual archive inputs are rejected by this entry point. Explicit resume checks saved links and re-queries after collection changes; failed, partial, stopped, uncertain or zero-publication work retains its status and charges. It cannot establish suitability or trigger automatic mail/recurring work.
+
+**Evaluation and release.** `evaluations/research/index_first_baseline.py` builds a disposable frozen copy and uses the actual public BM25 search implementation. It uses the actual default eight-document cutoff and deterministic isolated IDs for repeatable ties. It reports supplier-level collection misses separately from retrieval misses, cutoffs, declared label provenance, latency and unknown costs. Synthetic labels prove harness behavior only. Independent real supplier pools, evidence labels, acquisition/cost proof, one validated model and target deployment/restore/monitoring rehearsal remain release gates. No vectors/reranking/new providers, live acquisitions, messages or purchases were introduced. Checked-in and runtime live controls remain disabled.
+
+
+### Index-first follow-up audit · 19 October 2026
+
+Supported conditions are rechecked against their own claim-purpose date rules whenever an assessment is used; unrelated fresh evidence cannot mask one condition becoming stale. Each candidate must retain a saved question linked by `requirement_key` to every `needs_supplier` condition before readiness or handoff. Use the exact stable condition key (or the brief key without `req:`). These are unresolved questions for the existing controlled handoff, not messages or supplier confirmations.
+
+A repeated Start key must preserve the confirmed goal, area, category, specific purchase, language, supplier target, operator and current brief/scope version. A different named canonical purchase returns `out_of_scope` from the public pilot lookup; case and whitespace are normalized. No public lookup for a different named purchase is reported as searched-zero. Unspecified purchase remains unvalidated scope information, not proof of coverage.
+
+The follow-up regressions include time-only expiry through the actual handoff, every-candidate question preservation, changed-key scope/operator and purchase-scope classification. The original five-wave review is the current architecture and live-release checklist. Live operations remain disabled; vectors and reranking remain excluded. Audit evidence: `governance/implementation/index-first-audit-2026-10-19/`.

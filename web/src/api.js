@@ -48,6 +48,13 @@ const queryPath = (path, params = {}) => {
   return `${path}${query.size ? `?${query}` : ""}`;
 };
 export const api = {
+  directoryTemplate:()=>request('/api/directory/template'),
+  directoryRecords:params=>request(queryPath('/api/directory/records',params)),
+  directoryRecord:id=>request(`/api/directory/records/${encodeURIComponent(id)}`),
+  directoryVersions:id=>request(`/api/directory/records/${encodeURIComponent(id)}/versions`),
+  saveDirectory:(body,id)=>send(id?`/api/directory/records/${encodeURIComponent(id)}`:'/api/directory/records',body,id?'PUT':'POST'),
+  archiveDirectory:(id,version)=>send(queryPath(`/api/directory/records/${encodeURIComponent(id)}/archive`,{expected_version:version}),{}),
+  linkDirectory:(id,caseId,version)=>send(queryPath(`${casePath(caseId)}/directory/${encodeURIComponent(id)}/link`,{expected_version:version,identity_reviewed:true}),{}),
   categories: () => request('/api/categories'),
   saveCategory: (body,id=null) => send(id?`/api/categories/${encodeURIComponent(id)}`:'/api/categories',body,id?'PATCH':'POST'),
   removeCategory: (id,version) => request(queryPath(`/api/categories/${encodeURIComponent(id)}`,{expected_version:version}),{method:'DELETE'}),
@@ -122,6 +129,7 @@ export const api = {
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
   analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/analyses`, body),
   prepareResearch: (id, body) => send(`${casePath(id)}/agents/research/prepare`, body),
+  authorizeResearchCollection: (id, body) => send(`${casePath(id)}/agents/research/collection-jobs`, body),
   startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
   controlResearch: (id, body) => send(`${casePath(id)}/agents/research/control`, body),
   saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),

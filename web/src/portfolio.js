@@ -1,3 +1,4 @@
+import {renderDirectory} from './directory.js';
 import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261017-command-final';
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
@@ -103,5 +104,6 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
       ${data?.next_cursor ? `<div class="portfolio-pagination"><span>${items.length} of ${data.total} records shown</span><button type="button" data-action="portfolio-more">Load next 50</button></div>` : ""}
     </section>`}
+    ${["suppliers","knowledge"].includes(page)?renderDirectory(options.directory,{dataClass:options.dataClass,principal:options.principal,cases:options.cases}):""}
   </div>`;
 }

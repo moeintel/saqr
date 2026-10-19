@@ -1,3 +1,4 @@
+from test_market_research_loop import install_read_assessment
 """Negative cases from the 18 October review; no live requests."""
 from datetime import UTC, datetime
 import hashlib
@@ -79,7 +80,7 @@ def test_selected_stale_candidate_is_rechecked_even_after_text_review(repository
     items,_=final_review_items(state)
     state['review']={'complete':True,'fingerprint':review_fingerprint(state),'results':{i['item_id']:{'text_support':'supported'} for i in items}}
     repository.database.execute("UPDATE market_research SET status='diminishing_returns',state_json=? WHERE case_id=?",(json_text(state),case))
-    with pytest.raises(ValueError,match='final evidence review|current evidence'):
+    with pytest.raises(ValueError,match='final evidence review|current evidence|complete search'):
         flow.save_candidate(case,**{k:candidate[k] for k in ('source_id','name','website','passage')},expected_review_fingerprint=state['review_fingerprint'])
     assert not repository.suppliers(case)
 
@@ -155,7 +156,7 @@ def test_archive_record_limit_reports_partial_instead_of_claiming_all_inspected(
 def test_expired_research_lease_retains_result_only_as_history(repository):
     from test_market_research_loop import start
     case,flow,search,model,_=start(repository)
-    flow.step(case)  # The planner selects a search.
+    # The first checkpoint now executes local search directly.
     original=search.execute
     def late(*args,**kwargs):
         repository.database.execute("UPDATE market_research SET lease_until='2000-01-01' WHERE case_id=?",(case,))
@@ -210,8 +211,9 @@ def test_fixture_research_never_creates_default_network_reader(repository,monkey
     monkeypatch.setattr(SupplierIndex,'configuration',lambda *a,**k:('test',config))
     monkeypatch.setattr('saqr.integrations.search.reader.ControlledPageReader',lambda *a,**k:pytest.fail('Fixture selected default network reader'))
     case=create_case(repository);flow=ResearchFlow(repository,DubaiPlanner(),SupplierIndexAdapter(repository.database,fixture=True))
-    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','depth':'standard','request_key':'fixture-research','max_requests':12,'minutes':5})
+    flow.start(case,{'goal':'Find event photography suppliers serving Dubai','location':'Dubai','category_group':'Marketing & Media','depth':'standard','request_key':'fixture-research','max_requests':12,'minutes':5})
     flow.step(case);result=flow.step(case)
     assert flow.reader is None and result['state']['sources']
+    install_read_assessment(flow,case,result['state']['sources'][0]['url'])
     with pytest.raises(ValueError,match='offline fixture reader'):
         flow._tool('read',{'url':result['state']['sources'][0]['url']},case)

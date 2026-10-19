@@ -85,3 +85,36 @@ Passing checks do not establish production readiness, research results, live sup
 - Current architecture/release checklist: `docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html`. Earlier plans and review pages are dated history. Verified precursor-preview backup is recorded in `docs/governance/implementation/automatic-discovery-cleanup-2026-10-18/RESIDUAL_FILES.json`.
 
 Search `backend/src`, `web/src`, active configuration and the current architecture first. Treat `docs/governance/**/before`, old source locks, dated prior reviews and legacy evaluation fixtures as historical evidence, never active implementation instructions.
+
+## Internal supplier directory · approved 19 October 2026
+
+- All 157 preparation fields live in eight explicit contracts and `config/internal-directory-template.json`; migration 024 is additive. Keep original case evidence/quotes and private directory data separate from public collection.
+- Resolve preparation references and current real principal/case grants. Human owner/group/approval labels grant no authority. Supporting source-case access and every current destination-case viewer must permit reuse. Check permissions and scope before BM25 limits.
+- Preserve unknown dates, exact decimal strings, immutable record identity, optimistic versions and archived history. Directory content is historical starting material; explicit case identity links leave qualification unknown. Changed dependencies/access stop research reuse and late output.
+- The existing Suppliers and Evidence & knowledge screens host all eight sections. No spreadsheet upload wizard, vector retrieval or new role was approved by the directory scope. The subsequent index-first approval below governs current research order. Keep all live controls disabled. Current architecture/field guide: `docs/reviews/2026-10-19-internal-supplier-directory/index.html`; evidence: `docs/governance/implementation/internal-supplier-directory-2026-10-19/`.
+
+
+## Internal directory audit invariants · 19 October 2026
+
+- Case-only directory scope cannot cross its bound case, including through a supporting record. Template Case Reference and access metadata must agree. Original native source links cannot be stripped; native text, dates, company identity and fixture class are rechecked on reuse.
+- Activated supersession survives replacement edits/archival through version history. Do not resurrect old knowledge. Replacements retain supplier binding and cannot cycle. Keep historical records inspectable.
+- Use reviewed research scope for internal retrieval and source rechecks. Apply original source-case access before historical retrieval limits. A returned record/document count is not a distinct-supplier count. No matches means the permitted collection did not answer the request.
+- Fence stale directory UI replies and serialize writes. Preserve errors/drafts, canonical cross-owner references and existing case qualification/freshness on reviewed identity links.
+- Mandatory index-first order and coverage receipts were subsequently approved; apply the current index-first invariants below. Vectors and reranking remain excluded. Live operations remain disabled. Evidence: `docs/governance/implementation/internal-directory-audit-2026-10-19/`.
+
+
+## Index-first research invariants · approved 19 October 2026
+
+1. Supplier discovery confirms the scope, then executes the local saved/private/public checkpoint before discovery planning. Durable receipts live in `research_actions`; a model cannot supply execution authority. Unconfirmed manual queries are exploratory. Old order-less investigations retain evidence/usage but cannot dispatch or hand over as current.
+2. Keep results/zero distinct from disabled/denied/failed/out-of-scope. Preserve bounded pool hits, BM25 ranks/query terms, original dates, context cutoffs and conservative supplier counts. Permission/scope rules run before limits. Case and collection data remain separate; no matches never proves no suppliers exist.
+3. Bind every condition assessment and final review to confirmed scope, settled receipt, current sources/access and actual corpus revisions. Recheck before reservation/dispatch/settlement/handoff. Derived serial/FTS/profile-display writes are not source changes; native evidence edits and access changes are. Preserve cumulative usage and final-review allowance.
+4. Buyer gaps need clarification; supplier-only facts need existing controlled questions; public coverage gaps need separately reviewed finite collection. Only a case-authorized Operator may use the collection endpoint. Job/private-link creation is atomic/idempotent. No private text enters shared collection. Explicit return re-queries; job completion never grants readiness, mail or qualification.
+5. Keep all live controls disabled, keyword BM25 only, five roles, buyer authority and source-policy v5. Current review: `docs/reviews/2026-10-19-index-first-research-implementation/index.html`; evidence: `docs/governance/implementation/index-first-research-2026-10-19/`. Preserve locked bytes and the other eight concept views. Real retrieval labels/acquisition costs, model and target deployment validation remain release gates.
+
+
+## Index-first follow-up audit invariants · 19 October 2026
+
+- Recheck every supported condition under its own purpose/date policy as time passes; current evidence elsewhere cannot mask expired support.
+- Before readiness or handoff, every candidate retains a saved question for every supplier-only condition, linked by exact stable `requirement_key` (or the brief key without `req:`). No automatic message is authorized.
+- Reused Start keys preserve the complete confirmed scope, operator and brief/version; different named canonical purchases are outside the public pilot, never searched-zero. Case/whitespace normalization does not widen scope.
+- Keep live controls disabled, no vectors/reranking, and preserve unrelated local work when committing the approved directory/index-first prerequisites and audit fixes. Evidence: `docs/governance/implementation/index-first-audit-2026-10-19/`.

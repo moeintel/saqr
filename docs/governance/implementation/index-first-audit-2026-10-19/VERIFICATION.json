@@ -1,0 +1,63 @@
+{
+  "status": "passed_offline",
+  "backend": {
+    "passed": 753,
+    "failed": 0,
+    "duration_seconds": 178.86,
+    "warnings": [
+      "Existing Starlette TestClient/httpx deprecation",
+      "Existing tld codecs.open deprecation"
+    ],
+    "command": "uv run --offline --no-sync pytest",
+    "environment": "Shared validated dependency environment; PYTHONPATH points to isolated staged export; imported module path verified.",
+    "log": "backend-full.log"
+  },
+  "frontend": {
+    "check": "passed",
+    "tests_passed": 492,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "build": "passed",
+    "commands": [
+      "npm run check",
+      "npm test",
+      "npm run build"
+    ],
+    "logs": [
+      "web-check.log",
+      "web-tests.log",
+      "web-build.log"
+    ]
+  },
+  "focused": {
+    "passed": 42,
+    "failed": 0,
+    "new_regression_cases": 7,
+    "log": "focused-tests.log"
+  },
+  "test_input": {
+    "source_files": 653,
+    "source_manifest": "TESTED_SOURCE_SHA256.json",
+    "snapshot_tree": "3681ad4600449ade63d3c95bebe2677feab34f97",
+    "isolated_sources_unchanged": true,
+    "staged_sources_matched_before_full_run": true,
+    "concurrent_local_draft_code_excluded": true
+  },
+  "runtime_safety": "RUNTIME_SAFETY.json",
+  "migration": "Existing additive 024/025; isolated fresh migrations and runtime integrity/foreign-key checks pass; no new migration needed for the audit fixes.",
+  "live_operations": "disabled",
+  "vectors_or_reranking": "not introduced",
+  "live_services_invoked": false,
+  "preserved": [
+    "Locked proposal and brand unchanged",
+    "Other eight published concept views identical to main",
+    "All unrelated local drafts retained",
+    "No runtime/private database or mailbox committed"
+  ],
+  "release_limits": [
+    "No real supplier-quality evaluation or independent labels established",
+    "Real acquisition feasibility and complete costs remain unproven",
+    "One runtime model and target deployment/restore/monitoring still require validation",
+    "Separate supervised live release remains required"
+  ]
+}

@@ -1,0 +1,135 @@
+--- before/backend/src/saqr/workflows/research_order.py
++++ after/backend/src/saqr/workflows/research_order.py
+@@ -77,2 +77,18 @@
+-    return bool(a and state.get('assessment_source_hash')==source_fingerprint(state)
+-                and a['retrieval_action_id']==(state.get('order') or {}).get('retrieval_action_id'))
++    if not (a and state.get('assessment_source_hash')==source_fingerprint(state)
++            and a['retrieval_action_id']==(state.get('order') or {}).get('retrieval_action_id')):return False
++    sources={s['id']:s for s in state.get('sources',[])}
++    expected={c['key']:c for c in state.get('research_conditions',[])}
++    # Time can invalidate a condition without changing the source bytes or corpus.
++    for c in a['conditions']:
++        if c['request_key'] not in expected:return False
++        purpose=claim_purpose(state,c['request_key'].removeprefix('req:'),expected[c['request_key']]['text'])
++        if c['status']=='supported' and (not c['source_refs'] or any(
++                source_check(sources.get(ref,{}),purpose)['status']!='usable' for ref in c['source_refs'])):return False
++    return True
++
++
++def supplier_questions_linked(state,condition):
++    keys={condition['request_key'],condition['request_key'].removeprefix('req:')}
++    candidates=state.get('candidates',[])
++    return bool(candidates) and all(any(q.get('requirement_key') in keys for q in candidate.get('questions',[]))
++                                    for candidate in candidates)
+@@ -101 +117,2 @@
+-        and all(c['status'] in {'supported','needs_supplier'} for c in state['retrieval_assessment']['conditions']))
++        and all(c['status']=='supported' or c['status']=='needs_supplier' and supplier_questions_linked(state,c)
++                for c in state['retrieval_assessment']['conditions']))
+@@ -191,0 +209,2 @@
++            if decision.outcome=='ready_for_qualification' and decision.action=='finish' and not supplier_questions_linked(state,c.model_dump()):
++                raise ValueError('Every candidate needs a saved condition-linked supplier question for each supplier-only gap')
+--- before/backend/src/saqr/workflows/market_research.py
++++ after/backend/src/saqr/workflows/market_research.py
+@@ -220 +220,8 @@
+-                if any(old.get(k)!=v for k,v in {'goal':goal,'location':location,'mode':mode,'target_supplier_count':payload.get('target_supplier_count')}.items()):raise ValueError('Request key belongs to a different research scope')
++                retry_scope={'goal':goal,'location':location,'mode':mode,'target_supplier_count':payload.get('target_supplier_count'),
++                    'category_group':payload.get('category_group') or old.get('category_group') or case['category'],
++                    'specific_purchase':payload.get('specific_purchase',old.get('specific_purchase','')),
++                    'language':case['language'],'directory_actor_id':principal_id}
++                if (prior['requirement_version']!=case['active_requirement_version'] or any(old.get(k)!=v for k,v in retry_scope.items())
++                        or mode=='suppliers' and ((old.get('order') or {}).get('version')!=order_rules.ORDER_VERSION
++                            or old['order'].get('confirmed_scope_hash')!=order_rules.scope_hash(self.repository,case_id,old))):
++                    raise ValueError('Request key belongs to a different research scope; confirm a new investigation key')
+@@ -866,0 +874 @@
++            "Before ready_for_qualification, every candidate must retain a question for each needs_supplier condition; set the question requirement_key to that condition's exact request_key (or its req: suffix for brief requirements). "
+--- before/backend/src/saqr/integrations/search/owned_index.py
++++ after/backend/src/saqr/integrations/search/owned_index.py
+@@ -22 +22,2 @@
+-        if (state.get('location') and area_conflicts(config.area,state['location'])) or (state.get('category_group') and state['category_group']!=config.category) or (state.get('language') and state['language']!=config.language):
++        purchase=' '.join((state.get('specific_purchase') or '').casefold().split())
++        if (state.get('location') and area_conflicts(config.area,state['location'])) or (state.get('category_group') and state['category_group']!=config.category) or (state.get('language') and state['language']!=config.language) or (purchase and purchase!=' '.join(config.purchase.casefold().split())):
+--- before/tests/integration/test_research_order.py
++++ after/tests/integration/test_research_order.py
+@@ -294,0 +295,82 @@
++
++
++def test_supported_condition_is_rechecked_as_time_passes(repository,monkeypatch):
++    from datetime import UTC,datetime,timedelta
++    from saqr.workflows import research_policy
++    case,flow,_,_,_=start(repository)
++    state=flow.drive(case)['state']
++    now=datetime.now(UTC)
++    old={**state['sources'][-1],'id':'dated-condition','retrieved_at':(now-timedelta(days=29)).isoformat()}
++    state['sources'].append(old)
++    state['retrieval_assessment']['conditions'][0]['source_refs']=[old['id']]
++    state['assessment_source_hash']=rules.source_fingerprint(state)
++    assert rules.assessment_current(state)
++    from test_research_methods import review_saved_state
++    state=review_saved_state(repository,case,flow,state)
++    assert research_view(repository,case)['status']=='ready_for_qualification'
++    class Later(datetime):
++        @classmethod
++        def now(cls,tz=None):return now+timedelta(days=2)
++    monkeypatch.setattr(research_policy,'datetime',Later)
++    # Other current sources must not mask this material condition becoming stale.
++    assert not rules.assessment_current(state)
++    assert not rules.ready(state)
++    assert research_view(repository,case)['status']=='needs_review'
++    candidate=state['candidates'][0]
++    with pytest.raises(ValueError,match='current complete final evidence review'):
++        flow.save_candidate(case,**{k:candidate[k] for k in ('name','website','source_id','passage')})
++    assert not repository.suppliers(case)
++
++
++def test_supplier_only_condition_requires_a_saved_condition_linked_question(repository):
++    case,flow,_,_,_=start(repository)
++    state=flow.drive(case)['state']
++    assessment=deepcopy(state['retrieval_assessment'])
++    condition=assessment['conditions'][0]
++    condition.update(status='needs_supplier',gap_owner='supplier',source_refs=[])
++    assessment['next_step']='supplier_questions'
++    decision=ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
++        'plan':state['plan'],'rationale':'Retain the supplier-owned question.','retrieval_assessment':assessment})
++    with pytest.raises(ValueError,match='condition-linked supplier question'):
++        flow._apply_decision(case,deepcopy(state),decision)
++    state['candidates'][0]['questions']=[{'question':'Can you meet this confirmed sourcing need?',
++        'reason':'Supplier confirmation is still required.','requirement_key':condition['request_key']}]
++    flow._apply_decision(case,state,decision)
++    assert rules.assessment_current(state)
++    state['candidates'].append({**state['candidates'][0],'name':'Another candidate','questions':[]})
++    assert not rules.ready(state)
++
++
++def test_retry_key_cannot_rebind_the_research_operator(repository):
++    case,flow,_,_,payload=start(repository)
++    access=AccessService(repository.database)
++    actor=access.ensure_development_principal().id
++    access.grant_case(actor,case,'owner',granted_by=actor)
++    with pytest.raises(ValueError,match='different research scope'):
++        flow.start(case,payload,principal_id=actor)
++
++
++@pytest.mark.parametrize('changes',[{'specific_purchase':'event videography'},{'category_group':'End-User IT'}])
++def test_retry_key_cannot_hide_changed_purchase_or_category(repository,changes):
++    case,flow,_,_,payload=start(repository)
++    with pytest.raises(ValueError,match='different research scope'):
++        flow.start(case,{**payload,**changes})
++
++
++def test_public_index_reports_another_purchase_as_out_of_scope(repository):
++    case,flow,index,owner,_=gap_flow(repository)
++    flow.start(case,{'goal':'Find event videography companies serving Dubai','location':'Dubai',
++        'specific_purchase':'event videography','depth':'standard','request_key':'another-purchase',
++        'max_requests':12,'minutes':5},principal_id=owner)
++    result=flow.step(case)
++    assert result['actions'][-1]['result']['retrieval']['pools']['public_index']['status']=='out_of_scope'
++    assert not result['state']['order']['public_search_completed']
++
++
++def test_public_purchase_comparison_ignores_case_and_spacing(repository):
++    case,flow,index,owner,_=gap_flow(repository)
++    flow.start(case,{'goal':'Find event photography companies serving Dubai','location':'Dubai',
++        'specific_purchase':' EVENT   PHOTOGRAPHY ','depth':'standard','request_key':'same-purchase',
++        'max_requests':12,'minutes':5},principal_id=owner)
++    result=flow.step(case)
++    assert result['actions'][-1]['result']['retrieval']['pools']['public_index']['status']=='zero'

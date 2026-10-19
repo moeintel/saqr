@@ -311,7 +311,7 @@ def test_research_records_exact_search_and_preserves_discovery_boundary(tmp_path
 def test_unconfigured_research_does_not_pretend_to_search_the_web(tmp_path):
     client=make_client(tmp_path);base,_=prepare(client)
     result=client.post(base+'/agents/research/search',json={'query':'photography suppliers'}).json()
-    assert result['provider'] == 'unconfigured'
+    assert result['provider'] == 'internal_directory'  # Permitted local lookup, with no public search connection.
     assert result['candidates'] == []
     assert result['complete'] is False
 

@@ -17,6 +17,23 @@ class Tools(ReplaySearchAdapter):
         return {'sources':[{'url':'https://example.com/services', 'title':'Example services', 'text':'Example Studio provides photography in Abu Dhabi.', 'type':'page' if kind == 'read' else 'search_excerpt'}], 'links':[], 'credits':1}
 
 
+def fixture_assessment(body, context):
+    """Explicit synthetic verdicts for order/control tests, never sourcing-quality labels."""
+    receipt=context.get('retrieval_receipt')
+    if not receipt or body['action']=='search':return body
+    source=next((s for s in reversed(context['sources']) if s['type'] in {'page','saved_record','recorded_reply'}),None)
+    supported=body['action']=='finish' and body.get('outcome') in {'ready_for_qualification','answer_ready'} and source
+    owner='none' if supported else 'buyer' if body['action']=='clarify' else 'public_source'
+    body['retrieval_assessment']={'retrieval_action_id':receipt['action_id'],
+        'conditions':[{'request_key':c['key'],'area':body['plan'][i%len(body['plan'])],
+            'status':'supported' if supported else 'missing','source_refs':[source['id']] if supported else [],
+            'reason':'Synthetic workflow-test assessment; not independently labelled supplier truth.','gap_owner':owner}
+            for i,c in enumerate(context['research_conditions'])],
+        'next_step':'review_findings' if supported else 'inspect_current' if body['action'] in {'read','map'} else 'clarify_buyer' if body['action']=='clarify' else 'partial',
+        'reason':'Explicit offline control-test next step.'}
+    return body
+
+
 class Planner(ReplayModelService):
     def __init__(self): self.calls = []
     def complete(self, request):
@@ -31,7 +48,7 @@ class Planner(ReplayModelService):
         else:
             source=state['sources'][-1]
             body={**base,'action':'finish','outcome':'ready_for_qualification','coverage':[{'area':'Supplier capabilities','status':'investigated','requirement_keys':['lead_time_days'],'source_ids':[source['id']]}], 'candidates':[{'name':'Example Studio','website':source['url'],'source_id':source['id'],'passage':'Example Studio provides photography in Abu Dhabi.','summary':'Photography services stated; capacity and availability need checking.','fit':'potential'}], 'findings':[{'statement':'Photography services are stated in Abu Dhabi.','source_id':source['id'],'passage':source['text']}], 'open_points':[{'question':'Confirm date and capacity.','owner':'supplier','next_action':'Ask the supplier after the buyer supplies a date.'}], 'gaps':['Confirm date and capacity with the supplier.']}
-        return ModelResponse(body,'development_replay','fixture','1',1,100,50)
+        return ModelResponse(fixture_assessment(body,state),'development_replay','fixture','1',1,100,50)
 
 
 def start(repository, **changes):
@@ -60,10 +77,10 @@ def test_investigation_adapts_reads_sources_and_has_supported_finish(repository)
 def test_request_limit_is_case_lifetime_and_restart_does_not_reset(repository):
     case,flow,tool,model,payload=start(repository,max_requests=4)
     assert flow.drive(case)['status']=='limit'
-    assert research_view(repository,case)['usage']['requests']==3 # discovery leaves room for closure
+    assert research_view(repository,case)['usage']['requests']==2 # local search and planning leave room for closure
     flow.start(case,{**payload,'request_key':'request-2'})
     assert flow.drive(case)['status']=='limit'
-    assert len(model.calls)==3
+    assert len(model.calls)==1
     with pytest.raises(ValueError,match='explicitly increase'): flow.start(case,{**payload,'request_key':'request-3','max_requests':12})
     flow.control(case,{'action':'increase','reason':'Investigate the remaining page evidence','max_requests':8,'additional_minutes':1})
     flow.control(case,{'action':'resume'})
@@ -74,9 +91,10 @@ def test_pause_before_execution_prevents_calls_and_resume_retains_usage(reposito
     case,flow,tool,model,_=start(repository)
     flow.step(case)
     before=research_view(repository,case)['usage']
+    before_tools=list(tool.calls)
     flow.control(case,{'action':'pause'})
     flow.step(case)
-    assert tool.calls==[]
+    assert tool.calls==before_tools
     assert research_view(repository,case)['usage']==before
     flow.control(case,{'action':'resume'})
     flow.step(case)
@@ -111,7 +129,7 @@ def test_concurrent_workers_do_not_duplicate_paid_calls(repository):
     case,flow,tool,model,_=start(repository)
     with ThreadPoolExecutor(max_workers=2) as pool: list(pool.map(lambda _:flow.step(case),range(2)))
     view=research_view(repository,case)
-    assert len(model.calls)==1
+    assert len(model.calls)<=1
     assert view['usage']['requests'] in {1,2} # second worker may execute the next checkpoint
     assert len(tool.calls)<=1
 
@@ -121,7 +139,7 @@ def test_finish_without_read_pages_is_rejected_and_usage_is_retained(repository)
     flow.model=ReplayModelService({'research_plan':{'action':'finish','rationale':'Enough companies found','plan':['Supplier capabilities'],'outcome':'ready_for_qualification'}})
     result=flow.drive(case)
     assert result['status']=='failed'
-    assert result['usage']['requests']==1
+    assert result['usage']['requests']==2
     assert result['usage']['model_units']>0
     assert result['usage']['estimated'] is True
 
@@ -156,8 +174,8 @@ def test_pause_during_request_keeps_result_without_starting_next_call(repository
     model.complete = pause_in_flight
     result=flow.drive(case)
     assert result['status']=='paused'
-    assert len(model.calls)==1 and tool.calls==[]
-    assert result['usage']['requests']==1
+    assert len(model.calls)==1 and [k for k,_ in tool.calls]==['search']
+    assert result['usage']['requests']==2
 
 
 def test_invalid_candidate_records_existing_acc_intervention(repository):
@@ -175,10 +193,11 @@ def test_api_unconfigured_research_is_saved_without_model_calls(client):
     response=client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers for a corporate event','location':'Abu Dhabi','request_key':'ui-start','max_requests':12,'minutes':5})
     assert response.status_code==200
     saved=client.get(base).json()['research']
-    assert saved['status']=='internal_only' and saved['usage']['requests']==0
+    assert saved['status']=='internal_only' and saved['usage']['requests']==1
     assert saved['state']['scope']=='internal_only'
-    assert saved['actions']==[]
-    assert client.post(base+'/agents/research/control',json={'action':'resume'}).status_code==409
+    assert saved['actions'][0]['kind']=='search'
+    assert saved['actions'][0]['result']['retrieval']['pools']['public_index']['status']=='disabled'
+    assert client.post(base+'/agents/research/control',json={'action':'resume'}).status_code==200
     assert client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers','location':'Unconfirmed','request_key':'bad-area'}).status_code==409
     assert client.post(base+'/agents/research/start',json={'goal':'Find photography suppliers','location':'Buyer location requires confirmation','request_key':'missing-area'}).status_code==409
 
@@ -213,12 +232,13 @@ def test_excess_reported_usage_pauses_and_retains_actual_charge(repository):
         def complete(self,request):
             reply=super().complete(request)
             return ModelResponse(reply.content,'development_replay','fixture','1',1,1000000,50)
+    flow.step(case) # required local checkpoint has no model usage
     flow.model=Excess()
     result=flow.step(case)
     assert result['status']=='failed'
     assert result['usage']['model_units']==1000050
     assert 'exceeded' in result['reason']
-    assert tool.calls==[]
+    assert [k for k,_ in tool.calls]==['search']
 
 
 def test_stopped_investigation_blocks_manual_search_and_handoff_until_fresh_plan(repository):
@@ -260,3 +280,16 @@ def test_ready_requires_mandatory_coverage_and_no_public_material_gap(repository
     decision['open_point_updates']=[];decision['coverage']=[{**state['coverage'][0],'requirement_keys':[]}]
     with pytest.raises(ValueError,match='cannot discard mapped mandatory'):
         flow._apply_decision(case,deepcopy(state),ResearchDecision.model_validate(decision))
+
+
+def install_read_assessment(flow,case,url):
+    """Prepare an explicit offline model verdict for tests of reader/source invariants."""
+    from saqr.contracts.research import ResearchDecision
+    state=research_view(flow.repository,case)['state']
+    state['plan']=state.get('plan') or ['Supplier capabilities']
+    body={'action':'read','url':url,'plan':state['plan'],'rationale':'Inspect a recorded public evidence gap.'}
+    context={'retrieval_receipt':{'action_id':state['order']['retrieval_action_id']},'research_conditions':state['research_conditions'],'sources':state['sources']}
+    decision=ResearchDecision.model_validate(fixture_assessment(body,context))
+    flow._apply_decision(case,state,decision);state['pending']=decision.model_dump()
+    flow.database.execute("UPDATE market_research SET status='queued',state_json=? WHERE case_id=?",(json_text(state),case))
+    return state
