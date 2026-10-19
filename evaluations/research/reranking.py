@@ -12,23 +12,32 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
-from time import monotonic,perf_counter
+from time import monotonic
 from unittest.mock import patch
 from saqr.contracts.retrieval import RerankerManifest,RerankingControl,RetrievalControl
 from saqr.model_service.reranking import local_reranker,RerankerUnavailable
 from saqr.model_service.embeddings import LocalEncoder
-from saqr.storage.database import Database,read_json
+from saqr.storage.database import Database
 from saqr.storage.directory import InternalDirectory
 from saqr.storage.repository import CaseRepository
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.vector_index import VectorIndex,source_id,digest
 from saqr.integrations.search.owned_index import SupplierIndexAdapter
-from saqr.workflows.hybrid_retrieval import fuse
 from saqr.workflows.reranking import RerankingSession,prepare,source_candidates,window
 from saqr.workflows.research_retrieval import select_passages
 from hybrid_search import metrics,clustered_interval
 
 POOLS=('internal_directory','public_index')
+
+
+def implementation_digest():
+    root=Path(__file__).parents[2]
+    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py',
+        *['backend/src/saqr/'+p for p in ('contracts/retrieval.py','workflows/reranking.py',
+        'model_service/reranking.py','workflows/hybrid_retrieval.py','workflows/research_retrieval.py',
+        'workflows/research_order.py','workflows/market_research.py','integrations/search/owned_index.py',
+        'storage/database.py','storage/directory.py','storage/supplier_index.py','storage/vector_index.py')]]
+    return digest({p:sha256((root/p).read_bytes()).hexdigest() for p in paths})
 
 
 def validate(data):
@@ -57,7 +66,7 @@ class FrozenWork:
     def binding(self):
         with closing(self.db.connect()) as c:
             return [tuple(r) for r in c.execute('SELECT pool,revision FROM research_corpus_revisions ORDER BY pool')]
-    def guard(self):
+    def guard(self,**kw):
         if self.binding()!=self.expected:raise PermissionError('Frozen native inputs/access changed')
         if self.case_id not in InternalDirectory(self.db,self.actor)._case_ids(self.actor,operate=True):raise PermissionError('Frozen actor cannot operate this case')
     def checkpoint(self,event,*,count=0,tokens=0,**kw):
@@ -101,7 +110,7 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
         with snapshot.open('rb') as f:return __import__('hashlib').file_digest(f,'sha256').hexdigest()
     original_hash=file_hash()
     manifest=RerankerManifest.model_validate(manifest)
-    protocol={'manifest_digest':manifest.digest,'embedding_manifest':digest(embedding_manifest) if embedding_manifest else None,'floor':floor,'policy':'exact-channel-anchors-v1','limits':RerankingControl(mode='shadow',manifest=manifest).model_dump(exclude={'manifest'})}
+    protocol={'implementation_digest':implementation_digest(),'manifest_digest':manifest.digest,'embedding_manifest':digest(embedding_manifest) if embedding_manifest else None,'floor':floor,'policy':'exact-channel-anchors-v1','limits':RerankingControl(mode='shadow',manifest=manifest).model_dump(exclude={'manifest'})}
     if labels['split']=='test':
         if not calibration or calibration['label_snapshot_hash']!=label_hash or calibration['snapshot_hash']!=original_hash or calibration['manifest_digest']!=manifest.digest or calibration['primary_base']!=labels['primary_base'] or calibration.get('scoring_protocol')!=protocol:
             raise ValueError('Freeze the development protocol before held-out evaluation')

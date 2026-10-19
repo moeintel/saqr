@@ -30,7 +30,7 @@ class Scorer:
 
 class Work:
     def __init__(self):self.known=0;self.uncertain=0
-    def guard(self):pass
+    def guard(self,**kw):pass
     def checkpoint(self,event,*,count=0,**kw):
         if event=='before':self.uncertain+=count
         elif event=='after':self.uncertain-=count;self.known+=count
@@ -169,7 +169,7 @@ def test_publication_guard_time_is_inside_deadline(monkeypatch):
     from saqr.workflows import reranking as module
     clock=[0.];work=Work();docs=candidates(1);session=stage(work=work)
     session.deadline=1.;session.share=1.
-    def guard():
+    def guard(**kw):
         if work.known:clock[0]+=.6
     work.guard=guard
     monkeypatch.setattr(module,'monotonic',lambda:clock[0])
@@ -202,3 +202,43 @@ def test_hybrid_reuses_already_checked_candidate_inventory(hybrid):
     engine=HybridRetrieval(db,control,fixture=True,encoder=encoder);calls=[]
     engine.pool('public_index','camera',[],lambda:calls.append(1) or [])
     assert calls==[1]
+
+
+def test_database_contention_falls_back_within_stage_allowance(repository):
+    from saqr.workflows.reranking import SearchRerankingWork
+    db=repository.database;scorer=Scorer();docs=candidates(1)
+    work=SearchRerankingWork(db,'not-dispatched','not-dispatched','not-dispatched',{})
+    with db.transaction():
+        start=time.monotonic()
+        out,r=stage(scorer=scorer,work=work).run('camera',docs,docs,pool_count=1,fixture=True)
+        elapsed=time.monotonic()-start
+    assert elapsed<.5 and out is docs and r['actual_stage']=='fallback'
+    assert 'database busy' in r['reason'] and not scorer.calls
+
+
+def test_busy_completion_retains_reserved_uncertain_work(hybrid,repository,monkeypatch):
+    from saqr.workflows.reranking import SearchRerankingWork
+    configure(hybrid);case,flow,_=owned(repository);scorer=Scorer();flow.reranker=scorer
+    held=[];checkpoint=SearchRerankingWork.checkpoint
+    def hold_writer():
+        connection=repository.database.connect();connection.execute('BEGIN IMMEDIATE');held.append(connection)
+        scorer.callback=None
+    def blocked_settlement(self,event,**kw):
+        try:return checkpoint(self,event,**kw)
+        finally:
+            # Release only after the real bounded completion write has returned.
+            if event=='after':
+                for connection in held:connection.rollback()
+    monkeypatch.setattr(SearchRerankingWork,'checkpoint',blocked_settlement)
+    scorer.callback=hold_writer
+    try:
+        for _ in range(10):
+            flow.step(case)
+            if scorer.calls:break
+        a=repository.database.fetch_one("SELECT * FROM research_actions WHERE case_id=? AND kind='search' ORDER BY rowid DESC LIMIT 1",(case,))
+        result=read_json(a['result_json']);usage=result['local_reranking_usage']
+        assert usage['dispatched_pairs']>0 and usage['known_pairs']==0 and usage['uncertain_pairs']>0
+        receipt=result['retrieval']['pools']['public_index']['retrieval']['reranking']
+        assert receipt['actual_stage']=='fallback' and not receipt['ranked'] and receipt['uncertain_pairs']>0
+    finally:
+        for connection in held:connection.close()

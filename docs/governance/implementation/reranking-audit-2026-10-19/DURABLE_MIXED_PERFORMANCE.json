@@ -1,0 +1,644 @@
+{
+  "status": "completed",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "fixture_only": true,
+  "actual_models_and_document_vectors": true,
+  "durable_reservations_and_batch_writes": true,
+  "pools": 2,
+  "candidates_per_pool": 20,
+  "passages_per_candidate_max": 2,
+  "pairs_per_action_max": 80,
+  "warm_samples": 20,
+  "cold": {
+    "leased_step_ms": 1182.955,
+    "search_checkpoint_ms": 1046.655,
+    "stage_ms": 1031.899,
+    "known_pairs": 56,
+    "dispatched_pairs": 56,
+    "reserved_pairs": 80,
+    "uncertain_pairs": 0,
+    "batches": 7,
+    "stages": {
+      "internal_directory": {
+        "actual_stage": "fallback",
+        "reason": "Late local scores discarded; actual work retained",
+        "pairs": 40,
+        "known_pairs": 32,
+        "uncertain_pairs": 0,
+        "wall_ms": 628.901
+      },
+      "public_index": {
+        "actual_stage": "fallback",
+        "reason": "Late local scores discarded; actual work retained",
+        "pairs": 40,
+        "known_pairs": 24,
+        "uncertain_pairs": 0,
+        "wall_ms": 402.998
+      }
+    }
+  },
+  "warm_leased_step_p95_ms": 1214.656,
+  "warm_checkpoint_p95_ms": 1132.431,
+  "warm_stage_p95_ms": 1118.957,
+  "fallback_pool_count": 42,
+  "samples": [
+    {
+      "leased_step_ms": 1182.955,
+      "search_checkpoint_ms": 1046.655,
+      "stage_ms": 1031.899,
+      "known_pairs": 56,
+      "dispatched_pairs": 56,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 7,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 628.901
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 24,
+          "uncertain_pairs": 0,
+          "wall_ms": 402.998
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1195.533,
+      "search_checkpoint_ms": 1098.857,
+      "stage_ms": 1086.798,
+      "known_pairs": 64,
+      "dispatched_pairs": 64,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 8,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 564.377
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 522.421
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1181.479,
+      "search_checkpoint_ms": 1101.678,
+      "stage_ms": 1089.452,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 601.069
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 488.383
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1178.235,
+      "search_checkpoint_ms": 1098.41,
+      "stage_ms": 1086.269,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 598.539
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 487.73
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1189.691,
+      "search_checkpoint_ms": 1105.813,
+      "stage_ms": 1093.241,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 606.329
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 486.912
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1246.114,
+      "search_checkpoint_ms": 1149.994,
+      "stage_ms": 1137.813,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 603.005
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 534.808
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1109.664,
+      "search_checkpoint_ms": 1014.635,
+      "stage_ms": 1001.482,
+      "known_pairs": 64,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 8,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Local reranking publication deadline exhausted",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 500.768
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Local scoring deadline exhausted",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 8,
+          "wall_ms": 500.714
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1184.163,
+      "search_checkpoint_ms": 1101.46,
+      "stage_ms": 1088.928,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 598.585
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 490.343
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1184.602,
+      "search_checkpoint_ms": 1102.179,
+      "stage_ms": 1088.914,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 604.097
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 484.817
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1187.705,
+      "search_checkpoint_ms": 1108.522,
+      "stage_ms": 1095.71,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 607.098
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 488.612
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1185.185,
+      "search_checkpoint_ms": 1105.066,
+      "stage_ms": 1088.745,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 601.49
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 487.255
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1178.927,
+      "search_checkpoint_ms": 1096.744,
+      "stage_ms": 1083.762,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 601.227
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 482.535
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1114.396,
+      "search_checkpoint_ms": 1032.49,
+      "stage_ms": 1019.663,
+      "known_pairs": 64,
+      "dispatched_pairs": 64,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 8,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 607.384
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 24,
+          "uncertain_pairs": 0,
+          "wall_ms": 412.279
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1177.356,
+      "search_checkpoint_ms": 1096.638,
+      "stage_ms": 1083.669,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 600.781
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 482.888
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1189.428,
+      "search_checkpoint_ms": 1106.086,
+      "stage_ms": 1092.976,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 607.313
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 485.663
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1183.858,
+      "search_checkpoint_ms": 1100.601,
+      "stage_ms": 1087.203,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 599.327
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 487.876
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1198.756,
+      "search_checkpoint_ms": 1108.432,
+      "stage_ms": 1095.235,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 602.722
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 492.513
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1183.542,
+      "search_checkpoint_ms": 1101.156,
+      "stage_ms": 1087.68,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 599.504
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 488.176
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1187.224,
+      "search_checkpoint_ms": 1105.537,
+      "stage_ms": 1091.913,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 600.55
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 491.363
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1214.656,
+      "search_checkpoint_ms": 1132.431,
+      "stage_ms": 1118.957,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 602.455
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 516.502
+        }
+      }
+    },
+    {
+      "leased_step_ms": 1190.133,
+      "search_checkpoint_ms": 1105.795,
+      "stage_ms": 1092.469,
+      "known_pairs": 72,
+      "dispatched_pairs": 72,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 9,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 601.468
+        },
+        "public_index": {
+          "actual_stage": "fallback",
+          "reason": "Late local scores discarded; actual work retained",
+          "pairs": 40,
+          "known_pairs": 32,
+          "uncertain_pairs": 0,
+          "wall_ms": 491.001
+        }
+      }
+    }
+  ],
+  "network_calls": 0,
+  "live_language_model_calls": 0,
+  "runtime_database_modified": false,
+  "quality_proven": false,
+  "promoted": false,
+  "infrastructure_cost_aed": null,
+  "limitations": [
+    "Fictional repeated text and twenty private/public suppliers only; not independent quality, real permission topology, target deployment or cold filesystem proof.",
+    "The leased step includes reservation, native retrieval, actual inference, durable checkpoints and settlement; it does not include a live language-model response or the rest of the sourcing case."
+  ]
+}

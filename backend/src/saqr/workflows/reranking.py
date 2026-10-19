@@ -1,10 +1,12 @@
 """Bounded local reranking and durable work receipts. Ranking never grants authority."""
 from copy import deepcopy
+from contextlib import contextmanager
 from datetime import UTC,datetime
 from hashlib import sha256
 from time import monotonic
 import math
 import re
+import sqlite3
 from saqr.model_service.reranking import RerankerUnavailable,local_reranker
 from saqr.storage.database import read_json,json_text,utc_now
 from saqr.storage.vector_index import source_id
@@ -85,12 +87,33 @@ class SearchRerankingWork:
             raise PermissionError('Sourcing case changed during local reranking')
         return action,reservation
 
-    def guard(self):
-        # A fresh writer connection deliberately does not reuse the candidate read snapshot.
-        with self.database.transaction() as c:self._guard(c)
+    @contextmanager
+    def _transaction(self,deadline):
+        # Optional scoring must not inherit the application's ten-second lock wait.
+        timeout=min(.05,max(0,deadline-monotonic())) if deadline is not None else .05
+        try:
+            with self.database.transaction(timeout=timeout) as c:yield c
+        except sqlite3.OperationalError as exc:
+            if (exc.sqlite_errorcode & 255) not in {sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED}:raise
+            raise RerankerUnavailable('Local scoring database busy within its finite allowance') from exc
 
-    def checkpoint(self,event,*,count=0,tokens=0,wall_ms=0):
-        with self.database.transaction() as c:
+    def guard(self,*,deadline=None,candidates=()):
+        # A fresh writer connection deliberately does not reuse the candidate read snapshot.
+        with self._transaction(deadline) as c:
+            self._guard(c)
+            private=[s for s in candidates if s.get('directory_record_id')]
+            if private:
+                from saqr.storage.directory import InternalDirectory
+                # Revisions do not change when an ancestor's review/validity date passes.
+                # One fresh inventory supplies all twenty checks, including dependencies.
+                with self.database.read_snapshot(fresh=True,timeout=0):
+                    directory=InternalDirectory(self.database,self.state.get('directory_actor_id'))
+                    records,_,refs=directory._all();retired=directory._superseded_ids()
+                    if any(s['directory_record_id'] not in records or not directory._eligible(s['directory_record_id'],records,refs,retired=retired) for s in private):
+                        raise PermissionError('Native candidate eligibility expired during local reranking')
+
+    def checkpoint(self,event,*,count=0,tokens=0,wall_ms=0,deadline=None):
+        with self._transaction(deadline) as c:
             if event=='before':action,reservation=self._guard(c)
             else:
                 action=c.execute('SELECT * FROM research_actions WHERE id=? AND case_id=?',(self.action_id,self.case_id)).fetchone()
@@ -128,7 +151,7 @@ class RerankingSession:
         if not candidates:receipt['reason']='No permitted candidates to score';return original,receipt
         try:
             if self.work is None:raise RerankerUnavailable('A bounded authorized search-action reservation is required')
-            self.work.guard()
+            self.work.guard(deadline=self.deadline)
             if monotonic()>=self.deadline:raise RerankerUnavailable('Local scoring deadline exhausted before preparation')
             self.scorer=self.scorer or local_reranker(c.manifest,deadline=self.deadline)
             if self.scorer.manifest.digest!=c.manifest.digest or self.scorer.manifest.fixture and not fixture:
@@ -140,23 +163,23 @@ class RerankingSession:
             if self.dispatched+len(pairs)>c.max_pairs_per_action:raise RerankerUnavailable('Finite action pair allowance exhausted')
             receipt['pairs']=len(pairs);scores=[]
             for a in range(0,len(pairs),c.batch_size):
-                self.work.guard()
+                self.work.guard(deadline=end)
                 if monotonic()>=end:raise RerankerUnavailable('Local reranking publication deadline exhausted')
                 batch=pairs[a:a+c.batch_size];tokens=sum(w['tokens'] for w in windows[a:a+c.batch_size])
-                self.work.checkpoint('before',count=len(batch),tokens=tokens)
+                self.work.checkpoint('before',count=len(batch),tokens=tokens,deadline=end)
                 self.dispatched+=len(batch);receipt['uncertain_pairs']+=len(batch);t=monotonic()
                 try:
                     values=self.scorer.score(batch,deadline=end)
                     try:valid=len(values)==len(batch) and all(math.isfinite(float(v)) for v in values)
-                    except (ValueError,TypeError):valid=False
+                    except (ValueError,TypeError,OverflowError):valid=False
                     if not valid:raise RerankerUnavailable('Incomplete or non-finite scoring batch')
                     values=[float(v) for v in values]
                 except Exception:
-                    self.work.checkpoint('uncertain',wall_ms=round((monotonic()-t)*1000,3))
+                    self.work.checkpoint('uncertain',wall_ms=round((monotonic()-t)*1000,3),deadline=end)
                     raise
-                self.work.checkpoint('after',count=len(values),tokens=tokens,wall_ms=round((monotonic()-t)*1000,3))
+                self.work.checkpoint('after',count=len(values),tokens=tokens,wall_ms=round((monotonic()-t)*1000,3),deadline=end)
                 receipt['known_pairs']+=len(values);receipt['uncertain_pairs']-=len(values);receipt['pair_tokens']+=tokens;scores+=values
-                self.work.guard()
+                self.work.guard(deadline=end)
                 if monotonic()>=end:raise RerankerUnavailable('Late local scores discarded; actual work retained')
             winners={}
             for i,(owner,score) in enumerate(zip(owners,scores,strict=True)):
@@ -171,7 +194,7 @@ class RerankingSession:
                 receipt['ranked'].append({'source_id':source_id(s),'original_rank':owner+1,'score':score,
                     'passages':[{k:v for k,v in x.items() if k!='text'}|{'score':float(scores[j])} for j,x in enumerate(windows) if owners[j]==owner],
                     'window_start':w['start'],'window_end':w['end'],'window_hash':w['hash']})
-            self.work.guard()
+            self.work.guard(deadline=end,candidates=candidates[:c.candidates_per_pool])
             if monotonic()>=end:raise RerankerUnavailable('Local ranking publication deadline exhausted')
             receipt['actual_stage']='shadow' if c.mode=='shadow' else 'applied'
             return (original if c.mode=='shadow' else ranked[:8]),receipt

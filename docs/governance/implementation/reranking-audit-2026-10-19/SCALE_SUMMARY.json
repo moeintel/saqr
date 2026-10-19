@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "windows": 10000,
+      "cold_checkpoint_ms": 775.7754172198474,
+      "warm_checkpoint_p95_ms": 597.8755839169025,
+      "warm_stage_p95_ms": 576.468,
+      "applied": 21,
+      "fallback": 0,
+      "samples": 21,
+      "checkpoint_gate_met": true,
+      "stage_250ms_gate_met": false
+    },
+    {
+      "windows": 50000,
+      "cold_checkpoint_ms": 902.7758338488638,
+      "warm_checkpoint_p95_ms": 648.1220000423491,
+      "warm_stage_p95_ms": 565.459,
+      "applied": 21,
+      "fallback": 0,
+      "samples": 21,
+      "checkpoint_gate_met": true,
+      "stage_250ms_gate_met": false
+    },
+    {
+      "windows": 100000,
+      "cold_checkpoint_ms": 1135.1918750442564,
+      "warm_checkpoint_p95_ms": 637.3187499120831,
+      "warm_stage_p95_ms": 454.051,
+      "applied": 21,
+      "fallback": 0,
+      "samples": 21,
+      "checkpoint_gate_met": true,
+      "stage_250ms_gate_met": false
+    }
+  ],
+  "warm_samples_per_size": 20,
+  "target_deployment_proven": false,
+  "quality_proven": false,
+  "promoted": false,
+  "note": "Actual reranker/query encoder, repeated synthetic public document vectors, FrozenWork in-memory accounting. Does not include durable action writes. Cold 100k checkpoint and all stage p95 promotion targets fail."
+}

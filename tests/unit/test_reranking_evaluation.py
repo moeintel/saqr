@@ -43,3 +43,13 @@ def test_native_snapshot_and_classes_unchanged_and_heldout_protocol_bound(hybrid
 def test_paraphrase_or_exact_query_leakage_rejected(hybrid,repository,field):
     _,labels=frozen(repository,hybrid);labels['queries'][1][field]=labels['queries'][0][field]
     with pytest.raises(ValueError,match='leakage'):eval.validate(labels)
+
+
+def test_changed_code_invalidates_heldout_calibration(hybrid,repository,monkeypatch):
+    case,labels=frozen(repository,hybrid);scorer=Scorer()
+    report=eval.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,scorer=scorer)
+    calibration={k:report[k] for k in ('snapshot_hash','label_snapshot_hash','manifest_digest','primary_base','scoring_protocol')}
+    assert len(calibration['scoring_protocol']['implementation_digest'])==64
+    labels['split']='test';monkeypatch.setattr(eval,'implementation_digest',lambda:'changed-code')
+    with pytest.raises(ValueError,match='Freeze'):
+        eval.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,scorer=scorer,calibration=calibration)

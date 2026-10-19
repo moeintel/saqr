@@ -24,7 +24,7 @@ from reranking import evaluate
 from test_supplier_index import profile,document
 OWNER='principal_development_owner';g=r/'docs/governance/implementation/reranking-2026-10-19';m=RerankerManifest.model_validate(json.loads((r/'config/reranking.example.json').read_text())['reranking']['manifest'])
 class Work:
- def guard(self):pass
+ def guard(self,**kw):pass
  def checkpoint(self,*a,**k):pass
 with patch('socket.socket.connect',side_effect=AssertionError('Approved offline conformance cannot connect')):
  start=time.perf_counter();s=LocalReranker(m);load=(time.perf_counter()-start)*1000

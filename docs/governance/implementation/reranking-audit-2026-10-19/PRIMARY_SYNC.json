@@ -1,0 +1,20 @@
+{
+  "backup_outside_git": "/Users/moe/.codex/review-backups/saqr-reranking-audit-2026-10-19/primary-before",
+  "audit_delta_only": true,
+  "patched_paths": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/storage/database.py",
+    "backend/src/saqr/workflows/reranking.py",
+    "docs/architecture.md",
+    "docs/governance/implementation/reranking-2026-10-19/conformance_probe.py",
+    "docs/reviews/2026-10-19-reranking-implementation/index.html",
+    "evaluations/research/README.md",
+    "evaluations/research/reranking.py",
+    "tests/integration/test_reranking.py",
+    "tests/security/test_reranking_access.py",
+    "tests/unit/test_reranking_evaluation.py"
+  ],
+  "concepts": "Only append the owned audit paragraph to four views; preserve current primary bodies/other eight"
+}

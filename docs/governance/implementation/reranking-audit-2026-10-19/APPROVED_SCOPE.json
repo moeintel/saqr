@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-19",
+  "approved_request": "Double check reranking for loopholes and latency; fix; synchronize docs and four concepts; run all checks; push and merge. BM25 default, reranking off, live disabled.",
+  "audit_base": "f88f36bd9012c37ac5207846cbaf0c30ca6c7f86",
+  "publish_base": "db0cdc930321d2dfdeb500cd907b2e5b2832d551",
+  "before_after": [
+    {
+      "before": "Reranking inherits 10-second SQLite lock wait",
+      "after": "Use remaining allowance, capped at 50ms per guard/checkpoint; busy work falls back; reserved uncertain usage survives"
+    },
+    {
+      "before": "Revision guards miss time-only expiry for deep private candidates",
+      "after": "Fresh publication validation covers all twenty private candidates and native dependency dates; fail closed"
+    },
+    {
+      "before": "Calibration omits implementation bytes",
+      "after": "Bind held-out protocol to exact evaluation/retrieval implementation digest"
+    }
+  ],
+  "required_sync": [
+    "README.md",
+    "backend/README.md",
+    "AGENTS.md",
+    "docs/architecture.md",
+    "evaluations/research/README.md",
+    "current reranking implementation review",
+    "research/map",
+    "research/explanation",
+    "team/map",
+    "team/explanation"
+  ],
+  "excluded": [
+    "Other eight concept bodies",
+    "Locked proposal/brand",
+    "Concurrent primary drafts",
+    "Live activation",
+    "New defaults/models/dependencies/services",
+    "Broader context refactor"
+  ]
+}
