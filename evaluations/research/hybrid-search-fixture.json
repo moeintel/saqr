@@ -1,0 +1,150 @@
+{
+  "schema_version": "supplier-hybrid-v1",
+  "reuse_basis": "Synthetic control fixture only, no real supplier or independent quality claims",
+  "label_provenance": {
+    "independent": false,
+    "reviewer": "fixture author",
+    "blinded": false
+  },
+  "documents": [
+    {
+      "id": "exact",
+      "supplier_id": "exact",
+      "supplier_name": "Fixture Exact Studio",
+      "supplier_website": "https://exact.example.com/",
+      "url": "https://exact.example.com/services",
+      "title": "Fixture Exact Studio",
+      "text": "Fixture Exact Studio offers event photography and conference coverage serving Dubai.",
+      "captured_at": "2026-10-18T08:00:00+00:00",
+      "checked_at": "2026-10-18T08:00:00+00:00",
+      "archived": false
+    },
+    {
+      "id": "camera",
+      "supplier_id": "camera",
+      "supplier_name": "Fixture Camera Studio",
+      "supplier_website": "https://camera.example.com/",
+      "url": "https://camera.example.com/services",
+      "title": "Fixture Camera Studio",
+      "text": "Fixture Camera Studio offers camera crew records corporate gatherings with silent shutters serving Dubai.",
+      "captured_at": "2026-10-18T08:00:00+00:00",
+      "checked_at": "2026-10-18T08:00:00+00:00",
+      "archived": false
+    },
+    {
+      "id": "video",
+      "supplier_id": "video",
+      "supplier_name": "Fixture Video Studio",
+      "supplier_website": "https://video.example.com/",
+      "url": "https://video.example.com/services",
+      "title": "Fixture Video Studio",
+      "text": "Fixture Video Studio offers motion picture editing only. No still photography crews available.",
+      "captured_at": "2026-10-18T08:00:00+00:00",
+      "checked_at": "2026-10-18T08:00:00+00:00",
+      "archived": false
+    },
+    {
+      "id": "catering",
+      "supplier_id": "catering",
+      "supplier_name": "Fixture Catering Company",
+      "supplier_website": "https://catering.example.com/",
+      "url": "https://catering.example.com/services",
+      "title": "Fixture Catering Company",
+      "text": "Fixture Catering Company offers food and drink for meetings. No camera services available.",
+      "captured_at": "2026-10-18T08:00:00+00:00",
+      "checked_at": "2026-10-18T08:00:00+00:00",
+      "archived": false
+    }
+  ],
+  "directory_records": [],
+  "queries": [
+    {
+      "id": "dev0",
+      "family_id": "dev-family-0",
+      "near_duplicate_group": "dev-scenario-0",
+      "split": "dev",
+      "text": "event photography",
+      "judgments": {
+        "public_index": {
+          "exact": 3,
+          "camera": 3,
+          "video": 0,
+          "catering": 0
+        },
+        "internal_directory": {}
+      },
+      "evidence": [
+        {
+          "source_id": "camera",
+          "passage": "camera crew records corporate gatherings with silent shutters serving Dubai."
+        }
+      ]
+    },
+    {
+      "id": "dev1",
+      "family_id": "dev-family-1",
+      "near_duplicate_group": "dev-scenario-1",
+      "split": "dev",
+      "text": "camera crew for corporate gatherings",
+      "judgments": {
+        "public_index": {
+          "exact": 3,
+          "camera": 3,
+          "video": 0,
+          "catering": 0
+        },
+        "internal_directory": {}
+      },
+      "evidence": [
+        {
+          "source_id": "camera",
+          "passage": "camera crew records corporate gatherings with silent shutters serving Dubai."
+        }
+      ]
+    },
+    {
+      "id": "test0",
+      "family_id": "test-family-0",
+      "near_duplicate_group": "test-scenario-0",
+      "split": "test",
+      "text": "photographer for exhibition attendees",
+      "judgments": {
+        "public_index": {
+          "exact": 3,
+          "camera": 3,
+          "video": 0,
+          "catering": 0
+        },
+        "internal_directory": {}
+      },
+      "evidence": [
+        {
+          "source_id": "camera",
+          "passage": "camera crew records corporate gatherings with silent shutters serving Dubai."
+        }
+      ]
+    },
+    {
+      "id": "test1",
+      "family_id": "test-family-1",
+      "near_duplicate_group": "test-scenario-1",
+      "split": "test",
+      "text": "still images of a corporate meeting",
+      "judgments": {
+        "public_index": {
+          "exact": 3,
+          "camera": 3,
+          "video": 0,
+          "catering": 0
+        },
+        "internal_directory": {}
+      },
+      "evidence": [
+        {
+          "source_id": "camera",
+          "passage": "camera crew records corporate gatherings with silent shutters serving Dubai."
+        }
+      ]
+    }
+  ]
+}

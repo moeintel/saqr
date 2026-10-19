@@ -1697,6 +1697,11 @@ async function handleSettingsAction(control) {
     const c=settingsDialogContext.category;
     reviewSettingsChange({title:'Remove unused category',detail:'Only this unused category is removed. Recorded cases and artwork are retained.',rows:[['Category',c.name,'Removed']],operation:()=>api.removeCategory(c.id,c.version)});return;
   }
+  if(action==='retrieval-build'){openSettingsDialog('retrieval-build');return;}
+  if(action==='retrieval-control'){
+    const step=control.dataset.step;
+    reviewSettingsChange({title:`${label(step)} local cache build`,detail:'Original limits, deadline and known usage remain saved.',rows:[['Build',id,step]],operation:()=>api.controlRetrievalBuild(id,{action:step})});return;
+  }
   if(action==='collection-items') {const items=await api.collectionItems(id,Number(control.dataset.offset||0));openSettingsDialog('collection-items',{id,items});return;}
   if(action==='collection-job') {openSettingsDialog('collection-job');return;}
   if(action==='collection-control') {
@@ -1761,6 +1766,12 @@ function handleSettingsSubmit(form) {
       const asset=file?.size?await api.uploadArtwork(file):null;
       return api.saveCategory({name:values.name,description:values.description,accent:values.accent,sort_order:Number(values.sort_order),archived:values.archived==='true',artwork_asset_id:values.remove_artwork?null:asset?.id||c.artwork_asset_id||null,expected_version:c.version||null},c.id);
     });return;
+  }
+  if(kind==='retrieval-build') {
+    const active=state.administration.configurations.find(c=>c.status==='active'),scope=state.administration.supplier_index?.configuration||{};
+    if(!active)throw new Error('Review an active configuration first.');
+    const payload={expected_config_id:active.id,request_key:crypto.randomUUID(),pool:values.pool,fixture:values.fixture==='true',case_id:values.case_id||null,category:scope.category||'Marketing & Media',area:scope.area||'Dubai',language:'en',max_sources:Number(values.max_sources),max_windows:Number(values.max_windows),seconds:Number(values.seconds)};
+    reviewSettingsChange({title:'Review local cache build',detail:'Only this finite saved job is authorized. It starts no website collection or correspondence and does not promote hybrid search.',rows:[['Pool','No new build',label(payload.pool)],['Data class','',payload.fixture?'Fixture':'Recorded saved text'],['Time limit','',`${payload.seconds} seconds`]],operation:()=>api.startRetrievalBuild(payload)});return;
   }
   if(kind==='collection-job') {
     const index=state.administration.supplier_index||{},config=index.configuration||{};

@@ -59,6 +59,8 @@ from saqr.integrations.documents.parser import UnsupportedDocument, extract_text
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
+from saqr.contracts.retrieval import EmbeddingBuild, EmbeddingBuildControl
+from saqr.workflows.embedding_build import EmbeddingBuilds, snapshot as retrieval_snapshot
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
 from fastapi import BackgroundTasks
@@ -224,6 +226,8 @@ def create_app(
                 "research:configure" if action == "freeze" else "research:queue",
                 academic_run_match.group(1),
             )
+        if path.startswith('/api/settings/retrieval/'):
+            return 'retrieval:operate', None
         if path == '/api/settings/research-index' or path.startswith('/api/settings/research-index/'):
             return ('index:read' if method == 'GET' else 'collection:operate'), None
         if path == "/api/settings/configurations":
@@ -572,6 +576,7 @@ def create_app(
             "runtime": {"operating_scope": declared_scope, "session_minutes": resolved_auth_settings.session_minutes,
                         "retention_applied": False, "scope_source": "config/current-scope.json"},
             "supplier_index": SupplierIndex(database).snapshot(),
+            "retrieval": retrieval_snapshot(database, principal.id),
             "integrations": {
                 "model": {
                     "configured": flow.model.configured,
@@ -606,6 +611,18 @@ def create_app(
                    FROM access_audit ORDER BY created_at DESC,id DESC LIMIT 50"""
             ),
         }
+
+    @app.post('/api/settings/retrieval/builds')
+    def start_retrieval_build(request: Request, payload: EmbeddingBuild):
+        return EmbeddingBuilds(database).start(payload.model_dump(), actor=request.state.principal.id)
+
+    @app.get('/api/settings/retrieval/builds/{build_id}')
+    def retrieval_build(request: Request, build_id: str, offset: int=Query(0,ge=0,le=100000), limit: int=Query(50,ge=1,le=100)):
+        return EmbeddingBuilds(database).get(build_id, actor=request.state.principal.id, offset=offset, limit=limit)
+
+    @app.post('/api/settings/retrieval/builds/{build_id}/control')
+    def control_retrieval_build(request: Request, build_id: str, payload: EmbeddingBuildControl):
+        return EmbeddingBuilds(database).control(build_id, payload.action, actor=request.state.principal.id)
 
     @app.get("/api/settings/administration")
     def administration_settings(request: Request) -> dict[str, Any]:

@@ -6,7 +6,7 @@ from time import monotonic
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.workflows.research_policy import source_check, claim_purpose, regulated_purpose
 
-ORDER_VERSION = 'research-order-v1'
+ORDER_VERSION = 'research-order-v2'
 POOL_LIMIT = 8
 
 
@@ -49,7 +49,8 @@ def scope_hash(repository, case_id, state):
 def binding(database, state, connection=None):
     rows=connection.execute('SELECT pool,revision FROM research_corpus_revisions').fetchall() if connection else database.fetch_all('SELECT pool,revision FROM research_corpus_revisions')
     from saqr.storage.supplier_index import SupplierIndex
-    return {'scope_hash':(state.get('order') or {}).get('confirmed_scope_hash'),
+    from saqr.storage.vector_index import binding as retrieval_binding
+    return {'retrieval':retrieval_binding(database,connection),'scope_hash':(state.get('order') or {}).get('confirmed_scope_hash'),
         'revisions':{r['pool']:r['revision'] for r in rows},
         'configuration':SupplierIndex(database).configuration(connection)[0],
         'source_policy':(state.get('source_policy') or {}).get('digest'),'version':ORDER_VERSION}
@@ -146,16 +147,36 @@ def pool_result(sources, query, revision, *, status=None, reason='', limit=POOL_
         'cutoff':len(sources)>=limit,'reason':reason}
 
 
+def has_search_terms(query):
+    return bool(re.search(r'[^\W_]{3,}',query))
+
+
 def local_search(flow, case_id, state, query, *, exploratory=False):
     from saqr.workflows.research_methods import prepare_records, directory_scope
     from saqr.storage.directory import InternalDirectory
     from saqr.integrations.search.replay import DisabledSearchAdapter,ReplaySearchAdapter
+    from saqr.storage.vector_index import configuration
+    from saqr.workflows.hybrid_retrieval import HybridRetrieval
+    from saqr.model_service.embeddings import EncoderUnavailable
     begin=monotonic();stamp=utc_now();db=flow.database
     with db.read_snapshot():
         context=binding(db,state);case=flow.repository.require_case(case_id);actor=state.get('directory_actor_id')
         if actor and case_id not in InternalDirectory(db,actor)._case_ids(actor,operate=True):raise PermissionError('Research operator access changed')
         saved,_=prepare_records(flow.repository,case_id,query,actor,scope=directory_scope(case,state),include_directory=False)
-        internal=InternalDirectory(db,actor).research_sources(case_id,query,**directory_scope(case,state)) if actor else []
+        _,control=configuration(db)
+        common=control.mode!='bm25' or control.context_policy=='retrieval_windows'
+        depth=control.candidate_depth if common else POOL_LIMIT
+        directory=InternalDirectory(db,actor)
+        internal=directory.research_sources(case_id,query,limit=depth,**directory_scope(case,state)) if actor else []
+        from saqr.storage.supplier_index import SupplierIndex
+        _,index_control=SupplierIndex(db).configuration()
+        reviewed_scope=(index_control.category,index_control.area,index_control.language)
+        actual_scope=directory_scope(case,state)
+        supported=(actual_scope['category'],actual_scope['area'],state.get('language') or case['language'])==reviewed_scope
+        hybrid=HybridRetrieval(db,control,fixture=case['data_label']=='development_fixture',encoder=getattr(flow,'embedding_encoder',None),scope_supported=supported)
+        internal_channel=None
+        if actor and has_search_terms(query):
+            internal,internal_channel=hybrid.pool('internal_directory',query,internal,lambda:directory.research_inventory(case_id=case_id,fixture=case['data_label']=='development_fixture',category=directory_scope(case,state)['category'],area=directory_scope(case,state)['area']))
         revisions=context['revisions'];has_terms=bool(re.search(r'[^\W_]{3,}',query))
         pools={'saved_case':pool_result(saved,query,revisions['saved_case'],limit=22),
             'internal_directory':pool_result(internal,query,revisions['internal_directory'],status='denied' if not actor else 'blocked' if not has_terms else None,reason='No active directory operator' if not actor else 'No searchable terms' if not has_terms else '')}
@@ -166,14 +187,25 @@ def local_search(flow, case_id, state, query, *, exploratory=False):
         elif not has_terms:status,reason='blocked','No searchable query terms.'
         else:
             try:
-                external=flow.search.execute('search',query=query,case_id=case_id)
+                options={'limit':depth,'full_text':common and control.mode!='hybrid_shadow'} if hasattr(flow.search,'inventory') else {}
+                external=flow.search.execute('search',query=query,case_id=case_id,**options)
                 status=external.get('search_status')
                 reason=external.get('notice','')
             except (ValueError,PermissionError,sqlite3.Error) as exc:
                 status,reason='failed','Public index lookup failed: '+type(exc).__name__
-        public=external.get('sources',[])[:POOL_LIMIT]
+        public=external.get('sources',[])[:depth]
+        public_channel=None
         if status and status not in {'results','zero'}:public=[]
+        else:
+            def inventory():
+                if not hasattr(flow.search,'inventory'):raise EncoderUnavailable('This offline adapter has no native vector inventory')
+                return flow.search.inventory()
+            public,public_channel=hybrid.pool('public_index',query,public,inventory)
         pools['public_index']=pool_result(public,query,revisions['public_index'],status=status,reason=reason)
+        pools['internal_directory']['retrieval']=internal_channel
+        # Internal receipt must describe the final selected records, not the deeper candidate list.
+        pools['internal_directory'].update(pool_result(internal,query,revisions['internal_directory'],status=pools['internal_directory']['status'],reason=pools['internal_directory']['reason']))
+        pools['public_index']['retrieval']=public_channel
         # Preserve all bounded hits in the receipt; select a separate six-source tool context.
         selected=internal[:max(3,6-len(public))];selected+=public[:6-len(selected)]
         if not selected:selected=saved[:6]

@@ -1,0 +1,69 @@
+DESIGN DIFF ONLY — NOT AN APPLIED PATCH / 19 OCTOBER 2026
+
+--- current research checkpoint
++++ proposed offline hybrid checkpoint
+@@ request order
+ Confirm goal and scope
+ Load permitted saved evidence (current deterministic reuse)
+-Search private/public BM25 pools; take bounded hits; keyword-select model passages
++Resolve eligible private/public source IDs under one coherent snapshot
++BM25 candidates + local vector candidates on the same eligible IDs
++Collapse windows to unique source records/documents; fuse ranks per pool
++Return the same bounded sources; carry exact winning windows into bounded context
+ Assess every material condition; current-source investigation or controlled gaps
+ Complete evidence review; explicit atomic specialist handoff
+@@ default and authority
++retrieval.mode = bm25 by default; shadow/hybrid are controlled offline experiment modes
++missing/partial/stale vectors => explicit per-pool BM25 fallback
++scope/access/version race => stop/review, never broaden or silently fall back
++similarity is a retrieval score, never a source-date/authority/qualification decision
+ No live acquisition/model/mail/purchase; no reranker
+@@ source and query data
++private vectors use the existing research projection; no structured contact/offer fields added
++free text is not automatically sanitized; derived vectors stay private
++source and query windows are tokenizer-bounded exact substrings; no silent tail truncation
++query encoding reused across both pools in this action only, never shared between users
++all native source IDs, hashes, permissions, dates and exact passages remain authoritative
+@@ persistence
++embedding_manifests(metadata immutable, published_revision monotonic)
++public_passage_vectors(manifest_id FK, document_id FK, source_generation,
++ source_text_hash, window_key, char_start/end, token_count, chunk_count, vector BLOB)
++directory_passage_vectors(manifest_id FK, record_id FK, same window/provenance fields)
++embedding_builds(actor, expected_config, original_deadline, bounded input/progress/usage)
++publish one complete source window set atomically; update publication revision in same transaction
++manifest change never mixes dimensions/pooling/tokenizers; stale sources excluded immediately
+@@ receipt v2 (illustrative fields, final typed names during implementation)
++requested_method / actual_method_by_pool / fallback_reason
++manifest_hash / model_artifact_hash / projection_hash / window_policy_hash
++retrieval_config_hash / vector_publication_revision
++channel_results[<=20 each], fused_results[<=40], returned_refs[<=8]
++permitted coverage complete/partial/unavailable; eligibility scope hash
++BM25 rank, cosine similarity, RRF score, exact winning window and cutoffs
++embedding query segments/tokens, timings, provider_cost=0, infrastructure_cost=unknown if unpriced
+@@ invalidation and versions
++Research order v2 binds configuration/encoder/window/publication plus existing corpus/access/scope
++Earlier receipts retain source history and cumulative usage; new confirmation/re-query required
++Old BM25 evaluation and dated experiment outputs preserved
+@@ evaluation
+-Standalone synthetic benchmark can illustrate embeddings but does not prove runtime quality
++Frozen current baseline + deeper/matched-context BM25 + matched-window lexical ablation
++Vector-only diagnostic + hybrid + hybrid-with-legacy-context loss diagnostic
++Same corpus, access, case families, source dates, returned counts, context and budgets
++Supplier/evidence/context metrics + independent labels + clustered uncertainty + full costs
+
+@@ controlled maintenance entry points
++POST /api/settings/retrieval/builds (session actor, existing Operator + retrieval:operate)
++GET /api/settings/retrieval/builds/{id} (authorized operator/job scope, no private source text)
++POST /api/settings/retrieval/builds/{id}/control (pause/resume/stop; no deadline reset)
++existing worker --mode retrieval --job-id ID / --queued; no CaseFlow/mailbox/K2 construction
++underlying public profile and private/native case read/reuse rights remain mandatory
+@@ calibration and cutoffs
++freeze a development-calibrated cosine floor; no-match/negative queries stay in evaluation
++at-8 = eight documents/records per pool, grouped to labelled companies, not eight promised suppliers
++separate public/private results; do not use an invented common private/public score
++if matched-window lexical control equals hybrid, retain the simpler lexical default
+
+@@ planner payload
++full raw channel/fusion receipts remain inspectable in research_actions
++planner receives bounded method/pool summary and selected-source provenance, not raw lists/vectors
++material conditions and pinned evidence remain; serialized prompt still capped at 25 KB

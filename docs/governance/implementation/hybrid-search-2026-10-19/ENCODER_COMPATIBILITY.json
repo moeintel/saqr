@@ -1,0 +1,41 @@
+{
+  "status": "local_encoder_smoke_passed",
+  "manifest": {
+    "id": "minilm-l6-v2-d1395466",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "repository": "Qdrant/all-MiniLM-L6-v2-onnx",
+    "revision": "d13954661f83248295ba75c1ed411eef3b7b936e",
+    "licence": "Apache-2.0",
+    "files": {
+      "tokenizer_config.json": "abda01c8c14c5151ae498aceb30db406d6b91242c394fd88d3b6fd5a63a101e6",
+      "special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+      "config.json": "1b4d8e2a3988377ed8b519a31d8d31025a25f1c5f8606998e8014111438efcd7",
+      "tokenizer.json": "851ca67100d372ca3ae031a6abd168f53489eebfd7d89523f35c5c9b4d372c3c",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "model.onnx": "bbd7b466f6d58e646fdc2bd5fd67b2f5e93c0b687011bd4548c420f7bd46f0c5"
+    },
+    "runtime_versions": {
+      "fastembed": "0.9.0",
+      "numpy": "2.5.4",
+      "onnxruntime": "1.31.0",
+      "tokenizers": "0.23.3"
+    },
+    "dimensions": 384,
+    "dtype": "float32-le",
+    "pooling": "masked_mean_l2",
+    "content_tokens": 220,
+    "overlap_tokens": 32,
+    "model_tokens": 256,
+    "projection": "native-research-text-v1",
+    "fixture": false
+  },
+  "manifest_sha256": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "runtime": "Python 3.14.3 ARM64",
+  "weight_source": "Reused previously reviewed local bytes; every file matches pinned official artifact hashes",
+  "network_calls": 0,
+  "dimensions": 384,
+  "windows": 1,
+  "initialization_and_smoke_seconds": 0.264,
+  "deployment_target_compatibility": "not yet validated; target not supplied",
+  "independent_quality_proven": false
+}

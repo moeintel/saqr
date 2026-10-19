@@ -1,0 +1,2984 @@
+
+> saqr-web@0.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+ok 1 - badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+  ---
+  duration_ms: 0.576917
+  type: 'test'
+  ...
+# Subtest: Command badges show role-relevant tools and direct avatar access without nested button cards
+ok 2 - Command badges show role-relevant tools and direct avatar access without nested button cards
+  ---
+  duration_ms: 2.706875
+  type: 'test'
+  ...
+# Subtest: Command presents one set of five specialists before the map in visual and keyboard order
+ok 3 - Command presents one set of five specialists before the map in visual and keyboard order
+  ---
+  duration_ms: 22.10625
+  type: 'test'
+  ...
+# Subtest: opening one workspace selects exactly its badge without changing figures, authority or actions
+ok 4 - opening one workspace selects exactly its badge without changing figures, authority or actions
+  ---
+  duration_ms: 2.434416
+  type: 'test'
+  ...
+# Subtest: autonomy reads the selected case version, action permissions, recipient scope and limits
+ok 5 - autonomy reads the selected case version, action permissions, recipient scope and limits
+  ---
+  duration_ms: 0.279542
+  type: 'test'
+  ...
+# Subtest: badge autonomy shows only dots and opens an independently named working-limit popout
+ok 6 - badge autonomy shows only dots and opens an independently named working-limit popout
+  ---
+  duration_ms: 0.252417
+  type: 'test'
+  ...
+# Subtest: working-limit popout keeps case permission in its compact flat header
+ok 7 - working-limit popout keeps case permission in its compact flat header
+  ---
+  duration_ms: 0.144042
+  type: 'test'
+  ...
+# Subtest: working-limit popout keeps paused, unset, unavailable and illustrative limits distinct
+ok 8 - working-limit popout keeps paused, unset, unavailable and illustrative limits distinct
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: agent identity stays role-based for custom portraits, role symbols and every inspector
+ok 9 - agent identity stays role-based for custom portraits, role symbols and every inspector
+  ---
+  duration_ms: 2.435708
+  type: 'test'
+  ...
+# Subtest: stopped and unknown case permissions do not become effective authority
+ok 10 - stopped and unknown case permissions do not become effective authority
+  ---
+  duration_ms: 0.318208
+  type: 'test'
+  ...
+# Subtest: connection inspector reports failed status and keeps configured search wording honest
+ok 11 - connection inspector reports failed status and keeps configured search wording honest
+  ---
+  duration_ms: 0.113125
+  type: 'test'
+  ...
+# Subtest: recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+ok 12 - recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+  ---
+  duration_ms: 0.110458
+  type: 'test'
+  ...
+# Subtest: working badge requires a matching role and unexpired execution lease
+ok 13 - working badge requires a matching role and unexpired execution lease
+  ---
+  duration_ms: 0.078666
+  type: 'test'
+  ...
+# Subtest: waiting, saved, human decisions, stopped and unavailable cards never claim execution
+ok 14 - waiting, saved, human decisions, stopped and unavailable cards never claim execution
+  ---
+  duration_ms: 0.061333
+  type: 'test'
+  ...
+# Subtest: scope dots remain separate from work state and never include commercial commitments
+ok 15 - scope dots remain separate from work state and never include commercial commitments
+  ---
+  duration_ms: 0.973125
+  type: 'test'
+  ...
+# Subtest: printed cards have one workspace action, ordered identity and escaped current work
+ok 16 - printed cards have one workspace action, ordered identity and escaped current work
+  ---
+  duration_ms: 0.384917
+  type: 'test'
+  ...
+# Subtest: figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+ok 17 - figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+  ---
+  duration_ms: 0.605125
+  type: 'test'
+  ...
+# Subtest: unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+ok 18 - unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+  ---
+  duration_ms: 0.85375
+  type: 'test'
+  ...
+# Subtest: avatar colour follows selection without affecting case-specific authority
+ok 19 - avatar colour follows selection without affecting case-specific authority
+  ---
+  duration_ms: 0.319792
+  type: 'test'
+  ...
+# Subtest: grouped connections retain setup uncertainty and test-only mailbox after refresh
+ok 20 - grouped connections retain setup uncertainty and test-only mailbox after refresh
+  ---
+  duration_ms: 0.083584
+  type: 'test'
+  ...
+# Subtest: each saved state has its own cue without granting execution or commitments
+ok 21 - each saved state has its own cue without granting execution or commitments
+  ---
+  duration_ms: 0.190958
+  type: 'test'
+  ...
+# Subtest: all five figure controls use the anchored panel and retire the full workspace inspector
+ok 22 - all five figure controls use the anchored panel and retire the full workspace inspector
+  ---
+  duration_ms: 0.311917
+  type: 'test'
+  ...
+# Subtest: attention, stopped, ready and saved symbols expose distinct editable parts without changing work state
+ok 23 - attention, stopped, ready and saved symbols expose distinct editable parts without changing work state
+  ---
+  duration_ms: 0.226833
+  type: 'test'
+  ...
+# Subtest: below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+ok 24 - below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+  ---
+  duration_ms: 0.386375
+  type: 'test'
+  ...
+# Subtest: focused research opens visible conversations before a new-request composer
+ok 25 - focused research opens visible conversations before a new-request composer
+  ---
+  duration_ms: 1.176917
+  type: 'test'
+  ...
+# Subtest: plug opens a local popout with its count and setup states, without navigation controls
+ok 26 - plug opens a local popout with its count and setup states, without navigation controls
+  ---
+  duration_ms: 0.389833
+  type: 'test'
+  ...
+# Subtest: editable working limits reuse the existing versioned form, keeping purchase authority and advanced fields intact
+ok 27 - editable working limits reuse the existing versioned form, keeping purchase authority and advanced fields intact
+  ---
+  duration_ms: 0.122917
+  type: 'test'
+  ...
+# Subtest: compact working limits retain all fields across four fixed sections without nested disclosure
+ok 28 - compact working limits retain all fields across four fixed sections without nested disclosure
+  ---
+  duration_ms: 0.293625
+  type: 'test'
+  ...
+# Subtest: condensed status is read-only and retains the full-board inspectors and workspace launcher
+ok 29 - condensed status is read-only and retains the full-board inspectors and workspace launcher
+  ---
+  duration_ms: 0.310833
+  type: 'test'
+  ...
+# Subtest: each agent expands a natural-language workspace inside Command with one roster
+ok 30 - each agent expands a natural-language workspace inside Command with one roster
+  ---
+  duration_ms: 6.768709
+  type: 'test'
+  ...
+# Subtest: saved conversation escapes content, retains failed turns and identifies earlier context
+ok 31 - saved conversation escapes content, retains failed turns and identifies earlier context
+  ---
+  duration_ms: 0.503667
+  type: 'test'
+  ...
+# Subtest: personas remain optional and never replace a specialist role name
+ok 32 - personas remain optional and never replace a specialist role name
+  ---
+  duration_ms: 0.337541
+  type: 'test'
+  ...
+# Subtest: compact avatar edges follow the selected cutout across roles and leave other portraits unchanged
+ok 33 - compact avatar edges follow the selected cutout across roles and leave other portraits unchanged
+  ---
+  duration_ms: 0.43925
+  type: 'test'
+  ...
+# Subtest: inline agent panel reuses the saved case host without a second launcher
+ok 34 - inline agent panel reuses the saved case host without a second launcher
+  ---
+  duration_ms: 1.407167
+  type: 'test'
+  ...
+# Subtest: opening a specialist retains unrelated recorded cases in the Command dashboard
+ok 35 - opening a specialist retains unrelated recorded cases in the Command dashboard
+  ---
+  duration_ms: 4.251833
+  type: 'test'
+  ...
+# Subtest: five printed badges retain role identity, purpose help and recorded status
+ok 36 - five printed badges retain role identity, purpose help and recorded status
+  ---
+  duration_ms: 0.920458
+  type: 'test'
+  ...
+# Subtest: persona choices can cross roles, and discontinued choices use the mapped portrait
+ok 37 - persona choices can cross roles, and discontinued choices use the mapped portrait
+  ---
+  duration_ms: 0.100458
+  type: 'test'
+  ...
+# Subtest: 15 portrait choices include Emirati and Levantine men and women
+ok 38 - 15 portrait choices include Emirati and Levantine men and women
+  ---
+  duration_ms: 0.477708
+  type: 'test'
+  ...
+# Subtest: every selectable portrait resolves to a local transparent WebP asset
+ok 39 - every selectable portrait resolves to a local transparent WebP asset
+  ---
+  duration_ms: 1.859333
+  type: 'test'
+  ...
+# Subtest: all five case conversations keep one accessible heading and the existing composer
+ok 40 - all five case conversations keep one accessible heading and the existing composer
+  ---
+  duration_ms: 1.287916
+  type: 'test'
+  ...
+# Subtest: a new agent task opts into first-reply titling while an explicit title is preserved
+ok 41 - a new agent task opts into first-reply titling while an explicit title is preserved
+  ---
+  duration_ms: 4.363583
+  type: 'test'
+  ...
+# Subtest: final Compact placement fits the board and clears the engraved hub
+ok 42 - final Compact placement fits the board and clears the engraved hub
+  ---
+  duration_ms: 0.779542
+  type: 'test'
+  ...
+# Subtest: final Compact has one live badge set and one connection per specialist
+ok 43 - final Compact has one live badge set and one connection per specialist
+  ---
+  duration_ms: 4.075375
+  type: 'test'
+  ...
+# Subtest: lower badges stay symmetric and connector endpoints follow their inner edges
+ok 44 - lower badges stay symmetric and connector endpoints follow their inner edges
+  ---
+  duration_ms: 1.961959
+  type: 'test'
+  ...
+# Subtest: pointer exit restores the focused specialist color and cleanup removes the handlers
+ok 45 - pointer exit restores the focused specialist color and cleanup removes the handlers
+  ---
+  duration_ms: 1.663542
+  type: 'test'
+  ...
+# Subtest: live selected specialist drives the falcon after tab changes, pointer exit and collapse
+ok 46 - live selected specialist drives the falcon after tab changes, pointer exit and collapse
+  ---
+  duration_ms: 0.184292
+  type: 'test'
+  ...
+# Subtest: approved badge order keeps steps, original role captions and actionable saved figures
+ok 47 - approved badge order keeps steps, original role captions and actionable saved figures
+  ---
+  duration_ms: 0.447291
+  type: 'test'
+  ...
+# Subtest: Compact reads Define, Explore, Engage above Qualify, Decide in keyboard order
+ok 48 - Compact reads Define, Explore, Engage above Qualify, Decide in keyboard order
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: the orbit hosts the mounted specialist inside its own frame without duplicating badges or falcons
+ok 49 - the orbit hosts the mounted specialist inside its own frame without duplicating badges or falcons
+  ---
+  duration_ms: 1.025125
+  type: 'test'
+  ...
+# Subtest: connector geometry follows live badge bounds between the falcon and the compact rail
+ok 50 - connector geometry follows live badge bounds between the falcon and the compact rail
+  ---
+  duration_ms: 1.854083
+  type: 'test'
+  ...
+# Subtest: the transition has one falcon ring and keeps the original five routes
+ok 51 - the transition has one falcon ring and keeps the original five routes
+  ---
+  duration_ms: 0.484291
+  type: 'test'
+  ...
+# Subtest: both handoff badges retain hover lighting while only one connector is focused
+ok 52 - both handoff badges retain hover lighting while only one connector is focused
+  ---
+  duration_ms: 0.519416
+  type: 'test'
+  ...
+# Subtest: five specialist workspaces expose their own jobs; only commercial uses the offer-upload journey
+ok 53 - five specialist workspaces expose their own jobs; only commercial uses the offer-upload journey
+  ---
+  duration_ms: 5.7425
+  type: 'test'
+  ...
+# Subtest: agents start a new task separately from visible saved-case choices
+ok 54 - agents start a new task separately from visible saved-case choices
+  ---
+  duration_ms: 1.808666
+  type: 'test'
+  ...
+# Subtest: each redesigned launcher retains its task controls, examples and active saved-case continuation
+ok 55 - each redesigned launcher retains its task controls, examples and active saved-case continuation
+  ---
+  duration_ms: 10.796
+  type: 'test'
+  ...
+# Subtest: the saved shared frame retains every role tool and conversation controls
+ok 56 - the saved shared frame retains every role tool and conversation controls
+  ---
+  duration_ms: 8.985541
+  type: 'test'
+  ...
+# Subtest: research shows retained query and source while candidate claims remain unqualified
+ok 57 - research shows retained query and source while candidate claims remain unqualified
+  ---
+  duration_ms: 0.517833
+  type: 'test'
+  ...
+# Subtest: current source is locked while earlier approved versions remain byte-preserved
+ok 58 - current source is locked while earlier approved versions remain byte-preserved
+  ---
+  duration_ms: 1.718709
+  type: 'test'
+  ...
+# Subtest: qualification never presents earlier passed gates as a current assessment
+ok 59 - qualification never presents earlier passed gates as a current assessment
+  ---
+  duration_ms: 0.601791
+  type: 'test'
+  ...
+# Subtest: commercial review distinguishes buyer planning context from supplier facts
+ok 60 - commercial review distinguishes buyer planning context from supplier facts
+  ---
+  duration_ms: 2.422334
+  type: 'test'
+  ...
+# Subtest: buyer review adds assumptions without editing supplier currency or delivery evidence
+ok 61 - buyer review adds assumptions without editing supplier currency or delivery evidence
+  ---
+  duration_ms: 0.655041
+  type: 'test'
+  ...
+# Subtest: buyer assumption labels follow the offer into supplier, decision and portfolio views
+ok 62 - buyer assumption labels follow the offer into supplier, decision and portfolio views
+  ---
+  duration_ms: 5.801834
+  type: 'test'
+  ...
+# Subtest: research preserves incomplete outcomes, exact sources and usage without inventing a cost
+ok 63 - research preserves incomplete outcomes, exact sources and usage without inventing a cost
+  ---
+  duration_ms: 1.694291
+  type: 'test'
+  ...
+# Subtest: research conversation keeps region suggestions separate and exposes a reviewed media goal
+ok 64 - research conversation keeps region suggestions separate and exposes a reviewed media goal
+  ---
+  duration_ms: 0.373792
+  type: 'test'
+  ...
+# Subtest: revising a researched goal makes earlier findings review-only until another investigation
+ok 65 - revising a researched goal makes earlier findings review-only until another investigation
+  ---
+  duration_ms: 0.196958
+  type: 'test'
+  ...
+# Subtest: the purchasing requirement summary preserves minimum, maximum and inclusion rules
+ok 66 - the purchasing requirement summary preserves minimum, maximum and inclusion rules
+  ---
+  duration_ms: 0.257625
+  type: 'test'
+  ...
+# Subtest: the independent bundle contains every controlled source, style, asset and export
+ok 67 - the independent bundle contains every controlled source, style, asset and export
+  ---
+  duration_ms: 135.586041
+  type: 'test'
+  ...
+# Subtest: copied data retains the complete approved Master Proposal, five tabs and independent courses
+ok 68 - copied data retains the complete approved Master Proposal, five tabs and independent courses
+  ---
+  duration_ms: 46.734292
+  type: 'test'
+  ...
+# Subtest: active source lock includes the component core while preserving prior approved bytes
+ok 69 - active source lock includes the component core while preserving prior approved bytes
+  ---
+  duration_ms: 0.981958
+  type: 'test'
+  ...
+# Subtest: project entry and return preserve the originating case or Settings page
+ok 70 - project entry and return preserve the originating case or Settings page
+  ---
+  duration_ms: 0.413542
+  type: 'test'
+  ...
+# Subtest: entry loads only local project modules and the five active PDF targets are real exports
+ok 71 - entry loads only local project modules and the five active PDF targets are real exports
+  ---
+  duration_ms: 7.901584
+  type: 'test'
+  ...
+# Subtest: AI project frame has the same workspace destinations and current reference without changing documents
+ok 72 - AI project frame has the same workspace destinations and current reference without changing documents
+  ---
+  duration_ms: 3.289833
+  type: 'test'
+  ...
+# Subtest: current methods metadata matches the current master and component lock
+ok 73 - current methods metadata matches the current master and component lock
+  ---
+  duration_ms: 6.4495
+  type: 'test'
+  ...
+# Subtest: every specialist has a clear strength and inline current method in workspace and Settings
+ok 74 - every specialist has a clear strength and inline current method in workspace and Settings
+  ---
+  duration_ms: 4.701042
+  type: 'test'
+  ...
+# Subtest: formatted replies remain inert and support short paragraphs, emphasis and numbered questions
+ok 75 - formatted replies remain inert and support short paragraphs, emphasis and numbered questions
+  ---
+  duration_ms: 0.165083
+  type: 'test'
+  ...
+# Subtest: request motion is tied to fresh pending work; interrupted and stopped requests do not pretend to run
+ok 76 - request motion is tied to fresh pending work; interrupted and stopped requests do not pretend to run
+  ---
+  duration_ms: 15.209209
+  type: 'test'
+  ...
+# Subtest: failed replies, unavailable models, source citations and the existing allowance stay explicit
+ok 77 - failed replies, unavailable models, source citations and the existing allowance stay explicit
+  ---
+  duration_ms: 1.730083
+  type: 'test'
+  ...
+# Subtest: generic source inspection and reading position survive refresh without a modal or lost source
+ok 78 - generic source inspection and reading position survive refresh without a modal or lost source
+  ---
+  duration_ms: 2.636583
+  type: 'test'
+  ...
+# Subtest: temporary request status clears without overwriting a newly rendered saved state
+ok 79 - temporary request status clears without overwriting a newly rendered saved state
+  ---
+  duration_ms: 2.962458
+  type: 'test'
+  ...
+# Subtest: automatic collection form requires no archive location or JSON manifest
+ok 80 - automatic collection form requires no archive location or JSON manifest
+  ---
+  duration_ms: 0.830042
+  type: 'test'
+  ...
+# Subtest: automatic payload contains recipe and limits, never archive records
+ok 81 - automatic payload contains recipe and limits, never archive records
+  ---
+  duration_ms: 0.659083
+  type: 'test'
+  ...
+# Subtest: disabled live discovery and mismatched data class block before writes
+ok 82 - disabled live discovery and mismatched data class block before writes
+  ---
+  duration_ms: 0.212667
+  type: 'test'
+  ...
+# Subtest: saved selection is read-only, escaped and paged
+ok 83 - saved selection is read-only, escaped and paged
+  ---
+  duration_ms: 0.145542
+  type: 'test'
+  ...
+# Subtest: actual application submit reviews the automatic request before the API write
+ok 84 - actual application submit reviews the automatic request before the API write
+  ---
+  duration_ms: 2.587167
+  type: 'test'
+  ...
+# Subtest: case gap review uses the case-authorized endpoint and keeps private context outside the public job
+ok 85 - case gap review uses the case-authorized endpoint and keeps private context outside the public job
+  ---
+  duration_ms: 4.618375
+  type: 'test'
+  ...
+# Subtest: all workspace variants follow the selected identity while originals remain in badges, replies and the chooser
+ok 86 - all workspace variants follow the selected identity while originals remain in badges, replies and the chooser
+  ---
+  duration_ms: 4.8185
+  type: 'test'
+  ...
+# Subtest: every Horizon patch follows the chosen outfit and keeps the actual model separately inspectable
+ok 87 - every Horizon patch follows the chosen outfit and keeps the actual model separately inspectable
+  ---
+  duration_ms: 0.518542
+  type: 'test'
+  ...
+# Subtest: a general question shows reply preparation in every chat, never a guessed specialist task
+ok 88 - a general question shows reply preparation in every chat, never a guessed specialist task
+  ---
+  duration_ms: 3.594959
+  type: 'test'
+  ...
+# Subtest: research heading and saved trace name the recorded request and expose its actual query or URL
+ok 89 - research heading and saved trace name the recorded request and expose its actual query or URL
+  ---
+  duration_ms: 9.535208
+  type: 'test'
+  ...
+# Subtest: saved reply credit prefers its recorded model identity over a generic display label
+ok 90 - saved reply credit prefers its recorded model identity over a generic display label
+  ---
+  duration_ms: 0.538458
+  type: 'test'
+  ...
+# Subtest: a running research notice follows the actual action even if its earlier queue reason remains saved
+ok 91 - a running research notice follows the actual action even if its earlier queue reason remains saved
+  ---
+  duration_ms: 1.439708
+  type: 'test'
+  ...
+# Subtest: the case companions also take their patch colour from their existing clothing
+ok 92 - the case companions also take their patch colour from their existing clothing
+  ---
+  duration_ms: 0.108875
+  type: 'test'
+  ...
+# Subtest: saving retains hidden-section fields and uses the existing versioned endpoint
+ok 93 - saving retains hidden-section fields and uses the existing versioned endpoint
+  ---
+  duration_ms: 17.478166
+  type: 'test'
+  ...
+# Subtest: invalid fields in another section are revealed and reported before a write
+ok 94 - invalid fields in another section are revealed and reported before a write
+  ---
+  duration_ms: 0.376416
+  type: 'test'
+  ...
+# Subtest: a stale-version rejection preserves the draft and unlocks the same controls
+ok 95 - a stale-version rejection preserves the draft and unlocks the same controls
+  ---
+  duration_ms: 0.437458
+  type: 'test'
+  ...
+# Subtest: compact avatar editing keeps every existing choice and a role symbol without disclosures
+ok 96 - compact avatar editing keeps every existing choice and a role symbol without disclosures
+  ---
+  duration_ms: 0.224416
+  type: 'test'
+  ...
+# Subtest: closing a panel after the badge rerenders collapses and focuses the replacement trigger
+ok 97 - closing a panel after the badge rerenders collapses and focuses the replacement trigger
+  ---
+  duration_ms: 1.938208
+  type: 'test'
+  ...
+# Subtest: the application and portable signatures preserve the exact user-locked core pixels
+ok 98 - the application and portable signatures preserve the exact user-locked core pixels
+  ---
+  duration_ms: 11.584833
+  type: 'test'
+  ...
+# Subtest: the current brand authority agrees with the application font and preserved relief artwork
+ok 99 - the current brand authority agrees with the application font and preserved relief artwork
+  ---
+  duration_ms: 5.520291
+  type: 'test'
+  ...
+# Subtest: ring-free relief embeds the regenerated RGBA artwork unchanged and retains its alpha in both detail layers
+ok 100 - ring-free relief embeds the regenerated RGBA artwork unchanged and retains its alpha in both detail layers
+  ---
+  duration_ms: 3.333125
+  type: 'test'
+  ...
+# Subtest: both complete brand blocks expose an accessible Home link and decorative image
+ok 101 - both complete brand blocks expose an accessible Home link and decorative image
+  ---
+  duration_ms: 1.707042
+  type: 'test'
+  ...
+# Subtest: activating the brand returns from Settings to Command through existing navigation
+ok 102 - activating the brand returns from Settings to Command through existing navigation
+  ---
+  duration_ms: 2.864792
+  type: 'test'
+  ...
+# Subtest: brand navigation retains busy work and declined unsaved edits
+ok 103 - brand navigation retains busy work and declined unsaved edits
+  ---
+  duration_ms: 3.313958
+  type: 'test'
+  ...
+# Subtest: confirmed navigation uses the existing Home route
+ok 104 - confirmed navigation uses the existing Home route
+  ---
+  duration_ms: 2.625292
+  type: 'test'
+  ...
+# Subtest: modified and secondary clicks keep native link behavior
+ok 105 - modified and secondary clicks keep native link behavior
+  ---
+  duration_ms: 7.519417
+  type: 'test'
+  ...
+# Subtest: navigation and circle falcons share one light animation with the same timing and motion preferences
+ok 106 - navigation and circle falcons share one light animation with the same timing and motion preferences
+  ---
+  duration_ms: 0.487
+  type: 'test'
+  ...
+# Subtest: intake confirmation turns answers into requirements and preserves unknowns
+ok 107 - intake confirmation turns answers into requirements and preserves unknowns
+  ---
+  duration_ms: 0.952291
+  type: 'test'
+  ...
+# Subtest: case authority shows effective limits, version and sandbox recipient boundary
+ok 108 - case authority shows effective limits, version and sandbox recipient boundary
+  ---
+  duration_ms: 0.410791
+  type: 'test'
+  ...
+# Subtest: technical and academic pages distinguish recorded data from unrun studies
+ok 109 - technical and academic pages distinguish recorded data from unrun studies
+  ---
+  duration_ms: 1.190709
+  type: 'test'
+  ...
+# Subtest: buyer queue gives unresolved questions priority
+ok 110 - buyer queue gives unresolved questions priority
+  ---
+  duration_ms: 0.346584
+  type: 'test'
+  ...
+# Subtest: work and decision state stay separate
+ok 111 - work and decision state stay separate
+  ---
+  duration_ms: 0.082666
+  type: 'test'
+  ...
+# Subtest: stale decision is historical and never presented as comparable
+ok 112 - stale decision is historical and never presented as comparable
+  ---
+  duration_ms: 14.587
+  type: 'test'
+  ...
+# Subtest: queue ordering is deterministic by buyer need then recency
+ok 113 - queue ordering is deterministic by buyer need then recency
+  ---
+  duration_ms: 0.273792
+  type: 'test'
+  ...
+# Subtest: regional command presents recorded cases and the next real action
+ok 114 - regional command presents recorded cases and the next real action
+  ---
+  duration_ms: 2.739541
+  type: 'test'
+  ...
+# Subtest: recorded command does not turn a processing case into a live specialist claim
+ok 115 - recorded command does not turn a processing case into a live specialist claim
+  ---
+  duration_ms: 3.571291
+  type: 'test'
+  ...
+# Subtest: portfolio workspaces preserve source context and controlled empty states
+ok 116 - portfolio workspaces preserve source context and controlled empty states
+  ---
+  duration_ms: 2.852167
+  type: 'test'
+  ...
+# Subtest: portfolio polling ignores timestamp-only snapshots and detects business changes
+ok 117 - portfolio polling ignores timestamp-only snapshots and detects business changes
+  ---
+  duration_ms: 0.146333
+  type: 'test'
+  ...
+# Subtest: activity pagination timestamps do not restart Command but changed records do
+ok 118 - activity pagination timestamps do not restart Command but changed records do
+  ---
+  duration_ms: 0.115125
+  type: 'test'
+  ...
+# Subtest: regional command scenario exposes ten labelled illustrative cases
+ok 119 - regional command scenario exposes ten labelled illustrative cases
+  ---
+  duration_ms: 1.654458
+  type: 'test'
+  ...
+# Subtest: recorded cases remain the truthful default, including a load failure
+ok 120 - recorded cases remain the truthful default, including a load failure
+  ---
+  duration_ms: 0.364709
+  type: 'test'
+  ...
+# Subtest: regional command does not infer an emirate from a UAE-wide case
+ok 121 - regional command does not infer an emirate from a UAE-wide case
+  ---
+  duration_ms: 0.047375
+  type: 'test'
+  ...
+# Subtest: agent field derives assignments but does not infer live engagement
+ok 122 - agent field derives assignments but does not infer live engagement
+  ---
+  duration_ms: 0.059417
+  type: 'test'
+  ...
+# Subtest: requirement presentation prioritizes commercial facts without changing them
+ok 123 - requirement presentation prioritizes commercial facts without changing them
+  ---
+  duration_ms: 0.127166
+  type: 'test'
+  ...
+# Subtest: supplier focus uses current gates and does not invent an assessment
+ok 124 - supplier focus uses current gates and does not invent an assessment
+  ---
+  duration_ms: 0.084875
+  type: 'test'
+  ...
+# Subtest: evidence register separates attention, current and historical records
+ok 125 - evidence register separates attention, current and historical records
+  ---
+  duration_ms: 1.643042
+  type: 'test'
+  ...
+# Subtest: comparison presents recorded offer economics without market claims
+ok 126 - comparison presents recorded offer economics without market claims
+  ---
+  duration_ms: 0.224584
+  type: 'test'
+  ...
+# Subtest: journey records only stages supported by saved case artifacts
+ok 127 - journey records only stages supported by saved case artifacts
+  ---
+  duration_ms: 0.359333
+  type: 'test'
+  ...
+# Subtest: a current decision package activates the recorded Decide stage
+ok 128 - a current decision package activates the recorded Decide stage
+  ---
+  duration_ms: 0.197833
+  type: 'test'
+  ...
+# Subtest: a manually uploaded offer does not complete other agents
+ok 129 - a manually uploaded offer does not complete other agents
+  ---
+  duration_ms: 0.37525
+  type: 'test'
+  ...
+# Subtest: completion requires actual search, resolved checks and communication
+ok 130 - completion requires actual search, resolved checks and communication
+  ---
+  duration_ms: 0.143667
+  type: 'test'
+  ...
+# Subtest: case motion connects buyer outcome, supplier field and commercial outcome
+ok 131 - case motion connects buyer outcome, supplier field and commercial outcome
+  ---
+  duration_ms: 0.112584
+  type: 'test'
+  ...
+# Subtest: case desk presents one next step beside the current brief
+ok 132 - case desk presents one next step beside the current brief
+  ---
+  duration_ms: 1.471125
+  type: 'test'
+  ...
+# Subtest: case records expose direct paths to ACC, activity, agents and permitted knowledge
+ok 133 - case records expose direct paths to ACC, activity, agents and permitted knowledge
+  ---
+  duration_ms: 0.452916
+  type: 'test'
+  ...
+# Subtest: case counts use latest offers per supplier, not quotation revisions
+ok 134 - case counts use latest offers per supplier, not quotation revisions
+  ---
+  duration_ms: 0.10425
+  type: 'test'
+  ...
+# Subtest: case animation requires confirmed role, processing and a fresh execution lease
+ok 135 - case animation requires confirmed role, processing and a fresh execution lease
+  ---
+  duration_ms: 0.130125
+  type: 'test'
+  ...
+# Subtest: case journey respects the chosen portraits and role-symbol preference
+ok 136 - case journey respects the chosen portraits and role-symbol preference
+  ---
+  duration_ms: 0.076833
+  type: 'test'
+  ...
+# Subtest: case overview retains editable brief, limits, writing and history controls
+ok 137 - case overview retains editable brief, limits, writing and history controls
+  ---
+  duration_ms: 0.320041
+  type: 'test'
+  ...
+# Subtest: zero through many cases show at most five and disclose the exact remaining count
+ok 138 - zero through many cases show at most five and disclose the exact remaining count
+  ---
+  duration_ms: 0.841667
+  type: 'test'
+  ...
+# Subtest: Show more and Show less preserve saved order and current-case selection
+ok 139 - Show more and Show less preserve saved order and current-case selection
+  ---
+  duration_ms: 0.468625
+  type: 'test'
+  ...
+# Subtest: refresh retains requested expansion while five or fewer hide the unneeded control
+ok 140 - refresh retains requested expansion while five or fewer hide the unneeded control
+  ---
+  duration_ms: 0.133292
+  type: 'test'
+  ...
+# Subtest: relocated case navigation retains real statuses and escaped titles and IDs
+ok 141 - relocated case navigation retains real statuses and escaped titles and IDs
+  ---
+  duration_ms: 0.169208
+  type: 'test'
+  ...
+# Subtest: New sourcing request remains visible on Command, specialist and portfolio pages
+ok 142 - New sourcing request remains visible on Command, specialist and portfolio pages
+  ---
+  duration_ms: 1.490375
+  type: 'test'
+  ...
+# Subtest: Current cases has accessible disclosure in Command and is absent from shared navigation
+ok 143 - Current cases has accessible disclosure in Command and is absent from shared navigation
+  ---
+  duration_ms: 4.219625
+  type: 'test'
+  ...
+# Subtest: Current cases retains the full saved list beside the region-filtered map
+ok 144 - Current cases retains the full saved list beside the region-filtered map
+  ---
+  duration_ms: 2.374625
+  type: 'test'
+  ...
+# Subtest: Enter submits every chat composer once through the existing validated submit path
+ok 145 - Enter submits every chat composer once through the existing validated submit path
+  ---
+  duration_ms: 0.728
+  type: 'test'
+  ...
+# Subtest: newline, input composition, shortcuts, non-chat fields and held Enter do not send
+ok 146 - newline, input composition, shortcuts, non-chat fields and held Enter do not send
+  ---
+  duration_ms: 0.145792
+  type: 'test'
+  ...
+# Subtest: busy, disabled and invalid composers cannot send
+ok 147 - busy, disabled and invalid composers cannot send
+  ---
+  duration_ms: 0.157833
+  type: 'test'
+  ...
+# Subtest: avatar images are passive and only the small icon is an editing control
+ok 148 - avatar images are passive and only the small icon is an editing control
+  ---
+  duration_ms: 0.473541
+  type: 'test'
+  ...
+# Subtest: the chosen portrait follows each agent into its header, replies and real pending request
+ok 149 - the chosen portrait follows each agent into its header, replies and real pending request
+  ---
+  duration_ms: 15.330125
+  type: 'test'
+  ...
+# Subtest: typing has three dots and an honest label, with no simulated reasoning or unsafe markup
+ok 150 - typing has three dots and an honest label, with no simulated reasoning or unsafe markup
+  ---
+  duration_ms: 0.198417
+  type: 'test'
+  ...
+# Subtest: K2 attribution uses the chosen Horizon patch without claiming a connection when unavailable
+ok 151 - K2 attribution uses the chosen Horizon patch without claiming a connection when unavailable
+  ---
+  duration_ms: 0.137625
+  type: 'test'
+  ...
+# Subtest: failed research is visibly attention rather than a misleading saved state
+ok 152 - failed research is visibly attention rather than a misleading saved state
+  ---
+  duration_ms: 0.155833
+  type: 'test'
+  ...
+# Subtest: saved K2 replies keep quiet attribution and their saved timestamp
+ok 153 - saved K2 replies keep quiet attribution and their saved timestamp
+  ---
+  duration_ms: 0.335667
+  type: 'test'
+  ...
+# Subtest: reply attribution is quiet while the header retains its model patch
+ok 154 - reply attribution is quiet while the header retains its model patch
+  ---
+  duration_ms: 0.339833
+  type: 'test'
+  ...
+# Subtest: first visit explains the case and five direct agents without invented work
+ok 155 - first visit explains the case and five direct agents without invented work
+  ---
+  duration_ms: 2.489375
+  type: 'test'
+  ...
+# Subtest: current cases replace attention rows, preserve saved order and escape case names
+ok 156 - current cases replace attention rows, preserve saved order and escape case names
+  ---
+  duration_ms: 1.362833
+  type: 'test'
+  ...
+# Subtest: both map views retain all seven region choices and use distinct accessible IDs
+ok 157 - both map views retain all seven region choices and use distinct accessible IDs
+  ---
+  duration_ms: 0.854417
+  type: 'test'
+  ...
+# Subtest: failed loading cannot masquerade as a successful first visit
+ok 158 - failed loading cannot masquerade as a successful first visit
+  ---
+  duration_ms: 0.346416
+  type: 'test'
+  ...
+# Subtest: brand predecessor is preserved and viewer changes retain controlled source integrity
+ok 159 - brand predecessor is preserved and viewer changes retain controlled source integrity
+  ---
+  duration_ms: 1.081541
+  type: 'test'
+  ...
+# Subtest: compact activity preserves case destinations, full context and exact timestamp metadata
+ok 160 - compact activity preserves case destinations, full context and exact timestamp metadata
+  ---
+  duration_ms: 11.790833
+  type: 'test'
+  ...
+# Subtest: activity keeps missing or malformed times unknown and retains a bounded recent list
+ok 161 - activity keeps missing or malformed times unknown and retains a bounded recent list
+  ---
+  duration_ms: 0.54825
+  type: 'test'
+  ...
+# Subtest: map flight is explicit, bounded and suppressed by reduced motion
+ok 162 - map flight is explicit, bounded and suppressed by reduced motion
+  ---
+  duration_ms: 1.212459
+  type: 'test'
+  ...
+# Subtest: expanded map keeps complete details and plays flight frames only in the active map
+ok 163 - expanded map keeps complete details and plays flight frames only in the active map
+  ---
+  duration_ms: 0.635209
+  type: 'test'
+  ...
+# Subtest: map details show known single-case counts and saved assignments without claiming live execution
+ok 164 - map details show known single-case counts and saved assignments without claiming live execution
+  ---
+  duration_ms: 1.031667
+  type: 'test'
+  ...
+# Subtest: scanner overlays geography without blocking input and retains its original sweep rhythm
+ok 165 - scanner overlays geography without blocking input and retains its original sweep rhythm
+  ---
+  duration_ms: 0.358542
+  type: 'test'
+  ...
+# Subtest: halo stagger survives the important animation override in both map views
+ok 166 - halo stagger survives the important animation override in both map views
+  ---
+  duration_ms: 1.584709
+  type: 'test'
+  ...
+# Subtest: current-case rows retain quoted titles and honest saved work metadata
+ok 167 - current-case rows retain quoted titles and honest saved work metadata
+  ---
+  duration_ms: 0.333
+  type: 'test'
+  ...
+# Subtest: map label alignment honors the existing end anchor at tall desktop sizes
+ok 168 - map label alignment honors the existing end anchor at tall desktop sizes
+  ---
+  duration_ms: 0.314125
+  type: 'test'
+  ...
+# Subtest: overview replaces the duplicate strip and keeps portfolio counts when the region changes
+ok 169 - overview replaces the duplicate strip and keeps portfolio counts when the region changes
+  ---
+  duration_ms: 3.378875
+  type: 'test'
+  ...
+# Subtest: 38 real flight poses preserve original art and use one unchanged flight duration
+ok 170 - 38 real flight poses preserve original art and use one unchanged flight duration
+  ---
+  duration_ms: 8.219333
+  type: 'test'
+  ...
+# Subtest: Command and all four portfolio pages mount the same accessible toolbar
+ok 171 - Command and all four portfolio pages mount the same accessible toolbar
+  ---
+  duration_ms: 3.772167
+  type: 'test'
+  ...
+# Subtest: inline specialists retain Command search; scenario remains illustrative only
+ok 172 - inline specialists retain Command search; scenario remains illustrative only
+  ---
+  duration_ms: 3.637208
+  type: 'test'
+  ...
+# Subtest: search in an expanded saved conversation keeps both the case link and search scope in its URL
+ok 173 - search in an expanded saved conversation keeps both the case link and search scope in its URL
+  ---
+  duration_ms: 2.73075
+  type: 'test'
+  ...
+# Subtest: active search mode hides unrelated overview through a single explicit state
+ok 174 - active search mode hides unrelated overview through a single explicit state
+  ---
+  duration_ms: 0.331041
+  type: 'test'
+  ...
+# Subtest: pending, failed and successful empty reads remain distinct
+ok 175 - pending, failed and successful empty reads remain distinct
+  ---
+  duration_ms: 0.421166
+  type: 'test'
+  ...
+# Subtest: typing debounces saved reads; submit runs immediately and cancels timer
+ok 176 - typing debounces saved reads; submit runs immediately and cancels timer
+  ---
+  duration_ms: 0.156416
+  type: 'test'
+  ...
+# Subtest: an old reply is rejected immediately on typing, before the debounce fires
+ok 177 - an old reply is rejected immediately on typing, before the debounce fires
+  ---
+  duration_ms: 0.138333
+  type: 'test'
+  ...
+# Subtest: clearing immediately invalidates an in-flight reply and restores idle state
+ok 178 - clearing immediately invalidates an in-flight reply and restores idle state
+  ---
+  duration_ms: 0.169125
+  type: 'test'
+  ...
+# Subtest: filter changes invalidate an old reply even when transport ignores cancellation
+ok 179 - filter changes invalidate an old reply even when transport ignores cancellation
+  ---
+  duration_ms: 0.358333
+  type: 'test'
+  ...
+# Subtest: a later response wins when replies resolve in reverse order
+ok 180 - a later response wins when replies resolve in reverse order
+  ---
+  duration_ms: 0.337541
+  type: 'test'
+  ...
+# Subtest: navigation cancellation prevents late reads updating the next view
+ok 181 - navigation cancellation prevents late reads updating the next view
+  ---
+  duration_ms: 0.122541
+  type: 'test'
+  ...
+# Subtest: failed new queries discard prior results and explicit retry recovers
+ok 182 - failed new queries discard prior results and explicit retry recovers
+  ---
+  duration_ms: 0.109291
+  type: 'test'
+  ...
+# Subtest: deadline settles a stalled read, aborts transport and permits retry
+ok 183 - deadline settles a stalled read, aborts transport and permits retry
+  ---
+  duration_ms: 0.11225
+  type: 'test'
+  ...
+# Subtest: length validation uses trimmed NFC Unicode code points consistently
+ok 184 - length validation uses trimmed NFC Unicode code points consistently
+  ---
+  duration_ms: 0.198
+  type: 'test'
+  ...
+# Subtest: query and explicit scope restore while Command legacy map URLs migrate safely
+ok 185 - query and explicit scope restore while Command legacy map URLs migrate safely
+  ---
+  duration_ms: 4.057083
+  type: 'test'
+  ...
+# Subtest: continuation appends exact results and reports truthful loaded/total counts
+ok 186 - continuation appends exact results and reports truthful loaded/total counts
+  ---
+  duration_ms: 0.553583
+  type: 'test'
+  ...
+# Subtest: changed-data continuation clears misleading old pages and requests refresh
+ok 187 - changed-data continuation clears misleading old pages and requests refresh
+  ---
+  duration_ms: 0.115125
+  type: 'test'
+  ...
+# Subtest: transient continuation failure retains the same-query first page and can retry
+ok 188 - transient continuation failure retains the same-query first page and can retry
+  ---
+  duration_ms: 0.110292
+  type: 'test'
+  ...
+# Subtest: duplicate or incompatible continuation is rejected instead of silently merging
+ok 189 - duplicate or incompatible continuation is rejected instead of silently merging
+  ---
+  duration_ms: 0.162833
+  type: 'test'
+  ...
+# Subtest: malformed and wrong-scope responses fail visibly rather than inventing no results
+ok 190 - malformed and wrong-scope responses fail visibly rather than inventing no results
+  ---
+  duration_ms: 0.104334
+  type: 'test'
+  ...
+# Subtest: source identity, expiry, support and unknown validity survive the shared renderer
+ok 191 - source identity, expiry, support and unknown validity survive the shared renderer
+  ---
+  duration_ms: 0.080291
+  type: 'test'
+  ...
+# Subtest: fixture no-result wording identifies its data class
+ok 192 - fixture no-result wording identifies its data class
+  ---
+  duration_ms: 0.031083
+  type: 'test'
+  ...
+# Subtest: all exact record types validate against the loaded authorized case
+ok 193 - all exact record types validate against the loaded authorized case
+  ---
+  duration_ms: 0.076584
+  type: 'test'
+  ...
+# Subtest: stale, missing, mismatched and cross-case targets never choose a replacement
+ok 194 - stale, missing, mismatched and cross-case targets never choose a replacement
+  ---
+  duration_ms: 0.638458
+  type: 'test'
+  ...
+# Subtest: exact record URLs parse consistently and conflicting targets are rejected
+ok 195 - exact record URLs parse consistently and conflicting targets are rejected
+  ---
+  duration_ms: 0.200709
+  type: 'test'
+  ...
+# Subtest: Cases overview performs one shared summary/list read
+ok 196 - Cases overview performs one shared summary/list read
+  ---
+  duration_ms: 2.719666
+  type: 'test'
+  ...
+# Subtest: late overview read cannot replace an active search
+ok 197 - late overview read cannot replace an active search
+  ---
+  duration_ms: 1.747334
+  type: 'test'
+  ...
+# Subtest: explicit missing supplier renders an unavailable state rather than a different supplier
+ok 198 - explicit missing supplier renders an unavailable state rather than a different supplier
+  ---
+  duration_ms: 0.249625
+  type: 'test'
+  ...
+# Subtest: saved search precedes the compact overview and specialists without duplicating counts or actions
+ok 199 - saved search precedes the compact overview and specialists without duplicating counts or actions
+  ---
+  duration_ms: 0.73775
+  type: 'test'
+  ...
+# Subtest: shared search keeps its scope explanation in linked contextual help
+ok 200 - shared search keeps its scope explanation in linked contextual help
+  ---
+  duration_ms: 0.182042
+  type: 'test'
+  ...
+# Subtest: authority edits preserve declared TCO and explicitly accept a zero budget
+ok 201 - authority edits preserve declared TCO and explicitly accept a zero budget
+  ---
+  duration_ms: 19.431708
+  type: 'test'
+  ...
+# Subtest: comparison exposes weighted contributions and lifecycle source links
+ok 202 - comparison exposes weighted contributions and lifecycle source links
+  ---
+  duration_ms: 10.337083
+  type: 'test'
+  ...
+# Subtest: uncertain spending exposes a buyer reconciliation using reviewed billing evidence
+ok 203 - uncertain spending exposes a buyer reconciliation using reviewed billing evidence
+  ---
+  duration_ms: 0.268375
+  type: 'test'
+  ...
+# Subtest: all five saved reply paths use bubbles, passive selected portraits and a single labelled send control
+ok 204 - all five saved reply paths use bubbles, passive selected portraits and a single labelled send control
+  ---
+  duration_ms: 16.685333
+  type: 'test'
+  ...
+# Subtest: disabled composers preserve validation, safe prefills and the submit arrow
+ok 205 - disabled composers preserve validation, safe prefills and the submit arrow
+  ---
+  duration_ms: 0.13025
+  type: 'test'
+  ...
+# Subtest: input grows with content, caps its height and shrinks again without touching other fields
+ok 206 - input grows with content, caps its height and shrinks again without touching other fields
+  ---
+  duration_ms: 0.077833
+  type: 'test'
+  ...
+# Subtest: new arrivals animate once; opening a conversation or refreshing saved history does not
+ok 207 - new arrivals animate once; opening a conversation or refreshing saved history does not
+  ---
+  duration_ms: 0.136583
+  type: 'test'
+  ...
+# Subtest: pending and failed bubbles keep honest state and source/stale checks remain actionable
+ok 208 - pending and failed bubbles keep honest state and source/stale checks remain actionable
+  ---
+  duration_ms: 0.292417
+  type: 'test'
+  ...
+# Subtest: supplier-specific messages retain visible supplier context outside the bubble
+ok 209 - supplier-specific messages retain visible supplier context outside the bubble
+  ---
+  duration_ms: 0.07725
+  type: 'test'
+  ...
+# Subtest: all five agents group work by case and put unused cases in a closed inline picker
+ok 210 - all five agents group work by case and put unused cases in a closed inline picker
+  ---
+  duration_ms: 14.262584
+  type: 'test'
+  ...
+# Subtest: pending, interrupted, failed and stopped conversations keep different truthful states
+ok 211 - pending, interrupted, failed and stopped conversations keep different truthful states
+  ---
+  duration_ms: 0.325583
+  type: 'test'
+  ...
+# Subtest: conversations, outputs and handovers collapse to one truthful row per case
+ok 212 - conversations, outputs and handovers collapse to one truthful row per case
+  ---
+  duration_ms: 3.050375
+  type: 'test'
+  ...
+# Subtest: compact case listings use structured columns and icons for the retained work
+ok 213 - compact case listings use structured columns and icons for the retained work
+  ---
+  duration_ms: 1.993167
+  type: 'test'
+  ...
+# Subtest: Connections is rendered once in the hero immediately after the avatar for each specialist
+ok 214 - Connections is rendered once in the hero immediately after the avatar for each specialist
+  ---
+  duration_ms: 0.398541
+  type: 'test'
+  ...
+# Subtest: routine lobby guidance uses unique accessible help while connection and work states stay visible
+ok 215 - routine lobby guidance uses unique accessible help while connection and work states stay visible
+  ---
+  duration_ms: 2.252541
+  type: 'test'
+  ...
+# Subtest: new-conversation guidance stays in contextual help and required inputs and errors stay in the form
+ok 216 - new-conversation guidance stays in contextual help and required inputs and errors stay in the form
+  ---
+  duration_ms: 0.415875
+  type: 'test'
+  ...
+# Subtest: tools come before setup and technical architecture, with saved history last
+ok 217 - tools come before setup and technical architecture, with saved history last
+  ---
+  duration_ms: 2.437917
+  type: 'test'
+  ...
+# Subtest: architecture describes current business and technical boundaries rather than inferred model power
+ok 218 - architecture describes current business and technical boundaries rather than inferred model power
+  ---
+  duration_ms: 0.763417
+  type: 'test'
+  ...
+# Subtest: local conversation filtering keeps role-specific query state and shows empty results
+ok 219 - local conversation filtering keeps role-specific query state and shows empty results
+  ---
+  duration_ms: 2.817875
+  type: 'test'
+  ...
+# Subtest: workspace shortcuts reveal their section without changing saved work or making a request
+ok 220 - workspace shortcuts reveal their section without changing saved work or making a request
+  ---
+  duration_ms: 4.612792
+  type: 'test'
+  ...
+# Subtest: brief proposals reveal the editor for review without confirming a new requirement version
+ok 221 - brief proposals reveal the editor for review without confirming a new requirement version
+  ---
+  duration_ms: 2.534209
+  type: 'test'
+  ...
+# Subtest: returning from Settings restores the agent chooser or unsent new conversation
+ok 222 - returning from Settings restores the agent chooser or unsent new conversation
+  ---
+  duration_ms: 3.911584
+  type: 'test'
+  ...
+# Subtest: setup preserves the real working limits, explicit unknowns and existing controls
+ok 223 - setup preserves the real working limits, explicit unknowns and existing controls
+  ---
+  duration_ms: 0.445875
+  type: 'test'
+  ...
+# Subtest: case rows retain factual area, time, one action and escaped titles
+ok 224 - case rows retain factual area, time, one action and escaped titles
+  ---
+  duration_ms: 0.796958
+  type: 'test'
+  ...
+# Subtest: new inline method targets remain reachable without opening a disclosure
+ok 225 - new inline method targets remain reachable without opening a disclosure
+  ---
+  duration_ms: 0.970166
+  type: 'test'
+  ...
+# Subtest: handover, direct starts and saved jobs retain distinct case-linked meanings
+ok 226 - handover, direct starts and saved jobs retain distinct case-linked meanings
+  ---
+  duration_ms: 0.367666
+  type: 'test'
+  ...
+# Subtest: empty dashboards keep their helpful sections when a cleared search is restored
+ok 227 - empty dashboards keep their helpful sections when a cleared search is restored
+  ---
+  duration_ms: 0.88325
+  type: 'test'
+  ...
+# Subtest: saved jobs open their retained output and disclose older context without editable purchasing controls
+ok 228 - saved jobs open their retained output and disclose older context without editable purchasing controls
+  ---
+  duration_ms: 0.30425
+  type: 'test'
+  ...
+# Subtest: an inspected saved job checks current context again when the case refreshes
+ok 229 - an inspected saved job checks current context again when the case refreshes
+  ---
+  duration_ms: 4.751667
+  type: 'test'
+  ...
+# Subtest: new conversation expands below the unchanged specialist hero for all five roles
+ok 230 - new conversation expands below the unchanged specialist hero for all five roles
+  ---
+  duration_ms: 0.8525
+  type: 'test'
+  ...
+# Subtest: saved outputs move inside their case and retain all original output IDs
+ok 231 - saved outputs move inside their case and retain all original output IDs
+  ---
+  duration_ms: 1.306834
+  type: 'test'
+  ...
+# Subtest: case work and inline picker each limit cases to five, regardless of output count
+ok 232 - case work and inline picker each limit cases to five, regardless of output count
+  ---
+  duration_ms: 9.783583
+  type: 'test'
+  ...
+# Subtest: case grouping preserves inputs and sorts attention before active and saved work
+ok 233 - case grouping preserves inputs and sorts attention before active and saved work
+  ---
+  duration_ms: 8.457834
+  type: 'test'
+  ...
+# Subtest: all five roles use the approved rail hierarchy while current persona and role-specific connections remain intact
+ok 234 - all five roles use the approved rail hierarchy while current persona and role-specific connections remain intact
+  ---
+  duration_ms: 0.44225
+  type: 'test'
+  ...
+# Subtest: all 157 template fields use unchanged names and keyboard help
+ok 235 - all 157 template fields use unchanged names and keyboard help
+  ---
+  duration_ms: 3.467667
+  type: 'test'
+  ...
+# Subtest: prices stay exact strings and edited references discard stale bindings
+ok 236 - prices stay exact strings and edited references discard stale bindings
+  ---
+  duration_ms: 0.4715
+  type: 'test'
+  ...
+# Subtest: readers inspect without edit controls; fixture state and escaping remain visible
+ok 237 - readers inspect without edit controls; fixture state and escaping remain visible
+  ---
+  duration_ms: 0.241834
+  type: 'test'
+  ...
+# Subtest: late directory reads cannot mix record types or overwrite a newer selection
+ok 238 - late directory reads cannot mix record types or overwrite a newer selection
+  ---
+  duration_ms: 0.829417
+  type: 'test'
+  ...
+# Subtest: navigation and fixture changes fence earlier replies; failed reads clear cached private detail
+ok 239 - navigation and fixture changes fence earlier replies; failed reads clear cached private detail
+  ---
+  duration_ms: 0.775417
+  type: 'test'
+  ...
+# Subtest: directory writes serialize and late reads cannot unlock an active write
+ok 240 - directory writes serialize and late reads cannot unlock an active write
+  ---
+  duration_ms: 0.459792
+  type: 'test'
+  ...
+# Subtest: superseded knowledge stays inspectable with an explicit research exclusion
+ok 241 - superseded knowledge stays inspectable with an explicit research exclusion
+  ---
+  duration_ms: 0.168292
+  type: 'test'
+  ...
+# Subtest: an unspecified access scope remains visibly pending even without a broken reference
+ok 242 - an unspecified access scope remains visibly pending even without a broken reference
+  ---
+  duration_ms: 0.066
+  type: 'test'
+  ...
+# Subtest: current discovery architecture has valid local artifact links and five explicit live gates
+ok 243 - current discovery architecture has valid local artifact links and five explicit live gates
+  ---
+  duration_ms: 2.483833
+  type: 'test'
+  ...
+# Subtest: only four current concept views change while eight preserved views keep their exact bytes
+ok 244 - only four current concept views change while eight preserved views keep their exact bytes
+  ---
+  duration_ms: 4.879417
+  type: 'test'
+  ...
+# Subtest: current operator instructions require no manual archive selection or individual job launch
+ok 245 - current operator instructions require no manual archive selection or individual job launch
+  ---
+  duration_ms: 0.442084
+  type: 'test'
+  ...
+# Subtest: expanding work details retains unsaved requirements and dirty state
+ok 246 - expanding work details retains unsaved requirements and dirty state
+  ---
+  duration_ms: 5.417791
+  type: 'test'
+  ...
+# Subtest: an unrelated action cannot refresh away another unsaved form
+ok 247 - an unrelated action cannot refresh away another unsaved form
+  ---
+  duration_ms: 2.56875
+  type: 'test'
+  ...
+# Subtest: a submitted editor is locked while saving and its previous disabled states return
+ok 248 - a submitted editor is locked while saving and its previous disabled states return
+  ---
+  duration_ms: 2.651834
+  type: 'test'
+  ...
+# Subtest: a late refresh cannot replace the case opened after it started
+ok 249 - a late refresh cannot replace the case opened after it started
+  ---
+  duration_ms: 1.908375
+  type: 'test'
+  ...
+# Subtest: an old malformed currency cannot crash the comparison view
+ok 250 - an old malformed currency cannot crash the comparison view
+  ---
+  duration_ms: 11.09825
+  type: 'test'
+  ...
+# Subtest: editing while a case loads cancels navigation and retains the current case
+ok 251 - editing while a case loads cancels navigation and retains the current case
+  ---
+  duration_ms: 2.424792
+  type: 'test'
+  ...
+# Subtest: opening working limits reveals enclosing disclosures without replacing unsaved inputs
+ok 252 - opening working limits reveals enclosing disclosures without replacing unsaved inputs
+  ---
+  duration_ms: 5.08525
+  type: 'test'
+  ...
+# Subtest: expanding recorded work opens its disclosure and leaves the brief untouched
+ok 253 - expanding recorded work opens its disclosure and leaves the brief untouched
+  ---
+  duration_ms: 2.314417
+  type: 'test'
+  ...
+# Subtest: existing Connected services exposes finite builds only to eligible operators and escapes failures
+ok 254 - existing Connected services exposes finite builds only to eligible operators and escapes failures
+  ---
+  duration_ms: 1.714667
+  type: 'test'
+  ...
+# Subtest: configuration draft retains BM25 unless an explicit retrieval edit is supplied
+ok 255 - configuration draft retains BM25 unless an explicit retrieval edit is supplied
+  ---
+  duration_ms: 0.141583
+  type: 'test'
+  ...
+# Subtest: research receipt shows actual method and escaped fallback without inventing successful hybrid
+ok 256 - research receipt shows actual method and escaped fallback without inventing successful hybrid
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: both outer sidebars name the same generated drawing without changing navigation labels
+ok 257 - both outer sidebars name the same generated drawing without changing navigation labels
+  ---
+  duration_ms: 1.099208
+  type: 'test'
+  ...
+# Subtest: all five badges, setup sections and workspace sections use fresh IDs for each drawing
+ok 258 - all five badges, setup sections and workspace sections use fresh IDs for each drawing
+  ---
+  duration_ms: 2.417166
+  type: 'test'
+  ...
+# Subtest: conversation choices preserve the saved case action and escaped title with a message symbol
+ok 259 - conversation choices preserve the saved case action and escaped title with a message symbol
+  ---
+  duration_ms: 16.555584
+  type: 'test'
+  ...
+# Subtest: click gestures run in capture without delaying the native action; disabled, quiet and Orbit plug controls remain still
+ok 260 - click gestures run in capture without delaying the native action; disabled, quiet and Orbit plug controls remain still
+  ---
+  duration_ms: 0.287875
+  type: 'test'
+  ...
+# Subtest: all thirty approved symbols select bounded independent drawings from the unchanged RGBA atlas
+ok 261 - all thirty approved symbols select bounded independent drawings from the unchanged RGBA atlas
+  ---
+  duration_ms: 1.315
+  type: 'test'
+  ...
+# Subtest: repeated icons have independent color filters and retain transparent source alpha
+ok 262 - repeated icons have independent color filters and retain transparent source alpha
+  ---
+  duration_ms: 0.493334
+  type: 'test'
+  ...
+# Subtest: named symbols reject unsupported names and sizes and escape accessible captions
+ok 263 - named symbols reject unsupported names and sizes and escape accessible captions
+  ---
+  duration_ms: 0.210375
+  type: 'test'
+  ...
+# Subtest: all 30 catalog drawings play one bounded gesture and return to rest
+ok 264 - all 30 catalog drawings play one bounded gesture and return to rest
+  ---
+  duration_ms: 2.124083
+  type: 'test'
+  ...
+# Subtest: accent gestures move their drawn part while keeping the main drawing still
+ok 265 - accent gestures move their drawn part while keeping the main drawing still
+  ---
+  duration_ms: 0.095916
+  type: 'test'
+  ...
+# Subtest: rapid replay cancels the old gesture without its completion ending the new one
+ok 266 - rapid replay cancels the old gesture without its completion ending the new one
+  ---
+  duration_ms: 0.119417
+  type: 'test'
+  ...
+# Subtest: each quiet preference suppresses every gesture and cancels an active replay
+ok 267 - each quiet preference suppresses every gesture and cancels an active replay
+  ---
+  duration_ms: 0.179583
+  type: 'test'
+  ...
+# Subtest: unsupported names cannot start an unrelated animation
+ok 268 - unsupported names cannot start an unrelated animation
+  ---
+  duration_ms: 0.176667
+  type: 'test'
+  ...
+# Subtest: each agent expands inside the shared agents canvas with one collapse action and no modal shell
+ok 269 - each agent expands inside the shared agents canvas with one collapse action and no modal shell
+  ---
+  duration_ms: 16.828708
+  type: 'test'
+  ...
+# Subtest: inline lobby and saved conversations retain the Command header and shared search
+ok 270 - inline lobby and saved conversations retain the Command header and shared search
+  ---
+  duration_ms: 2.267708
+  type: 'test'
+  ...
+# Subtest: search updates the mounted Command host while a saved agent conversation is open
+ok 271 - search updates the mounted Command host while a saved agent conversation is open
+  ---
+  duration_ms: 0.625333
+  type: 'test'
+  ...
+# Subtest: collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading
+ok 272 - collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading
+  ---
+  duration_ms: 0.692167
+  type: 'test'
+  ...
+# Subtest: the current specialist badge and navigation preserve the open form, scroll position and saved-case view
+ok 273 - the current specialist badge and navigation preserve the open form, scroll position and saved-case view
+  ---
+  duration_ms: 0.493667
+  type: 'test'
+  ...
+# Subtest: the simplified start form restores its unsent request for each specialist
+ok 274 - the simplified start form restores its unsent request for each specialist
+  ---
+  duration_ms: 1.827875
+  type: 'test'
+  ...
+# Subtest: opening the case picker closes the start form, preserves its draft and restores focus
+ok 275 - opening the case picker closes the start form, preserves its draft and restores focus
+  ---
+  duration_ms: 0.719541
+  type: 'test'
+  ...
+# Subtest: opening a case moves its existing node below the shared hero without creating another host
+ok 276 - opening a case moves its existing node below the shared hero without creating another host
+  ---
+  duration_ms: 0.886167
+  type: 'test'
+  ...
+# Subtest: saved-output clicks inspect only an output belonging to the current case and specialist
+ok 277 - saved-output clicks inspect only an output belonging to the current case and specialist
+  ---
+  duration_ms: 0.7905
+  type: 'test'
+  ...
+# Subtest: full-roster badges open a journal while condensed badges switch within the saved case
+ok 278 - full-roster badges open a journal while condensed badges switch within the saved case
+  ---
+  duration_ms: 5.34525
+  type: 'test'
+  ...
+# Subtest: the saved-conversation switcher keeps the current role and opens another role in the same case
+ok 279 - the saved-conversation switcher keeps the current role and opens another role in the same case
+  ---
+  duration_ms: 0.602333
+  type: 'test'
+  ...
+# Subtest: workspace reveal scrolls once when needed, respects reduced motion and keeps visible tab changes still
+ok 280 - workspace reveal scrolls once when needed, respects reduced motion and keeps visible tab changes still
+  ---
+  duration_ms: 0.490125
+  type: 'test'
+  ...
+# Subtest: opening a workspace reveals the condensed badge row and workspace together
+ok 281 - opening a workspace reveals the condensed badge row and workspace together
+  ---
+  duration_ms: 0.403625
+  type: 'test'
+  ...
+# Subtest: condensed badge switching saves the current start draft and respects the navigation guard
+ok 282 - condensed badge switching saves the current start draft and respects the navigation guard
+  ---
+  duration_ms: 0.464291
+  type: 'test'
+  ...
+# Subtest: live badges travel through the original board before the incoming workspace opens
+ok 283 - live badges travel through the original board before the incoming workspace opens
+  ---
+  duration_ms: 1.545083
+  type: 'test'
+  ...
+# Subtest: an interrupted fold restores the live canvas and still opens the requested specialist
+ok 284 - an interrupted fold restores the live canvas and still opens the requested specialist
+  ---
+  duration_ms: 0.53475
+  type: 'test'
+  ...
+# Subtest: all five opening labels and themes stay present through panel replacement and clear on completion or cancellation
+ok 285 - all five opening labels and themes stay present through panel replacement and clear on completion or cancellation
+  ---
+  duration_ms: 5.434875
+  type: 'test'
+  ...
+# Subtest: superseded navigation cancels the held board without replacing the current workspace
+ok 286 - superseded navigation cancels the held board without replacing the current workspace
+  ---
+  duration_ms: 0.472959
+  type: 'test'
+  ...
+# Subtest: collapse returns to visible saved-search results when the roster is hidden by an active search
+ok 287 - collapse returns to visible saved-search results when the roster is hidden by an active search
+  ---
+  duration_ms: 0.406209
+  type: 'test'
+  ...
+# Subtest: new-conversation toggle only replaces the composer slot and restores draft and focus without scrolling
+ok 288 - new-conversation toggle only replaces the composer slot and restores draft and focus without scrolling
+  ---
+  duration_ms: 0.545459
+  type: 'test'
+  ...
+# Subtest: going up to the roster preserves the workspace, selected case and unsent composer
+ok 289 - going up to the roster preserves the workspace, selected case and unsent composer
+  ---
+  duration_ms: 0.437167
+  type: 'test'
+  ...
+# Subtest: new composer corrects sticky overlap while keeping the masthead visually in place
+ok 290 - new composer corrects sticky overlap while keeping the masthead visually in place
+  ---
+  duration_ms: 0.40025
+  type: 'test'
+  ...
+# Subtest: show more and search include retained items beyond five without losing the collapsed limit
+ok 291 - show more and search include retained items beyond five without losing the collapsed limit
+  ---
+  duration_ms: 0.494917
+  type: 'test'
+  ...
+# Subtest: resuming a specialist from the roster preserves the mounted draft, selected case and edit state
+ok 292 - resuming a specialist from the roster preserves the mounted draft, selected case and edit state
+  ---
+  duration_ms: 1.358334
+  type: 'test'
+  ...
+# Subtest: the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace
+ok 293 - the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace
+  ---
+  duration_ms: 12.595667
+  type: 'test'
+  ...
+# Subtest: returning from a saved case to the journal keeps the navigation guard and reveals the same canvas
+ok 294 - returning from a saved case to the journal keeps the navigation guard and reveals the same canvas
+  ---
+  duration_ms: 0.712667
+  type: 'test'
+  ...
+# Subtest: figures inspect in place without navigating, discarding edits or loading authority
+ok 295 - figures inspect in place without navigating, discarding edits or loading authority
+  ---
+  duration_ms: 0.521625
+  type: 'test'
+  ...
+# Subtest: stale legacy figures state cannot hide the mounted workspace
+ok 296 - stale legacy figures state cannot hide the mounted workspace
+  ---
+  duration_ms: 0.43525
+  type: 'test'
+  ...
+# Subtest: qualification shows its own current checks without a commercial decision
+ok 297 - qualification shows its own current checks without a commercial decision
+  ---
+  duration_ms: 1.964208
+  type: 'test'
+  ...
+# Subtest: saved answers remain visible after all questions are resolved
+ok 298 - saved answers remain visible after all questions are resolved
+  ---
+  duration_ms: 0.563042
+  type: 'test'
+  ...
+# Subtest: Command sees independent research and opens its workspace
+ok 299 - Command sees independent research and opens its workspace
+  ---
+  duration_ms: 0.283417
+  type: 'test'
+  ...
+# Subtest: case journey and supplier fit reflect independent current qualification
+ok 300 - case journey and supplier fit reflect independent current qualification
+  ---
+  duration_ms: 1.638084
+  type: 'test'
+  ...
+# Subtest: Settings reports running scope rather than silently substituting recorded policy
+ok 301 - Settings reports running scope rather than silently substituting recorded policy
+  ---
+  duration_ms: 0.762584
+  type: 'test'
+  ...
+# Subtest: source title and metadata identify the same current authority
+ok 302 - source title and metadata identify the same current authority
+  ---
+  duration_ms: 0.254792
+  type: 'test'
+  ...
+# Subtest: configuration review leaves released category and jurisdiction read-only
+ok 303 - configuration review leaves released category and jurisdiction read-only
+  ---
+  duration_ms: 0.391042
+  type: 'test'
+  ...
+# Subtest: normal entry shows introduction, with an explicit last-workspace opt-out
+ok 304 - normal entry shows introduction, with an explicit last-workspace opt-out
+  ---
+  duration_ms: 0.584667
+  type: 'test'
+  ...
+# Subtest: direct workspaces, agent tasks and cases keep their requested destinations
+ok 305 - direct workspaces, agent tasks and cases keep their requested destinations
+  ---
+  duration_ms: 0.17925
+  type: 'test'
+  ...
+# Subtest: Go enters Command in the same application, retaining cases and browser history
+ok 306 - Go enters Command in the same application, retaining cases and browser history
+  ---
+  duration_ms: 10.876792
+  type: 'test'
+  ...
+# Subtest: opening introduction respects busy work and unsaved case guards
+ok 307 - opening introduction respects busy work and unsaved case guards
+  ---
+  duration_ms: 3.812
+  type: 'test'
+  ...
+# Subtest: introduction offers the approved overview and a native same-origin Go link
+ok 308 - introduction offers the approved overview and a native same-origin Go link
+  ---
+  duration_ms: 0.205208
+  type: 'test'
+  ...
+# Subtest: the moon saves the existing appearance preference and synchronizes shared controls
+ok 309 - the moon saves the existing appearance preference and synchronizes shared controls
+  ---
+  duration_ms: 0.968833
+  type: 'test'
+  ...
+# Subtest: a failed appearance save retains the current theme and releases the moon control
+ok 310 - a failed appearance save retains the current theme and releases the moon control
+  ---
+  duration_ms: 0.900916
+  type: 'test'
+  ...
+# Subtest: the moon does not change preferences during busy work or unsaved edits
+ok 311 - the moon does not change preferences during busy work or unsaved edits
+  ---
+  duration_ms: 2.301291
+  type: 'test'
+  ...
+# Subtest: cold flight waits for every decoded frame before its clock starts
+ok 312 - cold flight waits for every decoded frame before its clock starts
+  ---
+  duration_ms: 1.456209
+  type: 'test'
+  ...
+# Subtest: a filter or data refresh resumes the complete flight at its elapsed time
+ok 313 - a filter or data refresh resumes the complete flight at its elapsed time
+  ---
+  duration_ms: 1.153583
+  type: 'test'
+  ...
+# Subtest: outdated frame decoding cannot start a removed view or a superseded Replay
+ok 314 - outdated frame decoding cannot start a removed view or a superseded Replay
+  ---
+  duration_ms: 0.563667
+  type: 'test'
+  ...
+# Subtest: reduced motion cancels pending flight; a failed asset does not freeze a pose
+ok 315 - reduced motion cancels pending flight; a failed asset does not freeze a pose
+  ---
+  duration_ms: 0.282667
+  type: 'test'
+  ...
+# Subtest: completion fallback and expired refresh remove transient layers
+ok 316 - completion fallback and expired refresh remove transient layers
+  ---
+  duration_ms: 0.901875
+  type: 'test'
+  ...
+# Subtest: resize rejects corrupt storage and uses the approved shorter starting height
+ok 317 - resize rejects corrupt storage and uses the approved shorter starting height
+  ---
+  duration_ms: 0.417666
+  type: 'test'
+  ...
+# Subtest: the shorter map keeps its width and restores saved enlargement above the new starting height
+ok 318 - the shorter map keeps its width and restores saved enlargement above the new starting height
+  ---
+  duration_ms: 0.0995
+  type: 'test'
+  ...
+# Subtest: maximum map preserves usable work width and has no empty added height
+ok 319 - maximum map preserves usable work width and has no empty added height
+  ---
+  duration_ms: 0.061
+  type: 'test'
+  ...
+# Subtest: pointer resize captures drag, clamps minima and maxima, and saves on cancel
+ok 320 - pointer resize captures drag, clamps minima and maxima, and saves on cancel
+  ---
+  duration_ms: 0.709292
+  type: 'test'
+  ...
+# Subtest: keyboard resize persists through rebuild; Home restores the shorter starting size
+ok 321 - keyboard resize persists through rebuild; Home restores the shorter starting size
+  ---
+  duration_ms: 0.460875
+  type: 'test'
+  ...
+# Subtest: refresh preserves the map reveal clock and phases for both map views
+ok 322 - refresh preserves the map reveal clock and phases for both map views
+  ---
+  duration_ms: 0.3045
+  type: 'test'
+  ...
+# Subtest: map camera shares zoom, clamps bounds, survives rebuild and Full map resets both views
+ok 323 - map camera shares zoom, clamps bounds, survives rebuild and Full map resets both views
+  ---
+  duration_ms: 0.592709
+  type: 'test'
+  ...
+# Subtest: map drag suppresses accidental selection; clicks, cancellation and specialist buttons stay usable
+ok 324 - map drag suppresses accidental selection; clicks, cancellation and specialist buttons stay usable
+  ---
+  duration_ms: 0.166708
+  type: 'test'
+  ...
+# Subtest: map keyboard leaves child controls alone; plain scrolling works and modifier-wheel zoom anchors at pointer
+ok 325 - map keyboard leaves child controls alone; plain scrolling works and modifier-wheel zoom anchors at pointer
+  ---
+  duration_ms: 0.103
+  type: 'test'
+  ...
+# Subtest: keyboard-focused map destinations are brought into view while zoomed
+ok 326 - keyboard-focused map destinations are brought into view while zoomed
+  ---
+  duration_ms: 0.080916
+  type: 'test'
+  ...
+# Subtest: a lost response retries the same review and reuses its completed result
+ok 327 - a lost response retries the same review and reuses its completed result
+  ---
+  duration_ms: 3.68475
+  type: 'test'
+  ...
+# Subtest: a browser reload restores retained inputs and retries with the same key
+ok 328 - a browser reload restores retained inputs and retries with the same key
+  ---
+  duration_ms: 2.987292
+  type: 'test'
+  ...
+# Subtest: changed supplier_id cannot silently replay an older review
+ok 329 - changed supplier_id cannot silently replay an older review
+  ---
+  duration_ms: 2.016083
+  type: 'test'
+  ...
+# Subtest: changed document_id cannot silently replay an older review
+ok 330 - changed document_id cannot silently replay an older review
+  ---
+  duration_ms: 0.97425
+  type: 'test'
+  ...
+# Subtest: changed instruction cannot silently replay an older review
+ok 331 - changed instruction cannot silently replay an older review
+  ---
+  duration_ms: 3.077791
+  type: 'test'
+  ...
+# Subtest: choosing a new file requires a deliberate fresh review before uploading
+ok 332 - choosing a new file requires a deliberate fresh review before uploading
+  ---
+  duration_ms: 0.979458
+  type: 'test'
+  ...
+# Subtest: a deliberate fresh review gets a new key and uses the changed inputs
+ok 333 - a deliberate fresh review gets a new key and uses the changed inputs
+  ---
+  duration_ms: 0.90475
+  type: 'test'
+  ...
+# Subtest: cancelling a fresh review leaves the old key and work untouched
+ok 334 - cancelling a fresh review leaves the old key and work untouched
+  ---
+  duration_ms: 1.846375
+  type: 'test'
+  ...
+# Subtest: failed and interrupted reviews retain their keys until a deliberate fresh attempt
+ok 335 - failed and interrupted reviews retain their keys until a deliberate fresh attempt
+  ---
+  duration_ms: 1.158833
+  type: 'test'
+  ...
+# Subtest: a second submit while a request is pending cannot start more work
+ok 336 - a second submit while a request is pending cannot start more work
+  ---
+  duration_ms: 0.983583
+  type: 'test'
+  ...
+# Subtest: new supplier and uploaded document identifiers are retained for a retry
+ok 337 - new supplier and uploaded document identifiers are retained for a retry
+  ---
+  duration_ms: 2.6725
+  type: 'test'
+  ...
+# Subtest: unavailable storage during read stops work before a provider request
+ok 338 - unavailable storage during read stops work before a provider request
+  ---
+  duration_ms: 2.883542
+  type: 'test'
+  ...
+# Subtest: unavailable storage during write stops work before a provider request
+ok 339 - unavailable storage during write stops work before a provider request
+  ---
+  duration_ms: 1.028209
+  type: 'test'
+  ...
+# Subtest: corrupt browser data needs an explicit fresh review rather than silently changing keys
+ok 340 - corrupt browser data needs an explicit fresh review rather than silently changing keys
+  ---
+  duration_ms: 1.542791
+  type: 'test'
+  ...
+# Subtest: different cases retain independent review attempts
+ok 341 - different cases retain independent review attempts
+  ---
+  duration_ms: 2.215542
+  type: 'test'
+  ...
+# Subtest: the fresh review control is explicit and remains disabled for a stopped case
+ok 342 - the fresh review control is explicit and remains disabled for a stopped case
+  ---
+  duration_ms: 1.324583
+  type: 'test'
+  ...
+# Subtest: rows retain stable references and category names below artwork; one fold opens inline
+ok 343 - rows retain stable references and category names below artwork; one fold opens inline
+  ---
+  duration_ms: 11.623875
+  type: 'test'
+  ...
+# Subtest: missing categories and logos stay explicit, and record text is escaped
+ok 344 - missing categories and logos stay explicit, and record text is escaped
+  ---
+  duration_ms: 0.404
+  type: 'test'
+  ...
+# Subtest: declining navigation preserves the existing fold and makes no read
+ok 345 - declining navigation preserves the existing fold and makes no read
+  ---
+  duration_ms: 0.720208
+  type: 'test'
+  ...
+# Subtest: late row reads cannot overwrite the newly selected record
+ok 346 - late row reads cannot overwrite the newly selected record
+  ---
+  duration_ms: 0.3995
+  type: 'test'
+  ...
+# Subtest: read failures keep the row open with an honest error
+ok 347 - read failures keep the row open with an honest error
+  ---
+  duration_ms: 0.288667
+  type: 'test'
+  ...
+# Subtest: Settings has the reviewed hierarchy, contextual help and real category controls
+ok 348 - Settings has the reviewed hierarchy, contextual help and real category controls
+  ---
+  duration_ms: 1.737167
+  type: 'test'
+  ...
+# Subtest: category actions open the existing controlled Settings dialog
+ok 349 - category actions open the existing controlled Settings dialog
+  ---
+  duration_ms: 2.150417
+  type: 'test'
+  ...
+# Subtest: project preferences admit only the three approved palettes and valid presentation choices
+ok 350 - project preferences admit only the three approved palettes and valid presentation choices
+  ---
+  duration_ms: 0.642792
+  type: 'test'
+  ...
+# Subtest: palette swap and System mode affect only presentation, with OS reduced motion taking priority
+ok 351 - palette swap and System mode affect only presentation, with OS reduced motion taking priority
+  ---
+  duration_ms: 0.162125
+  type: 'test'
+  ...
+# Subtest: a short request has a stable conversation and useful summary without blank coverage
+ok 352 - a short request has a stable conversation and useful summary without blank coverage
+  ---
+  duration_ms: 3.261417
+  type: 'test'
+  ...
+# Subtest: saved prose is readable and model-supplied markup remains inert
+ok 353 - saved prose is readable and model-supplied markup remains inert
+  ---
+  duration_ms: 0.327125
+  type: 'test'
+  ...
+# Subtest: research steps display recorded actions rather than invented reasoning or progress percentages
+ok 354 - research steps display recorded actions rather than invented reasoning or progress percentages
+  ---
+  duration_ms: 21.417667
+  type: 'test'
+  ...
+# Subtest: paused research with a request still finishing blocks goal edits and manual searches
+ok 355 - paused research with a request still finishing blocks goal edits and manual searches
+  ---
+  duration_ms: 0.368375
+  type: 'test'
+  ...
+# Subtest: saved findings carry sources; stopped and revised findings cannot be handed off
+ok 356 - saved findings carry sources; stopped and revised findings cannot be handed off
+  ---
+  duration_ms: 0.803583
+  type: 'test'
+  ...
+# Subtest: case headers retain task context without repeating the five-agent switcher
+ok 357 - case headers retain task context without repeating the five-agent switcher
+  ---
+  duration_ms: 0.243458
+  type: 'test'
+  ...
+# Subtest: refresh retains the reading position and inline source instead of jumping to the latest turn
+ok 358 - refresh retains the reading position and inline source instead of jumping to the latest turn
+  ---
+  duration_ms: 2.642916
+  type: 'test'
+  ...
+# Subtest: a reader at the end follows new turns; an unsaved detail form survives remount
+ok 359 - a reader at the end follows new turns; an unsaved detail form survives remount
+  ---
+  duration_ms: 3.985
+  type: 'test'
+  ...
+# Subtest: research motion obeys quiet mode and system reduced motion and uses shared role colours
+ok 360 - research motion obeys quiet mode and system reduced motion and uses shared role colours
+  ---
+  duration_ms: 0.53275
+  type: 'test'
+  ...
+# Subtest: final review is a recorded evidence check rather than another planning action
+ok 361 - final review is a recorded evidence check rather than another planning action
+  ---
+  duration_ms: 0.266291
+  type: 'test'
+  ...
+# Subtest: main concepts and agent instructions reflect final current controls
+ok 362 - main concepts and agent instructions reflect final current controls
+  ---
+  duration_ms: 4.469
+  type: 'test'
+  ...
+# Subtest: both evidence forms expose a source date without inventing a default
+ok 363 - both evidence forms expose a source date without inventing a default
+  ---
+  duration_ms: 0.860209
+  type: 'test'
+  ...
+# Subtest: an old recorded resolution is visibly awaiting review
+ok 364 - an old recorded resolution is visibly awaiting review
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: saving either evidence form sends the chosen observation date or an explicit unknown
+ok 365 - saving either evidence form sends the chosen observation date or an explicit unknown
+  ---
+  duration_ms: 6.048208
+  type: 'test'
+  ...
+# Subtest: architecture has both saved responses and four reserved explanation slots
+ok 366 - architecture has both saved responses and four reserved explanation slots
+  ---
+  duration_ms: 0.425416
+  type: 'test'
+  ...
+# Subtest: research displays dated internal evidence and claim-specific unknowns safely
+ok 367 - research displays dated internal evidence and claim-specific unknowns safely
+  ---
+  duration_ms: 0.328834
+  type: 'test'
+  ...
+# Subtest: active, changed and stopped research cannot link answers
+ok 368 - active, changed and stopped research cannot link answers
+  ---
+  duration_ms: 0.105042
+  type: 'test'
+  ...
+# Subtest: Outreach displays only the selected supplier questions and flags old briefs
+ok 369 - Outreach displays only the selected supplier questions and flags old briefs
+  ---
+  duration_ms: 3.00275
+  type: 'test'
+  ...
+# Subtest: current methods reference and preserved predecessor match their source lock
+ok 370 - current methods reference and preserved predecessor match their source lock
+  ---
+  duration_ms: 1.139833
+  type: 'test'
+  ...
+# Subtest: saving and Outreach require current complete review while answer linking stays available
+ok 371 - saving and Outreach require current complete review while answer linking stays available
+  ---
+  duration_ms: 0.374041
+  type: 'test'
+  ...
+# Subtest: receipt distinguishes zero matches from a disabled search and shows the next owner
+ok 372 - receipt distinguishes zero matches from a disabled search and shows the next owner
+  ---
+  duration_ms: 0.557041
+  type: 'test'
+  ...
+# Subtest: stale receipts disable collection review and dynamic content is escaped
+ok 373 - stale receipts disable collection review and dynamic content is escaped
+  ---
+  duration_ms: 0.777584
+  type: 'test'
+  ...
+# Subtest: legacy investigations have no fabricated order display
+ok 374 - legacy investigations have no fabricated order display
+  ---
+  duration_ms: 0.072792
+  type: 'test'
+  ...
+# Subtest: missing record history hides the previous case: supplier=missing
+ok 375 - missing record history hides the previous case: supplier=missing
+  ---
+  duration_ms: 4.115709
+  type: 'test'
+  ...
+# Subtest: missing record history hides the previous case: supplier=s2&quotation=missing
+ok 376 - missing record history hides the previous case: supplier=s2&quotation=missing
+  ---
+  duration_ms: 0.612708
+  type: 'test'
+  ...
+# Subtest: missing record history hides the previous case: supplier=s2&message=missing
+ok 377 - missing record history hides the previous case: supplier=s2&message=missing
+  ---
+  duration_ms: 1.620458
+  type: 'test'
+  ...
+# Subtest: missing record history hides the previous case: evidence=missing
+ok 378 - missing record history hides the previous case: evidence=missing
+  ---
+  duration_ms: 0.6015
+  type: 'test'
+  ...
+# Subtest: conflicting target parsing stays inside the navigation error boundary
+ok 379 - conflicting target parsing stays inside the navigation error boundary
+  ---
+  duration_ms: 0.586708
+  type: 'test'
+  ...
+# Subtest: missing, revoked or failed destination has a bounded state: Case not found
+ok 380 - missing, revoked or failed destination has a bounded state: Case not found
+  ---
+  duration_ms: 0.480916
+  type: 'test'
+  ...
+# Subtest: missing, revoked or failed destination has a bounded state: Permission denied
+ok 381 - missing, revoked or failed destination has a bounded state: Permission denied
+  ---
+  duration_ms: 0.427
+  type: 'test'
+  ...
+# Subtest: missing, revoked or failed destination has a bounded state: Saved-record server unavailable
+ok 382 - missing, revoked or failed destination has a bounded state: Saved-record server unavailable
+  ---
+  duration_ms: 0.410041
+  type: 'test'
+  ...
+# Subtest: late destination failure cannot hide a newer view
+ok 383 - late destination failure cannot hide a newer view
+  ---
+  duration_ms: 2.448042
+  type: 'test'
+  ...
+# Subtest: edits started during a failing history load survive with the old case URL restored
+ok 384 - edits started during a failing history load survive with the old case URL restored
+  ---
+  duration_ms: 0.863125
+  type: 'test'
+  ...
+# Subtest: edits started during a successful history load also restore the old URL
+ok 385 - edits started during a successful history load also restore the old URL
+  ---
+  duration_ms: 0.554708
+  type: 'test'
+  ...
+# Subtest: boot and Back/Forward both use the guarded destination loader
+ok 386 - boot and Back/Forward both use the guarded destination loader
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: all shared edge-whitespace samples normalize identically and preserve internal characters
+ok 387 - all shared edge-whitespace samples normalize identically and preserve internal characters
+  ---
+  duration_ms: 0.164667
+  type: 'test'
+  ...
+# Subtest: pasted NEXT LINE and BOM queries accept canonical server replies
+ok 388 - pasted NEXT LINE and BOM queries accept canonical server replies
+  ---
+  duration_ms: 0.359583
+  type: 'test'
+  ...
+# Subtest: source inspector follows the same UTC instant, boundary and unknown rules as search
+ok 389 - source inspector follows the same UTC instant, boundary and unknown rules as search
+  ---
+  duration_ms: 0.370708
+  type: 'test'
+  ...
+# Subtest: whitespace-only queries keep the normal overview visible on every mount
+ok 390 - whitespace-only queries keep the normal overview visible on every mount
+  ---
+  duration_ms: 12.569833
+  type: 'test'
+  ...
+# Subtest: unreadable legacy validity stays inspectable and UTC legacy display matches its warning
+ok 391 - unreadable legacy validity stays inspectable and UTC legacy display matches its warning
+  ---
+  duration_ms: 9.653208
+  type: 'test'
+  ...
+# Subtest: evidence register remains renderable before opening a legacy malformed source
+ok 392 - evidence register remains renderable before opening a legacy malformed source
+  ---
+  duration_ms: 0.397375
+  type: 'test'
+  ...
+# Subtest: a slow navigation save cannot overwrite a subsequent display choice
+ok 393 - a slow navigation save cannot overwrite a subsequent display choice
+  ---
+  duration_ms: 6.091125
+  type: 'test'
+  ...
+# Subtest: a rejected save retains the last applied choices and does not block reset
+ok 394 - a rejected save retains the last applied choices and does not block reset
+  ---
+  duration_ms: 3.977458
+  type: 'test'
+  ...
+# Subtest: system reduced motion remains effective when the personal switch is off
+ok 395 - system reduced motion remains effective when the personal switch is off
+  ---
+  duration_ms: 0.917917
+  type: 'test'
+  ...
+# Subtest: connection screens distinguish replay and sandbox from a live adapter
+ok 396 - connection screens distinguish replay and sandbox from a live adapter
+  ---
+  duration_ms: 1.192208
+  type: 'test'
+  ...
+# Subtest: boot cache applies saved reading size and reduced motion before the first paint
+ok 397 - boot cache applies saved reading size and reduced motion before the first paint
+  ---
+  duration_ms: 0.513208
+  type: 'test'
+  ...
+# Subtest: document viewer preferences style the controls without recoloring academic pages
+ok 398 - document viewer preferences style the controls without recoloring academic pages
+  ---
+  duration_ms: 0.411917
+  type: 'test'
+  ...
+# Subtest: Command appearance opens the shared reference dialog while Settings retains the profile choices
+ok 399 - Command appearance opens the shared reference dialog while Settings retains the profile choices
+  ---
+  duration_ms: 0.945125
+  type: 'test'
+  ...
+# Subtest: Command preference save holds controls while pending and preserves state after failure
+ok 400 - Command preference save holds controls while pending and preserves state after failure
+  ---
+  duration_ms: 4.399
+  type: 'test'
+  ...
+# Subtest: all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+ok 401 - all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+  ---
+  duration_ms: 2.459459
+  type: 'test'
+  ...
+# Subtest: Settings reads respect independent responsibilities; admin has no trace/research authority
+ok 402 - Settings reads respect independent responsibilities; admin has no trace/research authority
+  ---
+  duration_ms: 1.230708
+  type: 'test'
+  ...
+# Subtest: configuration payload changes only approved editable fields and preserves external gates
+ok 403 - configuration payload changes only approved editable fields and preserves external gates
+  ---
+  duration_ms: 0.12675
+  type: 'test'
+  ...
+# Subtest: run payload uses server allowlist, seed zero and optional exact IDs
+ok 404 - run payload uses server allowlist, seed zero and optional exact IDs
+  ---
+  duration_ms: 0.190667
+  type: 'test'
+  ...
+# Subtest: task pages show saved preferences, complete evidence and no simulated connection controls
+ok 405 - task pages show saved preferences, complete evidence and no simulated connection controls
+  ---
+  duration_ms: 3.761959
+  type: 'test'
+  ...
+# Subtest: each page renders separately without long hidden forms; dialogs perform one reviewed operation
+ok 406 - each page renders separately without long hidden forms; dialogs perform one reviewed operation
+  ---
+  duration_ms: 5.8295
+  type: 'test'
+  ...
+# Subtest: trace retains recorded zeros, missing measurements and protected recovery role
+ok 407 - trace retains recorded zeros, missing measurements and protected recovery role
+  ---
+  duration_ms: 0.374583
+  type: 'test'
+  ...
+# Subtest: academic denial omits approval and execution controls; error text is escaped
+ok 408 - academic denial omits approval and execution controls; error text is escaped
+  ---
+  duration_ms: 0.749833
+  type: 'test'
+  ...
+# Subtest: source definition matches protected Master bytes, responsibilities, exact question and protocol
+ok 409 - source definition matches protected Master bytes, responsibilities, exact question and protocol
+  ---
+  duration_ms: 0.897625
+  type: 'test'
+  ...
+# Subtest: Market Research explanation is inline, access-controlled and separates current behavior from proposals
+ok 410 - Market Research explanation is inline, access-controlled and separates current behavior from proposals
+  ---
+  duration_ms: 1.430542
+  type: 'test'
+  ...
+# Subtest: expanding Market Research preserves navigation and unsaved state without calling the API
+ok 411 - expanding Market Research preserves navigation and unsaved state without calling the API
+  ---
+  duration_ms: 3.331042
+  type: 'test'
+  ...
+# Subtest: standalone research explains the locked design with reviewed location and conversation-led entry
+ok 412 - standalone research explains the locked design with reviewed location and conversation-led entry
+  ---
+  duration_ms: 1.634292
+  type: 'test'
+  ...
+# Subtest: Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+ok 413 - Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+  ---
+  duration_ms: 26.594625
+  type: 'test'
+  ...
+# Subtest: owned supplier controls show usage and review increases without resetting allowance
+ok 414 - owned supplier controls show usage and review increases without resetting allowance
+  ---
+  duration_ms: 0.450708
+  type: 'test'
+  ...
+# Subtest: invalid source configuration JSON stays in the form with a visible error and no write
+ok 415 - invalid source configuration JSON stays in the form with a visible error and no write
+  ---
+  duration_ms: 2.608208
+  type: 'test'
+  ...
+# Subtest: sidebar changes only layout, retains drafts and synchronizes both accessible toggles
+ok 416 - sidebar changes only layout, retains drafts and synchronizes both accessible toggles
+  ---
+  duration_ms: 3.970917
+  type: 'test'
+  ...
+# Subtest: unavailable storage keeps the requested session layout and explains the save failure
+ok 417 - unavailable storage keeps the requested session layout and explains the save failure
+  ---
+  duration_ms: 2.415334
+  type: 'test'
+  ...
+# Subtest: Settings search shortcut expands and focuses the existing input without changing workspace
+ok 418 - Settings search shortcut expands and focuses the existing input without changing workspace
+  ---
+  duration_ms: 0.880709
+  type: 'test'
+  ...
+# Subtest: sidebar preference applies before paint but never enters document viewer scope
+ok 419 - sidebar preference applies before paint but never enters document viewer scope
+  ---
+  duration_ms: 0.750667
+  type: 'test'
+  ...
+# Subtest: icon navigation retains full labels, titles, permission indicators and real destinations
+ok 420 - icon navigation retains full labels, titles, permission indicators and real destinations
+  ---
+  duration_ms: 1.026708
+  type: 'test'
+  ...
+# Subtest: counts exceed Number/SQLite boundaries without losing a digit
+ok 421 - counts exceed Number/SQLite boundaries without losing a digit
+  ---
+  duration_ms: 8.857875
+  type: 'test'
+  ...
+# Subtest: unknown-only and known-zero subtotals remain different
+ok 422 - unknown-only and known-zero subtotals remain different
+  ---
+  duration_ms: 0.102917
+  type: 'test'
+  ...
+# Subtest: unsafe or malformed counts never silently become zero or rounded integers
+ok 423 - unsafe or malformed counts never silently become zero or rounded integers
+  ---
+  duration_ms: 0.280959
+  type: 'test'
+  ...
+# Subtest: UI details, full titles and grouped subtotals stay exact
+ok 424 - UI details, full titles and grouped subtotals stay exact
+  ---
+  duration_ms: 4.446
+  type: 'test'
+  ...
+# Subtest: CSV retains exact decimal strings and unknown coverage
+ok 425 - CSV retains exact decimal strings and unknown coverage
+  ---
+  duration_ms: 0.578417
+  type: 'test'
+  ...
+# Subtest: bad numeric payload renders unavailable and export refuses it
+ok 426 - bad numeric payload renders unavailable and export refuses it
+  ---
+  duration_ms: 0.604834
+  type: 'test'
+  ...
+# Subtest: other existing token displays consume decimal strings without rounding
+ok 427 - other existing token displays consume decimal strings without rounding
+  ---
+  duration_ms: 1.099792
+  type: 'test'
+  ...
+# Subtest: real totals cover all pages; unknown output and absent retries stay explicit
+ok 428 - real totals cover all pages; unknown output and absent retries stay explicit
+  ---
+  duration_ms: 13.141833
+  type: 'test'
+  ...
+# Subtest: selected portraits, role symbols and outfit themes reuse existing preferences
+ok 429 - selected portraits, role symbols and outfit themes reuse existing preferences
+  ---
+  duration_ms: 1.240166
+  type: 'test'
+  ...
+# Subtest: unattributed count uses scoped aggregates across pages and stays separate from unknown tokens
+ok 430 - unattributed count uses scoped aggregates across pages and stays separate from unknown tokens
+  ---
+  duration_ms: 1.091583
+  type: 'test'
+  ...
+# Subtest: zero unattributed count remains explicit and recovered labels identify their evidence
+ok 431 - zero unattributed count remains explicit and recovered labels identify their evidence
+  ---
+  duration_ms: 1.031875
+  type: 'test'
+  ...
+# Subtest: untrusted metadata is escaped and malformed old dates do not break the view
+ok 432 - untrusted metadata is escaped and malformed old dates do not break the view
+  ---
+  duration_ms: 0.516542
+  type: 'test'
+  ...
+# Subtest: errors never claim zero usage, loading never invents records, empty history is honest
+ok 433 - errors never claim zero usage, loading never invents records, empty history is honest
+  ---
+  duration_ms: 0.796875
+  type: 'test'
+  ...
+# Subtest: retry lineage and detail close work without inventing success
+ok 434 - retry lineage and detail close work without inventing success
+  ---
+  duration_ms: 1.560917
+  type: 'test'
+  ...
+# Subtest: usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+ok 435 - usage uses existing trace roles, works without administration snapshot and remains reachable in every shell
+  ---
+  duration_ms: 2.052458
+  type: 'test'
+  ...
+# Subtest: peer workspace retains the role gate and selected appearance without a Settings shell
+ok 436 - peer workspace retains the role gate and selected appearance without a Settings shell
+  ---
+  duration_ms: 1.385917
+  type: 'test'
+  ...
+# Subtest: normal and legacy entry open the main shell with canonical links and case scope
+ok 437 - normal and legacy entry open the main shell with canonical links and case scope
+  ---
+  duration_ms: 4.706375
+  type: 'test'
+  ...
+# Subtest: busy and unsaved work guards prevent usage navigation and reads
+ok 438 - busy and unsaved work guards prevent usage navigation and reads
+  ---
+  duration_ms: 1.285667
+  type: 'test'
+  ...
+# Subtest: unattributed filter requests the existing null-agent scope and resets pagination
+ok 439 - unattributed filter requests the existing null-agent scope and resets pagination
+  ---
+  duration_ms: 2.487708
+  type: 'test'
+  ...
+# Subtest: a late usage reply cannot replace another workspace or a newer usage request
+ok 440 - a late usage reply cannot replace another workspace or a newer usage request
+  ---
+  duration_ms: 1.805583
+  type: 'test'
+  ...
+# Subtest: summary export contains totals and coverage only, preserving unknown usage
+ok 441 - summary export contains totals and coverage only, preserving unknown usage
+  ---
+  duration_ms: 0.137041
+  type: 'test'
+  ...
+# Subtest: accounting receipt metadata and pending recovery are visible without changing token unknowns
+ok 442 - accounting receipt metadata and pending recovery are visible without changing token unknowns
+  ---
+  duration_ms: 1.473541
+  type: 'test'
+  ...
+# Subtest: confirmed interruption reads saved state and leaves unobserved tokens unknown
+ok 443 - confirmed interruption reads saved state and leaves unobserved tokens unknown
+  ---
+  duration_ms: 0.506375
+  type: 'test'
+  ...
+# Subtest: legacy ownership gaps are review-required without guessing an interruption
+ok 444 - legacy ownership gaps are review-required without guessing an interruption
+  ---
+  duration_ms: 0.52275
+  type: 'test'
+  ...
+# Subtest: accounting block warns while retaining stored totals, unknowns and export disclosure
+ok 445 - accounting block warns while retaining stored totals, unknowns and export disclosure
+  ---
+  duration_ms: 0.909666
+  type: 'test'
+  ...
+# Subtest: saved selected metadata never automatically opens details; only an explicit available ID does
+ok 446 - saved selected metadata never automatically opens details; only an explicit available ID does
+  ---
+  duration_ms: 1.26475
+  type: 'test'
+  ...
+# Subtest: agent scope names the selected role and gives other portraits Explore rather than invented zeros
+ok 447 - agent scope names the selected role and gives other portraits Explore rather than invented zeros
+  ---
+  duration_ms: 3.921917
+  type: 'test'
+  ...
+# Subtest: loading discloses retained previous scope, disables stale records and export, and keeps all five cards
+ok 448 - loading discloses retained previous scope, disables stale records and export, and keeps all five cards
+  ---
+  duration_ms: 0.417916
+  type: 'test'
+  ...
+# Subtest: all five agent clicks retain the clicked focus; All agents restores comparison without clearing other filters
+ok 449 - all five agent clicks retain the clicked focus; All agents restores comparison without clearing other filters
+  ---
+  duration_ms: 6.738042
+  type: 'test'
+  ...
+# Subtest: Inspect is explicit, close returns focus and stays closed on refresh; missing refresh selection closes honestly
+ok 450 - Inspect is explicit, close returns focus and stays closed on refresh; missing refresh selection closes honestly
+  ---
+  duration_ms: 5.544625
+  type: 'test'
+  ...
+# Subtest: closing during an inspection read rejects its late reply; stale Inspect and Export cannot act
+ok 451 - closing during an inspection read rejects its late reply; stale Inspect and Export cannot act
+  ---
+  duration_ms: 3.63
+  type: 'test'
+  ...
+# Subtest: pagination clears the old inspector and read errors retain honest unavailable controls
+ok 452 - pagination clears the old inspector and read errors retain honest unavailable controls
+  ---
+  duration_ms: 3.138417
+  type: 'test'
+  ...
+# Subtest: all five agents use one sheet with a visible result and hidden retained review controls
+ok 453 - all five agents use one sheet with a visible result and hidden retained review controls
+  ---
+  duration_ms: 3.093291
+  type: 'test'
+  ...
+# Subtest: summaries use saved requirements, current checks and actual sources without promoting stale results
+ok 454 - summaries use saved requirements, current checks and actual sources without promoting stale results
+  ---
+  duration_ms: 0.629666
+  type: 'test'
+  ...
+# Subtest: commercial summaries retain original source locations and do not adopt assumptions as supplier currency
+ok 455 - commercial summaries retain original source locations and do not adopt assumptions as supplier currency
+  ---
+  duration_ms: 0.094708
+  type: 'test'
+  ...
+# Subtest: research action controls reflect real running work, and stopped records remain reviewable
+ok 456 - research action controls reflect real running work, and stopped records remain reviewable
+  ---
+  duration_ms: 0.280958
+  type: 'test'
+  ...
+# Subtest: switching sheet views preserves form nodes and drafts, clears the old view and focuses the new heading
+ok 457 - switching sheet views preserves form nodes and drafts, clears the old view and focuses the new heading
+  ---
+  duration_ms: 0.160709
+  type: 'test'
+  ...
+# Subtest: all ten work meanings use the shared generated family with independent filter IDs
+ok 458 - all ten work meanings use the shared generated family with independent filter IDs
+  ---
+  duration_ms: 1.05125
+  type: 'test'
+  ...
+# Subtest: inline sources preserve the review position before hiding a long work view
+ok 459 - inline sources preserve the review position before hiding a long work view
+  ---
+  duration_ms: 3.255958
+  type: 'test'
+  ...
+# Subtest: research sheet explains the saved draft and pending final review
+ok 460 - research sheet explains the saved draft and pending final review
+  ---
+  duration_ms: 0.078041
+  type: 'test'
+  ...
+# Subtest: the dialog adapter retains profile reading scales and sends only supported profile fields
+ok 461 - the dialog adapter retains profile reading scales and sends only supported profile fields
+  ---
+  duration_ms: 0.838917
+  type: 'test'
+  ...
+# Subtest: falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+ok 462 - falcon choices migrate obsolete lettering preferences and keep the fixed Saqr wordmark
+  ---
+  duration_ms: 0.375542
+  type: 'test'
+  ...
+# Subtest: palette, density, System and OS reduced motion apply without changing sidebar state
+ok 463 - palette, density, System and OS reduced motion apply without changing sidebar state
+  ---
+  duration_ms: 0.106375
+  type: 'test'
+  ...
+# Subtest: preview, defaults and Escape do not save or alter the profile
+ok 464 - preview, defaults and Escape do not save or alter the profile
+  ---
+  duration_ms: 0.71075
+  type: 'test'
+  ...
+# Subtest: Save locks controls until the profile succeeds, then retains local presentation extras
+ok 465 - Save locks controls until the profile succeeds, then retains local presentation extras
+  ---
+  duration_ms: 0.307833
+  type: 'test'
+  ...
+# Subtest: a failed Save restores the previous view and never persists local extras
+ok 466 - a failed Save restores the previous view and never persists local extras
+  ---
+  duration_ms: 0.591125
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage keeps the saved profile and session appearance with an honest message
+ok 467 - unavailable browser storage keeps the saved profile and session appearance with an honest message
+  ---
+  duration_ms: 0.489458
+  type: 'test'
+  ...
+# Subtest: logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+ok 468 - logo preview cancels, saves locally, and survives a canvas change without adding profile fields
+  ---
+  duration_ms: 0.51975
+  type: 'test'
+  ...
+# Subtest: the opening list anchors to its trigger, toggles, and rolls back on outside click
+ok 469 - the opening list anchors to its trigger, toggles, and rolls back on outside click
+  ---
+  duration_ms: 0.714667
+  type: 'test'
+  ...
+# Subtest: the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+ok 470 - the list fits above a low trigger, stays inside the viewport, and Escape returns focus
+  ---
+  duration_ms: 0.898375
+  type: 'test'
+  ...
+# Subtest: keyboard focus can leave the list without being pulled back or saving the preview
+ok 471 - keyboard focus can leave the list without being pulled back or saving the preview
+  ---
+  duration_ms: 0.355667
+  type: 'test'
+  ...
+# Subtest: scrolling the trigger out of view closes and rolls back the preview
+ok 472 - scrolling the trigger out of view closes and rolls back the preview
+  ---
+  duration_ms: 0.460459
+  type: 'test'
+  ...
+# Subtest: a mid-page Settings trigger retains the complete panel beside its button
+ok 473 - a mid-page Settings trigger retains the complete panel beside its button
+  ---
+  duration_ms: 0.140333
+  type: 'test'
+  ...
+# Subtest: the shared Profile menu remains a menu when anchoring the Appearance dialog
+ok 474 - the shared Profile menu remains a menu when anchoring the Appearance dialog
+  ---
+  duration_ms: 0.100375
+  type: 'test'
+  ...
+# Subtest: retired Orbit preferences cannot change the final Compact presentation
+ok 475 - retired Orbit preferences cannot change the final Compact presentation
+  ---
+  duration_ms: 0.246
+  type: 'test'
+  ...
+# Subtest: verified identity is escaped and sign out follows existing development restrictions
+ok 476 - verified identity is escaped and sign out follows existing development restrictions
+  ---
+  duration_ms: 0.757292
+  type: 'test'
+  ...
+# Subtest: all page families offer the same controls without moving existing page actions
+ok 477 - all page families offer the same controls without moving existing page actions
+  ---
+  duration_ms: 4.784167
+  type: 'test'
+  ...
+# Subtest: menu keyboard navigation wraps, Escape returns focus and outside clicks close it
+ok 478 - menu keyboard navigation wraps, Escape returns focus and outside clicks close it
+  ---
+  duration_ms: 0.402583
+  type: 'test'
+  ...
+# Subtest: modified links stay native; ordinary links use guarded application navigation
+ok 479 - modified links stay native; ordinary links use guarded application navigation
+  ---
+  duration_ms: 2.615666
+  type: 'test'
+  ...
+# Subtest: appearance anchors to its direct header control and callback failures remain bounded
+ok 480 - appearance anchors to its direct header control and callback failures remain bounded
+  ---
+  duration_ms: 0.361666
+  type: 'test'
+  ...
+# Subtest: the profile menu closes before the independent document dialog opens
+ok 481 - the profile menu closes before the independent document dialog opens
+  ---
+  duration_ms: 0.256791
+  type: 'test'
+  ...
+# Subtest: AI project moon persists only workspace appearance and preserves document style and palette
+ok 482 - AI project moon persists only workspace appearance and preserves document style and palette
+  ---
+  duration_ms: 0.687917
+  type: 'test'
+  ...
+# Subtest: AI project save failure retains the prior theme; storage failure still reports a saved server preference
+ok 483 - AI project save failure retains the prior theme; storage failure still reports a saved server preference
+  ---
+  duration_ms: 0.55625
+  type: 'test'
+  ...
+# Subtest: the root appearance preference is never treated as a clicked Appearance button
+ok 484 - the root appearance preference is never treated as a clicked Appearance button
+  ---
+  duration_ms: 0.688167
+  type: 'test'
+  ...
+# Subtest: main and project share the exact navigation labels, order and destinations
+ok 485 - main and project share the exact navigation labels, order and destinations
+  ---
+  duration_ms: 1.447667
+  type: 'test'
+  ...
+# Subtest: one persistent header owns all global controls, with content actions retained locally
+ok 486 - one persistent header owns all global controls, with content actions retained locally
+  ---
+  duration_ms: 5.198208
+  type: 'test'
+  ...
+# Subtest: all settings and specialist headings use the same header contract
+ok 487 - all settings and specialist headings use the same header contract
+  ---
+  duration_ms: 0.298541
+  type: 'test'
+  ...
+# Subtest: header updates only text, retaining controls and escaping titles through textContent
+ok 488 - header updates only text, retaining controls and escaping titles through textContent
+  ---
+  duration_ms: 0.12875
+  type: 'test'
+  ...
+# Subtest: current-case renderer preserves saved order, selected case and exact disclosure count
+ok 489 - current-case renderer preserves saved order, selected case and exact disclosure count
+  ---
+  duration_ms: 0.256792
+  type: 'test'
+  ...
+# Subtest: missing case data is explicit and saved titles and IDs remain inert in both shells
+ok 490 - missing case data is explicit and saved titles and IDs remain inert in both shells
+  ---
+  duration_ms: 0.1125
+  type: 'test'
+  ...
+# Subtest: new-request handoff opens only the existing dialog on the allowlisted empty Command route
+ok 491 - new-request handoff opens only the existing dialog on the allowlisted empty Command route
+  ---
+  duration_ms: 0.654375
+  type: 'test'
+  ...
+# Subtest: measured header height stays scoped to the app frame and updates when text wraps
+ok 492 - measured header height stays scoped to the app frame and updates when text wraps
+  ---
+  duration_ms: 0.159375
+  type: 'test'
+  ...
+# Subtest: Settings keeps permissions and section search inside content while the outer sidebar stays mounted
+ok 493 - Settings keeps permissions and section search inside content while the outer sidebar stays mounted
+  ---
+  duration_ms: 1.245542
+  type: 'test'
+  ...
+# Subtest: AI project loads the authenticated profile without sidebar cases and keeps document appearance independent
+ok 494 - AI project loads the authenticated profile without sidebar cases and keeps document appearance independent
+  ---
+  duration_ms: 0.405666
+  type: 'test'
+  ...
+# Subtest: project direct entry reads saved appearance without modifying independent document preferences
+ok 495 - project direct entry reads saved appearance without modifying independent document preferences
+  ---
+  duration_ms: 0.924667
+  type: 'test'
+  ...
+1..495
+# tests 495
+# suites 0
+# pass 495
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 349.261917

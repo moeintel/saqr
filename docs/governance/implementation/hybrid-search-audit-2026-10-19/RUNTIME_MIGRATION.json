@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "backup_path": "/Users/moe/.codex/backups/saqr/before-hybrid-027-20261019T182414.db",
+  "migration": "027_vector_publication_integrity",
+  "original_tables": 79,
+  "all_original_columns_and_rows_preserved": true,
+  "integrity_check": "ok",
+  "foreign_key_errors": [],
+  "restore_and_reapply_027_passed": true,
+  "retrieval_mode": "bm25",
+  "live_flags": {
+    "enabled": false,
+    "collection": false,
+    "public_read": false,
+    "live_approved": false,
+    "automatic_discovery": false,
+    "search_integration": false,
+    "mailbox_integration": false
+  },
+  "external_actions": "disabled",
+  "runtime_data_committed": false,
+  "config_path": "integrations.supplier_index / integrations.search / integrations.mailbox"
+}

@@ -27,7 +27,7 @@ export const settingsPages={
 
 export const roleDescriptions = {
   buyer: 'Reviews the brief, mandate, requirements and commercial recommendation.',
-  operator: 'Validates configuration, operates bounded supplier collection and runs recovery within granted cases.',
+  operator: 'Validates configuration, operates bounded supplier collection and local cache builds, and runs recovery within granted cases.',
   data_owner: 'Permits or restricts the declared use of a registered dataset snapshot.',
   release_owner: 'Activates a validated configuration. External gates still apply.',
   researcher: 'Registers datasets, reviewer assignments and allowlisted run drafts.',
@@ -67,6 +67,7 @@ export function configurationPayload(values, base = {}) {
   return {
     reason: values.reason,
     config: {...base,
+      ...(values.retrieval?{retrieval:JSON.parse(values.retrieval)}:{}),
       integrations: {...base.integrations,...(values.supplier_index?{supplier_index:JSON.parse(values.supplier_index)}:{})},
       operating_scope: {...base.operating_scope, category: values.category, jurisdiction: values.jurisdiction, primary_language:'en'},
       session_minutes: Number(values.session_minutes),

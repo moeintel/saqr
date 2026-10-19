@@ -188,6 +188,35 @@ class SupplierIndex:
             return 0<=age<=profile['max_age_days']*86400
         except (ValueError,TypeError):return False
 
+    def inventory(self,*,category,area,language='en',fixture=False,ids=None):
+        """Same admitted source universe as BM25, independently of matching words."""
+        from saqr.model_service.embeddings import EncoderUnavailable
+        with self.database.read_snapshot() as connection:
+            restriction=' AND d.id IN ('+','.join('?' for _ in ids)+')' if ids else ''
+            if ids==[]:return []
+            rows=connection.execute('''SELECT d.*,s.profile_json FROM index_documents d
+                JOIN index_sources s ON s.id=d.source_id AND s.version=d.source_version
+                WHERE d.current=1 AND d.fixture=? AND s.active=1
+                AND json_extract(s.profile_json,'$.permission')='permitted'
+                AND json_extract(s.profile_json,'$.category')=?
+                AND lower(json_extract(s.profile_json,'$.area'))=lower(?)
+                AND json_extract(s.profile_json,'$.language')=?'''+restriction+' ORDER BY d.id LIMIT 5001',
+                (int(fixture),category,area,language,*(ids or [])))
+            result=[];size=0
+            for row in rows:
+                doc=read_json(row['document_json']);profile=read_json(row['profile_json'])
+                if not self.admission_current(doc,profile):
+                    raise ValueError('Public source admission changed; review a new investigation before vector reuse')
+                size+=len(doc['text'].encode())
+                if len(result)>=5000 or size>67108864:raise EncoderUnavailable('Permitted public inventory exceeds finite vector input allowance')
+                checked=doc.get('checked_at') if self.admission_current(doc,profile) else None
+                age=(datetime.now(UTC)-datetime.fromisoformat(checked).replace(tzinfo=datetime.fromisoformat(checked).tzinfo or UTC)).total_seconds()/86400 if checked else None
+                result.append({**doc,'id':row['id'],'supplier_id':row['supplier_id'],'passage':doc['text'][:2200],'locator':'0',
+                    'source_id':row['source_id'],'source_version':row['source_version'],'content_hash':row['content_hash'],
+                    'route':profile['kind'],'fixture':bool(row['fixture']),
+                    'freshness':'historical' if doc['archived'] else 'current_for_purpose' if age is not None and 0<=age<=profile['max_age_days'] else 'needs_refresh'})
+            return result
+
     def rebuild(self):
         with self.database.transaction() as connection:
             connection.execute('DELETE FROM index_passages')

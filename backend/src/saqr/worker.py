@@ -40,11 +40,22 @@ def run_once(*, flow: CaseFlow | None = None) -> dict:
 def run() -> None:
     parser = argparse.ArgumentParser(description="Run the Saqr durable-workflow worker")
     parser.add_argument("--once", action="store_true", help="Process current work then exit")
-    parser.add_argument('--mode', choices=['cases','collection'], default='cases')
+    parser.add_argument('--mode', choices=['cases','collection','retrieval'], default='cases')
     parser.add_argument('--queued',action='store_true',help='Run only approved saved collection jobs; creates no recurring jobs')
     parser.add_argument('--job-id', help='Explicit approved collection job; collection mode never opens a mailbox')
     parser.add_argument("--interval", type=float, default=2.0, help="Polling interval in seconds")
     args = parser.parse_args()
+    if args.mode == 'retrieval':
+        from saqr.workflows.embedding_build import EmbeddingBuilds
+        if bool(args.job_id)==bool(args.queued):parser.error('Retrieval mode requires exactly one of --job-id or --queued')
+        database=Database(os.getenv('SAQR_DATABASE_PATH',ROOT/'var'/'saqr.db'));database.migrate()
+        builds=EmbeddingBuilds(database)
+        while True:
+            ident=builds.next_job() if args.queued else args.job_id
+            result=builds.step(ident) if ident else {'status':'idle','reason':'No explicitly approved finite local build is queued'}
+            if args.once or (not args.queued and result['status'] not in {'queued','running'}):
+                print(result);return
+            time.sleep(max(0.1,args.interval))
     if args.mode == 'collection':
         from saqr.workflows.supplier_collection import SupplierCollection
         if bool(args.job_id)==bool(args.queued):parser.error('Collection mode requires exactly one of --job-id or --queued')

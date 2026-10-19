@@ -27,6 +27,10 @@ dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
 ]
+retrieval = [
+    "fastembed==0.9.0",
+    "numpy==2.5.4",
+]
 
 [project.scripts]
 saqr-api = "saqr.api.app:run"

@@ -8,7 +8,15 @@ def passages(text, size=2200):
         yield offset, text[offset:offset + size]
 
 
-def select_passages(database, case_id, sources, question, limit=5, pinned=()):
+def compact_receipt(receipt):
+    if not receipt:return None
+    return {'context_binding':receipt['context_binding'],'context_selection':receipt['context_selection'],
+        'pools':{key:{'status':pool['status'],'records_returned':pool['records_returned'],'cutoff':pool['cutoff'],
+            **{k:v for k,v in (pool.get('retrieval') or {}).items() if k in {'actual_method','requested_method','fallback_reason','context_policy','coverage'}}}
+            for key,pool in receipt['pools'].items()},'limitation':receipt['limitation']}
+
+
+def select_passages(database, case_id, sources, question, limit=5, pinned=(), retrieval_action_id=None):
     terms = list(dict.fromkeys(re.findall(r'[^\W_]{3,}', question.lower(), re.UNICODE)))[:32]
     by_id = {source['id']: source for source in sources}
     with database.transaction() as connection:
@@ -28,6 +36,24 @@ def select_passages(database, case_id, sources, question, limit=5, pinned=()):
               'discovery_route','checked_at','index_document_id','index_content_hash'}
     selected = [{**{key: value for key, value in by_id[row['source_id']].items() if key in fields},
                  'text': row['passage'], 'locator': 'characters ' + row['locator']} for row in rows]
+    if retrieval_action_id:
+        # Use only this checkpoint's exact native winning windows, never an older query's winners.
+        current=[]
+        for source in sources:
+            if source.get('expired') or source.get('retrieval_action_id')!=retrieval_action_id:continue
+            window=source.get('retrieval_passage')
+            if not window:continue
+            a,b=window['start'],window['end']
+            if a<0 or b<=a or source['text'][a:b]!=window['text']:
+                raise ValueError('Retrieved source window no longer matches its original text')
+            current.append({**{k:v for k,v in source.items() if k in fields},'text':window['text'],'locator':f'characters {a}:{b}'})
+        private=[s for s in current if s.get('directory_record_id')]
+        public=[s for s in current if s.get('index_document_id')]
+        other=[s for s in current if s not in private and s not in public]
+        # Keep both pools represented under the unchanged five-passage allowance.
+        selected=private[:max(2,limit-len(public))]
+        selected+=public[:limit-len(selected)]
+        selected+=other[:limit-len(selected)]
     if not selected:
         selected = [{**{k: v for k, v in source.items() if k in fields},
                      'text': source['text'][:2200], 'locator': 'characters 0'} for source in sources[-limit:] if not source.get('expired')]

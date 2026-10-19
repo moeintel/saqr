@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "local_other_eight_views_unchanged": true,
+  "published_other_eight_views_match_remote_main": true,
+  "published_groups_and_navigation_match_remote_main": true,
+  "locked_objects_unchanged": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md": "96e3fa32ad5c7c94e507cf66db7cda8a6e07dacf4536807a4193d9f2146a5308",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+  },
+  "local_concept_sha256": "d10cd1c4a7e1eb7c61b95da95268f241770e09fe7ef09724ed66a11ebe9938c5",
+  "published_concept_sha256": "ef30e4e84cde4f973cb0c2e8490366f56f7ad309c1e8f1a57c9505d79a0529fd",
+  "difference_reason": "Unrelated local concept drafts preserved locally and excluded from clean publication",
+  "raw_before_backups": "Retained locally under the dated before directories; unmodified published baseline is preserved in Git. Raw mixed-draft backups intentionally excluded from the PR."
+}

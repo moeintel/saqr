@@ -1,0 +1,18 @@
+{
+  "approval": "User requested double check hybrid search for loopholes and latency issues, fix all, synchronize docs/concepts, run all checks and push/merge. BM25 default until proven better; live disabled; no reranking.",
+  "before": "Per-query re-tokenization and full vector-row hydration; complete source publication checked mainly by row count.",
+  "after": "Explicit-build tokenizer/window validation plus ordered metadata/vector publication seals; streamed cold verification into a bounded read-only memory cache with current native permissions resolved before lookup; permission/dispatch/query/runtime-manifest guards and matched preloaded/fresh-encoder latency evidence.",
+  "required_sync": [
+    "cache migration, builder, vector query and focused tests",
+    "real-encoder comparison and matched scale evidence",
+    "architecture, README, rules, current review and Settings explanation",
+    "four research/team concept views; preserve other eight",
+    "publish only approved hybrid implementation and fixes, preserve unrelated work locally"
+  ],
+  "exclusions": [
+    "no live release or automatic promotion",
+    "no reranking, new encoder/service, ANN or external index",
+    "no changes to locked proposal/brand, five roles or buyer authority",
+    "no unrelated academic/outreach/design drafts in the PR"
+  ]
+}

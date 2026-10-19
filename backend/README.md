@@ -164,3 +164,14 @@ legacy JavaScript numbers are rejected for review rather than silently rounded.
 This closes the formerly excluded aggregate/browser precision boundary for accepted
 known token counts. Unreported upstream usage remains unknown. Retry UI is separate;
 no new live app AI calls or paid services are needed for verification.
+
+
+## Optional local retrieval experiment
+
+BM25 remains default. Live source/model/mail/purchase operations stay disabled and this path has no reranker. Install the validated optional encoder dependencies with `uv sync --extra dev --extra retrieval`. Provision the exact reviewed manifest files outside Git under `SAQR_EMBEDDING_ROOT/<manifest-id>`; see `../config/retrieval.example.json`. The example intentionally remains BM25 and startup performs no encoder provisioning.
+
+An Operator reviews configuration and explicitly prepares a finite build in Connected services. Run saved work with `uv run saqr-worker --mode retrieval --job-id ID` or `--queued --once`. Retrieval mode branches before CaseFlow, mailbox or language-model construction. Build/status/control API routes are under `/api/settings/retrieval/builds`; session actor, underlying source/case rights, original deadline and known/uncertain usage are retained. The processed-window allowance counts both new and reused windows. The current additive migrations are 026 and 027; back up before applying them. Migration 027 preserves existing vector rows but requires an explicit finite rebuild for legacy unsealed caches.
+
+Run complete verification with `uv run --extra dev --extra retrieval pytest`. Default BM25 startup/search does not require an encoder or its weights. Use the frozen comparison and scale commands in `../evaluations/research/README.md`. The audited public synthetic checkpoint records warm p95 26.4 / 73.9 / 149.3 ms at 10k/50k/100k windows (20 samples each), using a preloaded query encoder and substituted fixture document vectors. A read-only process cache is capped at 256 MiB per database; native permissions precede lookup and native/publication revisions invalidate reuse. Cold loads verify complete build-certified source-window checksums without re-tokenizing saved pages. Permission failures stop work; corrupt/incomplete vectors fall back with a reason. Independent quality, private-topology scale, full costs and target deployment remain gates; hybrid is not promoted.
+
+Real manifests require exact versions for FastEmbed, NumPy, ONNX Runtime and Tokenizers. The 100k fresh-encoder probe includes per-search artifact verification/loading: 835.2 ms first checkpoint and 278.9 ms warm p95 over 20 samples; no fallback. This local synthetic result does not establish private-data scale, real neural-build cost or target deployment.

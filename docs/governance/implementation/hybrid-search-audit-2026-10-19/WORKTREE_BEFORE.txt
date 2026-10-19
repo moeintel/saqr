@@ -1,0 +1,92 @@
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M backend/README.md
+ M backend/pyproject.toml
+ M backend/src/saqr/api/app.py
+ M backend/src/saqr/contracts/research.py
+ M backend/src/saqr/contracts/schemas.py
+ M backend/src/saqr/controls/access.py
+ M backend/src/saqr/controls/settings.py
+ M backend/src/saqr/integrations/search/owned_index.py
+ M backend/src/saqr/storage/directory.py
+ M backend/src/saqr/storage/supplier_index.py
+ M backend/src/saqr/worker.py
+ M backend/src/saqr/workflows/market_research.py
+ M backend/src/saqr/workflows/research_order.py
+ M backend/src/saqr/workflows/research_retrieval.py
+ M backend/uv.lock
+ M docs/architecture.md
+ M docs/assessments/ai_in_production/methods-and-results.md
+ M docs/assessments/ai_in_production/proposal-draft.md
+ M docs/assessments/ai_in_production/requirements-checklist.md
+ M docs/reviews/2026-10-19-index-first-research-implementation/index.html
+ M docs/reviews/2026-10-19-internal-supplier-directory/index.html
+ M evaluations/research/README.md
+ M five-agents-concepts.html
+ M web/src/agents/market-research-explanation.js
+ M web/src/agents/research-methods.js
+ M web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json
+ M web/src/ai-project/index.html
+ M web/src/ai-project/project-data.js
+ M web/src/ai-project/project-workspace.js
+ M web/src/ai-project/sourcing-implementation.css
+ M web/src/ai-project/sourcing-production-data.js
+ M web/src/ai-project/sourcing-production.css
+ M web/src/ai-project/viewer-shell.css
+ M web/src/api.js
+ M web/src/app.js
+ M web/src/settings-center.js
+ M web/src/settings-definition.js
+ M web/tests/ai-project-copy.test.js
+ M web/tests/command-refinement.test.js
+ M web/tests/discovery-documentation.test.js
+ M web/tests/research-final-audit.test.js
+?? backend/migrations/026_hybrid_retrieval.sql
+?? backend/src/saqr/contracts/retrieval.py
+?? backend/src/saqr/model_service/embeddings.py
+?? backend/src/saqr/storage/vector_index.py
+?? backend/src/saqr/workflows/embedding_build.py
+?? backend/src/saqr/workflows/hybrid_retrieval.py
+?? config/retrieval.example.json
+?? docs/governance/implementation/academic-production-tab-sync-2026-10-19/
+?? docs/governance/implementation/compact-project-sizing-2026-10-19/
+?? docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/
+?? docs/governance/implementation/five-agent-design-table-2026-10-19/
+?? docs/governance/implementation/five-agent-draft-consistency-2026-10-19/
+?? docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/
+?? docs/governance/implementation/five-tab-reconciliation-bullets-2026-10-19/
+?? docs/governance/implementation/fixed-header-full-rail-2026-10-19/
+?? docs/governance/implementation/fixed-project-header-2026-10-19/
+?? docs/governance/implementation/hybrid-search-2026-10-19/
+?? docs/governance/implementation/hybrid-search-audit-2026-10-19/
+?? docs/governance/implementation/outreach-design-clarification-2026-10-19/
+?? docs/governance/implementation/professor-comparison-default-2026-10-19/
+?? docs/governance/implementation/project-reading-width-correction-2026-10-19/
+?? docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/
+?? docs/governance/implementation/semantic-project-body-2026-10-19/
+?? docs/governance/implementation/sourcing-delegation-positioning-2026-10-19/
+?? docs/governance/implementation/top-project-header-compact-explore-2026-10-19/
+?? docs/governance/implementation/undo-wider-project-reading-2026-10-19/
+?? docs/governance/implementation/wider-project-reading-2026-10-19/
+?? docs/reviews/2026-10-19-ai-in-production-revision/
+?? docs/reviews/2026-10-19-hybrid-search-implementation/
+?? docs/reviews/2026-10-19-hybrid-search-plan/
+?? docs/reviews/2026-10-19-manzoor-feedback-map/
+?? docs/reviews/2026-10-19-outreach-gap-closure-plan/
+?? evaluations/research/hybrid-search-fixture.json
+?? evaluations/research/hybrid_label_schema.json
+?? evaluations/research/hybrid_scale.py
+?? evaluations/research/hybrid_search.py
+?? tests/integration/test_hybrid_retrieval.py
+?? tests/security/test_hybrid_access.py
+?? tests/unit/test_hybrid_evaluation.py
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md
+?? web/src/ai-project/design-reviews/
+?? web/src/ai-project/project-body.css
+?? web/src/ai-project/project-body.js
+?? web/tests/course-tab-revision.test.js
+?? web/tests/hybrid-retrieval.test.js
+?? web/tests/project-body-layout.test.js
