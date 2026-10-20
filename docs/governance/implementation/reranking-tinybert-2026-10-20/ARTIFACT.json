@@ -1,0 +1,36 @@
+{
+  "status": "approved_offline_candidate_provisioned",
+  "manifest": {
+    "id": "tinybert-rerank-b76bb5e1",
+    "model": "Xenova/ms-marco-TinyBERT-L-2-v2",
+    "repository": "Xenova/ms-marco-TinyBERT-L-2-v2",
+    "revision": "b76bb5e1fefd66aa36cd108622d768e86c015ff1",
+    "licence": "Apache-2.0",
+    "files": {
+      "config.json": "463d8bce12140e74c56e008b1212b056487a76acdca8f31f9627d202f6e5a7bd",
+      "tokenizer_config.json": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "onnx/model.onnx": "5441065fb58febd5df425dbff550a9444aaa0b030a509c43fe38ed1d648e045b"
+    },
+    "runtime_versions": {
+      "fastembed": "0.9.0",
+      "numpy": "2.5.4",
+      "onnxruntime": "1.31.0",
+      "tokenizers": "0.23.3"
+    },
+    "model_tokens": 512,
+    "score": "raw_logit",
+    "fixture": false
+  },
+  "manifest_file": "config/reranking-tinybert.example.json",
+  "local_root": "/Users/moe/.codex/models/saqr-reranking/tinybert-rerank-b76bb5e1",
+  "files_hash_verified": true,
+  "files_mode": "0444",
+  "folders_mode": "0555",
+  "downloads_this_step": 0,
+  "existing_minilm_unchanged": true,
+  "runtime_database_written": false,
+  "licence_lineage": "Upstream cross-encoder/ms-marco-TinyBERT-L2-v2 declares Apache-2.0; immutable Xenova conversion links upstream and lacks separate explicit licence metadata. Prior immutable metadata and Git/LFS verification are retained in reranking-performance-2026-10-20."
+}
