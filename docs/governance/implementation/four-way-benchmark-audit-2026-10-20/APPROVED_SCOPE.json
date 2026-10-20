@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-20",
+  "approval": "Audit four-way benchmark loopholes and latency, fix confirmed defects, docs/four concept views, all checks and push/merge.",
+  "before": "Per-pool duplicate query encoding, rounded warm counts and separately renewed evaluation deadlines; labels lack exact source-span preflight.",
+  "after": "One query encoding per timed request, exact requested warm count and checked original deadline; reject invalid or unsupported evidence labels before scoring; preserve failures and current authority.",
+  "excluded": [
+    "Runtime behavior/configuration changes",
+    "New models/dependencies/providers",
+    "Live acquisition, correspondence, purchases",
+    "Locked proposal/brand changes",
+    "Other eight concept views and concurrent academic work"
+  ],
+  "bm25_default": true,
+  "reranking": "off",
+  "live_operations": "disabled"
+}

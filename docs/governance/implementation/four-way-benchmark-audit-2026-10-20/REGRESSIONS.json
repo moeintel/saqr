@@ -1,0 +1,24 @@
+{
+  "before": {
+    "failures": 5,
+    "source": "before-regressions.log",
+    "sha256": "ffcd1e5aa0f4198951ca08a113b44970d893edaeddacedf4d3c61d061084c334",
+    "cases": [
+      "Duplicate query encoding across pools",
+      "Warm-count rounding",
+      "Late encoder publication",
+      "Invented native evidence excerpt",
+      "Unbounded native snapshot backup path"
+    ]
+  },
+  "after": {
+    "focused_passed": 98,
+    "additional_checks": [
+      "Candidate-choice/protocol integrity digest",
+      "Typed finite/unique-key input parsing",
+      "Case/scope/brief/config guard",
+      "Permission change during encoding",
+      "Expired worker before model load"
+    ]
+  }
+}

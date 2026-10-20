@@ -19,6 +19,10 @@ ARMS = {'bm25': 'B_bm25_common', 'hybrid': 'D_hybrid_common',
 CALIBRATION_KEYS = ('snapshot_hash', 'label_snapshot_hash', 'manifest_digest', 'primary_base', 'scoring_protocol')
 
 
+def decision_digest(calibration):
+    return digest({key:calibration.get(key) for key in ('schema_version','identity','preferred_candidate','scorers')})
+
+
 def manifest(raw):
     return raw.get('manifest', raw.get('reranking', {}).get('manifest', raw))
 
@@ -90,8 +94,10 @@ def run(snapshot, labels, tinybert, minilm, embedding, *, case_id, actor, floor,
     if preferred_candidate not in (None, 'none', 'tinybert', 'minilm'):
         raise ValueError('Declare none, tinybert or minilm using development evidence')
     if labels['split'] == 'test':
-        if not calibration or calibration.get('schema_version') != 'four-way-calibration-v1' or calibration.get('identity') != frozen:
+        if not calibration or calibration.get('schema_version') != 'four-way-calibration-v2' or calibration.get('identity') != frozen:
             raise ValueError('Freeze both scorer protocols on development data before held-out evaluation')
+        if calibration.get('decision_digest') != decision_digest(calibration):
+            raise ValueError('Freeze both scorer protocols and the candidate decision again; calibration changed')
         if preferred_candidate is not None or set(calibration.get('scorers', {})) != set(MODELS):
             raise ValueError('Use both frozen scorers and the development candidate decision unchanged')
         preferred_candidate = calibration.get('preferred_candidate')
@@ -149,12 +155,14 @@ def run(snapshot, labels, tinybert, minilm, embedding, *, case_id, actor, floor,
 def freeze(report, candidate):
     if report['split'] != 'dev' or candidate not in ('none', 'tinybert', 'minilm'):
         raise ValueError('Freeze an explicit development-only candidate decision')
-    return {'schema_version': 'four-way-calibration-v1', 'identity': report['identity'],
+    result = {'schema_version': 'four-way-calibration-v2', 'identity': report['identity'],
             'preferred_candidate': candidate,
             'scorers': {name: {k: source[k] for k in CALIBRATION_KEYS}
                         for name, source in report['scorer_reports'].items()},
             'custody_notice': 'Hashes bind inputs; a human custodian must independently verify that test answers stayed sealed.',
             'promoted': False}
+    result['decision_digest']=decision_digest(result)
+    return result
 
 
 def main():

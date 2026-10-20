@@ -1,0 +1,318 @@
+"""Benchmark tools preserve native evidence and do not invent relevance labels."""
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import pytest
+
+sys.path.insert(0,str(Path(__file__).parents[2]/'evaluations/research'))
+import benchmark
+import benchmark_metrics
+import benchmark_timing
+import benchmark_compare
+import reranking as native
+from test_reranking import hybrid, Scorer
+from test_reranking_evaluation import frozen
+from test_hybrid_retrieval import build, OWNER
+
+
+def model_inputs():
+    root=Path(__file__).parents[2]/'config'
+    return [json.loads((root/name).read_text()) for name in
+            ('reranking-tinybert.example.json','reranking.example.json','retrieval.example.json')]
+
+
+def four_way_fixture(repository,hybrid):
+    case,data=frozen(repository,hybrid); data['primary_base']='hybrid'
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    tiny,mini,_=model_inputs(); em=hybrid[1].manifest.model_dump()
+    def evaluator(snapshot,labels,manifest,**kw):
+        scorer=Scorer();scorer.manifest=native.RerankerManifest.model_validate(manifest)
+        return native.evaluate(snapshot,labels,manifest,scorer=scorer,encoder=hybrid[2],**kw)
+    def run(**kw):
+        return benchmark_compare.run(repository.database.path,data,tiny,mini,em,case_id=case,actor=OWNER,
+            floor=.5,evaluator=evaluator,**kw)
+    return data,run
+
+
+def test_four_way_native_roundtrip_freezes_both_models_and_no_promotion(hybrid,repository):
+    data,run=four_way_fixture(repository,hybrid)
+    result=run(); calibration=benchmark_compare.freeze(result,'none')
+    assert set(result['arms'])=={'bm25','hybrid','hybrid_tinybert','hybrid_minilm'}
+    assert set(result['arms'].values())<={r['method'] for r in result['rows']}
+    assert 'minilm_vs_hybrid' in result['comparisons']['comparisons']
+    assert result['minilm_minus_tinybert']['ndcg_at_8']['families']==1
+    assert not result['promoted'] and result['runtime_controls']['reranking']=='off'
+    assert result['scorer_reports']['tinybert']['candidate_inputs']==result['scorer_reports']['minilm']['candidate_inputs']
+    data['split']='test'; heldout=run(calibration=calibration)
+    assert heldout['preferred_candidate']=='none' and not heldout['promoted']
+    changed=deepcopy(calibration);changed['scorers']['minilm']['manifest_digest']='changed'
+    with pytest.raises(ValueError,match='Freeze'):run(calibration=changed)
+    with pytest.raises(ValueError,match='Freeze both'):run()
+    changed=deepcopy(calibration);changed['identity']['actor']='different'
+    with pytest.raises(ValueError,match='Freeze both'):run(calibration=changed)
+    with pytest.raises(ValueError,match='development-only'):benchmark_compare.freeze(heldout,'tinybert')
+
+
+@pytest.mark.parametrize('change',['candidate','base_delivery','duplicate'])
+def test_unmatched_or_duplicate_model_results_rejected(hybrid,repository,change):
+    data,run=four_way_fixture(repository,hybrid); result=run(); reports=result['scorer_reports']
+    if change=='candidate': reports['minilm']['candidate_inputs'][0]['pairs_hash']='different'
+    if change=='base_delivery':
+        next(r for r in reports['minilm']['rows'] if r['method']=='D_hybrid_common')['context_native_ids']=[]
+    if change=='duplicate':reports['tinybert']['rows'].append(deepcopy(next(r for r in reports['tinybert']['rows'] if r['method']=='E_hybrid_reranked')))
+    with pytest.raises(ValueError,match='Unmatched|base delivery|Duplicate'):
+        benchmark_compare.report_rows(reports,data)
+
+
+def test_swapped_models_or_changed_tokenizer_are_not_a_fair_comparison():
+    tiny,mini,_=model_inputs()
+    with pytest.raises(ValueError,match='declared pinned'):benchmark_compare.scorer_manifests(mini,tiny)
+    mini['reranking']['manifest']['files']['tokenizer.json']='0'*64
+    with pytest.raises(ValueError,match='exact checked-in reviewed'):benchmark_compare.scorer_manifests(tiny,mini)
+
+
+def test_unapproved_same_family_weights_rejected_before_execution():
+    tiny,mini,_=model_inputs();tiny['reranking']['manifest']['files']['onnx/model.onnx']='0'*64
+    with pytest.raises(ValueError,match='exact checked-in reviewed'):
+        benchmark_compare.scorer_manifests(tiny,mini)
+
+
+def test_timing_reserves_before_dispatch_and_retains_interruption(hybrid,repository,tmp_path,monkeypatch):
+    case,labels=frozen(repository,hybrid);tiny,_,_=model_inputs()
+    lab=benchmark.save(tmp_path/'labels.json',labels);model=benchmark.save(tmp_path/'model.json',tiny);out=tmp_path/'timing.json'
+    monkeypatch.setattr(sys,'argv',['timing','--snapshot',str(repository.database.path),'--labels',str(lab),
+        '--manifest',str(model),'--case-id',case,'--actor',OWNER,'--method','A_current_bm25',
+        '--executions','0','--fresh-processes','0','--output',str(out)])
+    def interrupted(*a,**k):
+        saved=benchmark.load(out)
+        assert saved['results'][-1]['status']=='running' and 'uncertain' in saved['results'][-1]['work_usage']
+        raise KeyboardInterrupt
+    monkeypatch.setattr(benchmark_timing.subprocess,'run',interrupted)
+    with pytest.raises(KeyboardInterrupt):benchmark_timing.main()
+    saved=benchmark.load(out)
+    assert saved['status']=='partial' and saved['results'][0]['status']=='interrupted'
+    assert saved['summary']['A_current_bm25']['p95_search_delivery_ms'] is None
+
+
+def test_missing_both_query_rows_cannot_disappear_from_comparison():
+    result=benchmark_metrics.paired([], 'base','candidate','ndcg_at_8',[{'id':'missing','family_id':'family'}])
+    assert result['families']==0 and len(result['unavailable_query_pools'])==2
+
+
+def test_one_model_fallback_does_not_discredit_the_other_model_or_hybrid(hybrid,repository):
+    data,run=four_way_fixture(repository,hybrid);result=run()
+    receipts=[{'base':'hybrid','method':'M_hybrid_reranked','receipt':{'actual_stage':'fallback'}}]
+    specs=[('tiny','D_hybrid_common','E_hybrid_reranked','ndcg_at_8',.03),
+           ('mini','D_hybrid_common','M_hybrid_reranked','ndcg_at_8',.03)]
+    out=benchmark_metrics.comparisons(data,result['rows'],receipts,{},specs=specs)
+    assert not any('fallback' in gap for gap in out['comparisons']['tiny']['gaps'])
+    assert any('fallback' in gap for gap in out['comparisons']['mini']['gaps'])
+    assert out['fallback_collections']==1
+
+
+def test_timing_arms_and_summary_keep_the_two_scorers_separate():
+    from types import SimpleNamespace
+    root=Path(__file__).parents[2]/'config'
+    args=SimpleNamespace(manifest=str(root/'reranking-tinybert.example.json'),minilm_manifest=str(root/'reranking.example.json'),embedding_manifest='encoder',method=None)
+    arms=benchmark_timing.timing_arms(args)
+    assert len(arms)==4 and arms[2][2]!=arms[3][2] and arms[2][1]==arms[3][1]
+    results=[{'method':'E_hybrid_reranked','arm':name,'status':state,'warm_samples':[{'search_delivery_ms':ms}]} for name,state,ms in
+             [('hybrid_tinybert','completed',20),('hybrid_minilm','degraded',1000)]]
+    summary=benchmark_timing.summarize(results)
+    assert summary['hybrid_tinybert']['p95_search_delivery_ms']==20
+    assert summary['hybrid_minilm']['p95_search_delivery_ms'] is None
+    args.method='E_hybrid_reranked'
+    with pytest.raises(ValueError,match='single-scorer'):benchmark_timing.timing_arms(args)
+
+
+def test_report_checkpoint_is_atomic_private_and_rejects_nonfinite(tmp_path):
+    target=benchmark.save(tmp_path/'report.json',{'status':'running'})
+    with pytest.raises(ValueError):benchmark.replace_saved(target,{'value':float('nan')})
+    assert benchmark.load(target)=={'status':'running'}
+    benchmark.replace_saved(target,{'status':'completed'})
+    assert benchmark.load(target)=={'status':'completed'} and target.stat().st_mode&0o777==0o600
+    link=tmp_path/'link.json';link.symlink_to(target)
+    with pytest.raises(ValueError,match='symlink'):benchmark.replace_saved(link,{})
+    assert not list(tmp_path.glob('.saqr-report-*'))
+
+
+def template():return json.loads((benchmark.HERE/'benchmark-templates/intake.json').read_text())
+
+
+def test_empty_template_reports_real_missing_inputs_without_fake_rows():
+    data=template(); result=benchmark.check(data)
+    assert not result['errors'] and result['counts']==dict.fromkeys(('requests','suppliers','evidence','judgments','reviewers'),0)
+    assert 'No saved supplier evidence supplied' in result['gaps']
+    assert result['independent_labels_verified'] is result['native_permissions_verified'] is result['promoted'] is False
+
+
+def intake():
+    data=template(); data['reuse_basis']='Human permitted benchmark test input'
+    data['requests']=[{'request_id':'q','original_request':'Event photography','request_origin':'actual','family_id':'family','near_duplicate_group':'duplicate','split':'dev','location':'Dubai','must_haves':['photo']}]
+    data['suppliers']=[{'supplier_id':'s','supplier_name':'Supplied company','data_class':'recorded'}]
+    data['evidence']=[{'evidence_id':'e','supplier_id':'s','native_source_id':'native','pool':'public_index','original_reference':'https://supplier.invalid/photo','reuse_basis':'Permitted test','data_class':'recorded'}]
+    data['reviewers']=[{'reviewer_id':'human'}]
+    data['judgments']=[{'request_id':'q','supplier_id':'s','pool':'public_index','relevance_0_to_3':None,'reviewer_id':'human','reason':'Unknown','supporting_evidence_refs':['e']}]
+    return data
+
+
+def test_unknown_grade_omitted_and_zero_preserved():
+    data=intake(); result=benchmark.labels(data)
+    assert result['queries'][0]['judgments']['public_index']=={}
+    data['judgments'][0]['relevance_0_to_3']=0
+    assert benchmark.labels(data)['queries'][0]['judgments']['public_index']=={'s':0}
+    assert not result['label_provenance']['independent']
+
+
+def test_full_buying_need_preserved_without_silently_rewriting_query():
+    data=intake();r=data['requests'][0]
+    r.update(search_query='camera crew Dubai',query_confirmed=True,deliverables=['edited gallery'],exclusions=['no video-only'],budget_aed='4500.00')
+    q=benchmark.labels(data)['queries'][0]
+    assert q['text']=='camera crew Dubai' and q['request_context']['original_request']=='Event photography'
+    assert q['request_context']['deliverables']==['edited gallery']
+    assert q['request_context']['budget_aed']=='4500.00' and 'known_good_suppliers' not in q['request_context']
+
+
+def test_review_context_cannot_drift_from_frozen_buyer_conditions(hybrid,repository):
+    case,data=frozen(repository,hybrid)
+    data['queries'][0]['request_context']={'deliverables':['edited gallery'],'exclusions':['no video-only']}
+    pack,key=benchmark.review_pack(repository.database.path,data,OWNER,case,41)
+    item=next(i for i in pack['items'] if i['buying_need'])
+    assert item['buying_need']['deliverables']==['edited gallery']
+    item['buying_need']['exclusions']=[]
+    with pytest.raises(ValueError,match='buying-need conditions changed'):
+        benchmark.apply_reviews(pack,key,data)
+
+
+@pytest.mark.parametrize('fault',['bool_grade','split','duplicate_id','wrong_evidence','wrong_pool','numeric_budget','invalid_query'])
+def test_invalid_or_leaking_preparation_data_rejected(fault):
+    data=intake()
+    if fault=='bool_grade':data['judgments'][0]['relevance_0_to_3']=True
+    if fault=='split':data['requests'].append({**data['requests'][0],'request_id':'other','split':'test'})
+    if fault=='duplicate_id':data['suppliers'].append(deepcopy(data['suppliers'][0]))
+    if fault=='wrong_evidence':data['judgments'][0]['supporting_evidence_refs']=['absent']
+    if fault=='wrong_pool':data['evidence'].append({**data['evidence'][0],'evidence_id':'other','pool':'internal_directory'})
+    if fault=='numeric_budget':data['requests'][0]['budget_aed']=4500.0
+    if fault=='invalid_query':data['requests'][0]['search_query']=123
+    assert benchmark.check(data)['errors']
+    with pytest.raises(ValueError):benchmark.labels(data)
+
+
+def test_private_paths_and_no_overwrite(tmp_path):
+    with pytest.raises(ValueError,match='Git'):benchmark.private_path(Path(__file__).parents[2]/'private.json')
+    p=tmp_path/'private.json'; benchmark.save(p,{'unknown':None})
+    assert p.stat().st_mode&0o777==0o600
+    with pytest.raises(FileExistsError):benchmark.save(p,{})
+
+
+def test_inventory_is_readonly_and_does_not_certify_recorded_labels(repository):
+    before=hashlib.sha256(repository.database.path.read_bytes()).hexdigest()
+    report=benchmark.inventory(repository.database.path)
+    assert report['source_opened_readonly'] and not report['case_reuse_authorized']
+    assert hashlib.sha256(repository.database.path.read_bytes()).hexdigest()==before
+    assert report['counts']['directory_records']==0
+
+
+def test_snapshot_preserves_source_and_checkpointed_backup(hybrid,repository,tmp_path):
+    frozen(repository,hybrid); original=repository.database.path
+    result=benchmark.backup(original,tmp_path/'copy.db')
+    with benchmark.readonly(tmp_path/'copy.db') as c:
+        assert c.execute('SELECT count(*) FROM cases').fetchone()[0]==1
+        with pytest.raises(Exception):c.execute('DELETE FROM cases')
+    assert result['app_migrated_or_modified'] is False
+    with pytest.raises(ValueError):benchmark.backup(original,tmp_path/'copy.db')
+
+
+def test_blinded_review_roundtrip_unknown_and_source_binding(hybrid,repository):
+    case,labels=frozen(repository,hybrid)
+    # Existing grades must never be exposed to the assessor.
+    pack,key=benchmark.review_pack(repository.database.path,labels,OWNER,case,41)
+    assert pack['items'] and all(i['relevance_0_to_3'] is None for i in pack['items'])
+    assert '"score":' not in json.dumps(pack) and '"bm25_rank":' not in json.dumps(pack)
+    draft=deepcopy(labels)
+    for q in draft['queries']:q['judgments']={p:{} for p in benchmark.POOLS}
+    first=pack['items'][0]; first.update(relevance_0_to_3=0,reviewer_id='human',reviewed_at='2026-10-20',reason='Reviewed poor match')
+    result=benchmark.apply_reviews(pack,key,draft); binding=key[first['review_id']]
+    assert next(q for q in result['queries'] if q['id']==binding['request_id'])['judgments'][binding['pool']][binding['supplier_id']]==0
+    assert sum(len(v) for q in result['queries'] for v in q['judgments'].values())==1
+    changed=deepcopy(pack);changed['items'][0]['sources'][0]['text']+=' changed'
+    with pytest.raises(ValueError,match='evidence changed'):benchmark.apply_reviews(changed,key,draft)
+    first['relevance_0_to_3']=3
+    with pytest.raises(ValueError,match='adjudication'):benchmark.apply_reviews(pack,key,result)
+
+
+def test_review_native_case_revocation_stops_before_sources(hybrid,repository,monkeypatch):
+    case,labels=frozen(repository,hybrid)
+    repository.database.execute('DELETE FROM case_access WHERE case_id=?',(case,))
+    monkeypatch.setattr('saqr.storage.directory.InternalDirectory.research_inventory',lambda *a,**k:pytest.fail('Read before native access'))
+    with pytest.raises(PermissionError):benchmark.review_pack(repository.database.path,labels,OWNER,case,41)
+
+
+def test_equal_window_control_and_real_comparison_diagnostics(hybrid,repository):
+    case,labels=frozen(repository,hybrid); scorer=Scorer()
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    report=native.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,
+        scorer=scorer,encoder=hybrid[2],embedding_manifest=hybrid[1].manifest.model_dump(),floor=.5)
+    assert not report['unavailable']
+    assert {r['method'] for r in report['rows']}>=set(native.METHODS)
+    assert 'hybrid_vs_window_lexical' in report['benchmark']['comparisons']
+    assert all(r['diagnostics']['internal_directory']['collection_judgments_complete'] for r in report['rows'])
+    assert report['original_snapshot_unchanged'] and not report['promoted']
+
+
+def test_isolated_bm25_never_loads_optional_models(hybrid,repository,monkeypatch):
+    case,labels=frozen(repository,hybrid)
+    def forbidden(*a,**k):pytest.fail('BM25 loaded a model')
+    monkeypatch.setattr(native,'local_reranker',forbidden);monkeypatch.setattr(native,'LocalEncoder',forbidden);monkeypatch.setattr(native,'PassageTokenizer',forbidden)
+    report=native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,only_method='A_current_bm25')
+    assert len(report['rows'])==len(report['isolated_query_timings'])==1
+    assert report['assessment']['gaps']==['Isolated timing is not a quality comparison']
+
+
+def test_duplicate_pages_and_unjudged_collection_not_hidden():
+    sources=[{'id':'a'},{'id':'b'},{'id':'c'}];mapping={'a':{'supplier_id':'one'},'b':{'supplier_id':'one'},'c':{'supplier_id':'two'}}
+    r=benchmark_metrics.delivery_diagnostics(sources, sources[:1], [], {'one':3},mapping,{'one','two'})
+    assert r['distinct_suppliers_returned']==2 and r['duplicate_supplier_slots']==1
+    assert r['unjudged_eligible_suppliers']==['two'] and not r['collection_judgments_complete']
+    assert r['useful_suppliers_lost_at_context_delivery']==['one']
+
+
+def test_timing_summary_preserves_failed_and_unavailable_runs():
+    runs=[{'method':'D','status':'completed','warm_samples':[{'search_delivery_ms':10}], 'fallbacks':[{}], 'unavailable':[{}]},
+          {'method':'D','status':'timeout'}]
+    result=benchmark_timing.summarize(runs)['D']
+    assert result['warm_samples']==0 and result['raw_warm_samples']==1 and result['failed_or_timed_out_processes']==1
+    assert result['p95_search_delivery_ms'] is None
+    assert result['fallback_collections']==result['unavailable_passes']==1
+
+
+def test_native_case_scope_cannot_be_invented_by_a_label_file(hybrid,repository):
+    case,labels=frozen(repository,hybrid)
+    repository.database.execute("UPDATE cases SET jurisdiction='UAE' WHERE id=?",(case,))
+    with pytest.raises(ValueError,match='scope needs explicit'):
+        native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,only_method='A_current_bm25')
+    with pytest.raises(ValueError,match='scope needs explicit'):
+        benchmark.review_pack(repository.database.path,labels,OWNER,case,41)
+
+
+def test_warm_repeats_preserve_first_pass_and_one_native_copy(hybrid,repository):
+    case,labels=frozen(repository,hybrid)
+    report=native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,
+        only_method='A_current_bm25',timing_repeats=3)
+    assert [r['pass_index'] for r in report['isolated_query_timings']]==[0,1,2]
+    assert report['original_snapshot_unchanged']
+    with pytest.raises(ValueError,match='isolated timing'):
+        native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,timing_repeats=2)
+
+
+def test_native_semantic_permission_error_never_becomes_a_fallback(hybrid,repository,monkeypatch):
+    case,labels=frozen(repository,hybrid)
+    def revoked(*a,**k):raise PermissionError('native access revoked')
+    monkeypatch.setattr('saqr.storage.vector_index.VectorIndex.rank',revoked)
+    with pytest.raises(PermissionError,match='native access revoked'):
+        native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,
+            scorer=Scorer(),encoder=hybrid[2],embedding_manifest=hybrid[1].manifest.model_dump(),only_method='D_hybrid_common')

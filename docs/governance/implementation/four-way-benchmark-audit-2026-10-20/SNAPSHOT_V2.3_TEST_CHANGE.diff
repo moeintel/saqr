@@ -1,0 +1,9 @@
+--- a/web/tests/master-v2.3-adoption.test.js
++++ b/web/tests/master-v2.3-adoption.test.js
+@@ -99,0 +100 @@
++  const fourWayAudit=json('docs/governance/implementation/four-way-benchmark-audit-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
+@@ -110 +111,3 @@
+-      assert.equal(hash(readFileSync(new URL(p,root))),last?.after||prior,p);
++      const audit=fourWayAudit[p],approvedBeforeAudit=last?.after||prior;
++      if(audit)assert.equal(audit.previous_approved_hash,approvedBeforeAudit,p+' exact audit predecessor');
++      assert.equal(hash(readFileSync(new URL(p,root))),audit?.after||approvedBeforeAudit,p);

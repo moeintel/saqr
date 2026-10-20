@@ -1,0 +1,93 @@
+{
+  "backend": {
+    "passed": 939,
+    "existing_warnings": 2,
+    "seconds": 220.42,
+    "command": "cd backend && uv run --offline pytest"
+  },
+  "focused": {
+    "passed": 98,
+    "existing_warning": 1
+  },
+  "isolated_web": {
+    "passed": 502,
+    "check": "passed",
+    "build": "passed"
+  },
+  "shared_web": {
+    "passed": 538,
+    "check": "passed",
+    "build": "passed"
+  },
+  "actual_pinned_models": "passed on fictional native dev/frozen-test and exact-count timing",
+  "logs": {
+    "backend-final.log": {
+      "sha256": "3cf191edb969160d43085761ea2746c53ac9edfae8e26cd4dd92d7dc97a04940",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/backend-final.log"
+    },
+    "isolated-check.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/isolated-check.log"
+    },
+    "isolated-build.log": {
+      "sha256": "16959988781415de73516707355ffc8143a9743598964e2ff5b93ab97aa52d11",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/isolated-build.log"
+    },
+    "focused-verified.log": {
+      "sha256": "c8725c9793544483e94a2f32697ed6207a42182e17ddd4efb85bac60b783f410",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/focused-verified.log"
+    },
+    "backend-release.log": {
+      "sha256": "936629e2a2def970d27038eaa69cbd08a930c368314bdbe30f7f38e90d58ba87",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/backend-release.log"
+    },
+    "focused-final.log": {
+      "sha256": "f0a963122287aabf569b60c8f0ca31c5999342a6bd0abe84b7c5851652510ff5",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/focused-final.log"
+    },
+    "shared-check-release.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-check-release.log"
+    },
+    "isolated-tests.log": {
+      "sha256": "808ddfae320a62019009ad8f366087538eca85e94f352a6bbab27ccc14f19808",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/isolated-tests.log"
+    },
+    "shared-tests.log": {
+      "sha256": "bcaee2e9ef20550df1293ead3252cb03c451ab90b4a39e01de2a31eacf5b9d7b",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-tests.log"
+    },
+    "before-regressions.log": {
+      "sha256": "ffcd1e5aa0f4198951ca08a113b44970d893edaeddacedf4d3c61d061084c334",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/before-regressions.log"
+    },
+    "shared-build-release.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-build-release.log"
+    },
+    "focused-first.log": {
+      "sha256": "5f83ae3b6f1fc9c9ba6b7c6f38179533a1fbfb3ad2739361ff0609e249628a11",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/focused-first.log"
+    },
+    "shared-tests-release.log": {
+      "sha256": "a428690469bf7155758283a1034ac054407a3ebebad1282d918d879cb232513b",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-tests-release.log"
+    },
+    "backend-verified.log": {
+      "sha256": "4d8c806ef62a7b11015c3aec0b764e52495bd988cdfb1df13e5022f759e1a3c7",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/backend-verified.log"
+    },
+    "shared-build.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-build.log"
+    },
+    "focused-release.log": {
+      "sha256": "aacd9336343d0e547e49325d01225b66c23ee797e68d41ab34b1e6d9af8c2029",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/focused-release.log"
+    },
+    "shared-check.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-audit-2026-10-20/shared-check.log"
+    }
+  }
+}

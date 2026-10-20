@@ -23,6 +23,113 @@ def model_inputs():
             ('reranking-tinybert.example.json','reranking.example.json','retrieval.example.json')]
 
 
+def test_hybrid_timing_encodes_the_query_once_for_both_collections(hybrid,repository,monkeypatch):
+    case,data=frozen(repository,hybrid)
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    calls=[];original=hybrid[2].embed
+    def encode(windows):
+        calls.append(windows);return original(windows)
+    monkeypatch.setattr(hybrid[2],'embed',encode)
+    result=native.evaluate(repository.database.path,data,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,
+        encoder=hybrid[2],embedding_manifest=hybrid[1].manifest.model_dump(),passage_tokenizer=Scorer(),
+        floor=.5,only_method='D_hybrid_common')
+    assert not result['unavailable'] and len(calls)==1
+
+
+def test_timing_worker_does_not_round_up_requested_executions(hybrid,repository,tmp_path):
+    from types import SimpleNamespace
+    case,data=frozen(repository,hybrid)
+    for n in range(2):
+        q=deepcopy(data['queries'][0]);q.update(id='extra'+str(n),family_id='extra'+str(n),near_duplicate_group='extra'+str(n),text='Dubai event photography '+str(n));data['queries'].append(q)
+    labels=benchmark.save(tmp_path/'labels.json',data)
+    args=SimpleNamespace(labels=str(labels),snapshot=str(repository.database.path),manifest=str(Path(__file__).parents[2]/'config/reranking-tinybert.example.json'),embedding_manifest=None,method='A_current_bm25',case_id=case,actor=OWNER,floor=None,executions=1)
+    result=benchmark_timing.worker(args)
+    assert len(result['first_pass'])==3 and len(result['warm_samples'])==1
+
+
+def test_timed_hybrid_discards_a_late_query_encoder(hybrid,repository,monkeypatch):
+    case,data=frozen(repository,hybrid);clock=[0.]
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    original=hybrid[2].embed
+    def late(windows):
+        values=original(windows);clock[0]+=6;return values
+    monkeypatch.setattr(native,'monotonic',lambda:clock[0]);monkeypatch.setattr(hybrid[2],'embed',late)
+    monkeypatch.setattr(native.VectorIndex,'rank',lambda *a,**k:([],{}))
+    result=native.evaluate(repository.database.path,data,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,
+        encoder=hybrid[2],embedding_manifest=hybrid[1].manifest.model_dump(),passage_tokenizer=Scorer(),floor=.5,only_method='D_hybrid_common')
+    assert result['unavailable'] and not result['isolated_query_timings']
+    assert result['failed_query_timings']
+
+
+def test_invented_evidence_excerpt_is_an_input_error_not_a_search_miss(hybrid,repository):
+    case,data=frozen(repository,hybrid);data['queries'][0]['evidence'][0]['passage']='Invented excerpt absent from the original source'
+    with pytest.raises(ValueError,match='exact.*source|source.*exact'):
+        native.evaluate(repository.database.path,data,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,only_method='A_current_bm25')
+
+
+def test_native_evaluation_reuses_finite_readonly_snapshot_backup(hybrid,repository,monkeypatch):
+    case,data=frozen(repository,hybrid);calls=[];original=benchmark.backup
+    def backup(*a,**kw):calls.append(kw);return original(*a,**kw)
+    monkeypatch.setattr(benchmark,'backup',backup)
+    native.evaluate(repository.database.path,data,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,only_method='A_current_bm25')
+    assert len(calls)==1
+
+
+@pytest.mark.parametrize('fault',['critical_string','unknown_supplier','blank_query','nonfinite_context','evidence_mapping','duplicate_evidence','malformed_query'])
+def test_invalid_native_labels_fail_before_model_dispatch(hybrid,repository,fault):
+    _,data=frozen(repository,hybrid);q=data['queries'][0]
+    if fault=='critical_string':q['evidence'][0]['critical']='false'
+    if fault=='unknown_supplier':q['judgments']['public_index']['not-mapped']=3
+    if fault=='blank_query':q['text']='  '
+    if fault=='nonfinite_context':q['request_context']={'budget':float('nan')}
+    if fault=='evidence_mapping':q['evidence'][0]['source_id']='not-mapped'
+    if fault=='duplicate_evidence':q['evidence'].append(deepcopy(q['evidence'][0]))
+    if fault=='malformed_query':data['queries'][0]=[]
+    with pytest.raises(ValueError):native.validate(data)
+
+
+@pytest.mark.parametrize('raw',['{"duplicate":1,"duplicate":2}','{"x":NaN}','{"x":Infinity}'])
+def test_ambiguous_json_inputs_are_rejected(tmp_path,raw):
+    path=tmp_path/'invalid.json';path.write_text(raw)
+    with pytest.raises(ValueError):benchmark.load(path)
+
+
+def test_query_encoder_revocation_stops_before_result_publication(hybrid,repository,monkeypatch):
+    case,data=frozen(repository,hybrid)
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    original=hybrid[2].embed
+    # The evaluator's private copy is the authority; mutate the copy at its encoder boundary.
+    guard=native.FrozenWork.guard
+    def changed(work,**kw):
+        if getattr(changed,'revoke',False):work.db.execute('DELETE FROM case_access WHERE case_id=?',(case,))
+        return guard(work,**kw)
+    def encode(windows):
+        result=original(windows);changed.revoke=True;return result
+    monkeypatch.setattr(hybrid[2],'embed',encode);monkeypatch.setattr(native.FrozenWork,'guard',changed)
+    with pytest.raises(PermissionError):
+        native.evaluate(repository.database.path,data,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,
+            encoder=hybrid[2],embedding_manifest=hybrid[1].manifest.model_dump(),passage_tokenizer=Scorer(),floor=.5,only_method='D_hybrid_common')
+
+
+@pytest.mark.parametrize('mutation',["UPDATE cases SET status='stopped' WHERE id=?","UPDATE cases SET jurisdiction='Other' WHERE id=?","UPDATE cases SET active_requirement_version=99 WHERE id=?"])
+def test_frozen_guard_rechecks_case_not_only_corpus_revisions(hybrid,repository,mutation):
+    case,_=frozen(repository,hybrid);work=native.FrozenWork(repository.database,OWNER,case)
+    repository.database.execute(mutation,(case,))
+    with pytest.raises(PermissionError,match='case/configuration'):work.guard()
+
+
+def test_expired_worker_budget_stops_before_optional_models(hybrid,repository,tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    case,data=frozen(repository,hybrid);p=benchmark.save(tmp_path/'labels.json',data)
+    def forbidden(*a,**k):pytest.fail('Loaded scorer after original worker deadline')
+    monkeypatch.setattr('saqr.model_service.reranking.local_reranker',forbidden)
+    args=SimpleNamespace(labels=str(p),manifest=str(Path(__file__).parents[2]/'config/reranking-tinybert.example.json'),embedding_manifest=None,method='E_hybrid_reranked',deadline=0.,seconds=1)
+    with pytest.raises(TimeoutError,match='Original timing worker'):benchmark_timing.worker(args)
+
+
 def four_way_fixture(repository,hybrid):
     case,data=frozen(repository,hybrid); data['primary_base']='hybrid'
     assert build(hybrid)[0]['status']=='completed'
@@ -53,6 +160,8 @@ def test_four_way_native_roundtrip_freezes_both_models_and_no_promotion(hybrid,r
     with pytest.raises(ValueError,match='Freeze both'):run()
     changed=deepcopy(calibration);changed['identity']['actor']='different'
     with pytest.raises(ValueError,match='Freeze both'):run(calibration=changed)
+    changed=deepcopy(calibration);changed['preferred_candidate']='minilm'
+    with pytest.raises(ValueError,match='candidate decision'):run(calibration=changed)
     with pytest.raises(ValueError,match='development-only'):benchmark_compare.freeze(heldout,'tinybert')
 
 
@@ -116,7 +225,7 @@ def test_one_model_fallback_does_not_discredit_the_other_model_or_hybrid(hybrid,
 def test_timing_arms_and_summary_keep_the_two_scorers_separate():
     from types import SimpleNamespace
     root=Path(__file__).parents[2]/'config'
-    args=SimpleNamespace(manifest=str(root/'reranking-tinybert.example.json'),minilm_manifest=str(root/'reranking.example.json'),embedding_manifest='encoder',method=None)
+    args=SimpleNamespace(manifest=str(root/'reranking-tinybert.example.json'),minilm_manifest=str(root/'reranking.example.json'),embedding_manifest='encoder',method=None,floor=.5)
     arms=benchmark_timing.timing_arms(args)
     assert len(arms)==4 and arms[2][2]!=arms[3][2] and arms[2][1]==arms[3][1]
     results=[{'method':'E_hybrid_reranked','arm':name,'status':state,'warm_samples':[{'search_delivery_ms':ms}]} for name,state,ms in
@@ -271,6 +380,7 @@ def test_isolated_bm25_never_loads_optional_models(hybrid,repository,monkeypatch
     report=native.evaluate(repository.database.path,labels,Scorer().manifest.model_dump(),case_id=case,actor=OWNER,only_method='A_current_bm25')
     assert len(report['rows'])==len(report['isolated_query_timings'])==1
     assert report['assessment']['gaps']==['Isolated timing is not a quality comparison']
+    assert report['candidate_ceilings']==[] and report['rows'][0]['context_evidence_recall'] is None
 
 
 def test_duplicate_pages_and_unjudged_collection_not_hidden():

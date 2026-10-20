@@ -50,27 +50,35 @@ def replace_saved(path, data):
 
 
 def load(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
+    def unique(pairs):
+        result = {}
+        for key,value in pairs:
+            if key in result: raise ValueError('Duplicate JSON key: ' + key)
+            result[key] = value
+        return result
+    def nonfinite(value): raise ValueError('Non-finite JSON number: ' + value)
+    return json.loads(Path(path).read_text(encoding='utf-8'),object_pairs_hook=unique,parse_constant=nonfinite)
 
 
-def readonly(path):
+def readonly(path, *, timeout=.05):
     path = Path(path).expanduser().resolve(strict=True)
-    c = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=.05)
+    c = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=timeout)
     c.row_factory = sqlite3.Row
     c.execute('PRAGMA query_only=ON')
     return c
 
 
-def backup(source, destination):
+def backup(source, destination, *, deadline=None):
+    end = min(monotonic()+30, deadline) if deadline is not None else monotonic()+30
+    if monotonic() >= end: raise TimeoutError('Read-only backup has no remaining allowance')
     destination = private_path(destination)
     if destination.exists(): raise ValueError('Snapshot destination already exists')
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.touch(mode=0o600, exist_ok=False)
     try:
-        with closing(readonly(source)) as src, closing(sqlite3.connect(destination)) as dst:
-            deadline = monotonic() + 30
+        with closing(readonly(source,timeout=min(.05,max(0,end-monotonic())))) as src, closing(sqlite3.connect(destination)) as dst:
             def progress(status, remaining, total):
-                if monotonic() >= deadline: raise TimeoutError('Read-only backup exceeded its finite 30-second allowance')
+                if monotonic() >= end: raise TimeoutError('Read-only backup exceeded its original finite allowance (at most 30 seconds)')
             src.backup(dst, pages=256, progress=progress, sleep=.01); dst.execute('PRAGMA journal_mode=DELETE')
     except Exception:
         destination.unlink(missing_ok=True); raise
