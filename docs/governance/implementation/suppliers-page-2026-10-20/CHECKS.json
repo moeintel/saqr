@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "date": "2026-10-20",
+  "backend": {
+    "command": "cd backend && uv run --offline pytest",
+    "passed": 989,
+    "warnings": 2,
+    "seconds": 229.66
+  },
+  "frontend": {
+    "check": "passed",
+    "tests": 570,
+    "build": "passed"
+  },
+  "focused": {
+    "backend_directory_tests": 41,
+    "frontend_directory_tests": 26
+  },
+  "diff_check": "passed for affected source/docs",
+  "actual_private_verification": "ACTUAL_VERIFICATION.json",
+  "browser": {
+    "existing_personal_session_preserved": true,
+    "directory_total": 616,
+    "needs_review": 616,
+    "private_label": true,
+    "page_2": "51\u2013100 of 616",
+    "name_search": "one actual saved supplier; overall 616 retained",
+    "no_match": "explicit search empty state; inventory count retained",
+    "review_filter": "Needs review across full inventory",
+    "case_tab": "explicit case-linked empty state, separate from directory",
+    "final_view": "Directory / All suppliers / first 50 of 616",
+    "screenshot": "private outside repository; no screenshot copied here"
+  },
+  "preserved_controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "publication": "Not requested this turn; no commit, push or merge performed.",
+  "limits": [
+    "Engineering/UI/access checks do not establish supplier qualification or production readiness.",
+    "Two existing backend dependency deprecation warnings remain."
+  ]
+}

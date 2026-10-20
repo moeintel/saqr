@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-20",
+  "request": "Double check Suppliers, fix loopholes, update docs/concepts, run all checks and push/merge; keep 616 private and defaults disabled.",
+  "additional_request": "Show multiple categories and original supplier number in proper reference columns, view up to 100 rows, and sort.",
+  "scope": [
+    "Previously approved Directory-first implementation",
+    "Navigation/write/draft and reference-warning fixes",
+    "Explicit supplier number/name/categories/city/country/website/review columns",
+    "25/50/100 rows and deterministic whole-result sorting after permissions and filters",
+    "No record rewrite, reimport, new authority, retrieval promotion or live activity"
+  ],
+  "preserve": [
+    "616 private Needs review records and native permissions",
+    "BM25 default, reranking off, all live controls disabled",
+    "Locked reference bytes, other eight concept views, unrelated shared-checkout work"
+  ]
+}

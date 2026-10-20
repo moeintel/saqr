@@ -1,0 +1,46 @@
+{
+  "status": "repairs_implemented",
+  "confirmed_gaps": [
+    {
+      "issue": "Accepted leave retained a supplier editor/draft",
+      "fix": "Discard after every navigation guard accepts; rejected later guards preserve it",
+      "tests": "decline/accept/settings rejection"
+    },
+    {
+      "issue": "Native directory writes could be interrupted by navigation",
+      "fix": "Include directory busy state in canNavigate",
+      "tests": "pending-write guard before confirmation"
+    },
+    {
+      "issue": "Clean supplier view hid reference/access and replacement warnings",
+      "fix": "Restore escaped native warnings in list and details",
+      "tests": "unresolved text/escaping and editor shortcut lock"
+    },
+    {
+      "issue": "Blank or explicit Directory URLs could enter the legacy case view or wait for irrelevant categories",
+      "fix": "Resolve view using existing whitespace policy before reads",
+      "tests": "blank/Unicode whitespace/explicit directory/legacy case query"
+    },
+    {
+      "issue": "Original ERP reference and multiple categories were hard to use as reference data",
+      "fix": "Dedicated columns and browse-only number/category presentation; saved fields unchanged",
+      "tests": "leading zeros, delimiter/commas, full labels, escaping, native non-browse get preserved"
+    },
+    {
+      "issue": "Fixed page size and no whole-result sorting",
+      "fix": "25/50/100, validated sort allowlist, native access then query/review then global stable order then page; missing last",
+      "tests": "105 synthetic records across pages, both directions, unknown/ties, denied account, invalid HTTP inputs, UI request/offset behavior"
+    }
+  ],
+  "preserved": [
+    "No data/grant/import/schema changes",
+    "157 fields and eight native contracts",
+    "Default native get and research serialization",
+    "BM25 default, reranking off, every live control disabled"
+  ],
+  "limits": [
+    "Saved categories may still be absent or broad; no automatic classification was approved",
+    "Directory browsing is not evidence of current services, qualification or live readiness",
+    "Timings are local observations, not deployment benchmarks"
+  ]
+}

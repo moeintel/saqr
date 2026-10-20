@@ -54,7 +54,7 @@ const savePreference = (key, value) => {
   try { localStorage.setItem(key, value); preferenceWarning = null; return true; }
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
-function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false};}
+function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false,loading:false,review:'all',pageSize:50,sort:'updated',direction:'desc',dataClass:'recorded',summary:null,total:null,editing:null,notice:'',error:'',template:null,history:null};}
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
@@ -66,7 +66,7 @@ const state = {
   currentCasesExpanded: false,
   filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
   commandSummary: null, recordTarget: null,
-  directory:directoryDefaults(),
+  directory:directoryDefaults(),supplierDirectory:null,knowledgeDirectory:null,supplierView:'directory',
   portfolioSummary: null, portfolioData: null, portfolioLoading:false,
   portfolioError: null, portfolioDataClass: "recorded",
   portfolioRegion: "", portfolioStage: "", portfolioState: "", portfolioActivity: null,
@@ -180,10 +180,12 @@ function showError(error, container) {
   $("global-error").hidden = false;
 }
 function canNavigate() {
-  if (state.busy) { toast("Wait for the current request to finish."); return false; }
+  if (state.busy || state.directory?.busy) { toast("Wait for the current request to finish."); return false; }
   if($("agent-badge-popout")?.open&&!closeBadgePopout())return false;
   if (state.dirty && !window.confirm("Leave these unsaved edits? Saved wording and case records will be retained.")) return false;
-  return !$("settings-dialog").open || closeSettingsDialog();
+  if($("settings-dialog").open&&!closeSettingsDialog())return false;
+  if(state.directory?.editing){state.directory.editing=null;state.dirty=false;}
+  return true;
 }
 function applyMotionPreference() {
   document.documentElement.classList.toggle("reduced-motion", motionIsReduced());
@@ -1105,7 +1107,11 @@ function updateUrl(mode = "replace") {
     if(state.portfolioState)params.set('state',state.portfolioState);
     if(state.deskRegion!=='all')params.set('map_region',state.deskRegion);
   }
-  if((PORTFOLIO_PAGES.has(state.page)||inlinePortfolioCase())&&state.portfolioCategory)params.set('category_id',state.portfolioCategory);
+  if(state.page==='suppliers'){
+    if(state.supplierView==='cases')params.set('supplier_view','cases');
+    else if(state.directory.dataClass==='fixture')params.set('data_class','fixture');
+  }
+  if((PORTFOLIO_PAGES.has(state.page)||inlinePortfolioCase())&&!(state.page==='suppliers'&&state.supplierView!=='cases')&&state.portfolioCategory)params.set('category_id',state.portfolioCategory);
   if(mode === "push") navigationIndex += 1;
   history[`${mode}State`]({...history.state,saqrIndex:navigationIndex}, "", `?${params}`);
 }
@@ -1151,7 +1157,7 @@ function validDeskFilter(value) {
   return ["All", "Needs you", "In progress", "Ready", "Waiting"].includes(value) ? value : "All";
 }
 function sharedSearchVisible() {
-  return PORTFOLIO_PAGES.has(state.page) || ((state.page === "desk" || inlineAgentCase()) && state.deskMode === "recorded");
+  return (PORTFOLIO_PAGES.has(state.page)&&!(state.page==='suppliers'&&state.supplierView!=='cases')) || ((state.page === "desk" || inlineAgentCase()) && state.deskMode === "recorded");
 }
 function getSavedSearch() {
   savedSearch ||= createSavedSearchController({read:(query,params,options)=>api.search(query,params,options),onChange:renderSharedSearch});
@@ -1231,39 +1237,59 @@ function directoryLock(d,locked){
   else if(control.dataset.directoryWasDisabled!==undefined){control.disabled=control.dataset.directoryWasDisabled==='true';delete control.dataset.directoryWasDisabled;}
  }
 }
-async function loadDirectory(){
+async function loadDirectory({preserve=false}={}){
  const d=state.directory,request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
- const params={kind:d.kind,q:d.query,data_class:state.portfolioDataClass,limit:50,offset:d.offset};
+ const before=portfolioContentFingerprint([d.items,d.total,d.summary,d.selected,d.error]);
+ const params={kind:d.kind,q:d.query,data_class:d.dataClass||state.portfolioDataClass,limit:d.kind==='Suppliers'?(d.pageSize||50):50,offset:d.offset,...(d.kind==='Suppliers'?{review:d.review||'all',sort:d.sort||'updated',direction:d.direction||'desc'}:{})};
+ d.loading=true;
+ if(!preserve){Object.assign(d,{loaded:false,items:[],summary:null,total:null,error:''});directoryRender();}
  try{
   const template=d.template||await api.directoryTemplate();
   const result=await api.directoryRecords(params);
   if(!directoryContextCurrent(d,request,epoch))return;
-  Object.assign(d,result,{template,loaded:true,error:''});
+  if(d.offset&&d.offset>=result.total){d.offset=0;return loadDirectory();}
+  const selectedVersion=d.selected?.version;
+  Object.assign(d,result,{template,loaded:true,error:'',loading:false});
   d.selected=d.selected?result.items.find(r=>r.id===d.selected.id)||null:null;
-  d.history=null;
+  if(!d.selected||d.selected.version!==selectedVersion)d.history=null;
  }catch(error){
   if(!directoryContextCurrent(d,request,epoch))return;
-  Object.assign(d,{error:error.message,items:[],selected:null,history:null});
+  Object.assign(d,{error:error.message,loaded:false,loading:false,items:[],summary:null,total:null,selected:null,history:null});
  }
- directoryRender();
+ if(!preserve||before!==portfolioContentFingerprint([d.items,d.total,d.summary,d.selected,d.error]))directoryRender();
+}
+async function switchSupplierView(view){
+ if(!['directory','cases'].includes(view)||view===state.supplierView||!canNavigate())return;
+ ++state.openEpoch;state.supplierView=view;state.portfolioExpanded=null;state.portfolioData=null;state.portfolioError=null;
+ if(inlinePortfolioCase()){$('workspace-content').append($('case-workspace'));state.portfolioContext=null;state.current=null;showPage('suppliers');}
+ if(view==='directory')state.directory=state.supplierDirectory||=directoryDefaults();
+ renderPortfolioPage();updateUrl('replace');
+ try{await refreshPortfolio({preserve:false});}catch{/* Current view displays its error. */}
 }
 async function directoryClick(button){
  const d=state.directory,action=button.dataset.directoryAction;
  if(d.busy)return;
+ if(['inspect','edit','new','close','clear','needs-review','previous','next','sort'].includes(action)&&!canNavigate())return;
  const request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
+ d.loading=false;
  let locked=false;
  try{
   d.error='';d.notice='';
   if(action==='load')return loadDirectory();
+  if(action==='close'){d.selected=null;d.history=null;}
+  if(action==='clear'||action==='needs-review'){d.query='';d.review=action==='needs-review'?'needs_review':'all';d.offset=0;d.selected=null;d.history=null;return loadDirectory();}
+  if(action==='sort'){if(!['number','name','categories','city','country','website','review'].includes(button.dataset.sort))return;const key=button.dataset.sort;d.direction=d.sort===key&&d.direction==='asc'?'desc':'asc';d.sort=key;d.offset=0;d.selected=null;d.history=null;return loadDirectory();}
   if(action==='cancel'){d.editing=null;state.dirty=false;}
   if(action==='new'){d.editing={};d.selected=null;d.history=null;state.dirty=true;}
   if(action==='inspect'||action==='edit'){
+   d.loading=true;
    const r=await api.directoryRecord(button.dataset.id);
    if(!directoryContextCurrent(d,request,epoch))return;
    d.selected=r;d.history=null;
    if(action==='edit'){d.editing=r;state.dirty=true;}
   }
   if(action==='history'){
+   d.loading=true;
    const [r,versions]=await Promise.all([api.directoryRecord(button.dataset.id),api.directoryVersions(button.dataset.id)]);
    if(!directoryContextCurrent(d,request,epoch))return;
    d.selected=r;d.history=versions.items;
@@ -1274,23 +1300,24 @@ async function directoryClick(button){
    if(!directoryContextCurrent(d,request,epoch))return;
    d.selected=null;d.notice='Record archived. Versions are retained. Replaced knowledge stays excluded from research.';return await loadDirectory();
   }
-  if(action==='previous'||action==='next'){d.offset=action==='previous'?Math.max(0,d.offset-50):d.next_offset;return loadDirectory();}
+  if(action==='previous'||action==='next'){if((action==='next'&&d.next_offset==null)||(action==='previous'&&!d.offset))return;d.offset=action==='previous'?Math.max(0,d.offset-(d.kind==='Suppliers'?(d.pageSize||50):50)):d.next_offset;return loadDirectory();}
  }catch(error){
   if(!directoryContextCurrent(d,request,epoch))return;
-  d.error=error.message;d.selected=null;d.history=null;
- }finally{if(locked)directoryLock(d,false);}
+  Object.assign(d,{error:error.message,items:[],summary:null,total:null,loaded:false,selected:null,history:null});
+ }finally{if(directoryContextCurrent(d,request,epoch))d.loading=false;if(locked)directoryLock(d,false);}
  if(directoryContextCurrent(d,request,epoch))directoryRender();
 }
 async function directorySubmit(form){
  const d=state.directory;
  if(d.busy)return;
- if(form.matches('[data-directory-filter]')){d.kind=form.elements.kind.value;d.query=form.elements.query.value;d.offset=0;d.selected=null;d.history=null;return loadDirectory();}
+ if(form.matches('[data-directory-filter]')){if(!canNavigate())return;d.kind=form.elements.kind.value;d.query=form.elements.query.value.trim();d.review=form.elements.review?.value||'all';const pageSize=Number(form.elements.page_size?.value||50);d.pageSize=[25,50,100].includes(pageSize)?pageSize:50;d.offset=0;d.selected=null;d.history=null;return loadDirectory();}
  const request=d.requestEpoch=(d.requestEpoch||0)+1,epoch=state.openEpoch;
+ d.loading=false;
  let locked=false;
  try{
   d.error='';
   if(form.matches('[data-directory-form]')){
-   const payload=directoryPayload(form,d.editing,d.kind,state.portfolioDataClass),id=d.editing?.id;
+   const payload=directoryPayload(form,d.editing,d.kind,d.dataClass||state.portfolioDataClass),id=d.editing?.id;
    directoryLock(d,true);locked=true;
    const r=await api.saveDirectory(payload,id);
    if(!directoryContextCurrent(d,request,epoch))return;
@@ -1313,7 +1340,8 @@ function renderPortfolioPage() {
   const page=inlinePortfolioCase()?state.portfolioContext.page:state.page;
   if(inlinePortfolioCase())$('workspace-content').append($('case-workspace'));
   const active = document.activeElement;
-  const restoreSearch = active?.id === "portfolio-search-input";
+  const restoreSearch = ['portfolio-search-input','supplier-directory-query'].includes(active?.id);
+  const inputId=active?.id,inputValue=active?.value;
   const selection = restoreSearch ? [active.selectionStart, active.selectionEnd] : null;
   const scrollY = window.scrollY;
   $("secondary-workspace").innerHTML = renderPortfolioWorkspace(
@@ -1324,23 +1352,28 @@ function renderPortfolioPage() {
       dataClass: state.portfolioDataClass, region: state.portfolioRegion,
       stage: state.portfolioStage, state: state.portfolioState,
       pageNotice: state.portfolioPageNotice, categories:state.categories||[],categoryId:state.portfolioCategory||'',
-      directory:state.directory,cases:state.cases,expanded:state.portfolioExpanded, toolsOpen:inlinePortfolioCase(),roles:state.session?.principal?.roles||[],
+      supplierView:state.supplierView,directory:state.directory,cases:state.cases,expanded:state.portfolioExpanded, toolsOpen:inlinePortfolioCase(),roles:state.session?.principal?.roles||[],
       principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,
     },
   );
   if(inlinePortfolioCase())$("portfolio-case-slot")?.append($("case-workspace"));
   if (restoreSearch) {
-    const input = $("portfolio-search-input");
+    const input = $(inputId);
+    if(input&&inputId==='supplier-directory-query')input.value=inputValue;
     input?.focus({ preventScroll: true });
     if (input && selection.every((value) => value != null)) input.setSelectionRange(...selection);
   }
   window.scrollTo(0, scrollY);
 }
 async function refreshPortfolio({ preserve = true, append = false } = {}) {
-  if(state.directory.dataClass!==state.portfolioDataClass){state.directory=directoryDefaults();state.directory.dataClass=state.portfolioDataClass;}
-  if(getSavedSearch().active()){renderPortfolioPage();return;}
   const page = inlinePortfolioCase()?state.portfolioContext.page:state.page;
   if (!PORTFOLIO_PAGES.has(page)) return;
+  if(page==='suppliers'&&state.supplierView!=='cases'){
+    if(state.dirty||state.directory.busy)return;
+    return loadDirectory({preserve});
+  }
+  if(page==='knowledge'&&state.directory.dataClass!==state.portfolioDataClass){state.directory=state.knowledgeDirectory=directoryDefaults();state.directory.dataClass=state.portfolioDataClass;}
+  if(getSavedSearch().active()){renderPortfolioPage();return;}
   const cursor = append ? state.portfolioData?.next_cursor : null;
   if (append && !cursor) return;
   const epoch = state.openEpoch;
@@ -1443,12 +1476,19 @@ async function savePortfolioLogo(supplierId,file=null) {
 async function openPortfolio(page, navigate = true, options = {}) {
   if (!PORTFOLIO_PAGES.has(page)) return;
   if (navigate && !canNavigate()) return;
+  const supplierView=options.supplierView==='cases'||(options.supplierView!=='directory'&&Boolean(normalizeSearchQuery(options.query)))?'cases':'directory';
   const epoch=++state.openEpoch;
   state.portfolioExpanded=null;state.portfolioCategory=options.categoryId||'';
-  try {state.categories=await api.categories();}catch(error){toast(error.message);}
+  if(page!=='suppliers'||supplierView==='cases')try {state.categories=await api.categories();}catch(error){toast(error.message);}
   if(epoch!==state.openEpoch)return;
   state.current = null;
   state.supplier = null;
+  if(page==='suppliers'){
+    state.supplierView=supplierView;
+    state.directory=state.supplierDirectory||=directoryDefaults();
+    state.directory.kind='Suppliers';state.directory.dataClass=options.dataClass==='fixture'?'fixture':'recorded';
+    if(state.supplierDirectoryClass!==state.directory.dataClass){state.supplierDirectory=state.directory={...directoryDefaults(),dataClass:state.directory.dataClass};state.supplierDirectoryClass=state.directory.dataClass;}
+  }else if(page==='knowledge'){state.directory=state.knowledgeDirectory||=directoryDefaults();}
   const query=Object.hasOwn(options,"query")?options.query||"":getSavedSearch().state.query;
   if (Object.hasOwn(options, "dataClass")) state.portfolioDataClass = options.dataClass === "fixture" ? "fixture" : "recorded";
   if (Object.hasOwn(options, "region")) state.portfolioRegion = options.region || "";
@@ -1461,7 +1501,7 @@ async function openPortfolio(page, navigate = true, options = {}) {
   showPage(page);
   updateUrl(navigate ? "push" : "replace");
   $("secondary-workspace").innerHTML = '<div class="desk-loading" role="status">Loading recorded sourcing state…</div>';
-  try { if(getSavedSearch().active()){renderPortfolioPage();await getSavedSearch().submit();}else await refreshPortfolio({ preserve: false }); }
+  try { if(sharedSearchVisible()&&getSavedSearch().active()){renderPortfolioPage();await getSavedSearch().submit();}else await refreshPortfolio({ preserve: false }); }
   catch { /* The portfolio renderer shows the bounded failure state. */ }
   if(epoch!==state.openEpoch || state.page!==page)return;
   window.scrollTo(0, 0);
@@ -1670,7 +1710,7 @@ async function settingsMutation(action, operation, {dialog = true} = {}) {
 async function returnToSourcing() {
   if (!canNavigate()) return;
   const origin = state.settingsOrigin;
-  if(origin?.portfolio){await openPortfolio(origin.portfolio);await expandPortfolioRecord(origin.record);await openPortfolioTools(origin.tab);}
+  if(origin?.portfolio){await openPortfolio(origin.portfolio,true,{supplierView:'cases'});await expandPortfolioRecord(origin.record);await openPortfolioTools(origin.tab);}
   else if (origin?.page === 'case') await openCase(origin.id,origin.tab,true,origin.supplier);
   else if(origin?.page==='desk'&&AGENTS.some(agent=>agent.stage===origin.agent)) {
     ++state.openEpoch;state.current=null;state.supplier=null;state.dirty=false;
@@ -1860,7 +1900,7 @@ async function openCaseLocation(params) {
   const editEpoch = state.editEpoch;
   let epoch = ++state.openEpoch;
   try {
-    if(PORTFOLIO_PAGES.has(params.get('portfolio'))){await openPortfolio(params.get('portfolio'),false,{categoryId:params.get('category_id')||''});await expandPortfolioRecord(params.get('record'));state.portfolioContext=state.portfolioExpanded?.caseData?.id===params.get('case')?{page:params.get('portfolio')}:null;requestedUrl=location.href;}
+    if(PORTFOLIO_PAGES.has(params.get('portfolio'))){await openPortfolio(params.get('portfolio'),false,{supplierView:'cases',categoryId:params.get('category_id')||''});await expandPortfolioRecord(params.get('record'));state.portfolioContext=state.portfolioExpanded?.caseData?.id===params.get('case')?{page:params.get('portfolio')}:null;requestedUrl=location.href;}
     else state.portfolioContext=null;
     applyDeskParams(params);
     const target = recordTargetFromParams(params);
@@ -2499,6 +2539,7 @@ function bindEvents() {
     if(event.target.closest("#case-workspace"))return;
     const button = event.target.closest("button,[data-settings-page]");
     if (!button) return;
+    if(button.dataset.supplierView){await switchSupplierView(button.dataset.supplierView);return;}
     if(button.dataset.directoryAction){await directoryClick(button);return;}
     if(button.dataset.portfolioRecord){await expandPortfolioRecord(button.dataset.portfolioRecord);return;}
     if(button.dataset.portfolioTools){await openPortfolioTools(button.dataset.portfolioTools);return;}
@@ -2535,6 +2576,7 @@ function bindEvents() {
   });
   $("secondary-workspace").addEventListener("change", (event) => {
     if(event.target.closest("#case-workspace"))return;
+    if(event.target.matches('[data-directory-page-size]')){directorySubmit(event.target.form);return;}
     if(event.target.dataset.supplierLogo){if(event.target.files[0])savePortfolioLogo(event.target.dataset.supplierLogo,event.target.files[0]);return;}
     if(event.target.matches('[data-portfolio-category]')){if(!canNavigate())return;if(inlinePortfolioCase()){$('workspace-content').append($('case-workspace'));const page=state.portfolioContext.page;state.portfolioContext=null;state.current=null;showPage(page);}state.dirty=false;state.portfolioCategory=event.target.value;state.portfolioExpanded=null;refreshPortfolio({preserve:false}).catch(()=>{});return;}
     if(event.target.matches("[data-usage-filter]")) {filterUsage(event.target.dataset.usageFilter,event.target.value);return;}
@@ -2776,7 +2818,7 @@ function bindEvents() {
     else if (id) openCaseLocation(params);
     else if (params.get("view")==="usage") openUsage(false,params.get("case_id"));
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
-      categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
+      supplierView:params.get('supplier_view'),categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
       region: params.get("region"), stage: params.get("stage"), state: params.get("state"), mapRegion:params.get("map_region"),
     });
     else if (["system", "research", "settings"].includes(params.get("view"))) {
@@ -2823,6 +2865,7 @@ async function poll() {
   pollInFlight = true;
   try {
     if (PORTFOLIO_PAGES.has(state.page)) {
+      if(state.page==='suppliers'&&state.supplierView!=='cases'&&(state.dirty||state.directory.loading||document.activeElement?.closest('[data-directory-filter]')))return;
       await refreshPortfolio();
       return;
     }
@@ -2882,7 +2925,7 @@ async function boot() {
   else if (id) await openCaseLocation(params);
   else if (params.get("view")==="usage") await openUsage(false,params.get("case_id"));
   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
-    categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
+    supplierView:params.get('supplier_view'),categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
     region: params.get("region"), stage: params.get("stage"), state: params.get("state"), mapRegion:params.get("map_region"),
   });
   else if (["system", "research", "settings"].includes(params.get("view"))) {

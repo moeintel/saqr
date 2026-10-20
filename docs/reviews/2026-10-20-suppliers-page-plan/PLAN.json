@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-20",
+  "status": "proposed; awaiting explicit implementation approval",
+  "title": "Directory-first Suppliers page",
+  "goal": "Make the permitted private supplier directory the default Suppliers view, with accurate counts, one search, visible saved review labels and compact details.",
+  "design_authority": "Commercial Centre reference: cream canvas, ivory surfaces, navy hierarchy, burgundy actions, gold review labels, system sans-serif and compact spacing.",
+  "before_after": [
+    {
+      "before": "Supplier records in context",
+      "after": "Suppliers \u2014 Your private supplier directory"
+    },
+    {
+      "before": "Case supplier count 0 above imported directory",
+      "after": "Directory total and Needs review total from the server; case-linked records only in Used in cases"
+    },
+    {
+      "before": "Two search boxes and case filters before the directory",
+      "after": "One directory search and a Needs review filter; case filters appear only in Used in cases"
+    },
+    {
+      "before": "Relationship status and import flags buried in raw saved fields/JSON",
+      "after": "Visible saved status in each row; concise missing-detail checks in the selected supplier; original notes and every field retained"
+    },
+    {
+      "before": "Directory browsing searches serialized field names and hidden note metadata as well as values",
+      "after": "Supplier browsing searches a fixed allowlist of saved supplier values; other record types and case research are unchanged"
+    }
+  ],
+  "approved_controls_to_preserve": {
+    "bm25_default": true,
+    "reranking": "off",
+    "live_operations": "disabled",
+    "privacy": "existing native owner/grant checks; no new sharing"
+  },
+  "counts_contract": {
+    "current_verified_snapshot": {
+      "suppliers": 616,
+      "needs_review": 616
+    },
+    "production": "Never hardcode 616. Count active, currently readable supplier records before search/review filters. Current actor, data class and native scope apply before counts or pagination. Never count Evidence/Contacts as suppliers.",
+    "existing_response": [
+      "items",
+      "total",
+      "offset",
+      "next_offset"
+    ],
+    "proposed_additive_summary": {
+      "total_suppliers": "all permitted active suppliers within the current directory scope",
+      "needs_review": "exact saved Relationship Status = Needs review within that same scope"
+    },
+    "total": "existing total remains the number matching the current query and review filter",
+    "sharing_label": "Private to you only when native owner, scope and grants justify it; otherwise show actual sharing. Do not infer privacy from the Record Owner text.",
+    "states": [
+      "Loading displays a loading state, never zero.",
+      "Failed/denied reads clear sensitive rows/counts and offer Retry, never a successful empty result.",
+      "No saved suppliers and No search matches are distinct successful states.",
+      "Case-linked count cannot replace directory count. Missing review label remains Not recorded, not Needs review."
+    ]
+  },
+  "search_contract": {
+    "input": "Search saved supplier details",
+    "behavior": "Keep bounded case-insensitive substring matching for supplier browsing, but match saved values only: Supplier ID, Supplier Name, Legal Name, Primary Category, City, Country, Products or Services and Website. Trim outer search whitespace, treat wildcard-looking text literally, preserve unknown values and avoid matches on JSON keys, hidden note metadata or personal contact data. Other directory record types keep their existing semantics. Search and Clear reset to page one. No ranking engine change.",
+    "review_filter": "Only one new server-side filter: All / Needs review. Apply before total and paging, not only to the current 50 rows.",
+    "research": "Case research remains index-first BM25; hybrid and reranking settings are not changed.",
+    "geography": "City is a saved address field; never label it coverage or infer Areas Served.",
+    "semantics_repair": "Explicit bounded behavior change: the current raw JSON string test can match field names even when their values are empty. The Supplier page will match only the listed supplier values."
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "Accurate counts and review filter",
+      "files": [
+        "backend/src/saqr/storage/directory.py",
+        "backend/src/saqr/api/app.py",
+        "tests/integration/test_internal_directory.py"
+      ],
+      "change": "Reuse the native list endpoint/read snapshot. Add permission-scoped summary and a validated optional review filter. Preserve existing response fields and native rights. No migration, service or new endpoint. For kind=Suppliers only, search the approved saved-value allowlist instead of serialized JSON keys/hidden import metadata; no change to research BM25 or other directory types. Compute counts and matching rows in the same existing permission-filtered pass.",
+      "done": "Another account sees none of the private suppliers or counts. Filtering works across pages; records/statuses are not rewritten."
+    },
+    {
+      "wave": 2,
+      "name": "Directory first, case records second",
+      "files": [
+        "web/src/portfolio.js",
+        "web/src/components/workspace-shell.js",
+        "web/src/app.js",
+        "web/src/api.js"
+      ],
+      "change": "Open Suppliers directly into directory mode, fixed to supplier records. Move existing case-linked supplier list, case counts and case filters into Used in cases. Keep case detail access and the other portfolio pages working. Keep directory and case view state distinct; directory starts in recorded data with kind=Suppliers. Switching Knowledge record type or case fixture mode must not silently change the supplier directory. Retain existing explicit fixture access, unsaved-edit guards and late-response fencing.",
+      "done": "Opening Suppliers shows the directory without a preliminary case fetch or zero-count flash. Failure of an unrelated case summary does not hide the directory. No duplicate search."
+    },
+    {
+      "wave": 3,
+      "name": "Compact list and useful details",
+      "files": [
+        "web/src/directory.js",
+        "web/src/styles.css",
+        "web/src/portfolio.css"
+      ],
+      "change": "Compact table: supplier/name+number, category, city, saved review label, Review action. One selected detail panel below or beside the list at desktop width. Group summary, missing details, source notes, all fields and retained versions. Keep Edit and Archive behind existing native rights; no bulk approval.",
+      "done": "Needs review is visible without opening a record. All 157 fields and all eight contracts remain accessible through existing directory/knowledge workflows. Notes are escaped; recognised import review flags may be shown as plain text while original notes remain available."
+    },
+    {
+      "wave": 4,
+      "name": "State, privacy and regression audit",
+      "files": [
+        "web/tests/directory.test.js",
+        "web/tests/portfolio-inline.test.js",
+        "tests/integration/test_internal_directory.py",
+        "tests/integration/test_portfolio.py",
+        "tests/security/test_local_identity.py",
+        "tests/integration/test_private_directory_import.py"
+      ],
+      "change": "Exercise scope changes, late replies, logout, permission loss, unknown values, filtering across pages, keyboard use and existing edits/history. Preserve local login, atomic import, native version checks and exact search settings. Verify a query cannot match empty field names/hidden notes and that wildcard-looking text stays literal. Measure initial and search latency; summary must not introduce per-row HTTP calls or an extra full permissions scan.",
+      "done": "Full backend suite and frontend check/test/build pass; private read-only verification confirms 616 Needs review, no extra grants and all live controls off. Do not reimport or rewrite real data."
+    },
+    {
+      "wave": 5,
+      "name": "Documentation and handover",
+      "files": [
+        "docs/architecture.md",
+        "five-agents-concepts.html",
+        "docs/reviews/2026-10-19-internal-supplier-directory/index.html",
+        "docs/reviews/2026-10-20-local-username-login-implementation/index.html",
+        "AGENTS.md"
+      ],
+      "change": "Update current entry-point wording and UI contract only where affected. Limit concept synchronization to the research/team views. Save approved scope, before/after evidence, exact checks and exclusions. Isolate changes from the other agent before any later publication.",
+      "done": "Runtime page matches approved preview; current documentation matches it; other eight concept views, locked references and unrelated work remain intact."
+    }
+  ],
+  "optional_not_in_scope": [
+    "Category/city filters beyond the existing search",
+    "Sort modes beyond preserving current order",
+    "Bulk editing or automatic status changes",
+    "New import/upload/export workflows",
+    "New contact/evidence APIs or new role/permission model",
+    "Mobile/tablet redesign",
+    "Search engine changes, vector promotion or reranking"
+  ],
+  "required_synchronization": [
+    "Supplier page rendering/header/state and the existing native directory list response",
+    "Scoped frontend/backend tests",
+    "Current architecture, directory/login implementation guides and affected research/team concept entry points",
+    "Narrow working-rule addendum if implementation is approved"
+  ],
+  "unchanged_representations": [
+    "Master proposal and locked reference bytes",
+    "Brand assets and the other eight concept views",
+    "Case supplier identities and per-case qualification",
+    "All original template field names/contracts",
+    "Local authentication, actual runtime records/grants and import receipts",
+    "Settings/retrieval/live-operation configuration"
+  ],
+  "approval_boundary": "This plan and standalone illustrative preview do not modify the application. Explicit approval is required before implementing these five bounded waves. No push, merge or live activation is included in this planning turn.",
+  "design_audit": [
+    "Confirmed total is already returned but not rendered.",
+    "Case and directory share generic UI/state; split their visible modes and prevent inherited fixture/record-type state.",
+    "Review count/filter must be computed across permitted records, not the current 50.",
+    "Raw JSON key matching can create misleading supplier search results; explicitly limit the supplier-only repair to saved values.",
+    "Privacy labels and counts must come from native scope/grants, not human owner labels.",
+    "Loading/error/zero-match states must remain distinct; no fallback zero.",
+    "No review score, automatic status update, source refresh or live action is introduced."
+  ]
+}

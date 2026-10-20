@@ -426,12 +426,14 @@ def create_app(
     @app.get('/api/directory/records')
     def directory_records(request: Request,kind: str|None=None,data_class: DataClass='recorded',
                           q: str=Query(default='',max_length=200),limit: int=Query(default=50,ge=1,le=100),
-                          offset: int=Query(default=0,ge=0),case_id: str|None=None):
-        return InternalDirectory(database,request.state.principal.id).list(kind=kind,data_class=data_class,query=q,limit=limit,offset=offset,case_id=case_id)
+                          offset: int=Query(default=0,ge=0),case_id: str|None=None,review: Literal['all','needs_review']='all',
+                          sort: Literal['updated','number','name','categories','city','country','website','review']='updated',
+                          direction: Literal['asc','desc']='desc'):
+        return InternalDirectory(database,request.state.principal.id).list(kind=kind,data_class=data_class,query=q,limit=limit,offset=offset,case_id=case_id,review=review,sort=sort,direction=direction)
 
     @app.get('/api/directory/records/{record_id}')
     def directory_record(record_id: str,request: Request):
-        return InternalDirectory(database,request.state.principal.id).get(record_id)
+        return InternalDirectory(database,request.state.principal.id).get(record_id,browse=True)
 
     @app.get('/api/directory/records/{record_id}/versions')
     def directory_versions(record_id: str,request: Request):

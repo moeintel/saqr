@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "source": "actual private native database; read-only verification",
+  "summary": {
+    "total_suppliers": 616,
+    "needs_review": 616,
+    "private_to_you": true
+  },
+  "last_page_records": 16,
+  "empty_search_preserves_summary": true,
+  "raw_field_name_no_longer_matches": true,
+  "other_account_private_reads_denied": 616,
+  "other_account_imported_rows": 0,
+  "anonymous_http_status": 401,
+  "canonical_records_credentials_sessions_and_configuration_unchanged": true,
+  "employee_bank_exclusions_preserved_by_exact_record_comparison": true,
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "native_browse_timings_ms": {
+    "samples": 5,
+    "listing": [
+      23.45,
+      23.24,
+      23.64,
+      23.96,
+      26.31
+    ],
+    "supplier_name_query": [
+      26.07,
+      23.83,
+      23.64,
+      24.1,
+      23.63
+    ],
+    "listing_median": 23.64,
+    "name_query_median": 23.83
+  },
+  "timing_limit": "Local resident-database read timings; no production latency or sourcing-quality claim."
+}

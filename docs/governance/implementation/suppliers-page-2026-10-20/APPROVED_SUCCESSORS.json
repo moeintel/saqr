@@ -1,0 +1,101 @@
+{
+  "schema_version": "suppliers-page-exact-successors-v1",
+  "approval_sha256": "bfe7f3d67b2145aa8d688186cad7dbf0a344cfd1d4968a34a7474b0d066a78c8",
+  "successors": {
+    "web/src/components/workspace-shell.js": {
+      "before": "b0117af44989067376b2bb44ab3a4e2debbf1a805f089c3e29e0dfcdd05727f2",
+      "after": "90f649efb238b5cc3c69b956b658bf07968ed56499fabd722d5fd9062a75ff19",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/src/portfolio.js": {
+      "before": "f06814f6ac82f708ff2bf9c25ddccd1e46d86b6163e0d0e9aec4e7f01859eed0",
+      "after": "c3a05d691c9d4bd8e2b7e5b4fd64e3e2b7d537baac011361f5bb459489c36c2c",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/src/directory.js": {
+      "before": "bfc70abaabd9c4b9cde22254606eaa372958f164651693fb3ec76c264f0c93f1",
+      "after": "406b391a8a8fc74fc858234bf8f567e5ddea4b307e560538aae8ff28e07b7196",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/src/app.js": {
+      "before": "4e48399bc368d816bb0edcefb9045b44838649e1b7f490a0961285c3349c9b0c",
+      "after": "cbf8ae57e59c9274a41001b230add9e41e158695e4d13d7074a32c3593931f79",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/src/portfolio.css": {
+      "before": "00e144dd1ac21f409e962ce60321f782fb8a11b5d8349c5da805dd6cc4d38854",
+      "after": "0a6aef236cf8a50e7b8217f4750acf8cb814621bfb5cdb1393b9f171f21774ba",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before": "db18955cf935b05294a5218cc12bd18fde0605793a9f74778b1d8c2091a7995b",
+      "after": "36e40f1266242c01d3dc353839bfdff1600431a858182f667b57863a2d21e814",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "backend/src/saqr/storage/directory.py": {
+      "before": "487c333d90ba71c30e3b2c992f063df4cf1d9be19f5e6f0ceb768f8f0cd3546a",
+      "after": "64eadc6eba7e252331338eaf436b7d47693388f349f18f2eb3cac55343f49707",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/directory.test.js": {
+      "before": "279e8e32996834d40e39dc239d3cabe271c3cea52fd4f399d705e2a282e882b8",
+      "after": "62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/portfolio-inline.test.js": {
+      "before": "eb99f123e854161335994219872b3f441b814f4a004483cdef7c4bd9243feffb",
+      "after": "9724f9fa7d225445d3df345fabd8c15c878c48190973af5f8c9b63f392fe7b68",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "tests/integration/test_internal_directory.py": {
+      "before": "372ec2e40b26ecddb5614477ed89983dd935e8dafbc39a90311c2f02e36a2cf6",
+      "after": "3357487040f709ebb9b50e436d9078bd44b2d4b8fb74f15911694664dbd8b1cb",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "docs/architecture.md": {
+      "before": "1e0b93699121963c911d5e067f62531e8868202f2748cd01dc3893787238db25",
+      "after": "deeb81fad5f7ba5eb35f10fbe3fddcd92977940e2eaefe51eab3a8675479467a",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "five-agents-concepts.html": {
+      "before": "81b6a99d6766848ae25b546f324639c51b6bf6a790be26e46e4e747e7f217514",
+      "after": "8fb1bbe63c06967fd934960eca219f7c38bf04c1900e38ae6ab4242e8c911789",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "AGENTS.md": {
+      "before": "6157b741dd9eda3f7be4589ed040200f6fa38501a3b5c6fc753f5fcdb60ee1ef",
+      "after": "c6122d9d9a6338ea77b564577de814e91265c2d2f792fd021ed8b918e78ea168",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "docs/reviews/2026-10-19-internal-supplier-directory/index.html": {
+      "before": "165eeea9d364e3a871c485fef00a032cabf98e4f8326cbbca1e182f3819686ba",
+      "after": "bea355072aa7fcc2110f5df0eecd6cb6e3b226c5cdd5805657d1c18573cd32d5",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "docs/reviews/2026-10-20-local-username-login-implementation/index.html": {
+      "before": "144984133dfbad9b789ce773095d7b0d6cb135e0bea45a324cc5799f4e21d76b",
+      "after": "b99e547a5d9deeb97eaa3674ebeb8c7d310552765902103dcf8dcada7d6f7b23",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/agent-workspaces.test.js": {
+      "before": "c284822c37f84f2474c46dec37ac558a33212fed57d3d09ef5c9378d0b0f6a86",
+      "after": "9f35df2f5559a74144bd934720162b83c0900b126ddc2d543c04ee0010231a37",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/buyer-workspace.test.js": {
+      "before": "5b39890ceaf370e54405d2df3b187ced41a9fe5b3608b2b2c213ca468dffa2fd",
+      "after": "b87a82a85d636bb111d5db971d77c54b1869031e156275cc3a819fa4dd5ec439",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/command-search.test.js": {
+      "before": "310c2fb7ef66d7d3cfdecd2290a5170e03a729eb8b514822ad7a6ef4065b30b3",
+      "after": "06f681aebdf356e1cac5b8512248eec9a490dd7da93286eb1b910b05d1c60e2b",
+      "reason": "Approved five-wave Suppliers page implementation"
+    },
+    "web/tests/search-review-fixes.test.js": {
+      "before": "4e3bff83d31d22958ef0257867bb42013833174cd365d595df2933fcbcb443a6",
+      "after": "abbf0b48474835b78164091a3c81af557b000a2039138c9ba3b1e99ca11af776",
+      "reason": "Approved five-wave Suppliers page implementation"
+    }
+  }
+}

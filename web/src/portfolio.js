@@ -1,4 +1,4 @@
-import {renderDirectory} from './directory.js';
+import {renderDirectory,renderSupplierDirectory} from './directory.js';
 import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261017-command-final';
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
@@ -88,11 +88,15 @@ function portfolioRows(page,items,options) {
 }
 
 export function renderPortfolioWorkspace(page, payload, options = {}) {
+  const supplierDirectory=page==='suppliers'&&options.supplierView!=='cases';
+  const supplierTabs=page==='suppliers'?`<nav class="supplier-view-tabs" aria-label="Supplier views"><button type="button" data-supplier-view="directory" aria-current="${supplierDirectory?'page':'false'}">Directory</button><button type="button" data-supplier-view="cases" aria-current="${!supplierDirectory?'page':'false'}">Used in cases</button></nav>`:'';
+  if(supplierDirectory)return `<div class="supplier-workspace">${supplierTabs}${renderSupplierDirectory(options.directory,{principal:options.principal,cases:options.cases})}</div>`;
   const summary = payload?.summary;
   const data = page === "cases" ? (payload?.data || summary) : payload?.data;
   const items = data?.items || [];
   const rows=portfolioRows(page,items,options);
   return `<div class="portfolio-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
+    ${supplierTabs}
     ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
     ${environmentBar(summary, options.error)}
     ${portfolioFilters(options)}
@@ -100,10 +104,10 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
     ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
     ${compactCounts(summary, data, page)}
     <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} ${page === "knowledge" ? "observations" : page} in this view</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
-      <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>No recorded ${e(page)} match this view.</h3><p>Change the search or open a sourcing case. Missing data is not replaced with demo content.</p></div>`}
+      <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>${page==='suppliers'?'No suppliers linked to your cases in this view.':`No recorded ${e(page)} match this view.`}</h3><p>${page==='suppliers'?'Your saved directory suppliers are available in Directory.':'Change the search or open a sourcing case. Missing data is not replaced with demo content.'}</p></div>`}
       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
       ${data?.next_cursor ? `<div class="portfolio-pagination"><span>${items.length} of ${data.total} records shown</span><button type="button" data-action="portfolio-more">Load next 50</button></div>` : ""}
     </section>`}
-    ${["suppliers","knowledge"].includes(page)?renderDirectory(options.directory,{dataClass:options.dataClass,principal:options.principal,cases:options.cases}):""}
+    ${page==="knowledge"?renderDirectory(options.directory,{dataClass:options.dataClass,principal:options.principal,cases:options.cases}):""}
   </div>`;
 }
