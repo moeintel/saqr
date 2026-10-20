@@ -1,0 +1,89 @@
+{
+  "schema_version": "saqr-local-login-plan-v1",
+  "status": "awaiting_bounded_implementation_approval",
+  "plan_only": true,
+  "no_email": true,
+  "deployment": "single local process, loopback only",
+  "initial_account_role": "buyer",
+  "username_policy": "3\u201332 ASCII, lowercase canonical; letters, digits, period, underscore, hyphen; start with letter",
+  "password_policy": {
+    "min_code_points": 15,
+    "max_code_points": 128,
+    "normalization": "NFC",
+    "trim": false,
+    "composition_rules": false,
+    "local_blocklist": true
+  },
+  "hash_candidate": {
+    "algorithm": "argon2id",
+    "memory_kib": 65536,
+    "time_cost": 3,
+    "parallelism": 1,
+    "salt_bytes": 16,
+    "hash_bytes": 32,
+    "benchmark_before_activation": true
+  },
+  "waves": [
+    "Credential schema, hashing and owner-only setup/reset CLI",
+    "Local sign-in, pre-login CSRF, rate limits and current session integration",
+    "Small local auth gate, logout and late-response fencing",
+    "Access, recovery, concurrency, latency and regression audit",
+    "Private account setup, activation and atomic approved import"
+  ],
+  "required_controls": {
+    "retrieval.mode": "bm25",
+    "retrieval.reranking.mode": "off",
+    "integrations.search.enabled": false,
+    "integrations.mailbox.enabled": false,
+    "release.external_actions": "disabled"
+  },
+  "approved_import": {
+    "suppliers": 616,
+    "evidence": 616,
+    "contacts": 1182,
+    "native_total": 2414,
+    "supplier_status": "Needs review",
+    "access": "Restricted, native owner only",
+    "other_account_grants": 0,
+    "real_import_performed": false
+  },
+  "important_limits": [
+    "Local app login does not encrypt SQLite or replace OS account security.",
+    "Imported ERP business locations do not establish service areas. Strict Dubai research remains unsupported until evidence exists.",
+    "No passwords in chat, arguments, environment values, browser storage, API responses, logs or model context.",
+    "No automatic Development owner fallback, seven-role copy or previous-case transfer.",
+    "Real suppliers are not relabelled as fixtures, qualified or independently judged benchmark data."
+  ],
+  "prior_evidence": {
+    "native_directory_and_identity_tests": 48,
+    "disposable_import_rehearsal": "passed; private rehearsal DB removed",
+    "real_local_login_tests_run": false
+  },
+  "required_checks": [
+    "cd backend && uv run pytest",
+    "cd web && npm run check && npm test && npm run build"
+  ],
+  "excluded": [
+    "public registration",
+    "email",
+    "external sign-in provider setup",
+    "MFA",
+    "network/production hosting",
+    "database encryption",
+    "existing case migration",
+    "upload wizard",
+    "vectors",
+    "reranking promotion",
+    "live acquisition",
+    "correspondence",
+    "locked proposal or brand revisions"
+  ],
+  "references": [
+    "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "https://argon2-cffi.readthedocs.io/en/stable/parameters.html"
+  ]
+}

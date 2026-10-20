@@ -1,0 +1,86 @@
+{
+  "schema_version": "local-login-exact-successors-v1",
+  "approval_sha256": "e28d367b4542a3566cd1b091dc09c2a11f9a712802fc624a17db3fa0c3e1849b",
+  "successors": {
+    "AGENTS.md": {
+      "before": "3a9b00cb585308aa12f1cccd0e989691646b671a4ed8ca34343d42c6a9243517",
+      "after": "0b548b488e100f2e51238be0b335c95de09b48accab4b9d1f39f9622eca8f72b",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "docs/architecture.md": {
+      "before": "5fff958908911935b0004748fae6d2af80fc5f3d7a8f2c818f8c2e79e4830e59",
+      "after": "a9dd7ecb3c7eab07278dcd7988b3189fb679ee15f41af28c2b262b2a43a2dfd1",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "README.md": {
+      "before": "1dbeeeb6f1b489a2337761b5d9f77492e863719ea2199f698e5cae79fa968cea",
+      "after": "dee1f988298b76dcc0a656fbe7215dbd0a3d334e7902ba529908b6f90239d547",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/README.md": {
+      "before": "33d664ea7e679f26d9f73e89598b4007b833887cb91b1f7db04055526a0f7fbe",
+      "after": "9153d94cd6684c9cedd8839aba2039e1ad4e2fe6a824717dc6d438847baa6b8d",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/pyproject.toml": {
+      "before": "3bf49f5e56625377c129e762a07774ca0b47b598fe578eed697f5e5b8a3910ee",
+      "after": "58eb81d0563feff28c0538bc9b7a0c56b661e86e1307a54d0258e85eb8a7696d",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/uv.lock": {
+      "before": "84b5651b54de80a66c4ed91ecda2ffe406b2cc0c1b41499f00c2a8dbbb7985c5",
+      "after": "65aad83714eb44c543e95a8b0f16104a390596d1fbd87a03eacd31a1e9c382fa",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/src/saqr/controls/identity.py": {
+      "before": "ce1728c96d4c00fa87d9e36925fed76686e18099319737f98bd65e31fdc21dd1",
+      "after": "99cf892f7f5ab87a447819d98fd999ff5756d6a9aad2948b1967d00f1614b96c",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before": "4f8790a13977667e3842ec5d0b0b2e0fc90a04c4ec36a2373f07e6bd34627dd7",
+      "after": "db18955cf935b05294a5218cc12bd18fde0605793a9f74778b1d8c2091a7995b",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "backend/src/saqr/storage/directory.py": {
+      "before": "219007c42c4a6a62e8e4def41e2d4559e38a5092740791b1078ce33b5eda8cfb",
+      "after": "d0037fb5676d6f72b11e229c27ff240c12fcaf5a514f7dab136d369d67c89289",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "web/src/app.js": {
+      "before": "c2279947ae8bdd0e259338c73491f1b583ebe7beb9bbcfa5a3ced79b6baa3242",
+      "after": "4e48399bc368d816bb0edcefb9045b44838649e1b7f490a0961285c3349c9b0c",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "web/src/api.js": {
+      "before": "32add73348265931ccabfb05c85be870f52dddb432fb1376a8977019d1916b8c",
+      "after": "3f7eb54cacbd47f6ef59c87cf003001e4b05de632c3c74b652f53a2e18dcf9a3",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "web/src/styles.css": {
+      "before": "ce7588cfa17bfa4fa4f5eaf1a775dd640e04a5d3c1d3349087a40bfdcffc9f19",
+      "after": "9e06f5a293290c7ee52bc758763d5ea85ae899f3b783cc779996f352ff1a37df",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "web/package.json": {
+      "before": "a8864d88b81484dbbc49270ecd22ba05639444b817e462d0caa5691fe4881769",
+      "after": "40943d909800419630a1eda19f64b7932df45e961f5241f421e25b693e8177c9",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "five-agents-concepts.html": {
+      "before": "5872b96970b826b1f6ece85918eddfad26f12f935158046a773dcafda043cf48",
+      "after": "8a388c999dba73a84e22f2db0f746c10f366035b8e81daeb93189a784bbe90cc",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    ".env.example": {
+      "before": "58ecc3aaf8f6c2fbae453c2715a9069e2b9b05198f6e0a208d492ccd0effe5c3",
+      "after": "c8fc9c8b939a6a49f25c782fa10081ac3735dae83a5f21e547b5cbb95349e39e",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    },
+    "web/src/settings-center.js": {
+      "before": "bfc915b7f8e969bdef01718902e79cf683188306d2542152cd7945d93cedf542",
+      "after": "fda61262124934b6e3c58288043cd9947a3caf75e8f209c59c06005fbec8f98a",
+      "reason": "Explicitly approved local no-email sign-in and owner-only import; preserves previous version and unrelated work"
+    }
+  }
+}

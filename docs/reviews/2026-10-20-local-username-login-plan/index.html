@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saqr · Local username login plan</title>
+<style>
+:root{color-scheme:light;--canvas:#f3f0e8;--surface:#fbf9f4;--navy:#173b57;--wine:#742d3e;--ink:#2b2d2f;--muted:#6d6b67;--line:#d6d8d5;--gold:#89651f;font:14px/1.55 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink)}a{color:var(--wine);text-underline-offset:3px}a:hover{color:var(--navy)}:focus-visible{outline:2px solid var(--wine);outline-offset:4px}header,main,nav{max-width:1180px;margin:auto}header{padding:34px 34px 24px;border-bottom:1px solid var(--line)}.meta{font:11px/1.5 ui-monospace,monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}h1{color:var(--navy);font-size:30px;line-height:1.2;letter-spacing:-.025em;font-weight:650;margin:10px 0}header p{max-width:830px;margin:8px 0 0;color:var(--muted)}nav{display:flex;gap:25px;padding:14px 34px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:2}nav a{text-decoration:none;font-size:12px;font-weight:600}main{padding:26px 34px 60px}section{scroll-margin-top:66px;margin-bottom:38px}h2{font-size:20px;color:var(--navy);font-weight:650;letter-spacing:-.015em;margin:0 0 15px}h3{font-size:15px;color:var(--navy);font-weight:650;margin:0 0 8px}p{margin:8px 0 12px}.subtle{color:var(--muted)}.notice{padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--wine);background:var(--surface);margin-bottom:26px}.notice p{margin:0}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0}.node{padding:16px 14px;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--navy)}.node .meta{display:block;margin-bottom:8px}.node strong{display:block;color:var(--navy);font-size:14px}.node p{font-size:12px;color:var(--muted);margin:8px 0 0}.mock{border:1px solid var(--line);background:var(--surface);padding:24px;max-width:380px}.mock .label{font-size:12px;font-weight:600;margin-top:14px}.mock .field{border:1px solid var(--line);background:var(--canvas);padding:10px 12px;margin-top:5px;color:var(--muted)}.mock .button{background:var(--wine);color:white;padding:10px;text-align:center;margin:20px 0 12px}.mock small{color:var(--muted);font-size:11px}table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface)}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 14px}th{background:#ebe9e2;color:var(--navy);font-size:11px;text-transform:uppercase;letter-spacing:.04em}td:first-child{font-weight:600;color:var(--navy)}code,.path{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.path{display:block;color:var(--muted);margin-top:5px}pre{padding:17px;background:var(--surface);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace}.wave{display:grid;grid-template-columns:50px 1fr 230px;gap:18px;border-top:1px solid var(--line);padding:20px 0}.wave .num{font:23px ui-monospace,monospace;color:var(--navy)}.wave .gate{font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:18px}.wave p{margin:7px 0}.wave ul,ul.compact{padding-left:19px;margin:8px 0}.wave li,.compact li{margin:5px 0}.warning{color:var(--gold)}details{border-top:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:600;color:var(--navy)}details p{margin:12px 0}.sources{font-size:12px;color:var(--muted)}.sources li{margin:8px 0}.scope{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--line);padding-top:18px}.footer{border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted)}@media(max-width:1000px){.flow{grid-template-columns:repeat(3,1fr)}.wave{grid-template-columns:40px 1fr}.wave .gate{grid-column:2}.grid{grid-template-columns:1fr}}@media print{nav{position:static}body{background:white}section,.wave{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="meta">SAQR / DECISION-READY IMPLEMENTATION PLAN / 20 OCTOBER 2026</div>
+<h1>Your username. Your password. Your supplier directory.</h1>
+<p>Add one local personal account, reuse Saqr’s current sessions and permissions, then import the approved 616 suppliers under that account. No email, external identity provider or new sourcing role.</p>
+</header>
+<nav aria-label="Plan sections"><a href="#decision">Before and after</a><a href="#architecture">Architecture</a><a href="#waves">Five waves</a><a href="#changes">Exact changes</a><a href="#audit">Gaps and tests</a><a href="#import">Import gate</a></nav>
+<main>
+<div class="notice"><p><strong>Plan only.</strong> No authentication code, active configuration, account or running supplier database has changed. BM25 stays default, reranking off, and live search, mailbox and external actions disabled.</p></div>
+
+<section id="decision">
+<h2>1. The bounded change</h2>
+<table><thead><tr><th>Area</th><th>Current behavior</th><th>Proposed behavior</th></tr></thead><tbody>
+<tr><td>Identity</td><td>The local app automatically uses the shared Development owner. Personal sign-in currently requires an external provider.</td><td>A new explicit <code>local</code> mode requires your username and password. It never falls back to the development account.</td></tr>
+<tr><td>Account</td><td>No local credential store or personal account exists.</td><td>A terminal command creates one account, with a random permanent account ID and no email. Suggested username: <code>moe</code>; you can choose another at setup.</td></tr>
+<tr><td>Supplier ownership</td><td>The cleaned ERP data is still a private file preview.</td><td>All 616 supplier records and supporting records are owned by your real local account, with Restricted access and no grants to other accounts.</td></tr>
+<tr><td>Search</td><td>The existing native BM25 import rehearsal passed on a disposable private database.</td><td>The approved data enters the actual private directory and its existing BM25 index after login and access checks pass.</td></tr>
+<tr><td>Recovery</td><td>No local password exists to reset.</td><td>The owner of the local OS account can reset the password from the terminal. Reset signs out every previous session. No email recovery or public registration.</td></tr>
+</tbody></table>
+<p class="subtle">This separates app accounts. It does not encrypt SQLite or protect against someone who controls your OS account, the server process or a readable backup. Protect the runtime database, SQLite sidecars and backups with owner-only filesystem permissions.</p>
+</section>
+
+<section id="architecture">
+<h2>2. How it will work</h2>
+<div class="flow" aria-label="Local login and private retrieval flow">
+<div class="node"><span class="meta">01 / identify</span><strong>You enter credentials</strong><p>Username and passphrase stay in the sign-in form and one request. No email field.</p></div>
+<div class="node"><span class="meta">02 / check</span><strong>Saqr checks the password</strong><p>Verify a salted Argon2id hash, with a bounded attempt rate and a one-use sign-in safety token.</p></div>
+<div class="node"><span class="meta">03 / remember</span><strong>Issue a private session</strong><p>Reuse the current opaque cookie and server-side session table. Passwords never enter the cookie.</p></div>
+<div class="node"><span class="meta">04 / authorize</span><strong>Resolve your account</strong><p>Every protected request checks the active account, current roles and native record permissions.</p></div>
+<div class="node"><span class="meta">05 / retrieve</span><strong>Search your directory</strong><p>Apply your permissions before BM25 ranking. Return source-backed historical leads, with qualification unknown.</p></div>
+</div>
+<div class="grid"><div>
+<h3>Reuse the working boundaries</h3>
+<p>The existing <code>principals</code>, <code>auth_sessions</code>, <code>workspace_roles</code>, directory ownership and grants remain authoritative. The local credential points to a principal; a username or display label never grants record access.</p>
+<p>Your initial account receives the existing Buyer responsibility, which already permits private directory writes and reads. Additional Operator or administration roles are separate decisions. No seven-role copy from Development owner and no automatic transfer of old cases or records.</p>
+<p>Keep OIDC code and development fixtures available for their existing explicit modes. A local session is accepted only for a local principal while local mode is active; an OIDC session must match the configured issuer. Mode changes cannot reinterpret an old session.</p>
+</div><div class="mock" aria-label="Illustrative sign-in screen, not an active form">
+<span class="meta">PROPOSED SCREEN / ILLUSTRATION ONLY</span><h3 style="font-size:21px;margin-top:10px">Sign in to Saqr</h3>
+<div class="label">Username</div><div class="field">moe</div>
+<div class="label">Password</div><div class="field">Your private passphrase</div>
+<div class="button">Sign in</div><small>Password recovery is available from the terminal on this computer. This illustration accepts no credentials.</small>
+</div></div>
+</section>
+
+<section id="waves">
+<h2>3. Five implementation waves</h2>
+<article class="wave"><div class="num">01</div><div><h3>Credentials and one-time account setup</h3><ul>
+<li>Add an additive migration for local credentials, persistent attempt limits and short-lived login contexts. Preserve existing identities and sourcing data.</li>
+<li>Add the maintained <code>argon2-cffi</code> package with exact reviewed resolution and lockfile hashes. Candidate parameters: Argon2id, 64 MiB, three passes, one lane, 16-byte salt and 32-byte hash.</li>
+<li>Add <code>saqr-account init --username moe</code> and <code>saqr-account reset-password --username moe</code>. Prompt twice through a private terminal; never accept a password in a command argument, environment variable or chat.</li>
+<li>Bootstrap exactly once, under the OS account that owns the database. No browser registration route. Store a permanent random local subject, not the username, as identity.</li>
+</ul></div><div class="gate"><strong>Exit gate</strong><p>Fresh and repeat migration, hash round trip, duplicate/case username rejection, no-email setup and reset/session revocation pass. No real account is created during tests.</p></div></article>
+<article class="wave"><div class="num">02</div><div><h3>Local sign-in through the current session system</h3><ul>
+<li>Add strict request contracts and a small local-credentials module. A valid password produces the existing opaque session and CSRF cookies.</li>
+<li>Check the allowed local host, actual loopback peer and exact configured origin. The supported scope is one local server process at <code>http://127.0.0.1:4310</code>; local mode fails closed in production or on non-loopback use.</li>
+<li>Protect the public login POST explicitly with a one-use pre-login token; the existing session CSRF middleware alone cannot protect a logged-out login.</li>
+<li>Bound expensive hashing outside SQLite write locks. Check the credential version and active principal again when publishing the session, so a concurrent reset cannot authenticate an old password.</li>
+</ul></div><div class="gate"><strong>Exit gate</strong><p>Anonymous access, forged login requests, disabled accounts, old sessions, reset races, wrong-origin traffic and development fallback are rejected.</p></div></article>
+<article class="wave"><div class="num">03</div><div><h3>A small sign-in screen and clear session expiry</h3><ul>
+<li>Extend the existing auth gate with Username, Password, show/hide and Sign in. Support password managers, paste and keyboard use. No email, signup, recovery questions or Remember me.</li>
+<li>Show the same error for unknown usernames, wrong passwords and disabled accounts. Keep temporary throttling visible without revealing account existence.</li>
+<li>Reuse the current sign-out endpoint. A central expired-session handler clears protected screen state, stops polling and prevents late requests from restoring signed-out content.</li>
+<li>Keep the current absolute session duration from operating settings, initially eight hours. Reset revokes all sessions; no background request silently extends the absolute expiry.</li>
+</ul></div><div class="gate"><strong>Exit gate</strong><p>Browser checks cover login, refresh, logout, timeout, keyboard use and stale replies. The UI requests no supplier data before authentication.</p></div></article>
+<article class="wave"><div class="num">04</div><div><h3>Audit access, recovery and resource bounds</h3><ul>
+<li>Exercise the real HTTP boundary with a private owner, a second authenticated account with directory read rights, the old Development owner and an anonymous caller.</li>
+<li>Test guess limits and concurrent attempts across restart. Test missing/expired/replayed sign-in contexts, malformed JSON and validation errors without secret echoes.</li>
+<li>Measure successful, incorrect and unknown-user verification with the chosen hash settings, plus normal API responsiveness during a rejected-attempt burst.</li>
+<li>Run backend tests and frontend check, test and build. Verify locked reference bytes, runtime controls and unrelated working changes.</li>
+</ul></div><div class="gate"><strong>Exit gate</strong><p>All focused and repository checks pass. Local authentication is not declared ready merely because a hash verifies.</p></div></article>
+<article class="wave"><div class="num">05</div><div><h3>Create your account, then import and verify the 616</h3><ul>
+<li>Back up the current database under owner-only permissions. You choose your username and type your password privately in the setup terminal. Verify the new account through the real login screen.</li>
+<li>Activate <code>SAQR_AUTH_MODE=local</code> through private runtime configuration. Keep all commercial, search and mailbox live controls disabled.</li>
+<li>Revalidate the exact ERP source hash, 616 allowed suppliers, non-bank field allowlist and current native owner. Import 616 Suppliers, 616 Evidence and 1,182 Contacts as one finite atomic batch.</li>
+<li>Verify owner search, direct reads, all supporting links, all 616 supplier passage entries and denial to other accounts. Record a private import receipt and repeat the batch without duplicates.</li>
+</ul></div><div class="gate"><strong>Exit gate</strong><p>616 actual supplier records are Needs review, restricted to your principal. No automatic case links, qualification, vector build, model call, message or collection job.</p></div></article>
+</section>
+
+<section id="changes">
+<h2>4. Exactly what needs to change</h2>
+<table><thead><tr><th>Representation</th><th>Required change after approval</th><th>Keep intact</th></tr></thead><tbody>
+<tr><td>Credential storage<span class="path">backend/migrations/028_local_credentials.sql · proposed number, recheck before implementation</span></td><td>Add three small tables: local credentials bound to a principal, durable attempt limits and expiring login contexts. Never store a recoverable password.</td><td>Existing principal/session data and all sourcing tables. Migration number may move if another approved change lands first.</td></tr>
+<tr><td>Native identity<span class="path">backend/src/saqr/controls/identity.py<br>backend/src/saqr/controls/access.py<br>backend/src/saqr/controls/local_accounts.py · new</span></td><td>Add explicit local readiness, hash verification, bootstrap/reset commands, local-principal creation and session issuer checks. Retain current role and case-grant checks.</td><td>OIDC verification, five roles, buyer authority and current permissions. New local-account methods do not pretend to be OIDC identities.</td></tr>
+<tr><td>Auth HTTP boundary<span class="path">backend/src/saqr/contracts/auth.py · new<br>backend/src/saqr/api/app.py</span></td><td>Add typed local login/context routes, request-size and origin checks, password-safe errors, no-store auth responses and explicit auth status.</td><td>Existing logout, opaque session format and protected API permission checks.</td></tr>
+<tr><td>Dependencies and entry point<span class="path">backend/pyproject.toml<br>backend/uv.lock</span></td><td>One reviewed password-hashing dependency and the <code>saqr-account</code> terminal command. Lock required transitive wheels and licenses.</td><td>Model, embedding and reranking dependencies/configuration. No new auth service or web framework.</td></tr>
+<tr><td>Browser entry<span class="path">web/src/app.js<br>web/src/api.js<br>web/src/auth.js · new<br>web/src/styles.css · auth-gate section<br>web/package.json · check list</span></td><td>Extract the small auth gate into one module, add local login calls, focus/error handling and an authentication generation fence for late responses. Scope the cream/system-font login styles to <code>.auth-gate[data-mode="local"]</code>.</td><td>Existing OIDC gate, navigation, desktop workspace, branding and the rest of the app layout.</td></tr>
+<tr><td>Finite private importer<span class="path">backend/src/saqr/storage/directory.py<br>scripts/import_private_directory.py · proposed CLI helper</span></td><td>Reuse native directory validation and passage generation. If needed, factor one transaction-aware save helper for the all-or-none batch; do not bypass the native checks with raw bulk inserts. Replay verifies identical source and records; collisions stop.</td><td>Existing eight contracts, case permissions, source dates, search scope and FTS/BM25 ranking. No upload wizard or general importer service.</td></tr>
+<tr><td>Tests<span class="path">tests/security/test_local_identity.py · new<br>tests/integration/test_private_directory_import.py · new<br>tests/security/test_identity_access.py<br>web/tests/auth.test.js · new<br>existing directory and settings tests as affected</span></td><td>Auth/CSRF/resource/race checks, owner-only import and replay tests, browser expiry/logout checks, OIDC and development regressions.</td><td>Exact preservation checks and unrelated tests. Never weaken snapshots with broad exemptions.</td></tr>
+<tr><td>Required documentation synchronization<span class="path">docs/architecture.md<br>README.md · backend/README.md<br>.env.example<br>AGENTS.md · implementation invariants<br>five-agents-concepts.html · four research/team privacy views<br>current implementation review and governance receipt</span></td><td>Explain the three explicit auth modes, terminal recovery, account-bound import, local trust boundary and unchanged search/live controls. Mark implementation only when completed.</td><td>Locked Master Proposal and brand bytes, other eight concept views and unrelated agent work. This plan is separate from those active documents.</td></tr>
+<tr><td>Private runtime files · never Git</td><td>Owner-only backup, local-mode configuration without a password, credential hash in SQLite and a private source/import receipt. Preserve original ERP file; import only cleaned records.</td><td>No supplier data, credentials, runtime DB or private contacts enter commits, public review pages or web assets.</td></tr>
+</tbody></table>
+<details><summary>Concrete proposed behavior and API diff</summary>
+<pre><code>Before
+  SAQR_AUTH_MODE=development
+  loopback browser → Development owner → shared local identity
+  personal sign-in → external provider only
+
+After · explicit private runtime configuration
+  SAQR_AUTH_MODE=local
+  SAQR_LOCAL_ORIGIN=http://127.0.0.1:4310
+  logged-out browser → username/password gate → opaque session → personal principal
+  missing account/configuration → setup-required response; no development fallback
+
+Public auth routes · local mode only
+  GET  /api/auth/local/context   # 5-minute, single-use pre-login safety context
+  POST /api/auth/local/login     # username + password; CSRF/Origin/rate/body checks
+
+Existing routes retained
+  GET  /api/auth/status          # add login_kind=local and setup readiness
+  POST /api/auth/logout          # revoke session and clear cookies
+  GET  /api/auth/login           # OIDC mode only; no local impersonation
+
+Terminal · proposed commands, not available yet
+  uv run saqr-account init --username moe
+  uv run saqr-account reset-password --username moe
+  # Both prompt privately. Neither takes a password argument.
+
+Identity
+  issuer: urn:saqr:local
+  subject: random permanent local identifier
+  email: null
+  initial responsibility: buyer
+  directory owner_id: that principal's actual native ID
+  access_scope: Restricted
+  directory_grants: none to other accounts</code></pre>
+</details>
+<details><summary>Proposed schema outline</summary>
+<pre><code>local_credentials
+  principal_id       PRIMARY KEY, FK → principals.id
+  username_key       UNIQUE, canonical lowercase
+  username_display  TEXT
+  password_hash     TEXT, encoded Argon2id with salt and parameters
+  credential_version INTEGER, increments on reset
+  created_at, updated_at
+
+local_login_limits
+  scope, key_hash    composite PRIMARY KEY
+  window_start, attempts, blocked_until, updated_at
+
+local_login_contexts
+  context_hash      PRIMARY KEY
+  csrf_hash, expires_at, consumed_at, created_at
+
+Reuse principals, auth_sessions, workspace_roles,
+directory_records, directory_grants, directory_versions and directory_passages.
+No email column or reset-email infrastructure is required.</code></pre>
+</details>
+</section>
+
+<section id="audit">
+<h2>5. Audited gaps and acceptance checks</h2>
+<table><thead><tr><th>Gap / failure mode</th><th>Required treatment</th><th>Proof before import</th></tr></thead><tbody>
+<tr><td>A renamed development account still has shared login</td><td>Create a separate random personal principal and require a valid local session. Never copy old grants or use Development owner as fallback.</td><td>Anonymous browser gets 401; zero-account local mode fails closed; old development identity cannot read any imported record.</td></tr>
+<tr><td>A public login POST skips normal session-CSRF middleware</td><td>Bind a single-use, five-minute pre-login token to an opaque HttpOnly cookie; consume it atomically. Exact origin, local host and actual peer checks apply.</td><td>Missing, expired, foreign and replayed contexts fail. Spoofed Host/forwarded headers and cross-origin posts fail.</td></tr>
+<tr><td>Passwords can leak in errors or browser storage</td><td>Secret-aware typed fields, 4 KiB streaming request cap and auth-specific sanitized validation responses. No request body in logs; no password/hash in API output, URLs, model context or browser storage.</td><td>Malformed, oversized, extra-field and wrong-type inputs never echo a submitted secret. Password field clears after a completed attempt.</td></tr>
+<tr><td>Guessing or expensive password checks</td><td>Proposed policy: five failed attempts per username window of 15 minutes trigger a 60-second pause, escalating to a maximum 15 minutes; additionally cap all attempts at 30/minute in the single local server. Reserve pending checks atomically before hashing; success clears the account failure count but not the global budget. Persist counters across restart. Use dummy hashing for unknown names. Keep at most 64 live contexts and 1,024 username-limit rows with 15-minute inactive expiry; reject admission consistently if still full.</td><td>Parallel/restarted attempts retain the budget. Two hash operations maximum in the supported single process; SQLite locks are released during hashing. Normal protected reads remain responsive.</td></tr>
+<tr><td>Reset races with an old-password login</td><td>Reset updates the credential version and revokes every session atomically. A login rechecks version/status before issuing its session.</td><td>Interleave reset/disable with verification; no session can publish from stale credentials. Local mode rejects sessions issued to an external or development principal.</td></tr>
+<tr><td>Forgotten password with no email</td><td>Owner-only terminal reset, private prompt twice, no password arguments, explicit account selection and session revocation. Audit the event without the secret.</td><td>Reset preserves account identity, directory ownership, evidence and BM25 entries. A different OS user cannot run it against the private DB.</td></tr>
+<tr><td>Late replies restore signed-out data</td><td>Clear protected UI state and polling on logout/401; discard responses from the previous authentication generation. Saved server data stays intact.</td><td>A delayed supplier response arriving after logout does not reappear. An explicit unsaved-edits notice is shown when expiry interrupts work.</td></tr>
+<tr><td>Partial or duplicate supplier import</td><td>Validate the complete bundle before writing, then save all native records and passages in one transaction. Bind every preparation reference to owner and source digest. Replay reconstructs the receipt after commit; a mismatched or partial pre-existing bundle stops.</td><td>Failure before commit leaves no batch records. Retry after commit adds none. All source row links and ownership remain correct.</td></tr>
+<tr><td>Weak data becomes false sourcing authority</td><td>Retain unknown source dates and service areas. Keep every supplier Needs review, evidence Unreviewed and case qualification unknown. Existing contracts require a service description, so use the explicit missing-data text “Not provided in the ERP export.”</td><td>All 616 have private BM25 passages. Scoped Dubai research still returns no ERP coverage until service-area evidence supports it. No city-to-service-area conversion.</td></tr>
+</tbody></table>
+<details open><summary>Proposed password and latency policy</summary>
+<p>Usernames: 3–32 ASCII characters, start with a letter, allow letters, digits, period, underscore and hyphen, compare in lowercase. Passwords: 15–128 Unicode code points after NFC normalization, spaces and paste allowed; no forced symbol rules, trimming, silent truncation or routine expiry. Reject common/context-specific passwords with a small reviewed local blocklist. No online password check.</p>
+<p>Benchmark the proposed Argon2id profile on this machine before activation. Target: warm verification p95 under 500 ms and cold full sign-in under one second under the bounded local load. These are proposed engineering gates, not measurements. Do not silently lower the reviewed security floor to pass a latency test; a failed target requires review. Opaque cookie/session behavior remains current; local HTTP is loopback-only and does not incorrectly force Secure cookies onto HTTP.</p>
+<p>The password policy follows <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">NIST’s single-factor password guidance</a>. Hash storage and parameter choices follow <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage guidance</a> and the <a href="https://argon2-cffi.readthedocs.io/en/stable/parameters.html">argon2-cffi parameter documentation</a>. The exact limits, local-only boundary and implementation phases above are proposed Saqr design decisions.</p>
+</details>
+</section>
+
+<section id="import">
+<h2>6. The gate before your supplier data enters Saqr</h2>
+<ol class="compact">
+<li><strong>Approve this bounded login change.</strong> Implementation approval is still required; the existing supplier import approval remains valid.</li>
+<li><strong>Pass authentication and access tests.</strong> Preserve another agent’s work and run the required repository checks.</li>
+<li><strong>Create and sign into your account.</strong> Choose a username and type your password privately in the setup terminal.</li>
+<li><strong>Import the approved private subset.</strong> 616 Suppliers + 616 Evidence + 1,182 Contacts = 2,414 native records. Exclude all employees, eight held-out records and all 16 bank-related columns.</li>
+<li><strong>Verify and issue the receipt.</strong> Confirm actual owner access, denial to another authenticated account and anonymous callers, source traceability, BM25 search, replay safety and unchanged operating controls.</li>
+</ol>
+<p>Supplier names, category statements and clearly labelled business locations enter safe search passages. Contact, registration and tax values remain private reference data outside those passages. The current private rehearsal passed with owner-only access and roughly 45–46 ms for four sample searches; that proves the import path on a disposable copy, not the new login or real supplier quality.</p>
+<div class="scope"><div><h3>Required synchronization</h3><p>Auth/session/access code, additive schema, dependency lock, the small sign-in gate, focused tests, architecture/runbook/settings explanations and four research/team privacy views. Record exact before/after hashes and scope at implementation.</p></div><div><h3>Excluded / separate future decisions</h3><p>Public signup, email, MFA, account-sharing UI, network/production hosting, database encryption, existing-case migration, new providers, mobile layouts, vector builds, reranking promotion, live acquisition and correspondence. No locked proposal or brand revision.</p></div></div>
+<pre><code>Required implementation verification
+  cd backend &amp;&amp; uv run pytest
+  cd ../web &amp;&amp; npm run check &amp;&amp; npm test &amp;&amp; npm run build
+
+Runtime invariants after activation and import
+  retrieval.mode = bm25
+  retrieval.reranking.mode = off
+  integrations.search.enabled = false
+  integrations.mailbox.enabled = false
+  release.external_actions = disabled</code></pre>
+</section>
+
+<section class="sources" id="sources"><h2>Primary references checked</h2><ul>
+<li><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/">NIST SP 800-63B-4 · Password authenticators</a> — length, Unicode and composition policy.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP · Password storage</a> — memory-hard, salted password verification.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP · Authentication</a> — generic responses, throttling and recovery considerations.</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP · CSRF prevention</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">session management</a> — browser request and session boundaries.</li>
+<li><a href="https://argon2-cffi.readthedocs.io/en/stable/parameters.html">argon2-cffi · Parameter selection</a> — explicit configuration and measurement on the intended host.</li>
+</ul></section>
+<div class="footer">Prepared 20 October 2026, Asia/Dubai. Separate review artifact. This page contains no supplier rows or account credentials. No implementation, activation or import has occurred.</div>
+</main>
+</body></html>

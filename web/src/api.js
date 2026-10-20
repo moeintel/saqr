@@ -1,17 +1,22 @@
 const jsonHeaders = { "Content-Type": "application/json" };
+let authenticationGeneration=0;
+let authenticationHandler=()=>{};
+export const setAuthenticationHandler=handler=>{authenticationHandler=handler;};
+export const invalidateAuthentication=()=>{authenticationGeneration+=1;};
 const cookie = (name) => document.cookie
   .split(";")
   .map((part) => part.trim())
   .find((part) => part.startsWith(`${name}=`))
   ?.slice(name.length + 1);
 async function request(path, options = {}) {
+  const generation=authenticationGeneration;
   let response;
   try {
     const headers = new Headers(options.headers || {});
     const method = (options.method || "GET").toUpperCase();
     if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
       const csrf = cookie("saqr_csrf");
-      if (csrf) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
+      if (csrf && !headers.has('X-CSRF-Token')) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
     }
     response = await fetch(path, {
       ...options,
@@ -25,6 +30,8 @@ async function request(path, options = {}) {
     );
   }
   const payload = await response.json().catch(() => null);
+  if(generation!==authenticationGeneration)throw Object.assign(new Error('The sign-in session changed.'),{code:'auth_changed'});
+  if(response.status===401 && payload?.code==='authentication_required') {invalidateAuthentication();authenticationHandler();}
   if (!response.ok) {
     const detail = Array.isArray(payload?.detail)
       ? payload.detail
@@ -63,6 +70,8 @@ export const api = {
   assignLogo: (id,supplier,body) => send(`${casePath(id)}/suppliers/${encodeURIComponent(supplier)}/logo`,body,'PUT'),
   readiness: () => request("/api/health"),
   authStatus: () => request("/api/auth/status"),
+  localLoginContext:()=>request('/api/auth/local/context'),
+  localLogin:(body,csrf)=>request('/api/auth/local/login',{method:'POST',headers:{...jsonHeaders,'X-CSRF-Token':csrf},body:JSON.stringify(body)}),
   logout: () => request("/api/auth/logout", { method: "POST" }),
   health: () => request("/api/runtime-status"),
   preferences: () => request("/api/settings/preferences"),

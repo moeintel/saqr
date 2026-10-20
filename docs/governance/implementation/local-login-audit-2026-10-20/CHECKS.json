@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "date": "2026-10-20",
+  "scope": "Approved local username login and finite private ERP import audit",
+  "publish_branch": {
+    "base": "0d882c059ee442eb618ac89660d2a3f8c8c4065f",
+    "backend": {
+      "command": "cd backend && uv run --offline pytest",
+      "passed": 985,
+      "warnings": 2,
+      "seconds": 247.06
+    },
+    "web": {
+      "check": "passed",
+      "test_passed": 510,
+      "build": "passed"
+    }
+  },
+  "shared_primary": {
+    "backend": {
+      "passed": 985,
+      "warnings": 2,
+      "seconds": 247.29
+    },
+    "web": {
+      "check": "passed",
+      "test_passed": 559,
+      "build": "passed"
+    },
+    "explanation": "Additional frontend tests belong to the preserved academic-document work in the shared checkout."
+  },
+  "focused_audit_tests": {
+    "passed": 46,
+    "seconds": 7.6
+  },
+  "warnings": [
+    "Existing Starlette TestClient/httpx deprecation",
+    "Existing tld codecs.open deprecation"
+  ],
+  "limits": [
+    "Local engineering/access tests are not sourcing-quality or production-readiness proof.",
+    "No provider acquisition, neural scoring, correspondence or purchases ran."
+  ],
+  "preserved_controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "diff_check": {
+    "source_and_documents": "passed",
+    "preserved_patch_exception": "The byte-preserved original preservation-test-sync.diff has four single-space unified-diff context lines; excluded from whitespace checking. No source whitespace failure."
+  }
+}

@@ -9,7 +9,8 @@ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, m
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
-import { api } from "./api.js?v=20261016-search-rebuild";
+import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.js?v=20261020-local-login";
+import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
 import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
@@ -75,6 +76,7 @@ const state = {
   reducedMotion: readPreference("saqr.reducedMotion") === "true",
   motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0, editEpoch: 0,
 };
+const initialState=JSON.stringify(state);
 const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
 let toastTimer;
 let sourceReturnFocus;
@@ -86,6 +88,18 @@ let workspaceAppearance;
 let unmountAgentOrbit=()=>{};
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
+let pollTimer;
+let authenticationEnded=false;
+function clearAuthenticatedScreen() {
+  if(authenticationEnded)return;
+  authenticationEnded=true;invalidateAuthentication();clearInterval(pollTimer);clearTimeout(deskLeaseTimer);clearTimeout(toastTimer);
+  removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
+  sourceReturnFocus=null;badgeControlCase=null;badgeControlCaseId='';
+  const epoch=state.openEpoch+1;
+  unmountAgentOrbit();badgeFigureSnapshots.clear();badgeStateSnapshots.clear();
+  Object.assign(state,JSON.parse(initialState),{openEpoch:epoch,page:'signin',session:{authenticated:false}});
+  document.getElementById('app').replaceChildren();
+}
 let portfolioRequests = 0;
 let preferenceSave = Promise.resolve();
 let badgeStatusRequest = 0;
@@ -1687,7 +1701,7 @@ async function handleSettingsAction(control) {
     if(canNavigate()) await openSettings(state.settingsTab,false,state.systemCaseId,state.settingsPage);
     return;
   }
-  if(action==='logout') { if(canNavigate()) { await api.logout(); location.assign('/?view=desk'); } return; }
+  if(action==='logout') { if(canNavigate()) { await signOut($('app'),api,{clear:clearAuthenticatedScreen}); } return; }
   if(action==='open-case') { await openCase(id); return; }
   if(action==='trace-all') { await openSettings('administration',true,null,'operations'); return; }
   if(action==='category-add'||action==='category-edit') {
@@ -2449,7 +2463,7 @@ function bindEvents() {
     onTheme:toggleWorkspaceAppearance,
     onAppearance:button=>workspaceAppearance?.open(button),
     onNavigate:destination=>destination==='about' ? openIntroduction() : openSettings('personal',true,null,destination==='profile'?'profile':'appearance'),
-    onLogout:async()=>{if(canNavigate()){await api.logout();location.assign('/?view=desk');}},
+    onLogout:async()=>{if(canNavigate()){await signOut($('app'),api,{clear:clearAuthenticatedScreen});}},
     onError:()=>toast('The requested action could not finish. Your saved work is retained.'),
   });
   document.addEventListener("click", handleSidebarControl);
@@ -2744,7 +2758,7 @@ function bindEvents() {
   });
   $("session-status").addEventListener("click", async (event) => {
     if (!event.target.closest("[data-logout]")) return;
-    try { await api.logout(); } finally { location.assign("/?view=desk"); }
+    if(canNavigate())await signOut($('app'),api,{clear:clearAuthenticatedScreen});
   });
   $("refresh-state").addEventListener("click", () => { if (canNavigate()) refreshCurrent().catch(showError); });
   window.addEventListener("popstate", (event) => {
@@ -2803,6 +2817,7 @@ function observedMotion(previous, fresh) {
   };
 }
 async function poll() {
+  if(!state.session?.authenticated)return;
   if (["about", "unavailable"].includes(state.page) || state.busy || document.hidden || pollInFlight || portfolioRequests || (sharedSearchVisible() && getSavedSearch().active())) return;
   if (Date.now() < state.nextPollAt) return;
   pollInFlight = true;
@@ -2839,13 +2854,10 @@ async function poll() {
   }
 }
 async function boot() {
+  setAuthenticationHandler(()=>{clearAuthenticatedScreen();location.replace('/?view=desk&signed_out=expired');});
   state.session = await api.authStatus();
   if (!state.session.authenticated) {
-    const login = state.session.login_url
-      ? `<a class="button button-primary" href="${state.session.login_url}?return_to=${encodeURIComponent(location.pathname + location.search)}">Sign in</a>`
-      : "";
-    $("app").innerHTML = `<main class="auth-gate"><section><span class="eyebrow">SAQR ACCESS</span><h1>${state.session.ready ? "Sign in to continue." : "Identity configuration is required."}</h1><p>${escape(state.session.reason || "A verified session is required before sourcing records can be read.")}</p>${login}</section></main>`;
-    $("app").setAttribute("aria-busy", "false");
+    mountAuthGate($('app'),state.session,api,{notice:new URLSearchParams(location.search).get('signed_out')==='expired'?'Your session ended. Sign in again. Unsaved edits were not saved.':''});
     return;
   }
   $("workspace-navigation").innerHTML=renderWorkspaceNavigation();
@@ -2884,9 +2896,10 @@ async function boot() {
     else { applyDeskParams(params); openDesk(false); }
   } else { applyDeskParams(params); openDesk(false); }
   if(requestHandoff(params)&&!state.busy) $("request-dialog").showModal();
-  state.hydrated = true; $("app").setAttribute("aria-busy", "false"); setInterval(poll, 3000);
+  state.hydrated = true; $("app").setAttribute("aria-busy", "false"); pollTimer=setInterval(poll, 3000);
 }
 boot().catch((error) => {
+  if(authenticationEnded)return;
   showError(error);
   if(new URLSearchParams(location.search).has("case") && state.session?.authenticated && $("workspace-title")) showRecordUnavailable(error);
   $("app").setAttribute("aria-busy", "false");

@@ -1,0 +1,83 @@
+--- web/tests/master-v2.1-adoption.test.js (before login synchronization)
++++ web/tests/master-v2.1-adoption.test.js (approved successor check)
+@@ -4,6 +4,7 @@
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ import {inspectPreservation} from './helpers/preservation.js';
++import {localLoginSuccessors} from './helpers/local-login-successor.js';
+ 
+ const root=new URL('../../',import.meta.url);
+ const app=new URL('web/src/ai-project/',root);
+@@ -119,7 +120,7 @@
+   const fourWayAudit=json('docs/governance/implementation/four-way-benchmark-audit-2026-10-20/SNAPSHOT_SUCCESSORS.json');
+   assert.equal(fourWayAudit.baseline_sha256,fourWay.baseline_sha256);
+   for(const [path,entry] of Object.entries(fourWayAudit.successors))assert.equal(entry.previous_approved_hash,fourWay.successors[path]?.after,path+' four-way audit predecessor');
+-  const result=inspectPreservation(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors,...editorial.successors,...simpleExample.successors,...benchmark.successors,...fourWay.successors,...fourWayAudit.successors},p=>hash(readFileSync(new URL(p,root))));
++  const result=inspectPreservation(protectedFiles,localLoginSuccessors(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors,...editorial.successors,...simpleExample.successors,...benchmark.successors,...fourWay.successors,...fourWayAudit.successors}),p=>hash(readFileSync(new URL(p,root))));
+   assert.deepEqual(result.mismatches,[]);
+ });
+ 
+--- web/tests/master-v2.2-adoption.test.js (before login synchronization)
++++ web/tests/master-v2.2-adoption.test.js (approved successor check)
+@@ -1,3 +1,4 @@
++import {localLoginExpected} from './helpers/local-login-successor.js';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+@@ -106,7 +107,7 @@
+       if(last)assert.equal(last.previous_approved_hash,prior,path+' four-way approved predecessor');
+       const audit=fourWayAudit[path],approvedBeforeAudit=last?.after||prior;
+       if(audit)assert.equal(audit.previous_approved_hash,approvedBeforeAudit,path+' exact audit predecessor');
+-      assert.equal(hash(readFileSync(new URL(path,root))),audit?.after||approvedBeforeAudit,path);
++      assert.equal(hash(readFileSync(new URL(path,root))),localLoginExpected(path,audit?.after||approvedBeforeAudit),path);
+     }
+   }
+ });
+--- web/tests/master-v2.3-adoption.test.js (before login synchronization)
++++ web/tests/master-v2.3-adoption.test.js (approved successor check)
+@@ -1,3 +1,4 @@
++import {localLoginExpected} from './helpers/local-login-successor.js';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+@@ -111,7 +112,7 @@
+       if(last)assert.equal(last.previous_approved_hash,prior,p+' four-way approved predecessor');
+       const audit=fourWayAudit[p],approvedBeforeAudit=last?.after||prior;
+       if(audit)assert.equal(audit.previous_approved_hash,approvedBeforeAudit,p+' exact audit predecessor');
+-      assert.equal(hash(readFileSync(new URL(p,root))),audit?.after||approvedBeforeAudit,p);
++      assert.equal(hash(readFileSync(new URL(p,root))),localLoginExpected(p,audit?.after||approvedBeforeAudit),p);
+     }
+   }
+   const manifest=json('docs/reviews/2026-10-20-master-evidence-feasibility/sample-run-release-manifest.json');
+--- web/tests/master-v2.4-adoption.test.js (before login synchronization)
++++ web/tests/master-v2.4-adoption.test.js (approved successor check)
+@@ -1,3 +1,4 @@
++import {localLoginExpected} from './helpers/local-login-successor.js';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+@@ -93,7 +94,7 @@
+ 
+ test('all protected originals and other-chat implementation files remain unchanged',()=>{
+   for(const name of ['PROTECTED_FILES.json','PARALLEL_WORK_BASELINE.json']){
+-    for(const [path,digest] of Object.entries(json(name,gov)))assert.equal(hash(readFileSync(new URL(path,root))),digest,path);
++    for(const [path,digest] of Object.entries(json(name,gov)))assert.equal(hash(readFileSync(new URL(path,root))),localLoginExpected(path,digest),path);
+   }
+   const source=read(lock.canonicalPath);
+   assert.ok(source.includes('Reranking remains planned in the Master.'));
+--- web/tests/master-v2.5-adoption.test.js (before login synchronization)
++++ web/tests/master-v2.5-adoption.test.js (approved successor check)
+@@ -1,3 +1,4 @@
++import {localLoginExpected} from './helpers/local-login-successor.js';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+@@ -95,7 +96,7 @@
+ 
+ test('all protected originals and other-chat implementation files remain unchanged',()=>{
+   for(const name of ['PROTECTED_FILES.json','PARALLEL_WORK_BASELINE.json']){
+-    for(const [path,digest] of Object.entries(json(name,gov)))assert.equal(hash(readFileSync(new URL(path,root))),digest,path);
++    for(const [path,digest] of Object.entries(json(name,gov)))assert.equal(hash(readFileSync(new URL(path,root))),localLoginExpected(path,digest),path);
+   }
+   const source=read(lock.canonicalPath);
+   assert.ok(source.includes('Reranking remains planned in the Master.'));

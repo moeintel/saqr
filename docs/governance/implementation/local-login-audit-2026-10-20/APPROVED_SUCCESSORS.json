@@ -1,0 +1,57 @@
+{
+  "schema_version": "local-login-audit-exact-successors-v1",
+  "scope": "exact shared-primary snapshot successors; unrelated proposal work preserved",
+  "approval_sha256": "7a63b9f54dd9cfd23ab359393761cb047daf3201af75519834bf7dedf99ab4fe",
+  "successors": {
+    "tests/integration/test_private_directory_import.py": {
+      "before": "adf0aa63a46ab7b1fe470830aa9af9e8ad9a8a1537c060c5497b10feb566a6a7",
+      "after": "7b67ef0284334d6b1f0226b170eab6cc10f302c505b3d589e3cfbe1a8d807fc4",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "AGENTS.md": {
+      "before": "0b548b488e100f2e51238be0b335c95de09b48accab4b9d1f39f9622eca8f72b",
+      "after": "6157b741dd9eda3f7be4589ed040200f6fa38501a3b5c6fc753f5fcdb60ee1ef",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "tests/security/test_local_identity.py": {
+      "before": "0aca25e9ead86c4139a3c5b9dd2a421675adf114f02cc9e492da632ac4647ea5",
+      "after": "4a3096397aac71cd2ca017763920a192ba91ac2eb6baa3572766015db0ea0ccb",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "backend/src/saqr/storage/directory.py": {
+      "before": "d0037fb5676d6f72b11e229c27ff240c12fcaf5a514f7dab136d369d67c89289",
+      "after": "487c333d90ba71c30e3b2c992f063df4cf1d9be19f5e6f0ceb768f8f0cd3546a",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "scripts/import_private_directory.py": {
+      "before": "4f9e6f322ae4d90b32ec429f41c2bc7ccab863bb681e2caa89088803629ce7d5",
+      "after": "b97af06be99913e940e6b913373a93b8b7619377d7f8bea8444fe91962a69be3",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "backend/src/saqr/controls/local_accounts.py": {
+      "before": "d882992e4b526ac47225c502bbb10e32946f218774c3de5b72e66d54c5afa53b",
+      "after": "309751353ac3f002271ad648e14802c26d12d431882216d511726dc35b4f5330",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "docs/architecture.md": {
+      "before": "a9dd7ecb3c7eab07278dcd7988b3189fb679ee15f41af28c2b262b2a43a2dfd1",
+      "after": "1e0b93699121963c911d5e067f62531e8868202f2748cd01dc3893787238db25",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "five-agents-concepts.html": {
+      "before": "8a388c999dba73a84e22f2db0f746c10f366035b8e81daeb93189a784bbe90cc",
+      "after": "81b6a99d6766848ae25b546f324639c51b6bf6a790be26e46e4e747e7f217514",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "README.md": {
+      "before": "dee1f988298b76dcc0a656fbe7215dbd0a3d334e7902ba529908b6f90239d547",
+      "after": "ea7ed9051f0591f7c996743b6adfbca9967a12d898454f4f1640bc246b87917a",
+      "reason": "Approved local-login/private-import follow-up audit"
+    },
+    "backend/README.md": {
+      "before": "9153d94cd6684c9cedd8839aba2039e1ad4e2fe6a824717dc6d438847baa6b8d",
+      "after": "aaffe971b1b2a4ca9b17ed059aae089c5b46ee7c2bfcd1b60f417c7eed9bb423",
+      "reason": "Approved local-login/private-import follow-up audit"
+    }
+  }
+}

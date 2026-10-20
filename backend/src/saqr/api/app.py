@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 from dataclasses import replace
 from zipfile import BadZipFile
 from xml.etree.ElementTree import ParseError
@@ -14,6 +15,8 @@ from typing import Annotated, Any, Literal
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from pydantic import ValidationError
 
 from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
@@ -270,10 +273,17 @@ def create_app(
             identity.settings = resolved_auth_settings
             app.state.auth_settings = resolved_auth_settings
         path = request.url.path
+        if resolved_auth_settings.mode=='local':
+            from saqr.controls.local_accounts import local_request_allowed
+            if not resolved_auth_settings.local_ready:
+                return JSONResponse(status_code=503,content={'detail':'Local sign-in configuration is required.','code':'authentication_required'})
+            if not local_request_allowed(request,resolved_auth_settings.local_origin,unsafe=request.method not in {'GET','HEAD','OPTIONS'}):
+                return JSONResponse(status_code=403,content={'detail':'Use the configured local Saqr origin.','code':'local_origin_denied'})
         public = (
             path == "/api/health"
             or path in {
-                "/api/auth/status", "/api/auth/login", "/api/auth/callback"
+                "/api/auth/status", "/api/auth/login", "/api/auth/callback",
+                "/api/auth/local/context", "/api/auth/local/login"
             }
             or not path.startswith("/api/")
             or request.method == "OPTIONS"
@@ -286,7 +296,7 @@ def create_app(
         if path == '/api/catalogue-assets' and request.method == 'POST' and request.query_params.get('case_id'):
             permission, case_id = 'case:operate', request.query_params['case_id']
         if principal is None:
-            status = 503 if not resolved_auth_settings.ready else 401
+            status = 503 if not identity.ready else 401
             access.audit(
                 principal=None,
                 method=request.method,
@@ -363,6 +373,8 @@ def create_app(
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        if request.url.path.startswith('/api/'):
+            response.headers['Cache-Control']='no-store'
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
             "form-action 'self'; object-src 'none'; script-src 'self'; "
@@ -400,7 +412,7 @@ def create_app(
             "product": "Saqr",
             "authentication": {
                 "mode": resolved_auth_settings.mode,
-                "ready": resolved_auth_settings.ready,
+                "ready": identity.ready,
             },
         }
 
@@ -454,14 +466,67 @@ def create_app(
         return {
             "authenticated": principal is not None,
             "mode": resolved_auth_settings.mode,
-            "ready": resolved_auth_settings.ready,
+            "ready": identity.ready,
             "principal": principal.public() if principal else None,
             "csrf_required": bool(
                 principal and resolved_auth_settings.mode != "development"
             ),
             "login_url": "/api/auth/login" if resolved_auth_settings.oidc_ready else None,
+            "login_kind": resolved_auth_settings.mode,
+            "setup_required": resolved_auth_settings.mode=='local' and not identity.ready,
             "reason": None if principal else reason,
         }
+
+    @app.get('/api/auth/local/context')
+    def local_context(request: Request):
+        from saqr.controls.local_accounts import LOGIN_COOKIE,LoginRejected
+        if resolved_auth_settings.mode!='local':raise HTTPException(status_code=404,detail='Local sign-in is not enabled.')
+        if request.headers.get('sec-fetch-site') not in {None,'none','same-origin'} or request.headers.get('origin',resolved_auth_settings.local_origin)!=resolved_auth_settings.local_origin:
+            raise HTTPException(status_code=403,detail='Open the sign-in form from the local Saqr page.')
+        if not identity.ready:raise HTTPException(status_code=503,detail='Create the local account from your private terminal.')
+        try:raw,csrf=identity.local_accounts.context()
+        except LoginRejected as exc:
+            return JSONResponse(status_code=exc.status,content={'detail':str(exc),'code':'login_paused'},headers={'Retry-After':str(exc.retry_after or 1)})
+        except sqlite3.OperationalError:
+            return JSONResponse(status_code=503,content={'detail':'Sign-in is temporarily busy. Try again shortly.'})
+        response=JSONResponse({'csrf_token':csrf,'expires_in':300})
+        response.set_cookie(LOGIN_COOKIE,raw,max_age=300,httponly=True,secure=False,samesite='strict',path='/api/auth/local')
+        return response
+
+    @app.post('/api/auth/local/login')
+    async def local_login(request: Request):
+        from saqr.contracts.auth import LocalLoginInput
+        from saqr.controls.local_accounts import LOGIN_COOKIE,LoginRejected
+        if resolved_auth_settings.mode!='local':raise HTTPException(status_code=404,detail='Local sign-in is not enabled.')
+        try:
+            body=bytearray()
+            async for chunk in request.stream():
+                if len(body)+len(chunk)>4096:raise LoginRejected('Sign-in request is too large.',413)
+                body.extend(chunk)
+            # Do not use FastAPI's default validation response: it can echo the
+            # submitted password in a validation error's input field.
+            try:payload=LocalLoginInput.model_validate_json(bytes(body))
+            except (ValidationError,ValueError):raise LoginRejected('Enter a valid username and password.',400) from None
+            raw_session,raw_csrf,_=await run_in_threadpool(identity.finish_local,request,payload.username,payload.password.get_secret_value())
+            response=JSONResponse({'authenticated':True})
+            identity.set_session_cookies(response,raw_session,raw_csrf)
+            allowed=True;reason='Local sign-in succeeded'
+        except LoginRejected as exc:
+            response=JSONResponse(status_code=exc.status,content={'detail':str(exc),'code':'login_failed'},headers={'Retry-After':str(exc.retry_after)} if exc.retry_after else {})
+            allowed=False;reason='Local sign-in rejected'
+        except sqlite3.OperationalError:
+            response=JSONResponse(status_code=503,content={'detail':'Sign-in is temporarily busy. Try again shortly.','code':'login_busy'})
+            allowed=False;reason='Local sign-in busy'
+        response.delete_cookie(LOGIN_COOKIE,path='/api/auth/local',httponly=True,samesite='strict')
+        # Credential values and request bodies never enter this audit record.
+        if not allowed:
+            try:
+                with database.transaction(timeout=.1) as c:
+                    from saqr.storage.repository import new_id
+                    c.execute("INSERT INTO access_audit VALUES (?,NULL,'POST','/api/auth/local/login','local_login',NULL,'deny',?,?)",(new_id('audit'),reason,utc_now()))
+            except sqlite3.OperationalError:
+                return JSONResponse(status_code=503,content={'detail':'Sign-in is temporarily busy. Try again shortly.','code':'login_busy'})
+        return response
 
     @app.get("/api/auth/login")
     async def auth_login(return_to: str | None = None) -> RedirectResponse:
@@ -559,7 +624,7 @@ def create_app(
             "permissions": sorted(access.permissions(principal)),
             "identity": {
                 "mode": resolved_auth_settings.mode,
-                "ready": resolved_auth_settings.ready,
+                "ready": identity.ready,
                 "issuer_configured": bool(resolved_auth_settings.issuer),
                 "client_configured": bool(resolved_auth_settings.client_id),
                 "client_secret_configured": bool(resolved_auth_settings.client_secret),
@@ -1421,4 +1486,4 @@ def run() -> None:
     """Start the local Saqr API and buyer workspace."""
     import uvicorn
 
-    uvicorn.run("saqr.api.app:create_app", factory=True, host="127.0.0.1", port=4310, reload=False)
+    uvicorn.run("saqr.api.app:create_app", factory=True, host="127.0.0.1", port=4310, reload=False,proxy_headers=False)
