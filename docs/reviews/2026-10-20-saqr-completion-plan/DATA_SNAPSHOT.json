@@ -1,0 +1,43 @@
+{
+  "observed_date": "2026-10-20",
+  "basis": "Read-only actual native database; aggregate values only",
+  "private_import_counts": {
+    "Contacts": 1182,
+    "Evidence": 616,
+    "Suppliers": 616
+  },
+  "supplier_total": 616,
+  "needs_review": 616,
+  "usable_field_counts": {
+    "Primary Category": 206,
+    "Website": 0,
+    "Products or Services": 0,
+    "Areas Served": 0,
+    "Confirmation Date": 0
+  },
+  "private_external_grants": 0,
+  "principal_responsibilities": [
+    "buyer"
+  ],
+  "public_index_real_documents": 0,
+  "public_index_fixture_documents": 3,
+  "vector_rows": {
+    "public_passage_vectors": 0,
+    "directory_passage_vectors": 0,
+    "embedding_builds": 0
+  },
+  "benchmark_intake": {
+    "requests": 0,
+    "suppliers": 0,
+    "evidence": 0,
+    "judgments": 0,
+    "reviewers": 0
+  },
+  "controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  }
+}

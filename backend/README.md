@@ -205,3 +205,25 @@ Migration 028 adds local credentials, attempt limits and one-use login contexts.
 After the actual personal sign-in, run the reviewed finite `scripts/import_private_directory.py` through this environment with explicit database, username, cleaned bundle, original source/hash, expected supplier count, private backup and private receipt paths. It reuses native validation/permissions/indexing in one transaction. The actual approved import and duplicate-safe replay are complete: 616 Suppliers / 616 Evidence / 1,182 Contacts, owner-only, Needs review/Unreviewed. No HTTP upload endpoint. Replays verify and never overwrite edits. Raw ERP, payloads, SQLite and receipts stay outside Git. See [current setup/import state](../docs/reviews/2026-10-20-local-username-login-implementation/index.html). BM25/default, reranking/off and all live controls remain unchanged.
 
 Follow-up import CLI requirements: supply `--bundle-sha256` from the approved private preparation receipt and `--expected-contacts` as well as the original source digest and supplier count. Bundle/source/backup/receipt paths stay outside Git and cannot alias the runtime DB or each other; DB paths in a checkout must be ignored and untracked. A current existing session and credential version are checked before/after native writes. Use a new private backup and matching receipt path for identical replay; legacy unbound receipts are not overwritten. A post-commit receipt failure explicitly says committed. Setup/reset refuses an echoing terminal fallback. Full current audit: `../docs/reviews/2026-10-20-local-username-login-implementation/index.html#follow-up-audit`.
+
+### Local Operator management · completion-plan execution, 20 October 2026
+
+The OS owner can inspect or explicitly change **Operator only** for an existing active local username. Run against the owned, private, ignored native database:
+
+```bash
+uv run saqr-account roles --username moe
+uv run saqr-account grant-operator --username moe
+uv run saqr-account revoke-operator --username moe
+```
+
+These commands reuse the private regular-file/OS-owner checks. Grant/revoke and the OS-owner audit record commit atomically; repetition leaves the role state unchanged and records the attempt. They do not prompt for a password, create an account, grant administrator/release roles, grant another case/record, expose another person's directory or enable live actions. Setup stays Buyer-only; the browser membership endpoint still requires its existing administrator permission. `--database` remains available for an explicit owned path. The current private Moe account is unchanged by the implementation/test exercise.
+
+The [completion register](../docs/reviews/2026-10-20-saqr-completion-plan/index.html#execution) distinguishes completed local engineering from supplier truth, independent comparison and remote deployment. Real-data backup/restore is exercised only in private disposable copies; never run an older writer against a newer schema.
+
+### Completion follow-up audit · 21 October 2026
+
+The approved local completion exercise is engineering evidence only. The owner CLI now rejects multiply linked databases, non-regular/aliased/broken-symlink SQLite sidecars before opening them. Operator inspection/grant/revoke perform a read-only current-schema preflight and recheck it in the native role/audit transaction; they never migrate foreign/older/newer databases. Init/reset retain their existing explicit setup behavior; no real role was assigned.
+
+Synthetic preparation rechecks its original 120-second allowance after model setup, snapshot return, label writes and success-manifest publication. Late success manifests are removed while partial inputs and known native build receipts remain inspectable; synchronous work is not claimed hard-cancelled. Frozen comparisons bind the complete local Saqr Python tree, evaluation Python files, migration SQL and dependency/project locks. New modules are included automatically; no models are loaded by fingerprinting. Earlier freezes are superseded, never silently reused. Keyword and vector inventory now both treat a future check as needing refresh, including after clock rollback.
+
+The current audit, exact scope and verification are at `docs/governance/implementation/completion-audit-2026-10-21/`; the [single completion register](../docs/reviews/2026-10-20-saqr-completion-plan/index.html#audit-2026-10-21) keeps authored execution separate from real evidence gates. BM25 remains default, reranking off and all live controls disabled. The actual 616 remain private/Needs review; no credentials, grants, source approvals, model calls, contacts or purchases changed.

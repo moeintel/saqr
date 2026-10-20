@@ -5,13 +5,16 @@ not usernames or ownership labels, remain the authorization boundary.
 """
 from __future__ import annotations
 import argparse
+from contextlib import closing
 import getpass
 import hashlib
 import hmac
 import ipaddress
+import json
 import os
 from pathlib import Path
 import secrets
+import sqlite3
 import stat
 import subprocess
 import threading
@@ -22,6 +25,7 @@ from urllib.parse import urlsplit
 from argon2 import PasswordHasher,Type,extract_parameters
 from argon2.exceptions import Argon2Error
 from saqr.contracts.auth import password_text,username_key
+from saqr.controls.access import AccessService
 from saqr.storage.database import Database,utc_now
 from saqr.storage.repository import new_id
 
@@ -170,8 +174,36 @@ class LocalAccounts:
         return ident
 
     @staticmethod
-    def _audit(c,ident,action):
-        c.execute("INSERT INTO access_audit VALUES (?,?, 'CLI','local-account',?,?,'allow','Local OS owner account management',?)",(new_id('audit'),ident,action,ident,utc_now()))
+    def _audit(c,ident,action,reason='Local OS owner account management'):
+        c.execute("INSERT INTO access_audit VALUES (?,?, 'CLI','local-account',?,?,'allow',?,?)",(new_id('audit'),ident,action,ident,reason,utc_now()))
+
+
+def local_operator(database, username, *, enabled=None):
+    """Trusted owner CLI only. Web callers never dispatch this operation.
+
+    A responsibility is not a record/case grant or a live release. Restrict this
+    recovery path to Operator; creation remains Buyer-only.
+    """
+    if enabled is not None and type(enabled) is not bool:
+        raise ValueError('Operator state must be explicit.')
+    with database.transaction(timeout=.1) as c:
+        require_current_schema(database,connection=c)
+        row=c.execute("""SELECT p.id,l.username_display FROM principals p
+            JOIN local_credentials l ON l.principal_id=p.id
+            WHERE l.username_key=? AND p.issuer=? AND p.status='active'""",
+            (username_key(username),LOCAL_ISSUER)).fetchone()
+        if not row:raise ValueError('An active local account was not found.')
+        ident=row['id']
+        before=bool(c.execute("SELECT 1 FROM workspace_roles WHERE principal_id=? AND role='operator'",(ident,)).fetchone())
+        if enabled is not None:
+            access=AccessService(database)
+            if enabled:access.assign_role(ident,'operator',assigned_by=f'local_os_owner:{os.getuid()}',connection=c)
+            else:access.remove_role(ident,'operator',connection=c)
+            action='local_operator_'+('granted' if enabled else 'revoked')
+            LocalAccounts._audit(c,ident,action,
+                f'Local OS owner uid={os.getuid()}; operator {before}->{enabled}; no record/case grants or release changes')
+        roles=[r['role'] for r in c.execute('SELECT role FROM workspace_roles WHERE principal_id=? ORDER BY role',(ident,))]
+        return {'username':row['username_display'],'roles':roles,'changed':enabled is not None and before!=enabled}
 
 
 def import_authorization(database, username):
@@ -217,26 +249,54 @@ def check_database_location(path):
 def owner_database(path):
     """CLI trust is the OS owner of a private regular DB, never a web request."""
     path=check_database_location(path)
-    if not path.exists() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_uid!=os.getuid() or path.parent.stat().st_uid!=os.getuid():
+    if not path.exists() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_uid!=os.getuid() or path.stat().st_nlink!=1 or path.parent.stat().st_uid!=os.getuid():
         raise ValueError('The current OS account must own the existing database and its directory.')
-    path.parent.chmod(0o700);path.chmod(0o600)
+    files=[path]
     for suffix in ('-wal','-shm','-journal'):
         side=Path(str(path)+suffix)
+        # is_symlink also catches a broken link, unlike exists(). Inspect every
+        # sidecar before chmod/open so a FIFO/directory/alias never reaches SQLite.
+        if side.is_symlink():raise ValueError('Use owned, regular, single-link database sidecars.')
         if side.exists():
-            if side.is_symlink() or side.stat().st_uid!=os.getuid():raise ValueError('A database sidecar is not owned by this OS account.')
-            side.chmod(0o600)
+            info=side.stat()
+            if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_nlink!=1:
+                raise ValueError('Use owned, regular, single-link database sidecars.')
+            files.append(side)
+    path.parent.chmod(0o700)
+    for file in files:file.chmod(0o600)
     return path
+
+
+def require_current_schema(database, *, connection=None):
+    """Role inspection/changes must not migrate a foreign, old or newer DB."""
+    expected={p.stem for p in database.migrations_path.glob('*.sql')}
+    try:
+        if connection is None:
+            with closing(sqlite3.connect(database.path.as_uri()+'?mode=ro',uri=True,timeout=.1)) as c:
+                return require_current_schema(database,connection=c)
+        applied={r[0] for r in connection.execute('SELECT version FROM schema_migrations')}
+        connection.execute('SELECT principal_id,username_key FROM local_credentials LIMIT 0')
+    except sqlite3.DatabaseError:
+        raise ValueError('Use an initialized Saqr database with the current schema; role commands never migrate it.') from None
+    if applied!=expected:
+        raise ValueError('Use the matching current Saqr schema; role commands never run an older writer or migrate it.')
 
 
 def main():
     parser=argparse.ArgumentParser(description='Manage the single local Saqr account without email.')
-    parser.add_argument('action',choices=['init','reset-password'])
+    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator'])
     parser.add_argument('--username',required=True)
     parser.add_argument('--database',default=os.getenv('SAQR_DATABASE_PATH',str(Path(__file__).parents[4]/'var/saqr.db')))
     args=parser.parse_args()
     try:
         username_key(args.username)
-        db=Database(owner_database(args.database));db.migrate();accounts=LocalAccounts(db)
+        db=Database(owner_database(args.database))
+        if args.action in {'roles','grant-operator','revoke-operator'}:
+            require_current_schema(db)
+            enabled={'roles':None,'grant-operator':True,'revoke-operator':False}[args.action]
+            print(json.dumps(local_operator(db,args.username,enabled=enabled)))
+            return
+        db.migrate();accounts=LocalAccounts(db)
         if args.action=='init' and db.fetch_one('SELECT 1 FROM local_credentials LIMIT 1'):raise ValueError('A local account already exists. Use reset-password.')
         if not os.isatty(0):raise ValueError('Run this command in your private interactive terminal.')
         with warnings.catch_warnings():

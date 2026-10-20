@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-21",
+  "scope": "exact isolated publication changes relative to origin/main; no private source values included",
+  "changed_files_scanned": 47,
+  "private_value_checks": 7168,
+  "new_private_value_matches": 0,
+  "preexisting_public_occurrences": 1,
+  "runtime_data_committed": false,
+  "locked_and_other_agent_files_preserved": true,
+  "private_runtime_defaults": "BM25; reranking off; live disabled",
+  "note": "Private in-memory comparison covers ERP identity/contact/reference fields, native IDs/credentials and environment credentials. It is an additional check, not a claim to detect every possible secret."
+}

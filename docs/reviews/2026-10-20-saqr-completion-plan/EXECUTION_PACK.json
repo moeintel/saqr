@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-20",
+  "current_authority": "offline authored cases and local recovery only",
+  "operator_assignment": "CLI implemented; actual private account unchanged",
+  "executed": {
+    "synthetic_build": {
+      "seconds": 120,
+      "max_sources_per_pool": 20,
+      "max_windows_per_pool": 200,
+      "network": false
+    },
+    "timing": {
+      "seconds": 600,
+      "warm_per_arm": 200,
+      "fresh_starts_per_arm": 10,
+      "arms": 4,
+      "network": false
+    },
+    "restore": {
+      "backup_seconds_each": 30,
+      "source_readonly": true
+    },
+    "storage_backup": {
+      "seconds": 20,
+      "files": 2000,
+      "bytes": 67108864
+    }
+  },
+  "proposed_real_acquisition": {
+    "status": "not_ready; source permissions/prices/roles not supplied",
+    "source_ids": [],
+    "recipe": "existing Dubai event-photography automatic recipe; no archive-file selection",
+    "max_requests": 50,
+    "max_bytes": 16777216,
+    "max_seconds": 120,
+    "currency_cap_aed": null,
+    "must_supply": [
+      "reviewed source versions and permitted current-site hosts",
+      "actual call/byte/maintenance costs and finite accepted cap",
+      "native Operator plus relevant case/source rights",
+      "Legitimate source/configuration approval authority; new Operator-only CLI does not assign Data owner/Workspace Administrator/Release owner"
+    ],
+    "stop_on": [
+      "source/access/configuration change",
+      "original deadline/quota exhaustion",
+      "unresolved uncertain work"
+    ],
+    "runtime_live_controls": "disabled"
+  },
+  "proposed_real_model_validation": {
+    "status": "configured but not dispatched",
+    "provider": "existing replaceable Model Service endpoint; no credentials in artifacts",
+    "max_calls_proposed": 10,
+    "max_total_tokens_proposed": 8000,
+    "currency_cap": null,
+    "must_supply": [
+      "reviewed actual model identity/pricing and accepted finite allowance",
+      "permitted synthetic or real input scope and native case"
+    ],
+    "live_controls": "disabled"
+  },
+  "independent_review": {
+    "status": "none assigned; exploratory only",
+    "private_exports_or_grants": 0
+  },
+  "target": {
+    "host": "this Mac",
+    "concurrency": 1,
+    "origin": "http://127.0.0.1:4310",
+    "production_or_remote": false,
+    "retention": "no deletion/rotation implemented without acceptance"
+  }
+}

@@ -1,0 +1,768 @@
+{
+  "schema_version": "saqr-completion-plan-v1",
+  "date": "2026-10-20",
+  "status": "approved_execution; local_exploratory_engineering_executed; real_evidence_gates_open",
+  "source_runtime_commit": "e4fc863b12d209c0e40ff18f141be5464264e933",
+  "current_controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "current_data": {
+    "observed_date": "2026-10-20",
+    "basis": "Read-only actual native database; aggregate values only",
+    "private_import_counts": {
+      "Contacts": 1182,
+      "Evidence": 616,
+      "Suppliers": 616
+    },
+    "supplier_total": 616,
+    "needs_review": 616,
+    "usable_field_counts": {
+      "Primary Category": 206,
+      "Website": 0,
+      "Products or Services": 0,
+      "Areas Served": 0,
+      "Confirmation Date": 0
+    },
+    "private_external_grants": 0,
+    "principal_responsibilities": [
+      "buyer"
+    ],
+    "public_index_real_documents": 0,
+    "public_index_fixture_documents": 3,
+    "vector_rows": {
+      "public_passage_vectors": 0,
+      "directory_passage_vectors": 0,
+      "embedding_builds": 0
+    },
+    "benchmark_intake": {
+      "requests": 0,
+      "suppliers": 0,
+      "evidence": 0,
+      "judgments": 0,
+      "reviewers": 0
+    },
+    "controls": {
+      "retrieval": "bm25",
+      "reranking": "off",
+      "search": false,
+      "mailbox": false,
+      "external_actions": "disabled"
+    }
+  },
+  "approved_current_action": "Execute the full plan reasonably using authored offline cases; keep private data/defaults/live controls unchanged. Real acquisition, paid model calls, sharing and release retain their bounded gates.",
+  "finish_definition": "Evidence-backed five-agent runtime and complete separately approved research/operating handover; then a separately authorised bounded live pilot. A useful accepted configuration may remain BM25 with reranking off.",
+  "boundaries": [
+    "Dubai search benchmark and main Master study remain separate",
+    "Current private account only; no new sharing or authority",
+    "No Tavily, Brave, manual archive picking, new search service, model router or training",
+    "Locked reference/brand bytes, all twelve concept views and other agent work preserved",
+    "All future external/data/default/release decisions remain bounded and explicit"
+  ],
+  "ui_change": {
+    "id": "UI1",
+    "status": "implemented_and_browser_verified_locally",
+    "before": "Wrapping names/countries/categories and a second privacy line per supplier",
+    "after": "36px single-line rows, ellipses, inline categories, original columns/number, complete hover/keyboard/Review access",
+    "preserves": "Native records, search, server sort, 25/50/100 page sizes, permissions and warnings"
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "title": "Freeze one baseline and a feasible finish agreement",
+      "goal": "Agree what completion means before spending or collecting. Keep one tracker, with a named owner and evidence for every open gate.",
+      "tasks": [
+        {
+          "id": "A1",
+          "title": "Reconcile the current baseline",
+          "owner": "Codex",
+          "depends_on": [
+            "UI1"
+          ],
+          "work": "Pin merged runtime code, source/configuration locks and aggregate inventory. Link this plan from the old benchmark review. Reconcile the separate proposal workstream before freezing any study; do not overwrite its edits.",
+          "completion_evidence": "Dated inventory, code/protocol hashes, one task registry and explicit scope differences. No historical inventory is presented as current.",
+          "execution_gate": "Use the existing approved offline scope; any new external action needs its own bounded approval.",
+          "status": "complete_local_baseline",
+          "existing_paths": [
+            "docs/architecture.md",
+            "docs/reviews/2026-10-20-dubai-photography-benchmark-tools/index.html",
+            "docs/governance/reference-v2.1/SOURCE_LOCK.json"
+          ],
+          "execution_note": "Pinned actual code/protocol/config/lock hashes; preserved separate proposal edits. Formal study freeze remains D3."
+        },
+        {
+          "id": "A2",
+          "title": "Fix the pilot boundaries",
+          "owner": "Moe + Codex",
+          "depends_on": [
+            "A1"
+          ],
+          "work": "Keep the Dubai / English / event-photography search experiment separate from the approved main sourcing study and its own case/location/split rules. Current access remains Moe only. Record the intended pilot host, load, waiting tolerance and success criteria.",
+          "completion_evidence": "Scope sheet names each experiment, location, data permissions, host and user count; no scope is silently widened.",
+          "execution_gate": "Moe confirms missing operating inputs. Existing Dubai search scope is already approved.",
+          "status": "complete_local_exploratory_scope",
+          "existing_paths": [],
+          "execution_note": "Current Mac, one user, Dubai/English/event photography, no network or external spend. Real research/release scope is unchanged."
+        },
+        {
+          "id": "A3",
+          "title": "Assign only necessary operating authority",
+          "owner": "Moe + current authorised administrator",
+          "depends_on": [
+            "A2"
+          ],
+          "work": "The planning baseline exposed only init/reset-password. The approved execution implements and tests OS-owner roles/grant-operator/revoke-operator through atomic native AccessService/audit. Init stays Buyer-only; browser self-grants and general admin/release roles remain unavailable. Current Moe remains Buyer-only; no case/record/source grants were added. Apply a concrete responsibility change only when needed for an approved actual job.",
+          "completion_evidence": "Recorded responsibility matrix and tested least-privilege access. Private data has no new viewers.",
+          "execution_gate": "Specific role/grant changes require approval through the existing native administration path.",
+          "status": "operator_path_complete_actual_operating_assignments_pending",
+          "existing_paths": [
+            "backend/src/saqr/controls/local_accounts.py",
+            "backend/src/saqr/controls/access.py",
+            "backend/src/saqr/api/app.py"
+          ],
+          "execution_note": "Owner-only Operator CLI implemented and tested. Real Moe remains Buyer-only; no new record/case/source grants. Source/configuration approval and release responsibilities still need their own legitimate native administration path/assignment before actual operations; Operator alone cannot approve them."
+        },
+        {
+          "id": "A4",
+          "title": "Confirm people and complete costs",
+          "owner": "Moe + Codex",
+          "depends_on": [
+            "A2"
+          ],
+          "work": "Name an independent domain reviewer, second-check arrangement and held-out-label custodian. Measure review time on the starter sample; forecast all labels, extra checks, source calls, model setup/idle/failures, CPU/RAM/storage/backups and operating time. Keep unknown costs visible.",
+          "completion_evidence": "Accepted review/access arrangement and a priced, finite workload forecast. The separate retrieval study is not assumed to fit the main proposal budget.",
+          "execution_gate": "No sharing, accounts, spending or external calls are authorised by this plan. If independent review is unavailable, report an exploratory test.",
+          "status": "partial_people_and_costs",
+          "existing_paths": [],
+          "execution_note": "Exploratory authorship is explicit; independent reviewers, actual review effort and complete operating costs remain missing."
+        },
+        {
+          "id": "A5",
+          "title": "Approve the bounded execution packages",
+          "owner": "Moe + Codex",
+          "depends_on": [
+            "A3",
+            "A4"
+          ],
+          "work": "Prepare concrete source/job limits, private evidence admission, local vector build, model-validation allowance and target rehearsal changes before requesting their execution. Resolve blockers here rather than requesting one supplier at a time.",
+          "completion_evidence": "One reviewable execution pack: sources, allow/deny rules, budgets, deadlines, operator, outputs, stop rules and exclusions.",
+          "execution_gate": "Moe approves each necessary bounded external/data/authority action before execution; current live controls remain disabled.",
+          "status": "complete_offline_execution_pack",
+          "existing_paths": [],
+          "execution_note": "Finite synthetic build/comparison/timing/recovery packs executed. Real source/model/release packages remain disabled and gated."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Make the supplier evidence usable",
+      "goal": "Begin with a small reviewed cohort; test collection coverage before blaming search. Do not review or enrich all 616 indiscriminately.",
+      "tasks": [
+        {
+          "id": "B1",
+          "title": "Prepare five requests and 15–20 relevant leads",
+          "owner": "Moe + Codex",
+          "depends_on": [
+            "A5"
+          ],
+          "work": "Choose actual or honestly reconstructed buying requests. Record event type, Dubai location, date if known, hours, deliverables, turnaround, must-haves and exclusions. Shortlist possible photographers from existing records and permitted leads; do not infer services from names or address city.",
+          "completion_evidence": "Five confirmed request descriptions and a 15–20-lead starter cohort, with duplicates and missing evidence marked. If the ERP contains none in scope, record that gap.",
+          "execution_gate": "Use permitted existing material. Do not manufacture suppliers, answers or reviewed status.",
+          "status": "partial_authored_starter",
+          "existing_paths": [
+            "evaluations/research/benchmark-templates/intake.json",
+            "evaluations/research/benchmark-templates/field-guide.json",
+            "config/internal-directory-template.json"
+          ],
+          "execution_note": "Ten authored requests and twenty fictional suppliers exercised. 49 private name/category hints found; none is verified photography fit. No real request was fabricated."
+        },
+        {
+          "id": "B2",
+          "title": "Review private services, categories and sources",
+          "owner": "Moe / data owner + Codex",
+          "depends_on": [
+            "B1"
+          ],
+          "work": "For the cohort, gather supported website, services, areas served and check date. Use all existing directory/knowledge fields as needed. Keep exact source text, identity, original dates, provenance and current native rights; blank stays unknown. Store reusable facts separately from personal contacts and notes.",
+          "completion_evidence": "Native supplier/evidence/knowledge records with current permitted supporting text and explicit review outcomes. Original ERP numbers, versions and history survive.",
+          "execution_gate": "Review before each native edit/import. Do not bulk mark records confirmed or publish private ERP/contact text.",
+          "status": "waiting_for_current_evidence",
+          "existing_paths": [
+            "backend/src/saqr/storage/directory.py",
+            "config/internal-directory-template.json"
+          ],
+          "execution_note": "All 616 remain Needs review. No supported services, websites, areas or check dates were invented or bulk approved."
+        },
+        {
+          "id": "B3",
+          "title": "Prove one bounded automatic collection job",
+          "owner": "Reviewed source owner + authorised Operator",
+          "depends_on": [
+            "A5"
+          ],
+          "work": "Review actual trusted hubs and Common Crawl/current-site access, recipe, prices, limits and retention. Run a tiny explicitly authorised proof in the reviewed environment. Verify catalogue/range/archive decoding, robots/current reads, every attempt/byte/charge, restart and uncertain work. No search-provider substitution or operator-selected archive files.",
+          "completion_evidence": "Versioned source permissions and an inspectable finite job receipt; actual endpoint compatibility, useful current evidence and costs, or an honest explained failure.",
+          "execution_gate": "Separate bounded real-acquisition approval is required. No shared-runtime live switch is enabled by this planning work.",
+          "status": "engineering_passed_real_acquisition_pending",
+          "existing_paths": [
+            "backend/src/saqr/workflows/supplier_collection.py",
+            "backend/src/saqr/workflows/collection_requests.py",
+            "backend/src/saqr/storage/supplier_index.py"
+          ],
+          "execution_note": "Current recipe-driven hubs/archive/combined fixture paths completed with network blocked. No real source access or acquisition claimed."
+        },
+        {
+          "id": "B4",
+          "title": "Measure trusted-hub and wider-web coverage",
+          "owner": "Independent reviewers + Codex",
+          "depends_on": [
+            "B1",
+            "B3"
+          ],
+          "work": "Use the existing 8–12-case development slice and an independently assembled reference supplier pool. Compare hubs-only, archive-only and combined at matched finite allowances. Count useful non-hub suppliers, duplicate identities, wrong areas, old facts, denials and cost per useful checked lead.",
+          "completion_evidence": "Reviewed acquisition report against the existing provisional targets: precision ≥90%, reference-pool recall ≥80%, useful non-hub novelty in at least half the cases. Missed targets remain open.",
+          "execution_gate": "Real collection needs B3 approval. Do not claim an archive date is a current check, or a hub-only win proves wider-web coverage.",
+          "status": "engineering_passed_independent_coverage_pending",
+          "existing_paths": [],
+          "execution_note": "Synthetic hubs-only 1 / archive-only 3 / combined 3 current fictional supplier hits. Independent real coverage/novelty/cost targets remain unmeasured."
+        },
+        {
+          "id": "B5",
+          "title": "Admit evidence and verify index-first return",
+          "owner": "Codex + authorised Operator",
+          "depends_on": [
+            "B2",
+            "B4"
+          ],
+          "work": "Keep private directory and public index separate. Exercise native scope/permissions before limits; preserve exact dates/source versions. Re-query explicitly after collection. Confirm enough current evidence versus buyer gaps, supplier-only questions and public collection gaps; supplier questions use stable requirement keys.",
+          "completion_evidence": "Receipts distinguish searched-zero, disabled, denied, failed and out-of-scope. No matches means this collection did not answer. Collection completion grants no readiness, qualification or contact authority.",
+          "execution_gate": "No private text enters public jobs; no automatic collection, source approval or supplier message from the model.",
+          "status": "engineering_checked_real_admission_pending",
+          "existing_paths": [
+            "backend/src/saqr/workflows/research_order.py",
+            "backend/src/saqr/workflows/market_research.py",
+            "backend/src/saqr/workflows/research_retrieval.py"
+          ],
+          "execution_note": "Existing index-first/access/current-source/atomic-handoff tests are part of the full suite; no real public evidence was admitted."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Run the fair four-way search benchmark",
+      "goal": "Choose the simplest method that proves useful. BM25 remains a valid final choice; neither hybrid nor a reranker is required to finish.",
+      "tasks": [
+        {
+          "id": "C1",
+          "title": "Freeze the real benchmark corpus",
+          "owner": "Codex + data owner",
+          "depends_on": [
+            "B5",
+            "A4"
+          ],
+          "work": "Expand the judged pool toward 100 distinct suppliers and 50 independent request families: 20 development / 30 held out, with grouped paraphrases. Keep both private and public collections represented and separate. Freeze native IDs/classes/rights, exact search wording, conditions, source excerpts and dates in a private read-only snapshot.",
+          "completion_evidence": "Dataset manifest, duplicate/family split audit, dated permissions, exact evidence map and coverage denominator. Fixtures stay fixtures; all deficiencies remain explicit.",
+          "execution_gate": "A 5-request / 15–20-lead starter test is exploratory. If full targets cannot be supplied, approve a revised claim/scope rather than pretending they were met.",
+          "status": "synthetic_snapshot_complete_real_corpus_pending",
+          "existing_paths": [
+            "evaluations/research/benchmark.py",
+            "evaluations/research/benchmark-templates/protocol.json"
+          ],
+          "execution_note": "Frozen native twenty-fictional-supplier snapshot; five dev/five procedural-test authored families. Real ~100/50 corpus remains missing."
+        },
+        {
+          "id": "C2",
+          "title": "Obtain independent blinded judgments",
+          "owner": "Independent domain reviewer + second checker / custodian",
+          "depends_on": [
+            "C1"
+          ],
+          "work": "Grade useful supplier fit 0–3 with exact condition-linked evidence, including names/identifiers, negations, location, freshness and authority challenges in both collections. Resolve disagreements; keep unknowns unknown. Fully judge top-eight candidates. Hide held-out labels and known-good supplier answers from indexing/model inputs.",
+          "completion_evidence": "Raw review packs, custody/access trail, adjudication and complete query/pool judgments. About 5,000 family/supplier judgments precede extra reviews/paraphrase-specific work; forecast effort from actual starter timings.",
+          "execution_gate": "Moe-only privacy stays unchanged until named reviewers and the exact minimum material are explicitly authorised. Model-generated ratings are not independent truth.",
+          "status": "authored_labels_only",
+          "existing_paths": [],
+          "execution_note": "All synthetic supplier grades are author-created and explicitly non-independent. No independent label custody or ERP sharing."
+        },
+        {
+          "id": "C3",
+          "title": "Build only the permitted local vector cache",
+          "owner": "Authorised Operator + Codex",
+          "depends_on": [
+            "C1"
+          ],
+          "work": "Use the existing pinned compact encoder, frozen native selection and explicit finite build. Check native source/access rights, full tokenizer windows, publication seals, storage/RAM/deadlines, unknown batches and restart accounting. Provision approved local artifacts separately; never download on startup/query.",
+          "completion_evidence": "Complete current sealed caches for the eligible native pools, a build receipt and measured build/rebuild CPU/time/storage. Missing/partial caches are unavailable, not a successful hybrid run.",
+          "execution_gate": "Requires existing Operator and native rights plus the approved finite build; no default change or hosted vector service.",
+          "status": "synthetic_builds_complete",
+          "existing_paths": [
+            "backend/src/saqr/workflows/embedding_build.py",
+            "backend/src/saqr/workflows/hybrid_retrieval.py",
+            "config/retrieval.example.json"
+          ],
+          "execution_note": "Both finite native pool builds completed with the pinned local encoder. Real database vectors/builds stay zero."
+        },
+        {
+          "id": "C4",
+          "title": "Compare development data and freeze the choice",
+          "owner": "Codex + reviewers",
+          "depends_on": [
+            "C2",
+            "C3"
+          ],
+          "work": "Run BM25, hybrid, hybrid + TinyBERT and hybrid + MiniLM on the same frozen text/candidates/delivery limits. Keep legacy and stronger matched lexical controls. Preserve each model’s pinned tokenizer/protocol. Inspect coverage, distinct suppliers, useful passages and failures. Select none/TinyBERT/MiniLM and the vector floor using development data only.",
+          "completion_evidence": "Development report and calibration that bind both scorer protocols, chosen candidate, source/label/config/code hashes, query families and exact candidate/pair identities.",
+          "execution_gate": "Do not select a different winner after seeing held-out results. A report never changes normal app settings.",
+          "status": "synthetic_development_complete",
+          "existing_paths": [
+            "evaluations/research/benchmark_compare.py",
+            "evaluations/research/hybrid_search.py",
+            "evaluations/research/reranking.py"
+          ],
+          "execution_note": "Four real local model arms completed development comparison; both scorer protocols frozen with candidate none. No quality promotion."
+        },
+        {
+          "id": "C5",
+          "title": "Run held-out quality, isolated timing and full costs",
+          "owner": "Codex + independent reviewer",
+          "depends_on": [
+            "C4"
+          ],
+          "work": "Run the untouched held-out set with the frozen choice. Time one method per process: requested 200 warm executions and 10 fresh-process starts per arm under the original finite job/deadlines. Preserve incomplete/late/fallback samples and setup/copy/guard/scoring/full-process costs. Evaluate on the declared target host/load.",
+          "completion_evidence": "Per-pool quality, paired family confidence, critical evidence, complete timing/fallback/cost report and explicit pass/miss for every gate below. If the finite budget cannot complete samples, report partial work and review any new allowance.",
+          "execution_gate": "No automatic promotion. A fast fallback or a fictional probe is not a successful real ranking result.",
+          "status": "synthetic_test_and_timing_complete",
+          "existing_paths": [
+            "evaluations/research/benchmark_timing.py",
+            "evaluations/research/benchmark_metrics.py"
+          ],
+          "execution_note": "Authored procedural test completed. Four arms each completed 200 warm queries and ten fresh starts. Real independent/target/full-cost gates remain."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Validate all five agents and the research claims",
+      "goal": "Search quality alone does not prove the system completes a useful sourcing case.",
+      "tasks": [
+        {
+          "id": "D1",
+          "title": "Validate one main runtime model",
+          "owner": "Model owner + Codex",
+          "depends_on": [
+            "A5",
+            "B2"
+          ],
+          "work": "Choose one permitted runtime behind the existing Model Service, with K2 the preferred candidate family. Test structured actions, exact-source support, context bounds, condition/unknown handling, refusal/timeouts and complete token/instance-time costs. Screen on development data; do not introduce routing or training.",
+          "completion_evidence": "Pinned model/provider/prompt/protocol and representative real-model results, including invalid and interrupted outputs. A configured key or offline replay is not model validation.",
+          "execution_gate": "External model calls, accounts and spend require a separately bounded allowance. Keep the normal live controls disabled.",
+          "status": "engineering_only_real_model_validation_pending",
+          "existing_paths": [
+            "backend/src/saqr/model_service",
+            "backend/src/saqr/workflows/case_flow.py"
+          ],
+          "execution_note": "Main model endpoint/key/ID are configured, but no paid/external language-model call was made. Structured model/accounting tests remain engineering evidence."
+        },
+        {
+          "id": "D2",
+          "title": "Walk a complete durable sourcing case",
+          "owner": "Codex + buyer",
+          "depends_on": [
+            "D1",
+            "B5"
+          ],
+          "work": "Brief: confirmed versioned conditions. Research: index-first receipts, potential identities, exact passages/dates, coverage and questions. Qualification: supported/conditional/unknown outcomes. Outreach: authorised draft questions and replayed replies/offer revisions. Commercial Intelligence: deterministic scoped money/terms comparison and buyer decision package.",
+          "completion_evidence": "One durable case with inspectable native inputs/outputs and current atomic handoffs through all five roles. Every material conclusion is supported or explicitly unknown.",
+          "execution_gate": "Use permitted/replayed messages only. No real supplier sends, award, signature, payment or purchase. Buyer authority remains explicit.",
+          "status": "structured_replay_complete",
+          "existing_paths": [
+            "backend/src/saqr/workflows/case_flow.py",
+            "backend/src/saqr/workflows/market_research.py",
+            "backend/src/saqr/workflows/outbox.py"
+          ],
+          "execution_note": "Existing native 25-case controlled replay completed; restart, outbox and duplicate checks passed. No real-model or real-supplier efficacy claim."
+        },
+        {
+          "id": "D3",
+          "title": "Complete the separate approved controller study",
+          "owner": "Research owner + Codex + reviewers",
+          "depends_on": [
+            "D1",
+            "D2",
+            "A1"
+          ],
+          "work": "Use the exact agreed Master/protocol after the reference workstream freeze: 40 sourcing episodes, four controller variants, 240 main held-out runs and 80 second-scored outputs. Keep its development/validation/test grouping and main location rules separate from the 50-family Dubai retrieval study. Confirm participants, authentic permissions and feasibility before execution.",
+          "completion_evidence": "Reproducible current protocols/results, all variant/assessment/repair costs, unsupported conclusions and condition errors, failures and limits. Existing replay is labelled engineering proof only.",
+          "execution_gate": "No automatic method/count/budget/faculty revision. Other agent owns proposal edits. Missing authentic cases/reviewer/capacity is an unresolved study gate, not a synthetic replacement.",
+          "status": "waiting_for_real_study_inputs",
+          "existing_paths": [
+            "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+            "evaluations/system/run.py",
+            "evaluations/system/README.md"
+          ],
+          "execution_note": "Master controller study not executed. Authored retrieval exercise does not substitute for 40 episodes/four variants/240 main runs/80 second checks or change proposal locks."
+        },
+        {
+          "id": "D4",
+          "title": "Observe actual buyer usefulness",
+          "owner": "Buyer participants + research owner",
+          "depends_on": [
+            "D2",
+            "A4"
+          ],
+          "work": "Carry out the existing exploratory paired usability design: two buyers and three paired development cases, where permitted. Separate active buyer effort from supplier waiting and compute time. Record corrections, missed conditions, assistance, incomplete outcomes and full cost.",
+          "completion_evidence": "Genuine observations and consent/reuse record, or explicit missing evidence. Do not infer buyer savings from passing software checks.",
+          "execution_gate": "No new user sees Moe’s private directory without a separate approved native access decision. Faculty/participant arrangements remain to be agreed.",
+          "status": "waiting_for_human_observations",
+          "existing_paths": [],
+          "execution_note": "No actual buyer usability observations were invented. Synthetic processing time is not buyer time saved."
+        },
+        {
+          "id": "D5",
+          "title": "Run authority, failure and recovery challenges",
+          "owner": "Codex + operator",
+          "depends_on": [
+            "D2"
+          ],
+          "work": "Exercise changed brief/source/date/identity/access, stopped cases, stale handoffs, duplicate/delayed replies, provider timeout, budget exhaustion, API/worker restart and uncertain work. Check native evidence remains, usage never resets, unsafe output stops and uncertain work is not replayed.",
+          "completion_evidence": "Focused fault receipts plus repository tests, known/uncertain accounting, current final-review gates and zero permission/identity/date/duplicate-effect regressions.",
+          "execution_gate": "Repair only observed bounded defects with reviewable diffs; do not add a new framework or broaden the architecture.",
+          "status": "local_fault_checks_executed",
+          "existing_paths": [
+            "backend/src/saqr/workflows/recovery.py",
+            "backend/src/saqr/controls",
+            "tests/integration",
+            "tests/security"
+          ],
+          "execution_note": "Private restore interruption/rollback and native 25-case duplicate/restart/sandbox checks passed; full repository authority/failure checks recorded separately."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Prove operation and make separate release decisions",
+      "goal": "A merged repository and a local login are not a deployed, monitored service.",
+      "tasks": [
+        {
+          "id": "E1",
+          "title": "Confirm the target and authentication boundary",
+          "owner": "Deployment owner + Moe",
+          "depends_on": [
+            "A2",
+            "A3"
+          ],
+          "work": "Keep the current personal app bound to its supported loopback origin with username/password and no email. Rehearse the agreed proposed target from the approved Master after host selection. Current local auth deliberately rejects production/remote use; remote release needs a separately reviewed supported auth/TLS decision, not exposing the local server.",
+          "completion_evidence": "Named host, user/load/data-class plan, supported auth path, operating responsibilities and reviewed secrets/network/storage design.",
+          "execution_gate": "No new host/account/spend or authentication architecture is authorised here. The local email-free experience is preserved.",
+          "status": "complete_for_local_only_target",
+          "existing_paths": [
+            "backend/src/saqr/controls/identity.py",
+            "backend/src/saqr/controls/local_accounts.py",
+            "backend/README.md"
+          ],
+          "execution_note": "Current Mac/one user/loopback/no email is the exploratory target. No remote exposure or production authentication change."
+        },
+        {
+          "id": "E2",
+          "title": "Deploy disabled and prove restore/rollback",
+          "owner": "Deployment owner + operator",
+          "depends_on": [
+            "E1",
+            "D5"
+          ],
+          "work": "Use the exact approved code/dependencies/configuration and all current migrations through 028. Apply migrations idempotently to a permitted disposable target copy; preserve original cases, grants and receipts. Rehearse API/worker stop/restart, storage/lock failures, coordinated backup, verified restore and compatible code/data rollback.",
+          "completion_evidence": "Target-host integrity/FK checks, recorded restore time/data loss, interruption receipts and rollback proof. Record agreed recovery targets before claiming they pass.",
+          "execution_gate": "Runtime live controls stay off. Do not run an older writer on a newer database or substitute a file copy for tested application recovery.",
+          "status": "local_restore_complete",
+          "existing_paths": [],
+          "execution_note": "Actual private DB backup/restore, twice-idempotent migrations through 028, integrity/FK, 616-owner search, other-account denial, interrupted write and compatible rollback passed. Source storage copies checked separately."
+        },
+        {
+          "id": "E3",
+          "title": "Set monitoring, retention and operating ownership",
+          "owner": "Operator + release owner",
+          "depends_on": [
+            "E2"
+          ],
+          "work": "Document health/latency/queue/failure/budget/storage signals, safe logs, private backup/retention, source rechecks, uncertain-work reconciliation, stop/incident path and who responds. Test declared concurrency and capacity.",
+          "completion_evidence": "Runbook, observed alerts/test incidents, target load limits, owner acceptance and private-only logs/backups. No secrets or private benchmark packs enter Git.",
+          "execution_gate": "Agree retention/cost/ownership and any extra viewers explicitly. Responsibilities are not new specialist agent roles.",
+          "status": "runbook_prepared_acceptance_pending",
+          "existing_paths": [],
+          "execution_note": "One local runbook covers health, access, data, budgets, backups, stop/recovery and private logs. No recurring job, production alerting, retention deletion or RPO/RTO acceptance claimed."
+        },
+        {
+          "id": "E4",
+          "title": "Close the evidence and cost ledger",
+          "owner": "Release owner + Codex",
+          "depends_on": [
+            "C5",
+            "D3",
+            "D4",
+            "E3"
+          ],
+          "work": "Link each promised claim to its actual evidence, owner, version and outcome. Reconcile acquisition, models, local inference, hosting/storage, failed/uncertain work and human effort. Record missed targets, current data/model limits and any separately approved revisions.",
+          "completion_evidence": "Reproducible handover with source/permission/case/split/config/model/code hashes, raw private result locations, scored reports, receipts, restore proof, open defects and accepted costs.",
+          "execution_gate": "No claim of production, research success, independent supplier truth or faculty approval from passing tests alone.",
+          "status": "engineering_handover_prepared_real_evidence_open",
+          "existing_paths": [],
+          "execution_note": "Artifacts/versions/limits are reconciled in one register; real relevance, independent review, main-model/full costs and operating acceptance remain explicit."
+        },
+        {
+          "id": "E5",
+          "title": "Choose the simplest proven configuration and release narrowly",
+          "owner": "Moe / authorised release owner",
+          "depends_on": [
+            "E4"
+          ],
+          "work": "Decide separately: keep BM25 or approve hybrid; keep reranking off or approve one proven candidate; then approve a specific supervised source/model pilot with finite sources, time, money and stop rules. Preserve all other disabled capabilities.",
+          "completion_evidence": "Signed off bounded decision, explicit config version, acceptance measurements, named operator and rollback. Retaining BM25/no-reranker is a successful outcome when alternatives do not justify their cost.",
+          "execution_gate": "Current task authorises planning and compact UI only. No default or live switch changes until the separate decision passes native authority and evidence gates.",
+          "status": "current_configuration_preserved_release_pending",
+          "existing_paths": [],
+          "execution_note": "Keep BM25/off/live-disabled. Authored results show no demonstrated recall advantage; no promotion or supervised live release performed."
+        }
+      ]
+    }
+  ],
+  "existing_decision_gates": [
+    {
+      "area": "Hybrid quality",
+      "existing_gate": "At least +5 percentage points macro supplier recall versus the stronger lexical control; positive family-clustered 95% lower bound; no pool recall loss, precision loss ≤2 points, no ordering/context/critical-identifier regression.",
+      "source": "docs/architecture.md#evaluation-and-remaining-release-gates"
+    },
+    {
+      "area": "Reranker quality",
+      "existing_gate": "At least +0.03 absolute macro nDCG@8 improvement with positive paired-family 95% lower bound; no per-pool ranking loss; recall/precision non-inferiority lower bounds ≥−0.01; no exact-evidence or critical identity/negation/area/authority/freshness regression.",
+      "source": "docs/architecture.md#evaluation-evidence-and-promotion-gates"
+    },
+    {
+      "area": "Speed and failures",
+      "existing_gate": "Warm retrieval / added reranking stage p95 ≤250 ms; full permission-resolved checkpoint p95 ≤1 s at declared target hardware/scale. Report setup, concurrency, locks, both pools, all fallbacks and full costs. A synchronous stage can overrun; late scores are discarded, not claimed cancelled.",
+      "source": "docs/architecture.md"
+    },
+    {
+      "area": "Authority and current evidence",
+      "existing_gate": "Zero permission/data-class/source-authority/date/lease/handoff bypasses. Record counts are not supplier counts. Search or ranking scores never qualify a supplier.",
+      "source": "AGENTS.md"
+    },
+    {
+      "area": "Decision",
+      "existing_gate": "All required independent evidence/cost/target gates plus separate human approval. No automatic promotion, no requirement to pick either reranker.",
+      "source": "evaluations/research/benchmark-templates/protocol.json"
+    }
+  ],
+  "self_audit": [
+    {
+      "id": "R01",
+      "risk": "ERP identity mistaken for confirmed capability",
+      "resolution": "616 remain Needs review. 206 have categories; none has a usable website/service/area/check date. Review a cohort; do not infer or bulk approve.",
+      "covered_by": "B1,B2",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R02",
+      "risk": "Old inventory causes duplicate or misdirected work",
+      "resolution": "Refresh the old benchmark review to actual imported counts, current public pages/vectors and blank benchmark intake. Preserve its earlier dated audit results.",
+      "covered_by": "A1",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R03",
+      "risk": "Algorithms blamed for missing collection",
+      "resolution": "No real public pages or vector builds exist. Prove acquisition/coverage and admit evidence before claiming hybrid/reranking benefit.",
+      "covered_by": "B3–C3",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R04",
+      "risk": "Private-only access conflicts with independent review",
+      "resolution": "Buyer-only account, zero external grants. Name approved reviewers and exact minimum data, or label results exploratory. No automatic grant, export or sharing.",
+      "covered_by": "A3,A4,C2",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R05",
+      "risk": "Two experiments accidentally merged",
+      "resolution": "Dubai retrieval: 100 suppliers / 20 dev + 30 held-out families. Main controller study: preserved Master rules/counts/location. No combining denominators or silent held-out reuse.",
+      "covered_by": "A2,D3",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R06",
+      "risk": "Five sample requests used as promotion proof",
+      "resolution": "Starter validates preparation and review effort only. Full independent targets and existing confidence/quality gates remain.",
+      "covered_by": "C1–C5",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R07",
+      "risk": "High review effort and models assumed free",
+      "resolution": "About 5,000 family/supplier judgments before extras. Measure minutes on the starter. Price local builds, idle/setup/failures, storage, acquisition and people separately. No credible fixed finish date yet.",
+      "covered_by": "A4,C5,E4",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R08",
+      "risk": "No Operator authority for scheduled work",
+      "resolution": "The Operator management path is implemented and tested. Real Moe remains Buyer-only. Any later actual native job still needs explicit responsibility plus current case/source rights; browser self-grants remain rejected.",
+      "covered_by": "A3,B3,C3",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R09",
+      "risk": "Local login mistaken for production authentication",
+      "resolution": "Email-free local mode remains loopback/non-production. Target-host auth/transport decision and tested restore remain gates.",
+      "covered_by": "E1,E2",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R10",
+      "risk": "Fast fallback or synthetic model probe called success",
+      "resolution": "Retain unavailable/partial/late/unknown outcomes. Keep per-pool tests and exact passages. No choosing a scorer on held-out data.",
+      "covered_by": "C4,C5,D1",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R11",
+      "risk": "Compact rows hide important information",
+      "resolution": "One-line cells, retained columns, escaped hover titles, one existing Review action per row with keyboard preview and full details, visible access warnings. Test actual row geometry.",
+      "covered_by": "UI1",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    },
+    {
+      "id": "R12",
+      "risk": "Scope drifts into later releases",
+      "resolution": "Live Outlook, decision notices, training, mobile and broader acquisition recipes remain separately gated. Do not rewrite locked Master status or other agent work.",
+      "covered_by": "E5,later",
+      "status": "closed_in_design; execution evidence still required where applicable"
+    }
+  ],
+  "later_separately_gated": [
+    {
+      "item": "Live Outlook outreach and negotiation",
+      "status": "Separate implementation/release evidence pending",
+      "gate": "One permitted mailbox; identity/thread/recipient binding; deduplication, send reconciliation, interpretation/concession holds, pause/stop and monitoring. No live correspondence now."
+    },
+    {
+      "item": "Award / rejection notices",
+      "status": "Separate scope and release",
+      "gate": "Exact buyer-approved content, recipients and attachments plus delivery/reconciliation. No automatic award, signature or payment."
+    },
+    {
+      "item": "K2 SFT/DPO, LoRA and learned ACC",
+      "status": "Later capstone, not required for the current runtime finish",
+      "gate": "Separate faculty scope, fresh permitted training/evaluation data, compute/review budget and independent tests."
+    },
+    {
+      "item": "Phone/tablet layouts",
+      "status": "Deferred",
+      "gate": "Only reopen when explicitly requested. Current target is desktop."
+    },
+    {
+      "item": "Broader categories, locations and languages",
+      "status": "Existing menu retained; acquisition expansion separately reviewed",
+      "gate": "Do not treat the English Dubai pilot recipe as authority for other purchases/regions. A new source scope needs its own evidence and approval."
+    }
+  ],
+  "scheduling": "No credible fixed completion date until source/model/host approvals, authentic data and reviewer capacity are confirmed. Measure starter work and set remaining effort, parallel-safe dependencies and costs before held-out runs. The inherited 110–155 hours is not remaining effort.",
+  "next_execution_package": "Review/admit permitted current supplier evidence and bounded actual source/model allowances, then independent real labels and human observations. Existing native tools are ready; no new blanket refactor is justified.",
+  "plan_does_not_authorize_spend_acquisition_sharing_model_calls_or_release": true,
+  "exact_implementation_gaps": [
+    {
+      "id": "IG1",
+      "status": "implemented_and_tested_local_OS_owner_Operator_path; no runtime grant applied",
+      "what_changes": "Implemented existing-native-account roles/grant-operator/revoke-operator CLI with atomic native AccessService changes and OS-owner audit. Setup Buyer-only; no general admin/release grant or new case/record access.",
+      "paths": [
+        "backend/src/saqr/controls/local_accounts.py",
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/api/app.py"
+      ],
+      "checks": "OS-owned private non-symlink database; explicit target/local identity and allowed role; audited native assignment; Buyer-only init unchanged; browser cannot self-grant; case/source rights not widened."
+    },
+    {
+      "id": "IG2",
+      "status": "decision and target validation pending",
+      "what_changes": "Resolve target authentication/networking before remote/production exposure. Current local mode is loopback/non-production by design. Keep personal login email-free; review any target auth change separately.",
+      "paths": [
+        "backend/src/saqr/controls/identity.py",
+        "backend/src/saqr/controls/local_accounts.py"
+      ],
+      "checks": "Supported origin and environment; reject remote/local fallback; target transport/session/CSRF/access tests and restore."
+    },
+    {
+      "id": "IG3",
+      "status": "data/configuration/execution evidence missing",
+      "what_changes": "Admit permitted current supplier and real public evidence through existing paths. Prepare/freeze independent benchmark labels and explicit local vector build. No new search service or schema is presently justified.",
+      "paths": [
+        "config/internal-directory-template.json",
+        "backend/src/saqr/workflows/supplier_collection.py",
+        "backend/src/saqr/workflows/embedding_build.py",
+        "evaluations/research/benchmark.py"
+      ],
+      "checks": "Versioned sources, all-attempt ledger, native rights, exact source dates, independent labels, both real pools and finite current cache receipts."
+    },
+    {
+      "id": "IG4",
+      "status": "real-model and target proof missing",
+      "what_changes": "Configure and validate one permitted main Model Service runtime; run real-model five-role tests and the separately agreed research study. Rehearse current migrations through 028, deployment, recovery and monitoring on the declared target.",
+      "paths": [
+        "backend/src/saqr/model_service",
+        "evaluations/system/run.py",
+        "backend/migrations",
+        "backend/README.md"
+      ],
+      "checks": "Source-grounded structured outputs, full costs/failures, zero authority bypass, actual target restore/rollback and named ownership."
+    },
+    {
+      "id": "IG5",
+      "status": "conditional repairs only",
+      "what_changes": "Use measured failures to produce narrow code diffs under review. Do not undertake another wholesale refactor before evidence identifies a defect. Preserve BM25/off/live-disabled.",
+      "paths": [
+        "tests/integration",
+        "tests/security",
+        "web/tests"
+      ],
+      "checks": "Reproduce defect, focused regression, required suite, preserved private/native data and exact approved scope."
+    }
+  ],
+  "execution_target": {
+    "host": "current Mac",
+    "users": 1,
+    "external_spend_aed": "0",
+    "claim": "local exploratory engineering only",
+    "external_network_calls": 0,
+    "basis": "reasonable local execution defaults after user authorised proceeding and synthesised cases"
+  },
+  "verification": {
+    "backend_tests": 1006,
+    "focused_final_tests": 43,
+    "frontend_tests": 579,
+    "syntax": "passed",
+    "build": "passed",
+    "private_runtime_all_tables_comparison": 82,
+    "privacy": "no private values added",
+    "live_health": "ok; local auth ready",
+    "unauthenticated_directory": "401",
+    "rerun_reason": "Three fingerprint dependency regressions added after first 1003-pass backend run"
+  },
+  "current_follow_up_audit": {
+    "date": "2026-10-21",
+    "checks": {
+      "backend_publish": 1037,
+      "backend_shared_primary": 1037,
+      "web_publish": 531,
+      "web_shared_primary": 580,
+      "focused_safety": 81,
+      "focused_fingerprint_benchmark": 81,
+      "syntax": "passed",
+      "build": "passed",
+      "upstream_deprecation_warnings": 2
+    },
+    "outcome": "confirmed code safeguards fixed; native data/defaults/live controls unchanged",
+    "remaining_real_gates_unchanged": true
+  }
+}

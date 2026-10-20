@@ -71,3 +71,16 @@ test('page size and sort changes reset the offset and go to the server; previous
  await context.click({dataset:{directoryAction:'sort',sort:'number'}});assert.equal(requests.at(-1).direction,'desc');
  d.offset=200;await context.click({dataset:{directoryAction:'previous'}});assert.equal(requests.at(-1).offset,100);
 });
+
+test('compact supplier rows retain full values for hover, keyboard preview and native Review',()=>{
+ const name='A very long saved company name <img src=x onerror=alert(1)>';
+ const row={id:'long-row',reference:'R1',supplier_number:'0000123',private_to_you:true,permission_resolved:false,unresolved:['Review reference'],categories:['Events','Food, Beverage & Hospitality','Media'],fields:{'Supplier Name':name,'City':'A long saved city','Country':'United Arab Emirates','Website':'https://example.test/long-saved-reference','Relationship Status':'Needs review'}};
+ const html=renderSupplierDirectory({...directoryDefaults(),loaded:true,total:1,items:[row],summary:{total_suppliers:1,needs_review:1,private_to_you:true}});
+ assert.match(html,/<colgroup>(<col>){8}<\/colgroup>/);
+ assert.match(html,/<section class="supplier-directory-list"/);assert.doesNotMatch(html,/<section class="supplier-list"/);
+ assert.match(html,/title="Events; Food, Beverage &amp; Hospitality; Media"/);
+ assert.match(html,/aria-describedby="supplier-preview-long-row"/);assert.match(html,/id="supplier-preview-long-row" role="tooltip"/);
+ assert.match(html,/Country: United Arab Emirates/);assert.match(html,/Website: https:\/\/example.test\/long-saved-reference/);
+ assert.match(html,/aria-label="References or access need review"/);assert.doesNotMatch(html,/<img/);
+ const css=readFileSync(new URL('../src/portfolio.css',import.meta.url),'utf8');assert.match(css,/table-layout:fixed/);assert.match(css,/tbody tr\{height:36px/);assert.match(css,/button:focus-visible\+\.supplier-row-preview/);
+});

@@ -286,3 +286,17 @@ def test_cached_robots_delay_and_retry_after_apply_to_shared_origin(repository):
     assert datetime.fromisoformat(origin['next_at'])>datetime.now(UTC)+timedelta(seconds=110)
     resumed=flow.control(next_job['id'],'resume',actor='test')
     assert flow.step(resumed['id'])['usage']==resumed['usage']
+
+
+def test_clock_rollback_cannot_make_a_future_check_current(repository,monkeypatch):
+    import saqr.storage.supplier_index as native
+    index=SupplierIndex(repository.database);profile(index);doc=document();ident=index.publish('photo-hub',doc)
+    checked=datetime.fromisoformat(doc['checked_at'])
+    class Earlier(datetime):
+        @classmethod
+        def now(cls,tz=None):return (checked-timedelta(minutes=1)).astimezone(tz)
+    monkeypatch.setattr(native,'datetime',Earlier)
+    keyword=index.search('photography',category='Marketing & Media',area='Dubai',fixture=True)
+    inventory=index.inventory(category='Marketing & Media',area='Dubai',fixture=True)
+    assert keyword[0]['freshness']==inventory[0]['freshness']=='needs_refresh'
+    assert not index.document_current(ident,keyword[0]['content_hash'],require_current_check=True)

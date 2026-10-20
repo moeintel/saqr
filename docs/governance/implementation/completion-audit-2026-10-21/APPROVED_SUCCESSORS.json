@@ -1,0 +1,86 @@
+{
+  "context": "Exact shared-primary successors; current isolated publication has its own PUBLICATION_FILES manifest. Other agent proposal work is not being published.",
+  "approval_sha256": "1ae30db77e2a385aef61b4a7b542801d78e766e81ef9e5d987efc791528f83ab",
+  "successors": {
+    "backend/src/saqr/controls/local_accounts.py": {
+      "before": "b5fe766db36a981062523cbd1ee166972c159dc4b3cd4a17fae91c37dfdbbb7a",
+      "after": "84461bf80d8856ba59520f63e580614a55d864bef7931ce44240761d7e5538ae",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "backend/src/saqr/storage/supplier_index.py": {
+      "before": "5150d3534266faa099b07dd707f503f74f4bb8a8fe5e9e15460cda852b7168b6",
+      "after": "361007b576b32d244139db886e885031baca9f53a6a47b2cb420304bb49fa2ac",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "evaluations/research/reranking.py": {
+      "before": "98d6a4432adf7d10fba9e5650322417e253afed83e77266e520af4a86145be45",
+      "after": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "evaluations/research/synthetic_completion.py": {
+      "before": "b718241379d8234fba6012307a52c1903163ebde457e4e7de06151ab1914ff61",
+      "after": "a1af108f852dbcd8e6140dba60d9439dbd64ad66a8d6d3dd4e3d94e021541595",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "tests/security/test_local_operator_cli.py": {
+      "before": "99a830f884ec02b29cce0692c9552330865b5f051d08de821398cf7f8234c87d",
+      "after": "821bb77113222e731130a1658bd5aa4c536c911b2fbd73b48874da71c4d6e00f",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "tests/unit/test_synthetic_completion.py": {
+      "before": "41fafc4752dcfd85127df344ba438469c64512d778b38954c4ecc54173df7389",
+      "after": "9900b06c9449eb9242d901d8e0aff9abdd589db334f1137863a95bfc72fe1c43",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "tests/integration/test_supplier_index.py": {
+      "before": "25bb3fb3265383e8b502a07c56f563cb9c1d47f9c490c31bf1bd0347f3ff773d",
+      "after": "ee0fdcb5bf84e59297422a2403f39d8fac8864864bf8cfc60a5d6bb2f4efee08",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "backend/README.md": {
+      "before": "ca73057f39ec84721f6b8a9dacd919d8fb3edb57c7230fdfa2d3dcebe88649fd",
+      "after": "f5969d9a90bbbaea98811ef887f1564144e1fd7d41932d2f097efcf35097950d",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "evaluations/research/README.md": {
+      "before": "be167fdbe136661322adad10f82bc2f250cc3ef3c1be90124fedbaac555fdc35",
+      "after": "635f9d5712d0ef2399005a051b81d466e8e69d27ad2b30e1e61ea3e7127f4613",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "docs/architecture.md": {
+      "before": "2e19405ac4beb9816118386ad5d2a1557e1852c84054282230ef5f2e82c941f6",
+      "after": "a12ef79755e23a6e66297a71550b340112084e0397deef1e9bcfefef75c52ed5",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "five-agents-concepts.html": {
+      "before": "3e617379a8b4fbed92a2d45bd7c00ba161fd58792b71f15a397214001411605e",
+      "after": "9fa89d8fd4732f2844f589e401868e8368f2033045d316fbbfe2a4b7f8a09691",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/index.html": {
+      "before": "ef9ab138345ab61cdfba29e26031be87b2887c3b87dc86fc45909c319f368a92",
+      "after": "1a67bdd5649f782ff7cf49cd5f5d6db811fe557045d60124199a5be5bf32f067",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/RUNBOOK.html": {
+      "before": "6ee110f51f9e624a91f70a46862dc1b844b53b0ce8e154929668922723d16c7e",
+      "after": "a194d58830bf361a59544bdc54aa336f04a79ecc58b348fbecc7d490241f9007",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/EXECUTION.json": {
+      "before": "fe20beb560f97eb2ceb92725101ff630b92508eb81f9b7eb5c972031d2ba82ea",
+      "after": "7c950741b893abe723475f5bc9cefc4f0b38dd1c52e0f6438d99b6d26777e7be",
+      "reason": "User-approved final implementation audit, confirmed private-file/schema/deadline/policy-date repairs and required reference synchronization"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/STATUS.json": {
+      "before": "a5b746f78eb3a40c206ebd3ae1fd56d93b83f0e02a01f072a5b1530555ae3437",
+      "after": "e0ce58fa6f8c373fc75370909aaf2720251f804f928e322ac7ecd47dc9a51a56",
+      "reason": "Approved follow-up implementation audit and current verification synchronization"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/PLAN.json": {
+      "before": "4298642b6369a3b0a9b5a42d868eb22665a9616b465a420420fa255b4209fca6",
+      "after": "8d59121c672a29f7959ed2491202265e2491392ced6f716b900ded834b9e36d5",
+      "reason": "Approved follow-up implementation audit and current verification synchronization"
+    }
+  }
+}

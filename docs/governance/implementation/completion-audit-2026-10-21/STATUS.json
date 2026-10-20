@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-21",
+  "status": "verified; scoped publication prepared",
+  "checks": {
+    "backend_publish": 1037,
+    "backend_shared_primary": 1037,
+    "web_publish": 531,
+    "web_shared_primary": 580,
+    "focused_safety": 81,
+    "focused_fingerprint_benchmark": 81,
+    "syntax": "passed",
+    "build": "passed",
+    "upstream_deprecation_warnings": 2
+  },
+  "private_suppliers": 616,
+  "needs_review": 616,
+  "native_runtime_tables_unchanged": 82,
+  "current_code_reloaded": true,
+  "BM25_default": true,
+  "reranking": "off",
+  "live": "disabled",
+  "real_world_release_gates": "open; authored data is not independent evidence",
+  "publication": "Prepared from origin/main; exact commit/PR/merge receipt follows separately"
+}

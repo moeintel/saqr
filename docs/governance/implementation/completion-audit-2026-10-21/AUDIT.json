@@ -1,0 +1,63 @@
+{
+  "scope": "confirmed local file/schema/deadline/fingerprint/future-date defects and approved compact/completion publication",
+  "checks": {
+    "backend_publish": 1037,
+    "backend_shared_primary": 1037,
+    "web_publish": 531,
+    "web_shared_primary": 580,
+    "focused_safety": 81,
+    "focused_fingerprint_benchmark": 81,
+    "syntax": "passed",
+    "build": "passed",
+    "upstream_deprecation_warnings": 2
+  },
+  "private_native_tables_unchanged": 82,
+  "private_suppliers": 616,
+  "needs_review": 616,
+  "grants_roles_credentials_configuration": "unchanged",
+  "current_code_reloaded": true,
+  "anonymous_directory": "401",
+  "integrity": "ok",
+  "foreign_keys": "ok",
+  "whole_code_freeze": "a3cdea736d633c38de5da563c0617613ccb37340ddd51e2229b3538323218c27",
+  "neural_comparison": {
+    "dev": "completed",
+    "procedural_test": "completed",
+    "timing_processes": 44,
+    "all_completed": true,
+    "summary": {
+      "bm25": {
+        "warm_samples": 200,
+        "p95_search_delivery_ms": 19.48,
+        "fallback_collections": 0
+      },
+      "hybrid": {
+        "warm_samples": 200,
+        "p95_search_delivery_ms": 29.14,
+        "fallback_collections": 0
+      },
+      "hybrid_minilm": {
+        "warm_samples": 200,
+        "p95_search_delivery_ms": 139.09,
+        "fallback_collections": 0
+      },
+      "hybrid_tinybert": {
+        "warm_samples": 200,
+        "p95_search_delivery_ms": 70.26,
+        "fallback_collections": 0
+      }
+    },
+    "independent_quality_proven": false,
+    "promoted": false,
+    "ambient_load": "local validation processes; not target acceptance"
+  },
+  "source_defaults": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "live": "disabled"
+  },
+  "locked_sources": "unchanged",
+  "concepts": "Only four research/team references changed; other eight preserved relative to this workspace baseline",
+  "raw_data": "Owner-only outside Git; no import/export/sharing/acquisition/model API call",
+  "publication_scope": "Other proposal, academic and navigation changes excluded; exact publication files recorded separately"
+}
