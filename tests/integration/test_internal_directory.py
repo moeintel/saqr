@@ -499,3 +499,104 @@ def test_source_changes_between_planning_and_reservation_stop_before_dispatch(di
     result=flow.step(target)
     assert result['status']=='needs_review'
     assert directory.database.fetch_one('SELECT count(*) AS n FROM research_actions WHERE case_id=?',(target,))['n']==1
+
+
+def test_supplier_summary_is_permission_scoped_before_filter_and_paging(directory):
+    reader=other(directory.database)
+    for i in range(53):company(directory,f'PRIVATE{i:03}',**{'Relationship Status':'Needs review'})
+    company(directory,'KNOWN',**{'Relationship Status':'Known'})
+    company(directory,'UNKNOWN',**{'Relationship Status':None})
+    first=directory.list(kind='Suppliers',limit=50)
+    assert first['summary']=={'total_suppliers':55,'needs_review':53,'private_to_you':True}
+    assert first['total']==55 and len(first['items'])==50 and first['next_offset']==50
+    assert all(r['private_to_you'] for r in first['items'])
+    last=directory.list(kind='Suppliers',review='needs_review',offset=50)
+    assert last['total']==53 and len(last['items'])==3 and last['next_offset'] is None
+    assert last['summary']==first['summary']
+    assert directory.list(kind='Suppliers',query='no saved name')['summary']==first['summary']
+    assert reader.list(kind='Suppliers')['summary']=={'total_suppliers':0,'needs_review':0,'private_to_you':False}
+    shared=company(directory,'SHARED',**{'Access Scope':'Workspace','Relationship Status':'Needs review'})
+    assert reader.list(kind='Suppliers')['summary']=={'total_suppliers':1,'needs_review':1,'private_to_you':False}
+    assert directory.list(kind='Suppliers')['summary']['private_to_you'] is False
+    directory.archive(shared['id'],shared['version'])
+    assert reader.list(kind='Suppliers')['summary']['total_suppliers']==0
+
+
+def test_supplier_browse_matches_values_not_keys_or_hidden_notes(directory):
+    record=company(directory,**{'Website':None,'City':'Dubai','Notes':'hidden-import-marker'})
+    for query in [' website ','hidden-import-marker','Supplier Name','Legal Name','%','_']:
+        assert directory.list(kind='Suppliers',query=query)['total']==0
+    for query in [' sup001 ',' DUBAI ','photography','Marketing & Media']:
+        assert directory.list(kind='Suppliers',query=query)['items'][0]['id']==record['id']
+    assert directory.list(kind='Suppliers',review='needs_review')['total']==0
+    assert directory.list(kind='Suppliers')['summary']['needs_review']==0
+    knowledge=directory.save({'kind':'Knowledge','fields':{'Knowledge ID':'KN1','Title':'Saved lesson','Knowledge Type':'Lesson','Reusable Content':'Use a run sheet','Notes':'hidden-import-marker','Access Scope':'Restricted'}})
+    assert directory.list(kind='Knowledge',query='hidden-import-marker')['items'][0]['id']==knowledge['id']
+    with pytest.raises(ValueError):directory.list(kind='Knowledge',review='needs_review')
+    with pytest.raises(ValueError):directory.list(kind='Suppliers',review='approved')
+
+
+def test_supplier_summary_rechecks_case_access_and_fixture_class(directory):
+    bound=case(directory)
+    directory.save({'kind':'Suppliers','case_id':bound,'fields':{'Supplier ID':'BOUND','Supplier Name':'Case-only example','Products or Services':'Saved services','Case Reference':bound,'Relationship Status':'Needs review','Access Scope':'Case only'}})
+    reader=other(directory.database)
+    assert reader.list(kind='Suppliers')['summary']['total_suppliers']==0
+    AccessService(directory.database).grant_case(reader.principal_id,bound,'view',granted_by='test')
+    assert reader.list(kind='Suppliers')['summary']['total_suppliers']==1
+    directory.database.execute('DELETE FROM case_access WHERE principal_id=?',(reader.principal_id,))
+    assert reader.list(kind='Suppliers')['summary']['total_suppliers']==0
+    directory.save({'kind':'Suppliers','data_label':'development_fixture','fields':{'Supplier ID':'FIX-S','Supplier Name':'Fictional only','Products or Services':'Example','Access Scope':'Restricted','Relationship Status':'Needs review'}})
+    assert directory.list(kind='Suppliers')['summary']['total_suppliers']==1
+    assert directory.list(kind='Suppliers',data_class='fixture')['summary']['total_suppliers']==1
+
+
+def test_supplier_list_http_summary_and_review_validation(client):
+    payload={'kind':'Suppliers','fields':{'Supplier ID':'API-REVIEW','Supplier Name':'Review example','Products or Services':'Saved service','Access Scope':'Restricted','Relationship Status':'Needs review'}}
+    assert client.post('/api/directory/records',json=payload).status_code==201
+    data=client.get('/api/directory/records',params={'kind':'Suppliers','review':'needs_review'}).json()
+    assert data['total']==1 and data['summary']=={'total_suppliers':1,'needs_review':1,'private_to_you':True}
+    assert client.get('/api/directory/records',params={'kind':'Suppliers','review':'invented'}).status_code==422
+    assert client.get('/api/directory/records',params={'kind':'Suppliers','q':'x'*201}).status_code==422
+
+
+def test_supplier_reference_categories_and_global_sort_before_page(directory):
+    for i in range(105,0,-1):
+        company(directory,f'REF-{i}',**{'Supplier Name':f'Company {i}',
+            'Primary Category':'Events; Food, Beverage & Hospitality\nMedia; Events',
+            'Notes':json.dumps({'erp_supplier_number':f'{i:05}'})})
+    first=directory.list(kind='Suppliers',sort='number',direction='asc',limit=100)
+    last=directory.list(kind='Suppliers',sort='number',direction='asc',limit=100,offset=100)
+    assert first['total']==105 and len(first['items'])==100 and first['next_offset']==100
+    assert len(last['items'])==5 and last['next_offset'] is None
+    rows=first['items']+last['items']
+    assert [r['supplier_number'] for r in rows]==[f'{i:05}' for i in range(1,106)]
+    assert len({r['id'] for r in rows})==105
+    assert rows[0]['categories']==['Events','Food, Beverage & Hospitality','Media']
+    assert directory.get(rows[0]['id'],browse=True)['supplier_number']=='00001'
+    assert directory.list(kind='Suppliers',query='00001')['total']==1
+    assert directory.list(kind='Suppliers',sort='name',direction='desc',limit=25)['items'][0]['fields']['Supplier Name']=='Company 105'
+    assert directory.list(kind='Suppliers',sort='name',direction='asc',limit=25)['items'][0]['fields']['Supplier Name']=='Company 1'
+    reader=other(directory.database)
+    assert reader.list(kind='Suppliers',sort='number',direction='asc',limit=100)['total']==0
+
+
+def test_supplier_sort_missing_last_and_ties_stable_without_changing_source(directory):
+    a=company(directory,'A',**{'City':'Dubai','Notes':'ordinary note'})
+    b=company(directory,'B',**{'City':'Dubai','Notes':'[]'})
+    missing=company(directory,'M',**{'City':None,'Notes':'{"erp_supplier_number":123}'})
+    for direction in ['asc','desc']:
+        rows=directory.list(kind='Suppliers',sort='city',direction=direction)['items']
+        assert [r['id'] for r in rows]==sorted([a['id'],b['id']])+[missing['id']]
+    assert directory.get(missing['id'],browse=True)['supplier_number']=='M'
+    assert directory.get(a['id'])['fields']==a['fields']
+    assert 'supplier_number' not in directory.get(a['id'])
+    assert 'categories' not in directory.get(a['id'])
+    with pytest.raises(ValueError):directory.list(kind='Suppliers',sort='payload_json')
+    with pytest.raises(ValueError):directory.list(kind='Suppliers',direction='sideways')
+    with pytest.raises(ValueError):directory.list(kind='Knowledge',sort='name')
+
+
+def test_supplier_sort_http_contract_and_bounds(client):
+    assert client.get('/api/directory/records',params={'kind':'Suppliers','sort':'number','direction':'asc','limit':100}).status_code==200
+    for params in [{'sort':'name; DROP TABLE directory_records'}, {'direction':'sideways'}, {'limit':101}, {'limit':0}]:
+        assert client.get('/api/directory/records',params={'kind':'Suppliers',**params}).status_code==422

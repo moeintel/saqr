@@ -266,7 +266,7 @@ test("portfolio workspaces preserve source context and controlled empty states",
       as_of: summary.as_of, total: 1, counts: { supplier_records: 1 },
       items: [{ id: "supplier-1", case_id: "case-1", case_title: "Task chairs", name: "Northstar", website: null, qualification_status: "candidate", latest_quotation: null, pending_replies: 1 }],
     },
-  });
+  }, {supplierView:'cases'});
   assert.match(supplierHtml, /Case-linked supplier record/);
   assert.match(supplierHtml, /data-portfolio-record="supplier-1"/);
   assert.match(supplierHtml, /aria-controls="portfolio-fold-supplier-1"/);

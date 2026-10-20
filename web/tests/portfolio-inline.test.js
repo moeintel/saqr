@@ -20,7 +20,7 @@ test('rows retain stable references and category names below artwork; one fold o
 });
 
 test('missing categories and logos stay explicit, and record text is escaped',()=>{
- const html=renderPortfolioWorkspace('suppliers',{data:{items:[{id:'s',name:'<script>x</script>',display_reference:'SUP-003'}]}});
+ const html=renderPortfolioWorkspace('suppliers',{data:{items:[{id:'s',name:'<script>x</script>',display_reference:'SUP-003'}]}},{supplierView:'cases'});
  assert.match(html,/&lt;script&gt;x/);assert.doesNotMatch(html,/<script>|<img[^>]*logo/);assert.match(html,/SUP-003/);
  const missing=renderPortfolioWorkspace('cases',{data:{items:[{...caseItem,category_metadata:null,category_name:null}]}});
  assert.match(missing,/Legacy text/);assert.doesNotMatch(missing,/category-01.png/);

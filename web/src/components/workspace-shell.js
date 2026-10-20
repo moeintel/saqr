@@ -16,7 +16,7 @@ export const workspaceLinks = [
 ];
 export const portfolioHeadings = {
   cases:['CASE COMMAND','All sourcing cases','Attention, stage and commercial readiness across the recorded portfolio.'],
-  suppliers:['SUPPLIER FIELD','Supplier records in context','Qualification, current quotation and unresolved replies stay tied to the sourcing case.'],
+  suppliers:['SUPPLIER DIRECTORY','Suppliers','Your supplier directory and saved review status.'],
   quotations:['COMMERCIAL INBOX','Quotations and supplier replies','Review changing terms without losing the original message, revision or request context.'],
   knowledge:['EVIDENCE & KNOWLEDGE','Permitted sourcing knowledge','Reusable observations retain their source, scope, age and recheck requirement.'],
 };
@@ -35,7 +35,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
         </button>
         <nav class="portfolio-nav" aria-label="Portfolio workspaces">
           <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
-          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="nav-copy"><strong>Suppliers</strong><small>Records in case context</small></span></button>
+          <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="nav-copy"><strong>Suppliers</strong><small>Private directory · review status</small></span></button>
           <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
           <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
         </nav>

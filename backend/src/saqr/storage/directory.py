@@ -22,6 +22,26 @@ KINDS=tuple(FIELD_MODELS)
 REFERENCE_KINDS={'Evidence ID':'Evidence','Agreement Evidence ID':'Evidence','Outcome Evidence ID':'Evidence',
  'Replaces Evidence ID':'Evidence','Replaces Check ID':'Checks','Replaces Knowledge ID':'Knowledge'}
 SEARCH_KINDS=('Suppliers','Evidence','Capabilities','Knowledge')
+SUPPLIER_SORT_FIELDS={'updated','number','name','categories','city','country','website','review'}
+
+def supplier_browse_values(fields,reference):
+    # Display provenance only; never infer a category or change canonical fields.
+    number=fields.get('Supplier ID') or reference
+    notes=fields.get('Notes')
+    if isinstance(notes,str) and len(notes)<=16384:
+        try:
+            original=json.loads(notes)
+            candidate=original.get('erp_supplier_number') if isinstance(original,dict) else None
+            if isinstance(candidate,str) and candidate.strip():number=candidate
+        except ValueError:pass
+    categories=[v.strip() for v in re.split(r'[;\n]+',fields.get('Primary Category') or '') if v.strip()]
+    return {'supplier_number':number,'categories':list(dict.fromkeys(categories))}
+
+def _supplier_order(value):
+    # Natural numbers without int conversion limits; original strings stay intact.
+    return tuple((0,len(v.lstrip('0') or '0'),v.lstrip('0') or '0') if v.isascii() and v.isdigit() else (1,v.casefold()) for v in re.split(r'([0-9]+)',value))
+
+SUPPLIER_BROWSE_FIELDS=('Supplier ID','Supplier Name','Legal Name','Primary Category','City','Country','Products or Services','Website')
 
 
 class InternalDirectory:
@@ -86,27 +106,68 @@ class InternalDirectory:
             'created_at':row['created_at'],'updated_at':row['updated_at'],
             'qualification_notice':'Directory relationships and checks do not qualify a supplier for a case.'}
 
-    def get(self,record_id):
+    def get(self,record_id,*,browse=False):
         with self.database.read_snapshot():
             records,grants,refs=self._all()
             if not self._readable(record_id,self.principal_id,records,grants,refs):raise PermissionError('Directory record is unavailable')
-            return self._view(records[record_id],refs.get(record_id),superseded=record_id in self._superseded_ids())
+            result=self._view(records[record_id],refs.get(record_id),superseded=record_id in self._superseded_ids())
+            if browse and result['kind']=='Suppliers':result.update(supplier_browse_values(result['fields'],result['reference']))
+            return result
 
-    def list(self,*,kind=None,data_class='recorded',query='',limit=50,offset=0,case_id=None):
+    def list(self,*,kind=None,data_class='recorded',query='',limit=50,offset=0,case_id=None,review='all',sort='updated',direction='desc'):
         if kind is not None and kind not in KINDS:raise ValueError('Choose a directory record type')
         if data_class not in {'recorded','fixture'}:raise ValueError('Choose recorded or fixture data')
         if not 1<=limit<=100 or offset<0:raise ValueError('Use a bounded directory page')
+        if review not in {'all','needs_review'} or (review!='all' and kind!='Suppliers'):raise ValueError('Choose a supplier review filter')
+        supplier_view=kind=='Suppliers'
+        if sort not in SUPPLIER_SORT_FIELDS or direction not in {'asc','desc'}:raise ValueError('Choose a supplier sort order')
+        if not supplier_view and (sort!='updated' or direction!='desc'):raise ValueError('Sorting is available for suppliers')
+        if supplier_view and (not isinstance(query,str) or len(query)>200):raise ValueError('Use a bounded supplier query')
+        term=query.strip().casefold() if supplier_view else query.casefold()
         with self.database.read_snapshot():
             records,grants,refs=self._all();visible=[];retired=self._superseded_ids()
+            browse={}
+            summary={'total_suppliers':0,'needs_review':0,'private_to_you':False};all_private=True;private_ids=set()
             for row in records.values():
                 if row['archived'] or (row['data_label']=='development_fixture')!=(data_class=='fixture') or (kind and row['kind']!=kind):continue
                 if case_id and row['case_id']!=case_id:continue
                 if not self._readable(row['id'],self.principal_id,records,grants,refs):continue
                 fields=read_json(row['payload_json'])
-                if query and query.casefold() not in json_text(fields).casefold():continue
-                visible.append(self._view(row,refs.get(row['id']),superseded=row['id'] in retired))
-            visible.sort(key=lambda r:(r['updated_at'],r['id']),reverse=True)
-            return {'items':visible[offset:offset+limit],'total':len(visible),'offset':offset,'next_offset':offset+limit if offset+limit<len(visible) else None}
+                if supplier_view:
+                    browse[row['id']]=supplier_browse_values(fields,row['reference'])
+                    summary['total_suppliers']+=1
+                    needs_review=fields.get('Relationship Status')=='Needs review'
+                    summary['needs_review']+=int(needs_review)
+                    private=row['owner_id']==self.principal_id and row['access_scope']=='Restricted' and not grants[row['id']] and not row['case_id'] and not row['source_evidence_id'] and not row['source_quotation_id']
+                    all_private=all_private and private
+                    if private:private_ids.add(row['id'])
+                    if review=='needs_review' and not needs_review:continue
+                    if term and not any(term in str(value or '').casefold() for value in [*(fields.get(key) for key in SUPPLIER_BROWSE_FIELDS),browse[row['id']]['supplier_number']]):continue
+                elif term and term not in json_text(fields).casefold():continue
+                visible.append(row)
+            visible.sort(key=lambda r:r['id'])
+            if supplier_view and sort!='updated':
+                def sort_value(row):
+                    fields=read_json(row['payload_json']);details=browse[row['id']]
+                    if sort=='number':return details['supplier_number']
+                    if sort=='categories':return '; '.join(details['categories'])
+                    return fields.get({'name':'Supplier Name','city':'City','country':'Country','website':'Website','review':'Relationship Status'}[sort]) or ''
+                known=[r for r in visible if sort_value(r).strip()]
+                unknown=[r for r in visible if not sort_value(r).strip()]
+                known.sort(key=lambda r:_supplier_order(sort_value(r)),reverse=direction=='desc')
+                visible=known+unknown
+            else:visible.sort(key=lambda r:(r['updated_at'],r['id']),reverse=direction=='desc')
+            items=[self._view(r,refs.get(r['id']),superseded=r['id'] in retired) for r in visible[offset:offset+limit]]
+            if supplier_view:
+                for item in items:
+                    item['private_to_you']=item['id'] in private_ids
+                    item.update(browse[item['id']])
+            result={'items':items,
+                    'total':len(visible),'offset':offset,'next_offset':offset+limit if offset+limit<len(visible) else None}
+            if supplier_view:
+                summary['private_to_you']=bool(summary['total_suppliers'] and all_private)
+                result['summary']=summary
+            return result
 
     def _resolve(self,reference,kind,data_label,records,grants,refs):
         if not reference:return None

@@ -1,0 +1,62 @@
+{
+  "schema_version": "suppliers-page-audit-exact-successors-v1",
+  "context": "Exact shared-primary successors; isolated publication branch has a separate file manifest because unrelated proposal work is excluded.",
+  "approval_sha256": "6bfb695e062fbd4b368ce05e3060b47e5379022786de4bf5f342de3900250fec",
+  "successors": {
+    "backend/src/saqr/storage/directory.py": {
+      "before": "64eadc6eba7e252331338eaf436b7d47693388f349f18f2eb3cac55343f49707",
+      "after": "3ed5e3039c26a63e6e675daeb23fe49916bd441db18e5f66405f8e356496c680",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "docs/reviews/2026-10-20-local-username-login-implementation/index.html": {
+      "before": "b99e547a5d9deeb97eaa3674ebeb8c7d310552765902103dcf8dcada7d6f7b23",
+      "after": "61c066aae8839de1e14fb83f4e62886485b7548c48e68f586d3aa008ace771c2",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "five-agents-concepts.html": {
+      "before": "8fb1bbe63c06967fd934960eca219f7c38bf04c1900e38ae6ab4242e8c911789",
+      "after": "3e617379a8b4fbed92a2d45bd7c00ba161fd58792b71f15a397214001411605e",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "docs/architecture.md": {
+      "before": "deeb81fad5f7ba5eb35f10fbe3fddcd92977940e2eaefe51eab3a8675479467a",
+      "after": "c80f48f8fecbf2598ee9fd5e9773d66f408705aa8b8ab61d1bcf121dede6a4d3",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "tests/integration/test_internal_directory.py": {
+      "before": "3357487040f709ebb9b50e436d9078bd44b2d4b8fb74f15911694664dbd8b1cb",
+      "after": "c10665f1dce47ab4de2e8b0c04d2b30ff26a03e5f1d5568c905f37c9bf22f06d",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "docs/reviews/2026-10-19-internal-supplier-directory/index.html": {
+      "before": "bea355072aa7fcc2110f5df0eecd6cb6e3b226c5cdd5805657d1c18573cd32d5",
+      "after": "b18eb8775f865fa501068d6d334d02c7061497bea794e23aab8d0e24f9e61e8c",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before": "36e40f1266242c01d3dc353839bfdff1600431a858182f667b57863a2d21e814",
+      "after": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "web/src/portfolio.css": {
+      "before": "0a6aef236cf8a50e7b8217f4750acf8cb814621bfb5cdb1393b9f171f21774ba",
+      "after": "25091d9c4262ca1c4c02b9110d2cf5f0cb6023576aca3491a124a1b07b040019",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "web/src/app.js": {
+      "before": "cbf8ae57e59c9274a41001b230add9e41e158695e4d13d7074a32c3593931f79",
+      "after": "41dac3b0b634d5584de478fbd4528e632f99764cbccf592761c09c86d4e5cfec",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "AGENTS.md": {
+      "before": "c6122d9d9a6338ea77b564577de814e91265c2d2f792fd021ed8b918e78ea168",
+      "after": "deb68645a104a8ef13f0c073bedddcf51bd57ec05b9c14a08decfa6a958b36cf",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    },
+    "web/src/directory.js": {
+      "before": "406b391a8a8fc74fc858234bf8f567e5ddea4b307e560538aae8ff28e07b7196",
+      "after": "538b3b2457559a30fdd84b70f8f724dd2bc64f86dea444b167a0363f9eae1ffa",
+      "reason": "Approved Suppliers audit and reference columns / global sorting / bounded pages"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "backend": {
+    "full_tests": 992,
+    "warnings": 2,
+    "context": "Shared primary full suite; all backend/src and Python test bytes match isolated publication branch."
+  },
+  "frontend": {
+    "isolated_branch_tests": 529,
+    "shared_primary_tests": 578,
+    "failures": 0,
+    "syntax": "passed in both",
+    "build": "passed in both",
+    "count_difference": "49 pre-existing tests belonging to unrelated uncommitted academic work in the primary checkout; excluded from this publication."
+  },
+  "focused_directory_backend_tests": 44,
+  "focused_directory_frontend_tests": 27,
+  "native_private_verification": "passed; see ACTUAL_VERIFICATION.json",
+  "browser": "Signed in; 616 suppliers / 616 Needs review / Private to you; explicit columns, 100-row selection, ascending original-number sort and Page 1 of 7 verified. No record writes. Screenshot retained only in private local storage.",
+  "logs_sha256": {
+    "primary-backend-release.log": "68b9de70f254d2f836bb27d83294c36f401a56ee5e0dacf13c6edcfc5725ebf7",
+    "branch-tests.log": "44764fd5df91c080232f11ad3d36920ff9d95b77f18875f88899f1acec701af5",
+    "primary-tests.log": "3f2c226ca89315f20516934ec4dc39a43a14757f53cdfa26dbcd0c8e90c48494",
+    "branch-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "primary-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "branch-build.log": "b7c073b417d823ae3f510cc4fd671cabefc594b98ef0208d52eda5a083ed59b1",
+    "primary-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "existing_dependency_warnings": [
+    "Starlette/httpx deprecation",
+    "tld codecs.open deprecation"
+  ],
+  "limits": "Engineering and local privacy checks do not establish current service evidence, supplier qualification, ranking benefit or live-release readiness."
+}

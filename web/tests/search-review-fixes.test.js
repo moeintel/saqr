@@ -108,7 +108,7 @@ test('whitespace-only queries keep the normal overview visible on every mount',(
     const state={query:String.fromCodePoint(codepoint),scope:searchDefaults(),status:'idle',groups:[]};
     assert.match(renderSourcingDesk([],{searchState:state}),/data-search-active="false"/);
     for(const page of ['cases','suppliers','quotations','knowledge']){
-      const html=renderPortfolioWorkspace(page,{}, {searchState:state});
+      const html=renderPortfolioWorkspace(page,{}, {searchState:state,supplierView:'cases'});
       assert.match(html,/data-search-active="false"/);assert.match(html,/data-search-workspace hidden/);
     }
   }
