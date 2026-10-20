@@ -1,0 +1,199 @@
+{
+  "kernels": {
+    "fp32": [
+      {
+        "op": "MatMul",
+        "microseconds": 38564.0,
+        "count": 42
+      },
+      {
+        "op": "LayerNormalization",
+        "microseconds": 21350.0,
+        "count": 13
+      },
+      {
+        "op": "FusedMatMul",
+        "microseconds": 17502.0,
+        "count": 6
+      },
+      {
+        "op": "BiasGelu",
+        "microseconds": 11873.0,
+        "count": 6
+      },
+      {
+        "op": "Softmax",
+        "microseconds": 10847.0,
+        "count": 6
+      },
+      {
+        "op": "Add",
+        "microseconds": 9687.0,
+        "count": 50
+      },
+      {
+        "op": "Transpose",
+        "microseconds": 2652.0,
+        "count": 24
+      },
+      {
+        "op": "Gather",
+        "microseconds": 585.0,
+        "count": 5
+      },
+      {
+        "op": "Reshape",
+        "microseconds": 93.0,
+        "count": 24
+      },
+      {
+        "op": "Shape",
+        "microseconds": 47.0,
+        "count": 1
+      },
+      {
+        "op": "FusedGemm",
+        "microseconds": 25.0,
+        "count": 1
+      },
+      {
+        "op": "Cast",
+        "microseconds": 21.0,
+        "count": 1
+      },
+      {
+        "op": "Unsqueeze",
+        "microseconds": 17.0,
+        "count": 3
+      },
+      {
+        "op": "Slice",
+        "microseconds": 11.0,
+        "count": 1
+      },
+      {
+        "op": "Sub",
+        "microseconds": 7.0,
+        "count": 1
+      },
+      {
+        "op": "Gemm",
+        "microseconds": 7.0,
+        "count": 1
+      },
+      {
+        "op": "Mul",
+        "microseconds": 4.0,
+        "count": 1
+      }
+    ],
+    "int8": [
+      {
+        "op": "DynamicQuantizeMatMul",
+        "microseconds": 26828.0,
+        "count": 20
+      },
+      {
+        "op": "SkipLayerNormalization",
+        "microseconds": 20565.0,
+        "count": 12
+      },
+      {
+        "op": "MatMulIntegerToFloat",
+        "microseconds": 16113.0,
+        "count": 18
+      },
+      {
+        "op": "FusedMatMul",
+        "microseconds": 14365.0,
+        "count": 6
+      },
+      {
+        "op": "Gelu",
+        "microseconds": 12509.0,
+        "count": 6
+      },
+      {
+        "op": "Softmax",
+        "microseconds": 11851.0,
+        "count": 6
+      },
+      {
+        "op": "MatMul",
+        "microseconds": 10545.0,
+        "count": 6
+      },
+      {
+        "op": "Transpose",
+        "microseconds": 4146.0,
+        "count": 24
+      },
+      {
+        "op": "Add",
+        "microseconds": 3943.0,
+        "count": 9
+      },
+      {
+        "op": "LayerNormalization",
+        "microseconds": 1513.0,
+        "count": 1
+      },
+      {
+        "op": "DynamicQuantizeLinear",
+        "microseconds": 801.0,
+        "count": 6
+      },
+      {
+        "op": "DequantizeLinear",
+        "microseconds": 187.0,
+        "count": 3
+      },
+      {
+        "op": "Reshape",
+        "microseconds": 82.0,
+        "count": 24
+      },
+      {
+        "op": "Gather",
+        "microseconds": 74.0,
+        "count": 5
+      },
+      {
+        "op": "Shape",
+        "microseconds": 26.0,
+        "count": 1
+      },
+      {
+        "op": "Cast",
+        "microseconds": 9.0,
+        "count": 1
+      },
+      {
+        "op": "Unsqueeze",
+        "microseconds": 7.0,
+        "count": 2
+      },
+      {
+        "op": "Sub",
+        "microseconds": 7.0,
+        "count": 1
+      },
+      {
+        "op": "Slice",
+        "microseconds": 6.0,
+        "count": 1
+      },
+      {
+        "op": "Tanh",
+        "microseconds": 5.0,
+        "count": 1
+      },
+      {
+        "op": "Mul",
+        "microseconds": 3.0,
+        "count": 1
+      }
+    ]
+  },
+  "onnx_tools_version": "1.23.2"
+}

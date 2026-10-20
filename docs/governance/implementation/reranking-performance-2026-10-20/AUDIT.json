@@ -1,0 +1,56 @@
+{
+  "status": "same_weight_repair_verified_remaining_model_latency_not_resolved",
+  "finished_at_utc": "2026-10-20T06:21:32.620772+00:00",
+  "base_commit": "0b4e5c9133953814043cd73c3629eb6418ade306",
+  "approval": "Existing request authorizes reranking defect/latency repair. Additional TinyBERT application acceptance remains pending explicit bounded approval.",
+  "fixed": [
+    "Removed broad model wrapper import from application scorer; direct existing ONNX Runtime only.",
+    "Inference consumes the exact full checked arrays, removing third tokenization.",
+    "Explicit batch, byte, model-position, model input/output type, shape and finite-score checks.",
+    "Cooperative remaining-time checks during artifact verification and runtime setup.",
+    "Historical conformance tools now retain a separate independent wrapper reference; original result logs preserved."
+  ],
+  "checks": {
+    "backend_tests": 876,
+    "focused_reranking_tests": 65,
+    "scoped_frontend_tests": 498,
+    "frontend_check": "passed",
+    "frontend_build": "passed",
+    "actual_model_conformance_and_five_arm_fixture": "passed",
+    "full_flow_atomic_handoff": "passed; qualification remains unknown",
+    "disabled_mode_no_optional_imports": "passed",
+    "diff_check": "passed",
+    "shared_frontend": {
+      "check": "passed",
+      "build": "passed",
+      "tests_passed": 517,
+      "tests_failed": 1,
+      "reason": "Existing concurrent Master v2.1 preservation test expects a pre-audit workflow checksum. That production workflow was already changed in merged base PR75 and is untouched in this task. Its unrelated test/approval records were preserved.",
+      "evidence": "SHARED_CHECKS.json"
+    },
+    "primary_backend_matches_tested_scope": true
+  },
+  "timing": {
+    "profile_fraction_inside_neural_execution": "about 95 percent",
+    "actual_driver_setup_under_test_load_ms": 142.90070766583085,
+    "same_weight_checked_prototype_p95_ms": 1056.1473332345486,
+    "mixed_pool_action_warm_p95_ms": 1121.831,
+    "mixed_pool_fallbacks": 42,
+    "tinybert_checked_prototype_p95_ms": 139.59770929068327,
+    "tinybert_application_acceptance": "not implemented; pending approval",
+    "all_probes": "Fictional engineering evidence, not independent relevance or deployment proof"
+  },
+  "remaining": [
+    "Approve or reject the concrete additional offline TinyBERT candidate; if approved, measure full native flow, fair quality and target costs before separate promotion.",
+    "Current MiniLM long-passage latency misses promotion targets. Keep reranking off. Synchronous inference can overrun a cooperative fence; late rankings must be discarded and actual work retained.",
+    "Independent blinded real sourcing judgments, critical-evidence controls, target deployment, complete costs, runtime model validation and separate live-release authorization remain unmet."
+  ],
+  "controls": "BM25 default, reranking off, no live/model/mail/purchase activation. No source dates, native permissions, qualification, five-role behavior or finite work limits changed.",
+  "network_during_case_or_inference": 0,
+  "review_acquisition": "Public immutable artifact metadata/weights acquired only into separate review folder, never through query/startup code.",
+  "runtime_database_written": false,
+  "unrelated_primary_work_preserved": true,
+  "new_dependencies_services_or_migrations": false,
+  "automatic_promotion": false,
+  "publication": "Same-weight loader repair only; different model family remains unintegrated pending approval."
+}

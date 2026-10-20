@@ -1,0 +1,45 @@
+
+> saqr-web@0.1.0 test
+> node --test tests/*.test.js
+
+
+[Passing TAP case details omitted; remaining failure retained below.]
+
+not ok 342 - assets, layout, old exports, concepts and locked historical sources retain exact bytes
+  ---
+  duration_ms: 8.118333
+  type: 'test'
+  location: '/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web/tests/master-v2.1-adoption.test.js:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    backend/src/saqr/workflows/reranking.py
+    + actual - expected
+
+    + '4c8c1eda12a0bc5a4d8a3b606ae8830ee16c3316595bfdaa77a076f23096df51'
+    - '580448e7c44e0a5fd56c90c98d8b1832d8416fdfb030fd3a82bf97337fe76585'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '580448e7c44e0a5fd56c90c98d8b1832d8416fdfb030fd3a82bf97337fe76585'
+  actual: '4c8c1eda12a0bc5a4d8a3b606ae8830ee16c3316595bfdaa77a076f23096df51'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/moe/Desktop/MoeIntel/02%20UNIVERSITY/Saqr/web/tests/master-v2.1-adoption.test.js:100:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+  type: 'test'
+  ...
+1..518
+# tests 518
+# suites 0
+# pass 517
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 343.432667

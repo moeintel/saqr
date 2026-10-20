@@ -1,0 +1,9 @@
+--- backend/src/saqr/contracts/retrieval.py
++++ backend/src/saqr/contracts/retrieval.py
+@@ class RerankerManifest
+- model: Literal['Xenova/ms-marco-MiniLM-L-6-v2']
++ model: Literal['Xenova/ms-marco-MiniLM-L-6-v2','Xenova/ms-marco-TinyBERT-L-2-v2']
+- repository: Literal['Xenova/ms-marco-MiniLM-L-6-v2']
++ repository: Literal['Xenova/ms-marco-MiniLM-L-6-v2','Xenova/ms-marco-TinyBERT-L-2-v2']
++ if self.repository != self.model: raise ValueError('Review matching model and artifact lineage')
++ config/reranking-tinybert.example.json: separately pinned candidate, bm25/off, no active configuration write

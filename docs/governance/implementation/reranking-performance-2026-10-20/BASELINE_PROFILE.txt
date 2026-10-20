@@ -1,0 +1,42 @@
+{"load_ms": 6195.9434589371085, "samples_ms": [1074.0958750247955, 1046.1298329755664, 1035.1895419880748, 1033.680791966617, 1033.4399160929024, 1043.169042095542], "pair_tokens": 331, "query_tokens": 7}
+         8202 function calls (8191 primitive calls) in 6.263 seconds
+
+   Ordered by: cumulative time
+   List reduced from 89 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       60    0.003    0.000    6.263    0.104 reranking.py:56(score)
+      540    0.000    0.000    6.004    0.011 text_cross_encoder.py:102(rerank_pairs)
+      540    0.000    0.000    6.004    0.011 onnx_text_cross_encoder.py:199(rerank_pairs)
+      540    0.002    0.000    6.004    0.011 onnx_text_model.py:103(_rerank_pairs)
+       60    0.001    0.000    6.001    0.100 onnx_text_model.py:86(onnx_embed_pairs)
+       60    0.000    0.000    5.935    0.099 onnxruntime_inference_collection.py:372(run)
+       60    5.935    0.099    5.935    0.099 {built-in method onnxruntime.capi.onnxruntime_pybind11_state.run}
+      480    0.193    0.000    0.193    0.000 {method 'encode' of 'tokenizers.Tokenizer' objects}
+      120    0.111    0.001    0.111    0.001 {method 'encode_batch' of 'tokenizers.Tokenizer' objects}
+       60    0.000    0.000    0.055    0.001 onnx_text_model.py:64(tokenize)
+       60    0.003    0.000    0.011    0.000 onnx_text_model.py:67(_build_onnx_input)
+      180    0.007    0.000    0.007    0.000 {built-in method numpy.array}
+      540    0.006    0.000    0.006    0.000 reranking.py:62(<genexpr>)
+      540    0.000    0.000    0.000    0.000 onnx_text_cross_encoder.py:228(<genexpr>)
+      120    0.000    0.000    0.000    0.000 utils.py:65(batches)
+        1    0.000    0.000    0.000    0.000 _version.py:53(__init__)
+        2    0.000    0.000    0.000    0.000 __init__.py:330(_compile)
+      540    0.000    0.000    0.000    0.000 reranking.py:64(<genexpr>)
+      540    0.000    0.000    0.000    0.000 reranking.py:67(<genexpr>)
+        1    0.000    0.000    0.000    0.000 __init__.py:164(match)
+        2    0.000    0.000    0.000    0.000 _compiler.py:757(compile)
+       60    0.000    0.000    0.000    0.000 {method 'acquire' of '_thread.lock' objects}
+       60    0.000    0.000    0.000    0.000 onnxruntime_inference_collection.py:360(_validate_graph_capture_run_api)
+       60    0.000    0.000    0.000    0.000 onnx_text_cross_encoder.py:225(_post_process_onnx_output)
+       60    0.000    0.000    0.000    0.000 <string>:2(__init__)
+        2    0.000    0.000    0.000    0.000 _parser.py:963(parse)
+       60    0.000    0.000    0.000    0.000 onnxruntime_inference_collection.py:354(_validate_ortvalue_ownership)
+  836/831    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+        2    0.000    0.000    0.000    0.000 _parser.py:452(_parse_sub)
+        2    0.000    0.000    0.000    0.000 _compiler.py:590(_code)
+      352    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}
+       60    0.000    0.000    0.000    0.000 onnxruntime_inference_collection.py:344(_validate_input)
+        2    0.000    0.000    0.000    0.000 _parser.py:512(_parse)
+       60    0.000    0.000    0.000    0.000 {built-in method onnxruntime.capi.onnxruntime_pybind11_state.is_webgpu_graph_capture_enabled}
+      480    0.000    0.000    0.000    0.000 {built-in method math.isfinite}

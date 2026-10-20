@@ -29,13 +29,16 @@ class Work:
 with patch('socket.socket.connect',side_effect=AssertionError('Approved offline conformance cannot connect')):
  start=time.perf_counter();s=LocalReranker(m);load=(time.perf_counter()-start)*1000
  pairs=[('event photography in Dubai','Fictional studio provides event photography in Dubai.'),('event photography in Dubai','Fictional industrial steel wholesaler in London.')]
- scores=s.score(pairs,deadline=time.monotonic()+5);runtime=s._model.model
+ scores=s.score(pairs,deadline=time.monotonic()+5)
+ from fastembed.rerank.cross_encoder import TextCrossEncoder
+ reference=TextCrossEncoder(m.model,specific_model_path=str(s.folder),local_files_only=True,threads=2,providers=['CPUExecutionProvider'])
+ runtime=reference.model;runtime.tokenizer.no_truncation();runtime.tokenizer.enable_padding(pad_id=0,pad_token='[PAD]')
  tokenized=runtime.tokenize(pairs);direct=runtime.model.run(None,runtime._build_onnx_input(tokenized))[0][:,0]
  assert np.allclose(scores,direct,rtol=1e-6,atol=1e-6) and scores[0]>scores[1] and scores[1]<0
  try:s.score([('word '*600,'tail not omitted')],deadline=time.monotonic()+5);raise AssertionError('Long pair was accepted')
  except RerankerUnavailable:pass
  long='lead '*100+'NOT AVAILABLE IDENTIFIER ZX12345'
- full=s.tokenizer.encode('camera crew',long,add_special_tokens=True).ids;actual=runtime.tokenizer.encode_batch([('camera crew',long)])[0]
+ full=s.tokenizer.encode('camera crew',long,add_special_tokens=True).ids;actual=s._inference_tokenizer.encode_batch([('camera crew',long)])[0]
  assert [i for i,b in zip(actual.ids,actual.attention_mask) if b]==full
  probes=[]
  for pools in (1,2):
