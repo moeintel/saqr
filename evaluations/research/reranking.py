@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import sqlite3
 import tempfile
-from time import monotonic
+from time import monotonic,perf_counter
 from unittest.mock import patch
 from saqr.contracts.retrieval import RerankerManifest,RerankingControl,RetrievalControl
 from saqr.model_service.reranking import local_reranker,RerankerUnavailable
@@ -25,14 +25,15 @@ from saqr.storage.vector_index import VectorIndex,source_id,digest
 from saqr.integrations.search.owned_index import SupplierIndexAdapter
 from saqr.workflows.reranking import RerankingSession,prepare,source_candidates,window
 from saqr.workflows.research_retrieval import select_passages
-from hybrid_search import metrics,clustered_interval
+from hybrid_search import metrics,clustered_interval,window_lexical
+from benchmark_metrics import delivery_diagnostics,comparisons
 
 POOLS=('internal_directory','public_index')
 
 
 def implementation_digest():
     root=Path(__file__).parents[2]
-    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py',
+    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py','evaluations/research/benchmark_metrics.py',
         *['backend/src/saqr/'+p for p in ('contracts/retrieval.py','workflows/reranking.py',
         'model_service/reranking.py','workflows/hybrid_retrieval.py','workflows/research_retrieval.py',
         'workflows/research_order.py','workflows/market_research.py','integrations/search/owned_index.py',
@@ -45,6 +46,10 @@ def validate(data):
     if data.get('primary_base') not in {'bm25','hybrid'}:raise ValueError('Freeze one primary base using development data')
     if data.get('split') not in {'dev','test'}:raise ValueError('Declare dev or test')
     if not 1<=len(data['queries'])<=200:raise ValueError('Use finite query labels')
+    if not isinstance(data.get('sources'),dict) or len(data['sources'])>10000:raise ValueError('Use bounded native source mappings')
+    for native,source in data['sources'].items():
+        if not isinstance(native,str) or not native or not source.get('supplier_id') or source.get('pool') not in POOLS:
+            raise ValueError('Map each native source to a supplier and its original collection')
     registries=[{}, {}, {}];ids=set()
     for q in data['queries']:
         if q['split'] not in {'dev','test'} or not 1<=len(q['text'])<=2000:raise ValueError('Use bounded native queries and grouped splits')
@@ -117,18 +122,40 @@ def replay_ranked(candidates,receipt,*,limit=8):
     return out[:limit]
 
 
-def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_manifest=None,encoder=None,floor=None,calibration=None):
+METHODS=('A_current_bm25','B_bm25_common','C_bm25_reranked','D_hybrid_common','E_hybrid_reranked','W_window_lexical')
+
+
+class PassageTokenizer:
+    """Matched passage preparation only; never load an ONNX scorer for a base arm."""
+    def __init__(self,manifest):
+        import os
+        from importlib.metadata import version
+        from tokenizers import Tokenizer
+        base=Path(os.getenv('SAQR_RERANKER_ROOT',Path(__file__).parents[2]/'var/rerankers')).resolve()
+        path=(base/manifest.id/'tokenizer.json').resolve()
+        if not path.is_relative_to(base/manifest.id) or sha256(path.read_bytes()).hexdigest()!=manifest.files['tokenizer.json']:
+            raise RerankerUnavailable('Reviewed passage tokenizer is missing or changed')
+        if version('tokenizers')!=manifest.runtime_versions['tokenizers']:raise RerankerUnavailable('Passage tokenizer version changed')
+        self.tokenizer=Tokenizer.from_file(str(path));self.tokenizer.no_truncation();self.tokenizer.no_padding()
+    def offsets(self,text):return self.tokenizer.encode(text,add_special_tokens=False).offsets
+    def pair_tokens(self,q,p):return len(self.tokenizer.encode(q,p,add_special_tokens=True).ids)
+
+
+def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_manifest=None,encoder=None,floor=None,calibration=None,only_method=None,passage_tokenizer=None,timing_repeats=1):
     label_hash=validate(labels);snapshot=Path(snapshot).resolve()
     if Path(str(snapshot)+'-wal').exists() and Path(str(snapshot)+'-wal').stat().st_size:raise ValueError('Provide a checkpointed frozen SQLite backup, not an active WAL database')
     def file_hash():
         with snapshot.open('rb') as f:return __import__('hashlib').file_digest(f,'sha256').hexdigest()
     original_hash=file_hash()
     manifest=RerankerManifest.model_validate(manifest)
-    protocol={'implementation_digest':implementation_digest(),'manifest_digest':manifest.digest,'embedding_manifest':digest(embedding_manifest) if embedding_manifest else None,'floor':floor,'policy':'exact-channel-anchors-v1','limits':RerankingControl(mode='shadow',manifest=manifest).model_dump(exclude={'manifest'})}
+    if only_method is not None and only_method not in METHODS:raise ValueError('Choose one declared benchmark method')
+    if type(timing_repeats) is not int or not 1<=timing_repeats<=2001 or (only_method is None and timing_repeats!=1):raise ValueError('Repeats are bounded and only available for isolated timing')
+    protocol={'implementation_digest':implementation_digest(),'manifest_digest':manifest.digest,'embedding_manifest':digest(embedding_manifest) if embedding_manifest else None,'floor':floor,'policy':'exact-channel-anchors-v1','methods':list(METHODS),'limits':RerankingControl(mode='shadow',manifest=manifest).model_dump(exclude={'manifest'})}
     if labels['split']=='test':
         if not calibration or calibration['label_snapshot_hash']!=label_hash or calibration['snapshot_hash']!=original_hash or calibration['manifest_digest']!=manifest.digest or calibration['primary_base']!=labels['primary_base'] or calibration.get('scoring_protocol')!=protocol:
             raise ValueError('Freeze the development protocol before held-out evaluation')
-    rows=[];unavailable={};receipts=[];ceilings=[]
+    rows=[];unavailable={};receipts=[];ceilings=[];timings=[];preparation_fallbacks=[]
+    selected={only_method} if only_method else set(METHODS)
     with tempfile.TemporaryDirectory(prefix='saqr-native-rerank-') as folder,patch('socket.socket.connect',side_effect=AssertionError('Offline evaluation cannot connect')):
         target=Path(folder)/'frozen.db'
         with closing(sqlite3.connect(snapshot.as_uri()+'?mode=ro',uri=True)) as src,closing(sqlite3.connect(target)) as dest:src.backup(dest)
@@ -136,46 +163,71 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
         if case['status']=='stopped' or case_id not in directory._case_ids(actor,operate=True):raise PermissionError('Use an active permitted frozen case')
         index=SupplierIndex(db);_,scope=index.configuration();fixture=case['data_label']=='development_fixture'
         if (scope.category,scope.area,scope.language)!=('Marketing & Media','Dubai','en'):raise ValueError('Frozen scope is outside the reviewed English pilot')
-        scorer=scorer or local_reranker(manifest,deadline=monotonic()+5)
+        if (case['category'],case['jurisdiction'],case['language'])!=(scope.category,scope.area,scope.language):raise ValueError('Frozen case scope needs explicit pilot confirmation')
+        setup=perf_counter()
+        if selected & {'C_bm25_reranked','E_hybrid_reranked'}:scorer=scorer or local_reranker(manifest,deadline=monotonic()+5)
+        if selected & {'B_bm25_common','C_bm25_reranked','D_hybrid_common','E_hybrid_reranked'}:
+            passage_tokenizer=passage_tokenizer or scorer or PassageTokenizer(manifest)
         adapter=SupplierIndexAdapter(db,fixture=fixture)
         inventory={
             'internal_directory':lambda:directory.research_inventory(case_id=case_id,fixture=fixture,category=scope.category,area=scope.area),
             'public_index':lambda:adapter.inventory()}
         control=RerankingControl(mode='shadow',manifest=manifest)
         vector_control=RetrievalControl(mode='hybrid_shadow',manifest=embedding_manifest,min_similarity=floor) if embedding_manifest else None
-        if embedding_manifest:encoder=encoder or LocalEncoder(vector_control.manifest)
-        for q in labels['queries']:
-            if q['split']!=labels['split']:continue
+        if embedding_manifest and selected & {'D_hybrid_common','E_hybrid_reranked','W_window_lexical'}:encoder=encoder or LocalEncoder(vector_control.manifest)
+        model_setup_ms=(perf_counter()-setup)*1000
+        chosen=[q for q in labels['queries'] if q['split']==labels['split']]
+        if len(chosen)*timing_repeats>20000:raise ValueError('Finite timing sample allowance exceeded')
+        for sample_index,q in enumerate(chosen*timing_repeats):
+            query_start=perf_counter()
+            query_work=FrozenWork(db,actor,case_id)
             query_unavailable={}
-            ranking={m:{} for m in ('A_current_bm25','B_bm25_common','C_bm25_reranked','D_hybrid_common','E_hybrid_reranked')}
-            eligible={};candidates_by_base={base:{} for base in ('bm25','hybrid')}
+            ranking={m:{} for m in selected}
+            eligible={};inventories={};candidates_by_base={base:{} for base in ('bm25','hybrid')}
             for pool in POOLS:
-                items=inventory[pool]();eligible[pool]={labels['sources'][source_id(s)]['supplier_id'] for s in items}
+                items=inventory[pool]()
+                inventories[pool]=items
+                if any(source_id(s) not in labels['sources'] or labels['sources'][source_id(s)]['pool']!=pool for s in items):
+                    raise ValueError('Every eligible native source needs its original pool and supplier mapping')
+                eligible[pool]={labels['sources'][source_id(s)]['supplier_id'] for s in items}
                 lex=directory.research_sources(case_id,q['text'],category=scope.category,area=scope.area,limit=20) if pool=='internal_directory' else adapter.sources(index.search(q['text'],category=scope.category,area=scope.area,language=scope.language,fixture=fixture,limit=20))
-                ranking['A_current_bm25'][pool]=lex[:8] if pool=='internal_directory' else adapter.sources(index.search(q['text'],category=scope.category,area=scope.area,language=scope.language,fixture=fixture,limit=8),full_text=False)
+                if 'A_current_bm25' in selected:ranking['A_current_bm25'][pool]=lex[:8] if pool=='internal_directory' else adapter.sources(index.search(q['text'],category=scope.category,area=scope.area,language=scope.language,fixture=fixture,limit=8),full_text=False)
                 candidates_by_base['bm25'][pool]=source_candidates(lex,[],items)
+                if 'W_window_lexical' in selected and embedding_manifest:
+                    ranking['W_window_lexical'][pool]=window_lexical(db,items,encoder,q['text'])[:8]
+                elif 'W_window_lexical' in selected:
+                    query_unavailable[pool]='Window lexical control unavailable: no reviewed encoder supplied'
+                    unavailable[q['id']]=query_unavailable
+                if not selected & {'D_hybrid_common','E_hybrid_reranked'}:continue
                 try:
                     if not vector_control:raise ValueError('No reviewed frozen embedding manifest/cache supplied')
                     vectors=encoder.embed(encoder.windows(q['text'],limit=8)) if items else []
                     semantic,_=VectorIndex(db).rank(pool,items,vectors,encoder,vector_control,deadline=monotonic()+5) if items else ([],{})
                     candidates_by_base['hybrid'][pool]=source_candidates(lex,semantic,items)
+                except PermissionError:raise
                 except (ValueError,ImportError,OSError,RuntimeError) as exc:
                     query_unavailable[pool]='Hybrid unavailable: '+type(exc).__name__
                     unavailable[q['id']]=query_unavailable
             for base,left,right in (('bm25','B_bm25_common','C_bm25_reranked'),('hybrid','D_hybrid_common','E_hybrid_reranked')):
+                if not selected & {left,right}:continue
                 if base=='hybrid' and query_unavailable:continue
-                work=FrozenWork(db,actor,case_id);session=RerankingSession(control,deadline=monotonic()+5,scorer=scorer,work=work)
+                work=FrozenWork(db,actor,case_id)
+                session=RerankingSession(control,deadline=monotonic()+5,scorer=scorer,work=work) if right in selected else None
                 count=sum(bool(candidates_by_base[base][p]) for p in POOLS)
                 for pool in POOLS:
                     candidates=candidates_by_base[base][pool]
-                    try:ranking[left][pool]=prepared_base(q['text'],candidates,scorer,control)[:8]
-                    except RerankerUnavailable:ranking[left][pool]=candidates[:8]
+                    ranking.setdefault(left,{})
+                    try:ranking[left][pool]=prepared_base(q['text'],candidates,passage_tokenizer,control)[:8]
+                    except RerankerUnavailable as exc:
+                        ranking[left][pool]=candidates[:8]
+                        preparation_fallbacks.append({'query_id':q['id'],'base':base,'pool':pool,'reason':str(exc)})
                     positives={s for s,g in q['judgments'][pool].items() if g>0}&eligible[pool]
                     ceilings.append({'query_id':q['id'],'pool':pool,'base':base,'candidate_count':len(candidates),'recall_at_20':len({labels['sources'][source_id(s)]['supplier_id'] for s in candidates[:20]}&positives)/len(positives) if positives else None,'recall_at_upstream_40':len({labels['sources'][source_id(s)]['supplier_id'] for s in candidates[:40]}&positives)/len(positives) if positives else None})
+                    if session is None:continue
                     _,receipt=session.run(q['text'],candidates,ranking[left][pool],pool_count=count,fixture=fixture)
                     ranking[right][pool]=replay_ranked(candidates,receipt) if receipt['actual_stage']=='shadow' else ranking[left][pool]
                     receipts.append({'query_id':q['id'],'base':base,'pool':pool,'receipt':receipt})
-                    if labels['split']=='dev' and base==labels['primary_base']:
+                    if labels['split']=='dev' and base==labels['primary_base'] and only_method is None:
                         # Same scores/candidates; isolate ordering from winning-passage changes.
                         prepared=prepared_base(q['text'],candidates,scorer,control) if receipt['actual_stage']=='shadow' else ranking[left][pool]
                         originals={source_id(s):s for s in prepared}
@@ -183,6 +235,7 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
                         winners={source_id(s):s for s in replay_ranked(candidates,receipt,limit=20)} if receipt['actual_stage']=='shadow' else originals
                         ranking.setdefault('G_dev_passage_only',{})[pool]=[winners[source_id(s)] for s in prepared[:8]]
             for method,pools in ranking.items():
+                if only_method and method!=only_method:continue
                 if set(pools)!=set(POOLS):continue
                 # Reference A deliberately uses its legacy passage delivery.
                 if method=='A_current_bm25':
@@ -190,16 +243,23 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
                     context=select_passages(db,case_id,[{**s,'id':source_id(s)} for s in sources],q['text'])
                 else:sources,context=delivered(db,case_id,pools,q['text'])
                 evidence=q.get('evidence',[]);found=sum(any(source_id(s)==e['source_id'] and e['passage'] in s['text'] for s in context) for e in evidence)
-                rows.append({'query_id':q['id'],'family_id':q['family_id'],'method':method,'pools':{pool:metrics(pools[pool],q['judgments'][pool],labels['sources'],eligible[pool]) for pool in POOLS},'context_evidence_recall':found/len(evidence) if evidence else None,'tool_native_ids':[source_id(s) for s in sources],'context_native_ids':[source_id(s) for s in context]})
+                query_work.guard(candidates=inventories['internal_directory'])
+                elapsed=(perf_counter()-query_start)*1000
+                critical=[e['condition'] for e in evidence if e.get('critical') and not any(source_id(s)==e['source_id'] and e['passage'] in s['text'] for s in context)]
+                rows.append({'query_id':q['id'],'family_id':q['family_id'],'method':method,'pools':{pool:metrics(pools[pool],q['judgments'][pool],labels['sources'],eligible[pool]) for pool in POOLS},'diagnostics':{pool:delivery_diagnostics(pools[pool],[s for s in sources if bool(s.get('directory_record_id'))==(pool=='internal_directory')],[s for s in context if bool(s.get('directory_record_id'))==(pool=='internal_directory')],q['judgments'][pool],labels['sources'],eligible[pool]) for pool in POOLS},'critical_evidence_misses':critical,'context_evidence_recall':found/len(evidence) if evidence else None,'tool_native_ids':[source_id(s) for s in sources],'context_native_ids':[source_id(s) for s in context]})
+                if only_method:timings.append({'query_id':q['id'],'method':method,'pass_index':sample_index//len(chosen),'search_delivery_ms':elapsed})
         original_classes={case_id:case['data_label']}
     assert file_hash()==original_hash,'Original snapshot changed'
     differences={};baseline='B_bm25_common' if labels['primary_base']=='bm25' else 'D_hybrid_common';challenger='C_bm25_reranked' if labels['primary_base']=='bm25' else 'E_hybrid_reranked'
     for row in rows:
         if row['method']!=challenger:continue
-        other=next(x for x in rows if x['query_id']==row['query_id'] and x['method']==baseline)
+        other=next((x for x in rows if x['query_id']==row['query_id'] and x['method']==baseline),None)
+        if other is None:continue
         values=[row['pools'][p]['ndcg_at_8']-other['pools'][p]['ndcg_at_8'] for p in POOLS if row['pools'][p]['ndcg_at_8'] is not None and other['pools'][p]['ndcg_at_8'] is not None]
         if values:differences.setdefault(row['family_id'],[]).append(sum(values)/len(values))
-    return {'schema_version':'native-reranking-report-v1','scoring_protocol':protocol,'snapshot_hash':original_hash,'label_snapshot_hash':label_hash,'manifest_digest':manifest.digest,'primary_base':labels['primary_base'],'split':labels['split'],'rows':rows,'candidate_ceilings':ceilings,'receipts':receipts,'assessment':assess(labels,rows,receipts,unavailable),'primary_family_interval':clustered_interval(differences),'unavailable':unavailable,'independent_labels_verified':False,'native_classes_preserved':original_classes,'runtime_database_modified':False,'original_snapshot_unchanged':True,'network_calls':0,'language_model_calls':0,'promoted':False,'total_cost_aed':None,'limitations':['Independent labels, per-pool non-inferiority, critical evidence challenges and target latency/cost must be reviewed separately.','Incomplete judgments remain unknown; missing hybrid cache is not a successful hybrid arm.','Case/source dates, native IDs and real/fixture classes are retained; no production activation or relabelled live data.']}
+    assessment=assess(labels,rows,receipts,unavailable) if only_method is None else {'promoted':False,'gaps':['Isolated timing is not a quality comparison']}
+    benchmark=comparisons(labels,rows,receipts,unavailable) if only_method is None else {'promoted':False,'comparisons':{}}
+    return {'schema_version':'native-reranking-report-v1','scoring_protocol':protocol,'snapshot_hash':original_hash,'label_snapshot_hash':label_hash,'manifest_digest':manifest.digest,'primary_base':labels['primary_base'],'split':labels['split'],'rows':rows,'candidate_ceilings':ceilings,'receipts':receipts,'assessment':assessment,'benchmark':benchmark,'preparation_fallbacks':preparation_fallbacks,'isolated_method':only_method,'model_setup_ms':model_setup_ms,'isolated_query_timings':timings,'primary_family_interval':clustered_interval(differences),'unavailable':unavailable,'independent_labels_verified':False,'native_classes_preserved':original_classes,'runtime_database_modified':False,'original_snapshot_unchanged':True,'network_calls':0,'language_model_calls':0,'promoted':False,'total_cost_aed':None,'limitations':['Independent labels, per-pool non-inferiority, critical evidence challenges and target latency/cost must be reviewed separately.','Incomplete judgments remain unknown; missing hybrid cache is not a successful hybrid arm.','Case/source dates, native IDs and real/fixture classes are retained; no production activation or relabelled live data.','Isolated search timing excludes snapshot-copy/report work; model setup and full harness wall time are separate. Quality comparison timings are not per-method latency.']}
 
 
 def assess(labels,rows,receipts,unavailable):

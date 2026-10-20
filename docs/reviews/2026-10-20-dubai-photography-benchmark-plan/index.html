@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saqr · Dubai event photography benchmark plan</title>
+<style>
+:root{color-scheme:light;--canvas:#f3f0e8;--paper:#fbf9f4;--navy:#173b57;--wine:#742d3e;--ink:#2b2d2f;--muted:#6d6b67;--line:#d6d8d5;--gold:#89651f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.65 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--wine);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:4px}aside{position:fixed;inset:0 auto 0 0;width:226px;background:var(--paper);border-right:1px solid var(--line);padding:32px 23px;overflow:auto}.brand{font-size:21px;font-weight:700;color:var(--navy);text-decoration:none}.meta{font:11px/1.6 ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}nav{display:grid;gap:9px;margin-top:30px}nav a{font-size:13px;text-decoration:none;color:var(--navy);padding:4px 0}main{margin-left:226px;padding:40px 44px 72px;max-width:1250px}header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}h1{font-size:31px;line-height:1.15;letter-spacing:-.035em;margin:12px 0;color:var(--navy)}h2{font-size:21px;line-height:1.25;color:var(--navy);margin:0 0 15px}h3{font-size:15px;color:var(--navy);margin:19px 0 8px}p{max-width:85ch;margin:10px 0}.lead{font-size:16px;max-width:73ch}section{margin:34px 0;padding-top:8px}.state{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.state span{font:11px ui-monospace,monospace;border:1px solid var(--line);background:var(--paper);padding:7px 9px;border-radius:2px;color:var(--navy)}.panel{border:1px solid var(--line);background:var(--paper);padding:17px 19px;border-radius:2px}.attention{border-left:3px solid var(--gold)}table{border-collapse:collapse;width:100%;font-size:13px;background:var(--paper);margin:14px 0}th,td{vertical-align:top;text-align:left;padding:11px 13px;border:1px solid var(--line)}th{color:var(--navy);font-size:11px;text-transform:uppercase;letter-spacing:.035em}th:first-child{width:23%}code{font:12px ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere}pre{padding:16px 18px;background:var(--paper);border:1px solid var(--line);font:12px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.quiet{font-size:12px;color:var(--muted)}ol,ul{padding-left:22px}li{padding:4px 0}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;color:var(--navy);font-weight:600}footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<aside>
+  <a class="brand" href="#decision">Saqr</a>
+  <p class="meta">Benchmark proposal<br>20 October 2026</p>
+  <nav aria-label="Plan contents">
+    <a href="#decision">01 · What we will compare</a>
+    <a href="#data">02 · What Moe provides</a>
+    <a href="#execution">03 · Five stages</a>
+    <a href="#success">04 · What counts as better</a>
+    <a href="#changes">05 · Changes and gaps</a>
+  </nav>
+</aside>
+<main>
+<header>
+  <p class="meta">Event photography · Dubai · English retrieval pilot</p>
+  <h1>Does the extra search machinery<br>find better supplier evidence?</h1>
+  <p class="lead">Compare keyword search, keyword plus vector search, and the same hybrid results reordered by TinyBERT. Use identical permitted evidence, real buying needs and independent human judgments.</p>
+  <div class="state"><span>BM25 default</span><span>Reranking off</span><span>Live operations disabled</span><span>Plan only · no experiment run</span></div>
+</header>
+
+<section id="decision">
+  <h2>01 · One collection, three main comparisons</h2>
+  <p><strong>TinyBERT is a second step.</strong> It scores the candidates that a search already found. It cannot discover a supplier missing from our collection or rescue evidence outside its candidate allowance. This follows the standard <a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">retrieve, then rerank pattern</a>.</p>
+  <table><thead><tr><th>Comparison</th><th>What happens</th><th>Question answered</th></tr></thead><tbody>
+    <tr><td><strong>BM25</strong></td><td>Search the permitted saved supplier text using words. Use common passage delivery for the fair comparison.</td><td>What does the simpler system already find?</td></tr>
+    <tr><td><strong>Hybrid</strong></td><td>Combine BM25 and the pinned local vector encoder using the existing fixed rank fusion.</td><td>Do meaning-based matches recover useful suppliers that word matching misses?</td></tr>
+    <tr><td><strong>Hybrid + TinyBERT</strong></td><td>Use exactly the hybrid candidate set; score the bounded original passages with the approved local TinyBERT manifest.</td><td>Does the extra scoring put better evidence earlier without losing important facts?</td></tr>
+  </tbody></table>
+  <p>Retain three controls: current application BM25 with its existing passage delivery; BM25 + TinyBERT; and a stronger word-search control using the same text windows as vectors. The second control tests whether hybrid is needed at all. Development-only order/passages controls distinguish a better order from better excerpts. Do not select a winning comparison after seeing the held-out answers.</p>
+  <pre>One permitted, frozen evidence collection
+             │
+             ├── BM25 ──────────────────────── compare
+             ├── BM25 + vectors ───────────── compare
+             │          └── TinyBERT reorder ─ compare
+             └── Matched word-search controls
+
+Same request · same access · same source dates · same result limits
+             ↓
+Independent judgments + evidence retained + complete time and cost
+             ↓
+Keep BM25 / gather more evidence / recommend a separate promotion review</pre>
+  <p class="quiet">Existing bounds stay fixed: 20 candidates per channel; 20 sources per collection enter reranking, at most two passage anchors each, 80 pairs across both collections, batches of eight; eight document/record results per collection, six tool sources and five default model passages. Eight pages can represent fewer than eight suppliers. We report both.</p>
+</section>
+
+<section id="data">
+  <h2>02 · Exactly what Moe needs to provide</h2>
+  <div class="panel"><strong>Start small:</strong> five real or faithfully reconstructed buying requests, 15–20 suppliers you already know, the saved evidence you are permitted to reuse, and one person who can judge relevance. An existing file is enough; preparing all 157 directory fields is unnecessary. This starter diagnoses gaps; it cannot justify promotion.</div>
+  <h3>A. Buying requests · one row per actual need</h3>
+  <table><thead><tr><th>Header</th><th>What to supply</th><th>Example or rule</th></tr></thead><tbody>
+    <tr><td><code>request_id, original_request, request_origin</code></td><td>Your wording and whether this is an actual historical need, a reconstructed need, or a designed challenge.</td><td>Do not relabel an invented brief as a real customer request.</td></tr>
+    <tr><td><code>event_type, location, event_date, coverage_hours</code></td><td>Conference, launch, awards, exhibition or other event; Dubai venue/area; date and hours if known.</td><td>Unknown stays blank. Exact date availability is normally a supplier question.</td></tr>
+    <tr><td><code>required_services, deliverables, turnaround</code></td><td>Photographer count, type of photos, edited files, deadlines and any other actual need.</td><td>Two photographers; edited gallery; ten selected images by the next morning.</td></tr>
+    <tr><td><code>budget_aed, must_haves, exclusions</code></td><td>Budget if known; essential conditions; explicit exclusions.</td><td>No video-only suppliers. An absent quote does not establish affordability.</td></tr>
+    <tr><td><code>known_good_suppliers, known_bad_fits, reasons</code></td><td>Examples with supporting reasons, if you know them.</td><td>Useful reference leads, not the complete answer set or automatic relevance labels.</td></tr>
+  </tbody></table>
+  <h3>B. Suppliers · one row per distinct company</h3>
+  <table><thead><tr><th>Header</th><th>What to supply</th></tr></thead><tbody>
+    <tr><td><code>supplier_id, supplier_name, website, aliases</code></td><td>Name, website if known, and other names. I can assign stable IDs and propose duplicates for your review.</td></tr>
+    <tr><td><code>services, areas_served</code></td><td>What they do and where they work, with supporting evidence. Being based elsewhere in the UAE does not rule out serving Dubai.</td></tr>
+    <tr><td><code>relationship_status, relationship_basis, last_verified</code></td><td>Confirmed by you / used before / lead only; why; last known check. These describe your history, not blanket current qualification.</td></tr>
+    <tr><td><code>evidence_refs, relevant_notes</code></td><td>Links to saved evidence and factual notes. Include uncertain or negative experience with its date and source.</td></tr>
+    <tr><td><code>reuse_scope, owner_or_source_case</code></td><td>Whether this can be reused, by whom and for which case. Application access grants remain authoritative.</td></tr>
+  </tbody></table>
+  <h3>C. Evidence · one row per saved source or record</h3>
+  <table><thead><tr><th>Header</th><th>What to supply</th></tr></thead><tbody>
+    <tr><td><code>evidence_id, supplier_id, evidence_type</code></td><td>Website text, portfolio caption, directory record, saved quote, past assignment, feedback or another supported source. Keep each original type and source.</td></tr>
+    <tr><td><code>saved_file_or_record, original_url_or_reference</code></td><td>Actual saved text/document/record plus its original locator. A URL alone is a lead; it is not an offline evidence collection.</td></tr>
+    <tr><td><code>source_observed_at, captured_at, valid_until</code></td><td>Source date, capture date and expiry when known. They are different facts. Do not infer an unknown source date from a file timestamp.</td></tr>
+    <tr><td><code>reuse_basis, source_profile_id, access_scope, data_class</code></td><td>Permission basis and any existing native source profile, access binding and real/fixture class. I resolve these against the app rather than invent permissions.</td></tr>
+    <tr><td><code>condition_supported, exact_excerpt, limitations</code></td><td>What the original evidence actually supports. I can extract proposed passages; a human validates them. Do not paste my explanatory text into supplier evidence.</td></tr>
+  </tbody></table>
+  <p>Existing public-index evidence can be reused only under its current reviewed permission. Missing public evidence is a collection gap. With live operations disabled, we use supplied saved evidence or stop that part of the test. No automatic fetching, Tavily, Brave, manual archive selection, model download or supplier contact is part of this benchmark.</p>
+  <p>Text retrieval cannot independently judge the visual quality of a photo gallery. Supply existing factual portfolio descriptions or separately identified human notes if relevant. We do not pass human benchmark judgments into the searchable text.</p>
+  <h3>D. Human review · judgments made after the evidence is assembled</h3>
+  <pre>request_id | supplier_id | pool | relevance_0_to_3 | supporting_evidence_refs
+condition_key | supported_unknown_or_contradicted | exact_excerpt | reason
+reviewer_id | reviewed_at | disagreement_resolution</pre>
+  <p><strong>3:</strong> strong supported research lead. <strong>2:</strong> relevant lead with material questions. <strong>1:</strong> marginal lead worth limited follow-up. <strong>0:</strong> reviewed evidence establishes an irrelevant or unsuitable match for this request. Missing evidence or an unreviewed supplier remains <strong>unknown</strong>, not zero. Even grade 3 does not mean qualified, available or affordable.</p>
+  <p>The reviewer sees the request and original evidence in randomized order, with search method, model score and output rank hidden. A second reviewer checks a preselected random 20% plus every critical case and disagreement. Keep original ratings and adjudication. You may supply domain expertise; independent means independent of implementing/tuning the search, with any prior supplier relationship recorded.</p>
+  <h3>E. Practical limits · a short note is enough</h3>
+  <p>Name the intended computer/server, expected collection size, expected simultaneous searches, acceptable waiting time, review-time budget and who may see private evidence. I will measure indexing, rebuild, CPU, RAM, disk, query latency and fallback costs. Unpriced resources remain unknown rather than zero.</p>
+</section>
+
+<section id="execution">
+  <h2>03 · Five bounded stages</h2>
+  <ol>
+    <li><strong>Validate the starter.</strong> Map five briefs and 15–20 known suppliers to existing records; review duplicates, source permissions and exact condition support. Confirm the grade rubric on a small development-only sample. Reuse the existing eight directory sections. Deliver a data-gap list and measured review effort.</li>
+    <li><strong>Build and freeze the benchmark.</strong> Target about 100 distinct suppliers, including relevant suppliers and realistic distractors. Use authentic needs where available; label constructed challenges honestly. Target 20 development and 30 untouched test request families. Original request plus two paraphrases gives 150 queries, not 150 independent needs. Keep near-duplicate needs and their paraphrases in one split. Freeze native access, source dates, IDs, hashes and the evaluation time policy; expired evidence cannot be made current for the test.</li>
+    <li><strong>Judge independently and lock the protocol.</strong> For a roughly 100-supplier pilot, prefer reviewing every eligible supplier per family: approximately 5,000 primary supplier judgments before paraphrases, plus second review and evidence labels. Derive paraphrase labels only after a reviewer confirms identical meaning. If we judge only pooled candidates, include outputs from every method, known positives and sampled nonretrieved suppliers; report recall only within that judged set. Use development data to choose one similarity floor. Predeclare hybrid versus matched BM25, and hybrid + TinyBERT versus unchanged hybrid, with BM25 + TinyBERT secondary. Freeze code, artifacts, windows, limits, metrics and costs before test access.</li>
+    <li><strong>Run offline quality and separate timing trials.</strong> Use permitted native frozen database copies, real document embeddings and pinned local models. Keep public and private results separate and preserve case grants. Run all fixed methods on identical requests without a language model. Count unavailable/fallback runs, unjudged suppliers, candidate misses and lost evidence. Time one arm at a time in randomized or counterbalanced order with stated warmup and repeated-query procedures. Proposed minimum timing sample: 200 warm executions per arm plus ten fresh-process starts on the intended host; retain every sample, including setup outliers. State operating-system cache conditions rather than calling every fresh process a cold machine. Test single-user and the declared expected concurrency separately. Include model loading, locks, source checks and late results.</li>
+    <li><strong>Publish a decision report.</strong> Show paired per-family gains and uncertainty, both collections, distinct suppliers, source coverage, actual delivered passages and complete costs. Separate failures of collection, retrieval, ordering and evidence delivery. Recommend keep BM25, gather more data, or review a bounded promotion. No report changes application configuration or opens live operations.</li>
+  </ol>
+  <p>Families are distinct buying needs, not different wording or merely different dates for the same need. If we cannot obtain enough independent needs or positives in both collections, the result is exploratory or limited to the measured collection. We do not manufacture independence to satisfy a counter. This remains separate from the formal ACC experiment.</p>
+  <p class="quiet">The test-label custodian holds the sealed full package and runs the frozen evaluator. Its current calibration hashes the complete label package; that hash check alone is not proof that developers never saw test labels. Record custody and access. No floor, model, query rewrite or rubric change after the test is opened; a follow-up needs a newly declared test.</p>
+  <p>The shared-collection, human-judgment and pooled-review structure follows <a href="https://trec.nist.gov/howto.html">NIST TREC evaluation practice</a>. Our supplier counts, review sample and acceptance thresholds are Saqr design choices, not NIST standards.</p>
+</section>
+
+<section id="success">
+  <h2>04 · What counts as better</h2>
+  <table><thead><tr><th>Measure</th><th>Plain meaning</th><th>Predeclared rule</th></tr></thead><tbody>
+    <tr><td>Hybrid retrieval gain</td><td>More independently judged useful suppliers survive the existing result cutoff.</td><td>Existing proposed gate: at least +0.05 absolute recall versus the stronger matched lexical control, with a positive lower paired family-clustered 95% confidence bound; no collection-level recall or ranking regression, precision loss no worse than 0.02.</td></tr>
+    <tr><td>TinyBERT ordering gain</td><td>Better-supported suppliers appear earlier.</td><td>Existing proposed gate: at least +0.03 absolute nDCG on its 0–1 scale versus unchanged hybrid, with a positive lower paired 95% bound. No ranking regression in either collection. Recall/precision lower-bound losses no worse than 0.01 versus its matched base.</td></tr>
+    <tr><td>Exact evidence retained</td><td>The selected excerpts still contain needed facts and warnings.</td><td>No loss of condition-linked evidence in the actual five-passage context, and zero critical identity, negation, service-area, source-authority, freshness or access regression.</td></tr>
+    <tr><td>Latency and cost</td><td>Benefits arrive within an acceptable wait and resource budget.</td><td>Existing proposed targets: added warm scoring p95 ≤250 ms; complete checkpoint p95 ≤1 second on declared target hardware. Report cold loads, maxima, timeouts, fallbacks, full saved-action time and costs separately. The one-second stage fence is cooperative, not hard cancellation.</td></tr>
+    <tr><td>Trustworthy comparison</td><td>We know what was judged and what could not be tested.</td><td>No unjudged evaluated top results, adequate independent families, both collections separately assessed, no private access bypass and complete failure accounting. Missing data or wide intervals means inconclusive, not passed.</td></tr>
+  </tbody></table>
+  <p><strong>Important denominator:</strong> existing “@8” metrics cut off at eight documents or records, then group by supplier. They do not guarantee eight distinct companies. Preserve those baseline metrics, add explicitly named supplier/count and evidence-delivery diagnostics, and never rename a changed metric as the old one. Recall refers to judged positives in the permitted frozen collection, not every photography supplier in Dubai.</p>
+  <p>Critical cases include a video-only business repeating “event photography”; Dubai mentioned without proof of service there; a dated quote presented as current pricing; an otherwise relevant supplier whose availability is unknown; duplicated brands/pages; contradictory scope; exact company identifiers; and withdrawn private access. Keep deliberately constructed stress tests separate from the real-request quality estimate.</p>
+  <p>No retrieval-only result establishes generated-answer grounding, current supplier qualification, complete market coverage or live readiness. Those remain separate gates. TinyBERT’s earlier authored fixture lost ranking quality; a faster model has not earned promotion.</p>
+</section>
+
+<section id="changes">
+  <h2>05 · Exact implementation boundary</h2>
+  <p><strong>Before:</strong> the native evaluator supports five main/control arms and engineering probes, but no independent real supplier benchmark has been supplied. The older standalone hybrid harness imports data as development fixtures; it must not relabel real evidence for this benchmark.</p>
+  <p><strong>After, if approved:</strong> use native-preserving real evidence for every arm, add the missing equal-window lexical control and paired comparison reports, and record independent labels plus target-host performance. Runtime behavior remains unchanged.</p>
+  <pre>evaluations/research/reranking.py        [evaluation-only extension]
+  + same native eligible inventory → equal-window lexical control
+  + hybrid vs stronger lexical paired report
+  + TinyBERT vs fixed hybrid paired report
+  + judged coverage, distinct suppliers, cutoffs and delivery losses
+
+tests/unit/test_reranking_evaluation.py [focused verification]
+  + real classes/access/dates preserved; matched input; split isolation
+  + no unjudged=negative; fallback and zero-positive accounting
+
+new benchmark protocol/review          [sanitized metadata only]
+private corpus, labels, snapshots      [outside Git]
+
+runtime config / default / live flags  [no change]
+weights / provider / dependency pins   [no change]</pre>
+  <table><thead><tr><th>Representation</th><th>Required synchronization</th></tr></thead><tbody>
+    <tr><td>Evaluation code, focused tests, research README</td><td>Document the native real-data path, exact comparisons, custody, score definitions, failure accounting and reproducible commands.</td></tr>
+    <tr><td>Architecture, current TinyBERT review, four research/team concept views</td><td>Update measured benchmark status and actual results once run. No claims of benefit before independent review; preserve the other eight concept views and concurrent edits.</td></tr>
+    <tr><td>New benchmark report and approval record</td><td>Freeze approved protocol, scope/exclusions, hashes, method identities and sanitized aggregate evidence. Preserve before versions for any changed repository files.</td></tr>
+    <tr><td>Private benchmark workspace</td><td>Store native backup, original evidence, label provenance, full judgments, calibration and per-source reports outside Git under existing access rules.</td></tr>
+    <tr><td>Runtime and locked references</td><td>No changes. No activation, new model, training, hosted service, acquisition, correspondence or proposal revision.</td></tr>
+  </tbody></table>
+  <p class="panel attention"><strong>Current bottleneck:</strong> the data and judgment effort, not another model. Start with your existing records. Do not hand-select only five excellent companies and call the result a search benchmark. Measure realistic wrong matches and missing evidence too. Full 100-supplier × 50-family review is substantial; measure the starter’s minutes per judgment before committing a review budget.</p>
+  <p class="quiet">Repository sources inspected: <a href="../../../evaluations/research/reranking.py">native evaluator</a>, <a href="../../../evaluations/research/hybrid_search.py">hybrid evaluator and metrics</a>, <a href="../../../evaluations/research/reranking_label_schema.json">native labels</a>, <a href="../../../evaluations/research/README.md">evaluation guide</a>, <a href="../../../config/retrieval.example.json">encoder manifest</a>, <a href="../../../config/reranking-tinybert.example.json">TinyBERT manifest</a>, and <a href="../2026-10-20-tinybert-offline-candidate/index.html">current candidate review</a>.</p>
+</section>
+<footer>Separate planning artifact. No product code, dataset, runtime setting or locked proposal was changed. No live research or benchmark execution occurred.</footer>
+</main>
+</body>
+</html>

@@ -155,4 +155,7 @@ This explicit approval supersedes earlier reranking exclusions only for the boun
 
 - TinyBERT follow-up audit, 20 October: frozen evaluation must recheck every private scoring candidate and its dependencies for time-only expiry in a fresh native snapshot before diagnostic/result publication, including unselected records. Cap its SQLite waits at 50 ms or remaining stage time and propagate the deadline into batch reservations. The shared snapshot test retains its original baseline and exact named successor versions; exclude only generated `__pycache__/*.pyc`, never arbitrary source drift. Evidence: `docs/governance/implementation/reranking-tinybert-audit-2026-10-20/`. BM25/default-off/live-disabled and all source/qualification controls remain unchanged.
 
+
+Offline Dubai event-photography benchmark tools, 20 October: preserve native source classes/rights/dates in private copies; independent unknowns are never negative labels; current document-cutoff scores remain unchanged alongside distinct-supplier and exact-evidence diagnostics. Blinded pack custody and manual conflict resolution remain inspectable. Isolate timing methods and retain first-load, fallback, failure and total-deadline evidence. Preparation is not app import or source authority, and reports cannot promote. Current tools/data gaps: `docs/reviews/2026-10-20-dubai-photography-benchmark-tools/index.html`. BM25 default, reranking off, all live controls disabled.
+
 <!-- reranking-implementation-2026-10-19:end -->

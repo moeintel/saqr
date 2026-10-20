@@ -1,0 +1,548 @@
+{
+  "status": "passed",
+  "fixture": true,
+  "independent_labels": false,
+  "real_supplier_quality_proven": false,
+  "native_methods": [
+    "A_current_bm25",
+    "B_bm25_common",
+    "C_bm25_reranked",
+    "D_hybrid_common",
+    "E_hybrid_reranked",
+    "W_window_lexical"
+  ],
+  "both_pools": true,
+  "native_classes_preserved": {
+    "case_f6d4cd31a5ca47de": "development_fixture"
+  },
+  "snapshot_unchanged": true,
+  "benchmark_comparisons": {
+    "comparisons": {
+      "hybrid_vs_bm25": {
+        "base": "B_bm25_common",
+        "candidate": "D_hybrid_common",
+        "metric": "supplier_recall_at_8",
+        "per_pool": {
+          "internal_directory": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          },
+          "public_index": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          }
+        },
+        "equal_pool_family_macro_delta": 0.0,
+        "paired_family_interval_95": [
+          0.0,
+          0.0
+        ],
+        "families": 1,
+        "unavailable_query_pools": [],
+        "secondary_metrics": {
+          "supplier_recall_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "D_hybrid_common",
+            "metric": "supplier_recall_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "supplier_precision_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "D_hybrid_common",
+            "metric": "supplier_precision_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "ndcg_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "D_hybrid_common",
+            "metric": "ndcg_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          }
+        },
+        "minimum_absolute_gain": 0.05,
+        "gaps": [
+          "Need 30 independent held-out families with both collections judged",
+          "Ranking/retrieval gain and confidence target not established"
+        ],
+        "promoted": false
+      },
+      "hybrid_vs_window_lexical": {
+        "base": "W_window_lexical",
+        "candidate": "D_hybrid_common",
+        "metric": "supplier_recall_at_8",
+        "per_pool": {
+          "internal_directory": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          },
+          "public_index": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          }
+        },
+        "equal_pool_family_macro_delta": 0.0,
+        "paired_family_interval_95": [
+          0.0,
+          0.0
+        ],
+        "families": 1,
+        "unavailable_query_pools": [],
+        "secondary_metrics": {
+          "supplier_recall_at_8": {
+            "base": "W_window_lexical",
+            "candidate": "D_hybrid_common",
+            "metric": "supplier_recall_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "supplier_precision_at_8": {
+            "base": "W_window_lexical",
+            "candidate": "D_hybrid_common",
+            "metric": "supplier_precision_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "ndcg_at_8": {
+            "base": "W_window_lexical",
+            "candidate": "D_hybrid_common",
+            "metric": "ndcg_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          }
+        },
+        "minimum_absolute_gain": 0.05,
+        "gaps": [
+          "Need 30 independent held-out families with both collections judged",
+          "Ranking/retrieval gain and confidence target not established"
+        ],
+        "promoted": false
+      },
+      "tinybert_vs_hybrid": {
+        "base": "D_hybrid_common",
+        "candidate": "E_hybrid_reranked",
+        "metric": "ndcg_at_8",
+        "per_pool": {
+          "internal_directory": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          },
+          "public_index": {
+            "family_macro_delta": 0.16600876760185124,
+            "paired_family_interval_95": [
+              0.16600876760185124,
+              0.16600876760185124
+            ],
+            "families": 1
+          }
+        },
+        "equal_pool_family_macro_delta": 0.08300438380092562,
+        "paired_family_interval_95": [
+          0.08300438380092562,
+          0.08300438380092562
+        ],
+        "families": 1,
+        "unavailable_query_pools": [],
+        "secondary_metrics": {
+          "supplier_recall_at_8": {
+            "base": "D_hybrid_common",
+            "candidate": "E_hybrid_reranked",
+            "metric": "supplier_recall_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "supplier_precision_at_8": {
+            "base": "D_hybrid_common",
+            "candidate": "E_hybrid_reranked",
+            "metric": "supplier_precision_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "ndcg_at_8": {
+            "base": "D_hybrid_common",
+            "candidate": "E_hybrid_reranked",
+            "metric": "ndcg_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.16600876760185124,
+                "paired_family_interval_95": [
+                  0.16600876760185124,
+                  0.16600876760185124
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.08300438380092562,
+            "paired_family_interval_95": [
+              0.08300438380092562,
+              0.08300438380092562
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          }
+        },
+        "minimum_absolute_gain": 0.03,
+        "gaps": [
+          "Need 30 independent held-out families with both collections judged"
+        ],
+        "promoted": false
+      },
+      "bm25_reranking_control": {
+        "base": "B_bm25_common",
+        "candidate": "C_bm25_reranked",
+        "metric": "ndcg_at_8",
+        "per_pool": {
+          "internal_directory": {
+            "family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1
+          },
+          "public_index": {
+            "family_macro_delta": 0.16600876760185124,
+            "paired_family_interval_95": [
+              0.16600876760185124,
+              0.16600876760185124
+            ],
+            "families": 1
+          }
+        },
+        "equal_pool_family_macro_delta": 0.08300438380092562,
+        "paired_family_interval_95": [
+          0.08300438380092562,
+          0.08300438380092562
+        ],
+        "families": 1,
+        "unavailable_query_pools": [],
+        "secondary_metrics": {
+          "supplier_recall_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "C_bm25_reranked",
+            "metric": "supplier_recall_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "supplier_precision_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "C_bm25_reranked",
+            "metric": "supplier_precision_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.0,
+            "paired_family_interval_95": [
+              0.0,
+              0.0
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          },
+          "ndcg_at_8": {
+            "base": "B_bm25_common",
+            "candidate": "C_bm25_reranked",
+            "metric": "ndcg_at_8",
+            "per_pool": {
+              "internal_directory": {
+                "family_macro_delta": 0.0,
+                "paired_family_interval_95": [
+                  0.0,
+                  0.0
+                ],
+                "families": 1
+              },
+              "public_index": {
+                "family_macro_delta": 0.16600876760185124,
+                "paired_family_interval_95": [
+                  0.16600876760185124,
+                  0.16600876760185124
+                ],
+                "families": 1
+              }
+            },
+            "equal_pool_family_macro_delta": 0.08300438380092562,
+            "paired_family_interval_95": [
+              0.08300438380092562,
+              0.08300438380092562
+            ],
+            "families": 1,
+            "unavailable_query_pools": []
+          }
+        },
+        "minimum_absolute_gain": 0.03,
+        "gaps": [
+          "Need 30 independent held-out families with both collections judged"
+        ],
+        "promoted": false
+      }
+    },
+    "unavailable": {},
+    "fallback_collections": 0,
+    "judgment_provenance_verified": false,
+    "promoted": false,
+    "remaining_external_gates": [
+      "Independent label custody and review",
+      "Target latency and full costs",
+      "Critical access/freshness challenges",
+      "Separate promotion approval"
+    ]
+  },
+  "blinded_review_items": 10,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "runtime_activated": false,
+  "promoted": false
+}

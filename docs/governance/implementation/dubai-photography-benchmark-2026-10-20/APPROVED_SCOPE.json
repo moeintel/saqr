@@ -1,0 +1,24 @@
+{
+  "approval": "User approved benchmark tools/templates and read-only existing data inventory, 20 October 2026",
+  "before_hashes": {
+    "evaluations/research/reranking.py": "ae38486c45581487a61a21542fa12407727e18d109d863e02dc0512fcaa16090",
+    "evaluations/research/README.md": "fcc3df926c9848d3aac4c3af90dc02a50799ceaeac7db7293504d7bb150adf0c",
+    "docs/architecture.md": "99c1bcc64d274c1d5fbe5cada0bd7ddf960665c6b36252940b1061c6df825de2",
+    "five-agents-concepts.html": "29f2a0849ea680bb9d6fd6e8ce9c5ad4cac7f7e9571ded061f0153d440a8e50f",
+    "AGENTS.md": "8e6d3b18ee33a37780850f64eba2efa0cac1155eace9b79469e5f68d4321ffdb"
+  },
+  "plan_sha256": "6bf2e89be7c42ffe5575dff9fbb5f67774d45effe30a2e510c7fa446a5926c6e",
+  "includes": [
+    "native real-data lexical/hybrid/TinyBERT comparison tools",
+    "preparation templates, validation, blinded review and isolated timing",
+    "read-only supplier-data inventory and gaps",
+    "required documentation and four research/team concept views"
+  ],
+  "excludes": [
+    "runtime/default changes",
+    "live acquisition/model/mail/purchases",
+    "proposal or brand changes",
+    "other agent work",
+    "promotion or real quality claims without independent labels"
+  ]
+}

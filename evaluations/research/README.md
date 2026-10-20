@@ -99,3 +99,33 @@ The approved TinyBERT candidate uses `config/reranking-tinybert.example.json` wi
 The TinyBERT audit fixes frozen evaluation time-only candidate/dependency expiry outside stale snapshots and bounds guard/checkpoint SQLite waits. Development calibration must be re-frozen because the implementation digest changes; the new authored dev/test reports are engineering evidence only and still show regression/missing independent labels. Use probes in `docs/governance/implementation/reranking-tinybert-audit-2026-10-20/`. The shared snapshot baseline remains immutable; exact reviewed successors and generated-cache exclusions live in the audit receipt/test helper. No blanket source exemption, rebaselining from the live tree, quality promotion or live activation is allowed.
 
 <!-- reranking-implementation-2026-10-19:end -->
+
+## Real Dubai photography benchmark tools · approved 20 October 2026
+
+Use `benchmark.py` for **init → check → labels → explicit native snapshot → reviews → apply-reviews**. All preparation/intake/review/real reports live outside every Git checkout. Files are created without overwriting existing data. These commands start no application, crawl, model download, import or supplier contact. Native records/source profiles and actual case grants must already support reuse; template names/permissions grant nothing. The current inventory is a local owner metadata review, not a case-reuse authorization.
+
+`benchmark-templates/intake.json` is empty; `field-guide.json` gives every input header, null/grade/date semantics and row shapes; `protocol.json` records the future freeze, custody, targets and operating assumptions. No initial supplier, human grade or configuration is invented. `labels` compiles a **draft**, leaves unknown grades absent and provenance false, and must be checked against native source IDs. `reviews` randomizes every eligible supplier for each request using original native sources, without methods/ranks/scores or existing grades. Keep the separate custodian key private. `apply-reviews` binds request/source hashes, requires reviewer/date/reason for grades, validates exact evidence and refuses conflicting ratings. Retain both original reviews and a human adjudication. A declared independence flag is never verification.
+
+The current `reranking.py` evaluator retains its original A–E arms and adds **W_window_lexical**, using the same reviewed encoder token windows on the native permitted inventory. It does not import real evidence through the older fixture harness. Paired reports include D versus B and W, E versus D and the secondary C versus B; no post-test winner selection. Existing document-cutoff metrics stay intact. New diagnostics expose duplicate supplier slots, fully judged eligible denominators, tool/context losses and missing exact critical facts. No matches never means no suppliers exist. Missing native caches remain unavailable, not successful hybrid. Existing explicit finite `EmbeddingBuilds` work must prepare reviewed caches before the final freeze; no benchmark query builds them.
+
+```bash
+uv run python ../evaluations/research/benchmark.py init --workspace /private/benchmark
+uv run python ../evaluations/research/benchmark.py check --intake /private/benchmark/intake.json --output /private/benchmark/gaps.json
+uv run python ../evaluations/research/benchmark.py labels --intake /private/benchmark/intake.json --output /private/benchmark/labels-draft.json
+uv run python ../evaluations/research/benchmark.py inventory --database /path/to/current.db --output /private/inventory.json
+uv run python ../evaluations/research/benchmark.py snapshot --database /path/to/current.db --output /private/frozen.db
+uv run python ../evaluations/research/benchmark.py reviews --snapshot /private/frozen.db --labels /private/benchmark/labels-draft.json --case-id CASE --actor OPERATOR --workspace /private/review
+uv run python ../evaluations/research/benchmark.py apply-reviews --reviews /private/review/review-pack.json --key /private/review/custodian-key.json --labels /private/benchmark/labels-draft.json --output /private/labels-reviewed.json
+```
+
+Use the native calibration/test commands above with the pinned `config/reranking-tinybert.example.json` and the same final snapshot. The custodian holds the full sealed label package: calibration currently hashes all label bytes but executes only development requests. A checksum is not proof that developers never saw test answers. Changes to code/corpus/config/labels invalidate calibration. Original source dates/unknowns and real/fixture classes cannot be relabelled to make the comparison work. A stopped/unconfirmed case or nonexistent source mapping needs review first.
+
+Separate timing, using **development requests only**, existing native cache and already provisioned model roots:
+
+```bash
+uv run python ../evaluations/research/benchmark_timing.py --snapshot /private/frozen.db --labels /private/labels-dev.json --case-id CASE --actor OPERATOR --manifest ../config/reranking-tinybert.example.json --embedding-manifest ../config/retrieval.example.json --floor REVIEWED_DEV_FLOOR --executions 200 --fresh-processes 10 --seconds 600 --output /private/timing.json
+```
+
+One process executes one arm. Fixed randomized process order, unchanged two-thread models, explicit first pass, same native copy/cache across repeated warm passes, raw per-query samples and setup/full harness wall times are retained. Whole-pool fallbacks/unavailable attempts and process timeouts remain visible; uncertain interrupted work is not retried. Missing or failed samples cannot pass latency. A fresh process is not necessarily a cold machine. This is search/passage-delivery timing, not complete application saved-action latency; target concurrency/deployment, full source acquisition, reviewer effort and infrastructure costs remain separate. The report never promotes anything.
+
+The current app has only demo directory/public-index data, one historical proposal with a photography line item and one incomplete photography request. Those are leads, not a ready real benchmark. See [current implementation and exact missing data](../../docs/reviews/2026-10-20-dubai-photography-benchmark-tools/index.html). BM25 default, reranking off, live operations disabled. Formal ACC protocol and locked Master status remain unchanged.

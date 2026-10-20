@@ -1,0 +1,87 @@
+{
+  "files": {
+    "evaluations/research/reranking.py": {
+      "before": "ae38486c45581487a61a21542fa12407727e18d109d863e02dc0512fcaa16090",
+      "after": "a03f6e86e7ae905aa940348b090b31fe9790597856070d04dbe4bfa4f6549b97"
+    },
+    "evaluations/research/hybrid_search.py": {
+      "before": "bc4c2cb46fac07fd80c64cbce54d4007bf8602d1abfac53922373b1af1d758b4",
+      "after": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0"
+    },
+    "evaluations/research/benchmark.py": {
+      "before": null,
+      "after": "f34a2e782a8e51796af82c7212bb2b7afd5dca59b886e85ca4697ebce53cd03c"
+    },
+    "evaluations/research/benchmark_metrics.py": {
+      "before": null,
+      "after": "d666ffbb665e264bb5a86cbb51c9ad3824f832658fb2c79730fd4adcee3e8a5b"
+    },
+    "evaluations/research/benchmark_timing.py": {
+      "before": null,
+      "after": "9c1592748efd905808d7355a783a94bd8f0b67e4904ce67f15808e154c968034"
+    },
+    "tests/unit/test_supplier_benchmark.py": {
+      "before": null,
+      "after": "29ffe9f63a0e9847cfffe2c8590cdcde8864fc85d1ec25be307a718d935a3a4e"
+    },
+    "evaluations/research/benchmark-templates/intake.json": {
+      "before": null,
+      "after": "24a60937fdbdeee2e86915d8cc522936b89cbcef407d90b706e4dafea343f600"
+    },
+    "evaluations/research/benchmark-templates/protocol.json": {
+      "before": null,
+      "after": "0d44a77134e0d0d7c44ed340086589f58467725b8a504fd9ac9ab0126bcf6f11"
+    },
+    "evaluations/research/benchmark-templates/field-guide.json": {
+      "before": null,
+      "after": "8c2eedd1167d80334e7cda3d3b04e845ad9fc22555e2c317a5fa3cd6490f3507"
+    },
+    "AGENTS.md": {
+      "before": "523949c96836540916b9f8af266a474adc6acae25e11b5d58c9db7fd77f73ba2",
+      "after": "e39f3b6b210d3b0e9b5fa619d8dca86bc40665b87f46dc7d71f088173d4d5a3d",
+      "scope": "append owned benchmark explanation; preserve all concurrent prose"
+    },
+    "docs/architecture.md": {
+      "before": "689c071912d9cc7a001b1554d4f70e08570172a671e2109546f54c00e57da348",
+      "after": "f26cb1c63e2a1f15c16b10735c736c4a4a8cbdeff639873c493e8ca2cdb5ead1",
+      "scope": "append owned benchmark explanation; preserve all concurrent prose"
+    },
+    "evaluations/research/README.md": {
+      "before": "fcc3df926c9848d3aac4c3af90dc02a50799ceaeac7db7293504d7bb150adf0c",
+      "after": "0e34e671acf36559eda73ca33329aa5c77ef07fc8b096acbb64198358622400c"
+    },
+    "docs/reviews/2026-10-20-tinybert-offline-candidate/index.html": {
+      "before": "fa1f314489a0eda3c81c5a397e2d9ae710d010fca8840572059f42542efa558c",
+      "after": "6dd6bd1ba081a343ce593bce5e1378d2041d801353b41c69bfa0b1eae397e806"
+    },
+    "five-agents-concepts.html": {
+      "before": "d9ec6865e5d7e806189c8ed62d99dfa0c7d41459a79d508e35eadaabd10c6031",
+      "after": "41b4a178ba220e146dd6e1387f1c125429ddb4bef3025ee50f3fa4696c78414c",
+      "changed_views": [
+        "research/explanation",
+        "research/map",
+        "team/explanation",
+        "team/map"
+      ],
+      "other_eight_preserved": true
+    },
+    "web/tests/master-v2.1-adoption.test.js": {
+      "before": "dac65a6fb6a2248888529a7850981c7f43b99a69077ee6463023bbbaccd26715",
+      "after": "4d9217cfbb995ac7f0818d23282f6c64851965f6be9cdfbf9f20f1da0e77ab68",
+      "scope": "minimal exact-successor assertion in existing concurrent draft; whole draft not included in commit"
+    },
+    "web/tests/master-v2.2-adoption.test.js": {
+      "before": "7469f277869c26f1922abeaa4afaeeb06c984e6100c0985746ace9e870367a95",
+      "after": "924fafaf811358fd31399bf5f63f2ba2517fbb6f6a4d176887921b22ee179bb9",
+      "scope": "exact concept successor assertion only; concurrent draft not included in commit"
+    },
+    "web/tests/master-v2.3-adoption.test.js": {
+      "before": "596140891285199449f451c11b257a29509d720de12bdb2acbb0e99adb438c75",
+      "after": "d7d641de45f6f8a03582ab88ef9f2041a2c1b2287948dd3ce13a3e8308e285ee",
+      "scope": "exact concept successor assertion only; concurrent draft not included in commit"
+    }
+  },
+  "baseline_unchanged": true,
+  "scope": "No primary git index/ref operations; other agent drafts preserved",
+  "final_preparation_repair": "Preserve full buyer conditions separately from frozen exact search wording; bind context in blinded review; reject numeric budgets that would lose exact decimal representation. Original source data and application are unchanged."
+}

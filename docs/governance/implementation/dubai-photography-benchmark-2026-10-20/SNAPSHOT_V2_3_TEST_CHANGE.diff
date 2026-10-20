@@ -1,0 +1,11 @@
+--- a/web/tests/master-v2.3-adoption.test.js
++++ b/web/tests/master-v2.3-adoption.test.js
+@@ -97,0 +98 @@
++  const benchmark=json('docs/governance/implementation/dubai-photography-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
+@@ -103 +104,5 @@
+-    for(const [p,digest] of Object.entries(json(manifest,gov)))assert.equal(hash(readFileSync(new URL(p,root))),digest,p);
++    for(const [p,digest] of Object.entries(json(manifest,gov))){
++      const next=benchmark[p];
++      if(next)assert.equal(next.previous_approved_hash,digest,p+' exact approved predecessor');
++      assert.equal(hash(readFileSync(new URL(p,root))),next?.after||digest,p);
++    }

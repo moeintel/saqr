@@ -1,0 +1,7 @@
+--- a/web/tests/master-v2.1-adoption.test.js
++++ b/web/tests/master-v2.1-adoption.test.js
+@@ -110 +110,3 @@
+-  const result=inspectPreservation(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors},p=>hash(readFileSync(new URL(p,root))));
++  const benchmark=json('docs/governance/implementation/dubai-photography-benchmark-2026-10-20/SNAPSHOT_SUCCESSORS.json');
++  assert.equal(benchmark.baseline_sha256,review.baseline_sha256);
++  const result=inspectPreservation(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors,...benchmark.successors},p=>hash(readFileSync(new URL(p,root))));
