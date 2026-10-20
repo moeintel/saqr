@@ -1,0 +1,45 @@
+{
+  "schema_version": "dubai-photography-protocol-v1",
+  "state": "unfilled; not approved benchmark results",
+  "scope": {
+    "service": "event photography",
+    "category": "Marketing & Media",
+    "area": "Dubai",
+    "language": "en"
+  },
+  "snapshot_sha256": null,
+  "label_package_sha256": null,
+  "case_id": null,
+  "actor": null,
+  "custodian": null,
+  "reviewers": [],
+  "primary_comparisons": [
+    "hybrid versus both matched lexical controls",
+    "hybrid + TinyBERT versus unchanged hybrid"
+  ],
+  "secondary_control": "BM25 + TinyBERT",
+  "development_families_target": 20,
+  "heldout_families_target": 30,
+  "supplier_target": 100,
+  "paraphrases_per_family": 2,
+  "floor": null,
+  "freeze_implementation_digest": null,
+  "independent_label_provenance_verified": false,
+  "judgment_policy": "0..3 human relevance; unknown omitted; exact evidence kept; conflicts adjudicated",
+  "timing": {
+    "warm_executions_per_arm": 200,
+    "fresh_process_starts_per_arm": 10,
+    "target_host": null,
+    "expected_concurrency": null,
+    "max_job_seconds": 600,
+    "os_cache_state": null
+  },
+  "full_cost_aed": null,
+  "runtime_controls": {
+    "bm25_default": true,
+    "reranking": "off",
+    "live_operations": "disabled"
+  },
+  "promoted": false,
+  "query_policy": "Freeze exact confirmed search_query separately from original buying need and complete must-have/exclusion/deliverable context. No automatic rewrite."
+}

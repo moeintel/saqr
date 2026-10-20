@@ -28,10 +28,25 @@ def private_path(value):
 
 def save(path, data):
     path = private_path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
     with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+        f.write(content)
     path.chmod(0o600)
     return path
+
+
+def replace_saved(path, data):
+    if Path(path).is_symlink(): raise ValueError('Do not follow a report symlink')
+    path = private_path(path)
+    if not path.is_file(): raise ValueError('Create the private report before checkpointing it')
+    content = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    fd, name = tempfile.mkstemp(prefix='.saqr-report-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+            handle.write(content); handle.flush(); os.fsync(handle.fileno())
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
 
 
 def load(path):

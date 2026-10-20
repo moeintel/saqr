@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "all_four_arms": true,
+  "separate_model_processes": true,
+  "process_runs": 8,
+  "warm_samples_per_arm": {
+    "bm25": 3,
+    "hybrid": 3,
+    "hybrid_minilm": 3,
+    "hybrid_tinybert": 3
+  },
+  "first_passes_and_setup_separate": true,
+  "finite_total_seconds": 90,
+  "actual_pinned_models": true,
+  "fixture_only": true,
+  "run_during_backend_test_load": true,
+  "not_target_latency_or_quality_evidence": true,
+  "no_promotion": true,
+  "network_calls": 0,
+  "language_model_calls": 0
+}

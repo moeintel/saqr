@@ -27,9 +27,10 @@ def delivery_diagnostics(hits, tool, context, grades, mapping, eligible):
     }
 
 
-def paired(rows, left, right, metric):
+def paired(rows, left, right, metric, expected=None):
     lookup = {(r['query_id'], r['method']): r for r in rows}
-    queries = {r['query_id']: r['family_id'] for r in rows}
+    if len(lookup) != len(rows): raise ValueError('Duplicate comparison query/method rows')
+    queries = {q['id']: q['family_id'] for q in expected} if expected is not None else {r['query_id']: r['family_id'] for r in rows}
     pools = {}; macro = {}; omitted = []
     for pool in POOLS:
         groups = {}
@@ -57,16 +58,17 @@ def paired(rows, left, right, metric):
             'unavailable_query_pools': omitted}
 
 
-def comparisons(labels, rows, receipts, unavailable):
-    specs = [
+def comparisons(labels, rows, receipts, unavailable, *, specs=None):
+    specs = specs if specs is not None else [
         ('hybrid_vs_bm25', 'B_bm25_common', 'D_hybrid_common', 'supplier_recall_at_8', .05),
         ('hybrid_vs_window_lexical', 'W_window_lexical', 'D_hybrid_common', 'supplier_recall_at_8', .05),
-        ('tinybert_vs_hybrid', 'D_hybrid_common', 'E_hybrid_reranked', 'ndcg_at_8', .03),
+        ('reranker_vs_hybrid', 'D_hybrid_common', 'E_hybrid_reranked', 'ndcg_at_8', .03),
         ('bm25_reranking_control', 'B_bm25_common', 'C_bm25_reranked', 'ndcg_at_8', .03),
     ]
     out = {}
+    expected = [q for q in labels['queries'] if q['split'] == labels['split']]
     for name, left, right, metric, minimum in specs:
-        result = paired(rows, left, right, metric); gaps = []
+        result = paired(rows, left, right, metric, expected); gaps = []
         delta, interval = result['equal_pool_family_macro_delta'], result['paired_family_interval_95']
         if delta is None or delta < minimum or not interval or interval[0] <= 0:
             gaps.append('Ranking/retrieval gain and confidence target not established')
@@ -77,7 +79,7 @@ def comparisons(labels, rows, receipts, unavailable):
             if values['family_macro_delta'] is None or values['family_macro_delta'] < 0:
                 gaps.append(pool + ' has no supported non-regression result')
         for extra in ('supplier_recall_at_8', 'supplier_precision_at_8', 'ndcg_at_8'):
-            detail = paired(rows, left, right, extra)
+            detail = paired(rows, left, right, extra, expected)
             result.setdefault('secondary_metrics', {})[extra] = detail
             for pool, values in detail['per_pool'].items():
                 bound = values['paired_family_interval_95']; loss = .01 if 'rerank' in right else (.02 if extra == 'supplier_precision_at_8' else 0)
@@ -85,7 +87,8 @@ def comparisons(labels, rows, receipts, unavailable):
         lookup = {(r['query_id'], r['method']): r for r in rows}
         for q in (q for q in labels['queries'] if q['split'] == labels['split']):
             a, b = lookup.get((q['id'], left)), lookup.get((q['id'], right))
-            if not a or not b: continue
+            if not a or not b:
+                gaps.append('Comparison unavailable for ' + q['id']); continue
             for item in (a, b):
                 if any(item['pools'][p]['unjudged_suppliers'] or not item['diagnostics'][p]['collection_judgments_complete'] for p in POOLS):
                     gaps.append('Unjudged suppliers remain; recall denominator is incomplete')
@@ -94,6 +97,11 @@ def comparisons(labels, rows, receipts, unavailable):
             elif b['context_evidence_recall'] < a['context_evidence_recall']:
                 gaps.append('Exact evidence delivery regression: ' + q['id'])
             if b.get('critical_evidence_misses'): gaps.append('Critical evidence missing: ' + q['id'])
+        if unavailable: gaps.append('Unavailable inputs remain')
+        if any(r['receipt']['actual_stage'] == 'fallback' and
+               r.get('method', 'C_bm25_reranked' if r['base']=='bm25' else 'E_hybrid_reranked') in (left,right)
+               for r in receipts):
+            gaps.append('Scoring fallbacks remain in this comparison; inspect retained receipts')
         result.update({'minimum_absolute_gain': minimum, 'gaps': sorted(set(gaps)), 'promoted': False})
         out[name] = result
     return {'comparisons': out, 'unavailable': unavailable,

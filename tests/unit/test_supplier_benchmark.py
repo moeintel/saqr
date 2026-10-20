@@ -10,10 +10,133 @@ sys.path.insert(0,str(Path(__file__).parents[2]/'evaluations/research'))
 import benchmark
 import benchmark_metrics
 import benchmark_timing
+import benchmark_compare
 import reranking as native
 from test_reranking import hybrid, Scorer
 from test_reranking_evaluation import frozen
 from test_hybrid_retrieval import build, OWNER
+
+
+def model_inputs():
+    root=Path(__file__).parents[2]/'config'
+    return [json.loads((root/name).read_text()) for name in
+            ('reranking-tinybert.example.json','reranking.example.json','retrieval.example.json')]
+
+
+def four_way_fixture(repository,hybrid):
+    case,data=frozen(repository,hybrid); data['primary_base']='hybrid'
+    assert build(hybrid)[0]['status']=='completed'
+    assert build(hybrid,'internal_directory',case_id=case)[0]['status']=='completed'
+    tiny,mini,_=model_inputs(); em=hybrid[1].manifest.model_dump()
+    def evaluator(snapshot,labels,manifest,**kw):
+        scorer=Scorer();scorer.manifest=native.RerankerManifest.model_validate(manifest)
+        return native.evaluate(snapshot,labels,manifest,scorer=scorer,encoder=hybrid[2],**kw)
+    def run(**kw):
+        return benchmark_compare.run(repository.database.path,data,tiny,mini,em,case_id=case,actor=OWNER,
+            floor=.5,evaluator=evaluator,**kw)
+    return data,run
+
+
+def test_four_way_native_roundtrip_freezes_both_models_and_no_promotion(hybrid,repository):
+    data,run=four_way_fixture(repository,hybrid)
+    result=run(); calibration=benchmark_compare.freeze(result,'none')
+    assert set(result['arms'])=={'bm25','hybrid','hybrid_tinybert','hybrid_minilm'}
+    assert set(result['arms'].values())<={r['method'] for r in result['rows']}
+    assert 'minilm_vs_hybrid' in result['comparisons']['comparisons']
+    assert result['minilm_minus_tinybert']['ndcg_at_8']['families']==1
+    assert not result['promoted'] and result['runtime_controls']['reranking']=='off'
+    assert result['scorer_reports']['tinybert']['candidate_inputs']==result['scorer_reports']['minilm']['candidate_inputs']
+    data['split']='test'; heldout=run(calibration=calibration)
+    assert heldout['preferred_candidate']=='none' and not heldout['promoted']
+    changed=deepcopy(calibration);changed['scorers']['minilm']['manifest_digest']='changed'
+    with pytest.raises(ValueError,match='Freeze'):run(calibration=changed)
+    with pytest.raises(ValueError,match='Freeze both'):run()
+    changed=deepcopy(calibration);changed['identity']['actor']='different'
+    with pytest.raises(ValueError,match='Freeze both'):run(calibration=changed)
+    with pytest.raises(ValueError,match='development-only'):benchmark_compare.freeze(heldout,'tinybert')
+
+
+@pytest.mark.parametrize('change',['candidate','base_delivery','duplicate'])
+def test_unmatched_or_duplicate_model_results_rejected(hybrid,repository,change):
+    data,run=four_way_fixture(repository,hybrid); result=run(); reports=result['scorer_reports']
+    if change=='candidate': reports['minilm']['candidate_inputs'][0]['pairs_hash']='different'
+    if change=='base_delivery':
+        next(r for r in reports['minilm']['rows'] if r['method']=='D_hybrid_common')['context_native_ids']=[]
+    if change=='duplicate':reports['tinybert']['rows'].append(deepcopy(next(r for r in reports['tinybert']['rows'] if r['method']=='E_hybrid_reranked')))
+    with pytest.raises(ValueError,match='Unmatched|base delivery|Duplicate'):
+        benchmark_compare.report_rows(reports,data)
+
+
+def test_swapped_models_or_changed_tokenizer_are_not_a_fair_comparison():
+    tiny,mini,_=model_inputs()
+    with pytest.raises(ValueError,match='declared pinned'):benchmark_compare.scorer_manifests(mini,tiny)
+    mini['reranking']['manifest']['files']['tokenizer.json']='0'*64
+    with pytest.raises(ValueError,match='exact checked-in reviewed'):benchmark_compare.scorer_manifests(tiny,mini)
+
+
+def test_unapproved_same_family_weights_rejected_before_execution():
+    tiny,mini,_=model_inputs();tiny['reranking']['manifest']['files']['onnx/model.onnx']='0'*64
+    with pytest.raises(ValueError,match='exact checked-in reviewed'):
+        benchmark_compare.scorer_manifests(tiny,mini)
+
+
+def test_timing_reserves_before_dispatch_and_retains_interruption(hybrid,repository,tmp_path,monkeypatch):
+    case,labels=frozen(repository,hybrid);tiny,_,_=model_inputs()
+    lab=benchmark.save(tmp_path/'labels.json',labels);model=benchmark.save(tmp_path/'model.json',tiny);out=tmp_path/'timing.json'
+    monkeypatch.setattr(sys,'argv',['timing','--snapshot',str(repository.database.path),'--labels',str(lab),
+        '--manifest',str(model),'--case-id',case,'--actor',OWNER,'--method','A_current_bm25',
+        '--executions','0','--fresh-processes','0','--output',str(out)])
+    def interrupted(*a,**k):
+        saved=benchmark.load(out)
+        assert saved['results'][-1]['status']=='running' and 'uncertain' in saved['results'][-1]['work_usage']
+        raise KeyboardInterrupt
+    monkeypatch.setattr(benchmark_timing.subprocess,'run',interrupted)
+    with pytest.raises(KeyboardInterrupt):benchmark_timing.main()
+    saved=benchmark.load(out)
+    assert saved['status']=='partial' and saved['results'][0]['status']=='interrupted'
+    assert saved['summary']['A_current_bm25']['p95_search_delivery_ms'] is None
+
+
+def test_missing_both_query_rows_cannot_disappear_from_comparison():
+    result=benchmark_metrics.paired([], 'base','candidate','ndcg_at_8',[{'id':'missing','family_id':'family'}])
+    assert result['families']==0 and len(result['unavailable_query_pools'])==2
+
+
+def test_one_model_fallback_does_not_discredit_the_other_model_or_hybrid(hybrid,repository):
+    data,run=four_way_fixture(repository,hybrid);result=run()
+    receipts=[{'base':'hybrid','method':'M_hybrid_reranked','receipt':{'actual_stage':'fallback'}}]
+    specs=[('tiny','D_hybrid_common','E_hybrid_reranked','ndcg_at_8',.03),
+           ('mini','D_hybrid_common','M_hybrid_reranked','ndcg_at_8',.03)]
+    out=benchmark_metrics.comparisons(data,result['rows'],receipts,{},specs=specs)
+    assert not any('fallback' in gap for gap in out['comparisons']['tiny']['gaps'])
+    assert any('fallback' in gap for gap in out['comparisons']['mini']['gaps'])
+    assert out['fallback_collections']==1
+
+
+def test_timing_arms_and_summary_keep_the_two_scorers_separate():
+    from types import SimpleNamespace
+    root=Path(__file__).parents[2]/'config'
+    args=SimpleNamespace(manifest=str(root/'reranking-tinybert.example.json'),minilm_manifest=str(root/'reranking.example.json'),embedding_manifest='encoder',method=None)
+    arms=benchmark_timing.timing_arms(args)
+    assert len(arms)==4 and arms[2][2]!=arms[3][2] and arms[2][1]==arms[3][1]
+    results=[{'method':'E_hybrid_reranked','arm':name,'status':state,'warm_samples':[{'search_delivery_ms':ms}]} for name,state,ms in
+             [('hybrid_tinybert','completed',20),('hybrid_minilm','degraded',1000)]]
+    summary=benchmark_timing.summarize(results)
+    assert summary['hybrid_tinybert']['p95_search_delivery_ms']==20
+    assert summary['hybrid_minilm']['p95_search_delivery_ms'] is None
+    args.method='E_hybrid_reranked'
+    with pytest.raises(ValueError,match='single-scorer'):benchmark_timing.timing_arms(args)
+
+
+def test_report_checkpoint_is_atomic_private_and_rejects_nonfinite(tmp_path):
+    target=benchmark.save(tmp_path/'report.json',{'status':'running'})
+    with pytest.raises(ValueError):benchmark.replace_saved(target,{'value':float('nan')})
+    assert benchmark.load(target)=={'status':'running'}
+    benchmark.replace_saved(target,{'status':'completed'})
+    assert benchmark.load(target)=={'status':'completed'} and target.stat().st_mode&0o777==0o600
+    link=tmp_path/'link.json';link.symlink_to(target)
+    with pytest.raises(ValueError,match='symlink'):benchmark.replace_saved(link,{})
+    assert not list(tmp_path.glob('.saqr-report-*'))
 
 
 def template():return json.loads((benchmark.HERE/'benchmark-templates/intake.json').read_text())

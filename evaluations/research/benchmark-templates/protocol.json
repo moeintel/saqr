@@ -1,5 +1,5 @@
 {
-  "schema_version": "dubai-photography-protocol-v1",
+  "schema_version": "dubai-photography-protocol-v2",
   "state": "unfilled; not approved benchmark results",
   "scope": {
     "service": "event photography",
@@ -15,9 +15,9 @@
   "reviewers": [],
   "primary_comparisons": [
     "hybrid versus both matched lexical controls",
-    "hybrid + TinyBERT versus unchanged hybrid"
+    "development-selected reranker versus unchanged hybrid on held-out requests"
   ],
-  "secondary_control": "BM25 + TinyBERT",
+  "secondary_control": "Legacy BM25 and BM25 + each scorer remain native evaluator controls",
   "development_families_target": 20,
   "heldout_families_target": 30,
   "supplier_target": 100,
@@ -41,5 +41,19 @@
     "live_operations": "disabled"
   },
   "promoted": false,
-  "query_policy": "Freeze exact confirmed search_query separately from original buying need and complete must-have/exclusion/deliverable context. No automatic rewrite."
+  "query_policy": "Freeze exact confirmed search_query separately from original buying need and complete must-have/exclusion/deliverable context. No automatic rewrite.",
+  "comparison_arms": [
+    "BM25 with common passages",
+    "Hybrid without reranking",
+    "Hybrid + TinyBERT-L2",
+    "Hybrid + MiniLM-L6"
+  ],
+  "declared_additional_comparisons": [
+    "hybrid + TinyBERT versus unchanged hybrid",
+    "hybrid + MiniLM versus unchanged hybrid",
+    "MiniLM minus TinyBERT; paired per-family descriptive comparison"
+  ],
+  "preferred_candidate": null,
+  "candidate_policy": "Human selects none/tinybert/minilm on development data; freeze both native scorer protocols before held-out access. No winner selection or promotion from test results.",
+  "matching_policy": "Same exact frozen snapshot, case/actor, confirmed queries, source mappings/labels, encoder/floor, tokenizer/packages/limits, candidate and prepared-pair hashes and base delivery."
 }

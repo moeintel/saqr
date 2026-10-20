@@ -1,0 +1,8 @@
+--- a/web/tests/master-v2.1-adoption.test.js
++++ b/web/tests/master-v2.1-adoption.test.js
+@@ -112 +112,4 @@
+-  const result=inspectPreservation(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors,...benchmark.successors},p=>hash(readFileSync(new URL(p,root))));
++  const fourWay=json('docs/governance/implementation/four-way-benchmark-2026-10-20/SNAPSHOT_SUCCESSORS.json');
++  assert.equal(fourWay.baseline_sha256,benchmark.baseline_sha256);
++  for(const [path,entry] of Object.entries(fourWay.successors))assert.equal(entry.previous_approved_hash,benchmark.successors[path]?.after,path+' four-way approved predecessor');
++  const result=inspectPreservation(protectedFiles,{...review.successors,...navigation.successors,...revision.successors,...latest.successors,...benchmark.successors,...fourWay.successors},p=>hash(readFileSync(new URL(p,root))));

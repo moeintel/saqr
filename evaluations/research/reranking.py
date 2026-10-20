@@ -33,7 +33,7 @@ POOLS=('internal_directory','public_index')
 
 def implementation_digest():
     root=Path(__file__).parents[2]
-    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py','evaluations/research/benchmark_metrics.py',
+    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py','evaluations/research/benchmark_metrics.py','evaluations/research/benchmark_compare.py','evaluations/research/benchmark_timing.py','evaluations/research/benchmark.py',
         *['backend/src/saqr/'+p for p in ('contracts/retrieval.py','workflows/reranking.py',
         'model_service/reranking.py','workflows/hybrid_retrieval.py','workflows/research_retrieval.py',
         'workflows/research_order.py','workflows/market_research.py','integrations/search/owned_index.py',
@@ -154,7 +154,7 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
     if labels['split']=='test':
         if not calibration or calibration['label_snapshot_hash']!=label_hash or calibration['snapshot_hash']!=original_hash or calibration['manifest_digest']!=manifest.digest or calibration['primary_base']!=labels['primary_base'] or calibration.get('scoring_protocol')!=protocol:
             raise ValueError('Freeze the development protocol before held-out evaluation')
-    rows=[];unavailable={};receipts=[];ceilings=[];timings=[];preparation_fallbacks=[]
+    rows=[];unavailable={};receipts=[];ceilings=[];timings=[];preparation_fallbacks=[];candidate_inputs=[]
     selected={only_method} if only_method else set(METHODS)
     with tempfile.TemporaryDirectory(prefix='saqr-native-rerank-') as folder,patch('socket.socket.connect',side_effect=AssertionError('Offline evaluation cannot connect')):
         target=Path(folder)/'frozen.db'
@@ -217,7 +217,13 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
                 for pool in POOLS:
                     candidates=candidates_by_base[base][pool]
                     ranking.setdefault(left,{})
-                    try:ranking[left][pool]=prepared_base(q['text'],candidates,passage_tokenizer,control)[:8]
+                    try:
+                        ranking[left][pool]=prepared_base(q['text'],candidates,passage_tokenizer,control)[:8]
+                        if only_method is None:
+                            pairs,owners,windows=prepare(q['text'],candidates,passage_tokenizer,control)
+                            candidate_inputs.append({'query_id':q['id'],'base':base,'pool':pool,
+                                'candidates_hash':digest(candidates),'pairs_hash':digest([pairs,owners,windows]),
+                                'candidate_count':min(len(candidates),20),'pairs':len(pairs)})
                     except RerankerUnavailable as exc:
                         ranking[left][pool]=candidates[:8]
                         preparation_fallbacks.append({'query_id':q['id'],'base':base,'pool':pool,'reason':str(exc)})
@@ -259,7 +265,7 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
         if values:differences.setdefault(row['family_id'],[]).append(sum(values)/len(values))
     assessment=assess(labels,rows,receipts,unavailable) if only_method is None else {'promoted':False,'gaps':['Isolated timing is not a quality comparison']}
     benchmark=comparisons(labels,rows,receipts,unavailable) if only_method is None else {'promoted':False,'comparisons':{}}
-    return {'schema_version':'native-reranking-report-v1','scoring_protocol':protocol,'snapshot_hash':original_hash,'label_snapshot_hash':label_hash,'manifest_digest':manifest.digest,'primary_base':labels['primary_base'],'split':labels['split'],'rows':rows,'candidate_ceilings':ceilings,'receipts':receipts,'assessment':assessment,'benchmark':benchmark,'preparation_fallbacks':preparation_fallbacks,'isolated_method':only_method,'model_setup_ms':model_setup_ms,'isolated_query_timings':timings,'primary_family_interval':clustered_interval(differences),'unavailable':unavailable,'independent_labels_verified':False,'native_classes_preserved':original_classes,'runtime_database_modified':False,'original_snapshot_unchanged':True,'network_calls':0,'language_model_calls':0,'promoted':False,'total_cost_aed':None,'limitations':['Independent labels, per-pool non-inferiority, critical evidence challenges and target latency/cost must be reviewed separately.','Incomplete judgments remain unknown; missing hybrid cache is not a successful hybrid arm.','Case/source dates, native IDs and real/fixture classes are retained; no production activation or relabelled live data.','Isolated search timing excludes snapshot-copy/report work; model setup and full harness wall time are separate. Quality comparison timings are not per-method latency.']}
+    return {'schema_version':'native-reranking-report-v1','scoring_protocol':protocol,'snapshot_hash':original_hash,'label_snapshot_hash':label_hash,'manifest_digest':manifest.digest,'primary_base':labels['primary_base'],'split':labels['split'],'rows':rows,'candidate_inputs':candidate_inputs,'candidate_ceilings':ceilings,'receipts':receipts,'assessment':assessment,'benchmark':benchmark,'preparation_fallbacks':preparation_fallbacks,'isolated_method':only_method,'model_setup_ms':model_setup_ms,'isolated_query_timings':timings,'primary_family_interval':clustered_interval(differences),'unavailable':unavailable,'independent_labels_verified':False,'native_classes_preserved':original_classes,'runtime_database_modified':False,'original_snapshot_unchanged':True,'network_calls':0,'language_model_calls':0,'promoted':False,'total_cost_aed':None,'limitations':['Independent labels, per-pool non-inferiority, critical evidence challenges and target latency/cost must be reviewed separately.','Incomplete judgments remain unknown; missing hybrid cache is not a successful hybrid arm.','Case/source dates, native IDs and real/fixture classes are retained; no production activation or relabelled live data.','Isolated search timing excludes snapshot-copy/report work; model setup and full harness wall time are separate. Quality comparison timings are not per-method latency.']}
 
 
 def assess(labels,rows,receipts,unavailable):
