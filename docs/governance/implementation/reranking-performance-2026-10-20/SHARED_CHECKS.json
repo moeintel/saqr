@@ -1,0 +1,13 @@
+{
+  "shared-web-check.txt": 0,
+  "shared-web-tests.txt": 1,
+  "shared-web-build.txt": 0,
+  "known_shared_test_failure": {
+    "test": "master-v2.1-adoption: assets, layout, old exports, concepts and locked historical sources retain exact bytes",
+    "path": "backend/src/saqr/workflows/reranking.py",
+    "expected_by_concurrent_test": "580448e7c44e0a5fd56c90c98d8b1832d8416fdfb030fd3a82bf97337fe76585",
+    "before_this_task_and_current_sha256": "4c8c1eda12a0bc5a4d8a3b606ae8830ee16c3316595bfdaa77a076f23096df51",
+    "production_file_unchanged_by_this_task": true,
+    "concurrent_test_and_approval_record_unchanged_by_this_task": true
+  }
+}

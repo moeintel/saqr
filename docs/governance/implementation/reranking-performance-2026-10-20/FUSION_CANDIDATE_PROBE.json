@@ -1,0 +1,120 @@
+{
+  "status": "offline_prototype_only",
+  "fused_ops": {
+    "EmbedLayerNormalization": 1,
+    "Attention": 6,
+    "MultiHeadAttention": 0,
+    "Gelu": 0,
+    "FastGelu": 0,
+    "BiasGelu": 6,
+    "GemmFastGelu": 0,
+    "LayerNormalization": 0,
+    "SimplifiedLayerNormalization": 0,
+    "SkipLayerNormalization": 12,
+    "SkipSimplifiedLayerNormalization": 0,
+    "RotaryEmbedding": 0,
+    "QOrderedAttention": 0,
+    "QOrderedGelu": 0,
+    "QOrderedLayerNormalization": 0,
+    "QOrderedMatMul": 0
+  },
+  "build_seconds": 32.095874707680196,
+  "tools": {
+    "onnx": "1.21.0",
+    "onnxruntime": "1.31.0"
+  },
+  "threads": 2,
+  "timings": {
+    "reference_fp32": {
+      "samples_80_diverse_320token_passages_ms": [
+        981.8865419365466,
+        962.7800001762807,
+        967.2635830938816,
+        965.3302091173828,
+        970.5072077922523,
+        965.6273750588298,
+        966.9212088920176,
+        966.4285839535296,
+        968.5890409164131,
+        975.3533750772476
+      ],
+      "p95_ms": 981.8865419365466,
+      "input_names": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ]
+    },
+    "fused_fp32": {
+      "samples_80_diverse_320token_passages_ms": [
+        943.2676252909005,
+        938.3200420998037,
+        941.3594170473516,
+        940.7101250253618,
+        964.6330000832677,
+        943.7359999865294,
+        946.0403751581907,
+        944.6252081543207,
+        945.153874810785,
+        947.292665950954
+      ],
+      "p95_ms": 964.6330000832677,
+      "input_names": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ]
+    },
+    "fused_int8": {
+      "samples_80_diverse_320token_passages_ms": [
+        1170.974625274539,
+        1166.0159998573363,
+        1164.378291927278,
+        1153.0366246588528,
+        1174.1627920418978,
+        1167.6492500118911,
+        1172.2016669809818,
+        1168.930415995419,
+        1185.1608753204346,
+        1175.9162079542875
+      ],
+      "p95_ms": 1185.1608753204346,
+      "input_names": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ]
+    }
+  },
+  "scores": {
+    "reference_fp32": [
+      8.567622184753418,
+      -8.627851486206055,
+      4.8525919914245605,
+      7.2122273445129395
+    ],
+    "fused_fp32": [
+      8.567625045776367,
+      -8.62785530090332,
+      4.8525919914245605,
+      7.212228775024414
+    ],
+    "fused_int8": [
+      8.559000968933105,
+      -8.81204605102539,
+      4.760374546051025,
+      7.170621395111084
+    ]
+  },
+  "hashes": {
+    "reference_fp32": "c623d0bcb99f4622beb413eaef00cfbe5db20df9f1dd982da4b4f26022881870",
+    "fused_fp32": "d8c04184c06939bcff9dfcb1631f70126c7d4160a57d54ade324901d74404583",
+    "fused_int8": "044828231bf8b8606d0d4078de4402a2aaae8687b96f0edeafda3a106291fe46"
+  },
+  "weights_full_precision_preserved_in_fused_fp32": true,
+  "gelu_approximation": false,
+  "quality_proven": false,
+  "runtime_or_configuration_modified": false,
+  "promoted": false,
+  "network_calls": 0
+}

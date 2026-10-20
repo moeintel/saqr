@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-20",
+  "user_request": "fix all renanking and everything",
+  "interpretation": "Fix remaining reranking defects and measured latency; no unrelated product refactor. Preserve concurrent primary work.",
+  "base_commit": "0b4e5c9133953814043cd73c3629eb6418ade306",
+  "before_after": [
+    {
+      "before": "FastEmbed wrapper re-encodes after full-input preflight and imports broad model infrastructure",
+      "after": "Direct existing ONNX CPU session, identical pinned full-precision model/input/output, two threads and existing finite limits; prove parity against old driver"
+    },
+    {
+      "before": "Full long-passage scoring remains too slow on reviewed full-precision artifact",
+      "after": "Measure separately versioned faster numeric artifact only in review experiments; application remains BM25/off; no silent artifact replacement or promotion"
+    }
+  ],
+  "required_sync": [
+    "Scorer and focused safety tests",
+    "Deterministic work/checkpoint issues discovered by profiling",
+    "Reproducible fair performance/conformance/evaluation tooling",
+    "README/backend guide/AGENTS/architecture/current implementation review",
+    "Only research/map, research/explanation, team/map, team/explanation"
+  ],
+  "exclusions": [
+    "Other agent primary drafts",
+    "Locked master proposal and brand",
+    "Other eight concept views",
+    "Live controls or new default",
+    "New hosted service, provider, trained model, enlarged allowances or truncated evidence",
+    "New numeric artifact integration pending concrete review/approval"
+  ]
+}

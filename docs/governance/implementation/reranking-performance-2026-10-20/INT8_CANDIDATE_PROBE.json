@@ -1,0 +1,46 @@
+{
+  "status": "candidate_prototype_only",
+  "source_url": "https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2/resolve/a09144355adeed5f58c8ed011d209bf8ee5a1fec/onnx/model_int8.onnx",
+  "source_sha256": "a13ec391ca99f49886694e12d3e800521f36d4267d7d448c34421c541a2baf50",
+  "source_size": 23012404,
+  "outside_application_model_root": true,
+  "application_or_configuration_modified": false,
+  "direct_load_ms": 76.85758266597986,
+  "samples_80_long_pairs_ms": [
+    840.1070418767631,
+    819.5615001022816,
+    818.8827079720795,
+    827.9773746617138,
+    836.799583863467,
+    831.0014163143933,
+    826.9940000027418,
+    824.2092081345618,
+    822.7067496627569,
+    831.7909161560237,
+    828.0499577522278,
+    822.0204580575228,
+    825.5570000037551,
+    830.9825421310961,
+    825.0826657749712,
+    841.0840416327119,
+    835.096166934818,
+    828.6443753167987,
+    827.3152080364525,
+    834.95720801875
+  ],
+  "p95_ms": 840.1070418767631,
+  "max_ms": 841.0840416327119,
+  "pair_lengths": [
+    245
+  ],
+  "challenge_scores": [
+    8.554533004760742,
+    -8.795987129211426,
+    4.794576644897461,
+    7.295965194702148
+  ],
+  "quality_proven": false,
+  "promoted": false,
+  "network_calls_during_inference": 0,
+  "note": "INT8 changes numeric scores; independent quality review remains mandatory. Model download was a separate review acquisition, not application/query traffic."
+}
