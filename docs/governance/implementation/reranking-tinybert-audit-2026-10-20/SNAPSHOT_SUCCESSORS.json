@@ -1,0 +1,39 @@
+{
+  "schema_version": "explicit-snapshot-successors-v1",
+  "baseline_path": "docs/governance/implementation/master-v2.1-manzoor-adoption-2026-10-19/PRESERVATION_BASELINE.json",
+  "baseline_sha256": "96aeca5dcd9daa6558bb87dbc595f9d0b80b67234bf3ffe028222183bbe60e11",
+  "approval": "User explicitly requested fixing the remaining snapshot test; original dated baseline preserved.",
+  "successors": {
+    "backend/src/saqr/contracts/retrieval.py": {
+      "before": "d0e012ef4e6e3d7d00e83fc495edc0cb4838e7d48f9ff21040c3a097e4b33303",
+      "after": "c882dfec460c74fc2c19faf4f280832ffd8c195d0ea3291574ff4967903aa699",
+      "reason": "Approved TinyBERT candidate, PR77; original MiniLM defaults retained."
+    },
+    "backend/src/saqr/workflows/reranking.py": {
+      "before": "580448e7c44e0a5fd56c90c98d8b1832d8416fdfb030fd3a82bf97337fe76585",
+      "after": "4c8c1eda12a0bc5a4d8a3b606ae8830ee16c3316595bfdaa77a076f23096df51",
+      "reason": "Approved finite guard/publication audit, PR75."
+    },
+    "backend/src/saqr/storage/database.py": {
+      "before": "bb115232d2b553891d4a6806e43554caba9dddd83bdc3f3b504426d14a7b5317",
+      "after": "d7c8f9d107b83b139d1aec5094332896b9eea0ef287f4d75ff7000d607c426e8",
+      "reason": "Approved optional SQLite lock-wait override, PR75; ordinary default retained."
+    },
+    "backend/src/saqr/model_service/reranking.py": {
+      "before": "e2a73171f30f29668f665f36bbde0f00de56a9081a9b637079d014500bb5d611",
+      "after": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+      "reason": "Approved exact-input direct local model driver, PR76."
+    },
+    "five-agents-concepts.html": {
+      "before": "f855f489fc3cabfaf881975d5e34eca67fbf4d167f314850b35691064a322e07",
+      "after": "d9ec6865e5d7e806189c8ed62d99dfa0c7d41459a79d508e35eadaabd10c6031",
+      "reason": "Approved four research/team concepts through PR75/76/77 and current audit; other eight bodies preserved."
+    },
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": {
+      "before": "60f5d54e151943d988dfafc1675e90d045c4e198519e264689a251c4ff4fd51f",
+      "after": "c66e434100d8d2a8b8a7b11c2536591927dc79c66701b1d21fbf002d415bd594",
+      "reason": "Concurrent comprehensive professor-review reconciliation; original editable-review bytes retained in history/before-master-v2.1-reconciliation-2026-10-20/index.html and match this baseline. Snapshot repair recognizes only this exact newer artifact, without changing it or the locked Master/export bytes."
+    }
+  },
+  "policy": "Only exact named successor bytes replace their original expectations. Unlisted edits and rollback fail. Generated __pycache__/*.pyc is excluded as build output. Values are reviewed static test fixtures, never derived automatically during testing."
+}

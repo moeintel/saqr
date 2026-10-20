@@ -1,0 +1,11 @@
+{
+  "shared_target": "web/tests/master-v2.1-adoption.test.js",
+  "owned_change": "One import and preservation assertion only.",
+  "target_untracked_concurrent_draft": true,
+  "publication": "Commit the self-contained helper/regressions and this exact integration diff; preserve the other agent\u2019s full draft/dependencies unstaged. The already-applied shared draft will import the merged helper.",
+  "before_sha256": "b3eeff0597e4e512e822db8209ab91ea014a5cc7d04ec3df9aeaa4941e829f92",
+  "after_sha256": "0835b25fe5f164d7d6e3ff9ba8c3133fd1f7c7bd71af6d910cf2bfc4222b2c10",
+  "original_baseline_sha256": "96aeca5dcd9daa6558bb87dbc595f9d0b80b67234bf3ffe028222183bbe60e11",
+  "original_baseline_not_rewritten": true,
+  "patch_format": "Zero-context unified diff; git apply --unidiff-zero; verified against exact saved before bytes to produce current after hash."
+}

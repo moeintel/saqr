@@ -53,3 +53,58 @@ def test_changed_code_invalidates_heldout_calibration(hybrid,repository,monkeypa
     labels['split']='test';monkeypatch.setattr(eval,'implementation_digest',lambda:'changed-code')
     with pytest.raises(ValueError,match='Freeze'):
         eval.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,scorer=scorer,calibration=calibration)
+
+
+def test_frozen_guard_rechecks_time_only_private_expiry_outside_old_snapshot(hybrid,repository,monkeypatch):
+    from datetime import date,timedelta
+    case,_=frozen(repository,hybrid)
+    record=InternalDirectory(repository.database,OWNER).save({'kind':'Knowledge','data_label':'development_fixture','fields':{
+        'Knowledge ID':'EXPIRING-FROZEN','Knowledge Type':'Checklist','Title':'Fictional review',
+        'Reusable Content':'Event photography','Access Scope':'Restricted','Review Due Date':date.today().isoformat()}})
+    work=eval.FrozenWork(repository.database,OWNER,case)
+    class Tomorrow(date):
+        @classmethod
+        def today(cls):return date.today()+timedelta(days=1)
+    with repository.database.read_snapshot():
+        repository.database.fetch_one('SELECT id FROM directory_records WHERE id=?',(record['id'],))
+        monkeypatch.setattr('saqr.storage.directory.date',Tomorrow)
+        with pytest.raises(PermissionError,match='eligibility expired'):
+            work.guard(candidates=[{'directory_record_id':record['id']}])
+
+
+def test_frozen_guard_bounds_real_exclusive_database_wait(hybrid,repository):
+    from time import monotonic
+    from saqr.model_service.reranking import RerankerUnavailable
+    case,_=frozen(repository,hybrid);work=eval.FrozenWork(repository.database,OWNER,case)
+    lock=repository.database.connect();lock.execute('PRAGMA locking_mode=EXCLUSIVE');lock.execute('BEGIN EXCLUSIVE')
+    try:
+        start=monotonic()
+        with pytest.raises(RerankerUnavailable,match='database busy'):
+            work.guard(deadline=start+.015)
+        assert monotonic()-start<.2
+    finally:lock.rollback();lock.close()
+
+
+@pytest.mark.parametrize('mode',['shadow','experiment'])
+def test_frozen_stage_cannot_publish_expired_deep_private_scores(hybrid,repository,monkeypatch,mode):
+    from datetime import date,timedelta
+    from time import monotonic
+    from test_reranking import candidates
+    from saqr.contracts.retrieval import RerankingControl
+    from saqr.workflows.reranking import RerankingSession
+    case,_=frozen(repository,hybrid)
+    record=InternalDirectory(repository.database,OWNER).save({'kind':'Knowledge','data_label':'development_fixture','fields':{
+        'Knowledge ID':'DEEP-FROZEN','Knowledge Type':'Checklist','Title':'Fictional deep review',
+        'Reusable Content':'Event photography','Access Scope':'Restricted','Review Due Date':date.today().isoformat()}})
+    docs=candidates();docs[-1]['directory_record_id']=record['id'];scorer=Scorer()
+    class Tomorrow(date):
+        @classmethod
+        def today(cls):return date.today()+timedelta(days=1)
+    scorer.callback=lambda:monkeypatch.setattr('saqr.storage.directory.date',Tomorrow)
+    stage=RerankingSession(RerankingControl(mode=mode,manifest=scorer.manifest),deadline=monotonic()+5,
+        scorer=scorer,work=eval.FrozenWork(repository.database,OWNER,case))
+    assert record['id'] not in [s.get('directory_record_id') for s in docs[:8]]
+    with repository.database.read_snapshot():
+        with pytest.raises(PermissionError,match='eligibility expired'):
+            stage.run('camera',docs,docs[:8],pool_count=1,fixture=True)
+    assert scorer.calls
