@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "fixture_only": true,
+  "actual_reviewed_cpu_scorer": true,
+  "real_durable_action_reservation_and_batch_checkpoints": true,
+  "complete_review_and_atomic_handoff": true,
+  "qualification_status": "unknown",
+  "search_actions": [
+    {
+      "duration_ms": 190.089,
+      "stage_ms": 5.528,
+      "known_pairs": 2,
+      "uncertain_pairs": 0,
+      "batch_statuses": [
+        "known",
+        "known"
+      ],
+      "pools": {
+        "public_index": "applied",
+        "internal_directory": "applied"
+      }
+    }
+  ],
+  "total_fixture_flow_ms": 472.71316731348634,
+  "network_calls": 0,
+  "live_language_model_calls": 0,
+  "planner": "injected development replay; no live model",
+  "runtime_database_modified": false,
+  "promotion": false,
+  "limitations": "One small private/public fixture with actual SQL usage writes, native rights and final review/handoff; not 80-pair, contention or target-scale proof. Executed alongside backend tests; its wall time is not a certified latency measurement."
+}

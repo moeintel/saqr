@@ -1,0 +1,70 @@
+{
+  "status": "approved_offline_candidate_implemented_and_verified_no_promotion",
+  "finished_at_utc": "2026-10-20T06:36:17.585930+00:00",
+  "base_commit": "afd57d98cc7076c45819464f6aa8877814c15855",
+  "scope": "APPROVED_SCOPE.json",
+  "actual_manifest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+  "checks": {
+    "backend_tests_passed": 881,
+    "focused_tests_passed": 70,
+    "frontend_tests_passed": 498,
+    "frontend_check": "passed",
+    "frontend_build": "passed",
+    "full_private_public_review_and_atomic_handoff": "passed, qualification unknown",
+    "actual_native_permission_race": "passed; next dispatch/publication stopped, known work retained",
+    "actual_full_input_tail_unicode_parity": "passed",
+    "oversize_stops_before_inference": "passed",
+    "optional_import_free_disabled_startup": "passed",
+    "source_config_locked_preservation": "passed",
+    "shared_frontend": {
+      "check": "passed",
+      "build": "passed",
+      "tests_passed": 517,
+      "tests_failed": 1,
+      "cause": "A dated preservation baseline compares current backend bytes with its older snapshot. It already failed against the earlier merged workflow before this approval, and now first rejects the explicitly approved additional-candidate contract.",
+      "evidence": "SHARED_CHECKS.json"
+    },
+    "primary_backend_identical_to_tested_scope": true,
+    "primary_active_master_v2_1_matches_untouched_lock": true
+  },
+  "timing": {
+    "mixed_warm_stage_p95_ms": 228.94,
+    "mixed_warm_checkpoint_p95_ms": 240.735,
+    "mixed_warm_complete_leased_step_p95_ms": 315.771,
+    "mixed_pool_fallbacks": 0,
+    "all_pairs_known_per_action": true,
+    "first_conformance_load_ms": 1485.0124581716955,
+    "later_fresh_process_starts": "70\u201390 ms; uncontrolled OS caches; no cold target-host guarantee",
+    "public_10k_100k": "116.4/212.8 ms warm checkpoint p95; 40/31 pairs, repeated document vectors; not real corpus/private topology proof",
+    "warm_local_engineering_gates_met": true,
+    "target_deployment_or_cold_latency_proven": false
+  },
+  "quality": {
+    "independent": false,
+    "authored_fixture_macro_ndcg_delta_vs_hybrid": -0.02208470532690998,
+    "authored_public_pool_regressed": true,
+    "labels_or_parameters_tuned_after_report": false,
+    "benefit_proven": false,
+    "promoted": false
+  },
+  "self_audit": [
+    "Matching repository/model names prevent mixed declared lineage; both families reject missing/wrong artifacts before runtime.",
+    "Original MiniLM config and digest, direct driver, deadlines, 20/two/80/eight and delivery caps preserved.",
+    "Fresh native revocation after actual TinyBERT inference stops output and preserves known work.",
+    "Full-array parity/tail/Unicode preservation prove driver inputs, not semantic understanding or qualification.",
+    "Retained initial setup outlier; no hard cancellation or hidden warm-start guarantee.",
+    "Authored ranking regression retained; no quality label rewriting or automatic promotion.",
+    "Public-scale pair counts and repeated document vectors reported explicitly; full native 80-pair mixed flow measured separately.",
+    "First focused invocation failed because a helper test module was listed before its integration importer; corrected invocation order, with no unrelated test-harness refactor."
+  ],
+  "still_required": [
+    "Independent blinded real dev/test judgments across both pools with critical-evidence challenges and matched controls.",
+    "Target deployment true cold starts, real private topology/concurrency, recovery and complete costs.",
+    "Separate promotion and source/model/live release decisions; controls remain disabled."
+  ],
+  "new_dependencies_services_migrations_or_runtime_writes": false,
+  "public_metadata_or_weight_downloads_this_turn": 0,
+  "live_or_mail_supplier_model_calls": 0,
+  "concurrent_work": "Only approved reranking sections and code paths synchronized; unrelated primary test/approval records preserved.",
+  "publication": "Candidate acceptance and offline evidence only; no promotion."
+}

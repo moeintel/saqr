@@ -49,8 +49,8 @@ class EmbeddingManifest(Strict):
 
 class RerankerManifest(Strict):
     id: str = Field(pattern=r'^[a-z0-9][a-z0-9_-]{2,79}$')
-    model: Literal['Xenova/ms-marco-MiniLM-L-6-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
-    repository: Literal['Xenova/ms-marco-MiniLM-L-6-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
+    model: Literal['Xenova/ms-marco-MiniLM-L-6-v2','Xenova/ms-marco-TinyBERT-L-2-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
+    repository: Literal['Xenova/ms-marco-MiniLM-L-6-v2','Xenova/ms-marco-TinyBERT-L-2-v2'] = 'Xenova/ms-marco-MiniLM-L-6-v2'
     revision: str = Field(pattern=r'^[a-f0-9]{40}$')
     licence: Literal['Apache-2.0'] = 'Apache-2.0'
     files: dict[str,str]
@@ -62,6 +62,8 @@ class RerankerManifest(Strict):
     @model_validator(mode='after')
     def reviewed(self):
         import re
+        if self.repository!=self.model:
+            raise ValueError('Review matching model and artifact lineage')
         required={'onnx/model.onnx','tokenizer.json','config.json','tokenizer_config.json','special_tokens_map.json','vocab.txt'}
         if set(self.files)!=required or any(not re.fullmatch(r'[a-f0-9]{64}',v) for v in self.files.values()):
             raise ValueError('Supply all six reviewed reranker file hashes')
