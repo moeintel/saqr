@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-20",
+  "status": "complete",
+  "scope": "Four-way offline benchmark audit and fixes; no runtime search behavior, default or live-operation change",
+  "findings_fixed": [
+    "Encode each query once across native-permitted pools with rights/date checks around dispatch",
+    "Execute the exact requested warm count after one complete first pass; verify query/pass identities",
+    "Use one original five-second deadline for the whole isolated query and forward original total worker/job deadline",
+    "Reuse finite read-only backup instead of an unbounded SQLite backup loop; preserve snapshot hash checks under optimized Python",
+    "Reject malformed/ambiguous/nonfinite labels, unmapped grades, duplicate evidence and non-native exact excerpts",
+    "Freeze case state/scope/brief/class/configuration as well as corpus/access; changed authority stops diagnostics",
+    "Reuse exact passage preparation for input fingerprints; exclude relevance grading from the timed path",
+    "Retain failed query times, known/uncertain scoring usage, partial work and no automatic replay",
+    "Calibration v2 integrity digest binds both protocols and the development candidate; old/edited freezes stop held-out work",
+    "Update existing review/architecture/guide and only four research/team concept paragraphs; preserve concurrent draft content"
+  ],
+  "before_regressions_reproduced": 5,
+  "tests": {
+    "backend": 939,
+    "focused": 98,
+    "web_isolated": 502,
+    "web_shared": 538,
+    "check_and_build": "passed in both checkouts"
+  },
+  "engineering_only": true,
+  "independent_supplier_quality_proven": false,
+  "runtime": {
+    "bm25_default": true,
+    "reranking": "off",
+    "live_operations": "disabled"
+  },
+  "runtime_database_modified": false,
+  "new_model_or_dependency": false,
+  "locked_proposal_brand_or_other_eight_views_changed": false,
+  "remaining": [
+    "Real supplier evidence and independent blinded development/held-out labels",
+    "Target-host cold/concurrent/saved-action performance and complete acquisition/build/query/review costs",
+    "Independent critical access/date/evidence challenges and deployment recovery",
+    "Human custody: a checksum is not authentication or proof of independence",
+    "Separate promotion and any bounded live-release approval"
+  ],
+  "limitations": [
+    "Synchronous calls cannot be hard-cancelled at the internal deadline; discard late results and preserve actual/uncertain work.",
+    "Small fictional timing probes under test load prove machinery only.",
+    "Shared draft preservation uses exact named predecessor chains; no original lock or baseline was rewritten."
+  ]
+}
