@@ -1,0 +1,56 @@
+{
+  "schema_version": "saqr-finish-exact-successors-v1",
+  "approval_sha256": "04883e48e4f36dd580a2fbf809f497b4a47c9bea1fa455ae7a1d7fc41d150194",
+  "successors": {
+    "backend/src/saqr/controls/local_accounts.py": {
+      "before": "309751353ac3f002271ad648e14802c26d12d431882216d511726dc35b4f5330",
+      "after": "b5fe766db36a981062523cbd1ee166972c159dc4b3cd4a17fae91c37dfdbbb7a",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "backend/src/saqr/controls/access.py": {
+      "before": "9dd03d1d5e881191053a2126a720e0453cd1033d2d5009b6117932514d2d4b91",
+      "after": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "backend/README.md": {
+      "before": "aaffe971b1b2a4ca9b17ed059aae089c5b46ee7c2bfcd1b60f417c7eed9bb423",
+      "after": "ca73057f39ec84721f6b8a9dacd919d8fb3edb57c7230fdfa2d3dcebe88649fd",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "docs/architecture.md": {
+      "before": "0344739867bcd4bab3af8ba4dcfa7bb7994c39596ef84ae077d37d33c3f77124",
+      "after": "2e19405ac4beb9816118386ad5d2a1557e1852c84054282230ef5f2e82c941f6",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "evaluations/research/README.md": {
+      "before": "8d4ba87fbdad7652dc1508f7940533712cbeee90cab98d1e3f1efe93664f3c03",
+      "after": "be167fdbe136661322adad10f82bc2f250cc3ef3c1be90124fedbaac555fdc35",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/PLAN.json": {
+      "before": "4858e3e044bdffb353cf7f425089b686a49ba529de40880a3972b883be55ea77",
+      "after": "4298642b6369a3b0a9b5a42d868eb22665a9616b465a420420fa255b4209fca6",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/index.html": {
+      "before": "aaa586d687f2f90175bd5e854c9a9273afc9531ac0ecbcdcd2f1aaa821f9148c",
+      "after": "ef9ab138345ab61cdfba29e26031be87b2887c3b87dc86fc45909c319f368a92",
+      "reason": "Current authored execution and remaining real-evidence inputs synchronised under full-plan approval"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/STATUS.json": {
+      "before": "bdb1864b57e8283c0d1c84f30cd53664139ea443c9cd331cfc8e6e28236fbedf",
+      "after": "a5b746f78eb3a40c206ebd3ae1fd56d93b83f0e02a01f072a5b1530555ae3437",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "evaluations/research/reranking.py": {
+      "before": "3002769289ad37c0c7fd1b3d74a991ca97831a009325a54589300bf5c3e2c8a6",
+      "after": "98d6a4432adf7d10fba9e5650322417e253afed83e77266e520af4a86145be45",
+      "reason": "Approved local completion execution and bounded calibration repair; private records/defaults/live controls unchanged"
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/INPUTS.json": {
+      "before": "3e4ad0fc35a85677260924bfec63166bd4111dc0ff2c5a9f86730c4d117ac006",
+      "after": "a2173169f33da3523f60fb2a732c98782df0c66b1fdd8656e513dbde02d674fa",
+      "reason": "Current authored execution and remaining real-evidence inputs synchronised under full-plan approval"
+    }
+  }
+}

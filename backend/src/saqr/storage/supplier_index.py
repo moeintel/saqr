@@ -170,7 +170,7 @@ class SupplierIndex:
                 hits.append({**doc,'id':row['id'],'supplier_id':row['supplier_id'], 'passage':row['passage'],'locator':row['locator'],
                     'source_id':row['source_id'],'source_version':row['source_version'],'content_hash':row['content_hash'],
                     'route':profile['kind'],'fixture':bool(row['fixture']),
-                    'freshness':'historical' if doc['archived'] else 'current_for_purpose' if age is not None and age <= profile['max_age_days'] else 'needs_refresh',
+                    'freshness':'historical' if doc['archived'] else 'current_for_purpose' if age is not None and 0<=age<=profile['max_age_days'] else 'needs_refresh',
                     'usage':'lead_only','rank':row['rank']})
                 if len(hits)>=limit: break
         return hits

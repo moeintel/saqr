@@ -1,0 +1,196 @@
+diff --git a/backend/src/saqr/controls/access.py b/backend/src/saqr/controls/access.py
+index 3f1fce9..86ee763 100644
+--- a/backend/src/saqr/controls/access.py
++++ b/backend/src/saqr/controls/access.py
+@@ -183,20 +183,21 @@ class AccessService:
+             development=development,
+         )
+ 
+-    def assign_role(self, principal_id: str, role: str, *, assigned_by: str) -> None:
++    def assign_role(self, principal_id: str, role: str, *, assigned_by: str, connection=None) -> None:
+         if role not in ROLES:
+             raise ValueError("Unknown Saqr role")
+-        self.database.execute(
++        # A trusted CLI can bind the native change to its audit transaction.
++        (connection.execute if connection is not None else self.database.execute)(
+             """INSERT OR IGNORE INTO workspace_roles(
+                 principal_id,role,assigned_by,assigned_at
+             ) VALUES (?,?,?,?)""",
+             (principal_id, role, assigned_by, utc_now()),
+         )
+ 
+-    def remove_role(self, principal_id: str, role: str) -> None:
++    def remove_role(self, principal_id: str, role: str, *, connection=None) -> None:
+         if role not in ROLES:
+             raise ValueError("Unknown Saqr role")
+-        self.database.execute(
++        (connection.execute if connection is not None else self.database.execute)(
+             "DELETE FROM workspace_roles WHERE principal_id=? AND role=?",
+             (principal_id, role),
+         )
+diff --git a/backend/src/saqr/controls/local_accounts.py b/backend/src/saqr/controls/local_accounts.py
+index 3589132..63e58ad 100644
+--- a/backend/src/saqr/controls/local_accounts.py
++++ b/backend/src/saqr/controls/local_accounts.py
+@@ -5,13 +5,16 @@ not usernames or ownership labels, remain the authorization boundary.
+ """
+ from __future__ import annotations
+ import argparse
++from contextlib import closing
+ import getpass
+ import hashlib
+ import hmac
+ import ipaddress
++import json
+ import os
+ from pathlib import Path
+ import secrets
++import sqlite3
+ import stat
+ import subprocess
+ import threading
+@@ -22,6 +25,7 @@ from urllib.parse import urlsplit
+ from argon2 import PasswordHasher,Type,extract_parameters
+ from argon2.exceptions import Argon2Error
+ from saqr.contracts.auth import password_text,username_key
++from saqr.controls.access import AccessService
+ from saqr.storage.database import Database,utc_now
+ from saqr.storage.repository import new_id
+ 
+@@ -170,8 +174,36 @@ class LocalAccounts:
+         return ident
+ 
+     @staticmethod
+-    def _audit(c,ident,action):
+-        c.execute("INSERT INTO access_audit VALUES (?,?, 'CLI','local-account',?,?,'allow','Local OS owner account management',?)",(new_id('audit'),ident,action,ident,utc_now()))
++    def _audit(c,ident,action,reason='Local OS owner account management'):
++        c.execute("INSERT INTO access_audit VALUES (?,?, 'CLI','local-account',?,?,'allow',?,?)",(new_id('audit'),ident,action,ident,reason,utc_now()))
++
++
++def local_operator(database, username, *, enabled=None):
++    """Trusted owner CLI only. Web callers never dispatch this operation.
++
++    A responsibility is not a record/case grant or a live release. Restrict this
++    recovery path to Operator; creation remains Buyer-only.
++    """
++    if enabled is not None and type(enabled) is not bool:
++        raise ValueError('Operator state must be explicit.')
++    with database.transaction(timeout=.1) as c:
++        require_current_schema(database,connection=c)
++        row=c.execute("""SELECT p.id,l.username_display FROM principals p
++            JOIN local_credentials l ON l.principal_id=p.id
++            WHERE l.username_key=? AND p.issuer=? AND p.status='active'""",
++            (username_key(username),LOCAL_ISSUER)).fetchone()
++        if not row:raise ValueError('An active local account was not found.')
++        ident=row['id']
++        before=bool(c.execute("SELECT 1 FROM workspace_roles WHERE principal_id=? AND role='operator'",(ident,)).fetchone())
++        if enabled is not None:
++            access=AccessService(database)
++            if enabled:access.assign_role(ident,'operator',assigned_by=f'local_os_owner:{os.getuid()}',connection=c)
++            else:access.remove_role(ident,'operator',connection=c)
++            action='local_operator_'+('granted' if enabled else 'revoked')
++            LocalAccounts._audit(c,ident,action,
++                f'Local OS owner uid={os.getuid()}; operator {before}->{enabled}; no record/case grants or release changes')
++        roles=[r['role'] for r in c.execute('SELECT role FROM workspace_roles WHERE principal_id=? ORDER BY role',(ident,))]
++        return {'username':row['username_display'],'roles':roles,'changed':enabled is not None and before!=enabled}
+ 
+ 
+ def import_authorization(database, username):
+@@ -217,26 +249,54 @@ def check_database_location(path):
+ def owner_database(path):
+     """CLI trust is the OS owner of a private regular DB, never a web request."""
+     path=check_database_location(path)
+-    if not path.exists() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_uid!=os.getuid() or path.parent.stat().st_uid!=os.getuid():
++    if not path.exists() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_uid!=os.getuid() or path.stat().st_nlink!=1 or path.parent.stat().st_uid!=os.getuid():
+         raise ValueError('The current OS account must own the existing database and its directory.')
+-    path.parent.chmod(0o700);path.chmod(0o600)
++    files=[path]
+     for suffix in ('-wal','-shm','-journal'):
+         side=Path(str(path)+suffix)
++        # is_symlink also catches a broken link, unlike exists(). Inspect every
++        # sidecar before chmod/open so a FIFO/directory/alias never reaches SQLite.
++        if side.is_symlink():raise ValueError('Use owned, regular, single-link database sidecars.')
+         if side.exists():
+-            if side.is_symlink() or side.stat().st_uid!=os.getuid():raise ValueError('A database sidecar is not owned by this OS account.')
+-            side.chmod(0o600)
++            info=side.stat()
++            if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_nlink!=1:
++                raise ValueError('Use owned, regular, single-link database sidecars.')
++            files.append(side)
++    path.parent.chmod(0o700)
++    for file in files:file.chmod(0o600)
+     return path
+ 
+ 
++def require_current_schema(database, *, connection=None):
++    """Role inspection/changes must not migrate a foreign, old or newer DB."""
++    expected={p.stem for p in database.migrations_path.glob('*.sql')}
++    try:
++        if connection is None:
++            with closing(sqlite3.connect(database.path.as_uri()+'?mode=ro',uri=True,timeout=.1)) as c:
++                return require_current_schema(database,connection=c)
++        applied={r[0] for r in connection.execute('SELECT version FROM schema_migrations')}
++        connection.execute('SELECT principal_id,username_key FROM local_credentials LIMIT 0')
++    except sqlite3.DatabaseError:
++        raise ValueError('Use an initialized Saqr database with the current schema; role commands never migrate it.') from None
++    if applied!=expected:
++        raise ValueError('Use the matching current Saqr schema; role commands never run an older writer or migrate it.')
++
++
+ def main():
+     parser=argparse.ArgumentParser(description='Manage the single local Saqr account without email.')
+-    parser.add_argument('action',choices=['init','reset-password'])
++    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator'])
+     parser.add_argument('--username',required=True)
+     parser.add_argument('--database',default=os.getenv('SAQR_DATABASE_PATH',str(Path(__file__).parents[4]/'var/saqr.db')))
+     args=parser.parse_args()
+     try:
+         username_key(args.username)
+-        db=Database(owner_database(args.database));db.migrate();accounts=LocalAccounts(db)
++        db=Database(owner_database(args.database))
++        if args.action in {'roles','grant-operator','revoke-operator'}:
++            require_current_schema(db)
++            enabled={'roles':None,'grant-operator':True,'revoke-operator':False}[args.action]
++            print(json.dumps(local_operator(db,args.username,enabled=enabled)))
++            return
++        db.migrate();accounts=LocalAccounts(db)
+         if args.action=='init' and db.fetch_one('SELECT 1 FROM local_credentials LIMIT 1'):raise ValueError('A local account already exists. Use reset-password.')
+         if not os.isatty(0):raise ValueError('Run this command in your private interactive terminal.')
+         with warnings.catch_warnings():
+diff --git a/backend/src/saqr/storage/supplier_index.py b/backend/src/saqr/storage/supplier_index.py
+index 6c31ce9..05b7044 100644
+--- a/backend/src/saqr/storage/supplier_index.py
++++ b/backend/src/saqr/storage/supplier_index.py
+@@ -170,7 +170,7 @@ class SupplierIndex:
+                 hits.append({**doc,'id':row['id'],'supplier_id':row['supplier_id'], 'passage':row['passage'],'locator':row['locator'],
+                     'source_id':row['source_id'],'source_version':row['source_version'],'content_hash':row['content_hash'],
+                     'route':profile['kind'],'fixture':bool(row['fixture']),
+-                    'freshness':'historical' if doc['archived'] else 'current_for_purpose' if age is not None and age <= profile['max_age_days'] else 'needs_refresh',
++                    'freshness':'historical' if doc['archived'] else 'current_for_purpose' if age is not None and 0<=age<=profile['max_age_days'] else 'needs_refresh',
+                     'usage':'lead_only','rank':row['rank']})
+                 if len(hits)>=limit: break
+         return hits
+diff --git a/evaluations/research/reranking.py b/evaluations/research/reranking.py
+index 2117d28..1169746 100644
+--- a/evaluations/research/reranking.py
++++ b/evaluations/research/reranking.py
+@@ -34,12 +34,13 @@ POOLS=('internal_directory','public_index')
+ 
+ def implementation_digest():
+     root=Path(__file__).parents[2]
+-    paths=['evaluations/research/reranking.py','evaluations/research/hybrid_search.py','evaluations/research/benchmark_metrics.py','evaluations/research/benchmark_compare.py','evaluations/research/benchmark_timing.py','evaluations/research/benchmark.py',
+-        *['backend/src/saqr/'+p for p in ('contracts/retrieval.py','workflows/reranking.py',
+-        'model_service/reranking.py','workflows/hybrid_retrieval.py','workflows/research_retrieval.py',
+-        'workflows/research_order.py','workflows/market_research.py','integrations/search/owned_index.py',
+-        'storage/database.py','storage/directory.py','storage/supplier_index.py','storage/vector_index.py')]]
+-    return digest({p:sha256((root/p).read_bytes()).hexdigest() for p in paths})
++    # Pin the complete local implementation, including newly introduced modules.
++    # No imports/provisioning, private runtime data or generated bytecode enter it.
++    paths=sorted({*root.joinpath('backend/src/saqr').rglob('*.py'),
++                  *root.joinpath('evaluations/research').glob('*.py'),
++                  *root.joinpath('backend/migrations').glob('*.sql'),
++                  root/'backend/pyproject.toml',root/'backend/uv.lock'})
++    return digest({str(p.relative_to(root)):sha256(p.read_bytes()).hexdigest() for p in paths})
+ 
+ 
+ def validate(data):

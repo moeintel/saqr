@@ -1,0 +1,36 @@
+{
+  "schema_version": "compact-suppliers-exact-successors-v1",
+  "approval_sha256": "42013f3aeb1c261a31b1549e4afe5086660679919987fca4e0d4d0e37b476652",
+  "successors": {
+    "web/src/directory.js": {
+      "before": "538b3b2457559a30fdd84b70f8f724dd2bc64f86dea444b167a0363f9eae1ffa",
+      "after": "ef0afa2f9c79419b986f71f7507972479c36e33ef10f573062af9a077fe8eaab",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    },
+    "web/src/portfolio.css": {
+      "before": "25091d9c4262ca1c4c02b9110d2cf5f0cb6023576aca3491a124a1b07b040019",
+      "after": "4e2429beb472cce07a550b7db814c3b71e5974f17cd243fcf40bbc4eddb86c0c",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    },
+    "web/tests/supplier-page-audit.test.js": {
+      "before": "f837e9d7826cdc1434e06a4555e42305338c8cc561a969c32efebb1cf6b25ddd",
+      "after": "e06d30ae68d19674e40934fdf9c34cb828d6f8d06b4a44d9c5ac34df0a3f3c45",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    },
+    "docs/architecture.md": {
+      "before": "c80f48f8fecbf2598ee9fd5e9773d66f408705aa8b8ab61d1bcf121dede6a4d3",
+      "after": "0344739867bcd4bab3af8ba4dcfa7bb7994c39596ef84ae077d37d33c3f77124",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    },
+    "docs/reviews/2026-10-20-suppliers-page-implementation/index.html": {
+      "before": "04d7e9deb20a322a1bf605291f0954161cea8458df9f61eb3cb210df55bc2607",
+      "after": "fd13b6160ceedc7ea3560165c5ccfaaf0f410aedf4c5829f952ea5d1187281de",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    },
+    "docs/reviews/2026-10-20-dubai-photography-benchmark-tools/index.html": {
+      "before": "5ca9ac5be95679b02e05f8d94363f2a3346137e24962cecd7eaaa5962d85e7af",
+      "after": "90435cb91511a2b3744a6d93811f8951e4a84c54d13e33827104a89f30604462",
+      "reason": "Approved compact single-line Suppliers table and consolidated completion planning/inventory synchronization"
+    }
+  }
+}

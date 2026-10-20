@@ -157,3 +157,27 @@ Native labels must be finite, typed and internally consistent: no duplicate JSON
 Fresh frozen guards now include case status/scope, active brief version, real/fixture class and active configuration. Changes stop diagnostic publication even when corpus revisions alone do not change. The evaluation implementation digest has changed: **re-freeze development calibration before held-out use**. Old reports and calibrations remain dated history. BM25 default, reranking off and all live operations disabled; no new model, dependency, service or runtime setting.
 
 The four-way freeze now uses `four-way-calibration-v2`: an integrity digest covers the frozen input identity, both scorer protocols and the explicit development candidate decision. Changed choices/protocols and older unbound calibrations are rejected before held-out model execution. A checksum detects accidental edits; it does not authenticate the custodian or prove independent review.
+
+### Authored completion exercise · 20 October 2026
+
+This is an optional **synthetic engineering exercise**, not the real Dubai benchmark. `synthetic_completion.py` has no ERP/runtime-database argument: it creates a fresh private workspace, ten authored requests (five development, five procedural test), twenty fictional suppliers, exact native source mappings, fixture-only cases/permissions and finite local vector-build receipts. It refuses an existing workspace or any output inside a Git checkout. It blocks network access and reads only the already provisioned, exact reviewed encoder; no download. Preparation has an original 120-second allowance and preserves partial artifacts if it fails.
+
+From the repository root, after explicitly setting the existing `SAQR_EMBEDDING_ROOT` to the provisioned local artifact directory:
+
+```bash
+PYTHONPATH=backend/src backend/.venv/bin/python evaluations/research/synthetic_completion.py --workspace /absolute/private/fresh-exercise
+```
+
+The resulting `execution-pack.json` supplies the native actor/case/floor and frozen snapshot for the existing `benchmark_compare.py` and `benchmark_timing.py` commands above. Set `SAQR_RERANKER_ROOT` to the already provisioned pinned TinyBERT/MiniLM directory; never use unreviewed alternate weights. Compare development arms, freeze both protocols with candidate `none`, then exercise the authored test split. Time the four arms separately with the existing 200 warm requests / ten fresh starts / finite 600-second job. Partial, late, uncertain or fallback outcomes remain explicit.
+
+Grades come from the scenario author and both splits are known to that author. They prove neither independent relevance nor held-out generalization. Twenty fictional suppliers / ten authored families do not satisfy the real ~100-supplier / 50-family or Master study requirements. Real-model local scoring is separate from validating the main language model. No ERP supplier is edited, shared, qualified or marked reviewed. **BM25 default, reranking off, live disabled.**
+
+The completion self-audit extended the frozen implementation digest to native access rules and encoder/build code. A change in any of those dependencies requires fresh development calibration and timing. The authored v1 reports remain superseded history; v2 results use the corrected fingerprint. The actual permission/ranking algorithms and thresholds are unchanged.
+
+### Completion follow-up audit · 21 October 2026
+
+The approved local completion exercise is engineering evidence only. The owner CLI now rejects multiply linked databases, non-regular/aliased/broken-symlink SQLite sidecars before opening them. Operator inspection/grant/revoke perform a read-only current-schema preflight and recheck it in the native role/audit transaction; they never migrate foreign/older/newer databases. Init/reset retain their existing explicit setup behavior; no real role was assigned.
+
+Synthetic preparation rechecks its original 120-second allowance after model setup, snapshot return, label writes and success-manifest publication. Late success manifests are removed while partial inputs and known native build receipts remain inspectable; synchronous work is not claimed hard-cancelled. Frozen comparisons bind the complete local Saqr Python tree, evaluation Python files, migration SQL and dependency/project locks. New modules are included automatically; no models are loaded by fingerprinting. Earlier freezes are superseded, never silently reused. Keyword and vector inventory now both treat a future check as needing refresh, including after clock rollback.
+
+The current audit, exact scope and verification are at `docs/governance/implementation/completion-audit-2026-10-21/`; the [single completion register](../../docs/reviews/2026-10-20-saqr-completion-plan/index.html#audit-2026-10-21) keeps authored execution separate from real evidence gates. BM25 remains default, reranking off and all live controls disabled. The actual 616 remain private/Needs review; no credentials, grants, source approvals, model calls, contacts or purchases changed.

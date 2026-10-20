@@ -183,20 +183,21 @@ class AccessService:
             development=development,
         )
 
-    def assign_role(self, principal_id: str, role: str, *, assigned_by: str) -> None:
+    def assign_role(self, principal_id: str, role: str, *, assigned_by: str, connection=None) -> None:
         if role not in ROLES:
             raise ValueError("Unknown Saqr role")
-        self.database.execute(
+        # A trusted CLI can bind the native change to its audit transaction.
+        (connection.execute if connection is not None else self.database.execute)(
             """INSERT OR IGNORE INTO workspace_roles(
                 principal_id,role,assigned_by,assigned_at
             ) VALUES (?,?,?,?)""",
             (principal_id, role, assigned_by, utc_now()),
         )
 
-    def remove_role(self, principal_id: str, role: str) -> None:
+    def remove_role(self, principal_id: str, role: str, *, connection=None) -> None:
         if role not in ROLES:
             raise ValueError("Unknown Saqr role")
-        self.database.execute(
+        (connection.execute if connection is not None else self.database.execute)(
             "DELETE FROM workspace_roles WHERE principal_id=? AND role=?",
             (principal_id, role),
         )
