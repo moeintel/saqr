@@ -1,0 +1,668 @@
+{
+  "status": "completed",
+  "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+  "model": "Xenova/ms-marco-TinyBERT-L-2-v2",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "fixture_only": true,
+  "actual_models_and_document_vectors": true,
+  "durable_reservations_and_batch_writes": true,
+  "pools": 2,
+  "candidates_per_pool": 20,
+  "passages_per_candidate_max": 2,
+  "pairs_per_action_max": 80,
+  "warm_samples": 20,
+  "cold": {
+    "leased_step_ms": 362.801,
+    "search_checkpoint_ms": 278.72,
+    "stage_ms": 266.656,
+    "known_pairs": 80,
+    "scoring_call_wall_ms": 120.886,
+    "dispatched_pairs": 80,
+    "reserved_pairs": 80,
+    "uncertain_pairs": 0,
+    "batches": 10,
+    "stages": {
+      "internal_directory": {
+        "actual_stage": "applied",
+        "reason": "",
+        "pairs": 40,
+        "known_pairs": 40,
+        "uncertain_pairs": 0,
+        "wall_ms": 150.465
+      },
+      "public_index": {
+        "actual_stage": "applied",
+        "reason": "",
+        "pairs": 40,
+        "known_pairs": 40,
+        "uncertain_pairs": 0,
+        "wall_ms": 116.191
+      }
+    }
+  },
+  "warm_leased_step_p95_ms": 354.188,
+  "warm_checkpoint_p95_ms": 257.974,
+  "warm_stage_p95_ms": 243.509,
+  "fallback_pool_count": 0,
+  "samples": [
+    {
+      "leased_step_ms": 362.801,
+      "search_checkpoint_ms": 278.72,
+      "stage_ms": 266.656,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 120.886,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 150.465
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 116.191
+        }
+      }
+    },
+    {
+      "leased_step_ms": 335.025,
+      "search_checkpoint_ms": 246.835,
+      "stage_ms": 235.15,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 122.604,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 117.431
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 117.719
+        }
+      }
+    },
+    {
+      "leased_step_ms": 331.407,
+      "search_checkpoint_ms": 243.211,
+      "stage_ms": 231.552,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 120.783,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.061
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 119.491
+        }
+      }
+    },
+    {
+      "leased_step_ms": 391.279,
+      "search_checkpoint_ms": 293.41,
+      "stage_ms": 278.446,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 144.401,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 143.518
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 134.928
+        }
+      }
+    },
+    {
+      "leased_step_ms": 341.71,
+      "search_checkpoint_ms": 256.117,
+      "stage_ms": 243.41,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 129.32399999999998,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 121.895
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 121.515
+        }
+      }
+    },
+    {
+      "leased_step_ms": 323.053,
+      "search_checkpoint_ms": 242.984,
+      "stage_ms": 230.44,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 119.15700000000001,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 115.341
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 115.099
+        }
+      }
+    },
+    {
+      "leased_step_ms": 316.789,
+      "search_checkpoint_ms": 239.67,
+      "stage_ms": 227.812,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 119.803,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 116.038
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.774
+        }
+      }
+    },
+    {
+      "leased_step_ms": 317.379,
+      "search_checkpoint_ms": 235.153,
+      "stage_ms": 222.942,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 117.313,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 113.334
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 109.608
+        }
+      }
+    },
+    {
+      "leased_step_ms": 319.145,
+      "search_checkpoint_ms": 240.805,
+      "stage_ms": 228.859,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 117.413,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 117.132
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.727
+        }
+      }
+    },
+    {
+      "leased_step_ms": 311.233,
+      "search_checkpoint_ms": 234.681,
+      "stage_ms": 222.728,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 117.55,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.878
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 109.85
+        }
+      }
+    },
+    {
+      "leased_step_ms": 317.076,
+      "search_checkpoint_ms": 238.604,
+      "stage_ms": 226.616,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.577,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.692
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 113.924
+        }
+      }
+    },
+    {
+      "leased_step_ms": 319.101,
+      "search_checkpoint_ms": 240.847,
+      "stage_ms": 228.659,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 119.74799999999999,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 115.565
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 113.094
+        }
+      }
+    },
+    {
+      "leased_step_ms": 316.761,
+      "search_checkpoint_ms": 236.925,
+      "stage_ms": 224.856,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.943,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.486
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.37
+        }
+      }
+    },
+    {
+      "leased_step_ms": 314.877,
+      "search_checkpoint_ms": 235.783,
+      "stage_ms": 223.729,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 117.93800000000002,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.479
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.25
+        }
+      }
+    },
+    {
+      "leased_step_ms": 318.657,
+      "search_checkpoint_ms": 235.151,
+      "stage_ms": 222.759,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 117.63000000000001,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.127
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.632
+        }
+      }
+    },
+    {
+      "leased_step_ms": 310.21,
+      "search_checkpoint_ms": 233.701,
+      "stage_ms": 221.571,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 116.90200000000002,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.517
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 110.054
+        }
+      }
+    },
+    {
+      "leased_step_ms": 316.135,
+      "search_checkpoint_ms": 236.43,
+      "stage_ms": 224.214,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.09799999999998,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 113.626
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 110.588
+        }
+      }
+    },
+    {
+      "leased_step_ms": 314.042,
+      "search_checkpoint_ms": 237.111,
+      "stage_ms": 224.541,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.01099999999998,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 114.125
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 110.416
+        }
+      }
+    },
+    {
+      "leased_step_ms": 312.965,
+      "search_checkpoint_ms": 236.044,
+      "stage_ms": 223.387,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.17599999999999,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 112.03
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 111.357
+        }
+      }
+    },
+    {
+      "leased_step_ms": 332.653,
+      "search_checkpoint_ms": 241.993,
+      "stage_ms": 229.327,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 118.99100000000001,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 114.866
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 114.461
+        }
+      }
+    },
+    {
+      "leased_step_ms": 354.188,
+      "search_checkpoint_ms": 257.974,
+      "stage_ms": 243.509,
+      "known_pairs": 80,
+      "scoring_call_wall_ms": 122.51399999999998,
+      "dispatched_pairs": 80,
+      "reserved_pairs": 80,
+      "uncertain_pairs": 0,
+      "batches": 10,
+      "stages": {
+        "internal_directory": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 126.582
+        },
+        "public_index": {
+          "actual_stage": "applied",
+          "reason": "",
+          "pairs": 40,
+          "known_pairs": 40,
+          "uncertain_pairs": 0,
+          "wall_ms": 116.927
+        }
+      }
+    }
+  ],
+  "network_calls": 0,
+  "live_language_model_calls": 0,
+  "runtime_database_modified": false,
+  "quality_proven": false,
+  "promoted": false,
+  "infrastructure_cost_aed": null,
+  "limitations": [
+    "Fictional repeated text and twenty private/public suppliers only; not independent quality, real permission topology, target deployment or cold filesystem proof.",
+    "The leased step includes reservation, native retrieval, actual inference, durable checkpoints and settlement; it does not include a live language-model response or the rest of the sourcing case."
+  ]
+}

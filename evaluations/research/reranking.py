@@ -64,14 +64,28 @@ class FrozenWork:
     def __init__(self,db,actor,case_id):
         self.db=db;self.actor=actor;self.case_id=case_id;self.expected=self.binding();self.known=0;self.uncertain=0;self.tokens=0;self.batches=[]
     def binding(self):
-        with closing(self.db.connect()) as c:
+        with closing(self.db.connect(timeout=.05)) as c:
             return [tuple(r) for r in c.execute('SELECT pool,revision FROM research_corpus_revisions ORDER BY pool')]
-    def guard(self,**kw):
-        if self.binding()!=self.expected:raise PermissionError('Frozen native inputs/access changed')
-        if self.case_id not in InternalDirectory(self.db,self.actor)._case_ids(self.actor,operate=True):raise PermissionError('Frozen actor cannot operate this case')
-    def checkpoint(self,event,*,count=0,tokens=0,**kw):
+    def guard(self,*,deadline=None,candidates=()):
+        timeout=min(.05,max(0,deadline-monotonic())) if deadline is not None else .05
+        try:
+            # Do not reuse the candidate snapshot for the final access/date check.
+            with self.db.read_snapshot(fresh=True,timeout=timeout) as c:
+                current=[tuple(r) for r in c.execute('SELECT pool,revision FROM research_corpus_revisions ORDER BY pool')]
+                if current!=self.expected:raise PermissionError('Frozen native inputs/access changed')
+                directory=InternalDirectory(self.db,self.actor)
+                if self.case_id not in directory._case_ids(self.actor,operate=True):raise PermissionError('Frozen actor cannot operate this case')
+                private=[s for s in candidates if s.get('directory_record_id')]
+                if private:
+                    records,_,refs=directory._all();retired=directory._superseded_ids()
+                    if any(s['directory_record_id'] not in records or not directory._eligible(s['directory_record_id'],records,refs,retired=retired) for s in private):
+                        raise PermissionError('Frozen native candidate eligibility expired')
+        except sqlite3.OperationalError as exc:
+            if (exc.sqlite_errorcode & 255) not in {sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED}:raise
+            raise RerankerUnavailable('Frozen local scoring database busy within its finite allowance') from exc
+    def checkpoint(self,event,*,count=0,tokens=0,deadline=None,**kw):
         if event=='before':
-            self.guard()
+            self.guard(deadline=deadline)
             if self.uncertain or self.known+count>80:raise ValueError('Frozen pair allowance exhausted or uncertain')
             self.uncertain+=count;self.batches.append({'pairs':count,'tokens':tokens,'state':'reserved'})
         elif event=='after':self.uncertain-=count;self.known+=count;self.tokens+=tokens;self.batches[-1]['state']='known'

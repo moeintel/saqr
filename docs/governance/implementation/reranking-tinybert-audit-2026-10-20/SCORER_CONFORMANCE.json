@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "model": "Xenova/ms-marco-TinyBERT-L-2-v2",
+  "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+  "cold_load_ms": 2229.4102082960308,
+  "actual_scores": [
+    9.794403076171875,
+    -11.485001564025879
+  ],
+  "raw_onnx_score_parity": true,
+  "parity_reference": "Independent ONNX session and tokenizer, same reviewed graph; not FastEmbed or a quality oracle",
+  "actual_full_pair_ids_match": true,
+  "oversized_pair_rejected": true,
+  "runtime": "Python 3.14 ARM64; existing pinned optional CPU runtime; two threads",
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "quality_proven": false,
+  "probes": [
+    {
+      "pools": 1,
+      "candidates_per_pool": 5,
+      "pairs_max": 10,
+      "samples": 20,
+      "warm_p95_ms": 2.546875271946192,
+      "max_ms": 2.7263746596872807,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 1,
+      "candidates_per_pool": 10,
+      "pairs_max": 20,
+      "samples": 20,
+      "warm_p95_ms": 4.566750023514032,
+      "max_ms": 4.5919581316411495,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 1,
+      "candidates_per_pool": 20,
+      "pairs_max": 40,
+      "samples": 20,
+      "warm_p95_ms": 8.46150005236268,
+      "max_ms": 8.62470781430602,
+      "applied": 20,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 5,
+      "pairs_max": 20,
+      "samples": 20,
+      "warm_p95_ms": 6.245583761483431,
+      "max_ms": 6.629792042076588,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 10,
+      "pairs_max": 40,
+      "samples": 20,
+      "warm_p95_ms": 8.718125056475401,
+      "max_ms": 9.080667048692703,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    },
+    {
+      "pools": 2,
+      "candidates_per_pool": 20,
+      "pairs_max": 80,
+      "samples": 20,
+      "warm_p95_ms": 33.767042215913534,
+      "max_ms": 36.92749980837107,
+      "applied": 40,
+      "fallback": 0,
+      "input": "Short diverse fictional service passages; boundary-length timing is separately measured in native scale probe"
+    }
+  ],
+  "peak_process_rss_bytes": 440713216
+}

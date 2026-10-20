@@ -1,0 +1,827 @@
+{
+  "schema_version": "native-reranking-report-v1",
+  "scoring_protocol": {
+    "implementation_digest": "aad76bb8f00b20a196b0c7eedab7fe73d806eaac71b791c30e74653ef1b3214a",
+    "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+    "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+    "floor": 0.1,
+    "policy": "exact-channel-anchors-v1",
+    "limits": {
+      "passage_policy": "exact-channel-anchors-v1",
+      "mode": "shadow",
+      "candidates_per_pool": 20,
+      "passages_per_candidate": 2,
+      "max_pairs_per_action": 80,
+      "batch_size": 8,
+      "max_query_tokens": 128,
+      "max_passage_tokens": 320,
+      "max_pair_tokens": 512,
+      "max_pair_bytes": 16384,
+      "deadline_ms": 1000
+    }
+  },
+  "snapshot_hash": "6046493ca06adbb45be458d20c44bb6d95d018618faebec3ed864cdb1012417a",
+  "label_snapshot_hash": "275ebc914108301d9b4e8ad12fbdc83f3be5d8754e73282067cc873986068092",
+  "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+  "primary_base": "hybrid",
+  "split": "dev",
+  "rows": [
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "A_current_bm25",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "gamma",
+            "beta"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "B_bm25_common",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "gamma",
+            "beta"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "C_bm25_reranked",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 0.95583058934618,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "D_hybrid_common",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "gamma",
+            "beta"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "E_hybrid_reranked",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 0.95583058934618,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "F_dev_order_only",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 0.95583058934618,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_e045bcee43b64244",
+        "index_document_78b6d3c5347f42f8"
+      ]
+    },
+    {
+      "query_id": "0",
+      "family_id": "0",
+      "method": "G_dev_passage_only",
+      "pools": {
+        "internal_directory": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.125,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "private1",
+            "private2"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        },
+        "public_index": {
+          "supplier_recall_at_8": 1.0,
+          "supplier_precision_at_8": 0.25,
+          "ndcg_at_8": 1.0,
+          "unjudged_suppliers": [],
+          "ranked_suppliers": [
+            "alpha",
+            "gamma",
+            "beta"
+          ],
+          "document_cutoff": 8,
+          "collection_misses": [],
+          "retrieval_misses": [],
+          "recall_within_declared_labelled_pool": 1.0
+        }
+      },
+      "context_evidence_recall": 1.0,
+      "tool_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ],
+      "context_native_ids": [
+        "directory_4b94cb8fb15e4e6e",
+        "directory_fa33decb9f48444c",
+        "index_document_4a7f7f63e21e4add",
+        "index_document_78b6d3c5347f42f8",
+        "index_document_e045bcee43b64244"
+      ]
+    }
+  ],
+  "candidate_ceilings": [
+    {
+      "query_id": "0",
+      "pool": "internal_directory",
+      "base": "bm25",
+      "candidate_count": 2,
+      "recall_at_20": 1.0,
+      "recall_at_upstream_40": 1.0
+    },
+    {
+      "query_id": "0",
+      "pool": "public_index",
+      "base": "bm25",
+      "candidate_count": 3,
+      "recall_at_20": 1.0,
+      "recall_at_upstream_40": 1.0
+    },
+    {
+      "query_id": "0",
+      "pool": "internal_directory",
+      "base": "hybrid",
+      "candidate_count": 2,
+      "recall_at_20": 1.0,
+      "recall_at_upstream_40": 1.0
+    },
+    {
+      "query_id": "0",
+      "pool": "public_index",
+      "base": "hybrid",
+      "candidate_count": 3,
+      "recall_at_20": 1.0,
+      "recall_at_upstream_40": 1.0
+    }
+  ],
+  "receipts": [
+    {
+      "query_id": "0",
+      "base": "bm25",
+      "pool": "internal_directory",
+      "receipt": {
+        "requested_stage": "shadow",
+        "actual_stage": "shadow",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "policy": "exact-channel-anchors-v1",
+        "query_hash": "d91ea015563d87d9aa412043e7b8ac9107b6ef33bd9cb7091f9e58d1da9009e2",
+        "candidate_count": 2,
+        "candidate_limit": 20,
+        "candidate_cutoff": false,
+        "pairs": 2,
+        "known_pairs": 2,
+        "uncertain_pairs": 0,
+        "pair_tokens": 43,
+        "wall_ms": 5.218,
+        "reason": "",
+        "original": [
+          "directory_4b94cb8fb15e4e6e",
+          "directory_fa33decb9f48444c"
+        ],
+        "ranked": [
+          {
+            "source_id": "directory_4b94cb8fb15e4e6e",
+            "original_rank": 1,
+            "score": 9.186717987060547,
+            "passages": [
+              {
+                "start": 0,
+                "end": 86,
+                "hash": "016da778b6bbf30d7d29250f9e270797d5e490ce00326f5a26f63d6e00e57dca",
+                "anchor_start": 0,
+                "anchor_end": 86,
+                "origin": "lexical",
+                "tokens": 21,
+                "score": 9.186717987060547
+              }
+            ],
+            "window_start": 0,
+            "window_end": 86,
+            "window_hash": "016da778b6bbf30d7d29250f9e270797d5e490ce00326f5a26f63d6e00e57dca"
+          },
+          {
+            "source_id": "directory_fa33decb9f48444c",
+            "original_rank": 2,
+            "score": 7.7461771965026855,
+            "passages": [
+              {
+                "start": 0,
+                "end": 94,
+                "hash": "5000cce3bae157c5e284b6b21f3cae61210b42579b428c52ae524e4e6c9594b0",
+                "anchor_start": 0,
+                "anchor_end": 94,
+                "origin": "lexical",
+                "tokens": 22,
+                "score": 7.7461771965026855
+              }
+            ],
+            "window_start": 0,
+            "window_end": 94,
+            "window_hash": "5000cce3bae157c5e284b6b21f3cae61210b42579b428c52ae524e4e6c9594b0"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "0",
+      "base": "bm25",
+      "pool": "public_index",
+      "receipt": {
+        "requested_stage": "shadow",
+        "actual_stage": "shadow",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "policy": "exact-channel-anchors-v1",
+        "query_hash": "d91ea015563d87d9aa412043e7b8ac9107b6ef33bd9cb7091f9e58d1da9009e2",
+        "candidate_count": 3,
+        "candidate_limit": 20,
+        "candidate_cutoff": false,
+        "pairs": 3,
+        "known_pairs": 3,
+        "uncertain_pairs": 0,
+        "pair_tokens": 55,
+        "wall_ms": 5.095,
+        "reason": "",
+        "original": [
+          "index_document_4a7f7f63e21e4add",
+          "index_document_78b6d3c5347f42f8",
+          "index_document_e045bcee43b64244"
+        ],
+        "ranked": [
+          {
+            "source_id": "index_document_4a7f7f63e21e4add",
+            "original_rank": 1,
+            "score": 9.095212936401367,
+            "passages": [
+              {
+                "start": 0,
+                "end": 67,
+                "hash": "10b27bed352b07ad5f85a2829cb510923efb5782ab89648d88629af23258ae27",
+                "anchor_start": 0,
+                "anchor_end": 67,
+                "origin": "lexical",
+                "tokens": 18,
+                "score": 9.095212936401367
+              }
+            ],
+            "window_start": 0,
+            "window_end": 67,
+            "window_hash": "10b27bed352b07ad5f85a2829cb510923efb5782ab89648d88629af23258ae27"
+          },
+          {
+            "source_id": "index_document_e045bcee43b64244",
+            "original_rank": 3,
+            "score": 2.502075672149658,
+            "passages": [
+              {
+                "start": 0,
+                "end": 73,
+                "hash": "12e4034383f026a1c65a65aee5f053e4edd0c7a03cd9646c8c145c85ca5d2ca1",
+                "anchor_start": 0,
+                "anchor_end": 73,
+                "origin": "lexical",
+                "tokens": 20,
+                "score": 2.502075672149658
+              }
+            ],
+            "window_start": 0,
+            "window_end": 73,
+            "window_hash": "12e4034383f026a1c65a65aee5f053e4edd0c7a03cd9646c8c145c85ca5d2ca1"
+          },
+          {
+            "source_id": "index_document_78b6d3c5347f42f8",
+            "original_rank": 2,
+            "score": 0.33441147208213806,
+            "passages": [
+              {
+                "start": 0,
+                "end": 64,
+                "hash": "c794ba2f0e512eeb131fbfe9381a2decd32a2d1e2800955b24e1abe85604955f",
+                "anchor_start": 0,
+                "anchor_end": 64,
+                "origin": "lexical",
+                "tokens": 17,
+                "score": 0.33441147208213806
+              }
+            ],
+            "window_start": 0,
+            "window_end": 64,
+            "window_hash": "c794ba2f0e512eeb131fbfe9381a2decd32a2d1e2800955b24e1abe85604955f"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "0",
+      "base": "hybrid",
+      "pool": "internal_directory",
+      "receipt": {
+        "requested_stage": "shadow",
+        "actual_stage": "shadow",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "policy": "exact-channel-anchors-v1",
+        "query_hash": "d91ea015563d87d9aa412043e7b8ac9107b6ef33bd9cb7091f9e58d1da9009e2",
+        "candidate_count": 2,
+        "candidate_limit": 20,
+        "candidate_cutoff": false,
+        "pairs": 2,
+        "known_pairs": 2,
+        "uncertain_pairs": 0,
+        "pair_tokens": 43,
+        "wall_ms": 5.181,
+        "reason": "",
+        "original": [
+          "directory_4b94cb8fb15e4e6e",
+          "directory_fa33decb9f48444c"
+        ],
+        "ranked": [
+          {
+            "source_id": "directory_4b94cb8fb15e4e6e",
+            "original_rank": 1,
+            "score": 9.186717987060547,
+            "passages": [
+              {
+                "start": 0,
+                "end": 86,
+                "hash": "016da778b6bbf30d7d29250f9e270797d5e490ce00326f5a26f63d6e00e57dca",
+                "anchor_start": 0,
+                "anchor_end": 86,
+                "origin": "lexical",
+                "tokens": 21,
+                "score": 9.186717987060547
+              }
+            ],
+            "window_start": 0,
+            "window_end": 86,
+            "window_hash": "016da778b6bbf30d7d29250f9e270797d5e490ce00326f5a26f63d6e00e57dca"
+          },
+          {
+            "source_id": "directory_fa33decb9f48444c",
+            "original_rank": 2,
+            "score": 7.7461771965026855,
+            "passages": [
+              {
+                "start": 0,
+                "end": 94,
+                "hash": "5000cce3bae157c5e284b6b21f3cae61210b42579b428c52ae524e4e6c9594b0",
+                "anchor_start": 0,
+                "anchor_end": 94,
+                "origin": "lexical",
+                "tokens": 22,
+                "score": 7.7461771965026855
+              }
+            ],
+            "window_start": 0,
+            "window_end": 94,
+            "window_hash": "5000cce3bae157c5e284b6b21f3cae61210b42579b428c52ae524e4e6c9594b0"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "0",
+      "base": "hybrid",
+      "pool": "public_index",
+      "receipt": {
+        "requested_stage": "shadow",
+        "actual_stage": "shadow",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "policy": "exact-channel-anchors-v1",
+        "query_hash": "d91ea015563d87d9aa412043e7b8ac9107b6ef33bd9cb7091f9e58d1da9009e2",
+        "candidate_count": 3,
+        "candidate_limit": 20,
+        "candidate_cutoff": false,
+        "pairs": 3,
+        "known_pairs": 3,
+        "uncertain_pairs": 0,
+        "pair_tokens": 55,
+        "wall_ms": 5.2,
+        "reason": "",
+        "original": [
+          "index_document_4a7f7f63e21e4add",
+          "index_document_78b6d3c5347f42f8",
+          "index_document_e045bcee43b64244"
+        ],
+        "ranked": [
+          {
+            "source_id": "index_document_4a7f7f63e21e4add",
+            "original_rank": 1,
+            "score": 9.095212936401367,
+            "passages": [
+              {
+                "start": 0,
+                "end": 67,
+                "hash": "10b27bed352b07ad5f85a2829cb510923efb5782ab89648d88629af23258ae27",
+                "anchor_start": 0,
+                "anchor_end": 67,
+                "origin": "lexical",
+                "tokens": 18,
+                "score": 9.095212936401367
+              }
+            ],
+            "window_start": 0,
+            "window_end": 67,
+            "window_hash": "10b27bed352b07ad5f85a2829cb510923efb5782ab89648d88629af23258ae27"
+          },
+          {
+            "source_id": "index_document_e045bcee43b64244",
+            "original_rank": 3,
+            "score": 2.502075672149658,
+            "passages": [
+              {
+                "start": 0,
+                "end": 73,
+                "hash": "12e4034383f026a1c65a65aee5f053e4edd0c7a03cd9646c8c145c85ca5d2ca1",
+                "anchor_start": 0,
+                "anchor_end": 73,
+                "origin": "lexical",
+                "tokens": 20,
+                "score": 2.502075672149658
+              }
+            ],
+            "window_start": 0,
+            "window_end": 73,
+            "window_hash": "12e4034383f026a1c65a65aee5f053e4edd0c7a03cd9646c8c145c85ca5d2ca1"
+          },
+          {
+            "source_id": "index_document_78b6d3c5347f42f8",
+            "original_rank": 2,
+            "score": 0.33441147208213806,
+            "passages": [
+              {
+                "start": 0,
+                "end": 64,
+                "hash": "c794ba2f0e512eeb131fbfe9381a2decd32a2d1e2800955b24e1abe85604955f",
+                "anchor_start": 0,
+                "anchor_end": 64,
+                "origin": "lexical",
+                "tokens": 17,
+                "score": 0.33441147208213806
+              }
+            ],
+            "window_start": 0,
+            "window_end": 64,
+            "window_hash": "c794ba2f0e512eeb131fbfe9381a2decd32a2d1e2800955b24e1abe85604955f"
+          }
+        ]
+      }
+    }
+  ],
+  "assessment": {
+    "primary_base": "hybrid",
+    "primary_macro_ndcg_delta": -0.02208470532690998,
+    "primary_interval_95": [
+      -0.02208470532690998,
+      -0.02208470532690998
+    ],
+    "per_pool": {
+      "internal_directory": {
+        "ndcg_at_8": {
+          "family_macro_delta": 0.0,
+          "paired_family_interval_95": [
+            0.0,
+            0.0
+          ],
+          "families": 1
+        },
+        "supplier_recall_at_8": {
+          "family_macro_delta": 0.0,
+          "paired_family_interval_95": [
+            0.0,
+            0.0
+          ],
+          "families": 1
+        },
+        "supplier_precision_at_8": {
+          "family_macro_delta": 0.0,
+          "paired_family_interval_95": [
+            0.0,
+            0.0
+          ],
+          "families": 1
+        }
+      },
+      "public_index": {
+        "ndcg_at_8": {
+          "family_macro_delta": -0.04416941065381996,
+          "paired_family_interval_95": [
+            -0.04416941065381996,
+            -0.04416941065381996
+          ],
+          "families": 1
+        },
+        "supplier_recall_at_8": {
+          "family_macro_delta": 0.0,
+          "paired_family_interval_95": [
+            0.0,
+            0.0
+          ],
+          "families": 1
+        },
+        "supplier_precision_at_8": {
+          "family_macro_delta": 0.0,
+          "paired_family_interval_95": [
+            0.0,
+            0.0
+          ],
+          "families": 1
+        }
+      }
+    },
+    "reranking_fallbacks": 0,
+    "gaps": [
+      "Human judgment provenance requires independent review; declared metadata alone is not verification",
+      "Independent blinded judgment provenance missing",
+      "Need 20 independent development families",
+      "Need 30 independently judged held-out families",
+      "Primary ranking improvement/confidence gate not met",
+      "Supplier-label target not met",
+      "Target runtime latency/full costs and critical evidence/access challenges require separate evidence",
+      "public_index ranking regression"
+    ],
+    "promoted": false
+  },
+  "primary_family_interval": [
+    -0.02208470532690998,
+    -0.02208470532690998
+  ],
+  "unavailable": {},
+  "independent_labels_verified": false,
+  "native_classes_preserved": {
+    "case_f9ab52a64fb34bc3": "development_fixture"
+  },
+  "runtime_database_modified": false,
+  "original_snapshot_unchanged": true,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "promoted": false,
+  "total_cost_aed": null,
+  "limitations": [
+    "Independent labels, per-pool non-inferiority, critical evidence challenges and target latency/cost must be reviewed separately.",
+    "Incomplete judgments remain unknown; missing hybrid cache is not a successful hybrid arm.",
+    "Case/source dates, native IDs and real/fixture classes are retained; no production activation or relabelled live data."
+  ]
+}

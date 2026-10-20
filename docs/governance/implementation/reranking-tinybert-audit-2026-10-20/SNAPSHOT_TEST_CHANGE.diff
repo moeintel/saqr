@@ -1,0 +1,10 @@
+--- a/web/tests/master-v2.1-adoption.test.js
++++ b/web/tests/master-v2.1-adoption.test.js
+@@ -5,0 +6 @@
++import {inspectPreservation} from './helpers/preservation.js';
+@@ -100 +101,4 @@
+-  for(const [p,digest] of Object.entries(protectedFiles))assert.equal(hash(readFileSync(new URL(p,root))),digest,p);
++  const review=json('docs/governance/implementation/reranking-tinybert-audit-2026-10-20/SNAPSHOT_SUCCESSORS.json');
++  assert.equal(hash(readFileSync(new URL('PRESERVATION_BASELINE.json',gov))),review.baseline_sha256);
++  const result=inspectPreservation(protectedFiles,review.successors,p=>hash(readFileSync(new URL(p,root))));
++  assert.deepEqual(result.mismatches,[]);

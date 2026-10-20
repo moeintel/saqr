@@ -1,0 +1,1229 @@
+{
+  "status": "probe_completed",
+  "hardware": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "manifest_digest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+  "fresh_query_encoder_per_checkpoint": false,
+  "peak_rss_bytes": 1070678016,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "runtime_database_modified": false,
+  "quality_claim": false,
+  "reranking_model_actual": true,
+  "substitution": "Real tokenizer/query encoder; repeated normalized fixture document vectors, bulk fixture cache publication instead of neural document build. Public scale only; private permission topology remains separately tested.",
+  "results": [
+    {
+      "vector_windows": 10000,
+      "sources": 22,
+      "setup_seconds_with_substituted_document_vectors": 2.8108237921260297,
+      "cold_checkpoint_ms": 222.43237495422363,
+      "warm_checkpoint_ms": [
+        113.36391605436802,
+        119.08216588199139,
+        111.9785001501441,
+        111.20537528768182,
+        111.43687507137656,
+        121.394416783005,
+        110.5358749628067,
+        111.92458309233189,
+        116.05695867910981,
+        113.35979169234633,
+        113.73016564175487,
+        112.06504190340638,
+        113.41008404269814,
+        112.80400026589632,
+        111.00712465122342,
+        111.08433362096548,
+        111.25945905223489,
+        118.57787473127246,
+        112.58804192766547,
+        113.00524976104498
+      ],
+      "warm_vector_stage_ms": [
+        0.636,
+        0.547,
+        0.544,
+        0.57,
+        0.582,
+        0.606,
+        0.58,
+        0.675,
+        0.561,
+        0.639,
+        0.594,
+        0.574,
+        0.666,
+        0.601,
+        0.584,
+        0.571,
+        0.587,
+        0.576,
+        0.609,
+        0.582
+      ],
+      "warm_checkpoint_p95_ms": 119.08216588199139,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 128.434,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.105,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 97.64,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.08,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.137,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.123,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 100.531,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 89.75,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.102,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 95.114,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.37,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 92.634,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.067,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.87,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.971,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.001,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.503,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 90.612,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 92.761,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.542,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 20,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 40,
+            "known_pairs": 40,
+            "uncertain_pairs": 0,
+            "pair_tokens": 10520,
+            "wall_ms": 91.348,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "d730243fb834643b320902bfcf52cd38ce6cc6bf62dd96d0757ed38110c6cb56",
+              "original_count": 20,
+              "original_sha256": "4af29906ba9984e43399f5389ed3f78ffb7b45f6b6af168fe5ff70d3f9087587"
+            }
+          }
+        }
+      ],
+      "database_and_wal_bytes": 39170048,
+      "full_checkpoint_1_second_gate_met": true
+    },
+    {
+      "vector_windows": 100000,
+      "sources": 202,
+      "setup_seconds_with_substituted_document_vectors": 27.728776666801423,
+      "cold_checkpoint_ms": 712.4729589559138,
+      "warm_checkpoint_ms": [
+        212.03099982813,
+        211.7294161580503,
+        214.22741701826453,
+        209.70729179680347,
+        221.23516583815217,
+        211.0454998910427,
+        215.0095421820879,
+        213.67870783433318,
+        212.39487500861287,
+        213.3523328229785,
+        212.68787467852235,
+        212.27800007909536,
+        210.37908270955086,
+        221.29533300176263,
+        218.77233311533928,
+        218.17733300849795,
+        224.08862505108118,
+        211.49095799773932,
+        214.03012471273541,
+        214.13337485864758
+      ],
+      "warm_vector_stage_ms": [
+        4.29,
+        4.281,
+        4.476,
+        4.403,
+        4.587,
+        4.241,
+        4.323,
+        4.328,
+        4.234,
+        4.372,
+        4.384,
+        4.19,
+        4.223,
+        4.425,
+        4.31,
+        4.415,
+        4.673,
+        4.263,
+        4.257,
+        4.269
+      ],
+      "warm_checkpoint_p95_ms": 221.29533300176263,
+      "methods": [
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.019,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.099,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.161,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.666,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 69.055,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 71.49,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.411,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.353,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 71.782,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 69.662,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 69.206,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 69.966,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 69.528,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.091,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 72.484,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.543,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 73.0,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 72.375,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.258,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.518,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        },
+        {
+          "method": "hybrid",
+          "fallback": "",
+          "reranking": {
+            "requested_stage": "experiment",
+            "actual_stage": "applied",
+            "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+            "policy": "exact-channel-anchors-v1",
+            "query_hash": "053396932c1d7420af614e31139b7d0ec6e4a782edac832f7ea32b165429a875",
+            "candidate_count": 29,
+            "candidate_limit": 20,
+            "candidate_cutoff": true,
+            "pairs": 31,
+            "known_pairs": 31,
+            "uncertain_pairs": 0,
+            "pair_tokens": 7996,
+            "wall_ms": 70.349,
+            "reason": "",
+            "deep_fixture_provenance": {
+              "ranked_count": 20,
+              "ranked_sha256": "458a7affaeb802296326292ac3114b39444129f9419956a254c2ad990cc0d2c0",
+              "original_count": 20,
+              "original_sha256": "e44b0cdf2ec57ee16d1ebd46017606b9cab95f0e45e2881b295119a302363f43"
+            }
+          }
+        }
+      ],
+      "database_and_wal_bytes": 384409600,
+      "full_checkpoint_1_second_gate_met": true
+    }
+  ],
+  "promotion": false,
+  "limitations": [
+    "Public native checkpoint only; private/mixed-pool data graphs and target deployment remain unverified.",
+    "Real tokenizer/query encoder and actual reranking; synthetic repeated document vectors are not quality labels or neural build-cost proof.",
+    "Cooperative deadlines discard late scores but cannot kill a synchronous batch; report fallback and actual elapsed time."
+  ],
+  "full_raw_report": {
+    "sha256": "e6a2c9216e0e75ab1033ecc15a141eac5302247c1bb8e7e8cdbb01102c5bf864",
+    "bytes": 1009182,
+    "local_copy": "/Users/moe/.codex/review-backups/saqr-tinybert-audit-2026-10-20/full-reports/PUBLIC_SCALE.json",
+    "summarized": "Repeated deep synthetic rank/window arrays only; every sample, timing, usage, limit and fallback remains."
+  }
+}

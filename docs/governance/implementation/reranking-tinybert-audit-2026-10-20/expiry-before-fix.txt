@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_frozen_guard_rechecks_time_only_private_expiry_outside_old_snapshot ___
+
+hybrid = (<saqr.storage.database.Database object at 0x10f05e900>, RetrievalControl(mode='hybrid', manifest=EmbeddingManifest(id...tes=16384, deadline_ms=1000)), <test_hybrid_retrieval.FixtureEncoder object at 0x10f05f230>, 'config_da4cecd8d60b4428')
+repository = <saqr.storage.repository.CaseRepository object at 0x10f05f770>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f207100>
+
+    def test_frozen_guard_rechecks_time_only_private_expiry_outside_old_snapshot(hybrid,repository,monkeypatch):
+        from datetime import date,timedelta
+        case,_=frozen(repository,hybrid)
+        record=InternalDirectory(repository.database,OWNER).save({'kind':'Knowledge','data_label':'development_fixture','fields':{
+            'Knowledge ID':'EXPIRING-FROZEN','Knowledge Type':'Checklist','Title':'Fictional review',
+            'Reusable Content':'Event photography','Access Scope':'Restricted','Review Due Date':date.today().isoformat()}})
+        work=eval.FrozenWork(repository.database,OWNER,case)
+        class Tomorrow(date):
+            @classmethod
+            def today(cls):return date.today()+timedelta(days=1)
+        with repository.database.read_snapshot():
+            repository.database.fetch_one('SELECT id FROM directory_records WHERE id=?',(record['id'],))
+            monkeypatch.setattr('saqr.storage.directory.date',Tomorrow)
+>           with pytest.raises(PermissionError,match='eligibility expired'):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE PermissionError
+
+../tests/unit/test_reranking_evaluation.py:71: Failed
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/reranking-verify/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_reranking_evaluation.py::test_frozen_guard_rechecks_time_only_private_expiry_outside_old_snapshot
+1 failed, 36 deselected, 1 warning in 0.22s

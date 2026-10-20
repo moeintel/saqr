@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "fresh_process_samples": [
+    {
+      "wall_ms": 74.79583285748959,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 77.1349580027163,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 76.34662510827184,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 74.73220815882087,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 72.64995807781816,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 76.01604098454118,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 72.8990831412375,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 74.17487492784858,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 73.48679192364216,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    },
+    {
+      "wall_ms": 73.11258278787136,
+      "stage": "applied",
+      "reason": "",
+      "known_pairs": 1,
+      "uncertain_pairs": 0
+    }
+  ],
+  "applied": 10,
+  "fallback": 0,
+  "max_startup_stage_ms": 77.1349580027163,
+  "input_arrays_match_independent_full_tokenizer": true,
+  "tail_negation_identifier_preserved": true,
+  "unicode_character_offsets_preserved": true,
+  "oversize_stops_before_inference": true,
+  "actual_raw_logits": [
+    -11.568594932556152,
+    -7.226021766662598
+  ],
+  "network_calls": 0,
+  "runtime_database_written": false,
+  "quality_proven": false,
+  "promotion": false,
+  "limitations": [
+    "Fresh process starts with uncontrolled OS caches; no target-deployment cold-start guarantee.",
+    "Startup uses a synthetic counts-only Work adapter. Real durable native mixed-pool checks are reported separately.",
+    "Matching full input and output shape proves plumbing, not understanding negation or supplier suitability."
+  ]
+}
