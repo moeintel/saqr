@@ -78,6 +78,7 @@ def window_lexical(db,inventory,encoder,query):
     """Evaluation-only equal token-window lexical control; never a runtime search mode."""
     with db.transaction() as c:
         c.execute('CREATE VIRTUAL TABLE IF NOT EXISTS temp.window_control USING fts5(native UNINDEXED, start UNINDEXED, text)')
+        c.execute('DELETE FROM temp.window_control')
         c.executemany('INSERT INTO temp.window_control VALUES (?,?,?)',((source_id(s),w['start'],w['text']) for s in inventory for w in encoder.windows(s['text'])))
         import re
         terms=list(dict.fromkeys(re.findall(r'[^\W_]{3,}',query.casefold())))[:32]

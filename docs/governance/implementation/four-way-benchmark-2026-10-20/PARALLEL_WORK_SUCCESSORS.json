@@ -1,0 +1,20 @@
+{
+  "schema_version": "approved-parallel-work-successors-v1",
+  "successors": {
+    "evaluations/research/reranking.py": {
+      "previous_approved_hash": "a03f6e86e7ae905aa940348b090b31fe9790597856070d04dbe4bfa4f6549b97",
+      "after": "657b8364ada0b6bd586c1ad9888963183b00dbe3fdfa2950198f0ceb797f5041",
+      "reason": "Approved four-way offline benchmark; no runtime activation"
+    },
+    "evaluations/research/README.md": {
+      "previous_approved_hash": "0e34e671acf36559eda73ca33329aa5c77ef07fc8b096acbb64198358622400c",
+      "after": "cc5dba3003719d7d61f86584875a066ce09614a7f274f2deba2e2024f15f1c49",
+      "reason": "Approved four-way offline benchmark; no runtime activation"
+    },
+    "five-agents-concepts.html": {
+      "previous_approved_hash": "41b4a178ba220e146dd6e1387f1c125429ddb4bef3025ee50f3fa4696c78414c",
+      "after": "4b8f03d77038d7c2d4acceca3abe286aa50003aa4960fa17ee514dff701b8f2a",
+      "reason": "Approved four-way offline benchmark; no runtime activation"
+    }
+  }
+}

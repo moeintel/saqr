@@ -1,0 +1,571 @@
+{
+  "schema_version": "supplier-benchmark-timing-v1",
+  "status": "completed",
+  "hardware": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.3",
+    "cpu_count": 16
+  },
+  "os_cache_state": "uncontrolled; fresh process is not a cold machine",
+  "expected_concurrency": 1,
+  "results": [
+    {
+      "method": "A_current_bm25",
+      "model_setup_ms": 0.2087918110191822,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "A_current_bm25",
+          "pass_index": 0,
+          "search_delivery_ms": 10.056041646748781
+        }
+      ],
+      "warm_samples": [
+        {
+          "query_id": "0",
+          "method": "A_current_bm25",
+          "pass_index": 1,
+          "search_delivery_ms": 8.993125054985285
+        },
+        {
+          "query_id": "0",
+          "method": "A_current_bm25",
+          "pass_index": 2,
+          "search_delivery_ms": 8.913584053516388
+        },
+        {
+          "query_id": "0",
+          "method": "A_current_bm25",
+          "pass_index": 3,
+          "search_delivery_ms": 8.90333391726017
+        }
+      ],
+      "harness_pass_wall_ms": [
+        51.06587475165725
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "warm",
+      "process_wall_ms": 197.4002500064671
+    },
+    {
+      "method": "A_current_bm25",
+      "model_setup_ms": 0.18962472677230835,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "A_current_bm25",
+          "pass_index": 0,
+          "search_delivery_ms": 9.664291050285101
+        }
+      ],
+      "warm_samples": [],
+      "harness_pass_wall_ms": [
+        22.086999844759703
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "fresh-process",
+      "process_wall_ms": 168.73479215428233
+    },
+    {
+      "method": "E_hybrid_reranked",
+      "model_setup_ms": 353.16225001588464,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "E_hybrid_reranked",
+          "pass_index": 0,
+          "search_delivery_ms": 30.290291644632816
+        }
+      ],
+      "warm_samples": [],
+      "harness_pass_wall_ms": [
+        39.283249992877245
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "fresh-process",
+      "process_wall_ms": 569.9964589439332
+    },
+    {
+      "method": "E_hybrid_reranked",
+      "model_setup_ms": 266.81320928037167,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "E_hybrid_reranked",
+          "pass_index": 0,
+          "search_delivery_ms": 26.432457845658064
+        }
+      ],
+      "warm_samples": [
+        {
+          "query_id": "0",
+          "method": "E_hybrid_reranked",
+          "pass_index": 1,
+          "search_delivery_ms": 25.49862489104271
+        },
+        {
+          "query_id": "0",
+          "method": "E_hybrid_reranked",
+          "pass_index": 2,
+          "search_delivery_ms": 25.233333930373192
+        },
+        {
+          "query_id": "0",
+          "method": "E_hybrid_reranked",
+          "pass_index": 3,
+          "search_delivery_ms": 24.860250297933817
+        }
+      ],
+      "harness_pass_wall_ms": [
+        112.58420906960964
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "warm",
+      "process_wall_ms": 563.1658751517534
+    },
+    {
+      "method": "B_bm25_common",
+      "model_setup_ms": 13.874124735593796,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "B_bm25_common",
+          "pass_index": 0,
+          "search_delivery_ms": 10.29358385130763
+        }
+      ],
+      "warm_samples": [],
+      "harness_pass_wall_ms": [
+        21.67954109609127
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "fresh-process",
+      "process_wall_ms": 185.7828749343753
+    },
+    {
+      "method": "B_bm25_common",
+      "model_setup_ms": 13.234749902039766,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "B_bm25_common",
+          "pass_index": 0,
+          "search_delivery_ms": 10.255500208586454
+        }
+      ],
+      "warm_samples": [
+        {
+          "query_id": "0",
+          "method": "B_bm25_common",
+          "pass_index": 1,
+          "search_delivery_ms": 9.254416916519403
+        },
+        {
+          "query_id": "0",
+          "method": "B_bm25_common",
+          "pass_index": 2,
+          "search_delivery_ms": 9.13799973204732
+        },
+        {
+          "query_id": "0",
+          "method": "B_bm25_common",
+          "pass_index": 3,
+          "search_delivery_ms": 9.103666990995407
+        }
+      ],
+      "harness_pass_wall_ms": [
+        48.76783303916454
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "warm",
+      "process_wall_ms": 212.31274958699942
+    },
+    {
+      "method": "D_hybrid_common",
+      "model_setup_ms": 245.04229193553329,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "D_hybrid_common",
+          "pass_index": 0,
+          "search_delivery_ms": 16.118790954351425
+        }
+      ],
+      "warm_samples": [
+        {
+          "query_id": "0",
+          "method": "D_hybrid_common",
+          "pass_index": 1,
+          "search_delivery_ms": 14.813666697591543
+        },
+        {
+          "query_id": "0",
+          "method": "D_hybrid_common",
+          "pass_index": 2,
+          "search_delivery_ms": 13.902292121201754
+        },
+        {
+          "query_id": "0",
+          "method": "D_hybrid_common",
+          "pass_index": 3,
+          "search_delivery_ms": 14.30670777335763
+        }
+      ],
+      "harness_pass_wall_ms": [
+        68.91345791518688
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "warm",
+      "process_wall_ms": 500.687750056386
+    },
+    {
+      "method": "D_hybrid_common",
+      "model_setup_ms": 247.10891721770167,
+      "first_pass": [
+        {
+          "query_id": "0",
+          "method": "D_hybrid_common",
+          "pass_index": 0,
+          "search_delivery_ms": 15.743332915008068
+        }
+      ],
+      "warm_samples": [],
+      "harness_pass_wall_ms": [
+        25.19249962642789
+      ],
+      "same_native_copy_and_cache_across_warm_passes": true,
+      "fallbacks": [],
+      "unavailable": [],
+      "status": "completed",
+      "snapshot_hash": "37ba5856852a0e527863afa2924cd5dcc86ec5da8c1c167ca66497772c769620",
+      "scoring_protocol": {
+        "implementation_digest": "9f53cc9733fa42346fbebed5ef79ee04e17bcb2e14fe15845ef982df0858cec9",
+        "manifest_digest": "af5c17d1122d7a1396944ae8cd0f16d0c79cb8c32f56abf31123b4a019b72b51",
+        "embedding_manifest": "0c7c6eb91d16d09041bb413bd17f3e9d7dacfbc456d271a296be5aa31576e06b",
+        "floor": 0.1,
+        "policy": "exact-channel-anchors-v1",
+        "methods": [
+          "A_current_bm25",
+          "B_bm25_common",
+          "C_bm25_reranked",
+          "D_hybrid_common",
+          "E_hybrid_reranked",
+          "W_window_lexical"
+        ],
+        "limits": {
+          "passage_policy": "exact-channel-anchors-v1",
+          "mode": "shadow",
+          "candidates_per_pool": 20,
+          "passages_per_candidate": 2,
+          "max_pairs_per_action": 80,
+          "batch_size": 8,
+          "max_query_tokens": 128,
+          "max_passage_tokens": 320,
+          "max_pair_tokens": 512,
+          "max_pair_bytes": 16384,
+          "deadline_ms": 1000
+        }
+      },
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "promoted": false,
+      "kind": "fresh-process",
+      "process_wall_ms": 450.7263330742717
+    }
+  ],
+  "promoted": false,
+  "limitations": [
+    "Isolated native search/delivery timing excludes snapshot-copy, metrics/report and process launch.",
+    "Model setup, first pass and complete harness wall time are retained separately.",
+    "Not the application saved-action p95, concurrency proof, full acquisition cost or supplier quality.",
+    "Timeouts retain unknown work; they are never retried or counted as successful hybrid runs."
+  ],
+  "summary": {
+    "A_current_bm25": {
+      "warm_samples": 3,
+      "raw_warm_samples": 3,
+      "p95_search_delivery_ms": 8.993125054985285,
+      "max_search_delivery_ms": 8.993125054985285,
+      "failed_or_timed_out_processes": 0,
+      "degraded_or_unavailable_processes": 0,
+      "fallback_collections": 0,
+      "unavailable_passes": 0
+    },
+    "B_bm25_common": {
+      "warm_samples": 3,
+      "raw_warm_samples": 3,
+      "p95_search_delivery_ms": 9.254416916519403,
+      "max_search_delivery_ms": 9.254416916519403,
+      "failed_or_timed_out_processes": 0,
+      "degraded_or_unavailable_processes": 0,
+      "fallback_collections": 0,
+      "unavailable_passes": 0
+    },
+    "D_hybrid_common": {
+      "warm_samples": 3,
+      "raw_warm_samples": 3,
+      "p95_search_delivery_ms": 14.813666697591543,
+      "max_search_delivery_ms": 14.813666697591543,
+      "failed_or_timed_out_processes": 0,
+      "degraded_or_unavailable_processes": 0,
+      "fallback_collections": 0,
+      "unavailable_passes": 0
+    },
+    "E_hybrid_reranked": {
+      "warm_samples": 3,
+      "raw_warm_samples": 3,
+      "p95_search_delivery_ms": 25.49862489104271,
+      "max_search_delivery_ms": 25.49862489104271,
+      "failed_or_timed_out_processes": 0,
+      "degraded_or_unavailable_processes": 0,
+      "fallback_collections": 0,
+      "unavailable_passes": 0
+    }
+  },
+  "summary_note": "Recomputed from unchanged retained raw samples with degraded/unavailable runs excluded. Tiny fictional engineering workload, not target performance evidence."
+}

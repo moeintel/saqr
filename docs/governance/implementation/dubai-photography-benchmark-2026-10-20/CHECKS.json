@@ -1,0 +1,55 @@
+{
+  "backend": {
+    "passed": 908,
+    "warnings": 2
+  },
+  "focused": {
+    "passed": 67
+  },
+  "shared_frontend": {
+    "passed": 538,
+    "check": "passed",
+    "build": "passed"
+  },
+  "isolated_frontend": {
+    "passed": 502,
+    "check": "passed",
+    "build": "passed"
+  },
+  "html_structure_and_links": "passed",
+  "other_eight_concept_bodies": "unchanged",
+  "full_log_hashes": {
+    "backend_final": {
+      "sha256": "e1ade81ebaf3a4e5674898b0bb74d69ea42419b0c392e8aa674ae78e806bfe46",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-backend-final.log"
+    },
+    "focused": {
+      "sha256": "9336fc8406f12d3419c1e947a0c4fb27f20b1c06ffc59c00b4d2e31e9badebff",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-focused-final.log"
+    },
+    "shared_web": {
+      "sha256": "482fced79b818560f0220fddc22506e433a6daf92e2f56ee58177a434614a5fd",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-shared-tests-final.log"
+    },
+    "shared_check": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-shared-check.log"
+    },
+    "shared_build": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-shared-build-final.log"
+    },
+    "isolated_web": {
+      "sha256": "365b128252d5f612291f90c4f0e1a9ea25302db7cb1d1b1f3b7c1ca7bf2ba04b",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-isolated-tests-final.log"
+    },
+    "isolated_check": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-isolated-check-final.log"
+    },
+    "isolated_build": {
+      "sha256": "16959988781415de73516707355ffc8143a9743598964e2ff5b93ab97aa52d11",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-dubai-benchmark-2026-10-20/full-logs/saqr-benchmark-isolated-build-final.log"
+    }
+  }
+}

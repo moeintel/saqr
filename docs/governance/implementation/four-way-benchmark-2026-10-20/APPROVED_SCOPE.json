@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-20",
+  "approval": "Update benchmark to compare BM25, hybrid, hybrid + TinyBERT and hybrid + MiniLM; audit, docs, four concept views, all checks.",
+  "before": "Single-scorer native evaluator; TinyBERT-only named preparation protocol.",
+  "after": "Two pinned scorer reports on common native inputs; explicit four-way comparisons and separate isolated timing.",
+  "excluded": [
+    "Runtime activation or configuration change",
+    "Acquisition, supplier contact, purchases",
+    "New models, dependencies or services",
+    "Locked proposal changes",
+    "Other eight concept views and concurrent academic work"
+  ],
+  "live_operations": "disabled",
+  "bm25_default": true,
+  "reranking": "off"
+}

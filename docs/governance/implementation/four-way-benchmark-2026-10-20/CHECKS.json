@@ -1,0 +1,91 @@
+{
+  "focused": {
+    "passed": 78,
+    "warnings": 1,
+    "command": "uv run --offline pytest -q ../tests/integration/test_reranking.py ../tests/unit/test_reranking_evaluation.py ../tests/unit/test_supplier_benchmark.py ../tests/unit/test_hybrid_evaluation.py"
+  },
+  "backend_full": {
+    "passed": 919,
+    "warnings": 2,
+    "command": "cd backend && uv run --offline pytest",
+    "elapsed_seconds": 238.42
+  },
+  "web_isolated": {
+    "passed": 502,
+    "syntax_check": "passed",
+    "build": "passed"
+  },
+  "web_shared": {
+    "passed": 538,
+    "syntax_check": "passed",
+    "build": "passed"
+  },
+  "logs": {
+    "backend-final.log": {
+      "sha256": "afdf1d5eb329013ceccbe97dcd0dea665511b0f20acd5c6c60629fb36e98fdbd",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/backend-final.log"
+    },
+    "shared-build-final.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-build-final.log"
+    },
+    "isolated-build-final.log": {
+      "sha256": "16959988781415de73516707355ffc8143a9743598964e2ff5b93ab97aa52d11",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/isolated-build-final.log"
+    },
+    "backend-release.log": {
+      "sha256": "d5e75efb71bb40142f2a8f69ec455fc9fab832c779fc386bf10447388569c0dc",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/backend-release.log"
+    },
+    "focused-final.log": {
+      "sha256": "2176d71576f542203c4ac67b4d72815e75013df3871322bff149c3e40443fbee",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/focused-final.log"
+    },
+    "shared-check-release.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-check-release.log"
+    },
+    "shared-tests.log": {
+      "sha256": "96ef561a77018454a53c3e90a390e9a4d3a478eb651fc5e1b107fc5554852457",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-tests.log"
+    },
+    "shared-build-release.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-build-release.log"
+    },
+    "shared-tests-release.log": {
+      "sha256": "e604329200d8d72ffc44aba9d4eb813cc9cf0cec56b5b9cffaaf92dc9bd4be8c",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-tests-release.log"
+    },
+    "shared-build.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-build.log"
+    },
+    "isolated-check-final.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/isolated-check-final.log"
+    },
+    "shared-check-final.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-check-final.log"
+    },
+    "shared-tests-final.log": {
+      "sha256": "0525a59b19cd35de6811c55e3df5f88ea35d29dbc0cf8d2fd94151e720e9bb08",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-tests-final.log"
+    },
+    "shared-check.log": {
+      "sha256": "3c17591f31fd50f26d98b592867bae45acaa1cfc7f3c12220a56067db42cbe01",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/shared-check.log"
+    },
+    "isolated-tests-final.log": {
+      "sha256": "e80611fa5fcb426debf5d7b5c6931923e44a2bcff4ee3b1d0711c76e28298835",
+      "retained_at": "/Users/moe/.codex/review-backups/saqr-four-way-2026-10-20/isolated-tests-final.log"
+    }
+  },
+  "actual_models": {
+    "fictional_native_dev_and_frozen_test": "passed",
+    "four_way_cli_calibration_and_test": "passed",
+    "isolated_four_arm_timing": "passed",
+    "real_supplier_quality_proven": false
+  }
+}

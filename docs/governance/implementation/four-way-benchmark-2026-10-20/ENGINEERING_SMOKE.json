@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "actual_pinned_models": [
+    "tinybert",
+    "minilm"
+  ],
+  "arms": [
+    "bm25",
+    "hybrid",
+    "hybrid_tinybert",
+    "hybrid_minilm"
+  ],
+  "execution_status": "completed",
+  "both_native_collections": true,
+  "candidate_pairs_identical": true,
+  "base_delivery_identical": true,
+  "frozen_dev_and_heldout_executed": true,
+  "fixture_only": true,
+  "independent_supplier_quality_proven": false,
+  "promoted": false,
+  "network_calls": 0,
+  "language_model_calls": 0,
+  "fallback_collections": 0,
+  "runtime_controls_unchanged": true
+}

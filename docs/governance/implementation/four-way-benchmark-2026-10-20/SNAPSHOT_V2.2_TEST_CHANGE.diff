@@ -1,0 +1,9 @@
+--- a/web/tests/master-v2.2-adoption.test.js
++++ b/web/tests/master-v2.2-adoption.test.js
+@@ -98,0 +99 @@
++  const fourWay=json('docs/governance/implementation/four-way-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
+@@ -103 +104,3 @@
+-      assert.equal(hash(readFileSync(new URL(path,root))),next?.after||approved,path);
++      const last=fourWay[path],prior=next?.after||approved;
++      if(last)assert.equal(last.previous_approved_hash,prior,path+' four-way approved predecessor');
++      assert.equal(hash(readFileSync(new URL(path,root))),last?.after||prior,path);
