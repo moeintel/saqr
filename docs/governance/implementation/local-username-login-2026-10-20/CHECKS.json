@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-20",
+  "primary_checkout": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 969,
+    "failed": 0,
+    "seconds": 233.39,
+    "warnings": 2,
+    "warning_notes": [
+      "Existing Starlette TestClient/httpx deprecation",
+      "Existing tld codecs.open deprecation"
+    ]
+  },
+  "web": {
+    "check": "passed",
+    "test_passed": 559,
+    "test_failed": 0,
+    "build": "passed"
+  },
+  "browser": "synthetic local sign-in, authenticated workspace and sign-out verified; no real password handled",
+  "latency": {
+    "cold_full_login_ms": 112.67,
+    "hash_parameters": "Argon2id m=65536 KiB, t=3, p=1",
+    "deployment": "one local process, development laptop",
+    "correct": {
+      "samples": 20,
+      "p50_ms": 86.48,
+      "p95_ms": 89.27,
+      "max_ms": 92.19
+    },
+    "incorrect": {
+      "samples": 20,
+      "p50_ms": 86.57,
+      "p95_ms": 89.76,
+      "max_ms": 90.3
+    },
+    "unknown": {
+      "samples": 20,
+      "p50_ms": 86.03,
+      "p95_ms": 90.25,
+      "max_ms": 90.53
+    },
+    "auth_status_during_rejected_burst": {
+      "samples": 20,
+      "p50_ms": 9.04,
+      "p95_ms": 10.46,
+      "max_ms": 27.8
+    },
+    "targets_pass": true
+  },
+  "bundle_validation": {
+    "suppliers": 616,
+    "evidence": 616,
+    "contacts": 1182,
+    "total": 2414,
+    "source_hash_matched": true,
+    "native_contracts": "all passed",
+    "real_import": true,
+    "actual_runtime_imported": true
+  },
+  "preservation": {
+    "active_master": {
+      "version": "2.5",
+      "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+      "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+    },
+    "brand_lock_sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "historical_proposal_and_parallel_work_snapshot_tests": "passed with exact approved successors; originals and baselines unchanged"
+  },
+  "git_diff_check": "passed",
+  "live_controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "actual_state": "All five waves complete: personal no-email account created and signed in; 2414 native records imported and replay verified, owner only.",
+  "approval_dependency": "completed privately by user; no password handled by the agent",
+  "real_bundle_rehearsal": {
+    "status": "passed_disposable_real_bundle_rehearsal",
+    "records": 2414,
+    "suppliers": 616,
+    "owner_statuses_needs_review": 616,
+    "supplier_passages": 616,
+    "second_buyer_direct_denials": 616,
+    "other_buyer_search_and_list_denied": true,
+    "development_owner_denied": true,
+    "no_grants": true,
+    "all_or_none_replay": true,
+    "strict_Dubai_scope_still_unsupported": true,
+    "first_import_ms": 31286.75,
+    "replay_ms": 38154.19,
+    "owner_name_search_ms": 44.67,
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "actual_runtime_changed": false,
+    "temporary_database_removed": true
+  },
+  "actual_import": {
+    "status": "actual_import_verified",
+    "verified_at": "2026-10-20T15:31:20+00:00",
+    "counts": {
+      "Suppliers": 616,
+      "Evidence": 616,
+      "Contacts": 1182,
+      "total": 2414
+    },
+    "supplier_status": "Needs review",
+    "evidence_status": "Unreviewed",
+    "owner_only": true,
+    "external_grants": 0,
+    "supplier_passages": 616,
+    "contact_passages": 0,
+    "owner_search_ms": 46.7,
+    "owner_search_returned": 8,
+    "other_existing_principal_direct_denials": 616,
+    "other_principal_imported_list_search_hits": 0,
+    "anonymous_api_status": 401,
+    "unknown_service_area_and_dates_preserved": true,
+    "strict_Dubai_scope_unsupported": true,
+    "original_cases_and_directory_preserved": true,
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "controls": {
+      "retrieval": "bm25",
+      "reranking": "off",
+      "search": false,
+      "mailbox": false,
+      "external_actions": "disabled"
+    }
+  }
+}

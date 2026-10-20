@@ -1,0 +1,28 @@
+{
+  "fixed": [
+    "cross-site login-context resource use",
+    "corrupt stored Argon2 parameter resource bounds",
+    "atomic credential-reset versus session-publication race",
+    "explicit pre-login token not overwritten by an old session token",
+    "late API responses after sign-out",
+    "failed logout confirmation and retry",
+    "private dialogs and drafts outside the app root removed on authentication loss",
+    "exact approval successors for five historical preservation checks"
+  ],
+  "unchanged": [
+    "no email or signup",
+    "native permission checks",
+    "old cases and owners",
+    "locked proposal and brand",
+    "BM25 default, reranking off, disabled live controls"
+  ],
+  "scope_notes": [
+    "Settings sign-in label distinguishes local from production",
+    "private Desktop launcher runs the same approved OS-owner setup command",
+    "source-only isolated branch plus selective primary sync; no switch/reset/stash/stage-all or main merge"
+  ],
+  "remaining": "No approved implementation/import work remains. Live-release gates and data-quality review remain separate.",
+  "full_cleaned_bundle_rehearsal": "passed: all 2414 records, replay, all 616 direct access denials, native integrity, unknown Dubai coverage retained; separate disposable database removed",
+  "actual_import_verified": true,
+  "archived_isolated_worktree": "Recoverable app-managed snapshot; active source and current review are in the main repository."
+}

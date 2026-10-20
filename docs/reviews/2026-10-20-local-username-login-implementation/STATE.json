@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "all_five_waves_complete": true,
+  "account": "real local username account; no email; Buyer only",
+  "user_signed_in": true,
+  "actual_local_import": true,
+  "counts": {
+    "Suppliers": 616,
+    "Evidence": 616,
+    "Contacts": 1182,
+    "total": 2414
+  },
+  "external_grants": 0,
+  "suppliers": "Needs review",
+  "evidence": "Unreviewed",
+  "employees_and_bank_details": "excluded",
+  "replay_without_duplicates": true,
+  "other_principal_direct_denials": 616,
+  "anonymous_api_status": 401,
+  "controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "production_readiness": false,
+  "live_release_gates": "unchanged; see current review"
+}

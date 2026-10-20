@@ -1,0 +1,65 @@
+{
+  "summary": "Five confirmed findings fixed within approved local scope. No account or supplier content rewritten.",
+  "findings": [
+    {
+      "id": "LOGIN-01",
+      "severity": "High within the OS-owner CLI boundary",
+      "path": "scripts/import_private_directory.py",
+      "function": "main / validate_paths",
+      "before": "Receipt and backup paths could overlap inputs or sit in a checkout.",
+      "impact": "An accidental receipt path could replace a database/input, or place a private copy into Git. No remote endpoint exposes this helper.",
+      "fix": "Reject canonical path collisions, symlinks, hardlinks, Git input/output paths and unsafe existing receipts. Allow a runtime DB in Git only when ignored and untracked.",
+      "proof": "Alias/Git/tracked DB/path tests; no data writes before rejection.",
+      "line": 91
+    },
+    {
+      "id": "LOGIN-02",
+      "severity": "Medium",
+      "path": "scripts/import_private_directory.py",
+      "function": "main / validate_bundle",
+      "before": "The workbook hash was checked, but a changed sanitized bundle or missing contacts could still pass.",
+      "impact": "The approved preparation could drift before import while still naming the original workbook.",
+      "fix": "Require the separately reviewed cleaned-bundle SHA-256 and explicit complete supplier/contact counts, retain the non-bank allowlist and native contracts. A hash binds a reviewed preparation; it is not supplier qualification.",
+      "proof": "Changed bundle and incomplete count rejection before backup.",
+      "line": 39
+    },
+    {
+      "id": "LOGIN-03",
+      "severity": "Medium",
+      "path": "backend/src/saqr/storage/directory.py",
+      "function": "import_private_batch",
+      "before": "Personal sign-in was checked before backup; the native batch did not require that exact current session.",
+      "impact": "Logout, reset or time-only expiry during preparation could leave stale authorization.",
+      "fix": "Freeze existing selected session hash and credential version; require them at admission and immediately before commit. No login is created by the importer.",
+      "proof": "Logout/reset during preparation and time-only expiry before commit roll back the batch.",
+      "line": 247
+    },
+    {
+      "id": "LOGIN-04",
+      "severity": "Medium",
+      "path": "backend/src/saqr/storage/directory.py",
+      "function": "import_private_batch replay validation",
+      "before": "Matching template fields could hide an altered native supporting link.",
+      "impact": "A replay could certify a record whose actual supplier/evidence relationship differs from the reviewed preparation.",
+      "fix": "Check exact in-batch native supplier and evidence links and reject case/native-source attachments on replay.",
+      "proof": "Deleted supporting reference rejects replay; full native 2414-record copy replay passed.",
+      "line": 307
+    },
+    {
+      "id": "LOGIN-05",
+      "severity": "Low",
+      "path": "backend/src/saqr/controls/local_accounts.py",
+      "function": "main",
+      "before": "getpass could warn and fall back to echoing input if terminal echo control failed. Backup connections also relied on eventual cleanup.",
+      "impact": "A broken terminal could expose typed text; reused backup helpers could retain descriptors.",
+      "fix": "Promote GetPassWarning to an error before input, and explicitly close both backup connections.",
+      "proof": "Warning stops before password input; both backup connections are closed before return.",
+      "line": 231
+    }
+  ],
+  "limits": [
+    "One local loopback process; OS owner remains trusted.",
+    "App login does not encrypt SQLite.",
+    "Sourcing quality and live release gates remain separate."
+  ]
+}

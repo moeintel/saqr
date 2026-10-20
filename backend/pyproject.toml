@@ -20,6 +20,7 @@ dependencies = [
   "pillow>=11,<13",
   "warcio>=1.7,<2",
   "tld>=0.13,<0.14",
+  "argon2-cffi==25.1.0",
 ]
 
 [project.optional-dependencies]
@@ -35,6 +36,7 @@ retrieval = [
 [project.scripts]
 saqr-api = "saqr.api.app:run"
 saqr-worker = "saqr.worker:run"
+saqr-account = "saqr.controls.local_accounts:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/saqr"]

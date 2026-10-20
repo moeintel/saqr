@@ -58,6 +58,7 @@ class AuthSettings:
     bootstrap_admin_subject: str | None = None
     session_minutes: int = 480
     cookie_secure: bool = False
+    local_origin: str = 'http://127.0.0.1:4310'
 
     @classmethod
     def from_env(cls) -> "AuthSettings":
@@ -79,6 +80,7 @@ class AuthSettings:
             bootstrap_admin_subject=os.getenv("SAQR_BOOTSTRAP_ADMIN_SUBJECT") or None,
             session_minutes=max(15, min(int(os.getenv("SAQR_SESSION_MINUTES", "480")), 1440)),
             cookie_secure=cookie_secure,
+            local_origin=os.getenv('SAQR_LOCAL_ORIGIN','http://127.0.0.1:4310').rstrip('/'),
         )
 
     @property
@@ -102,7 +104,12 @@ class AuthSettings:
 
     @property
     def ready(self) -> bool:
-        return self.development_ready or self.oidc_ready
+        return self.development_ready or self.oidc_ready or self.local_ready
+
+    @property
+    def local_ready(self) -> bool:
+        from saqr.controls.local_accounts import local_origin_valid
+        return self.mode=='local' and self.environment!='production' and not self.cookie_secure and local_origin_valid(self.local_origin)
 
 
 class IdentityService:
@@ -116,6 +123,14 @@ class IdentityService:
         self.settings = settings
         self._metadata: dict[str, Any] | None = None
         self._development_principal: Principal | None = None
+        self.local_accounts = None
+        if settings.local_ready:
+            from saqr.controls.local_accounts import LocalAccounts
+            self.local_accounts=LocalAccounts(database)
+
+    @property
+    def ready(self):
+        return self.settings.ready and (self.settings.mode!='local' or bool(self.local_accounts and self.local_accounts.available()))
 
     def authenticate(self, request: Request) -> tuple[Principal | None, str]:
         if self.settings.development_ready:
@@ -127,7 +142,12 @@ class IdentityService:
             return self._development_principal, "development_identity"
         if self.settings.mode == "development":
             return None, "Development identity is disabled in production"
-        if not self.settings.oidc_ready:
+        if self.settings.mode=='local':
+            from saqr.controls.local_accounts import local_request_allowed
+            if not self.settings.local_ready or not self.local_accounts or not self.local_accounts.available():
+                return None,'Create the local account from your private terminal.'
+            if not local_request_allowed(request,self.settings.local_origin):return None,'Local identity is restricted to its configured loopback origin.'
+        elif not self.settings.oidc_ready:
             return None, "OIDC is not configured"
         raw_session = request.cookies.get(SESSION_COOKIE)
         if not raw_session:
@@ -140,16 +160,24 @@ class IdentityService:
         if not row or row["revoked_at"] or row["expires_at"] <= utc_now():
             return None, "Saqr session is missing, expired or revoked"
         try:
-            return self.access.get_principal(row["principal_id"]), "server_session"
+            principal=self.access.get_principal(row["principal_id"])
+            if self.settings.mode=='local':
+                from saqr.controls.local_accounts import LOCAL_ISSUER
+                if principal.issuer!=LOCAL_ISSUER or not self.database.fetch_one('SELECT 1 FROM local_credentials WHERE principal_id=?',(principal.id,)):
+                    return None,'Session does not belong to the local account.'
+            elif principal.issuer!=self.settings.issuer:
+                return None,'Session does not belong to the configured issuer.'
+            return principal, "server_session"
         except KeyError:
             return None, "Session principal is disabled"
 
-    def issue_session(self, principal: Principal) -> tuple[str, str, str]:
+    def issue_session(self, principal: Principal, *, connection=None) -> tuple[str, str, str]:
         raw_session = secrets.token_urlsafe(48)
         raw_csrf = secrets.token_urlsafe(32)
         expires_at = _now() + timedelta(minutes=self.settings.session_minutes)
         now = utc_now()
-        self.database.execute(
+        execute=connection.execute if connection is not None else self.database.execute
+        execute(
             """INSERT INTO auth_sessions(
                 session_hash,principal_id,csrf_hash,expires_at,created_at,last_seen_at
             ) VALUES (?,?,?,?,?,?)""",
@@ -164,6 +192,21 @@ class IdentityService:
         )
         return raw_session, raw_csrf, _iso(expires_at)
 
+    def finish_local(self,request,username,password):
+        from saqr.controls.local_accounts import LOGIN_COOKIE,LoginRejected
+        if not self.local_accounts or not self.ready:raise LoginRejected('Local account setup is required.',503)
+        self.local_accounts.consume_context(request.cookies.get(LOGIN_COOKIE),request.headers.get('x-csrf-token'))
+        credential=self.local_accounts.verify(username,password)
+        with self.database.transaction(timeout=.1) as c:
+            self.local_accounts.confirm(c,credential)
+            principal=self.access.get_principal(credential['principal_id'])
+            previous=request.cookies.get(SESSION_COOKIE)
+            if previous:c.execute('UPDATE auth_sessions SET revoked_at=? WHERE session_hash=? AND principal_id=?',(utc_now(),_digest(previous),principal.id))
+            session=self.issue_session(principal,connection=c)
+            from saqr.storage.repository import new_id
+            c.execute("INSERT INTO access_audit VALUES (?,?,'POST','/api/auth/local/login','local_login',NULL,'allow','Local sign-in succeeded',?)",(new_id('audit'),principal.id,utc_now()))
+        return session
+
     def set_session_cookies(
         self, response: Response, raw_session: str, raw_csrf: str
     ) -> None:
@@ -174,7 +217,7 @@ class IdentityService:
             max_age=max_age,
             httponly=True,
             secure=self.settings.cookie_secure,
-            samesite="lax",
+            samesite="strict" if self.settings.mode=='local' else "lax",
             path="/",
         )
         response.set_cookie(
@@ -194,7 +237,7 @@ class IdentityService:
                 path="/",
                 secure=self.settings.cookie_secure,
                 httponly=name != CSRF_COOKIE,
-                samesite="lax" if name != CSRF_COOKIE else "strict",
+                samesite="strict" if self.settings.mode=='local' or name==CSRF_COOKIE else "lax",
             )
 
     def csrf_valid(self, request: Request) -> bool:

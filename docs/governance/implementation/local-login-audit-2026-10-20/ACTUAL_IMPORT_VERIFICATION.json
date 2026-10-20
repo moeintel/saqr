@@ -1,0 +1,33 @@
+{
+  "status": "actual_import_verified",
+  "verified_at": "2026-10-20T15:46:44+00:00",
+  "counts": {
+    "Suppliers": 616,
+    "Evidence": 616,
+    "Contacts": 1182,
+    "total": 2414
+  },
+  "supplier_status": "Needs review",
+  "evidence_status": "Unreviewed",
+  "owner_only": true,
+  "external_grants": 0,
+  "supplier_passages": 616,
+  "contact_passages": 0,
+  "owner_search_ms": 49.19,
+  "owner_search_returned": 8,
+  "other_existing_principal_direct_denials": 616,
+  "other_principal_imported_list_search_hits": 0,
+  "anonymous_api_status": 401,
+  "unknown_service_area_and_dates_preserved": true,
+  "strict_Dubai_scope_unsupported": true,
+  "original_cases_and_directory_preserved": true,
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "controls": {
+    "retrieval": "bm25",
+    "reranking": "off",
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  }
+}

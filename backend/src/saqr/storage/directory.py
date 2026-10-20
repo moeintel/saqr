@@ -6,6 +6,7 @@ the existing case-specific qualification and evidence checks are performed.
 from __future__ import annotations
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from contextlib import nullcontext
 import hashlib
 import json
 import re
@@ -123,11 +124,11 @@ class InternalDirectory:
         if row and row['id'] in self._case_ids(self.principal_id):return row['id']
         return None
 
-    def save(self,payload,record_id=None):
+    def save(self,payload,record_id=None,*,_connection=None):
         typed=TypeAdapter(DirectoryInput).validate_python(payload)
         fields=typed.fields.model_dump(mode='json',by_alias=True)
         reference=fields[next(iter(FIELD_MODELS[typed.kind].model_fields.values())).alias]
-        with self.database.transaction() as c:
+        with (self.database.transaction() if _connection is None else nullcontext(_connection)) as c:
             if 'directory:write' not in self._permissions(self.principal_id):raise PermissionError('Directory writing is not permitted')
             records,grants,refs=self._all();old=records.get(record_id) if record_id else None
             if record_id and (not old or old['owner_id']!=self.principal_id or not self._readable(record_id,self.principal_id,records,grants,refs)):
@@ -242,6 +243,93 @@ class InternalDirectory:
                 'source_evidence_id':typed.source_evidence_id,'source_quotation_id':typed.source_quotation_id,'archived':False,'unresolved':unresolved}
             c.execute('INSERT INTO directory_versions VALUES (?,?,?,?,?)',(ident,version,json_text(snapshot),self.principal_id,now))
         return self.get(ident)
+
+    def import_private_batch(self,payloads,*,source_sha256,authorization=None,deadline_seconds=120):
+        """Finite owner-only import, using exactly the normal native save path.
+
+        This is an OS-owner CLI boundary, not a public upload endpoint. Reference
+        uniqueness and source identity make an interrupted post-commit retry
+        inspectable without overwriting edited or partly existing records.
+        """
+        import time
+        from saqr.controls.local_accounts import require_import_session
+        if not re.fullmatch('[0-9a-f]{64}',source_sha256):raise ValueError('Use the exact reviewed source digest')
+        if not isinstance(payloads,list) or not 1<=len(payloads)<=5000 or len(json_text(payloads).encode())>64*1024*1024:
+            raise ValueError('Use a finite private record batch')
+        if not 1<=deadline_seconds<=180:raise ValueError('Use a finite import deadline')
+        validated=[];seen=set()
+        for p in payloads:
+            typed=TypeAdapter(DirectoryInput).validate_python(p)
+            f=typed.fields.model_dump(mode='json',by_alias=True)
+            if typed.kind not in {'Suppliers','Evidence','Contacts'} or typed.data_label!='user_supplied' or typed.principal_ids or typed.case_id or typed.source_evidence_id or typed.source_quotation_id or typed.references or typed.expected_version:
+                raise ValueError('Only new, private, user-supplied directory records belong in this import')
+            if f.get('Access Scope')!='Restricted' or f.get('Allowed Users or Groups') or f.get('Case Reference'):
+                raise ValueError('Import visibility must be native owner only')
+            if typed.kind=='Suppliers' and f.get('Relationship Status')!='Needs review':raise ValueError('Imported suppliers stay Needs review')
+            if typed.kind=='Evidence' and (f.get('Review Status')!='Unreviewed' or f.get('Observed or Captured Date') or f.get('Date Checked') or f.get('Published Date')):
+                raise ValueError('ERP source review and observation dates remain unknown')
+            ref=f[next(iter(FIELD_MODELS[typed.kind].model_fields.values())).alias]
+            if (typed.kind,ref) in seen:raise ValueError('Duplicate import preparation reference')
+            seen.add((typed.kind,ref));validated.append((typed.kind,ref,f,typed.model_dump(mode='json',by_alias=True)))
+        end=time.monotonic()+deadline_seconds
+        with self.database.transaction(timeout=1) as c:
+            token=self.database._read_connection.set(c)
+            try:
+                require_import_session(c,authorization,self.principal_id)
+                owner=c.execute('SELECT p.status,p.issuer FROM principals p JOIN local_credentials l ON l.principal_id=p.id WHERE p.id=?',(self.principal_id,)).fetchone()
+                if not owner or owner['status']!='active' or owner['issuer']!='urn:saqr:local':raise PermissionError('Use the real active local account as import owner')
+                if 'directory:write' not in self._permissions(self.principal_id):raise PermissionError('Directory import is not permitted')
+                config=c.execute("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1").fetchone()
+                cfg=read_json(config['config_json']) if config else {}
+                retrieval=cfg.get('retrieval',{})
+                if retrieval.get('mode','bm25')!='bm25' or retrieval.get('reranking',{}).get('mode','off')!='off' or cfg.get('integrations',{}).get('search',{}).get('enabled') is not False or cfg.get('integrations',{}).get('mailbox',{}).get('enabled') is not False or cfg.get('release',{}).get('external_actions')!='disabled':
+                    raise PermissionError('Keep BM25 default, reranking off and all live controls disabled before import')
+                previous=[]
+                for kind,ref,fields,p in validated:
+                    row=c.execute('SELECT * FROM directory_records WHERE owner_id=? AND kind=? AND reference=? AND data_label=?',(self.principal_id,kind,ref,'user_supplied')).fetchone()
+                    previous.append(row)
+                if any(previous) and not all(previous):raise ValueError('A partial or colliding batch already exists. Review it without overwriting.')
+                existing=all(previous)
+                records=[]
+                for (kind,ref,fields,p),old in zip(validated,previous):
+                    if time.monotonic()>end:raise TimeoutError('Import deadline exhausted; the whole batch rolls back')
+                    if existing:
+                        record=self.get(old['id'])
+                        if record['fields']!=fields or record['archived'] or record['principal_ids'] or not record['permission_resolved'] or record['unresolved']:
+                            raise ValueError('An imported record changed. Do not silently overwrite it on replay.')
+                    else:record=self.save(p,_connection=c)
+                    if record['owner_id']!=self.principal_id or record['access_scope']!='Restricted' or record['principal_ids'] or not record['permission_resolved'] or record['unresolved']:
+                        raise PermissionError('Imported record permissions or references did not resolve')
+                    records.append({'id':record['id'],'kind':kind,'reference':ref})
+                supplier_refs={ref for kind,ref,_,_ in validated if kind=='Suppliers'}
+                for kind,ref,fields,_ in validated:
+                    if kind!='Suppliers' and fields.get('Supplier ID') not in supplier_refs:raise ValueError('Supporting records must belong to this imported supplier batch')
+                identities={(r['kind'],r['reference']):r['id'] for r in records}
+                for kind,ref,fields,_ in validated:
+                    native_id=identities[kind,ref]
+                    current=c.execute('SELECT supplier_id,case_id,source_evidence_id,source_quotation_id FROM directory_records WHERE id=?',(native_id,)).fetchone()
+                    actual={r['relation']:r['target_id'] for r in c.execute('SELECT relation,target_id FROM directory_references WHERE record_id=?',(native_id,))}
+                    if current['supplier_id']:actual['Supplier ID']=current['supplier_id']
+                    expected={}
+                    if kind!='Suppliers':expected['Supplier ID']=identities['Suppliers',fields['Supplier ID']]
+                    for relation,target_kind in REFERENCE_KINDS.items():
+                        if relation==next(iter(FIELD_MODELS[kind].model_fields.values())).alias:continue
+                        if fields.get(relation):
+                            target=identities.get((target_kind,fields[relation]))
+                            if not target:raise ValueError('Import reference leaves the approved batch')
+                            expected[relation]=target
+                    if actual!=expected or current['case_id'] or current['source_evidence_id'] or current['source_quotation_id']:
+                        raise ValueError('Imported native references changed or do not match the approved bundle')
+                for kind,ref,fields,_ in validated:
+                    if kind=='Suppliers':
+                        metadata=read_json(fields.get('Notes'),{})
+                        if metadata.get('source_sha256')!=source_sha256:raise ValueError('Supplier source digest differs from the reviewed import')
+                if time.monotonic()>end:raise TimeoutError('Import deadline exhausted; the whole batch rolls back')
+                require_import_session(c,authorization,self.principal_id)
+                c.execute("INSERT INTO access_audit VALUES (?,?,'CLI','private-directory-import',?,?, 'allow','Atomic owner-only import verified',?)",
+                    (new_id('audit'),self.principal_id,'directory_import_replayed' if existing else 'directory_import_created',source_sha256,utc_now()))
+            finally:self.database._read_connection.reset(token)
+        return {'source_sha256':source_sha256,'owner_id':self.principal_id,'replayed':existing,'records':records}
 
     @staticmethod
     def _search_text(kind,fields):

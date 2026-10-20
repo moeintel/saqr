@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-20",
+  "user_request": "ok approved, implement all five waves of the local login plan, no email. audit it, update docs, run all checks and import the 616 suppliers for me only as needs review. keep BM25 default, reranking off and live operations disabled",
+  "waves": 5,
+  "plan": "docs/reviews/2026-10-20-local-username-login-plan/PLAN.json",
+  "preserved": [
+    "locked proposals and brand",
+    "other eight concept views",
+    "unrelated shared-checkout work",
+    "old case owners and grants"
+  ],
+  "excluded": [
+    "email",
+    "public registration",
+    "external hosting",
+    "MFA",
+    "database encryption",
+    "case transfer",
+    "retrieval promotion",
+    "live operations"
+  ],
+  "manual_dependency": "User chooses and enters a real password privately, then signs in; no generated password or development-owner import."
+}
